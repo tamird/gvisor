@@ -8,6 +8,7 @@ package(
 go_library(
     name = "licensecheck",
     srcs = [
+        "apt.go",
         "classify.go",
         "licensecheck.go",
     ],
@@ -28,13 +29,20 @@ go_library(
 go_test(
     name = "licensecheck_test",
     size = "small",
-    srcs = ["licensecheck_test.go"],
+    srcs = [
+        "apt_test.go",
+        "licensecheck_test.go",
+    ],
     data = [
         "dependencies.yaml",
         "//governance:licensing.yaml",
     ],
     embed = [":licensecheck"],
     embedsrcs = [
+        "testdata/apt-busybox-static-copyright.txt",
+        "testdata/apt-erofs-utils-copyright.txt",
+        "testdata/apt-libpcre2-8-0-copyright.txt",
+        "testdata/apt-lock.json",
         "testdata/bsd.txt",
         "testdata/llvm.txt",
         "testdata/openssl.txt",
