@@ -167,9 +167,9 @@ func TestCreateLinksAndRoutesExternalLoopback(t *testing.T) {
 					{
 						Name: "proxy",
 						MTU:  1500,
-						Addresses: []sentryapi.IPWithPrefix{
-							{Address: proxyIPv4.AsSlice(), PrefixLen: 24},
-							{Address: proxyIPv6.AsSlice(), PrefixLen: 64},
+						Addresses: []netip.Prefix{
+							netip.PrefixFrom(proxyIPv4, 24),
+							netip.PrefixFrom(proxyIPv6, 64),
 						},
 						NumChannels:   1,
 						IsPacket:      []bool{false},
@@ -180,8 +180,8 @@ func TestCreateLinksAndRoutesExternalLoopback(t *testing.T) {
 						Name:        "eth0",
 						MTU:         1500,
 						LinkAddress: ethMAC,
-						Addresses: []sentryapi.IPWithPrefix{
-							{Address: ethIPv4.AsSlice(), PrefixLen: 24},
+						Addresses: []netip.Prefix{
+							netip.PrefixFrom(ethIPv4, 24),
 						},
 						NumChannels:   1,
 						IsPacket:      []bool{false},
