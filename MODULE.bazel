@@ -117,6 +117,22 @@ image_apt.install(
 )
 use_repo(image_apt, "acl_image_packages")
 
+image_apt.install(
+    dependency_set = "filecap_image_packages",
+    packages = [
+        # Common license texts referenced by the runtime packages' notices.
+        "base-files (= 12ubuntu4.7)",
+        # cat, cp and sleep used by the file-capability tests.
+        "coreutils (= 8.32-4.1ubuntu1.4)",
+        # setcap and getcap exercise capability attributes on writable files.
+        "libcap2-bin (= 1:2.44-1ubuntu0.22.04.3)",
+    ],
+)
+use_repo(image_apt, "filecap_image_packages")
+
+tar_toolchains = use_extension("@tar.bzl//tar:extensions.bzl", "toolchains")
+use_repo(tar_toolchains, "bsd_tar_toolchains")
+
 ### LLVM
 # TODO(https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec):
 # Drop this patch once the musl mirrors are in a module release.
