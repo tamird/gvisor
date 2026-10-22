@@ -62,6 +62,7 @@ BAZEL_IMAGE_CONTEXTS := \
   basic_nginx=//images/basic:nginx_context \
   basic_python=//images/basic:python_context \
   basic_redis=//images/basic:redis_context \
+  basic_sudo=//images/basic:sudo_context \
   basic_symlink-resolv=//images/basic:symlink_resolv_context \
   basic_tmpfile=//images/basic:tmpfile_context \
   basic_tomcat=//images/basic:tomcat_context \
