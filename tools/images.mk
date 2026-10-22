@@ -54,6 +54,7 @@ BAZEL_IMAGE_CONTEXTS := \
   benchmarks_hackbench=//images/benchmarks/hackbench:hackbench_context \
   basic_alpine=//images/basic:alpine_context \
   basic_busybox=//images/basic:busybox_context \
+  basic_filecap=//images/basic:filecap_context \
   basic_libacl=//images/basic:libacl_context \
   basic_fsstress=//images/basic:fsstress_context \
   basic_httpd=//images/basic:httpd_context \

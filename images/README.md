@@ -45,6 +45,20 @@ Bazel assembles its image directly.
 
 Docker still builds the separate ASCII image converter using `golang:1.25`.
 
+## File-capability test image
+
+`//images/basic:filecap` packages GNU coreutils and the `setcap`/`getcap`
+commands from the declared Ubuntu snapshot. Its `/mnt/cat` has
+`cap_net_admin=ep`, encoded directly in the image layer's extended
+attributes. Assembly needs neither root privileges nor `CAP_SETFCAP`.
+The existing runtime tests check that the attribute survives image loading
+and controls the capabilities granted on execution.
+
+`//images/basic:filecap_archives` builds the archive for the Bazel target
+architecture.
+The existing `make load-basic_filecap` interface selects and loads the
+archive for the requested architecture.
+
 ## ACL test image
 
 `//images/basic:libacl` packages `setfacl`, `getfacl`, Dash and GNU coreutils
