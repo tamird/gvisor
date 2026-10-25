@@ -207,11 +207,16 @@ func (r *receiver) measureRcvMSS(s *segment) {
 	r.ackFlags |= ackPushed
 }
 
-// acceptable checks if the segment sequence number range is acceptable
-// according to the table on page 26 of RFC 793.
+// acceptable checks whether the segment is within the receive window.
 //
 // +checklocks:r.ep.mu
 func (r *receiver) acceptable(segSeq seqnum.Value, segLen seqnum.Size) bool {
+	// With data or EOF still unread, ACK payload that extends past the
+	// advertised window. segLen excludes the FIN sequence number.
+	if r.closed && segLen != 0 && r.RcvAcc.LessThan(segSeq.Add(segLen)) &&
+		(r.ep.pendingFIN || r.ep.rcvQueue.Front() != nil) {
+		return false
+	}
 	return header.Acceptable(segSeq, segLen, r.RcvNxt, r.RcvAcc)
 }
 
@@ -378,6 +383,9 @@ func (r *receiver) consumeSegment(s *segment, segSeq seqnum.Value, segLen seqnum
 		}
 
 		// Tell any readers that no more data will come.
+		if !r.closed {
+			r.ep.pendingFIN = r.ep.rcvQueue.Front() == nil
+		}
 		r.closed = true
 		r.ep.readyToRead(nil)
 
