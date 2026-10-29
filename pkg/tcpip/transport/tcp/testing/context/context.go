@@ -123,6 +123,9 @@ type Options struct {
 	// MTU indicates the maximum transmission unit on the link layer.
 	MTU uint32
 
+	// GSO specifies the segmentation offload supported by the primary NIC.
+	GSO stack.SupportedGSO
+
 	// RXChecksumOffload indicates that the link layer validates inbound
 	// checksums.
 	RXChecksumOffload bool
@@ -266,6 +269,7 @@ func NewWithOpts(t *testing.T, opts Options) *Context {
 	// Some of the congestion control tests send up to 640 packets, we so
 	// set the channel size to 1000.
 	ep := channel.New(1000, opts.MTU, "")
+	ep.SupportedGSOKind = opts.GSO
 	if opts.RXChecksumOffload {
 		ep.LinkEPCapabilities |= stack.CapabilityRXChecksumOffload
 	}

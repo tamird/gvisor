@@ -878,6 +878,60 @@ func TestRestoreRetransmitTimer(t *testing.T) {
 	}
 }
 
+func restoreGSORoute(t *testing.T, c *testcontext.Context, mtu uint32, gso stack.SupportedGSO) (*stack.Stack, *channel.Endpoint) {
+	t.Helper()
+	var buf bytes.Buffer
+	if _, err := state.Save(t.Context(), &buf, c.Stack()); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+
+	restoredStack := stack.New(stack.Options{
+		Clock:              c.Stack().Clock(),
+		TransportProtocols: []stack.TransportProtocolFactory{tcp.NewProtocol},
+		NetworkProtocols:   []stack.NetworkProtocolFactory{ipv4.NewProtocol, ipv6.NewProtocol},
+	})
+	restoredStack.SetAllowLiveTCPMigration(true)
+	t.Cleanup(restoredStack.Destroy)
+
+	if _, err := state.Load(t.Context(), bytes.NewReader(buf.Bytes()), restoredStack); err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+
+	ep := channel.New(1000, mtu, "")
+	ep.SupportedGSOKind = gso
+	t.Cleanup(ep.Close)
+	if err := restoredStack.CreateNIC(1, ep); err != nil {
+		t.Fatalf("CreateNIC failed: %v", err)
+	}
+	if err := restoredStack.AddProtocolAddress(1, tcpip.ProtocolAddress{
+		Protocol:          header.IPv4ProtocolNumber,
+		AddressWithPrefix: testcontext.StackAddrWithPrefix,
+	}, stack.AddressProperties{}); err != nil {
+		t.Fatalf("AddProtocolAddress failed: %v", err)
+	}
+	restoredStack.SetRouteTable([]tcpip.Route{
+		{
+			Destination: header.IPv4EmptySubnet,
+			NIC:         1,
+		},
+	})
+
+	restoredStack.Restore()
+	return restoredStack, ep
+}
+
+func sendRestoredGSOAck(c *testcontext.Context, st *stack.Stack, link *channel.Endpoint, offset int) {
+	p := stack.NewPacketBuffer(stack.PacketBufferOptions{Payload: c.BuildSegment(nil, &testcontext.Headers{
+		SrcPort: testcontext.TestPort, DstPort: c.Port,
+		SeqNum: seqnum.Value(testcontext.TestInitialSequenceNumber + 1),
+		AckNum: c.IRS.Add(1 + seqnum.Size(offset)), Flags: header.TCPFlagAck, RcvWnd: 30000,
+	})})
+	link.InjectInbound(ipv4.ProtocolNumber, p)
+	p.DecRef()
+	st.Pause()
+	st.Resume()
+}
+
 // TestTCPMigrationGSOChange checks that a connected endpoint that restores
 // onto a NIC with different GSO support sends packets that match the new NIC.
 func TestTCPMigrationGSOChange(t *testing.T) {
@@ -941,42 +995,7 @@ func TestTCPMigrationGSOChange(t *testing.T) {
 
 			c.CreateConnected(testcontext.TestInitialSequenceNumber, 30000, -1 /* epRcvBuf */)
 
-			var buf bytes.Buffer
-			if _, err := state.Save(t.Context(), &buf, c.Stack()); err != nil {
-				t.Fatalf("Save failed: %v", err)
-			}
-
-			restoredStack := stack.New(stack.Options{
-				TransportProtocols: []stack.TransportProtocolFactory{tcp.NewProtocol},
-				NetworkProtocols:   []stack.NetworkProtocolFactory{ipv4.NewProtocol, ipv6.NewProtocol},
-			})
-			restoredStack.SetAllowLiveTCPMigration(true)
-			defer restoredStack.Destroy()
-
-			if _, err := state.Load(t.Context(), bytes.NewReader(buf.Bytes()), restoredStack); err != nil {
-				t.Fatalf("Load failed: %v", err)
-			}
-
-			ep := channel.New(1000, tc.dstMTU, "")
-			ep.SupportedGSOKind = tc.dstGSO
-			defer ep.Close()
-			if err := restoredStack.CreateNIC(1, ep); err != nil {
-				t.Fatalf("CreateNIC failed: %v", err)
-			}
-			if err := restoredStack.AddProtocolAddress(1, tcpip.ProtocolAddress{
-				Protocol:          header.IPv4ProtocolNumber,
-				AddressWithPrefix: testcontext.StackAddrWithPrefix,
-			}, stack.AddressProperties{}); err != nil {
-				t.Fatalf("AddProtocolAddress failed: %v", err)
-			}
-			restoredStack.SetRouteTable([]tcpip.Route{
-				{
-					Destination: header.IPv4EmptySubnet,
-					NIC:         1,
-				},
-			})
-
-			restoredStack.Restore()
+			restoredStack, ep := restoreGSORoute(t, c, tc.dstMTU, tc.dstGSO)
 			eps := restoredStack.RegisteredEndpoints()
 			if len(eps) != 1 {
 				t.Fatalf("len(restoredStack.RegisteredEndpoints()) = %d, want 1", len(eps))
