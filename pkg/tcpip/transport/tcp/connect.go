@@ -404,10 +404,13 @@ func (h *handshake) synRcvdState(s *segment) tcpip.Error {
 	//     queue, and issue a SYN/ACK with seqnum S'.
 	//   - We receive the ACK based on S.
 	//
-	// If we receive a SYN cookie ACK, just use the cookie seqnum.
+	// A valid late cookie ACK still uses the sequence and window units
+	// advertised by the cookie SYN-ACK.
+	var lateCookie *listenContext
 	if !h.checkAck(s) && h.listenEP != nil {
 		iss := s.ackNumber - 1
-		data, ok := h.listenEP.listenCtx.isCookieValid(s.id, iss, s.sequenceNumber-1)
+		ctx := h.listenEP.listenCtx
+		data, ok := ctx.isCookieValid(s.id, iss, s.sequenceNumber-1)
 		if !ok || int(data) >= len(mssTable) {
 			// This isn't a valid cookie.
 			// RFC 793, page 72 (https://datatracker.ietf.org/doc/html/rfc793#page-72):
@@ -420,6 +423,7 @@ func (h *handshake) synRcvdState(s *segment) tcpip.Error {
 		// This is a cookie that snuck its way in after we stopped using them.
 		h.mss = mssTable[data]
 		h.iss = iss
+		lateCookie = ctx
 	}
 
 	// RFC 793, Section 3.9, page 69, states that in the SYN-RCVD state, a
@@ -504,6 +508,11 @@ func (h *handshake) synRcvdState(s *segment) tcpip.Error {
 			h.ep.updateRecentTimestamp(s.parsedOptions.TSVal, h.ackNum, s.sequenceNumber)
 		}
 
+		if lateCookie != nil {
+			h.rcvWndScale = lateCookie.cookieRcvWndScale
+			h.sndWndScale = cookiePeerWindowScale(s.parsedOptions)
+			h.setSendWindow(s)
+		}
 		h.state = handshakeCompleted
 		h.transitionToStateEstablishedLocked(s)
 
@@ -519,16 +528,19 @@ func (h *handshake) synRcvdState(s *segment) tcpip.Error {
 	return nil
 }
 
+func (h *handshake) setSendWindow(s *segment) {
+	h.sndWnd = s.window
+	if !s.flags.Contains(header.TCPFlagSyn) && h.sndWndScale > 0 {
+		h.sndWnd <<= uint8(h.sndWndScale)
+	}
+}
+
 // +checklocks:h.ep.mu
 // +checklocksexclude:h.ep.segmentQueue.mu
 // +checklocksexclude:h.ep.pendingProcessingMu
 // +checklocksexclude:h.listenEP.listenCtx.hasherMu
 func (h *handshake) handleSegment(s *segment) tcpip.Error {
-	h.sndWnd = s.window
-	if !s.flags.Contains(header.TCPFlagSyn) && h.sndWndScale > 0 {
-		h.sndWnd <<= uint8(h.sndWndScale)
-	}
-
+	h.setSendWindow(s)
 	switch h.state {
 	case handshakeSynRcvd:
 		return h.synRcvdState(s)
