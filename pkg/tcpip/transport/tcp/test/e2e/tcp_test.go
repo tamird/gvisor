@@ -6941,7 +6941,7 @@ func executeHandshake(t *testing.T, c *context.Context, srcPort uint16, synCooki
 	}
 
 	if synCookieInUse {
-		// When cookies are in use window scaling is disabled.
+		// Without timestamps, a SYN cookie cannot preserve the window shift.
 		tcpCheckers = append(tcpCheckers, checker.TCPSynOptions(header.TCPSynOptions{
 			WS:  -1,
 			MSS: c.MSSWithoutOptions(),
@@ -6995,7 +6995,7 @@ func executeV6Handshake(t *testing.T, c *context.Context, srcPort uint16, synCoo
 	}
 
 	if synCookieInUse {
-		// When cookies are in use window scaling is disabled.
+		// Without timestamps, a SYN cookie cannot preserve the window shift.
 		tcpCheckers = append(tcpCheckers, checker.TCPSynOptions(header.TCPSynOptions{
 			WS:  -1,
 			MSS: c.MSSWithoutOptionsV6(),
@@ -9894,8 +9894,10 @@ func TestTimestampSynCookies(t *testing.T) {
 	}
 	defer ep.Close()
 
-	tcpOpts := [12]byte{header.TCPOptionNOP, header.TCPOptionNOP}
-	header.EncodeTSOption(42, 0, tcpOpts[2:])
+	const peerShift = 3
+	synOpts := [16]byte{header.TCPOptionNOP, header.TCPOptionNOP}
+	header.EncodeTSOption(42, 0, synOpts[2:])
+	header.EncodeWSOption(peerShift, synOpts[12:])
 	if err := ep.Bind(tcpip.FullAddress{Port: context.StackPort}); err != nil {
 		t.Fatalf("Bind failed: %s", err)
 	}
@@ -9909,24 +9911,31 @@ func TestTimestampSynCookies(t *testing.T) {
 		Flags:   header.TCPFlagSyn,
 		RcvWnd:  seqnum.Size(512),
 		SeqNum:  iss,
-		TCPOpts: tcpOpts[:],
+		TCPOpts: synOpts[:],
 	})
-	// Get the TSVal of SYN-ACK.
 	b := c.GetPacket()
 	defer b.Release()
 	tcpHdr := header.TCP(header.IPv4(b.AsSlice()).Payload())
 	c.IRS = seqnum.Value(tcpHdr.SequenceNumber())
-	initialTSVal := tcpHdr.ParsedOptions().TSVal
+	offered := header.ParseSynOptions(tcpHdr.Options(), true /* isAck */)
+	if offered.WS < 0 {
+		t.Fatal("SYN-ACK omitted window scaling")
+	}
 
-	header.EncodeTSOption(420, initialTSVal, tcpOpts[2:])
+	// Shrinking the listener buffer must not change the units advertised
+	// to a peer whose handshake is in progress.
+	ep.SocketOptions().SetReceiveBufferSize(16<<10, true /* notify */)
+	const peerWindowField = 2
+	tcpOpts := synOpts[:12]
+	header.EncodeTSOption(420, offered.TSVal, tcpOpts[2:])
 	c.SendPacket(nil, &context.Headers{
 		SrcPort: context.TestPort,
 		DstPort: context.StackPort,
 		Flags:   header.TCPFlagAck,
-		RcvWnd:  seqnum.Size(512),
+		RcvWnd:  peerWindowField,
 		SeqNum:  iss + 1,
 		AckNum:  c.IRS + 1,
-		TCPOpts: tcpOpts[:],
+		TCPOpts: tcpOpts,
 	})
 	// Register before trying to accept, so that a connection that becomes
 	// ready after the attempt still wakes the wait below.
@@ -9954,19 +9963,25 @@ func TestTimestampSynCookies(t *testing.T) {
 	// Advance the clock again so that we expect the next TSVal to change.
 	const elapsed = time.Second
 	clock.Advance(elapsed)
-	data := []byte{1, 2, 3}
-	var r bytes.Reader
-	r.Reset(data)
-	if _, err := c.EP.Write(&r, tcpip.WriteOptions{}); err != nil {
+	// Queue one more byte than the peer advertised in its final ACK.
+	const peerWindow = peerWindowField << peerShift
+	if _, err := c.EP.Write(bytes.NewReader(make([]byte, peerWindow+1)), tcpip.WriteOptions{}); err != nil {
 		t.Fatalf("Write failed: %s", err)
 	}
 
-	// The SYN-ACK may be one tick behind the endpoint clock to encode SACK.
 	p := c.GetPacket()
 	defer p.Release()
-	dataTSVal := header.TCP(header.IPv4(p.AsSlice()).Payload()).ParsedOptions().TSVal
-	if got, want := dataTSVal-initialTSVal, uint32(elapsed/time.Millisecond); got != want && got != want+1 {
-		t.Fatalf("timestamp advanced by %d ticks, want %d or %d", got, want, want+1)
+	dataHdr := header.TCP(header.IPv4(p.AsSlice()).Payload())
+	if got, want := len(dataHdr.Payload()), peerWindow; got != want {
+		t.Errorf("sent %d bytes within the peer's window, want %d", got, want)
+	}
+	if got, limit := int64(dataHdr.WindowSize())<<offered.WS, c.EP.SocketOptions().GetReceiveBufferSize(); got > limit {
+		t.Errorf("advertised a %d-byte window to the peer with a %d-byte receive buffer", got, limit)
+	}
+	// The SYN-ACK timestamp can be up to 31 ticks behind the endpoint
+	// clock because it carries five bits of negotiated options.
+	if got, want := dataHdr.ParsedOptions().TSVal-offered.TSVal, uint32(elapsed/time.Millisecond); got < want || got > want+31 {
+		t.Fatalf("timestamp advanced by %d ticks, want [%d, %d]", got, want, want+31)
 	}
 }
 
@@ -10113,23 +10128,24 @@ func TestReleaseDanglingEndpoints(t *testing.T) {
 	))
 }
 
-// TestLateSynCookieAck ensures that we properly handle the following case
-// rather than sending a RST on a valid connection:
-//
-//   - We receive a SYN while under load and issue a SYN/ACK with cookie S.
-//   - We receive a retransmitted SYN while space exists in the SYN queue, and
-//     issue a SYN/ACK with seqnum S'.
-//   - We receive an ACK based on S.
-//   - We respond with an RST because we expected an ACK based on S'.
+// TestLateSynCookieAck verifies that an ACK for a SYN cookie completes the
+// connection after a retransmitted SYN creates a stateful handshake. The
+// accepted connection must use the window scales from the cookie exchange.
 func TestLateSynCookieAck(t *testing.T) {
 	c := context.New(t, e2e.DefaultMTU)
 	defer c.Cleanup()
+	autoTune := tcpip.TCPModerateReceiveBufferOption(true)
+	if err := c.Stack().SetTransportProtocolOption(tcp.ProtocolNumber, &autoTune); err != nil {
+		t.Fatalf("SetTransportProtocolOption: %s", err)
+	}
 	stats := c.Stack().Stats()
 	wq := &waiter.Queue{}
 	ep, err := c.Stack().NewEndpoint(tcp.ProtocolNumber, ipv4.ProtocolNumber, wq)
 	if err != nil {
 		t.Fatalf("NewEndpoint failed: %s", err)
 	}
+
+	defer ep.Close()
 
 	initial := stats.TCP.CurrentEstablished.Value()
 
@@ -10167,17 +10183,23 @@ func TestLateSynCookieAck(t *testing.T) {
 	defer s1Reply.Release()
 	s1ReplyHdr := header.TCP(header.IPv4(s1Reply.AsSlice()).Payload())
 
-	// Send S2.
+	// Send S2 with timestamps so the cookie can preserve the peer's shift.
+	const peerShift = 3
+	synOpts := [16]byte{header.TCPOptionNOP, header.TCPOptionNOP}
+	header.EncodeTSOption(42, 0, synOpts[2:])
+	header.EncodeWSOption(peerShift, synOpts[12:])
 	c.SendPacket(nil, &context.Headers{
 		SrcPort: context.TestPort,
 		DstPort: context.StackPort,
 		Flags:   header.TCPFlagSyn,
 		SeqNum:  iss,
+		TCPOpts: synOpts[:],
 	})
 	// Receive the SYN-ACK reply.
 	s2CookieReply := c.GetPacket()
 	defer s2CookieReply.Release()
 	s2CookieReplyHdr := header.TCP(header.IPv4(s2CookieReply.AsSlice()).Payload())
+	cookie := header.ParseSynOptions(s2CookieReplyHdr.Options(), true /* isAck */)
 
 	// Finish the S1 handshake.
 	ackHeaders := &context.Headers{
@@ -10200,12 +10222,19 @@ func TestLateSynCookieAck(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// Change the autotuning cap so the stateful retransmission offers a
+	// different shift from the cookie.
+	buf := tcpip.TCPReceiveBufferSizeRangeOption{Min: 1, Default: 16 << 10, Max: 16 << 10}
+	if err := c.Stack().SetTransportProtocolOption(tcp.ProtocolNumber, &buf); err != nil {
+		t.Fatalf("SetTransportProtocolOption: %s", err)
+	}
 	// Retransmit S2.
 	c.SendPacket(nil, &context.Headers{
 		SrcPort: context.TestPort,
 		DstPort: context.StackPort,
 		Flags:   header.TCPFlagSyn,
 		SeqNum:  iss,
+		TCPOpts: synOpts[:],
 	})
 	// Receive the SYN-ACK reply.
 	s2QueueReply := c.GetPacket()
@@ -10215,13 +10244,23 @@ func TestLateSynCookieAck(t *testing.T) {
 		t.Fatalf("the SYN cookie and regular seqnum are equal; is the backlog too large?")
 	}
 
+	stateful := header.ParseSynOptions(s2QueueReplyHdr.Options(), true /* isAck */)
+	if cookie.WS <= stateful.WS || stateful.WS < 0 {
+		t.Fatalf("window shifts: cookie %d, stateful %d; want cookie > stateful >= 0", cookie.WS, stateful.WS)
+	}
+
 	// Finish S2's handshake using the cookie.
+	const peerWindowField = 2
+	ackOpts := synOpts[:12]
+	header.EncodeTSOption(43, cookie.TSVal, ackOpts[2:])
 	ackHeaders = &context.Headers{
 		SrcPort: context.TestPort,
 		DstPort: context.StackPort,
 		Flags:   header.TCPFlagAck,
 		SeqNum:  iss + 1,
 		AckNum:  seqnum.Value(s2CookieReplyHdr.SequenceNumber()) + 1,
+		RcvWnd:  peerWindowField,
+		TCPOpts: ackOpts,
 	}
 	c.SendPacket(nil, ackHeaders)
 
@@ -10233,7 +10272,32 @@ func TestLateSynCookieAck(t *testing.T) {
 		return nil
 	}
 	if err := testutil.Poll(metricPollFn, 1*time.Second); err != nil {
-		t.Error(err)
+		t.Fatal(err)
+	}
+
+	first, _, err := ep.Accept(nil)
+	if err != nil {
+		t.Fatalf("Accept first connection: %s", err)
+	}
+	defer first.Close()
+	accepted, _, err := ep.Accept(nil)
+	if err != nil {
+		t.Fatalf("Accept cookie connection: %s", err)
+	}
+	defer accepted.Close()
+
+	const peerWindow = peerWindowField << peerShift
+	if _, err := accepted.Write(bytes.NewReader(make([]byte, peerWindow+1)), tcpip.WriteOptions{}); err != nil {
+		t.Fatalf("Write: %s", err)
+	}
+	data := c.GetPacket()
+	defer data.Release()
+	hdr := header.TCP(header.IPv4(data.AsSlice()).Payload())
+	if got := len(hdr.Payload()); got != peerWindow {
+		t.Errorf("sent %d bytes, want %d", got, peerWindow)
+	}
+	if got, limit := int64(hdr.WindowSize())<<cookie.WS, accepted.SocketOptions().GetReceiveBufferSize(); got > limit {
+		t.Errorf("advertised %d bytes using the cookie shift, receive buffer is %d", got, limit)
 	}
 }
 
