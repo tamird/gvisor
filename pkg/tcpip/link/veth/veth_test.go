@@ -15,12 +15,15 @@
 package veth_test
 
 import (
+	"bytes"
+	"math"
 	"os"
 	"testing"
 	"time"
 
 	"gvisor.dev/gvisor/pkg/buffer"
 	"gvisor.dev/gvisor/pkg/refs"
+	"gvisor.dev/gvisor/pkg/state"
 	"gvisor.dev/gvisor/pkg/sync"
 	"gvisor.dev/gvisor/pkg/tcpip"
 	"gvisor.dev/gvisor/pkg/tcpip/header"
@@ -64,9 +67,12 @@ func TestWritePacket(t *testing.T) {
 
 		netProto = 55
 		nicID    = 5
+		peerMTU  = 1500
 	)
 
-	veth1, veth2 := veth.NewPair(1500, veth.DefaultBacklogSize)
+	veth1, veth2 := veth.NewPair(peerMTU, veth.DefaultBacklogSize)
+	defer veth1.Close()
+	veth1.SetMTU(3000)
 	veth1.SetLinkAddress(localLinkAddr)
 	veth2.SetLinkAddress(remoteLinkAddr)
 
@@ -80,14 +86,22 @@ func TestWritePacket(t *testing.T) {
 	veth2Ethernet := ethernet.New(veth2)
 	veth2Ethernet.Attach(sink)
 
-	if err := s.WritePacketToRemote(nicID, remoteLinkAddr, netProto, buffer.Buffer{}); err != nil {
-		t.Fatalf("s.WritePacketToRemote(%d, %s, _): %s", nicID, remoteLinkAddr, err)
+	// The peer admits space for a VLAN tag even on an untagged frame.
+	const maxPayloadSize = peerMTU + 4
+	for _, size := range []int{maxPayloadSize + 1, maxPayloadSize} {
+		data := buffer.MakeWithData(make([]byte, size))
+		if err := s.WritePacketToRemote(nicID, remoteLinkAddr, netProto, data); err != nil {
+			t.Fatalf("s.WritePacketToRemote with %d-byte payload: %s", size, err)
+		}
 	}
 	pkt := <-sink.ch
 	if pkt == nil {
 		t.Fatal("expected to read a packet")
 	}
 
+	if got := pkt.Data().Size(); got != maxPayloadSize {
+		t.Errorf("forwarded payload size = %d, want %d", got, maxPayloadSize)
+	}
 	eth := header.Ethernet(pkt.LinkHeader().Slice())
 	pkt.DecRef()
 	if got := eth.SourceAddress(); got != localLinkAddr {
@@ -179,16 +193,30 @@ func TestDestroyDevices(t *testing.T) {
 }
 
 func TestMTU(t *testing.T) {
-	mtus := []uint32{100, 200}
-	e, e2 := veth.NewPair(1500, veth.DefaultBacklogSize)
-	defer e.Close()
-	defer e2.Close()
-	for _, mtu := range mtus {
-		e.SetMTU(mtu)
+	first, second := veth.NewPair(1500, veth.DefaultBacklogSize)
+	defer first.Close()
 
-		if want, v := mtu, e.MTU(); want != v {
-			t.Errorf("MTU() = %v, want %v", v, want)
-		}
+	first.SetMTU(math.MaxUint32)
+	if got := second.MTU(); got != 1500 {
+		t.Fatalf("peer MTU after setting first endpoint = %d, want 1500", got)
+	}
+	second.SetMTU(1460)
+	pair := [2]*veth.Endpoint{first, second}
+	want := [2]uint32{math.MaxUint32, 1460}
+	if got := [2]uint32{first.MTU(), second.MTU()}; got != want {
+		t.Fatalf("MTUs = %v, want %v", got, want)
+	}
+
+	var buf bytes.Buffer
+	if _, err := state.Save(t.Context(), &buf, &pair); err != nil {
+		t.Fatalf("Save: %v", err)
+	}
+	var restored [2]*veth.Endpoint
+	if _, err := state.Load(t.Context(), &buf, &restored); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if got := [2]uint32{restored[0].MTU(), restored[1].MTU()}; got != want {
+		t.Errorf("restored MTUs = %v, want %v", got, want)
 	}
 }
 
