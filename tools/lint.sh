@@ -16,10 +16,11 @@
 
 # lint.sh runs gVisor's source-level lint checks without a builder container.
 # The optional actions check runs the //:github_actions_test Bazel test, which
-# CI runs with the unit tests. Deep Go analysis is owned by gVisor nogo.
+# CI runs with the unit tests. Optional clang-tidy uses Bazel's LLVM tools.
+# Deep Go analysis is owned by gVisor nogo.
 #
 # Usage:
-#   tools/lint.sh                        # run every check
+#   tools/lint.sh                        # run the default checks
 #   tools/lint.sh goimports clang-format  # run only the named checks
 #   tools/lint.sh --fix                  # rewrite files in place where a check can
 #   tools/lint.sh --bazel="bazel --foo" --bazel-options="--config=bar"
@@ -43,7 +44,7 @@ if ! mkdir -p "${CACHE_DIR}" 2>/dev/null; then
 fi
 readonly CACHE_DIR
 
-# Every check, in run order, named as tools/lint.sh accepts it.
+# Default checks, in run order, named as tools/lint.sh accepts it.
 declare -ra ALL_CHECKS=(goimports clang-format cpplint buildifier spelling)
 # Only the formatters can rewrite a file; the rest have no safe autofix.
 declare -ra FIXABLE_CHECKS=(goimports clang-format buildifier)
@@ -249,35 +250,10 @@ check_clang_format() {
   fi
 }
 
-check_clang_tidy() (
-  if [[ ! -f "${REPO_DIR}/.clang-tidy" ]]; then
-    echo "lint: .clang-tidy is missing from the repository root" >&2
-    return 1
-  fi
-  if ! command -v "${BAZEL[0]}" > /dev/null 2>&1; then
-    echo "lint: ${BAZEL[0]} is not on PATH" >&2
-    return 1
-  fi
-  local clang_tidy database_dir
-  # Resolve the host tool before Bazel materializes the target headers.
-  clang_tidy="$(bazel_binary @llvm//tools:clang-tidy --platforms=@platforms//host:host)"
-  # Editor databases may describe a different compiler or target.
-  database_dir="$(mktemp -d)" || return
-  local -r database="${database_dir}/compile_commands.json"
-  trap 'rm -f "$database"; rmdir "$database_dir"' EXIT
-  local -a database_options=(
-    "${BAZEL_OPTIONS[@]+"${BAZEL_OPTIONS[@]}"}"
-    --extra_toolchains=@llvm//toolchain:all
-  )
-  python3 "${REPO_DIR}/tools/gen_compile_commands.py" --bazel="${BAZEL[*]}" \
-    --bazel-options="${database_options[*]}" --output="${database}" >&2 || return
-  python3 "${REPO_DIR}/tools/clang_tidy/clang_tidy.py" \
-    --clang-tidy="${clang_tidy}" \
-    --config-file="${REPO_DIR}/.clang-tidy" \
-    --database="${database}" \
-    --workspace="${REPO_DIR}" \
-    --jobs="$(nproc 2> /dev/null || echo 1)"
-)
+check_clang_tidy() {
+  run_bazel build --aspects=//tools/clang_tidy:clang_tidy.bzl%clang_tidy \
+    --output_groups=clang_tidy //test/... //tools/...
+}
 
 # Native rule loads (native-sh-test, native-sh-binary, native-proto) are
 # excluded because rules_shell / proto_library.bzl loads are not used here.
