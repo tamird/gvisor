@@ -93,7 +93,8 @@ include tools/images.mk
 # addition to the $(BRANCH_NAME) and $(BUILD_ROOTS) variables.
 ifneq (,$(wildcard tools/google.mk))
 include tools/google.mk
-else
+else ifneq (,$(image_goals_need_bazel))
+# Start the shared builder before parallel image checks need Bazel contexts.
 include tools/bazel.mk
 endif
 
