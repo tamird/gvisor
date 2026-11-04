@@ -1,5 +1,7 @@
-load("//images:defs.bzl", "docker_image")
-load("//tools:defs.bzl", "go_binary", "pkg_tar")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@rules_img//img:image.bzl", "image_from_binary")
+load("@rules_img//img:load.bzl", "image_load")
+load("//tools:defs.bzl", "go_binary")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -15,25 +17,39 @@ filegroup(
     visibility = ["//:__pkg__"],
 )
 
-docker_image(
+image_from_binary(
     name = "image",
-    data = ":files",
-    statements = ['ENTRYPOINT ["/webhook"]'],
-    tags = [
-        "local",
-        "manual",
-        "no-sandbox",
-    ],
+    binary = ":webhook",
+    include_runfiles = False,
+    path = "/webhook",
+    tags = ["manual"],
 )
 
-# files is the full file system of the webhook container. It is simply:
-# /
-# └─ webhook
-pkg_tar(
-    name = "files",
-    srcs = [":webhook"],
-    extension = "tgz",
-    strip_prefix = "/webhook",
+filegroup(
+    name = "manifest",
+    srcs = [":image"],
+    output_group = "root_blob",
+    tags = ["manual"],
+)
+
+string_flag(
+    name = "image_name",
+    build_setting_default = "gcr.io/gvisor-presubmit/webhook",
+)
+
+image_load(
+    name = "load",
+    build_settings = {"IMAGE_NAME": ":image_name"},
+    image = ":image",
+    tag = "{{.IMAGE_NAME}}",
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "archive",
+    srcs = [":load"],
+    output_group = "tarball",
+    tags = ["manual"],
 )
 
 go_binary(

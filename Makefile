@@ -911,23 +911,21 @@ website-deploy: website-push ## Deploy a new version of the website.
 ##
 ## Webhook helpers.
 ##
-##   The webhook is built locally.
-##     WEBHOOK_IMAGE - The name of the container image.
+##   WEBHOOK_IMAGE - Docker image reference, with an optional registry and tag.
 ##
 WEBHOOK_IMAGE := gcr.io/gvisor-presubmit/webhook
 
-webhook-build: ## Build the webhookimage locally.
-	@$(call run,//webhook:image,$(WEBHOOK_IMAGE))
+webhook-build: ## Build and load the webhook image into the local Docker daemon.
+	@set -o pipefail; $(call bazel_output,--//webhook:image_name=$(WEBHOOK_IMAGE) //webhook:archive) | docker load
 .PHONY: webhook-build
 
-webhook-push: webhook-build ## Push a new image.
-	@docker push $(WEBHOOK_IMAGE)
-.PHONY: website-push
+webhook-push: webhook-build ## Push the local image with the host Docker client.
+	@docker push "$(WEBHOOK_IMAGE)"
+.PHONY: webhook-push
 
-webhook-update: test/kubernetes/gvisor-injection-admission-webhook.yaml.in
-	@WEBHOOK=$(WEBHOOK_IMAGE):$$($(call run,//webhook:image,$(WEBHOOK_IMAGE)) | cut -d':' -f2) && \
-	INIT=$(call remote_image,certs):$(call tag,certs) && \
-	cat $< | sed -e "s|%WEBHOOK%|$${WEBHOOK}|g" | sed -e "s|%INIT%|$${INIT}|g" > test/kubernetes/gvisor-injection-admission-webhook.yaml
+webhook-update: test/kubernetes/gvisor-injection-admission-webhook.yaml.in ## Pin the published image matching this build.
+	@set -o pipefail; $(call bazel_output,//webhook:manifest) | \
+	    bash tools/update_webhook_manifest.sh "$(WEBHOOK_IMAGE)" "$(call remote_image,certs):$(call tag,certs)" "$<"
 .PHONY: webhook-update
 
 ## Syzkaller smoke test.
