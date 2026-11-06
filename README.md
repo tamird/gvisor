@@ -57,52 +57,50 @@ be found at [gvisor.dev][gvisor-dev].
 
 ## Installing from source
 
-gVisor builds on x86_64 and ARM64. Other architectures may become available in
-the future.
+Running containers with `runsc` requires Linux 5.9 or later.
 
-For the purposes of these instructions, [bazel][bazel] and other build
-dependencies are wrapped in a build container. It is possible to use
-[bazel][bazel] directly, or type `make help` for standard targets.
+### Building on Linux
 
-### Requirements
+For native builds on x86_64 or ARM64 with Debian or Ubuntu, install
+[Bazelisk][bazelisk] and `build-essential`. The first package-install block in
+the [build image Dockerfile](images/default/Dockerfile) lists the other build
+dependencies. If your release packages the Gold linker separately, install
+`binutils-gold`. This applies to
+[Debian 13](https://packages.debian.org/trixie/binutils-gold) and
+[Ubuntu 26.04](https://packages.ubuntu.com/resolute/amd64/binutils).
+Install `bzip2` to extract the release archive.
 
-Make sure the following dependencies are installed:
+Bazelisk runs the [Bazel][bazel] version pinned in [.bazelversion](.bazelversion).
+For other distributions, use the Docker instructions below.
 
-*   Linux 5.9+
-*   [Docker version 17.09.0 or greater][docker]
+Build the release tarball and extract it to
+install `runsc`, the containerd shim, and the `gvisor-bin/` directory that
+`runsc` looks for next to its executable.
 
-### Building
+```sh
+bazelisk build -c opt //debian:gvisor-release-tar-bz2
+sudo tar -C /usr/local/bin -xf bazel-bin/debian/gvisor.tar.bz2
+```
 
-Build a release tarball containing `runsc`, the `containerd-shim-runsc-v1`
-containerd shim, and a few sidecar binaries that `runsc` expects to find in a
-`gvisor-bin/` directory next to itself, then extract it to `/usr/local/bin`:
+To build an individual library or binary, pass its Bazel target directly.
+
+```sh
+bazelisk build //pkg/tcpip:tcpip
+```
+
+### Building with Docker
+
+The Makefile can also run Bazel in the
+[build container](images/default/Dockerfile). With
+[Docker 17.09.0 or later][docker] and `bzip2` installed, run the following
+commands.
 
 ```sh
 make release-tarball DESTINATION=bin/
 sudo tar -C /usr/local/bin -xf bin/gvisor.tar.bz2
 ```
 
-To build specific libraries or binaries, you can specify the target:
-
-```sh
-make build TARGETS="//pkg/tcpip:tcpip"
-```
-
-### Building directly with Bazel (without Docker)
-
-Using Bazel directly isn't recommended due to the extra overhead, but in order
-to get started:
-
--   Look at the [build dockerfile](images/default/Dockerfile) for the canonical
-    list of needed dependencies.
--   Install and use [bazelisk][bazelisk]. Otherwise, make sure your bazel
-    version matches the one listed in the [.bazelversion](.bazelversion) file.
-
-After setting up dependencies, using Bazel is similar to the Makefile:
-
-```sh
-bazel build -c opt //debian:gvisor-release-tar-bz2
-```
+See `make help` for the other Makefile targets.
 
 ### Testing
 
