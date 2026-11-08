@@ -18,6 +18,7 @@ import (
 	"context"
 	"flag"
 	"testing"
+	"time"
 
 	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/tcpip/header"
@@ -28,9 +29,8 @@ func init() {
 	testbench.Initialize(flag.CommandLine)
 }
 
-// TestReduceRecvBuf tests that a packet within window is still dropped
-// if the available buffer space drops below the size of the incoming
-// segment.
+// TestReduceRecvBuf verifies that a reduced receive buffer can drop in-window
+// data before the application drains it.
 func TestReduceRecvBuf(t *testing.T) {
 	dut := testbench.NewDUT(t)
 	listenFd, remotePort := dut.CreateListener(t, unix.SOCK_STREAM, unix.IPPROTO_TCP, 1)
@@ -52,16 +52,40 @@ func TestReduceRecvBuf(t *testing.T) {
 	// Generate a payload of 1 more than the actual buffer size used by the
 	// DUT.
 	sampleData := testbench.GenerateRandomPayload(t, int(bufSz)+1)
-	// Send and receive sample data to the dut.
-	const pktSize = 1400
-	for payload := sampleData; len(payload) != 0; {
-		payloadBytes := pktSize
-		if l := len(payload); l < payloadBytes {
-			payloadBytes = l
-		}
+	// Observe the DUT's ACK for each segment before sending the next. A
+	// duplicate ACK identifies the first gap without draining the socket
+	// while data is still in flight.
+	synAck := conn.SynAck(t)
+	wire := dut.Net.NewIPv4Conn(t, testbench.IPv4{}, testbench.IPv4{})
+	defer wire.Close(t)
+	ack := uint32(*conn.LocalSeqNum(t))
+	want := testbench.Layers{nil, nil, &testbench.TCP{
+		SrcPort: synAck.SrcPort,
+		DstPort: synAck.DstPort,
+		Flags:   testbench.TCPFlags(header.TCPFlagAck),
+	}}
 
-		conn.Send(t, testbench.TCP{Flags: testbench.TCPFlags(header.TCPFlagAck)}, []testbench.Layer{&testbench.Payload{Bytes: payload[:payloadBytes]}}...)
-		payload = payload[payloadBytes:]
+	const pktSize = 1400
+	acknowledged := 0
+	for acknowledged < len(sampleData) {
+		n := min(pktSize, len(sampleData)-acknowledged)
+		conn.Send(t, testbench.TCP{Flags: testbench.TCPFlags(header.TCPFlagAck)}, &testbench.Payload{Bytes: sampleData[acknowledged : acknowledged+n]})
+		frame, err := wire.ExpectFrame(t, want, 3*time.Second)
+		if err != nil {
+			t.Fatalf("waiting for ACK after offering %d bytes: %v", acknowledged+n, err)
+		}
+		next := *frame[2].(*testbench.TCP).AckNum
+		if next == ack {
+			break
+		}
+		if next != ack+uint32(n) {
+			t.Fatalf("DUT acknowledged %d bytes of a %d-byte segment", next-ack, n)
+		}
+		ack = next
+		acknowledged += n
+	}
+	if acknowledged == 0 || acknowledged == len(sampleData) {
+		t.Fatalf("DUT acknowledged %d of %d bytes, want a nonempty prefix", acknowledged, len(sampleData))
 	}
 
 	// First read should read < len(sampleData).
@@ -91,13 +115,11 @@ func TestReduceRecvBuf(t *testing.T) {
 		totalRead += int(ret)
 	}
 
-	if totalRead == len(sampleData) {
-		t.Fatalf("Read total of %d bytes, same as sampleData length %d, expected less data to be received", totalRead, len(sampleData))
+	if totalRead != acknowledged {
+		t.Fatalf("read %d bytes, but DUT acknowledged %d", totalRead, acknowledged)
 	}
 
-	// Next read should return EAGAIN as the last segment should have been
-	// dropped due to it exceeding the receive buffer space available in the
-	// socket.
+	// The accepted prefix has been drained.
 	if ret, got, err := dut.RecvWithErrno(context.Background(), t, acceptFd, int32(len(sampleData)), unix.MSG_DONTWAIT); got != nil || ret != -1 || err != unix.EAGAIN {
 		t.Fatalf("expected no packets but got: %s", got)
 	}
