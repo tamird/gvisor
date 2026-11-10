@@ -71,6 +71,8 @@ cc_binary(
         "-use_header_modules",
         "-use_pthread",
     ],
+    # The stub uses libc's signal and ucontext types for the kernel signal frame.
+    libc_headers = True,
     link_extra_lib = None,
     linkopts = [
         "-nostdlib",
