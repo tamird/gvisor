@@ -190,3 +190,19 @@ go_test(
         "//pkg/sentry/vfs",
     ],
 )
+
+go_test(
+    name = "overlay_waiter_test",
+    size = "small",
+    srcs = ["regular_file_test.go"],
+    deps = [
+        ":overlay",
+        "//pkg/abi/linux",
+        "//pkg/sentry/fsimpl/proc",
+        "//pkg/sentry/fsimpl/testutil",
+        "//pkg/sentry/fsimpl/tmpfs",
+        "//pkg/sentry/kernel/auth",
+        "//pkg/sentry/vfs",
+        "//pkg/waiter",
+    ],
+)
