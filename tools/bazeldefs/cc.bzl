@@ -121,6 +121,7 @@ def freestanding_executable(name, out, libc_headers = False, visibility = None, 
         name = name,
         binary = ":_linked/" + out,
         out = out,
+        testonly = kwargs.get("testonly", False),
         visibility = visibility,
     )
 
