@@ -24,6 +24,7 @@ import (
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
 	"golang.org/x/sys/unix"
+	"gvisor.dev/gvisor/pkg/log"
 	"gvisor.dev/gvisor/pkg/urpc"
 	"gvisor.dev/gvisor/runsc/specutils"
 )
@@ -38,6 +39,7 @@ type openMountRequest struct {
 	args   *OpenMountArgs
 	result *OpenMountResult
 	done   chan error
+	userns *os.File
 }
 
 // goferToHostRPC is an rpc server that allows the gofer process to do RPC
@@ -119,19 +121,18 @@ func createIDMappedUserNS(uidMappings, gidMappings []specs.LinuxIDMapping) (*os.
 	return usernsFD, nil
 }
 
-func openIDMappedMount(req *OpenMountArgs, source *os.File) (*os.File, error) {
-	usernsFD, err := createIDMappedUserNS(req.Mount.UIDMappings, req.Mount.GIDMappings)
-	if err != nil {
-		return nil, err
-	}
-	defer usernsFD.Close()
-
+func openIDMappedMount(req *OpenMountArgs, source, usernsFD *os.File, context string) (*os.File, error) {
+	ns, nsErr := os.Readlink("/proc/thread-self/ns/mnt")
+	var before unix.Statfs_t
+	beforeErr := unix.Fstatfs(int(source.Fd()), &before)
+	log.Warningf("IDMAP-CONTROL context=%s namespace=%s nsErr=%v sourceFD=%d usernsFD=%d source=%q options=%v flags=%#x inherited=%#x statErr=%v", context, ns, nsErr, source.Fd(), usernsFD.Fd(), req.Mount.Source, req.Mount.Options, req.Flags, before.Flags, beforeErr)
 	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC | unix.AT_EMPTY_PATH)
 	if req.Flags&unix.MS_REC != 0 {
 		openTreeFlags |= unix.AT_RECURSIVE
 	}
 
 	fd, err := unix.OpenTree(int(source.Fd()), "", openTreeFlags)
+	log.Warningf("IDMAP-CONTROL context=%s open_tree flags=%#x result=%d err=%v", context, openTreeFlags, fd, err)
 	if err != nil {
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.Mount.Source, err)
 	}
@@ -146,11 +147,32 @@ func openIDMappedMount(req *OpenMountArgs, source *os.File) (*os.File, error) {
 		Userns_fd: uint64(usernsFD.Fd()),
 	}
 
-	if err := unix.MountSetattr(fd, "", setattrFlags, attr); err != nil {
+	err = unix.MountSetattr(fd, "", setattrFlags, attr)
+	log.Warningf("IDMAP-CONTROL context=%s idmap flags=%#x attrs=%+v err=%v", context, setattrFlags, attr, err)
+	if err != nil {
 		unix.Close(fd)
 		return nil, fmt.Errorf("mount_setattr(%q) failed: %w", req.Mount.Source, err)
 	}
 
+	flags := req.Flags | unix.MS_NOSUID
+	for _, f := range []struct{ st, ms int }{
+		{unix.ST_RDONLY, unix.MS_RDONLY}, {unix.ST_NOEXEC, unix.MS_NOEXEC},
+		{unix.ST_NODEV, unix.MS_NODEV}, {unix.ST_NOATIME, unix.MS_NOATIME},
+		{unix.ST_NODIRATIME, unix.MS_NODIRATIME}, {unix.ST_RELATIME, unix.MS_RELATIME},
+	} {
+		if int(before.Flags)&f.st == f.st { flags |= uint32(f.ms) }
+	}
+	if flags&(unix.MS_NOATIME|unix.MS_RELATIME) == 0 { flags |= unix.MS_STRICTATIME }
+	attrSet, attrClr := diagnosticMountAttrs(flags)
+	attrs := &unix.MountAttr{Attr_set: attrSet, Attr_clr: attrClr}
+	optionFlags := uint(unix.AT_EMPTY_PATH)
+	if req.Flags&unix.MS_REC != 0 { optionFlags |= unix.AT_RECURSIVE }
+	err = unix.MountSetattr(fd, "", optionFlags, attrs)
+	log.Warningf("IDMAP-CONTROL context=%s options flags=%#x attrs=%+v err=%v", context, optionFlags, attrs, err)
+	var after unix.Statfs_t
+	afterErr := unix.Fstatfs(int(source.Fd()), &after)
+	log.Warningf("IDMAP-CONTROL context=%s sourceFlagsBefore=%#x after=%#x err=%v", context, before.Flags, after.Flags, afterErr)
+	if err != nil { unix.Close(fd); return nil, fmt.Errorf("diagnostic option attributes: %w", err) }
 	return os.NewFile(uintptr(fd), req.Mount.Source), nil
 }
 
@@ -163,6 +185,11 @@ func (rpc *goferToHostRPC) handleRequest(req *openMountRequest) {
 		return
 	}
 
+	if req.userns != nil {
+		probe, probeErr := openIDMappedMount(req.args, fd, req.userns, "gofer")
+		log.Warningf("IDMAP-CONTROL gofer result=%v", probeErr)
+		if probe != nil { probe.Close() }
+	}
 	req.result.Files = []*os.File{fd}
 }
 
@@ -206,8 +233,16 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 			panic("unreachable")
 		}()
 	}
+	var userns *os.File
+	if specutils.IsIDMappedMount(*reqArg.Mount) {
+		var err error
+		userns, err = createIDMappedUserNS(reqArg.Mount.UIDMappings, reqArg.Mount.GIDMappings)
+		if err != nil { return err }
+		defer userns.Close()
+	}
 	req := openMountRequest{
 		args:   reqArg,
+		userns: userns,
 		result: res,
 		done:   make(chan error),
 	}
@@ -218,7 +253,7 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 	if specutils.IsIDMappedMount(*reqArg.Mount) {
 		source := res.Files[0]
 		defer source.Close()
-		mount, err := openIDMappedMount(reqArg, source)
+		mount, err := openIDMappedMount(reqArg, source, userns, "original")
 		if err != nil {
 			res.Files = nil
 			return err
@@ -226,4 +261,35 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 		res.Files = []*os.File{mount}
 	}
 	return nil
+}
+
+func diagnosticMountAttrs(flags uint32) (attrSet uint64, attrClr uint64) {
+	if flags&unix.MS_RDONLY != 0 {
+		attrSet |= unix.MOUNT_ATTR_RDONLY
+	}
+	if flags&unix.MS_NOSUID != 0 {
+		attrSet |= unix.MOUNT_ATTR_NOSUID
+	}
+	if flags&unix.MS_NODEV != 0 {
+		attrSet |= unix.MOUNT_ATTR_NODEV
+	}
+	if flags&unix.MS_NOEXEC != 0 {
+		attrSet |= unix.MOUNT_ATTR_NOEXEC
+	}
+	if flags&unix.MS_NODIRATIME != 0 {
+		attrSet |= unix.MOUNT_ATTR_NODIRATIME
+	}
+
+	if flags&unix.MS_NOATIME != 0 {
+		attrSet |= unix.MOUNT_ATTR_NOATIME
+		attrClr |= unix.MOUNT_ATTR__ATIME
+	} else if flags&unix.MS_RELATIME != 0 {
+		attrSet |= unix.MOUNT_ATTR_RELATIME
+		attrClr |= unix.MOUNT_ATTR__ATIME
+	} else if flags&unix.MS_STRICTATIME != 0 {
+		attrSet |= unix.MOUNT_ATTR_STRICTATIME
+		attrClr |= unix.MOUNT_ATTR__ATIME
+	}
+
+	return attrSet, attrClr
 }
