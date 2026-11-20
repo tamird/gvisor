@@ -150,6 +150,37 @@ func openIDMappedMount(req *OpenMountArgs, source, usernsFD *os.File, context st
 	attrs := &unix.MountAttr{Attr_set: attrSet, Attr_clr: attrClr}
 	optionFlags := uint(unix.AT_EMPTY_PATH)
 	if req.Flags&unix.MS_REC != 0 { optionFlags |= unix.AT_RECURSIVE }
+	// Diagnostic only: each option transition starts from a fresh clone of
+	// the same pinned source, without an ID mapping.
+	for _, probe := range []struct {
+		name string
+		set uint64
+		clear uint64
+	}{
+		{"noop", 0, 0},
+		{"readonly", unix.MOUNT_ATTR_RDONLY, 0},
+		{"nosuid", unix.MOUNT_ATTR_NOSUID, 0},
+		{"noexec", unix.MOUNT_ATTR_NOEXEC, 0},
+		{"nodiratime", unix.MOUNT_ATTR_NODIRATIME, 0},
+		{"noatime", unix.MOUNT_ATTR_NOATIME, unix.MOUNT_ATTR__ATIME},
+		{"relatime", unix.MOUNT_ATTR_RELATIME, unix.MOUNT_ATTR__ATIME},
+		{"strictatime", unix.MOUNT_ATTR_STRICTATIME, unix.MOUNT_ATTR__ATIME},
+		{"non-atime", attrSet &^ unix.MOUNT_ATTR__ATIME, 0},
+		{"full", attrSet, attrClr},
+	} {
+		probeFD, cloneErr := unix.OpenTree(int(source.Fd()), "", openTreeFlags)
+		if cloneErr != nil {
+			log.Warningf("IDMAP-ATTRIBUTE name=%s cloneErr=%v", probe.name, cloneErr)
+			continue
+		}
+		var initial, final unix.Statfs_t
+		initialErr := unix.Fstatfs(probeFD, &initial)
+		probeAttrs := &unix.MountAttr{Attr_set: probe.set, Attr_clr: probe.clear}
+		optionErr := unix.MountSetattr(probeFD, "", optionFlags, probeAttrs)
+		finalErr := unix.Fstatfs(probeFD, &final)
+		log.Warningf("IDMAP-ATTRIBUTE name=%s sourceFD=%d optionFlags=%#x set=%#x clear=%#x before=%#x initialErr=%v after=%#x finalErr=%v optionErr=%v", probe.name, source.Fd(), optionFlags, probe.set, probe.clear, initial.Flags, initialErr, final.Flags, finalErr, optionErr)
+		unix.Close(probeFD)
+	}
 	err = unix.MountSetattr(fd, "", optionFlags, attrs)
 	log.Warningf("IDMAP-CONTROL context=%s options flags=%#x attrs=%+v err=%v", context, optionFlags, attrs, err)
 	var after unix.Statfs_t
