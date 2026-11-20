@@ -119,19 +119,19 @@ func createIDMappedUserNS(uidMappings, gidMappings []specs.LinuxIDMapping) (*os.
 	return usernsFD, nil
 }
 
-func openIDMappedMount(req *OpenMountArgs) (*os.File, error) {
+func openIDMappedMount(req *OpenMountArgs, source *os.File) (*os.File, error) {
 	usernsFD, err := createIDMappedUserNS(req.Mount.UIDMappings, req.Mount.GIDMappings)
 	if err != nil {
 		return nil, err
 	}
 	defer usernsFD.Close()
 
-	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC)
+	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC | unix.AT_EMPTY_PATH)
 	if req.Flags&unix.MS_REC != 0 {
 		openTreeFlags |= unix.AT_RECURSIVE
 	}
 
-	fd, err := unix.OpenTree(unix.AT_FDCWD, req.Mount.Source, openTreeFlags)
+	fd, err := unix.OpenTree(int(source.Fd()), "", openTreeFlags)
 	if err != nil {
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.Mount.Source, err)
 	}
@@ -157,14 +157,7 @@ func openIDMappedMount(req *OpenMountArgs) (*os.File, error) {
 func (rpc *goferToHostRPC) handleRequest(req *openMountRequest) {
 	defer close(req.done)
 
-	var fd *os.File
-	var err error
-
-	if specutils.IsIDMappedMount(*req.args.Mount) {
-		fd, err = openIDMappedMount(req.args)
-	} else {
-		fd, err = os.OpenFile(req.args.Mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
-	}
+	fd, err := os.OpenFile(req.args.Mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
 	if err != nil {
 		req.done <- err
 		return
@@ -219,6 +212,18 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 		done:   make(chan error),
 	}
 	rpc.openMountRequests <- &req
-	err := <-req.done
-	return err
+	if err := <-req.done; err != nil {
+		return err
+	}
+	if specutils.IsIDMappedMount(*reqArg.Mount) {
+		source := res.Files[0]
+		defer source.Close()
+		mount, err := openIDMappedMount(reqArg, source)
+		if err != nil {
+			res.Files = nil
+			return err
+		}
+		res.Files = []*os.File{mount}
+	}
+	return nil
 }

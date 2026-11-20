@@ -3174,10 +3174,10 @@ func TestIDMappedMountFlags(t *testing.T) {
 				}
 			}
 
-			verifyMountinfo(dir1, []string{"ro", "noexec", "noatime", "nodiratime"})
-			mnt2Want := []string{"rw", "relatime"}
+			verifyMountinfo(dir1, []string{"ro", "nosuid", "noexec", "noatime", "nodiratime"})
+			mnt2Want := []string{"rw", "nosuid", "relatime"}
 			if strings.Contains(name, "-overlay") {
-				mnt2Want = []string{"ro", "relatime"}
+				mnt2Want = []string{"ro", "nosuid", "relatime"}
 			}
 			verifyMountinfo(dir2, mnt2Want)
 		})
