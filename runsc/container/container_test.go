@@ -4069,6 +4069,24 @@ func TestMountPropagation(t *testing.T) {
 	}
 	src := filepath.Join(tmpDir, "src")
 	srcMnt := filepath.Join(src, "mnt")
+	sourceMounted, childMounted := false, false
+	defer func() {
+		if childMounted {
+			if err := unix.Unmount(srcMnt, 0); err != nil {
+				t.Errorf("unmounting test child mount: %v", err)
+				return
+			}
+		}
+		if sourceMounted {
+			if err := unix.Unmount(src, 0); err != nil {
+				t.Errorf("unmounting test shared mount: %v", err)
+				return
+			}
+		}
+		if err := os.RemoveAll(tmpDir); err != nil {
+			t.Errorf("removing test mount directory: %v", err)
+		}
+	}()
 	dir := filepath.Join(tmpDir, "dir")
 	for _, path := range []string{src, srcMnt, dir} {
 		if err := os.MkdirAll(path, 0777); err != nil {
@@ -4086,6 +4104,7 @@ func TestMountPropagation(t *testing.T) {
 	if err := unix.Mount(src, src, "bind", unix.MS_BIND, ""); err != nil {
 		t.Fatalf("mount(%q, %q, MS_BIND): %v", dir, srcMnt, err)
 	}
+	sourceMounted = true
 	if err := unix.Mount("", src, "", unix.MS_SHARED, ""); err != nil {
 		t.Fatalf("mount(%q, MS_SHARED): %v", srcMnt, err)
 	}
@@ -4135,6 +4154,8 @@ func TestMountPropagation(t *testing.T) {
 	if err := unix.Mount(dir, srcMnt, "bind", unix.MS_BIND, ""); err != nil {
 		t.Fatalf("mount(%q, %q, MS_BIND): %v", dir, srcMnt, err)
 	}
+
+	childMounted = true
 
 	// Check that mount didn't propagate to private mount.
 	privFile := filepath.Join(priv, "mnt", "file")

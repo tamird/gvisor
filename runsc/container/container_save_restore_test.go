@@ -1931,11 +1931,12 @@ func TestSplitFSCheckpointRestoreOnlyFS(t *testing.T) {
 			t.Run("StartFreshWithOnlyFS", func(t *testing.T) {
 				// The fresh container runs a different application and is started from
 				// scratch, i.e. no Sentry state is restored.
+				freshConf := *conf
 				specFresh := testutil.NewSpecWithArgs("sleep", "100")
 				addTmpfsMount(specFresh, "test-tmpfs", tmpfsSourceDir, tmpfsMount)
-				bundleDirFresh := setupBundle(t, conf, specFresh)
+				bundleDirFresh := setupBundle(t, &freshConf, specFresh)
 
-				contFresh := startContainer(t, conf, specFresh, bundleDirFresh, func(args *Args) {
+				contFresh := startContainer(t, &freshConf, specFresh, bundleDirFresh, func(args *Args) {
 					args.FSRestoreImagePaths = []string{onlyFSDir}
 				})
 				if err := contFresh.WaitFSRestore(); err != nil {
@@ -1944,7 +1945,7 @@ func TestSplitFSCheckpointRestoreOnlyFS(t *testing.T) {
 
 				// The file written by the checkpointed container must be visible in the
 				// freshly started container.
-				checkGuestFile(t, conf, contFresh, guestFile, "hello")
+				checkGuestFile(t, &freshConf, contFresh, guestFile, "hello")
 			})
 
 			t.Run("RestoreWithIsolatedFS", func(t *testing.T) {
