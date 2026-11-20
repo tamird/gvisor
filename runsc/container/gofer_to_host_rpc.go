@@ -137,23 +137,6 @@ func openIDMappedMount(req *OpenMountArgs, source, usernsFD *os.File, context st
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.Mount.Source, err)
 	}
 
-	setattrFlags := uint(unix.AT_EMPTY_PATH)
-	if slices.Contains(req.Mount.Options, "ridmap") {
-		setattrFlags |= unix.AT_RECURSIVE
-	}
-
-	attr := &unix.MountAttr{
-		Attr_set:  unix.MOUNT_ATTR_IDMAP,
-		Userns_fd: uint64(usernsFD.Fd()),
-	}
-
-	err = unix.MountSetattr(fd, "", setattrFlags, attr)
-	log.Warningf("IDMAP-CONTROL context=%s idmap flags=%#x attrs=%+v err=%v", context, setattrFlags, attr, err)
-	if err != nil {
-		unix.Close(fd)
-		return nil, fmt.Errorf("mount_setattr(%q) failed: %w", req.Mount.Source, err)
-	}
-
 	flags := req.Flags | unix.MS_NOSUID
 	for _, f := range []struct{ st, ms int }{
 		{unix.ST_RDONLY, unix.MS_RDONLY}, {unix.ST_NOEXEC, unix.MS_NOEXEC},
@@ -173,6 +156,28 @@ func openIDMappedMount(req *OpenMountArgs, source, usernsFD *os.File, context st
 	afterErr := unix.Fstatfs(int(source.Fd()), &after)
 	log.Warningf("IDMAP-CONTROL context=%s sourceFlagsBefore=%#x after=%#x err=%v", context, before.Flags, after.Flags, afterErr)
 	if err != nil { unix.Close(fd); return nil, fmt.Errorf("diagnostic option attributes: %w", err) }
+	setattrFlags := uint(unix.AT_EMPTY_PATH)
+	if slices.Contains(req.Mount.Options, "ridmap") {
+		setattrFlags |= unix.AT_RECURSIVE
+	}
+
+	attr := &unix.MountAttr{
+		Attr_set:  unix.MOUNT_ATTR_IDMAP,
+		Userns_fd: uint64(usernsFD.Fd()),
+	}
+
+	err = unix.MountSetattr(fd, "", setattrFlags, attr)
+	log.Warningf("IDMAP-CONTROL context=%s idmap flags=%#x attrs=%+v err=%v", context, setattrFlags, attr, err)
+	if err != nil {
+		unix.Close(fd)
+		return nil, fmt.Errorf("mount_setattr(%q) failed: %w", req.Mount.Source, err)
+	}
+
+	var mapped unix.Statfs_t
+	mappedErr := unix.Fstatfs(fd, &mapped)
+	var finalSource unix.Statfs_t
+	finalErr := unix.Fstatfs(int(source.Fd()), &finalSource)
+	log.Warningf("IDMAP-CONTROL context=%s post-IDMAP cloneFlags=%#x cloneErr=%v sourceFlags=%#x sourceErr=%v", context, mapped.Flags, mappedErr, finalSource.Flags, finalErr)
 	return os.NewFile(uintptr(fd), req.Mount.Source), nil
 }
 
@@ -186,9 +191,11 @@ func (rpc *goferToHostRPC) handleRequest(req *openMountRequest) {
 	}
 
 	if req.userns != nil {
-		probe, probeErr := openIDMappedMount(req.args, fd, req.userns, "gofer")
-		log.Warningf("IDMAP-CONTROL gofer result=%v", probeErr)
-		if probe != nil { probe.Close() }
+		defer fd.Close()
+		mount, err := openIDMappedMount(req.args, fd, req.userns, "gofer-options-first")
+		if err != nil { req.done <- err; return }
+		req.result.Files = []*os.File{mount}
+		return
 	}
 	req.result.Files = []*os.File{fd}
 }
@@ -249,16 +256,6 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 	rpc.openMountRequests <- &req
 	if err := <-req.done; err != nil {
 		return err
-	}
-	if specutils.IsIDMappedMount(*reqArg.Mount) {
-		source := res.Files[0]
-		defer source.Close()
-		mount, err := openIDMappedMount(reqArg, source, userns, "original")
-		if err != nil {
-			res.Files = nil
-			return err
-		}
-		res.Files = []*os.File{mount}
 	}
 	return nil
 }
