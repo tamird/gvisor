@@ -550,6 +550,17 @@ img_pull(
     tag = "8.0",
 )
 
+# AMD64 runtime-test image built from the Node 22.2.0 context.
+img_pull(
+    name = "runtime_nodejs22",
+    digest = "sha256:1f04aa0e519309b06833eb4a09407ad3bebe086221f3c89fe87e1903d5b35c4c",
+    layer_handling = "eager",
+    platforms = ["linux/amd64"],
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/nodejs22.2.0_x86_64",
+    tag = "8636433619e43f3c",
+)
+
 ### Toolchains
 register_toolchains("//:cc_toolchain_k8")
 

@@ -340,9 +340,12 @@ RUNTIME_TESTS_RUNS_PER_TEST ?= 1
 RUNTIME_TESTS_FLAKY_IS_ERROR ?= true
 RUNTIME_TESTS_FLAKY_SHORT_CIRCUIT ?= true
 
+# Bazel image contexts hash the archive, which is absent from the source tree.
+runtime_image_cache_key = $(if $(filter $(1),$(BAZEL_IMAGES)),$$(docker image inspect --format '{{.Id}}' "$(call local_image,$(1)):latest"),$(call tag,$(1)))
+
 %-runtime-tests: load-runtimes_% $(RUNTIME_BIN)
 	@$(call install_runtime,$(RUNTIME),--watchdog-action=panic --platform=systrap)
-	@IMAGE_TAG=$(call tag,runtimes_$*) && \
+	@IMAGE_TAG=$(call runtime_image_cache_key,runtimes_$*) && \
 	$(call test_runtime_cached,$(RUNTIME),--test_timeout=1800 --test_env=RUNTIME_TESTS_FILTER=$(RUNTIME_TESTS_FILTER) --test_env=RUNTIME_TESTS_PER_TEST_TIMEOUT=$(RUNTIME_TESTS_PER_TEST_TIMEOUT) --test_env=RUNTIME_TESTS_RUNS_PER_TEST=$(RUNTIME_TESTS_RUNS_PER_TEST) --test_env=RUNTIME_TESTS_FLAKY_IS_ERROR=$(RUNTIME_TESTS_FLAKY_IS_ERROR) --test_env=RUNTIME_TESTS_FLAKY_SHORT_CIRCUIT=$(RUNTIME_TESTS_FLAKY_SHORT_CIRCUIT) --test_env=IMAGE_TAG=$${IMAGE_TAG} //test/runtimes:$*)
 
 # Moby(dockerd) in gvisor/runc tests.
