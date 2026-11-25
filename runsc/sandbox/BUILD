@@ -87,7 +87,6 @@ go_test(
         "//pkg/sentry/control/controlapi",
         "//pkg/test/testutil",
         "//pkg/unet",
-        "//pkg/urpc",
         "//runsc/boot/sentryapi",
         "//runsc/cgroup",
         "//runsc/config",
