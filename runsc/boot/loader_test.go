@@ -347,8 +347,7 @@ func TestStartRootParksCPUDMALatencyFD(t *testing.T) {
 		l.WaitForStartSignal()
 		run <- l.Run()
 	}()
-	args := sentryapi.StartRootArgs{CID: "foo"}
-	args.Files = []*os.File{os.NewFile(uintptr(fds[0]), "socket")}
+	args := sentryapi.StartRootArgs{CID: "foo", Files: []*os.File{os.NewFile(uintptr(fds[0]), "socket")}}
 	if err := l.ctrl.manager.StartRoot(&args, nil); err != nil {
 		t.Errorf("error calling StartRoot: %v", err)
 	}
@@ -3508,13 +3507,11 @@ func TestRejectedCallClosesFDParkingSocket(t *testing.T) {
 	l.mu.Unlock()
 	for name, call := range map[string]func(socket *os.File) error{
 		"StartRoot": func(socket *os.File) error {
-			var args sentryapi.StartRootArgs
-			args.Files = []*os.File{socket}
+			args := sentryapi.StartRootArgs{Files: []*os.File{socket}}
 			return l.ctrl.manager.StartRoot(&args, nil)
 		},
 		"Restore": func(socket *os.File) error {
-			opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true}
-			opts.Files = []*os.File{socket}
+			opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true, Files: []*os.File{socket}}
 			return l.ctrl.manager.Restore(&opts, nil)
 		},
 	} {
@@ -3556,8 +3553,7 @@ func TestLocalRestoreReadersTakeFilesInOrder(t *testing.T) {
 				return f
 			}
 			next := open("next")
-			opts := sentryapi.RestoreOpts{HavePagesFile: havePagesFile}
-			opts.Files = []*os.File{open("state")}
+			opts := sentryapi.RestoreOpts{HavePagesFile: havePagesFile, Files: []*os.File{open("state")}}
 			if havePagesFile {
 				opts.Files = append(opts.Files, open("metadata"), open("pages"))
 			}
@@ -3603,8 +3599,7 @@ func TestCheckpointGoferRestoreReaderTakesItsFile(t *testing.T) {
 		defer f.Close()
 		files = append(files, f)
 	}
-	opts := sentryapi.RestoreOpts{UseCheckpointGofer: true}
-	opts.Files = files
+	opts := sentryapi.RestoreOpts{UseCheckpointGofer: true, Files: files}
 	if _, _, _, err := getRestoreReaders(&opts, 1 /* cpus */); err == nil {
 		t.Fatalf("getRestoreReaders succeeded with a file that is not a socket")
 	}
@@ -3630,8 +3625,7 @@ func TestRestoreTakesFDParkingSocket(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cannot create state file: %v", err)
 	}
-	opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true}
-	opts.Files = []*os.File{os.NewFile(uintptr(fds[0]), "socket"), state}
+	opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true, Files: []*os.File{os.NewFile(uintptr(fds[0]), "socket"), state}}
 	if err := l.ctrl.manager.Restore(&opts, nil); err == nil {
 		t.Fatalf("restoring from an empty state file succeeded")
 	}

@@ -425,7 +425,7 @@ func passtLinksAndRoutes(conf *config.Config, disableIPv6, isRestore bool, udsFi
 		PauseExternalNetworking: conf.PauseExternalNetworking,
 		AllowConnectedOnSave:    conf.AllowConnectedOnSave,
 		IsRestore:               isRestore,
-		FilePayload:             urpc.FilePayload{Files: []*os.File{udsFile}},
+		Files:                   []*os.File{udsFile},
 	}
 }
 
