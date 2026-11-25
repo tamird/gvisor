@@ -15,6 +15,8 @@
 package vfs
 
 import (
+	"slices"
+
 	"gvisor.dev/gvisor/pkg/abi/linux"
 	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/context"
@@ -100,7 +102,7 @@ func StackLandlockDomain(parent *LandlockDomain, ruleset *LandlockRuleset) (*Lan
 	defer ruleset.mu.Unlock()
 
 	layer := uint8(len(parentHandled))
-	handled := append(parentHandled[:len(parentHandled):len(parentHandled)], ruleset.handledAccessFS)
+	handled := append(slices.Clip(parentHandled), ruleset.handledAccessFS)
 
 	rules := make(map[*LandlockObject][]landlockLayerAccess, len(parentRules)+len(ruleset.rules))
 	for obj, grants := range parentRules {
@@ -112,9 +114,9 @@ func StackLandlockDomain(parent *LandlockDomain, ruleset *LandlockRuleset) (*Lan
 		if !ok {
 			obj.IncRef()
 		}
-		// The three-index slice makes append copy grants, so the parent's
+		// Clipping the capacity makes append copy grants, so the parent's
 		// slice is never modified.
-		rules[obj] = append(grants[:len(grants):len(grants)], landlockLayerAccess{
+		rules[obj] = append(slices.Clip(grants), landlockLayerAccess{
 			layer:    layer,
 			accessFS: access,
 		})
