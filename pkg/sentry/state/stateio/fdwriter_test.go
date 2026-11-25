@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"reflect"
+	"slices"
 	"testing"
 
 	"golang.org/x/sys/unix"
@@ -209,10 +209,13 @@ func TestFDWriterFileSizeLimit(t *testing.T) {
 	if err1 != nil || err2 != nil {
 		t.Fatalf("got errors %v, %v", err1, err2)
 	}
-	if want := []Completion{{ID: 0, N: uint64(pageSize)}}; !reflect.DeepEqual(cs1, want) {
+	equalCompletion := func(got, want Completion) bool {
+		return got.ID == want.ID && got.N == want.N && errors.Is(got.Err, want.Err)
+	}
+	if want := []Completion{{ID: 0, N: uint64(pageSize)}}; !slices.EqualFunc(cs1, want, equalCompletion) {
 		t.Errorf("first Wait returned %+v, want %+v", cs1, want)
 	}
-	if want := []Completion{{ID: 1, N: uint64(pageSize), Err: unix.EFBIG}}; !reflect.DeepEqual(cs2, want) {
+	if want := []Completion{{ID: 1, N: uint64(pageSize), Err: unix.EFBIG}}; !slices.EqualFunc(cs2, want, equalCompletion) {
 		t.Errorf("second Wait returned %+v, want %+v", cs2, want)
 	}
 }
