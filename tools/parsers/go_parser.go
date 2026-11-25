@@ -31,8 +31,7 @@ import (
 // for BigQuery.
 func ParseOutput(output string, name string, official bool) (*bigquery.Suite, error) {
 	suite := bigquery.NewSuite(name, official)
-	lines := strings.Split(output, "\n")
-	for _, line := range lines {
+	for line := range strings.SplitSeq(output, "\n") {
 		bm, err := parseLine(line)
 		if err != nil {
 			return nil, fmt.Errorf("failed to parse line '%s': %v", line, err)
