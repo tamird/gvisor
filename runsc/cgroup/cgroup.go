@@ -120,6 +120,9 @@ func parseCgroupRoot(r io.Reader) cgroupRootInfo {
 			return info
 		}
 	}
+	if err := scanner.Err(); err != nil {
+		log.Warningf("Failed to read cgroup mount information: %v", err)
+	}
 	return defaultCgroupRoot
 }
 
