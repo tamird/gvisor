@@ -49,7 +49,7 @@ var (
 // be macro names, which carry their own checkconst annotations. A literal
 // number would silently change the defined value.
 func checkDefinePrefix(prefix string) error {
-	for _, term := range strings.Split(prefix, "+") {
+	for term := range strings.SplitSeq(prefix, "+") {
 		term = strings.TrimSpace(term)
 		if term != "" && term[0] >= '0' && term[0] <= '9' {
 			return fmt.Errorf("literal %q added to the checked value; only macro names may be added", term)
