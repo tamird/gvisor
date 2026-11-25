@@ -1406,7 +1406,7 @@ func TestTarSanitizeUSTARName(t *testing.T) {
 		if strings.HasPrefix(got, "/") || strings.HasSuffix(got, "/") {
 			t.Errorf("sanitizeUSTARName(%q) = %q has leading or trailing slash", tc.in, got)
 		}
-		for _, comp := range strings.Split(got, "/") {
+		for comp := range strings.SplitSeq(got, "/") {
 			if comp == ".." {
 				t.Errorf("sanitizeUSTARName(%q) = %q contains .. component", tc.in, got)
 			}

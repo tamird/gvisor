@@ -163,7 +163,7 @@ func resolvePasstBinary(conf *config.Config, euid int, hasSysAdmin func() bool, 
 // from "passt --version" output (for example "2024_07_26.57a21d2",
 // "0.0~git20240726.57a21d2-1", or "2024.07.26").
 func parsePasstRelease(out []byte) (version, date string) {
-	for _, line := range strings.Split(string(out), "\n") {
+	for line := range strings.SplitSeq(string(out), "\n") {
 		if fields := strings.Fields(line); len(fields) >= 2 && fields[0] == "passt" {
 			version = fields[1]
 			break

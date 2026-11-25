@@ -1384,7 +1384,7 @@ func passedHostFD(t *testing.T, c *Container, guestFD int) string {
 		t.Fatalf("reading the sandbox command line failed: %v", err)
 	}
 	suffix := fmt.Sprintf(":%d", guestFD)
-	for _, arg := range strings.Split(string(cmdline), "\x00") {
+	for arg := range strings.SplitSeq(string(cmdline), "\x00") {
 		if v, ok := strings.CutPrefix(arg, "--pass-fd="); ok && strings.HasSuffix(v, suffix) {
 			return strings.TrimSuffix(v, suffix)
 		}

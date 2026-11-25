@@ -141,7 +141,7 @@ func TestIdleWaitersNotStuck(t *testing.T) {
 // parked reports whether stacks has a goroutine that is parked with fn on its
 // stack.
 func parked(stacks, fn string) bool {
-	for _, g := range strings.Split(stacks, "\n\n") {
+	for g := range strings.SplitSeq(stacks, "\n\n") {
 		hdr, _, _ := strings.Cut(g, "\n")
 		if strings.Contains(g, fn) && !strings.Contains(hdr, "[running") && !strings.Contains(hdr, "[runnable") {
 			return true
