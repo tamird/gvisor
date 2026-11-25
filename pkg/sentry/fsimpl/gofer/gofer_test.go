@@ -791,8 +791,7 @@ func TestValidateRestoredFileType(t *testing.T) {
 				}
 				return
 			}
-			var corruption vfs.ErrCorruption
-			if !errors.As(err, &corruption) {
+			if _, ok := errors.AsType[vfs.ErrCorruption](err); !ok {
 				t.Errorf("validateRestoredFileType(%#o, %d, %d) = %v, want vfs.ErrCorruption", test.restoredMode, test.restoredRdev[0], test.restoredRdev[1], err)
 			}
 		})
