@@ -178,9 +178,7 @@ func TestSegmentQueueConcurrentEnqueueAtLimit(t *testing.T) {
 		accepted int
 	)
 	for range callers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			s := newTestSegment(1024)
 			defer s.DecRef()
 			if ep.segmentQueue.enqueue(s) {
@@ -188,7 +186,7 @@ func TestSegmentQueueConcurrentEnqueueAtLimit(t *testing.T) {
 				accepted++
 				mu.Unlock()
 			}
-		}()
+		})
 	}
 	wg.Wait()
 
