@@ -124,8 +124,8 @@ type multicastMembership struct {
 
 // +checklocks:e.mu
 func (e *Endpoint) findLastMembershipByMulticastAddrLocked(multicastAddr netip.Addr) int {
-	for i := len(e.multicastMemberships) - 1; i >= 0; i-- {
-		if e.multicastMemberships[i].multicastAddr == multicastAddr {
+	for i, membership := range slices.Backward(e.multicastMemberships) {
+		if membership.multicastAddr == multicastAddr {
 			return i
 		}
 	}
