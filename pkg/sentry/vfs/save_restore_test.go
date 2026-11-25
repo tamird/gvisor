@@ -72,8 +72,8 @@ type restoreStackedTestFS struct {
 
 func newRestoreStackedTestFS(vfsObj *VirtualFilesystem, name string, depth int, order *[]string) *restoreStackedTestFS {
 	fs := &restoreStackedTestFS{
-		restoreBaseTestFS: restoreBaseTestFS{name: name, order: order},
-		depth:             depth,
+		name: name, order: order,
+		depth: depth,
 	}
 	fs.vfsfs.Init(vfsObj, restoreTestFSType{name: name}, fs)
 	return fs
