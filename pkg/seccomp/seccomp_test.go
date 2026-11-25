@@ -1111,7 +1111,7 @@ func TestRandom(t *testing.T) {
 		t.Fatalf("bpf.Compile got error: %v", err)
 	}
 	buf := make([]byte, (&linux.SeccompData{}).SizeBytes())
-	for i := uint32(0); i < 200; i++ {
+	for i := range uint32(200) {
 		data := linux.SeccompData{Nr: int32(i), Arch: LINUX_AUDIT_ARCH}
 		got, err := bpf.Exec[bpf.NativeEndian](p, DataAsBPFInput(&data, buf))
 		if err != nil {
@@ -1151,7 +1151,7 @@ func TestSumAtMost(t *testing.T) {
 		// interesting holds values at the bound and at the carries.
 		var interesting []uint64
 		for _, base := range []uint64{0, 1 << 32, max, max >> 1, max - max>>1, 1 << 63, math.MaxUint64} {
-			for delta := uint64(0); delta < 3; delta++ {
+			for delta := range uint64(3) {
 				interesting = append(interesting, base+delta, base-delta, base+delta<<32, base-delta<<32)
 			}
 		}
