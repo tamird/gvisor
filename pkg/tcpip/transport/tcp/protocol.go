@@ -603,16 +603,14 @@ func (p *protocol) Restore() {
 	}
 	// Restore returns before the probes are sent, so that they do not add
 	// to the restore time.
-	p.restoreProbesWG.Add(1)
-	go func() {
-		defer p.restoreProbesWG.Done()
+	p.restoreProbesWG.Go(func() {
 		for _, e := range eps {
 			if p.restoreProbesStop.Load() {
 				return
 			}
 			e.sendRestoreProbe()
 		}
-	}()
+	})
 }
 
 // Parse implements stack.TransportProtocol.Parse.
