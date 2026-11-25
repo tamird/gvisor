@@ -340,7 +340,9 @@ func passtCommand(ctx context.Context, passtBinary string, args ...string) *exec
 	// .avx2 build via /proc/self/exe, not argv[0].
 	cmd.Args[0] = "passt"
 	cmd.Dir = "/"
-	cmd.Env = append([]string{}, passtTestEnv...)
+	// A non-nil empty environment keeps passt from inheriting runsc's environment.
+	cmd.Env = make([]string, len(passtTestEnv))
+	copy(cmd.Env, passtTestEnv)
 	cmd.SysProcAttr = &unix.SysProcAttr{
 		Setsid: true,
 	}
