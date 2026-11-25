@@ -891,7 +891,7 @@ func TestOwnerMatcherHooks(t *testing.T) {
 		&OwnerMatcher{uid: uid, matchUID: true},
 		&OwnerMatcherV1{uid: uid, match: linux.XT_OWNER_UID},
 	} {
-		for hook := stack.Hook(0); hook < stack.NumHooks; hook++ {
+		for hook := range stack.NumHooks {
 			supported := hook == stack.Output || hook == stack.Postrouting
 			if got, hotdrop := matcher.Match(hook, pkt, "", ""); got != supported || hotdrop == supported {
 				t.Errorf("%T.Match(%v) = (%t, hotdrop %t), want (%t, hotdrop %t)", matcher, hook, got, hotdrop, supported, !supported)
