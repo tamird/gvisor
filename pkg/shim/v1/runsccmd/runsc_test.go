@@ -320,7 +320,6 @@ printf '{"exitStatus":%d}'
 // tidMonitor is a ProcessMonitor that records the thread ID that starts each
 // command.
 type tidMonitor struct {
-	mu sync.Mutex
 	// pdeathsigTIDs holds the thread IDs that started commands with a
 	// parent-death signal, and otherTIDs those that started other commands.
 	//
@@ -330,6 +329,7 @@ type tidMonitor struct {
 	otherTIDs []int
 	// waits counts the started commands that Wait has not returned for.
 	waits sync.WaitGroup
+	mu    sync.Mutex
 }
 
 // Start implements ProcessMonitor.Start.
@@ -523,8 +523,8 @@ func TestPdeathsigStartGoroutinesExit(t *testing.T) {
 		return low
 	}
 	for _, tc := range []struct {
-		name string
 		next ProcessMonitor
+		name string
 	}{
 		// runc.Monitor reaps the command in its own goroutine.
 		{name: "runc.Monitor", next: runc.Monitor},

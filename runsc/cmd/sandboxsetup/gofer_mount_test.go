@@ -233,10 +233,10 @@ func TestLockedMountFlags(t *testing.T) {
 	const atimeMask = unix.MS_NOATIME | unix.MS_RELATIME | unix.MS_STRICTATIME
 	for _, tc := range []struct {
 		name        string
-		flags       uint32
 		statfsFlags int64
-		want        uint32
 		wantAttr    uint64
+		flags       uint32
+		want        uint32
 	}{
 		{
 			name:     "strictatime mount kept",

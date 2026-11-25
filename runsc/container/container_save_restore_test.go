@@ -818,11 +818,11 @@ func TestCheckpointRestoreHostFS(t *testing.T) {
 	}
 
 	for _, tc := range []struct {
+		afterRestore   func(t *testing.T, conf *config.Config, cont *Container)
 		name           string
 		saveOverlay    string
 		restoreOverlay string
 		wantHostFS     string
-		afterRestore   func(t *testing.T, conf *config.Config, cont *Container)
 	}{
 		{
 			name:           "narrowed_preserved",
@@ -2589,10 +2589,10 @@ func testMultiBundleSplitFSCheckpointRestore(t *testing.T, noRootContainer bool)
 	durDir := copyCheckpointFiles(t, checkpointDir, "isolated-fs", append(prefixedFSCheckpointFiles(fsPrefix), sentryCheckpointFiles...))
 
 	for _, rtc := range []struct {
+		mutateArgs    func(*Args)
 		name          string
 		restoreDir    string
 		fsRestorePath []string
-		mutateArgs    func(*Args)
 	}{
 		{
 			name:       "AutoDiscoverBothBundles",
@@ -2637,9 +2637,9 @@ func testMultiBundleSplitFSCheckpointRestore(t *testing.T, noRootContainer bool)
 // filesystem checkpoint test.
 type splitFSTestEnv struct {
 	conf            *config.Config
-	noRootContainer bool
 	mountSource     string
 	mountDest       string
+	noRootContainer bool
 }
 
 func (e *splitFSTestEnv) newSpecs(sbID string, args ...string) (sbSpec, appSpec *specs.Spec) {
@@ -3040,9 +3040,9 @@ func TestCheckpointRestoreAdjustedTSC(t *testing.T) {
 }
 
 type workloadHopSpec struct {
+	compression      statefile.CompressionLevel
 	saveEngine       config.StateEnginePolicy
 	restoreEngine    config.StateEnginePolicy
-	compression      statefile.CompressionLevel
 	inspectStatefile bool
 }
 
