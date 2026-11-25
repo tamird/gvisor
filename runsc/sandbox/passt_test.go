@@ -251,7 +251,7 @@ func runFakePasstVersion() {
 		fmt.Fprintln(os.Stderr, "fake passt: warning")
 		// Write directly to FD 1 (matching C stdio) so Go's netpoller does not
 		// retry EAGAIN on an O_NONBLOCK PTY when testing long output.
-		_, _ = unix.Write(1, []byte(fmt.Sprintf("passt %s\nCopyright Red Hat\n", version)))
+		_, _ = unix.Write(1, fmt.Appendf(nil, "passt %s\nCopyright Red Hat\n", version))
 	}
 	os.Exit(0)
 }
