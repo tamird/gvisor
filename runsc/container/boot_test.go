@@ -726,8 +726,8 @@ func TestSnapshotBootFlags(t *testing.T) {
 	// Guard against typos or renamed Config flags in excludedSnapshotFlags.
 	configTags := make(map[string]bool)
 	st := reflect.TypeFor[config.Config]()
-	for i := range st.NumField() {
-		if name, ok := st.Field(i).Tag.Lookup("flag"); ok {
+	for field := range st.Fields() {
+		if name, ok := field.Tag.Lookup("flag"); ok {
 			configTags[name] = true
 		}
 	}
