@@ -358,13 +358,6 @@ func newICMPEchoPacket(t *testing.T, srcAddr, dstAddr netip.Addr, ttl uint8, opt
 	return pkt, hdr.View()[:expectedICMPPayloadLength()]
 }
 
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
-}
-
 func checkFragements(t *testing.T, ep *channel.Endpoint, expectedFragments []fragmentInfo, requestPkt *stack.PacketBuffer) {
 	t.Helper()
 	var fragmentedPackets []*stack.PacketBuffer
