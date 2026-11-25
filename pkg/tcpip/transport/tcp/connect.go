@@ -918,10 +918,7 @@ func sendTCPBatch(r *stack.Route, tf tcpFields, pkt *stack.PacketBuffer, gso sta
 		hdrSize += header.IPv6ExperimentHdrLength
 	}
 	for i := 0; i < n; i++ {
-		packetSize := mss
-		if packetSize > size {
-			packetSize = size
-		}
+		packetSize := min(mss, size)
 		size -= packetSize
 
 		pkt := pkt
