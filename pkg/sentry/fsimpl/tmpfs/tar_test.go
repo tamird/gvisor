@@ -873,7 +873,7 @@ func TestTarRestorePAX10SparseEntry(t *testing.T) {
 		formatPAX("GNU.sparse.minor", "0") +
 		formatPAX("GNU.sparse.name", "./paxsparse") +
 		formatPAX("GNU.sparse.realsize", strconv.FormatInt(realSize, 10))
-	smap := pad512([]byte(fmt.Sprintf("2\n%d\n%d\n%d\n0\n", dataOff, len(data), realSize)))
+	smap := pad512(fmt.Appendf(nil, "2\n%d\n%d\n%d\n0\n", dataOff, len(data), realSize))
 	payload := append(smap, data...)
 	archive.Write(ustarHdr("./PaxHeaders.0/paxsparse", int64(len(pax)), tar.TypeXHeader, 0))
 	archive.Write(pad512([]byte(pax)))
