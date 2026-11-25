@@ -16,6 +16,7 @@ package overlay
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
@@ -2423,12 +2424,7 @@ func (fs *filesystem) LandlockFileDeletedOnSave(vd *vfs.Dentry) bool {
 	if layerFileDeletedOnSave(upperVD) {
 		return true
 	}
-	for _, lowerVD := range d.lowerVDs {
-		if layerFileDeletedOnSave(lowerVD) {
-			return true
-		}
-	}
-	return false
+	return slices.ContainsFunc(d.lowerVDs, layerFileDeletedOnSave)
 }
 
 // LandlockStackDepth implements
