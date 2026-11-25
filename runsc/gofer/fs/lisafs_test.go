@@ -94,11 +94,11 @@ func TestMountRejectDirOrSymlinkRoot(t *testing.T) {
 	}
 
 	for _, tc := range []struct {
+		wantErr error
 		name    string
 		path    string
 		reject  bool
 		donate  bool
-		wantErr error
 	}{
 		{name: "reject dir", path: dir, reject: true, donate: true, wantErr: unix.EPERM},
 		{name: "reject symlink", path: link, reject: true, donate: true, wantErr: unix.EPERM},

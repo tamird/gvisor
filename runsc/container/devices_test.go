@@ -62,8 +62,8 @@ func TestSandboxDeviceRules(t *testing.T) {
 	zero := specs.LinuxDevice{Path: "/dev/zero", Type: "c", Major: 1, Minor: 5}
 	for _, tc := range []struct {
 		name    string
-		policy  config.CharacterDevicePolicy
 		devices []specs.LinuxDevice
+		policy  config.CharacterDevicePolicy
 		// wantZero is true if the rules must allow the host /dev/zero.
 		wantZero bool
 	}{
@@ -101,7 +101,10 @@ func TestSpecDeviceFilter(t *testing.T) {
 	}
 	nvidiactl := char("/dev/nvidiactl")
 	for _, tc := range []struct {
-		name   string
+		dev  specs.LinuxDevice
+		name string
+		// listed are the other devices in the spec, which may enable a proxy.
+		listed []specs.LinuxDevice
 		policy config.CharacterDevicePolicy
 		rdma   bool
 		// hooks is true if the spec has a CreateContainer hook.
@@ -109,10 +112,7 @@ func TestSpecDeviceFilter(t *testing.T) {
 		// otherHooks is true if the spec has hooks other than
 		// CreateContainer hooks.
 		otherHooks bool
-		// listed are the other devices in the spec, which may enable a proxy.
-		listed []specs.LinuxDevice
-		dev    specs.LinuxDevice
-		want   bool
+		want       bool
 	}{
 		{name: "EmulatedOnly", dev: char("/dev/kvm")},
 		{name: "PreferEmulated", policy: config.CharDevPreferEmulated, dev: char("/dev/kvm"), want: true},
@@ -185,12 +185,12 @@ func TestSandboxDeviceRulesHostDevices(t *testing.T) {
 	}
 	passthrough := config.CharDevPassthrough
 	for _, tc := range []struct {
+		conf *config.Config
+		spec *specs.Spec
+		// want maps device paths to their access in the rules.
+		want       map[string]string
 		name       string
 		capEnabled bool
-		conf       *config.Config
-		spec       *specs.Spec
-		// want maps device paths to their access in the rules.
-		want map[string]string
 	}{
 		{
 			name: "default",

@@ -152,13 +152,13 @@ func TestStubFilterPrecompiled(t *testing.T) {
 	prev := map[string][]bpf.Instruction{}
 	for _, l := range layouts {
 		for _, test := range []struct {
-			name string
 			vars precompiledseccomp.Values
 			fn   func(precompiledseccomp.Values) *seccomp.Program
+			name string
 		}{
-			{progStub, stubfilter.StubProcessVars(l), stubfilter.StubProcess},
-			{progSysmsg, stubfilter.SysmsgThreadVars(l.Start, l.SysmsgStart), stubfilter.SysmsgThread},
-			{progSyscall, nil, stubfilter.SyscallThread},
+			{name: progStub, vars: stubfilter.StubProcessVars(l), fn: stubfilter.StubProcess},
+			{name: progSysmsg, vars: stubfilter.SysmsgThreadVars(l.Start, l.SysmsgStart), fn: stubfilter.SysmsgThread},
+			{name: progSyscall, fn: stubfilter.SyscallThread},
 		} {
 			want, _, err := test.fn(test.vars).Build()
 			if err != nil {
@@ -184,8 +184,8 @@ func TestStubFilterPrecompiled(t *testing.T) {
 func TestStubProcessVarsLayoutChecks(t *testing.T) {
 	good := testLayout(testMaxUserAddr, testStubStart)
 	for _, test := range []struct {
-		name   string
 		modify func(*stubfilter.StubLayout)
+		name   string
 		panics bool
 	}{
 		{"good", func(*stubfilter.StubLayout) {}, false},
@@ -347,10 +347,10 @@ const (
 // stubSyscall is a system call that the stub makes.
 type stubSyscall struct {
 	name   string
+	stacks [][]string
 	code   stubCodeRegion
 	nr     uintptr
 	args   [6]uint64
-	stacks [][]string
 	want   uint32
 }
 
@@ -373,47 +373,47 @@ func stubSyscalls() []stubSyscall {
 	sysmsgStacks := [][]string{stackFutexSysmsg, stackSysmsg}
 	return append([]stubSyscall{
 		// Stub process bootstrap.
-		{"prctl_pdeathsig", initCode, unix.SYS_PRCTL, [6]uint64{unix.PR_SET_PDEATHSIG, uint64(unix.SIGKILL), 3, 4, 5, 6}, initStacks, allow},
-		{"getppid", initCode, unix.SYS_GETPPID, [6]uint64{1, 2, 3, 4, 5, 6}, [][]string{stackSource}, allow},
-		{"getpid", initCode, unix.SYS_GETPID, [6]uint64{1, 2, 3, 4, 5, 6}, [][]string{stackSource}, allow},
-		{"kill_self", initCode, unix.SYS_KILL, [6]uint64{1234, testSigstop, 3, 4, 5, 6}, [][]string{stackSource}, allow},
-		{"kill_pid_one", initCode, unix.SYS_KILL, [6]uint64{1, testSigstop}, [][]string{stackSource}, allow},
-		{"exit", initCode, unix.SYS_EXIT, [6]uint64{1}, [][]string{stackSource}, allow},
-		{"munmap_above_stub", anyCode, unix.SYS_MUNMAP, [6]uint64{testROMapEnd, uint64(maximumUserAddress) - testROMapEnd}, [][]string{stackSource}, allow},
-		{"seccomp_syscall_rules", initCode, seccomp.SYS_SECCOMP, [6]uint64{linux.SECCOMP_SET_MODE_FILTER, linux.SECCOMP_FILTER_FLAG_NEW_LISTENER, testSyscallRules}, [][]string{stackSource}, allow},
-		{"clone_stub", initCode, unix.SYS_CLONE, [6]uint64{testCloneStub}, [][]string{stackSource}, allow},
+		{"prctl_pdeathsig", initStacks, initCode, unix.SYS_PRCTL, [6]uint64{unix.PR_SET_PDEATHSIG, uint64(unix.SIGKILL), 3, 4, 5, 6}, allow},
+		{"getppid", [][]string{stackSource}, initCode, unix.SYS_GETPPID, [6]uint64{1, 2, 3, 4, 5, 6}, allow},
+		{"getpid", [][]string{stackSource}, initCode, unix.SYS_GETPID, [6]uint64{1, 2, 3, 4, 5, 6}, allow},
+		{"kill_self", [][]string{stackSource}, initCode, unix.SYS_KILL, [6]uint64{1234, testSigstop, 3, 4, 5, 6}, allow},
+		{"kill_pid_one", [][]string{stackSource}, initCode, unix.SYS_KILL, [6]uint64{1, testSigstop}, allow},
+		{"exit", [][]string{stackSource}, initCode, unix.SYS_EXIT, [6]uint64{1}, allow},
+		{"munmap_above_stub", [][]string{stackSource}, anyCode, unix.SYS_MUNMAP, [6]uint64{testROMapEnd, uint64(maximumUserAddress) - testROMapEnd}, allow},
+		{"seccomp_syscall_rules", [][]string{stackSource}, initCode, seccomp.SYS_SECCOMP, [6]uint64{linux.SECCOMP_SET_MODE_FILTER, linux.SECCOMP_FILTER_FLAG_NEW_LISTENER, testSyscallRules}, allow},
+		{"clone_stub", [][]string{stackSource}, initCode, unix.SYS_CLONE, [6]uint64{testCloneStub}, allow},
 
 		// Syscall loops
-		{"futex_wait_syscall_loop", sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testStubData, linux.FUTEX_WAIT, 3}, [][]string{stackSource}, allow},
-		{"futex_wait_syscall_loop_ro_end", sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testROMapEnd, linux.FUTEX_WAIT, 3}, [][]string{stackSource}, allow},
-		{"futex_wake_syscall_loop", sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testStubData, linux.FUTEX_WAKE, 1}, [][]string{stackSource}, allow},
-		{"exit_group_seccomp_loop", initCode, unix.SYS_EXIT_GROUP, [6]uint64{}, [][]string{stackSyscall}, notify},
+		{"futex_wait_syscall_loop", [][]string{stackSource}, sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testStubData, linux.FUTEX_WAIT, 3}, allow},
+		{"futex_wait_syscall_loop_ro_end", [][]string{stackSource}, sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testROMapEnd, linux.FUTEX_WAIT, 3}, allow},
+		{"futex_wake_syscall_loop", [][]string{stackSource}, sharedCodeFromInit, unix.SYS_FUTEX, [6]uint64{testStubData, linux.FUTEX_WAKE, 1}, allow},
+		{"exit_group_seccomp_loop", [][]string{stackSyscall}, initCode, unix.SYS_EXIT_GROUP, [6]uint64{}, notify},
 
 		// Later seccomp_loop iterations call exit_group with non-zero
 		// argument registers.
-		{"exit_group_seccomp_loop_args", initCode, unix.SYS_EXIT_GROUP, [6]uint64{testStubData, linux.FUTEX_WAKE, 1}, [][]string{stackSyscall}, notify},
+		{"exit_group_seccomp_loop_args", [][]string{stackSyscall}, initCode, unix.SYS_EXIT_GROUP, [6]uint64{testStubData, linux.FUTEX_WAKE, 1}, notify},
 
 		// Sentry syscalls
-		{"mmap_guest", initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRX, testSharedMapFlags, 5}, initStacks, allow},
-		{"mmap_guest_rwx", initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRWX, testSharedMapFlags, 5}, initStacks, allow},
-		{"mmap_guest_populate", initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRW, testSharedMapFlags | unix.MAP_POPULATE, 5}, initStacks, allow},
-		{"mmap_guest_top", initCode, unix.SYS_MMAP, [6]uint64{testMaxUserAddr - 0x1000, 0x1000, testRW, testSharedMapFlags, 5}, initStacks, allow},
-		{"munmap_guest", anyCode, unix.SYS_MUNMAP, [6]uint64{0, testStubStart}, initStacks, allow},
-		{"mmap_stub_shared_r", initCode, unix.SYS_MMAP, [6]uint64{testStubData, 0x1000, unix.PROT_READ, testSharedMapFlags, 5}, initStacks, allow},
-		{"mmap_stub_shared_rw", initCode, unix.SYS_MMAP, [6]uint64{testROMapEnd, 0x1000, testRW, testSharedMapFlags, 5}, initStacks, allow},
-		{"mmap_stub_shared_high", initCode, unix.SYS_MMAP, [6]uint64{testStubData + test4GiB, 0x1000, testRW, testSharedMapFlags, 5}, initStacks, allow},
-		{"mmap_stub_anon", initCode, unix.SYS_MMAP, [6]uint64{testStubData, 0x1000, testRW, testPrivateMapFlags}, initStacks, allow},
-		{"clone_sysmsg", initCode, unix.SYS_CLONE, [6]uint64{testCloneSysmsg}, initStacks, allow},
-		{"prctl_sud", initCode, unix.SYS_PRCTL, [6]uint64{unix.PR_SET_SYSCALL_USER_DISPATCH, unix.PR_SYS_DISPATCH_ON, testStubStart, testROMapEnd - testStubStart}, initStacks, allow},
-		{"sigaltstack", initCode, unix.SYS_SIGALTSTACK, [6]uint64{testStubData}, initStacks, allow},
-		{"sigaltstack_ro_end", initCode, unix.SYS_SIGALTSTACK, [6]uint64{testROMapEnd}, initStacks, allow},
-		{"sigaltstack_high", initCode, unix.SYS_SIGALTSTACK, [6]uint64{testStubData + test4GiB}, initStacks, allow},
-		{"seccomp_sysmsg_rules", initCode, seccomp.SYS_SECCOMP, [6]uint64{linux.SECCOMP_SET_MODE_FILTER, 0, testSysmsgRules}, initStacks, allow},
+		{"mmap_guest", initStacks, initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRX, testSharedMapFlags, 5}, allow},
+		{"mmap_guest_rwx", initStacks, initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRWX, testSharedMapFlags, 5}, allow},
+		{"mmap_guest_populate", initStacks, initCode, unix.SYS_MMAP, [6]uint64{0x400000, 0x1000, testRW, testSharedMapFlags | unix.MAP_POPULATE, 5}, allow},
+		{"mmap_guest_top", initStacks, initCode, unix.SYS_MMAP, [6]uint64{testMaxUserAddr - 0x1000, 0x1000, testRW, testSharedMapFlags, 5}, allow},
+		{"munmap_guest", initStacks, anyCode, unix.SYS_MUNMAP, [6]uint64{0, testStubStart}, allow},
+		{"mmap_stub_shared_r", initStacks, initCode, unix.SYS_MMAP, [6]uint64{testStubData, 0x1000, unix.PROT_READ, testSharedMapFlags, 5}, allow},
+		{"mmap_stub_shared_rw", initStacks, initCode, unix.SYS_MMAP, [6]uint64{testROMapEnd, 0x1000, testRW, testSharedMapFlags, 5}, allow},
+		{"mmap_stub_shared_high", initStacks, initCode, unix.SYS_MMAP, [6]uint64{testStubData + test4GiB, 0x1000, testRW, testSharedMapFlags, 5}, allow},
+		{"mmap_stub_anon", initStacks, initCode, unix.SYS_MMAP, [6]uint64{testStubData, 0x1000, testRW, testPrivateMapFlags}, allow},
+		{"clone_sysmsg", initStacks, initCode, unix.SYS_CLONE, [6]uint64{testCloneSysmsg}, allow},
+		{"prctl_sud", initStacks, initCode, unix.SYS_PRCTL, [6]uint64{unix.PR_SET_SYSCALL_USER_DISPATCH, unix.PR_SYS_DISPATCH_ON, testStubStart, testROMapEnd - testStubStart}, allow},
+		{"sigaltstack", initStacks, initCode, unix.SYS_SIGALTSTACK, [6]uint64{testStubData}, allow},
+		{"sigaltstack_ro_end", initStacks, initCode, unix.SYS_SIGALTSTACK, [6]uint64{testROMapEnd}, allow},
+		{"sigaltstack_high", initStacks, initCode, unix.SYS_SIGALTSTACK, [6]uint64{testStubData + test4GiB}, allow},
+		{"seccomp_sysmsg_rules", initStacks, initCode, seccomp.SYS_SECCOMP, [6]uint64{linux.SECCOMP_SET_MODE_FILTER, 0, testSysmsgRules}, allow},
 
 		// Sysmsg
-		{"futex_wait_sysmsg", sharedCodeFromSysmsg, unix.SYS_FUTEX, [6]uint64{testContextData, linux.FUTEX_WAIT, 0}, sysmsgStacks, allow},
-		{"futex_wake_sysmsg", sharedCodeFromSysmsg, unix.SYS_FUTEX, [6]uint64{testContextQueue, linux.FUTEX_WAKE, 1}, sysmsgStacks, allow},
-		{"rt_sigreturn", restorerCode, unix.SYS_RT_SIGRETURN, [6]uint64{}, sysmsgStacks, allow},
+		{"futex_wait_sysmsg", sysmsgStacks, sharedCodeFromSysmsg, unix.SYS_FUTEX, [6]uint64{testContextData, linux.FUTEX_WAIT, 0}, allow},
+		{"futex_wake_sysmsg", sysmsgStacks, sharedCodeFromSysmsg, unix.SYS_FUTEX, [6]uint64{testContextQueue, linux.FUTEX_WAKE, 1}, allow},
+		{"rt_sigreturn", sysmsgStacks, restorerCode, unix.SYS_RT_SIGRETURN, [6]uint64{}, allow},
 	}, archStubSyscalls(sysmsgStacks)...)
 }
 
