@@ -322,7 +322,7 @@ func TestHostFSAccessSyscalls(t *testing.T) {
 	)
 	atFDCWD := int64(linux.AT_FDCWD)
 	compiled := make(map[HostFSAccess]bpf.Program)
-	for hostFS := HostFSNone; hostFS < never; hostFS++ {
+	for hostFS := range never {
 		compiled[hostFS] = compileFilter(t, Options{HostFS: hostFS, ProcSelfFD: procSelfFD})
 	}
 	for _, tc := range []struct {

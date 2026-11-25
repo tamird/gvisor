@@ -92,13 +92,13 @@ func TestTestIndicesForShard(t *testing.T) {
 
 	// Shards that ran the first test of some target.
 	firstTestShards := make(map[int]struct{})
-	for target := 0; target < 20; target++ {
+	for target := range 20 {
 		t.Setenv("TEST_TARGET", fmt.Sprintf("//test:target_%d", target))
-		for numTests := 0; numTests < 10; numTests++ {
+		for numTests := range 10 {
 			runs := make([]int, numTests)
 			for p := 1; p <= partitions; p++ {
 				*partition = p
-				for s := 0; s < bazelShards; s++ {
+				for s := range bazelShards {
 					t.Setenv("TEST_SHARD_INDEX", strconv.Itoa(s))
 					indices, err := TestIndicesForShard(numTests)
 					if err != nil {
