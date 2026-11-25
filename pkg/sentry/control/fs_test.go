@@ -30,7 +30,6 @@ import (
 	"gvisor.dev/gvisor/pkg/sentry/fsimpl/testutil"
 	"gvisor.dev/gvisor/pkg/sentry/kernel/auth"
 	"gvisor.dev/gvisor/pkg/sentry/vfs"
-	"gvisor.dev/gvisor/pkg/urpc"
 	"gvisor.dev/gvisor/pkg/usermem"
 )
 
@@ -215,10 +214,10 @@ func TestFsMountCheckDirectFS(t *testing.T) {
 		}
 		defer w.Close()
 		err = f.Mount(&MountOpts{
-			Target:      "/mnt",
-			FSType:      fsType,
-			Data:        "cache=remote,directfs",
-			FilePayload: urpc.FilePayload{Files: []*os.File{r}},
+			Target: "/mnt",
+			FSType: fsType,
+			Data:   "cache=remote,directfs",
+			Files:  []*os.File{r},
 		}, nil)
 		if !errors.Is(err, wantErr) {
 			t.Errorf("Mount(FSType=%q) = %v, want %v", fsType, err, wantErr)
@@ -380,10 +379,10 @@ func TestFsRead(t *testing.T) {
 		}
 		defer f.Close()
 		err = fs.Read(&ReadOpts{
-			Path:        path,
-			Offset:      offset,
-			Size:        size,
-			FilePayload: urpc.FilePayload{Files: []*os.File{f}},
+			Path:   path,
+			Offset: offset,
+			Size:   size,
+			Files:  []*os.File{f},
 		}, nil)
 		if err != nil {
 			return "", err

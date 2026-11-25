@@ -127,7 +127,7 @@ func TestFDParkingSidecar(t *testing.T) {
 	// `runsc` removes the address when a sandbox takes the link.
 	addLink := func(t *testing.T) {
 		t.Helper()
-		veth := &netlink.Veth{LinkAttrs: netlink.LinkAttrs{Name: "parked0"}, PeerName: "parked1"}
+		veth := &netlink.Veth{Name: "parked0", PeerName: "parked1"}
 		if old, err := netlink.LinkByName(veth.Name); err == nil {
 			netlink.LinkDel(old)
 		}

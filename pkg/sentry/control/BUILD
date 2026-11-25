@@ -119,7 +119,6 @@ go_test(
         "//pkg/state",
         "//pkg/state/statefile",
         "//pkg/state/wire",
-        "//pkg/urpc",
         "//pkg/usermem",
     ],
 )
