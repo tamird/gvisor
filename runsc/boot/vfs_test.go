@@ -27,8 +27,8 @@ import (
 func TestGetMountAccessType(t *testing.T) {
 	const source = "foo"
 	for _, tst := range []struct {
-		name        string
 		annotations map[string]string
+		name        string
 		want        config.FileAccessType
 	}{
 		{

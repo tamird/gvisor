@@ -1110,10 +1110,10 @@ func TestMultiContainerTarRootfsUpperLayer(t *testing.T) {
 
 type execDesc struct {
 	c    *Container
-	cmd  []string
 	name string
-	want int
 	err  string
+	cmd  []string
+	want int
 }
 
 func execMany(t *testing.T, conf *config.Config, execs []execDesc) {
@@ -1853,6 +1853,8 @@ func TestMultiContainerHostFSAccess(t *testing.T) {
 	for _, tc := range []struct {
 		name              string
 		overlay           string
+		wantNeedErr       string
+		wantStartSubErr   string
 		podSandbox        bool
 		rootBindDir       bool
 		rootBindFile      bool
@@ -1860,8 +1862,6 @@ func TestMultiContainerHostFSAccess(t *testing.T) {
 		subBindDir        bool
 		suppressSubDir    bool
 		suppressSubRootfs bool
-		wantNeedErr       string
-		wantStartSubErr   string
 	}{
 		{
 			name: "same access readonly",
