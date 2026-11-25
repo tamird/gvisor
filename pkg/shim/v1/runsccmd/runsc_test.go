@@ -257,15 +257,13 @@ printf '{"exitStatus":%d}'
 	var wg sync.WaitGroup
 	errs := make([]error, numWaits)
 	for i := range numWaits {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			status, err := r.Wait(t.Context(), fmt.Sprintf("cid-%d", i))
 			if err == nil && status != wantStatus {
 				err = fmt.Errorf("status %d, want %d", status, wantStatus)
 			}
 			errs[i] = err
-		}()
+		})
 	}
 	t.Cleanup(func() {
 		// Let the scripts exit even if the test fails early.
