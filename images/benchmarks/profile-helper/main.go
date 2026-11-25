@@ -196,10 +196,7 @@ func (w *dirStreamWriter) Write(b []byte) (int, error) {
 		if err != nil {
 			return written, err
 		}
-		endIndex := i + maxLineSize
-		if endIndex > len(b) {
-			endIndex = len(b)
-		}
+		endIndex := min(i+maxLineSize, len(b))
 		n, err := os.Stdout.Write(b[i:endIndex])
 		if n > 0 {
 			written += n
