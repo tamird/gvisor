@@ -249,7 +249,7 @@ func procStatus(t *testing.T, pid string) map[string]string {
 		t.Fatalf("cannot read the status of %s: %v", pid, err)
 	}
 	fields := map[string]string{}
-	for _, line := range strings.Split(string(status), "\n") {
+	for line := range strings.SplitSeq(string(status), "\n") {
 		if k, v, ok := strings.Cut(line, ":"); ok {
 			fields[k] = strings.TrimSpace(v)
 		}
@@ -364,7 +364,7 @@ func stubMappedRange(t *testing.T, s *subprocess, addr, length uintptr) (memmap.
 	if err != nil {
 		t.Fatalf("cannot read the mappings of the stub: %v", err)
 	}
-	for _, line := range strings.Split(string(maps), "\n") {
+	for line := range strings.SplitSeq(string(maps), "\n") {
 		var (
 			start, end, offset uint64
 			perms              string
