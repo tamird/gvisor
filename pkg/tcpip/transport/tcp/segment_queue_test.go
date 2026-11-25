@@ -56,7 +56,7 @@ func testSegMemSize(payload int) int {
 // fillQueue enqueues segments with the given payload size until one is
 // refused or max segments have been queued, and returns how many were queued.
 func fillQueue(ep *Endpoint, payload, max int) int {
-	for n := 0; n < max; n++ {
+	for n := range max {
 		s := newTestSegment(payload)
 		ok := ep.segmentQueue.enqueue(s)
 		s.DecRef()
@@ -177,7 +177,7 @@ func TestSegmentQueueConcurrentEnqueueAtLimit(t *testing.T) {
 		mu       sync.Mutex
 		accepted int
 	)
-	for i := 0; i < callers; i++ {
+	for range callers {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
