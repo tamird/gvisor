@@ -4188,7 +4188,7 @@ echo "${GVISOR_SAVE_RESTORE_AUTO_EXEC_MODE}" >> %q
 	if err != nil {
 		t.Fatal(err)
 	}
-	for i := 0; i < count; i++ {
+	for i := range count {
 		if err := cont.Checkpoint(conf, makeTempDir(t, fmt.Sprintf("wait-resume-seq-%d", i)), opts); err != nil {
 			t.Fatalf("checkpoint %d failed: %v", i+1, err)
 		}

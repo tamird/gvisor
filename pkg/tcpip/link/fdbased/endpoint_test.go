@@ -637,7 +637,7 @@ func TestRecvMMsgDispatchAfterRelease(t *testing.T) {
 	// The second dispatch sends 2 packets, filling up two message headers.
 	// With a proper release, 3 packets should be received.
 	for _, n := range []int{1, 2} {
-		for i := 0; i < n; i++ {
+		for range n {
 			if err := unix.Sendmsg(fds[1], frame, nil, nil, 0); err != nil {
 				t.Fatalf("Sendmsg = %v", err)
 			}
@@ -856,7 +856,7 @@ func countEventFDs(t *testing.T) int {
 func TestCloseReleasesStopFDs(t *testing.T) {
 	for _, mode := range []PacketDispatchMode{Readv, RecvMMsg} {
 		before := countEventFDs(t)
-		for i := 0; i < 10; i++ {
+		for range 10 {
 			fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_SEQPACKET, 0)
 			if err != nil {
 				t.Fatalf("Socketpair = %v", err)
@@ -963,7 +963,7 @@ func TestRecvMMsgPeerClose(t *testing.T) {
 			const numPkts = 2
 			pkt := make([]byte, 40)
 			pkt[0] = 0x45
-			for i := 0; i < numPkts; i++ {
+			for i := range numPkts {
 				if _, err := unix.Write(fds[1], pkt); err != nil {
 					t.Fatalf("Write(%d) = %v", i, err)
 				}
@@ -974,7 +974,7 @@ func TestRecvMMsgPeerClose(t *testing.T) {
 			sink := &chanDispatcher{ch: make(chan *stack.PacketBuffer, 10)}
 			ep.Attach(sink)
 
-			for i := 0; i < numPkts; i++ {
+			for i := range numPkts {
 				select {
 				case got := <-sink.ch:
 					if got.Size() != len(pkt) {

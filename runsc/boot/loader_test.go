@@ -3363,7 +3363,7 @@ func TestResumeCheckpointGenRace(t *testing.T) {
 	defer stop()
 
 	const iterations = 40
-	for i := 0; i < iterations; i++ {
+	for i := range iterations {
 		saveOpts := state.SaveOpts{Resume: true, Destination: io.Discard}
 		err := l.saveWithOpts(&saveOpts, &controlapi.SaveRestoreExecOpts{})
 		_ = saveOpts.Close()

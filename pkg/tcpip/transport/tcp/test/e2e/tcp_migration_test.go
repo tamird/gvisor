@@ -258,7 +258,7 @@ func TestRestoreListenWithPreexistingConnection(t *testing.T) {
 			name: "MultipleProbeConnections",
 			setupProbes: func(t *testing.T, c *testcontext.Context) []tcpip.Endpoint {
 				var acceptedEPs []tcpip.Endpoint
-				for i := uint16(0); i < 3; i++ {
+				for i := range uint16(3) {
 					srcPort := testcontext.TestPort + i
 					iss := seqnum.Value(testcontext.TestInitialSequenceNumber + i*1000)
 
@@ -1279,7 +1279,7 @@ func drainSent(t *testing.T, c *testcontext.Context, n int) seqnum.Size {
 	t.Helper()
 	deadline := time.Now().Add(5 * time.Second)
 	var size seqnum.Size
-	for i := 0; i < n; i++ {
+	for i := range n {
 		b := c.GetPacketWithTimeout(time.Until(deadline))
 		if b == nil {
 			t.Fatalf("got %d segments, want %d", i, n)

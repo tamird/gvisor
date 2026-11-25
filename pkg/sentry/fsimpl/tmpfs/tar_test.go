@@ -738,7 +738,7 @@ func TestTarRestoreSparseFileWithinSizeLimit(t *testing.T) {
 
 	t.Run("exceeds_limit_releases_pages", func(t *testing.T) {
 		data := make([]byte, 16*pageSize)
-		for p := 0; p < 5; p++ {
+		for p := range 5 {
 			data[p*2*pageSize] = byte(p + 1)
 		}
 		mntns, _, err := mountFromTarWithOptionsTestOnly(t, ctx, mountData, tarWithFile(t, "./f", data))
@@ -1137,7 +1137,7 @@ func TestTarWriteSparseMapCoalescing(t *testing.T) {
 		const numSmallExtents = 40000
 		extents := make([]sparseExtent, 0, numSmallExtents+1)
 		var dataBytes uint64
-		for i := uint64(0); i < numSmallExtents; i++ {
+		for i := range uint64(numSmallExtents) {
 			extents = append(extents, sparseExtent{offset: i * 2 * pageSize, length: pageSize})
 			dataBytes += pageSize
 		}
@@ -1324,7 +1324,7 @@ func TestTarWriteSparseOversizedPAXFallback(t *testing.T) {
 	const xattrValSize = 100 << 10
 	xattrs := make(map[string]string, 11)
 	val := strings.Repeat("v", xattrValSize)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		xattrs[fmt.Sprintf("user.x%d", i)] = val
 	}
 	var baseLen int
