@@ -122,9 +122,7 @@ func (l *GoferMountConfLowerType) Set(v string) error {
 
 // GoferMountConf describes how a gofer mount is configured in the sandbox.
 type GoferMountConf struct {
-	Lower GoferMountConfLowerType `json:"lower"`
-	Upper GoferMountConfUpperType `json:"upper"`
-	Size  string                  `json:"size,omitempty"`
+	Size string `json:"size,omitempty"`
 
 	// NonDir is true if the gofer reported that the mounted target is not a
 	// directory. It is not part of the string form: ApplyResolvedMounts sets
@@ -133,7 +131,9 @@ type GoferMountConf struct {
 
 	// SuppressDirectFS is true if directfs is suppressed for this mount via
 	// pod mount hints or rootfs annotations.
-	SuppressDirectFS bool `json:"suppressDirectFS,omitempty"`
+	SuppressDirectFS bool                    `json:"suppressDirectFS,omitempty"`
+	Lower            GoferMountConfLowerType `json:"lower"`
+	Upper            GoferMountConfUpperType `json:"upper"`
 }
 
 // String returns a human-readable string representing the gofer mount config.

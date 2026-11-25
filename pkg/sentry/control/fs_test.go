@@ -243,10 +243,10 @@ func TestFsMountCheckDirectFS(t *testing.T) {
 	k.TestOnlySetGlobalInit(nil)
 
 	for _, tc := range []struct {
+		checkFn    func() error
 		name       string
 		fsType     string
 		data       string
-		checkFn    func() error
 		wantCalled bool
 	}{
 		{

@@ -40,10 +40,10 @@ var syscallThreadMessageSize = uintptr(hostarch.PageSize * 2)
 
 // seccompNotifyFDs contains seccomp listener FDs that have an owner.
 var seccompNotifyFDs struct {
-	mu sync.Mutex
 
 	// +checklocks:mu
 	owned map[int32]struct{}
+	mu    sync.Mutex
 }
 
 // ownSeccompNotifyFD verifies that `fd` is a seccomp notification FD,
@@ -104,17 +104,6 @@ type syscallThread struct {
 	// thread is a thread identifier.
 	thread *thread
 
-	// stackRange is the range for the sentry syscall message in the memory
-	// file.
-	stackRange memmap.FileRange
-
-	// sentryAddr is the address of the shared memory region in the Sentry
-	// address space.
-	sentryAddr uintptr
-	// stubAddr is the address of the shared memory region in the stub
-	// address space.
-	stubAddr uintptr
-
 	// sentryMessage is the first page of the share message that can't be
 	// modified by the stub thread.
 	sentryMessage *syscallSentryMessage
@@ -126,6 +115,17 @@ type syscallThread struct {
 	// or -1 if none. The zero value is not valid.
 	seccompNotify     atomicbitops.Int32
 	seccompNotifyResp linux.SeccompNotifResp
+
+	// stackRange is the range for the sentry syscall message in the memory
+	// file.
+	stackRange memmap.FileRange
+
+	// sentryAddr is the address of the shared memory region in the Sentry
+	// address space.
+	sentryAddr uintptr
+	// stubAddr is the address of the shared memory region in the stub
+	// address space.
+	stubAddr uintptr
 }
 
 func (t *syscallThread) init(seccompNotify bool) error {

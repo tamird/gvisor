@@ -36,10 +36,10 @@ func setStubExpectedPPID(regs *arch.Registers, ppid uint64) {
 // archStubSyscalls returns the amd64-only system calls of the sysmsg code.
 func archStubSyscalls(sysmsgStacks [][]string) []stubSyscall {
 	return []stubSyscall{
-		{"arch_prctl_set_fs", sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_SET_FS, 0x1000}, sysmsgStacks, allow},
-		{"arch_prctl_get_fs", sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_GET_FS, testStubData}, sysmsgStacks, allow},
-		{"arch_prctl_set_gs", sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_SET_GS, 0x1000}, sysmsgStacks, allow},
-		{"arch_prctl_get_gs", sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_GET_GS, testStubData}, sysmsgStacks, allow},
+		{"arch_prctl_set_fs", sysmsgStacks, sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_SET_FS, 0x1000}, allow},
+		{"arch_prctl_get_fs", sysmsgStacks, sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_GET_FS, testStubData}, allow},
+		{"arch_prctl_set_gs", sysmsgStacks, sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_SET_GS, 0x1000}, allow},
+		{"arch_prctl_get_gs", sysmsgStacks, sysmsgCode, unix.SYS_ARCH_PRCTL, [6]uint64{linux.ARCH_GET_GS, testStubData}, allow},
 	}
 }
 
