@@ -109,9 +109,7 @@ func waitForProcessing(t *testing.T, w *watcherV2) {
 func TestWatcherV2AsyncPublishesNewOOM(t *testing.T) {
 	pub := &mockPublisher{}
 	w := newTestWatcherV2(pub)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	go w.run(ctx)
+	go w.run(t.Context())
 
 	trackContainer(w, "c1", 0)
 	w.itemCh <- itemV2{id: "c1", ev: cgroupsv2.Event{OOMKill: 1}}
@@ -130,9 +128,7 @@ func TestWatcherV2AsyncPublishesNewOOM(t *testing.T) {
 func TestWatcherV2AsyncDedupsSameOOMCount(t *testing.T) {
 	pub := &mockPublisher{}
 	w := newTestWatcherV2(pub)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	go w.run(ctx)
+	go w.run(t.Context())
 
 	trackContainer(w, "c1", 0)
 	// First event should publish.
@@ -151,9 +147,7 @@ func TestWatcherV2AsyncDedupsSameOOMCount(t *testing.T) {
 func TestWatcherV2AsyncPublishesIncrementedOOMCount(t *testing.T) {
 	pub := &mockPublisher{}
 	w := newTestWatcherV2(pub)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	go w.run(ctx)
+	go w.run(t.Context())
 
 	trackContainer(w, "c1", 0)
 	w.itemCh <- itemV2{id: "c1", ev: cgroupsv2.Event{OOMKill: 1}}
@@ -450,9 +444,7 @@ func TestWatcherV2IsOOMUntracks(t *testing.T) {
 func TestWatcherV2NoPublishAfterExit(t *testing.T) {
 	pub := &mockPublisher{}
 	w := newTestWatcherV2(pub)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	go w.run(ctx)
+	go w.run(t.Context())
 
 	w.statPath = func(string) (uint64, error) { return 1, nil }
 	w.mu.Lock()
