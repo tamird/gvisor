@@ -82,7 +82,7 @@ func oldMappingsSlice(mf *MmapCachedFile, chunkStart uint64) []uintptr {
 
 func procMapsPathname(line string) string {
 	s := line
-	for i := 0; i < 5; i++ {
+	for range 5 {
 		s = strings.TrimLeft(s, " \t")
 		idx := strings.IndexAny(s, " \t")
 		if idx < 0 {
@@ -315,7 +315,7 @@ func TestMmapCachedFileRegenerateMappings(t *testing.T) {
 	mf.mapsMu.Unlock()
 
 	var allRanges []memmap.FileRange
-	for i := uint64(0); i < numChunks; i++ {
+	for i := range numChunks {
 		fr := memmap.FileRange{Start: i * chunkSize(), End: i*chunkSize() + pageSize}
 		mf.IncRef(fr, 1)
 		allRanges = append(allRanges, fr)
@@ -516,7 +516,7 @@ func TestMmapCachedFileConcurrentReadAndUpgrade(t *testing.T) {
 	want := []byte("concurrent-test-payload")
 	p := createSizedFile(t, chunkSize(), want)
 
-	for iter := 0; iter < 32; iter++ {
+	for range 32 {
 		roFD, err := unix.Open(p, unix.O_RDONLY, 0)
 		if err != nil {
 			t.Fatalf("unix.Open(O_RDONLY) failed: %v", err)
