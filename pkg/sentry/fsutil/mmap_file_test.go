@@ -106,7 +106,7 @@ func assertFileUnmapped(t *testing.T, path string) {
 	if err != nil {
 		t.Fatalf("ReadFile(/proc/self/maps) failed: %v", err)
 	}
-	for _, line := range strings.Split(string(maps), "\n") {
+	for line := range strings.SplitSeq(string(maps), "\n") {
 		if procMapsPathname(line) == resolved {
 			t.Fatalf("%q is still mapped: %s", resolved, line)
 		}

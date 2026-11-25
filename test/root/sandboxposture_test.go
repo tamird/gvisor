@@ -462,7 +462,7 @@ func checkCgroupNamespaceRoot(t *testing.T, role string, pid int) {
 	if err != nil {
 		t.Fatalf("%s %d: reading cgroups from its cgroup namespace: %v", role, pid, err)
 	}
-	for _, line := range strings.Split(strings.TrimSpace(cgroups), "\n") {
+	for line := range strings.SplitSeq(strings.TrimSpace(cgroups), "\n") {
 		if !strings.HasSuffix(line, ":/") {
 			t.Errorf("%s %d: cgroup %q is not the root of its cgroup namespace", role, pid, line)
 		}
