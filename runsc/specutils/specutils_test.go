@@ -25,6 +25,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
+	"slices"
 	"strings"
 	"syscall"
 	"testing"
@@ -1782,8 +1783,8 @@ func TestApplyResolvedMounts(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			oldMounts := []specs.Mount{{Type: "bind", Source: "/old", Destination: "/old"}}
-			spec := &specs.Spec{Mounts: append([]specs.Mount(nil), oldMounts...)}
-			confs := append([]GoferMountConf(nil), tc.confs...)
+			spec := &specs.Spec{Mounts: slices.Clone(oldMounts)}
+			confs := slices.Concat(tc.confs)
 			if err := ApplyResolvedMounts(spec, confs, resolved); err == nil {
 				t.Fatalf("ApplyResolvedMounts() succeeded with %d configs, want an error", len(confs))
 			}
