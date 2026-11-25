@@ -92,8 +92,8 @@ func TestSetInterfaceUpWhileExternalNetworkingPaused(t *testing.T) {
 	)
 	ctx := context.Background()
 	for _, test := range []struct {
-		name  string
 		setUp func(s *netstack.Stack, id tcpip.NICID, up bool) *syserr.Error
+		name  string
 	}{
 		{
 			name: "SIOCSIFFLAGS",
