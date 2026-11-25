@@ -169,8 +169,8 @@ func snapshotBootFlags(variant string, conf *config.Config) (bootFlagsSnapshot, 
 	// than fs.VisitAll so retired non-Config flags in flags_graveyard.go are
 	// excluded.
 	st := reflect.TypeFor[config.Config]()
-	for i := range st.NumField() {
-		name, ok := st.Field(i).Tag.Lookup("flag")
+	for field := range st.Fields() {
+		name, ok := field.Tag.Lookup("flag")
 		if !ok || excludedSnapshotFlags[name] {
 			continue
 		}
