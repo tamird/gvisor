@@ -145,14 +145,14 @@ func TestHasNonExitingContainerTasks(t *testing.T) {
 	// entered TaskExitInitiated (e.g., mid-teardown in MountNamespace.Destroy).
 	c1Leader := &Task{containerID: "c1"}
 	c1Leader.exitState.Store(uint32(TaskExitInitiated))
-	c1TG := &ThreadGroup{threadGroupNode: threadGroupNode{pidns: ts.Root, leader: c1Leader}}
+	c1TG := &ThreadGroup{pidns: ts.Root, leader: c1Leader}
 	c1Leader.tg = c1TG
 
 	// Container c2 has an exiting leader plus a non-exiting worker thread.
 	c2Leader := &Task{containerID: "c2"}
 	c2Leader.exitState.Store(uint32(TaskExitInitiated))
 	c2Worker := &Task{containerID: "c2"}
-	c2TG := &ThreadGroup{threadGroupNode: threadGroupNode{pidns: ts.Root, leader: c2Leader}}
+	c2TG := &ThreadGroup{pidns: ts.Root, leader: c2Leader}
 	c2Leader.tg = c2TG
 	c2Worker.tg = c2TG
 
