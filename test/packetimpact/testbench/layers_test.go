@@ -30,8 +30,8 @@ func TestLayerMatch(t *testing.T) {
 	noPayload := &Payload{}
 	emptyPayload := &Payload{Bytes: []byte{}}
 	fullPayload := &Payload{Bytes: []byte{1, 2, 3}}
-	emptyTCP := &TCP{SrcPort: Uint16(1234), LayerBase: LayerBase{nextLayer: emptyPayload}}
-	fullTCP := &TCP{SrcPort: Uint16(1234), LayerBase: LayerBase{nextLayer: fullPayload}}
+	emptyTCP := &TCP{SrcPort: Uint16(1234), nextLayer: emptyPayload}
+	fullTCP := &TCP{SrcPort: Uint16(1234), nextLayer: fullPayload}
 	for _, tt := range []struct {
 		a, b Layer
 		want bool
@@ -64,7 +64,8 @@ func TestLayerMatch(t *testing.T) {
 func TestLayerClone(t *testing.T) {
 	options := header.IPv4Options{1, 2, 3, 4}
 	original := &IPv4{
-		LayerBase: LayerBase{prevLayer: &Ether{}, nextLayer: &TCP{}},
+		prevLayer: &Ether{},
+		nextLayer: &TCP{},
 		SrcAddr:   new(netip.AddrFrom4([4]byte{192, 0, 2, 1})),
 		TTL:       Uint8(64),
 		Options:   &options,
@@ -141,12 +142,12 @@ func TestLayerAddresses(t *testing.T) {
 					}
 					// A transport layer can be serialized separately. Its checksum
 					// must reject the same invalid network-layer addresses.
-					tcp := &TCP{LayerBase: LayerBase{prevLayer: ip}}
+					tcp := &TCP{prevLayer: ip}
 					if _, err := tcp.ToBytes(); err == nil {
 						t.Errorf("TCP checksum accepted IPv%d address %v", version, tt.addr)
 					}
 					if version == 6 {
-						icmp := &ICMPv6{LayerBase: LayerBase{prevLayer: ip}}
+						icmp := &ICMPv6{prevLayer: ip}
 						if _, err := icmp.ToBytes(); err == nil {
 							t.Errorf("ICMPv6 checksum accepted address %v", tt.addr)
 						}
@@ -180,12 +181,12 @@ func TestLayerAddresses(t *testing.T) {
 		if _, err := ip.ToBytes(); err == nil {
 			t.Errorf("ToBytes accepted invalid destination: %s", ip)
 		}
-		tcp := &TCP{LayerBase: LayerBase{prevLayer: ip}}
+		tcp := &TCP{prevLayer: ip}
 		if _, err := tcp.ToBytes(); err == nil {
 			t.Errorf("TCP checksum accepted invalid destination: %s", ip)
 		}
 		if _, ok := ip.(*IPv6); ok {
-			icmp := &ICMPv6{LayerBase: LayerBase{prevLayer: ip}}
+			icmp := &ICMPv6{prevLayer: ip}
 			if _, err := icmp.ToBytes(); err == nil {
 				t.Errorf("ICMPv6 checksum accepted invalid destination: %s", ip)
 			}
