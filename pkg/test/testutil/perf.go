@@ -43,17 +43,18 @@ var perfCmdTimeout = 10 * time.Second
 // --control=fifo:<ctl>,<ack>: ctl sends commands to perf, and ack reads perf's
 // replies back.
 type perfControl struct {
-	mu sync.Mutex
 	// +checklocks:mu
 	ctl *os.File
 	// +checklocks:mu
 	ack *os.File
 	// +checklocks:mu
+	err error
+
+	mu sync.Mutex
+	// +checklocks:mu
 	ackBuf [16]byte
 	// +checklocks:mu
 	active bool
-	// +checklocks:mu
-	err error
 }
 
 // Open the named pipes once and reuse them across calls so disabled runs stay

@@ -68,9 +68,9 @@ func setPerfFIFOs(t *testing.T, ctl, ack string) {
 }
 
 type mockPerfFIFOs struct {
+	stop    func() []string
 	ctlPath string
 	ackPath string
-	stop    func() []string
 }
 
 func (m *mockPerfFIFOs) assertCmds(t *testing.T, want ...string) {
@@ -266,11 +266,11 @@ func TestWithPerf(t *testing.T) {
 		}
 
 		cases := []struct {
+			wantIs  error
 			name    string
 			ctl     string
 			ack     string
 			wantErr string
-			wantIs  error
 		}{
 			{name: "missing_ack", ctl: unattachedCtl, ack: "", wantErr: "set without PERF_ACK_FIFO"},
 			{name: "missing_ctl", ctl: "", ack: unattachedAck, wantErr: "set without PERF_CTL_FIFO"},
