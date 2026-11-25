@@ -36,13 +36,13 @@ var (
 )
 
 type portReserveTestAction struct {
-	port    uint16
-	ip      tcpip.Address
 	want    tcpip.Error
+	dest    tcpip.FullAddress
+	ip      tcpip.Address
+	device  tcpip.NICID
+	port    uint16
 	flags   Flags
 	release bool
-	device  tcpip.NICID
-	dest    tcpip.FullAddress
 }
 
 func TestPortReservation(t *testing.T) {
@@ -374,10 +374,10 @@ func TestReservePortWithoutPortSkipsReusablePorts(t *testing.T) {
 	const port = 16000
 	for _, flags := range []Flags{{MostRecent: true}, {LoadBalanced: true}} {
 		for _, test := range []struct {
+			wantPickError tcpip.Error
 			name          string
 			device        tcpip.NICID
 			pickDevice    tcpip.NICID
-			wantPickError tcpip.Error
 		}{
 			{name: "no device", device: 0, pickDevice: 0, wantPickError: &tcpip.ErrNoPortAvailable{}},
 			{name: "pick on device", device: 0, pickDevice: 1, wantPickError: &tcpip.ErrNoPortAvailable{}},
@@ -428,9 +428,9 @@ func TestPickEphemeralPort(t *testing.T) {
 	)
 
 	for _, test := range []struct {
-		name     string
-		f        func(port uint16) (bool, tcpip.Error)
 		wantErr  tcpip.Error
+		f        func(port uint16) (bool, tcpip.Error)
+		name     string
 		wantPort uint16
 	}{
 		{
