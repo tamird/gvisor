@@ -346,7 +346,7 @@ func (d *recvMMsgDispatcher) dispatch() (bool, tcpip.Error) {
 
 	defer d.pkts.Reset()
 
-	for k := 0; k < nMsgs; k++ {
+	for k := range nMsgs {
 		n := int(d.msgHdrs[k].Len)
 		if n == 0 && d.emptyIsEOF {
 			// A zero-length message indicates end of stream on a

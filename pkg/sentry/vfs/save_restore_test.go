@@ -93,7 +93,7 @@ func (fs *restorePlainTestFS) Release(context.Context) {}
 func TestCompleteRestoreStackDepthOrder(t *testing.T) {
 	ctx := contexttest.Context(t)
 	// Repeat to defeat randomized Go map iteration order over vfs.filesystems.
-	for iter := 0; iter < 50; iter++ {
+	for iter := range 50 {
 		var vfsObj VirtualFilesystem
 		if err := vfsObj.Init(ctx); err != nil {
 			t.Fatalf("vfsObj.Init: %v", err)
@@ -150,7 +150,7 @@ func TestCompleteRestoreErrorPropagated(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx := contexttest.Context(t)
-			for iter := 0; iter < 10; iter++ {
+			for iter := range 10 {
 				var vfsObj VirtualFilesystem
 				if err := vfsObj.Init(ctx); err != nil {
 					t.Fatalf("vfsObj.Init: %v", err)
