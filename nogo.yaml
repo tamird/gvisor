@@ -217,12 +217,8 @@ analyzers:
   rangeint:
     internal:
       exclude:
-        - ".*" # Temporary: migrate rangeint.
         # Indexed loops preserve checklocks' TryLock path analysis in LockUser.
-        - '^pkg/tcpip/transport/tcp/endpoint\.go:(688|708):[0-9]+$'
-    generated:
-      exclude:
-        - ".*" # Temporary: migrate rangeint.
+        - '^pkg/tcpip/transport/tcp/endpoint\.go:(690|710):[0-9]+$'
   stditerators:
     internal:
       exclude:
