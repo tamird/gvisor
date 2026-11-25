@@ -79,7 +79,6 @@ go_test(
         "//pkg/control/server",
         "//pkg/prometheus",
         "//pkg/sentry/control/controlapi",
-        "//pkg/urpc",
         "//runsc/boot/sentryapi",
         "//runsc/cgroup",
         "//runsc/config",
