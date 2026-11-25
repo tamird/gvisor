@@ -240,11 +240,9 @@ func TestRun(t *testing.T) {
 	// block forever.
 	var resultChanErr error
 	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
+	wg.Go(func() {
 		resultChanErr = <-l.ctrl.manager.startResultChan
-		wg.Done()
-	}()
+	})
 
 	// Run the container.
 	if err := l.Run(); err != nil {
@@ -949,11 +947,9 @@ func TestRunRecordsHostFS(t *testing.T) {
 
 			var resultChanErr error
 			var wg sync.WaitGroup
-			wg.Add(1)
-			go func() {
+			wg.Go(func() {
 				resultChanErr = <-l.ctrl.manager.startResultChan
-				wg.Done()
-			}()
+			})
 			if err := l.Run(); err != nil {
 				t.Fatalf("error running container: %v", err)
 			}
@@ -2872,11 +2868,9 @@ func TestGoferMonitorSkipsExitedContainer(t *testing.T) {
 	defer cleanup()
 
 	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
+	wg.Go(func() {
 		<-l.ctrl.manager.startResultChan
-		wg.Done()
-	}()
+	})
 	if err := l.Run(); err != nil {
 		t.Fatalf("l.Run: %v", err)
 	}
@@ -2926,11 +2920,9 @@ func TestGoferMonitorKillsRunningContainer(t *testing.T) {
 	defer stop()
 
 	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
+	wg.Go(func() {
 		<-l.ctrl.manager.startResultChan
-		wg.Done()
-	}()
+	})
 	if err := l.Run(); err != nil {
 		t.Fatalf("l.Run: %v", err)
 	}

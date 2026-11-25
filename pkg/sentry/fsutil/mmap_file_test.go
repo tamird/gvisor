@@ -554,9 +554,7 @@ func TestMmapCachedFileConcurrentReadAndUpgrade(t *testing.T) {
 			startCh   = make(chan struct{})
 		)
 		ready.Add(3)
-		readerWG.Add(1)
-		go func() {
-			defer readerWG.Done()
+		readerWG.Go(func() {
 			ready.Done()
 			<-startCh
 			for !done.Load() {
@@ -565,7 +563,7 @@ func TestMmapCachedFileConcurrentReadAndUpgrade(t *testing.T) {
 					return
 				}
 			}
-		}()
+		})
 		writersWG.Add(2)
 		go func() {
 			defer writersWG.Done()
