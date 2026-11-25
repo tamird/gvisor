@@ -473,8 +473,8 @@ func checkCgroupNamespaceRoot(t *testing.T, role string, pid int) {
 // namespace of the process.
 func cgroupsInOwnNamespace(pid int) (string, error) {
 	type result struct {
-		cgroups string
 		err     error
+		cgroups string
 	}
 	ch := make(chan result)
 	go func() {
@@ -490,7 +490,7 @@ func cgroupsInOwnNamespace(pid int) (string, error) {
 			return
 		}
 		cgroups, err := os.ReadFile(procPath(strconv.Itoa(pid), "cgroup"))
-		ch <- result{string(cgroups), err}
+		ch <- result{cgroups: string(cgroups), err: err}
 	}()
 	r := <-ch
 	return r.cgroups, r.err

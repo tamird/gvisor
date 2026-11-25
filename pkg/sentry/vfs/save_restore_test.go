@@ -40,9 +40,9 @@ type restoreBaseTestFS struct {
 	FilesystemImpl
 	vfsfs Filesystem
 
-	name       string
-	order      *[]string
 	restoreErr error
+	order      *[]string
+	name       string
 }
 
 func newRestoreBaseTestFS(vfsObj *VirtualFilesystem, name string, order *[]string) *restoreBaseTestFS {
@@ -134,8 +134,8 @@ func TestCompleteRestoreStackDepthOrder(t *testing.T) {
 
 func TestCompleteRestoreErrorPropagated(t *testing.T) {
 	for _, tc := range []struct {
-		name           string
 		depErr         error
+		name           string
 		wantCorruption bool
 	}{
 		{

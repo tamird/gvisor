@@ -276,8 +276,8 @@ func TestRulesProxyModeExtraFilters(t *testing.T) {
 	t.Cleanup(func() { proxyModeExtraFilters = saved })
 
 	for _, test := range []struct {
-		name      string
 		extra     func() seccomp.SyscallRules
+		name      string
 		wantProxy bool
 	}{
 		{

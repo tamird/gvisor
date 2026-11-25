@@ -118,8 +118,8 @@ type mapping struct {
 // oldMapping stores superseded chunk mapping addresses. The first address is
 // stored inline in addr, and additional addresses are appended to more.
 type oldMapping struct {
-	addr uintptr
 	more []uintptr
+	addr uintptr
 }
 
 // SetFD implements MmapFile.SetFD.

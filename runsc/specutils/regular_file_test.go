@@ -25,9 +25,9 @@ import (
 func TestOpenAndTruncateRegularFile(t *testing.T) {
 	const oldContent = "old-bytes"
 	for _, tc := range []struct {
-		name string
 		// setup prepares path, and returns a file that must keep oldContent.
 		setup   func(t *testing.T, path string) string
+		name    string
 		wantErr bool
 	}{
 		{

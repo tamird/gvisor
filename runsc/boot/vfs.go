@@ -472,6 +472,27 @@ type containerMounter struct {
 
 	root *specs.Root
 
+	// devGoferFD is the FD to attach the sandbox to the dev gofer.
+	devGoferFD *fd.FD
+
+	// sharedMounts is a map of shared mounts that can be reused across
+	// containers.
+	//
+	// FIXME: This is equivalent to l.sharedMounts, but lacks the checklocks
+	// annotation.
+	sharedMounts map[string]*vfs.Mount
+
+	// rootfsUpperTarFD is the file descriptor to the tar file containing the rootfs
+	// upper layer changes.
+	rootfsUpperTarFD *fd.FD
+
+	// conf is the container's configuration.
+	conf *config.Config
+
+	// containerID is the ID for the container.
+	containerID   string
+	containerName string
+
 	// mounts is the set of submounts for the container. It's a copy from the spec
 	// that may be freely modified without affecting the original spec.
 	mounts []specs.Mount
@@ -483,40 +504,19 @@ type containerMounter struct {
 	// overlayfs mount for certain gofer mounts.
 	goferFilestoreFDs fdDispenser
 
-	// devGoferFD is the FD to attach the sandbox to the dev gofer.
-	devGoferFD *fd.FD
-
 	// goferMountConfs contains information about how the gofer mounts have been
 	// configured. The first entry is for rootfs and the following entries are
 	// for bind mounts in Spec.Mounts (in the same order).
 	goferMountConfs []specutils.GoferMountConf
 
-	// sharedMounts is a map of shared mounts that can be reused across
-	// containers.
-	//
-	// FIXME: This is equivalent to l.sharedMounts, but lacks the checklocks
-	// annotation.
-	sharedMounts map[string]*vfs.Mount
-
-	// containerID is the ID for the container.
-	containerID   string
-	containerName string
+	// hostFS is the host filesystem access that the sandbox seccomp filters
+	// allow.
+	hostFS filter.HostFSAccess
 
 	// cgroupsMounted indicates if cgroups are mounted in the container.
 	// This is used to set the InitialCgroups before starting the container
 	// process.
 	cgroupsMounted bool
-
-	// rootfsUpperTarFD is the file descriptor to the tar file containing the rootfs
-	// upper layer changes.
-	rootfsUpperTarFD *fd.FD
-
-	// conf is the container's configuration.
-	conf *config.Config
-
-	// hostFS is the host filesystem access that the sandbox seccomp filters
-	// allow.
-	hostFS filter.HostFSAccess
 }
 
 // +checklocks:l.mu
@@ -964,8 +964,8 @@ type mountInfo struct {
 	mount          *specs.Mount
 	goferFD        *fd.FD
 	hint           *sentryapi.MountHint
-	goferMountConf specutils.GoferMountConf
 	filestoreFD    *fd.FD
+	goferMountConf specutils.GoferMountConf
 }
 
 // shared returns true if m is mounted from a shared master mount.
