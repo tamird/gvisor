@@ -66,6 +66,11 @@ type pendingTimer struct {
 	// expiry is protected by mu.
 	expiry time.Time
 
+	// onEnd is called once when the timeout is replaced or deletion is confirmed.
+	// It is not restored after a restart.
+	// +checklocks:mu
+	onEnd func(context.Context)
+
 	// pendingTimer.mu synchronizes mutation to the instance's timer "slot" within
 	// the TimeoutController.pendingTimers map.
 	//
@@ -77,11 +82,6 @@ type pendingTimer struct {
 	// refs is the number of currently running operations on this timer slot.
 	// refs is protected by TimeoutController.mu.
 	refs uint64
-
-	// onEnd is called once when the timeout is replaced or deletion is confirmed.
-	// It is not restored after a restart.
-	// +checklocks:mu
-	onEnd func(context.Context)
 }
 
 // TimeoutController deletes instances whose jobs exceed the specified timeout.
@@ -92,14 +92,14 @@ type pendingTimer struct {
 //
 // Safe for concurrent use.
 type TimeoutController struct {
-	svc *compute.Service
+	svc           *compute.Service
+	pendingTimers map[instanceIdentity]*pendingTimer
 
 	// TimeoutController.mu synchronizes accesses to pendingTimers.
 	//
 	// To remove an existing pendingTimer, pendingTimer.mu must also
 	// be held for that slot.
-	mu            sync.Mutex
-	pendingTimers map[instanceIdentity]*pendingTimer
+	mu sync.Mutex
 }
 
 // NewTimeoutController returns a controller with timeouts restored for every

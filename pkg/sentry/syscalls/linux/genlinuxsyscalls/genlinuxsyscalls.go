@@ -61,8 +61,8 @@ func main() {
 
 // syscall is one Linux syscall.
 type syscall struct {
-	number uint64
 	name   string
+	number uint64
 }
 
 // generate returns the Go source file for the given package.

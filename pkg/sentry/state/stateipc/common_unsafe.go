@@ -58,11 +58,10 @@ func getDataSize(maxRanges, maxParallel uint32, mode int) uint32 {
 // The integer addresses from Endpoint.DataAddr refer to the mmap-backed
 // packet window and are converted to pointers before accessing its fields.
 type ioEndpoint struct {
-	flipcall.Endpoint
-
 	// ptr is the pointer into the datagram part of the Flipcall packet window
 	// where the next field will be read or written.
 	ptr unsafe.Pointer
+	flipcall.Endpoint
 }
 
 func (ioep *ioEndpoint) Destroy() {

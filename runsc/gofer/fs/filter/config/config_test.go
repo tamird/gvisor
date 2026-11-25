@@ -404,15 +404,15 @@ func TestMknodat(t *testing.T) {
 
 func TestHostFSAccess(t *testing.T) {
 	for _, tc := range []struct {
-		level HostFSAccess
 		want  string
+		level HostFSAccess
 	}{
-		{HostFSNone, "none"},
-		{HostFSReadOnly, "readonly"},
-		{HostFSReadWriteExistingFiles, "readwriteexistingfiles"},
-		{HostFSReadWrite, "readwrite"},
-		{HostFSAccess(-1), "HostFSAccess(-1)"},
-		{HostFSReadWrite + 1, "HostFSAccess(4)"},
+		{level: HostFSNone, want: "none"},
+		{level: HostFSReadOnly, want: "readonly"},
+		{level: HostFSReadWriteExistingFiles, want: "readwriteexistingfiles"},
+		{level: HostFSReadWrite, want: "readwrite"},
+		{level: HostFSAccess(-1), want: "HostFSAccess(-1)"},
+		{level: HostFSReadWrite + 1, want: "HostFSAccess(4)"},
 	} {
 		if got := tc.level.String(); got != tc.want {
 			t.Errorf("HostFSAccess(%d).String() = %q, want %q", tc.level, got, tc.want)
@@ -422,11 +422,11 @@ func TestHostFSAccess(t *testing.T) {
 	for _, invalid := range []HostFSAccess{-1, HostFSReadWrite + 1} {
 		opt := Options{HostFS: invalid}
 		for _, tc := range []struct {
-			name string
 			fn   func()
+			name string
 		}{
-			{"Vars", func() { _ = opt.Vars() }},
-			{"Rules", func() { _, _ = opt.Rules() }},
+			{name: "Vars", fn: func() { _ = opt.Vars() }},
+			{name: "Rules", fn: func() { _, _ = opt.Rules() }},
 		} {
 			func() {
 				defer func() {

@@ -31,22 +31,22 @@ import (
 
 // Reference describes the posture of process the sandbox was launched from.
 type Reference struct {
-	// Umask is the reference process's umask, e.g. "0022".
-	Umask string
-
-	// PermittedCaps is the reference process's permitted capability set.
-	PermittedCaps []string
 
 	// Limits is the reference process's resource limits.
 	Limits map[string]string
-
-	// StdioFDs holds the FD classes of the reference process's own
-	// stdin/stdout/stderr.
-	StdioFDs []string
+	// Umask is the reference process's umask, e.g. "0022".
+	Umask string
 
 	// TMPDIR is the value of the reference process's `TMPDIR` environment
 	// variable, or empty if it is unset.
 	TMPDIR string
+
+	// PermittedCaps is the reference process's permitted capability set.
+	PermittedCaps []string
+
+	// StdioFDs holds the FD classes of the reference process's own
+	// stdin/stdout/stderr.
+	StdioFDs []string
 }
 
 // SelfReference builds a `Reference` from the calling process.
@@ -199,32 +199,9 @@ type ExpectedOpts struct {
 	// Ref describes the process the sandbox was launched from.
 	Ref Reference
 
-	// Sandbox config options follow.
-
-	DirectFS bool
-
-	// NoDirectFSMounts is true when DirectFS is enabled at the sandbox level
-	// but no mount uses directfs (for example, directfs is suppressed via
-	// annotations on every mount, or all mounts are EROFS). The sandbox still
-	// starts with directfs credentials, capabilities, and umask, but closes
-	// /proc/self/fd and holds no host directory FDs.
-	NoDirectFSMounts bool
-
-	NetworkMode          string
-	EnableRaw            bool
-	RequiresCapSysPtrace bool
-	SpecHasUserNamespace bool
-	NetNamespaceTarget   string
-	CgoEnabled           bool
-	GoDebug              string
-	CoreTags             bool
-
-	// Cgroup is whether `runsc` put the sandbox in a cgroup.
-	Cgroup bool
-
-	// ChildOfRef is whether the sandbox is expected to be a direct child
-	// of the reference process. False under shim.
-	ChildOfRef bool
+	NetworkMode        string
+	NetNamespaceTarget string
+	GoDebug            string
 
 	// Umask defaults to Ref.Umask, then to "0022".
 	Umask string
@@ -239,6 +216,29 @@ type ExpectedOpts struct {
 	ExtraRootEntries []string
 	ExtraFDClasses   []string
 	ExtraMounts      []string
+
+	// Sandbox config options follow.
+
+	DirectFS bool
+
+	// NoDirectFSMounts is true when DirectFS is enabled at the sandbox level
+	// but no mount uses directfs (for example, directfs is suppressed via
+	// annotations on every mount, or all mounts are EROFS). The sandbox still
+	// starts with directfs credentials, capabilities, and umask, but closes
+	// /proc/self/fd and holds no host directory FDs.
+	NoDirectFSMounts     bool
+	EnableRaw            bool
+	RequiresCapSysPtrace bool
+	SpecHasUserNamespace bool
+	CgoEnabled           bool
+	CoreTags             bool
+
+	// Cgroup is whether `runsc` put the sandbox in a cgroup.
+	Cgroup bool
+
+	// ChildOfRef is whether the sandbox is expected to be a direct child
+	// of the reference process. False under shim.
+	ChildOfRef bool
 }
 
 // HostNetwork returns true if the sandbox is using hostinet.
