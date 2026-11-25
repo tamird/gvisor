@@ -112,11 +112,11 @@ func TestMain(m *testing.M) {
 // each Linux syscall.
 func TestSyscallTablesMatchLinux(t *testing.T) {
 	for _, tc := range []struct {
-		arch  string
 		table *kernel.SyscallTable
 		linux map[uintptr]string
 		// notSyscalls are consts from golang.org/x/sys that are not syscalls.
 		notSyscalls map[uintptr]bool
+		arch        string
 	}{
 		{arch: "amd64", table: AMD64, linux: linuxSyscallsAMD64},
 		{arch: "arm64", table: ARM64, linux: linuxSyscallsARM64, notSyscalls: map[uintptr]bool{244: true}},

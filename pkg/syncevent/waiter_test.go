@@ -56,11 +56,11 @@ func TestWaiterAsyncNotify(t *testing.T) {
 // never returns and the bubble's clock never advances.
 func TestWaiterInSynctest(t *testing.T) {
 	for _, tc := range []struct {
-		name string
 		wait func(*Waiter) Set
+		name string
 	}{
-		{"Wait", (*Waiter).Wait},
-		{"WaitAndAckAll", (*Waiter).WaitAndAckAll},
+		{name: "Wait", wait: (*Waiter).Wait},
+		{name: "WaitAndAckAll", wait: (*Waiter).WaitAndAckAll},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {

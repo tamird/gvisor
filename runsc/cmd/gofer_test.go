@@ -261,11 +261,11 @@ func TestHostFSAccess(t *testing.T) {
 func TestGoferFilterAccess(t *testing.T) {
 	for _, tc := range []struct {
 		name           string
+		cfgs           []connectionConfig
+		wantHostFS     filter.HostFSAccess
 		directFS       bool
 		allowUDSCreate bool
 		hasExtensions  bool
-		cfgs           []connectionConfig
-		wantHostFS     filter.HostFSAccess
 		wantUDSCreate  bool
 	}{
 		{
@@ -411,8 +411,8 @@ func TestRejectDirOrSymlinkRoot(t *testing.T) {
 	for _, tc := range []struct {
 		name              string
 		cfg               connectionConfig
-		directFS          bool
 		hostFS            filter.HostFSAccess
+		directFS          bool
 		udsCreateNarrowed bool
 		want              bool
 	}{
@@ -482,8 +482,8 @@ func TestRejectDirOrSymlinkRoot(t *testing.T) {
 
 func TestConnectionConfigs(t *testing.T) {
 	type wantCfg struct {
-		ioFD             int
 		mountPath        string
+		ioFD             int
 		readonly         bool
 		nonDir           bool
 		suppressDirectFS bool
@@ -501,12 +501,12 @@ func TestConnectionConfigs(t *testing.T) {
 		}
 	}
 	for _, tc := range []struct {
-		name       string
 		spec       *specs.Spec
+		name       string
 		mountConfs []specutils.GoferMountConf
 		ioFDs      []int
-		devIoFD    int
 		want       []wantCfg
+		devIoFD    int
 	}{
 		{
 			name: "no suppression",

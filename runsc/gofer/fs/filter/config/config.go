@@ -80,14 +80,14 @@ func (a HostFSAccess) String() string {
 
 // Options are seccomp filter related options.
 type Options struct {
+	VendorSyscalls   precompiledseccomp.VarSyscallNumbers
+	ExtraRules       []seccomp.SyscallRules
+	HostFS           HostFSAccess
+	ProcSelfFD       uint32
 	UDSOpenEnabled   bool
 	UDSCreateEnabled bool
 	ProfileEnabled   bool
-	HostFS           HostFSAccess
-	ProcSelfFD       uint32
 	CgoEnabled       bool
-	VendorSyscalls   precompiledseccomp.VarSyscallNumbers
-	ExtraRules       []seccomp.SyscallRules
 }
 
 // vendorSyscalls is the set of vendor-specific syscalls that the gofer may

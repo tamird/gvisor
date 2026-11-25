@@ -152,13 +152,13 @@ func TestStubFilterPrecompiled(t *testing.T) {
 	prev := map[string][]bpf.Instruction{}
 	for _, l := range layouts {
 		for _, test := range []struct {
-			name string
 			vars precompiledseccomp.Values
 			fn   func(precompiledseccomp.Values) *seccomp.Program
+			name string
 		}{
-			{progStub, stubfilter.StubProcessVars(l), stubfilter.StubProcess},
-			{progSysmsg, stubfilter.SysmsgThreadVars(l.Start, l.SysmsgStart), stubfilter.SysmsgThread},
-			{progSyscall, nil, stubfilter.SyscallThread},
+			{name: progStub, vars: stubfilter.StubProcessVars(l), fn: stubfilter.StubProcess},
+			{name: progSysmsg, vars: stubfilter.SysmsgThreadVars(l.Start, l.SysmsgStart), fn: stubfilter.SysmsgThread},
+			{name: progSyscall, fn: stubfilter.SyscallThread},
 		} {
 			want, _, err := test.fn(test.vars).Build()
 			if err != nil {

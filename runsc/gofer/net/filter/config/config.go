@@ -56,10 +56,10 @@ func (m Mode) String() string {
 
 // Options are seccomp filter related options.
 type Options struct {
+	ExtraRules     []seccomp.SyscallRules
 	ProfileEnabled bool
 	CgoEnabled     bool
 	Mode           Mode
-	ExtraRules     []seccomp.SyscallRules
 }
 
 // isInstrumentationEnabled returns whether there are any

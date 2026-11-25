@@ -1035,6 +1035,7 @@ var (
 
 func TestContainerHostFSAccess(t *testing.T) {
 	for _, tc := range []struct {
+		mutate      func(*config.Config, *specs.Spec)
 		name        string
 		noDirectFS  bool
 		hasDevGofer bool
@@ -1707,13 +1708,13 @@ func TestRootHostFSAccess(t *testing.T) {
 		spec.Linux.Devices = append(spec.Linux.Devices, specs.LinuxDevice{Path: "/dev/infiniband/uverbs0"})
 	}
 	for _, tc := range []struct {
+		mutate          func(*config.Config, *specs.Spec)
 		name            string
+		mountConfs      []specutils.GoferMountConf
+		want            filter.HostFSAccess
 		directFS        bool
 		noRootContainer bool
 		hasDevGofer     bool
-		mutate          func(*config.Config, *specs.Spec)
-		mountConfs      []specutils.GoferMountConf
-		want            filter.HostFSAccess
 	}{
 		{
 			name:       "single container without directfs",
@@ -1966,8 +1967,8 @@ func TestRootHostFSAccess(t *testing.T) {
 func TestCheckDirectFSMount(t *testing.T) {
 	for _, tc := range []struct {
 		name           string
-		disableSeccomp bool
 		hostFS         filter.HostFSAccess
+		disableSeccomp bool
 		wantErr        bool
 	}{
 		{name: "HostFSNone", hostFS: filter.HostFSNone, wantErr: true},
@@ -2171,10 +2172,10 @@ func TestHostFSAccessForSave(t *testing.T) {
 	for _, tc := range []struct {
 		name           string
 		state          loaderState
-		directFS       bool
-		disableSeccomp bool
 		hostFS         filter.HostFSAccess
 		want           filter.HostFSAccess
+		directFS       bool
+		disableSeccomp bool
 		wantErr        bool
 	}{
 		{
@@ -2268,10 +2269,10 @@ func TestHostFSAccessForSave(t *testing.T) {
 
 func TestSavedHostFSAccess(t *testing.T) {
 	for _, tc := range []struct {
-		name          string
 		metadata      map[string]string
-		want          filter.HostFSAccess
+		name          string
 		wantErrSubstr string
+		want          filter.HostFSAccess
 	}{
 		{
 			name:     "none",
@@ -2368,7 +2369,16 @@ func TestRestoreHostFSAccess(t *testing.T) {
 		return spec
 	}
 	for _, tc := range []struct {
-		name string
+		mutateRoot  func(*config.Config, *specs.Spec)
+		mutateOther func(*config.Config, *specs.Spec)
+		name        string
+		// saved is the access in the metadata of the checkpoint.
+		saved string
+		// rootConfs are the gofer mounts of the root container. Each element
+		// of otherConfs has the gofer mounts of another container.
+		rootConfs  []specutils.GoferMountConf
+		otherConfs [][]specutils.GoferMountConf
+		want       filter.HostFSAccess
 		// rootDirectFS and othersDirectFS are the directfs settings of the
 		// root container and of the other containers.
 		rootDirectFS    bool
@@ -2376,16 +2386,7 @@ func TestRestoreHostFSAccess(t *testing.T) {
 		noRootContainer bool
 		rootHasDevGof   bool
 		otherHasDevGof  bool
-		mutateRoot      func(*config.Config, *specs.Spec)
-		mutateOther     func(*config.Config, *specs.Spec)
-		// rootConfs are the gofer mounts of the root container. Each element
-		// of otherConfs has the gofer mounts of another container.
-		rootConfs  []specutils.GoferMountConf
-		otherConfs [][]specutils.GoferMountConf
-		// saved is the access in the metadata of the checkpoint.
-		saved   string
-		want    filter.HostFSAccess
-		wantErr bool
+		wantErr         bool
 	}{
 		{
 			name:         "single container erofs with saved none",

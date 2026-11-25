@@ -26,8 +26,8 @@ import (
 // most maxWrite bytes per Write.
 type chunkConn struct {
 	src      []byte
-	maxWrite int
 	written  bytes.Buffer
+	maxWrite int
 	writes   int
 }
 
