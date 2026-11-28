@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T14:39:11.468899+00:00",
+    "updatedAt": "2026-11-28T15:02:12.659416+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156952,27 +156952,43 @@
         {
           "label": "Final manual-target NoGo",
           "url": "https://github.com/tamird/gvisor/actions/runs/46153242794"
+        },
+        {
+          "label": "Qualified source",
+          "url": "https://github.com/tamird/gvisor/commit/6eb9e19ecd57754156f59f45d2423b1106718464"
+        },
+        {
+          "label": "Final binary, units and all NoGo validators",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46157020165"
+        },
+        {
+          "label": "Final real Firestore regressions",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46157022049"
+        },
+        {
+          "label": "Final Goimports and spelling",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46157020859"
         }
       ],
-      "summary": "The frozen 682189b91 revision is prepared to address the two 73a review findings, using transaction ReadTime and budgeted forward reconciliation with bounded per-item calls. Goimports/spelling passed; the existing owner’s terminal binary/unit/all-three-NoGo and Firestore regression receipts are pending. No publication decision is pending, and no deployed or realized refund has been measured.",
-      "nextStep": "The existing owner consumes the current binary/unit/NoGo and Firestore jobs, then obtains focused final review of the corrected source. Preserve source-bound prior proof and no-realized-refund limits; no new opening question or duplicate watcher.",
-      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
+      "summary": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
+      "nextStep": "Tamir decides whether to open the upstream PR for exact source 6eb9e19ecd57754156f59f45d2423b1106718464. Qualification and independent review are complete; no duplicate collection or validation is needed.",
+      "updatedAt": "2026-11-28T15:02:12.659416+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "The frozen 682189b91 revision is prepared to address the two 73a review findings, using transaction ReadTime and budgeted forward reconciliation with bounded per-item calls. Goimports/spelling passed; the existing owner’s terminal binary/unit/all-three-NoGo and Firestore regression receipts are pending. No publication decision is pending, and no deployed or realized refund has been measured.",
-        "nextAction": "The existing owner consumes the current binary/unit/NoGo and Firestore jobs, then obtains focused final review of the corrected source. Preserve source-bound prior proof and no-realized-refund limits; no new opening question or duplicate watcher.",
-        "recheckCondition": "Owner terminal qualification receipt for 682189b91 and subsequent final review.",
-        "curatedAt": "2026-11-28T14:39:11.468899+00:00",
-        "sourceHead": "682189b91c313ef1712129a352410d16c811281e",
-        "stage": "Corrections prepared; owning qualification in progress; final review/publication not ready.",
+        "disposition": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
+        "nextAction": "Tamir decides whether to open the upstream PR for exact source 6eb9e19ecd57754156f59f45d2423b1106718464. Qualification and independent review are complete; no duplicate collection or validation is needed.",
+        "recheckCondition": "Tamir answers the exact upstream PR-opening question for 6eb9e19ec.",
+        "curatedAt": "2026-11-28T15:02:12.659416+00:00",
+        "sourceHead": "6eb9e19ecd57754156f59f45d2423b1106718464",
+        "stage": "Qualified and independently reviewed; upstream PR-opening decision pending.",
         "reviewFindings": [
           {
             "finding": "An earlier-debit-day transaction retry can drop newer quota buckets.",
-            "disposition": "Source correction prepared in 682189b91; owning qualification and final review still required."
+            "disposition": "Corrected in final 6eb9e19ec; owning regressions passed and both independent reviewers accepted."
           },
           {
             "finding": "Reconciliation restarts at the front each minute; a persistent slow early lookup can exhaust the deadline and indefinitely postpone later refunds.",
-            "disposition": "Source correction prepared in 682189b91; owning qualification and final review still required."
+            "disposition": "Corrected in final 6eb9e19ec; owning regressions passed and both independent reviewers accepted."
           }
         ],
         "priorQualification": {
@@ -157007,34 +157023,55 @@
           ]
         },
         "qualification": {
-          "source": "682189b91c313ef1712129a352410d16c811281e",
-          "ci": "8ed24b6b17bf51ee2d34a4350d5fe967afb9bc56",
+          "source": "6eb9e19ecd57754156f59f45d2423b1106718464",
+          "ci": "04f0f8f58e41a257c0aa87d5fe97d76d1578d3f8",
+          "sourceBinding": "All eight coordinator files byte-identical native to CI; unchanged twelve-path RBE support projection only. Exact fork refs verified by provider readback.",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-reviewed-revision-qualification-receipt.json",
           "gates": {
-            "sourceFormat": {
-              "run": 46155251625,
-              "result": "PASS: goimports and spelling"
-            },
             "binaryUnitNoGo": {
-              "run": 46155250712,
-              "result": "Owner terminal receipt pending; last reported live"
+              "run": 46157020165,
+              "result": "PASS: binary, 16 unit XML entries and all three NoGo validators"
             },
             "FirestoreRegressions": {
-              "run": 46155252585,
-              "result": "Owner terminal receipt pending; last reported live"
+              "run": 46157022049,
+              "result": "PASS: 10 XML entries, no failures/errors/skips; emulator cleanup verified"
+            },
+            "canonicalSource": {
+              "run": 46157020859,
+              "result": "PASS: goimports and spelling"
+            },
+            "buildifier": {
+              "run": 46154922642,
+              "result": "PASS reused: BUILD postimage unchanged"
             }
           },
+          "independentReview": "Both independent final reviewers accepted the exact final source.",
           "limits": [
-            "No live GCE release, service deployment or realized refund measurement.",
-            "First observed exact-instance404 is a conservative end observation; delayed observation can reduce refunds. Charges never exceed the original reservation.",
-            "VM reset/reimage can preserve numeric identity; no per-job refund claim.",
-            "Prospective reservation intervals start at reservation; legacy aggregate-only debits remain unchanged.",
-            "New per-VM Firestore collection deployment permissions and production contention/latency have not been exercised.",
-            "No full C++ lint run; C++ inputs are unchanged."
+            "No live GCE release/deployment/refund measurement. Provider release callbacks are modeled in tests; datastore transactions run against official emulator.",
+            "Observed exact-instance404 time is an upper bound on release, with minute rounding; late observations reduce refunds but never create debt beyond original reserved cap.",
+            "VM reset/reimage may retain numeric identity, so no per-job actual-use promise.",
+            "Legacy aggregate-only accounting unchanged; prospective accounting starts at reservation.",
+            "New collection deployment permissions and production contention/latency not exercised.",
+            "No full C++ lint rerun: no changed C++ inputs."
           ]
-        }
+        },
+        "priorFailures": "Earlier source-bound failures remain in retained receipts: 682 exact-minute Firestore assertions exposed precision mismatch; subsequent shared microsecond normalization, matching VM deadline and nil-snapshot handling are covered by final passing regressions. Earlier tracker evidence remains at 7aa09a7fee6412039d391dc440f1c4975cac7500."
       },
-      "recheckCondition": "Owner terminal qualification receipt for 682189b91 and subsequent final review."
+      "recheckCondition": "Tamir answers the exact upstream PR-opening question for 6eb9e19ec.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "6eb9e19ecd57754156f59f45d2423b1106718464",
+        "baseHead": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7",
+        "url": "https://github.com/tamird/gvisor/commit/6eb9e19ecd57754156f59f45d2423b1106718464",
+        "title": "Refund unused First Pass VM time",
+        "summary": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
+        "body": "First Pass currently charges each untrusted assignment its full timeout,\neven when its VM is released early. Refund unused reserved time after\nCompute Engine confirms that the exact VM allocation no longer exists.\n\nKeep admission protected by an atomic quota reservation before granting\nVM capability. Coalesce overlapping grants on a reused VM, retain active\ncharges across coordinator restarts, and settle each allocation once.\nLate absence observations can reduce refunds, but cannot increase charges\nbeyond the original reservation. Existing aggregate-only debits stay\nunchanged.\n\nBuild 3012 recorded 229.40 syscall job-minutes (239 when each job is rounded\nup) against 1,200 reserved minutes. These are job durations, not confirmed\nVM allocation durations or measured refunds; they exclude VM setup, idle\ntime and cleanup.\n\nValidation covers the coordinator binary, quota/reuse/release and job\nretry tests, real Firestore emulator transactions and restart recovery,\nNoGo, Goimports, Buildifier and spelling. Provider-confirmed release is\nverified at the callback boundary; no live service deployment or refund\nmeasurement was performed.\n\nPosted by Codex on behalf of @tamird.\n",
+        "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-proposed-pr-body.txt",
+        "sourceSha256": "7b613791588f95eaf6a299be7037c5e0a506ea92a82f819be21ace8e61cf8042",
+        "reviewCommand": "git show 6eb9e19ecd57754156f59f45d2423b1106718464"
+      }
     }
   ],
-  "updatedAt": "2026-11-28T14:39:11.468899+00:00"
+  "updatedAt": "2026-11-28T15:02:12.659416+00:00"
 }
