@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T14:00:23.206098+00:00",
+    "updatedAt": "2026-11-28T14:20:29.446304+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156479,9 +156479,9 @@
       "head": "fca9e4659b1d6598fa5e75ed04bcb565e62ed20d",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
-      "summary": "FIFO collection 46143727141 completed successfully: six 128-case functional visits and fifty 128-case baseline A/A visits all passed, cleanup passed and all 18 product hashes stayed unchanged. A/A failed all five operational ±5% uncertainty gates; A/B was not run. Fork-only CI has permanent authorization; this is a scientific stability hold, not a pending execution decision.",
-      "nextStep": "Preserve the failed control and hold A/B. The existing owner and root assess the measurement limitation before any new measurement plan or source-publication decision.",
+      "updatedAt": "2026-11-28T14:20:29.446304+00:00",
+      "summary": "Fork qualification is permanently authorized and the full functional workload passed, but the existing same-source A/A failed stability and A/B remains held. Retained same-source full visits span 107–255 ms after warmup. Of 6,144 successful individual GTest cases, 5,856 report 0 ms, so those per-case timestamps cannot separate FIFO execution from end-to-end startup/teardown variability at their resolution. This does not establish a physical cause or clear the failed A/A stability gates.",
+      "nextStep": "Preserve the original full workload, gates and failed evidence. Recheck only with a measurement design capable of attributing variability while retaining end-to-end coverage; no unchanged timing retry, extra samples, A/B or contention inference.",
       "findings": [
         {
           "text": "First Pass 3050 had a 300-second FifoTest.FifoOtrunc timeout under systrap_shared; retry passed. The failed/current FIFO source files are identical. A generation-aware outer wait can still lose a transient peer because its registration recheck used counts only. Source review accepts the defensive gap repair; the stack is consistent, not a demonstrated interleaving.",
@@ -156498,6 +156498,15 @@
             {
               "label": "Separate interrupted-open proposal",
               "url": "https://github.com/gvisor/gvisor/pull/14849"
+            }
+          ]
+        },
+        {
+          "text": "Retained same-source full visits span 107–255 ms after warmup. Of 6,144 successful individual GTest cases, 5,856 report 0 ms, so those per-case timestamps cannot separate FIFO execution from end-to-end startup/teardown variability at their resolution. This does not establish a physical cause or clear the failed A/A stability gates.",
+          "evidence": [
+            {
+              "label": "Retained full workload and A/A measurement",
+              "url": "https://github.com/tamird/gvisor/actions/runs/46143727141"
             }
           ]
         }
@@ -156544,10 +156553,10 @@
         "owner": "approved_rebase_queue",
         "technicalOwner": "approved_rebase_queue",
         "sourceHead": "fca9e4659b1d6598fa5e75ed04bcb565e62ed20d",
-        "disposition": "FIFO collection 46143727141 completed successfully: six 128-case functional visits and fifty 128-case baseline A/A visits all passed, cleanup passed and all 18 product hashes stayed unchanged. A/A failed all five operational ±5% uncertainty gates; A/B was not run. Fork-only CI has permanent authorization; this is a scientific stability hold, not a pending execution decision.",
-        "nextAction": "Preserve the failed control and hold A/B. The existing owner and root assess the measurement limitation before any new measurement plan or source-publication decision.",
-        "recheckCondition": "A new accepted measurement plan or substantive source/review evidence; no unchanged timing retry.",
-        "curatedAt": "2026-11-28T12:30:29.204554+00:00",
+        "disposition": "Fork qualification is permanently authorized and the full functional workload passed, but the existing same-source A/A failed stability and A/B remains held. Retained same-source full visits span 107–255 ms after warmup. Of 6,144 successful individual GTest cases, 5,856 report 0 ms, so those per-case timestamps cannot separate FIFO execution from end-to-end startup/teardown variability at their resolution. This does not establish a physical cause or clear the failed A/A stability gates.",
+        "nextAction": "Preserve the original full workload, gates and failed evidence. Recheck only with a measurement design capable of attributing variability while retaining end-to-end coverage; no unchanged timing retry, extra samples, A/B or contention inference.",
+        "recheckCondition": "A concrete measurement design that can attribute variability without dropping end-to-end coverage.",
+        "curatedAt": "2026-11-28T14:20:29.446304+00:00",
         "qualification": {
           "native": "fca9e4659b1d6598fa5e75ed04bcb565e62ed20d",
           "CI": "b4f0dd029f908adf2da3fec6b42d315295d32bc7",
@@ -156630,6 +156639,17 @@
           "status": "standing",
           "scope": "Fork-only qualification on existing infrastructure",
           "observedAt": "2026-11-28T12:30:29.204554+00:00"
+        },
+        "measurementAssessment": {
+          "sourceRun": 46143727141,
+          "scope": "Retained pair files only; warmup excluded.",
+          "visitMilliseconds": [
+            107,
+            255
+          ],
+          "individualGTestCases": 6144,
+          "zeroMillisecondCases": 5856,
+          "limit": "Per-case resolution cannot separate FIFO work from startup/teardown variation; no physical cause established."
         }
       },
       "settledReviews": [
@@ -156644,7 +156664,8 @@
           "observedAt": "2026-11-28T12:30:29.204554+00:00",
           "note": "Fork-only qualifications have permanent standing authorization. This settles the execution question, not source-publication approval."
         }
-      ]
+      ],
+      "recheckCondition": "A concrete measurement design that can attribute variability without dropping end-to-end coverage."
     },
     {
       "id": "investigation:first-pass-superseded-uploads",
@@ -156747,7 +156768,7 @@
       "id": "investigation:first-pass-quota-accounting",
       "repo": "google/gvisor",
       "group": "rbe",
-      "title": "Settle First Pass reservations using actual job time",
+      "title": "Refund unused First Pass VM reservations",
       "status": "active",
       "owner": "approved_rebase_queue",
       "findings": [
@@ -156781,19 +156802,83 @@
         {
           "label": "Twenty completed syscall jobs",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3012"
+        },
+        {
+          "label": "Source requiring review corrections",
+          "url": "https://github.com/tamird/gvisor/commit/73a996892b5b89bc8264d9432ee6732db78f208d"
+        },
+        {
+          "label": "Owning binary/unit/NoGo gates",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46152231423"
+        },
+        {
+          "label": "Canonical source checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46152326137"
+        },
+        {
+          "label": "Firestore emulator concurrency and cleanup",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46152571303"
+        },
+        {
+          "label": "Final manual-target NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46153242794"
         }
       ],
-      "summary": "Actual-time charging is the primary quota action, owned by approved_rebase_queue. Keep reservation at admission; persist per-instance assignments with debit dates and settle unused tails idempotently only on confirmed exact-instance deletion (provider GET returns 404) or transfer to another billed assignment. Current code has no normal completion callback or assignment mapping, so past debits cannot safely be backfilled. First Pass 3012 used 229.4 job-minutes (239 rounded per job) versus 1,200 reserved, but job timestamps exclude VM setup/teardown and prove no actual VM saving. Deployed finish-to-release delay remains unmeasured; no contributor decision is needed for feasibility.",
-      "nextStep": "Reconcile the coordinator’s admission-reservation/granted-VM-lifetime invariant with settlement after job completion. Establish trustworthy completion/teardown accounting before proposing a source change; do not treat Buildkite job timestamps as total VM usage.",
-      "updatedAt": "2026-11-28T12:39:21.424806+00:00",
+      "summary": "The prospective quota implementation 73a996892 passed its owning unit/compiler, source and Firestore-emulator gates, but independent review requires two corrections: earlier-day transaction retries can drop newer quota buckets, and repeated scans from the front can let one slow lookup indefinitely delay later refunds. approved_rebase_queue is fixing transaction ordering, bounded per-item lookups and forward pagination. No opening decision is pending. No live GCE release, deployment or realized refund has been measured; observed job time is not total VM usage.",
+      "nextStep": "approved_rebase_queue fixes both review findings, validates their regression boundaries and obtains focused final review before any source/publication decision. Preserve admission reservations, existing quota limits and conservative provider-confirmed settlement; do not infer historical refunds or deployed savings.",
+      "updatedAt": "2026-11-28T14:20:02.536954+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Actual-time charging is the primary quota action, owned by approved_rebase_queue. The coordinator explicitly accounts for granted VM lifetime. First Pass 3012’s 20 passed syscall jobs used 229.4 job-minutes, or 239 when rounded per job, versus 1,200 reserved minutes. Job timestamps exclude worker setup/teardown and do not establish total VM usage. The timeout and ten-shard proposals are held/superseded and await no decision.",
-        "nextAction": "Develop the prospective durable assignment/reserve/settle change under the existing owner; preserve admission reservation and the VM-lifetime invariant. Establish deployed release behavior before estimating savings. Do not backfill historical refunds from job timestamps.",
-        "recheckCondition": "Source-backed accounting findings or a reviewed implementation candidate.",
-        "curatedAt": "2026-11-28T12:39:21.424806+00:00"
-      }
+        "disposition": "The prospective quota implementation 73a996892 passed its owning unit/compiler, source and Firestore-emulator gates, but independent review requires two corrections: earlier-day transaction retries can drop newer quota buckets, and repeated scans from the front can let one slow lookup indefinitely delay later refunds. approved_rebase_queue is fixing transaction ordering, bounded per-item lookups and forward pagination. No opening decision is pending. No live GCE release, deployment or realized refund has been measured; observed job time is not total VM usage.",
+        "nextAction": "approved_rebase_queue fixes both review findings, validates their regression boundaries and obtains focused final review before any source/publication decision. Preserve admission reservations, existing quota limits and conservative provider-confirmed settlement; do not infer historical refunds or deployed savings.",
+        "recheckCondition": "Corrected exact source and affected qualification/review results; actual deployment and realized usage are separate later gates.",
+        "curatedAt": "2026-11-28T14:20:02.536954+00:00",
+        "sourceHead": "73a996892b5b89bc8264d9432ee6732db78f208d",
+        "stage": "Revision required after independent review; no upstream-opening decision.",
+        "qualification": {
+          "source": "73a996892b5b89bc8264d9432ee6732db78f208d",
+          "testedGoSource": "ba24bc3c600d7c4f52ad7276baad37b38c4355b5",
+          "sourceBinding": "BUILD local tag removed; manual retained; explicit local TestRunner invocation documented. All Go files, target source/dependency lists and source/toolchain base unchanged.",
+          "gates": {
+            "binaryUnitNoGo": {
+              "run": 46152231423,
+              "result": "PASS"
+            },
+            "canonicalSource": {
+              "run": 46152326137,
+              "result": "PASS: goimports, Buildifier and spelling"
+            },
+            "FirestoreEmulator": {
+              "run": 46152571303,
+              "result": "PASS: concurrency/restart cases, caller exit0 and emulator cleanup verified"
+            },
+            "manualTestNoGo": {
+              "run": 46153242794,
+              "result": "PASS on final target metadata"
+            }
+          },
+          "limits": [
+            "No live GCE release, service deployment or realized refund measurement.",
+            "First observed exact-instance404 is a conservative end observation; delayed observation can reduce refunds. Charges never exceed the original reservation.",
+            "VM reset/reimage can preserve numeric identity; no per-job refund claim.",
+            "Prospective reservation intervals start at reservation; legacy aggregate-only debits remain unchanged.",
+            "New per-VM Firestore collection deployment permissions and production contention/latency have not been exercised.",
+            "No full C++ lint run; C++ inputs are unchanged."
+          ]
+        },
+        "reviewFindings": [
+          {
+            "finding": "An earlier-debit-day transaction retry can drop newer quota buckets.",
+            "disposition": "Owner correcting transaction ordering; source not ready for publication."
+          },
+          {
+            "finding": "Reconciliation restarts at the front each minute; a persistent slow early lookup can exhaust the deadline and indefinitely postpone later refunds.",
+            "disposition": "Owner implementing bounded per-item lookups and forward pagination."
+          }
+        ]
+      },
+      "recheckCondition": "Corrected exact source and affected qualification/review results; actual deployment and realized usage are separate later gates."
     }
   ],
-  "updatedAt": "2026-11-28T14:00:23.206098+00:00"
+  "updatedAt": "2026-11-28T14:20:29.446304+00:00"
 }
