@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+    "updatedAt": "2026-11-28T16:32:50.097882+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -110940,13 +110940,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The approved cache source is delivered as #18050 at 4eee7d5b3, with only approved comments/spacing after e62 and verified parsed-YAML equality. Its upstream workflows reject third-party setup-bazel before Bazel; actions_bazel_cache owns a GitHub-owned actions/cache repair. The source opening queue is complete. The #17832 issue-prose decision remains independent; existing cache/Go proofs remain source-bound.",
+      "summary": "Published #18050 remains at 4eee7d5b3. The GitHub-owned cache repair c70634592 is qualified and reviewed, with the exact upstream-amendment decision pending on its canonical PR card. Preserve earned cache/Go proofs and the immutable first-writer limitation. The #17832 issue-prose decision remains independent.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The approved cache source is delivered as #18050 at 4eee7d5b3, with only approved comments/spacing after e62 and verified parsed-YAML equality. Its upstream workflows reject third-party setup-bazel before Bazel; actions_bazel_cache owns a GitHub-owned actions/cache repair. The source opening queue is complete. The #17832 issue-prose decision remains independent; existing cache/Go proofs remain source-bound.",
-        "nextAction": "Follow #18050’s owned action-policy repair and changed-source qualification. Preserve the separate #17832 issue-prose decision; no duplicate PR-opening question or policy relaxation.",
-        "recheckCondition": "Owner’s repair/source or substantive #18050 CI/review change; independent issue-prose decision.",
+        "disposition": "Published #18050 remains at 4eee7d5b3. The GitHub-owned cache repair c70634592 is qualified and reviewed, with the exact upstream-amendment decision pending on its canonical PR card. Preserve earned cache/Go proofs and the immutable first-writer limitation. The #17832 issue-prose decision remains independent.",
+        "nextAction": "Follow the exact #18050 c70634592 amendment decision and subsequent source-bound CI. Keep the independent #17832 issue-prose decision and retired opening histories distinct.",
+        "recheckCondition": "Answer to the canonical #18050 amendment decision or a substantive changed-source/CI event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -110976,7 +110976,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "curatedAt": "2026-11-28T16:32:50.097882+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -111302,7 +111302,7 @@
           "approvedSource": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512"
         }
       },
-      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "updatedAt": "2026-11-28T16:32:50.097882+00:00",
       "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
       "reviewWatch": {
         "inspected": [
@@ -115586,16 +115586,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "4eee7d5b3430ee461d63ce41667205db1487b970",
       "status": "open",
-      "summary": "The approved cache change is published as #18050 at 4eee7d5b3. Comments/spacing were updated; parsed YAML is equivalent to qualified e62. Upstream-owned workflows reject the third-party setup-bazel action before Bazel runs. actions_bazel_cache owns the repair using GitHub-owned actions/cache; no policy relaxation or unchanged retry. First Pass admission is separate. Earned cache-sharing and Go-worktree proofs retain their original source scope.",
-      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "summary": "Fork repair c70634592 uses the pinned GitHub-owned actions/cache action and is qualified and independently reviewed. Native Gazelle saved an exact entry; dependent Docker Governance restored it with two disk hits and writable cache mounts. The upstream-amendment question is pending; public #18050 remains at 4eee7d5b3. Immutable cache entries retain first-writer coverage; no cumulative cache or speedup claim. First Pass admission remains separate.",
+      "updatedAt": "2026-11-28T16:32:50.097882+00:00",
       "followup": {
         "owner": "actions_bazel_cache",
         "sourceHead": "4eee7d5b3430ee461d63ce41667205db1487b970",
         "approvedSource": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
-        "disposition": "The approved cache change is published as #18050 at 4eee7d5b3. Comments/spacing were updated; parsed YAML is equivalent to qualified e62. Upstream-owned workflows reject the third-party setup-bazel action before Bazel runs. actions_bazel_cache owns the repair using GitHub-owned actions/cache; no policy relaxation or unchanged retry. First Pass admission is separate. Earned cache-sharing and Go-worktree proofs retain their original source scope.",
-        "nextAction": "Replace the rejected third-party setup-bazel integration with GitHub-owned actions/cache through the existing owner, then qualify the changed mechanism. Keep upstream action policy intact; follow First Pass admission separately. Existing reviewer requests are already captured.",
-        "recheckCondition": "Owner’s repaired source/qualification, substantive review or separate First Pass admission evidence.",
-        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "disposition": "Fork repair c70634592 uses the pinned GitHub-owned actions/cache action and is qualified and independently reviewed. Native Gazelle saved an exact entry; dependent Docker Governance restored it with two disk hits and writable cache mounts. The upstream-amendment question is pending; public #18050 remains at 4eee7d5b3. Immutable cache entries retain first-writer coverage; no cumulative cache or speedup claim. First Pass admission remains separate.",
+        "nextAction": "Tamir decides whether to amend #18050 with exact c7063459245822f1ba467134f30bd3cd0a82998c. Preserve the existing upstream action policy, current public head and scoped caller proofs; no unchanged retry or duplicate review request.",
+        "recheckCondition": "Answer to the exact c70634592 amendment question or genuinely new source/CI requirements.",
+        "curatedAt": "2026-11-28T16:32:50.097882+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -115607,7 +115607,24 @@
           "owner": "actions_bazel_cache",
           "evidence": "https://github.com/gvisor/gvisor/actions/runs/46163872111/job/141036977363",
           "stage": "Rejected third-party setup-bazel before any Bazel work",
-          "repair": "GitHub-owned actions/cache; no policy change."
+          "repair": "Fork c70634592 qualified with GitHub-owned actions/cache; upstream source remains 4eee pending amendment approval."
+        },
+        "stage": "Fork repair qualified/reviewed; upstream amendment pending.",
+        "pendingAmendment": {
+          "head": "c7063459245822f1ba467134f30bd3cd0a82998c",
+          "ci": "193771d9342b417921d2399a3dc07dc796ee4e8a",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-owned-cache-receipt.json",
+          "run": 46165073615,
+          "result": "PASS:native Gazelle save;dependent Docker Governance exact restore,2 disk hits,both mounts writable",
+          "review": "GitHub-owned action and changed comment final reviews passed.",
+          "limits": [
+            "Single immutable snapshot is first-writer coverage, not a merged all-job action cache",
+            "No source-version epoch/hashFiles or run-ID keys added",
+            "Prior actual Go worktree and Docker whitespace/source-path evidence reused for unchanged inputs",
+            "Fork validation does not execute the enterprise allowlist itself; source uses GitHub-created SHA-pinned actions/cache, matching observed restriction. Upstream CI awaits authorized amendment.",
+            "Two real caller styles were validated as sequential jobs in one qualification workflow at the same key; no live cross-workflow timing comparison or merged-cache coverage claim.",
+            "Prior full Go worktree/bundle run46150987130 retained for unchanged commands; new cache action reads the stored key, not source-manifest hashes."
+          ]
         }
       },
       "evidence": [
@@ -115626,8 +115643,25 @@
         {
           "label": "Cross-workflow cache restore proof",
           "url": "https://github.com/tamird/gvisor/actions/runs/46148909179"
+        },
+        {
+          "label": "GitHub-owned cache native/Docker caller proof",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46165073615"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "c7063459245822f1ba467134f30bd3cd0a82998c",
+        "baseHead": "4eee7d5b3430ee461d63ce41667205db1487b970",
+        "url": "https://github.com/tamird/gvisor/commit/c70634592",
+        "title": "Use GitHub-owned cache in #18050",
+        "summary": "Fork repair c70634592 uses the pinned GitHub-owned actions/cache action and is qualified and independently reviewed. Native Gazelle saved an exact entry; dependent Docker Governance restored it with two disk hits and writable cache mounts. The upstream-amendment question is pending; public #18050 remains at 4eee7d5b3. Immutable cache entries retain first-writer coverage; no cumulative cache or speedup claim. First Pass admission remains separate.",
+        "body": "Restore Bazel disk, repository and Bazelisk caches across the nine Bazel job definitions in eight GitHub Actions workflows. Use the pinned GitHub-owned cache action with shared platform/architecture keys for each source revision and a shared restore prefix.\n\nConfigure native Bazel and Docker-wrapped Make builds to use the same cached disk and repository directories. Include local action metadata in workflow lint inputs, and build the generated Go branch in a linked worktree to preserve the workflow checkout.\n\nPosted by Codex on behalf of @tamird.\n",
+        "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-owned-cache-pr-body.txt",
+        "sourceSha256": "28a6cf29a3d95fd45ddb2874eb62446690d31733307cfc8cb3f1f30c69ae85c0",
+        "reviewCommand": "git diff 4eee7d5b3430ee461d63ce41667205db1487b970 c7063459245822f1ba467134f30bd3cd0a82998c"
+      }
     }
   ],
   "edges": [
@@ -157360,19 +157394,35 @@
         {
           "label": "Final Goimports and spelling",
           "url": "https://github.com/tamird/gvisor/actions/runs/46157020859"
+        },
+        {
+          "label": "Final quota firestore qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46164890598"
+        },
+        {
+          "label": "Final quota nogo qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46164892529"
+        },
+        {
+          "label": "Final quota source qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46164888955"
+        },
+        {
+          "label": "Consolidated quota source",
+          "url": "https://github.com/tamird/gvisor/commit/b8733e7c5"
         }
       ],
-      "summary": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
-      "nextStep": "Tamir decides whether to open the upstream PR for exact source 6eb9e19ecd57754156f59f45d2423b1106718464. Qualification and independent review are complete; no duplicate collection or validation is needed.",
-      "updatedAt": "2026-11-28T15:02:12.659416+00:00",
+      "summary": "Final quota candidate b8733e7c5 retains unchanged production/BUILD code and reduces tests by 121 lines. Real Firestore 9-case regressions, final Firestore NoGo and source checks passed; unchanged 16-case pure-unit/NoGo proof is reused. Final review is clear. The exact “Refund unused First Pass VM time” opening question is pending; old 6eb is superseded. No upstream PR, deployment or realized refund measurement.",
+      "nextStep": "Tamir decides the exact b8733e7c53153beeda9e22975b306df2875805d5 upstream-opening question. Source qualification and review are complete; preserve prospective-only accounting and no-realized-refund limits.",
+      "updatedAt": "2026-11-28T16:32:50.097882+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
-        "nextAction": "Tamir decides whether to open the upstream PR for exact source 6eb9e19ecd57754156f59f45d2423b1106718464. Qualification and independent review are complete; no duplicate collection or validation is needed.",
-        "recheckCondition": "Tamir answers the exact upstream PR-opening question for 6eb9e19ec.",
-        "curatedAt": "2026-11-28T15:02:12.659416+00:00",
-        "sourceHead": "6eb9e19ecd57754156f59f45d2423b1106718464",
-        "stage": "Qualified and independently reviewed; upstream PR-opening decision pending.",
+        "disposition": "Final quota candidate b8733e7c5 retains unchanged production/BUILD code and reduces tests by 121 lines. Real Firestore 9-case regressions, final Firestore NoGo and source checks passed; unchanged 16-case pure-unit/NoGo proof is reused. Final review is clear. The exact “Refund unused First Pass VM time” opening question is pending; old 6eb is superseded. No upstream PR, deployment or realized refund measurement.",
+        "nextAction": "Tamir decides the exact b8733e7c53153beeda9e22975b306df2875805d5 upstream-opening question. Source qualification and review are complete; preserve prospective-only accounting and no-realized-refund limits.",
+        "recheckCondition": "Answer to the exact b8733e7c5 upstream-opening question or a substantive source requirement.",
+        "curatedAt": "2026-11-28T16:32:50.097882+00:00",
+        "sourceHead": "b8733e7c53153beeda9e22975b306df2875805d5",
+        "stage": "Qualified and reviewed; replacement upstream-opening decision pending.",
         "reviewFindings": [
           {
             "finding": "An earlier-debit-day transaction retry can drop newer quota buckets.",
@@ -157415,29 +157465,29 @@
           ]
         },
         "qualification": {
-          "source": "6eb9e19ecd57754156f59f45d2423b1106718464",
-          "ci": "04f0f8f58e41a257c0aa87d5fe97d76d1578d3f8",
-          "sourceBinding": "All eight coordinator files byte-identical native to CI; unchanged twelve-path RBE support projection only. Exact fork refs verified by provider readback.",
-          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-reviewed-revision-qualification-receipt.json",
+          "source": "b8733e7c53153beeda9e22975b306df2875805d5",
+          "ci": "630f105a9fd017142d0b38112a9bbfd10a5e5f24",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-consolidated-revision-receipt.json",
+          "scope": "Production and BUILD unchanged from 6eb; two test files net121 lines smaller. Prior production/binary/Buildifier proof remains input-scoped.",
           "gates": {
-            "binaryUnitNoGo": {
-              "run": 46157020165,
-              "result": "PASS: binary, 16 unit XML entries and all three NoGo validators"
+            "realFirestore": {
+              "run": 46164890598,
+              "result": "PASS:9 XML cases,0 failures/errors/skips; emulator removed and caller exit0"
             },
-            "FirestoreRegressions": {
-              "run": 46157022049,
-              "result": "PASS: 10 XML entries, no failures/errors/skips; emulator cleanup verified"
+            "finalFirestoreNoGo": {
+              "run": 46164892529,
+              "result": "PASS:1 actual XML case"
             },
-            "canonicalSource": {
-              "run": 46157020859,
-              "result": "PASS: goimports and spelling"
+            "source": {
+              "run": 46164888955,
+              "result": "PASS:Goimports/spelling and preservation"
             },
-            "buildifier": {
-              "run": 46154922642,
-              "result": "PASS reused: BUILD postimage unchanged"
+            "reusedPureUnit": {
+              "run": 46163732505,
+              "result": "PASS reused:16 actual pure-unit cases and owning unit NoGo; inputs unchanged"
             }
           },
-          "independentReview": "Both independent final reviewers accepted the exact final source.",
+          "independentReview": "Final review clear; compact stale10-minute admission/cancellation regression retained.",
           "limits": [
             "No live GCE release/deployment/refund measurement. Provider release callbacks are modeled in tests; datastore transactions run against official emulator.",
             "Observed exact-instance404 time is an upper bound on release, with minute rounding; late observations reduce refunds but never create debt beyond original reserved cap.",
@@ -157447,23 +157497,40 @@
             "No full C++ lint rerun: no changed C++ inputs."
           ]
         },
-        "priorFailures": "Earlier source-bound failures remain in retained receipts: 682 exact-minute Firestore assertions exposed precision mismatch; subsequent shared microsecond normalization, matching VM deadline and nil-snapshot handling are covered by final passing regressions. Earlier tracker evidence remains at 7aa09a7fee6412039d391dc440f1c4975cac7500."
+        "priorFailures": "Earlier source-bound failures remain in retained receipts: 682 exact-minute Firestore assertions exposed precision mismatch; subsequent shared microsecond normalization, matching VM deadline and nil-snapshot handling are covered by final passing regressions. Earlier tracker evidence remains at 7aa09a7fee6412039d391dc440f1c4975cac7500.",
+        "supersededQualification": {
+          "source": "6eb9e19ecd57754156f59f45d2423b1106718464",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-reviewed-revision-qualification-receipt.json",
+          "trackerCommit": "4f559774bdc2c1f38533bd747e311d3b9a7b3667"
+        }
       },
-      "recheckCondition": "Tamir answers the exact upstream PR-opening question for 6eb9e19ec.",
+      "recheckCondition": "Answer to the exact b8733e7c5 upstream-opening question or a substantive source requirement.",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "6eb9e19ecd57754156f59f45d2423b1106718464",
+        "head": "b8733e7c53153beeda9e22975b306df2875805d5",
         "baseHead": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7",
-        "url": "https://github.com/tamird/gvisor/commit/6eb9e19ecd57754156f59f45d2423b1106718464",
+        "url": "https://github.com/tamird/gvisor/commit/b8733e7c5",
         "title": "Refund unused First Pass VM time",
-        "summary": "The final 6eb9e19ec revision passed coordinator binary/unit, all three NoGo validators, real Firestore emulator regressions and source checks; both independent final reviewers accepted it. The decision to open “Refund unused First Pass VM time” is pending. No upstream PR, deployment or realized refund measurement.",
+        "summary": "Final quota candidate b8733e7c5 retains unchanged production/BUILD code and reduces tests by 121 lines. Real Firestore 9-case regressions, final Firestore NoGo and source checks passed; unchanged 16-case pure-unit/NoGo proof is reused. Final review is clear. The exact “Refund unused First Pass VM time” opening question is pending; old 6eb is superseded. No upstream PR, deployment or realized refund measurement.",
         "body": "First Pass currently charges each untrusted assignment its full timeout,\neven when its VM is released early. Refund unused reserved time after\nCompute Engine confirms that the exact VM allocation no longer exists.\n\nKeep admission protected by an atomic quota reservation before granting\nVM capability. Coalesce overlapping grants on a reused VM, retain active\ncharges across coordinator restarts, and settle each allocation once.\nLate absence observations can reduce refunds, but cannot increase charges\nbeyond the original reservation. Existing aggregate-only debits stay\nunchanged.\n\nBuild 3012 recorded 229.40 syscall job-minutes (239 when each job is rounded\nup) against 1,200 reserved minutes. These are job durations, not confirmed\nVM allocation durations or measured refunds; they exclude VM setup, idle\ntime and cleanup.\n\nValidation covers the coordinator binary, quota/reuse/release and job\nretry tests, real Firestore emulator transactions and restart recovery,\nNoGo, Goimports, Buildifier and spelling. Provider-confirmed release is\nverified at the callback boundary; no live service deployment or refund\nmeasurement was performed.\n\nPosted by Codex on behalf of @tamird.\n",
         "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-proposed-pr-body.txt",
         "sourceSha256": "7b613791588f95eaf6a299be7037c5e0a506ea92a82f819be21ace8e61cf8042",
-        "reviewCommand": "git show 6eb9e19ecd57754156f59f45d2423b1106718464"
-      }
+        "reviewCommand": "git show b8733e7c53153beeda9e22975b306df2875805d5"
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "6eb9e19ecd57754156f59f45d2423b1106718464",
+          "url": "https://github.com/tamird/gvisor/commit/6eb9e19ecd57754156f59f45d2423b1106718464",
+          "title": "Refund unused First Pass VM time",
+          "outcome": "superseded",
+          "observedAt": "2026-11-28T16:32:50.097882+00:00",
+          "note": "Unanswered opening question superseded by final b8733e7c5 test-consolidated source. No approval inferred."
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-28T16:23:54.393271+00:00"
+  "updatedAt": "2026-11-28T16:32:50.097882+00:00"
 }
