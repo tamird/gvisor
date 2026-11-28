@@ -8,6 +8,7 @@ name: Gazelle
     branches:
       - master
       - "release/**"
+      - "qualification/actions-owned-cache-20261128"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,9 +25,71 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        ref: c7063459245822f1ba467134f30bd3cd0a82998c
 
     - uses: ./.github/actions/setup-bazel
 
+    - name: Verify native cache paths
+      run: |
+        test "$(git rev-parse HEAD)" = c7063459245822f1ba467134f30bd3cd0a82998c
+        test -z "${BAZELISK_GITHUB_TOKEN-}"
+        command -v bazel
+        readlink -f "$(command -v bazel)"
+        bazel --version
+        bazel info --announce_rc output_base
+        test -d "$HOME/.cache/bazelisk"
+        test "$BAZEL_DISK_CACHE" = "$HOME/.cache/bazel-disk"
+        test "$BAZEL_REPOSITORY_CACHE" = "$HOME/.cache/bazel-repo"
+        cat "$HOME/.bazelrc"
+
+    - name: Check workflow sources
+      run: bazel test --test_output=errors //:github_actions_test //:github_workflows_test
+
     # The runner's bazel is bazelisk, which honors .bazelversion.
     - name: Check BUILD files (apply reported diffs with bazel run //:gazelle_fix)
-      run: bazel run //:gazelle_check
+      run: bazel run --announce_rc //:gazelle_check
+
+    - name: Verify populated native caches
+      run: |
+        python3 - <<'VERIFY'
+        import pathlib
+        home = pathlib.Path.home()
+        for name in ('bazelisk', 'bazel-disk', 'bazel-repo'):
+            cache = home / '.cache' / name
+            assert cache.is_dir() and any(cache.iterdir()), cache
+            print(f'Populated native cache: {cache}')
+        VERIFY
+        git diff --exit-code
+        git diff --cached --exit-code
+
+  governance-check:
+    needs: gazelle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        ref: c7063459245822f1ba467134f30bd3cd0a82998c
+
+    - uses: ./.github/actions/setup-bazel
+
+    - run: make governance-check
+
+    - name: Verify Docker cache mounts
+      run: |
+        python3 - <<'VERIFY'
+        import json, os, pathlib, subprocess
+        containers = subprocess.check_output(['docker', 'ps', '--filter', 'name=gvisor-bazel-', '--format', '{{.ID}}'], text=True).split()
+        assert len(containers) == 1, containers
+        container = containers[0]
+        mounts = json.loads(subprocess.check_output(['docker', 'inspect', container], text=True))[0]['Mounts']
+        expected = {'/tmp/gvisor-bazel-disk-cache': os.environ['BAZEL_DISK_CACHE'], '/tmp/gvisor-bazel-repository-cache': os.environ['BAZEL_REPOSITORY_CACHE']}
+        for destination, host in expected.items():
+            entries = [entry for entry in mounts if entry['Destination'] == destination]
+            assert len(entries) == 1 and entries[0]['RW'], entries
+            assert pathlib.Path(entries[0]['Source']).resolve() == pathlib.Path(host).resolve(), entries
+        probe = 'set -eu; for cache in "$@"; do test -w "$cache"; touch "$cache/.cache-path-probe-$$"; rm "$cache/.cache-path-probe-$$"; done'
+        subprocess.run(['docker', 'exec', '--user', f'{os.getuid()}:{os.getgid()}', container, 'sh', '-c', probe, '--', *expected], check=True)
+        print('Both action-managed Docker cache mounts are writable by the build user')
+        VERIFY
