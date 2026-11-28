@@ -340,6 +340,9 @@ RUNTIME_TESTS_RUNS_PER_TEST ?= 1
 RUNTIME_TESTS_FLAKY_IS_ERROR ?= true
 RUNTIME_TESTS_FLAKY_SHORT_CIRCUIT ?= true
 
+.PHONY: nodejs22.2.0-runtime-tests
+nodejs22.2.0-runtime-tests: nodejs22.2.0-tests-runtime-tests
+
 %-runtime-tests: load-runtimes_% $(RUNTIME_BIN)
 	@$(call install_runtime,$(RUNTIME),--watchdog-action=panic --platform=systrap)
 	@IMAGE_TAG=$(call tag,runtimes_$*) && \

@@ -1,0 +1,9 @@
+# The Node binary and test suite were built from the nodejs22.2.0 context
+# at 0ff5c9981b4fd7e7. Inherit its working directory and entry point.
+FROM us-central1-docker.pkg.dev/gvisor-presubmit/gvisor-presubmit-images/runtimes/nodejs22.2.0_x86_64@sha256:68af6d298e743e15b8e8b518393d4dd023dcb8209d718bd9d0fcae66a088006e
+
+# Allow multiple HTTP header-timeout checks before completing the request.
+COPY headers-timeout.patch /tmp/headers-timeout.patch
+RUN patch -p1 --no-backup-if-mismatch < /tmp/headers-timeout.patch \
+  && out/Release/node --check test/parallel/test-http-server-headers-timeout-keepalive.js \
+  && rm -f /tmp/headers-timeout.patch

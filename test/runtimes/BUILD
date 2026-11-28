@@ -21,8 +21,14 @@ runtime_test(
     shard_count = most_shards,
 )
 
-runtime_test(
+test_suite(
     name = "nodejs22.2.0",
+    tags = ["manual"],
+    tests = [":nodejs22.2.0-tests"],
+)
+
+runtime_test(
+    name = "nodejs22.2.0-tests",
     exclude_file = "exclude/nodejs22.2.0.csv",
     lang = "nodejs",
     shard_count = most_shards,
