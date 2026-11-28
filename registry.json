@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T17:13:04.251252+00:00",
+    "updatedAt": "2026-11-28T17:21:43.779392+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115587,16 +115587,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. Upstream Gazelle and cache post-step succeeded; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
-      "updatedAt": "2026-11-28T17:07:42.423900+00:00",
+      "summary": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. All applicable upstream GitHub Actions passed, including both architectures, Go generation and cache post-steps; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
+      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
       "followup": {
         "owner": "actions_bazel_cache",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. Upstream Gazelle and cache post-step succeeded; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
+        "disposition": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. All applicable upstream GitHub Actions passed, including both architectures, Go generation and cache post-steps; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
         "nextAction": "Follow existing reviewer requests and genuine source-bound CI/admission changes. The setup-bazel policy repair and amendment are delivered; no duplicate notice, approval ask or unchanged quota retry.",
         "recheckCondition": "Substantive native review, source/lifecycle or actual quota admission change.",
-        "curatedAt": "2026-11-28T17:07:42.423900+00:00",
+        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -115695,6 +115695,55 @@
           "postedURL": "https://github.com/google/gvisor/pull/18050",
           "publishedHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "note": "Approved c706 source delivered at signed/DCO 977d30f63 with the identical tree; attributed reviewer notice delivered once."
+        }
+      ]
+    },
+    {
+      "id": "pr:18051",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18051,
+      "group": "rbe",
+      "title": "Refund unused First Pass VM time",
+      "url": "https://github.com/google/gvisor/pull/18051",
+      "ref": "review/first-pass-timeout-refunds-20261128",
+      "head": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+      "status": "open",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
+      "followup": {
+        "owner": "approved_rebase_queue",
+        "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+        "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
+        "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
+        "stage": "Published #18051; native review/CI lifecycle.",
+        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
+        "publicationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/timeout-refunds-18051-published.json",
+        "admission": {
+          "build": 3089,
+          "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "exitCode": 80,
+          "stage": "pipeline-upload before tests",
+          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+        }
+      },
+      "evidence": [
+        {
+          "label": "Published refund proposal",
+          "url": "https://github.com/gvisor/gvisor/pull/18051"
+        },
+        {
+          "label": "Annotation-aware NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46169345105"
+        },
+        {
+          "label": "Canonical source checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46169347108"
+        },
+        {
+          "label": "First Pass admission",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3089"
         }
       ]
     }
@@ -157463,17 +157512,17 @@
           "url": "https://github.com/tamird/gvisor/commit/de4adac93"
         }
       ],
-      "summary": "Tamir approved de4adac93 subject to inline error scoping and checked guard annotations. The owner is implementing and validating those changes before publication. Prior de4 gates remain source-scoped; no upstream PR or realized-refund claim.",
-      "nextStep": "Owner completes the approved error-scoping and checklocks changes, validates affected inputs and publishes the resulting reviewed source.",
-      "updatedAt": "2026-11-28T17:13:04.251252+00:00",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+      "nextStep": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
+      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Tamir approved de4adac93 subject to inline error scoping and checked guard annotations. The owner is implementing and validating those changes before publication. Prior de4 gates remain source-scoped; no upstream PR or realized-refund claim.",
-        "nextAction": "Owner completes the approved error-scoping and checklocks changes, validates affected inputs and publishes the resulting reviewed source.",
-        "recheckCondition": "Exact revised source qualification or upstream publication.",
-        "curatedAt": "2026-11-28T17:13:04.251252+00:00",
-        "sourceHead": "de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
-        "stage": "Approved with changes; owner implementing before delivery.",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+        "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
+        "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
+        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
+        "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+        "stage": "Published #18051; native review/CI lifecycle.",
         "qualification": {
           "source": "de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
           "ci": "1c02851b82e5e05f87872de41c6674413e0ff62f",
@@ -157513,9 +157562,24 @@
             "/private/tmp/gvisor-owner-20261117.knEPWo/actual-compute-consolidated-revision-receipt.json"
           ],
           "status": "Prior implementations and their exact tests retained as history, not current proposal qualification."
+        },
+        "deliveredProposal": {
+          "head": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "url": "https://github.com/gvisor/gvisor/pull/18051",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/timeout-refunds-18051-published.json",
+          "annotationNoGo": 46169345105,
+          "sourceChecks": 46169347108,
+          "scope": "Two production files +64/−21; no shipped tests/BUILD. Checked fields and pt.mu helper; scoped error calls."
+        },
+        "admission": {
+          "build": 3089,
+          "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "exitCode": 80,
+          "stage": "pipeline-upload before tests",
+          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
         }
       },
-      "recheckCondition": "Exact revised source qualification or upstream publication.",
+      "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -157549,12 +157613,14 @@
           "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/timeout-refunds-proposed-pr-body.txt",
           "sourceSha256": "d0998719b693438db86c92b0d0aca18b3f99fcbc6b75a3963fa1d03064b101b9",
           "reviewCommand": "git show de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
-          "outcome": "approved-with-changes",
-          "observedAt": "2026-11-28T17:13:04.251252+00:00",
-          "note": "Tamir approved subject to inline error scoping and checked guard annotations. Owner is implementing and validating those changes before delivery; no pending opening question."
+          "outcome": "posted",
+          "observedAt": "2026-11-28T17:21:43.779392+00:00",
+          "note": "Approved with scoped error calls and checked field/helper guards; delivered as #18051.",
+          "publishedHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18051"
         }
       ]
     }
   ],
-  "updatedAt": "2026-11-28T17:13:04.251252+00:00"
+  "updatedAt": "2026-11-28T17:21:43.779392+00:00"
 }
