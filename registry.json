@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T18:08:20.237572+00:00",
+    "updatedAt": "2026-11-28T18:30:28.797644+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -111911,19 +111911,20 @@
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
       "status": "open",
-      "updatedAt": "2026-11-21T12:02:56.484187+00:00",
-      "summary": "The maintainer states unattended-upgrades will be disabled on agents soon. This is an external planned policy change, not verified deployment or source-publication authority. Existing source/check/admission and review/import obligations remain owned.",
+      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
+      "summary": "The maintainer states unattended-upgrades will be disabled on agents soon; Tamir asked what that means and how it is relevant in comment 7243555728. No external response or deployed policy change is verified. Existing source/check/admission and review/import obligations remain owned.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076",
         "mergeable": "MERGEABLE",
-        "disposition": "The maintainer states unattended-upgrades will be disabled on agents soon. This is an external planned policy change, not verified deployment or source-publication authority. Existing source/check/admission and review/import obligations remain owned.",
-        "nextAction": "Existing source/provider owner rechecks evidenced admission recovery or an actual source/check event. No manual retry, quota-owner outreach, source change or additional polling is implied. approved_rebase_queue retains the review/import lifecycle.",
-        "recheckCondition": "Canonical failure diagnosis or exact-head CI/review/import event.",
+        "disposition": "The maintainer states unattended-upgrades will be disabled on agents soon; Tamir asked what that means and how it is relevant in comment 7243555728. No external response or deployed policy change is verified. Existing source/check/admission and review/import obligations remain owned.",
+        "nextAction": "Await the maintainer’s clarification to Tamir’s existing question. Preserve existing source/admission ownership; no duplicate reply, retry, source change or deployment assumption.",
+        "recheckCondition": "Maintainer clarification or exact-head source/CI/review/import event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17854",
           "https://buildkite.com/gvisor/first-pass/builds/2285#01a1fdf7-c201-49b6-beb5-06067deda5b0",
-          "https://github.com/google/gvisor/pull/17854#issuecomment-7105927794"
+          "https://github.com/google/gvisor/pull/17854#issuecomment-7105927794",
+          "https://github.com/google/gvisor/pull/17854#issuecomment-7243555728"
         ],
         "attentionDispositions": [
           {
@@ -111948,7 +111949,7 @@
             }
           }
         ],
-        "curatedAt": "2026-11-21T12:20:58.751348+00:00",
+        "curatedAt": "2026-11-28T18:30:28.797644+00:00",
         "observedAt": "2026-11-23T16:07:56.932949+00:00"
       }
     },
@@ -115736,16 +115737,16 @@
       "ref": "review/first-pass-timeout-refunds-20261128",
       "head": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
       "status": "open",
-      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
-      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
+      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
-        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
         "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
         "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
         "stage": "Published #18051; native review/CI lifecycle.",
-        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
+        "curatedAt": "2026-11-28T18:30:28.797644+00:00",
         "publicationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/timeout-refunds-18051-published.json",
         "admission": {
           "build": 3089,
@@ -115753,6 +115754,11 @@
           "exitCode": 80,
           "stage": "pipeline-upload before tests",
           "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+        },
+        "nativeChecks": {
+          "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "observedAt": "2026-11-28T18:28:33.338383+00:00",
+          "result": "All applicable GitHub Actions passed; First Pass3089 quota refusal and review requirement remain separate."
         }
       },
       "evidence": [
@@ -157539,15 +157545,15 @@
           "url": "https://github.com/tamird/gvisor/commit/de4adac93"
         }
       ],
-      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
       "nextStep": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
-      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
+      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Upstream review and remaining native checks are pending; no deployment or realized-refund claim.",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
         "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
         "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
-        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
+        "curatedAt": "2026-11-28T18:30:28.797644+00:00",
         "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
         "stage": "Published #18051; native review/CI lifecycle.",
         "qualification": {
@@ -157604,6 +157610,11 @@
           "exitCode": 80,
           "stage": "pipeline-upload before tests",
           "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+        },
+        "nativeChecks": {
+          "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "observedAt": "2026-11-28T18:28:33.338383+00:00",
+          "result": "All applicable GitHub Actions passed; First Pass3089 quota refusal and review requirement remain separate."
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -157649,5 +157660,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-28T18:08:20.237572+00:00"
+  "updatedAt": "2026-11-28T18:30:28.797644+00:00"
 }
