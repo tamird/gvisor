@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T18:30:28.797644+00:00",
+    "updatedAt": "2026-11-28T20:05:53.211857+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -110941,13 +110941,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The GitHub-owned cache change is published as #18050 at 977d30f63, with applicable upstream GitHub Actions passed. First Pass 3088 has a separate pre-build rolling-quota refusal. The RBE issue-body proposal is withdrawn: Tamir requests actual measurements first. No issue edit was posted or new proposal authorized.",
+      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The GitHub-owned cache change is published as #18050 at 977d30f63, with applicable upstream GitHub Actions passed. First Pass 3088 has a separate pre-build rolling-quota refusal. The RBE issue-body proposal is withdrawn: Tamir requests actual measurements first. No issue edit was posted or new proposal authorized.",
-        "nextAction": "Follow #18050 review/admission separately. Obtain actual comparative measurements before any new RBE proposal; do not replay withdrawn issue-body questions.",
-        "recheckCondition": "Actual comparative measurements or substantive #18050 review/admission change.",
+        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized.",
+        "nextAction": "Root assesses the scoped measurement evidence and cold-local toolchain prerequisite before any new RBE proposal. Preserve the withdrawn issue edit and separate #18050 review/admission lifecycle; no additional runs or outreach are implied.",
+        "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -110977,7 +110977,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T18:08:20.237572+00:00",
+        "curatedAt": "2026-11-28T20:05:53.211857+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -111007,7 +111007,7 @@
               52
             ]
           },
-          "stage": "Qualified linked-worktree revision; both native Go jobs and two independent final reviews pass; exact upstream-opening decision submitted and pending.",
+          "stage": "Historical source qualification; successive revisions delivered as upstream #18050 at 977d30f63. No source-opening decision remains.",
           "historicalCandidate": "e61e5c1d8052e797c30c4cfe1dc754250c4d57db",
           "candidate": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
           "base": "bf581410aba9e69e4337501a125fc71559e0e001",
@@ -111303,16 +111303,72 @@
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c"
         },
         "issueProseReview": {
-          "status": "withdrawn-measurements-required",
+          "status": "withdrawn",
           "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/rbe-cache-research/refresh-issue-body-draft.txt",
           "sourceSha256": "011c5f56639facbf188439ae6bf066f5197a3ec1b3ac1a3a7a787026711cb554",
           "supersedesSourceSha256": "dad064956ebe73773fd479c37ae825facfa43f725512a97bda00f732a689e5b9",
           "scope": "Only cache paragraph changed; remainder byte-identical. No external issue edit.",
-          "curatedAt": "2026-11-28T18:08:20.237572+00:00"
+          "curatedAt": "2026-11-28T18:08:20.237572+00:00",
+          "measurementDisposition": "Scoped NoGo measurements are now available; no speedup established and no new issue edit proposed."
+        },
+        "fullNoGoComparison": {
+          "source": "19e1bc9b17c078e1531cefecd712500d6ae43b23",
+          "parent": "b245b95c473225833d389569b42b7397fad4d987",
+          "projection": "12 retained RBE support paths; no Go/NoGo production source variation between arms",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/cache-rbe-nogo-final-receipt.json",
+          "receiptSha256": "f0773b61e261dc75ad60b1d432653948f5dfbbe4bd6ca7ea2d6e3f0cb981c46f",
+          "workload": "complete Make nogo-tests selection: --strip=never --test_tag_filters=nogo --build_tests_only //...",
+          "targets": 894,
+          "jobs": 50,
+          "toolchain": {
+            "bazel": "9.3.1",
+            "go": "1.27.3",
+            "executionHostClass": "GitHub ubuntu-24.04 AMD64, 4 CPUs",
+            "targetArchitectures": "Both Go target architectures through the repository transition"
+          },
+          "warm": {
+            "localRun": 46179798731,
+            "rbeRun": 46178799141,
+            "localWallSeconds": 137.541475822,
+            "rbeWallSeconds": 152.6844671,
+            "cacheHitsPerArm": 19296,
+            "newExecutionsPerArm": 0,
+            "result": "All 894 pass; configured target sets and cached output digests match."
+          },
+          "forcedTests": {
+            "localRun": 46179798731,
+            "rbeRun": 46178799141,
+            "localWallSeconds": 35.41885111399995,
+            "rbeWallSeconds": 89.63562824899998,
+            "result": "All 894 uncached first-attempt NoGo filter tests pass per arm; zero errors/skips; no compiler/static-analysis execution."
+          },
+          "cold": {
+            "rbeRun": 46175362119,
+            "rbeWallSeconds": 2042.28496235,
+            "result": "PASS with genuine compile misses; peak 35 recorded process spans, not a unique-worker count.",
+            "localRun": 46175344500,
+            "localResult": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B"
+          },
+          "limits": [
+            "One full-job observation per final condition, retained RBE50 reused; local50 control was later, not contemporaneous. No confidence interval or statistical-significance claim.",
+            "Different physical hosted runners; same OS/architecture/4CPU class and immutable toolchains, no placement/CPU-model equivalence proof.",
+            "All-output materialization is explicit and common; this is not a fully optimized minimal-download RBE scenario.",
+            "Test-miss visit follows normal warm on the same live Bazel server; it is controlled TestRunner work, not a next-PR wall-time model.",
+            "Worker profile spans are recorded execution metadata, with 50ms omission and dedup/time-clamping limits, not an exact unique-worker count.",
+            "BEP test start is captured client-side before execution but duration is SpawnResult process wall time; do not combine them to infer physical execution overlap.",
+            "Bazel total runner count and component counters use differing accounting (including XML generation); preserve verbatim instead of summing them as unique actions.",
+            "No GCS/GitHub archive-cache A/B, no cold successful local compile comparison, and no full First Pass/syscall performance extrapolation."
+          ],
+          "interpretation": [
+            "Normal warm source/config/cache matched job executes no new actions on either route; elapsed variation cannot demonstrate an RBE execution benefit.",
+            "894 freshly executed NoGo filter tests take longer on RBE in the measured visit despite distributed execution; no general performance or statistical equivalence claim.",
+            "Cold RBE completes with genuine compile misses and overlapping worker metadata spans; cold local fails and cannot be compared as successful equivalent work."
+          ],
+          "observedAt": "2026-11-28T20:05:53.211857+00:00"
         }
       },
-      "updatedAt": "2026-11-28T18:08:20.237572+00:00",
-      "recheckCondition": "Actual comparative measurements or substantive #18050 review/admission change.",
+      "updatedAt": "2026-11-28T20:05:53.211857+00:00",
+      "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
       "reviewWatch": {
         "inspected": [
           {
@@ -111536,6 +111592,22 @@
         {
           "label": "Published cache PR",
           "url": "https://github.com/google/gvisor/pull/18050"
+        },
+        {
+          "label": "Matched local NoGo visit, jobs=50",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46179798731"
+        },
+        {
+          "label": "Matched RBE NoGo visit, jobs=50",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46178799141"
+        },
+        {
+          "label": "Cold RBE NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46175362119"
+        },
+        {
+          "label": "Cold local toolchain admission failure",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46175344500"
         }
       ],
       "additionalReviews": []
@@ -111911,20 +111983,22 @@
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
       "status": "open",
-      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
-      "summary": "The maintainer states unattended-upgrades will be disabled on agents soon; Tamir asked what that means and how it is relevant in comment 7243555728. No external response or deployed policy change is verified. Existing source/check/admission and review/import obligations remain owned.",
+      "updatedAt": "2026-11-28T20:05:53.211857+00:00",
+      "summary": "EtiennePerot approved the current b64c59c1b head and confirmed in comment 7244886427 that the PR remains valid regardless of the unattended-upgrades change. The existing relkochta review request remains present; no author reply, duplicate review request or source change is needed for this feedback. Existing First Pass admission and import obligations remain separate.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076",
         "mergeable": "MERGEABLE",
-        "disposition": "The maintainer states unattended-upgrades will be disabled on agents soon; Tamir asked what that means and how it is relevant in comment 7243555728. No external response or deployed policy change is verified. Existing source/check/admission and review/import obligations remain owned.",
-        "nextAction": "Await the maintainer’s clarification to Tamir’s existing question. Preserve existing source/admission ownership; no duplicate reply, retry, source change or deployment assumption.",
-        "recheckCondition": "Maintainer clarification or exact-head source/CI/review/import event.",
+        "disposition": "EtiennePerot approved the current b64c59c1b head and confirmed in comment 7244886427 that the PR remains valid regardless of the unattended-upgrades change. The existing relkochta review request remains present; no author reply, duplicate review request or source change is needed for this feedback. Existing First Pass admission and import obligations remain separate.",
+        "nextAction": "Follow the existing native review request and source/check/import lifecycle. The maintainer feedback is inspected and needs no duplicate reply or request; no merge or retry is authorized.",
+        "recheckCondition": "Substantive native review, source/check/admission or import event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17854",
           "https://buildkite.com/gvisor/first-pass/builds/2285#01a1fdf7-c201-49b6-beb5-06067deda5b0",
           "https://github.com/google/gvisor/pull/17854#issuecomment-7105927794",
-          "https://github.com/google/gvisor/pull/17854#issuecomment-7243555728"
+          "https://github.com/google/gvisor/pull/17854#issuecomment-7243555728",
+          "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
+          "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791"
         ],
         "attentionDispositions": [
           {
@@ -111947,11 +112021,102 @@
                 }
               ]
             }
+          },
+          {
+            "reason": "author-feedback",
+            "title": "Maintainer approved and confirmed continued relevance",
+            "nextAction": "Follow the existing native review request and source/check/import lifecycle. The maintainer feedback is inspected and needs no duplicate reply or request; no merge or retry is authorized.",
+            "evidence": [
+              "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
+              "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791"
+            ],
+            "binding": {
+              "reviewDecision": "APPROVED",
+              "approvedHead": "b64c59c1b06d72919b250766609b328d87a05076",
+              "approvedAt": "2026-11-28T19:53:45Z",
+              "headCommittedAt": "2026-11-21T10:28:49Z",
+              "headIntroducedAt": null,
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 0,
+                "total": 0,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABp4vacg",
+                    "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7105927794",
+                    "body": "We are disabling unattended-upgrades on agents soon",
+                    "createdAt": "2026-11-23T15:40:18Z",
+                    "updatedAt": "2026-11-23T15:40:18Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABr7_jkA",
+                    "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7243555728",
+                    "body": "> We are disabling unattended-upgrades on agents soon\r\n\r\nWhat does that mean and how is that relevant here?",
+                    "createdAt": "2026-11-28T18:08:01Z",
+                    "updatedAt": "2026-11-28T18:08:01Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABr9Qxmw",
+                    "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7244886427",
+                    "body": "Yeah this PR is still alright regardless",
+                    "createdAt": "2026-11-28T19:53:59Z",
+                    "updatedAt": "2026-11-28T19:53:59Z",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABa5QvFw",
+                    "url": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-28T19:53:45Z",
+                    "updatedAt": "2026-11-28T19:53:45Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "b64c59c1b06d72919b250766609b328d87a05076"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076"
+            }
           }
         ],
-        "curatedAt": "2026-11-28T18:30:28.797644+00:00",
-        "observedAt": "2026-11-23T16:07:56.932949+00:00"
-      }
+        "curatedAt": "2026-11-28T20:05:53.211857+00:00",
+        "observedAt": "2026-11-23T16:07:56.932949+00:00",
+        "feedbackInspection": {
+          "head": "b64c59c1b06d72919b250766609b328d87a05076",
+          "comment": "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
+          "review": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791",
+          "reviewState": "APPROVED",
+          "existingRequestedReviewer": "relkochta",
+          "inspectedAt": "2026-11-28T20:05:53.211857+00:00",
+          "outcome": "No author action required; retain native approval and existing request."
+        }
+      },
+      "recheckCondition": "Substantive native review, source/check/admission or import event."
     },
     {
       "id": "pr:17855",
@@ -157660,5 +157825,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-28T18:30:28.797644+00:00"
+  "updatedAt": "2026-11-28T20:05:53.211857+00:00"
 }
