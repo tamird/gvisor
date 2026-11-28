@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T13:38:53.030318+00:00",
+    "updatedAt": "2026-11-28T14:00:23.206098+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -110893,13 +110893,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Cache source 64d0355994 is changes requested for its Go caller; its opening decision is retired. actions_bazel_cache is implementing a linked-worktree revision and must qualify the actual Go build, bundle and cache post-step. The prior cross-workflow cache restore and 225-license proof remains valid for unchanged cache code. The #17832 prose decision remains independent; f850 Go export and stale b245 opening prompts remain retired.",
+      "summary": "The exact e62e0bfb6 cache PR-opening decision is pending after both native Go jobs and two independent final reviews passed. Detached linked worktrees preserve the source/manifests; export bundle and cache post-steps passed. Earlier shared-cache and 225-license proof remains valid for unchanged cache code. The #17832 prose decision is independent. Retired 64d/b245/f850 opening prompts remain historical; no upstream PR has been opened.",
       "followup": {
-        "owner": "actions_bazel_cache",
+        "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Cache source 64d0355994 is changes requested for its Go caller; its opening decision is retired. actions_bazel_cache is implementing a linked-worktree revision and must qualify the actual Go build, bundle and cache post-step. The prior cross-workflow cache restore and 225-license proof remains valid for unchanged cache code. The #17832 prose decision remains independent; f850 Go export and stale b245 opening prompts remain retired.",
-        "nextAction": "actions_bazel_cache completes the linked-worktree Go caller revision and its native Go/bundle/cache-post qualification, preserving valid unchanged cache proof. Root handles the separate #17832 prose decision. Do not open the retired 64d proposal or infer approval of an unqualified successor.",
-        "recheckCondition": "Exact linked-worktree revision and responsible Go caller qualification milestone, or independent issue-prose decision.",
+        "disposition": "The exact e62e0bfb6 cache PR-opening decision is pending after both native Go jobs and two independent final reviews passed. Detached linked worktrees preserve the source/manifests; export bundle and cache post-steps passed. Earlier shared-cache and 225-license proof remains valid for unchanged cache code. The #17832 prose decision is independent. Retired 64d/b245/f850 opening prompts remain historical; no upstream PR has been opened.",
+        "nextAction": "Root consumes the exact e62 upstream PR-opening answer separately from the #17832 issue-prose decision. Publish only after the corresponding approval; preserve retired source prompts and source-bound qualification limits.",
+        "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -110929,7 +110929,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T13:38:53.030318+00:00",
+        "curatedAt": "2026-11-28T14:00:23.206098+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -110959,9 +110959,9 @@
               52
             ]
           },
-          "stage": "Go caller changes requested; actions_bazel_cache implementing linked-worktree revision. Prior64d cache proof retained; successor Go/bundle/post checks not yet qualified.",
+          "stage": "Qualified linked-worktree revision; both native Go jobs and two independent final reviews pass; exact upstream-opening decision submitted and pending.",
           "historicalCandidate": "e61e5c1d8052e797c30c4cfe1dc754250c4d57db",
-          "candidate": "64d035599467a0b8eb23cb278d1b527ee1404ac8",
+          "candidate": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
           "base": "bf581410aba9e69e4337501a125fc71559e0e001",
           "currentJobDefinitions": 9,
           "currentWorkflows": 8,
@@ -111002,7 +111002,7 @@
             ],
             "sourceGuards": "Both source verification/preservation steps PASS on exact19e1bc9b17c078e1531cefecd712500d6ae43b23; overlay differs from native only by listed12 support paths."
           },
-          "previousCandidate": "b245b95c473225833d389569b42b7397fad4d987",
+          "previousCandidate": "64d035599467a0b8eb23cb278d1b527ee1404ac8",
           "qualification": {
             "governance": {
               "run": 46148469379,
@@ -111013,8 +111013,21 @@
               "result": "PASS; exact governance-produced cache keys restored, 3 disk hits, 225 licenses verified"
             },
             "sourceBinding": "Both caller projections preserve exact native helper and BUILD; only their selected workflow fork-validation controls/source-check step differ.",
-            "independentReview": "No blocker on exact64d delta; native cache isolation/token boundary and immutable first-writer limitation reviewed.",
-            "limits": "Shared archive first-writer subset; namespace restore reuse only, no aggregate persistence or speedup claim."
+            "independentReview": "Two independent final reviewers accepted the exact e62 Go-worktree delta without blockers; earlier 64d cache safety review remains valid for unchanged cache code.",
+            "limits": "Shared archive first-writer subset; namespace restore reuse only, no aggregate persistence or speedup claim.",
+            "goCaller": {
+              "run": 46150987130,
+              "native": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+              "ci": "19269e106016c842497f2b753a560a41b7c0bfc9",
+              "jobs": {
+                "generate": "PASS",
+                "build": "PASS",
+                "push": "SKIPPED by qualification controls"
+              },
+              "boundary": "Both consumers actually ran detached linked-worktree go -C build ./...; original native checkout/manifests verified clean; cache post-steps passed.",
+              "bundle": "Native Go 2d8737f785305e120de04931d8454348c5cf8ec5 has origin/go then e62 parents and no .github; bundle verification and ref listing passed, and downloaded artifact 15265854054 header matches.",
+              "limits": "Fork qualification disables status mutation and publication. Previous cache-sharing proof is reused only for unchanged cache inputs."
+            }
           }
         },
         "technicalOwner": "actions_bazel_cache",
@@ -111237,8 +111250,8 @@
           "recovery": "Standard sandboxed,local respects existing nogo no-sandbox; no source/publication change."
         }
       },
-      "updatedAt": "2026-11-28T13:38:53.030318+00:00",
-      "recheckCondition": "Exact linked-worktree revision and responsible Go caller qualification milestone, or independent issue-prose decision.",
+      "updatedAt": "2026-11-28T14:00:23.206098+00:00",
+      "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
       "reviewWatch": {
         "inspected": [
           {
@@ -111406,6 +111419,10 @@
         {
           "label": "License caller restores exact Governance cache keys",
           "url": "https://github.com/tamird/gvisor/actions/runs/46148909179"
+        },
+        {
+          "label": "Both Go worktree consumers and bundle qualification pass",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46150987130"
         }
       ],
       "contributorReview": {
@@ -111417,7 +111434,22 @@
         "body": "Keep Buildkite as the orchestrator. First enable caching for the existing GitHub Actions builds, then measure whether remote execution reduces the remaining build and test time. Replacing Buildkite is a separate decision. Buildkite already shares Bazel action results; the proposed RBE benefit is concurrent execution of independent cache misses.\n\nThe proposed [cache-only patch](https://github.com/tamird/gvisor/commit/b245b95c473225833d389569b42b7397fad4d987) covers all nine Bazel job definitions across eight GitHub Actions workflows, including both architecture entries of do-tests with GitHub-managed disk, repository and Bazelisk caches. It preserves GitHub's existing branch-scoped PR cache isolation and the workflows' permissions and credentials. [Governance](https://github.com/tamird/gvisor/actions/runs/45747835406) reported 11 disk-cache hits; [Dependency licenses](https://github.com/tamird/gvisor/actions/runs/45747835362) reported 52 and verified all 225 dependencies.\n\nWe have observed remote parallelism, but have not measured its speedup against a cache-enabled local baseline. One [fork invocation](https://app.buildbuddy.io/invocation/6c83284e-f123-43a2-8063-4a633b20dba7) recorded up to 14 simultaneous remote executions: 1,866 seconds of recorded action intervals within a 348-second span. The complete build took 396 seconds. Summed action time is not a serial baseline, and the profile captured only part of the executions. A controlled comparison remains necessary.\n\nTwo recent builds illustrate delays beyond compilation. [Build 55727](https://buildkite.com/gvisor/pipeline/builds/55727) took 62m53s; its last Go-runtime workload used nine attempts spanning 60m24s. [Build 55724](https://buildkite.com/gvisor/pipeline/builds/55724) took 51m47s; its last ARM64 Docker workload used six attempts spanning 47m59s. These examples identify finish-determining retry chains, not a representative latency distribution or a reconstructed dependency critical path. Separately, [build 55748's Windows attempt](https://buildkite.com/gvisor/pipeline/builds/55748#01a20ba6-9ca1-4088-96df-d29b12cd33fa) timed out fetching Go-export history after Bazel's work. RBE cannot remove that Git phase. Its fix is being qualified separately. We still need to establish how much of the complete PR critical path is eligible for RBE.\n\nBefore enabling untrusted PR execution, validate the trust boundary in a disposable environment with no release consumers:\n\n- PR-controlled repository rules and actions receive no trusted cache-write or release credential.\n- Server policy prevents untrusted clients and executor result publication from replacing trusted action results, even when the PR changes flags or instance names. Read results back with a trusted identity to verify denied writes.\n- Workers and snapshots isolate trust domains. Different API keys alone do not establish this.\n\nBuildBuddy's pinned source [accepts CAS-write-only execution keys](https://github.com/buildbuddy-io/buildbuddy/blob/c622472f1/enterprise/server/remote_execution/execution_server/execution_server.go#L1242-L1246), [uses the submitting task's identity for execution](https://github.com/buildbuddy-io/buildbuddy/blob/c622472f1/enterprise/server/scheduling/priority_task_scheduler/priority_task_scheduler.go#L633-L644), and [requires CACHE_WRITE for action-cache writes](https://github.com/buildbuddy-io/buildbuddy/blob/c622472f1/server/remote_cache/action_cache_server/action_cache_server.go#L386-L395). This identifies mechanisms to test; it does not prove the hosted configuration. The [OCI network-isolation correction](https://github.com/buildbuddy-io/buildbuddy/pull/14275) is merged, but deployment to the hosted workers remains unverified.\n\nPrivileged tests are not categorically excluded: existing fork qualification ran namespace tests remotely on [AMD64](https://github.com/tamird/gvisor/actions/runs/44905173511/artifacts/14706968774) and [ARM64](https://github.com/tamird/gvisor/actions/runs/44905178697/artifacts/14707548246), and [native/systrap PTY syscall targets](https://github.com/tamird/gvisor/actions/runs/45261803627/artifacts/14861107334) passed on AMD64. These prove specific worker configurations, not support for the full syscall, runtime, KVM or GPU matrix. Keep unsupported device workloads on existing capacity.\n\nAfter the security gate, compare cache-enabled local execution with RBE at the same source, toolchain, configuration and workload. Preflight actual permissions, devices and cleanup first. Report complete job latency, retries, setup, analysis, cache hits and execution overlap separately. Keep required checks until coverage and reporting match; keep fresh benchmark measurements separate from cacheable builds. Under-five-minute ordinary PR validation remains a target, not a demonstrated result.\n\nBuildBuddy's [published free plan](https://www.buildbuddy.io/pricing/) includes open-source projects, 100 GB of cache transfer and up to 80 Linux execution cores. No paid migration is proposed; extra project capacity or commitments need confirmation. Bazel's Remote Execution API permits other providers, while provider-specific worker properties and isolation still require validation when switching.\n\nPosted by Codex on behalf of @tamird.\n",
         "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/rbe-cache-research/refresh-issue-body-draft.txt",
         "sourceSha256": "dad064956ebe73773fd479c37ae825facfa43f725512a97bda00f732a689e5b9"
-      }
+      },
+      "additionalReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+          "baseHead": "bf581410aba9e69e4337501a125fc71559e0e001",
+          "url": "https://github.com/tamird/gvisor/commit/e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+          "title": "Cache Bazel builds in GitHub Actions",
+          "summary": "Open the upstream PR for the qualified linked-worktree revision. Both native Go jobs, source/manifests, cache post-steps and export bundle checks passed; two independent final reviews found no blocker. The exact opening decision is pending. Prior shared-cache and 225-license proof remains valid for unchanged cache code; no cumulative cache or speedup claim.",
+          "body": "Restore Bazel disk, repository and Bazelisk caches across the nine Bazel job definitions in eight GitHub Actions workflows. Share the cache namespace across workflows and pass the action-managed disk and repository caches into Docker-wrapped Make builds.\n\nInclude referenced local action metadata in the existing workflow lint inputs. Use GitHub’s existing merge-ref isolation for PR cache writes. Build the generated Go branch in a detached linked worktree, keeping the source checkout and build manifests available for cache post-processing and creating the bundle from the generated Go ref.\n\nPosted by Codex on behalf of @tamird.\n",
+          "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-pr-body.txt",
+          "sourceSha256": "4a5629d48b2b97e44538d90f90f40946b5cf205d7e0f4f1143a922bd301ca96c",
+          "reviewCommand": "git show e62e0bfb6f71092bcf09d285bc6c98aa831f6512"
+        }
+      ]
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -156620,7 +156652,7 @@
       "group": "rbe",
       "title": "Locate native superseded-build cancellation settings",
       "status": "active",
-      "owner": "approved_rebase_queue",
+      "owner": "root",
       "findings": [],
       "evidence": [
         {
@@ -156638,19 +156670,59 @@
         {
           "label": "All 12 declared decision scenarios passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/46144785906"
+        },
+        {
+          "label": "Native cancellation setting",
+          "url": "https://buildkite.com/docs/pipelines/configure/canceling-builds"
+        },
+        {
+          "label": "Native queued-build skipping setting",
+          "url": "https://buildkite.com/docs/pipelines/configure/skipping"
         }
       ],
-      "summary": "The a75191094 manual PR-hook proposal and its opening decision are withdrawn in favor of native Buildkite settings. Build 3049 still supplies evidence that all 28 test attempts began after replacement 3050 existed. The current blocker is locating the owning pipeline configuration for skip_queued_branch_builds and cancel_running_branch_builds; no pipeline setting has been changed.",
-      "updatedAt": "2026-11-28T12:36:45.480578+00:00",
+      "summary": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration.",
+      "updatedAt": "2026-11-28T14:00:23.206098+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "The a75191094 manual PR-hook proposal and its opening decision are withdrawn in favor of native Buildkite settings. Build 3049 still supplies evidence that all 28 test attempts began after replacement 3050 existed. The current blocker is locating the owning pipeline configuration for skip_queued_branch_builds and cancel_running_branch_builds; no pipeline setting has been changed.",
-        "nextAction": "Locate and verify the owning pipeline settings and access boundary through the existing owner. Do not publish a751, file the superseded issue, or turn this into a new operator-click request.",
-        "recheckCondition": "Verified owning pipeline configuration or an actual settings/access decision.",
-        "curatedAt": "2026-11-28T12:36:45.480578+00:00",
-        "retainedSource": "a751910943a5e0fa05c7715ac3ccf5421a9a005a"
+        "disposition": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration.",
+        "nextAction": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
+        "recheckCondition": "Identified owning pipeline configuration or actual settings visibility; no repeated unauthenticated API probe.",
+        "curatedAt": "2026-11-28T14:00:23.206098+00:00",
+        "retainedSource": "a751910943a5e0fa05c7715ac3ccf5421a9a005a",
+        "accessBoundary": {
+          "repositorySearch": {
+            "paths": [
+              ".buildkite",
+              "tools",
+              ".github"
+            ],
+            "settings": [
+              "skip_queued_branch_builds",
+              "cancel_running_branch_builds"
+            ],
+            "result": "No declarations found"
+          },
+          "pipelineAPI": {
+            "url": "https://api.buildkite.com/v2/organizations/gvisor/pipelines/first-pass",
+            "status": 401
+          },
+          "BUILDKITE_API_TOKEN": "absent",
+          "bkCLI": "absent",
+          "unknown": [
+            "Private live settings",
+            "Configuration that manages the pipeline"
+          ],
+          "publicConfigurationSearch": {
+            "publicRepositories": [
+              "gvisor/gvisor",
+              "gvisor/.project"
+            ],
+            "projectTree": "No Buildkite configuration found",
+            "limit": "Does not establish private settings or configuration ownership."
+          }
+        }
       },
-      "nextStep": "Locate and verify the owning pipeline settings and access boundary through the existing owner. Do not publish a751, file the superseded issue, or turn this into a new operator-click request.",
+      "nextStep": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -156668,7 +156740,8 @@
           "observedAt": "2026-11-28T12:36:45.480578+00:00",
           "note": "User prefers native Buildkite settings; no publication approval remains for the manual PR-hook workaround."
         }
-      ]
+      ],
+      "recheckCondition": "Identified owning pipeline configuration or actual settings visibility; no repeated unauthenticated API probe."
     },
     {
       "id": "investigation:first-pass-quota-accounting",
@@ -156722,5 +156795,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T13:38:53.030318+00:00"
+  "updatedAt": "2026-11-28T14:00:23.206098+00:00"
 }
