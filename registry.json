@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T14:20:29.446304+00:00",
+    "updatedAt": "2026-11-28T14:39:11.468899+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -112307,14 +112307,22 @@
       "title": "tcp: send new data as the loss probe when the congestion window is full",
       "url": "https://github.com/google/gvisor/pull/16660",
       "status": "open",
-      "summary": "Approved source-bound review/reply is posted; await substantive contributor response. Whole-PR approval is not implied.",
+      "summary": "The author’s current response has been inspected against source 2c1ea17a6. Retaining retransmitted-probe handling for #16378 addresses the scope request. Only native resolution of thread PRRT_kwDOB9IlXs6xkn1w is awaiting a decision; no new comment, whole-PR approval or foreign-source commitment is proposed.",
       "reviewWatch": {
         "owner": "root",
         "reviewers": [
           "tamird"
         ],
         "since": "2026-10-30T02:43:22Z",
-        "inspected": []
+        "inspected": [
+          {
+            "id": "PRRC_kwDOB9IlXs8AAAABGbrqjQ",
+            "url": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437",
+            "updatedAt": "2026-11-28T10:51:59Z",
+            "head": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
+            "evidence": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437"
+          }
+        ]
       },
       "evidence": [
         {
@@ -112328,23 +112336,28 @@
         {
           "label": "Posted approved review/reply",
           "url": "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580"
+        },
+        {
+          "label": "Inspected author confirmation",
+          "url": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
-        "observedAt": "2026-11-22T13:44:34.842618+00:00",
-        "nextAction": "Follow substantive author/reviewer response and independent technical or performance requirements.",
-        "recheckCondition": "Substantive response, changed source or relevant new evidence.",
+        "observedAt": "2026-11-28T14:39:11.468899+00:00",
+        "nextAction": "Root consumes the exact one-thread resolution answer. Resolve only the named thread if approved, then follow any genuinely new review/source event; no additional comment or whole-PR approval.",
+        "recheckCondition": "Exact resolution answer, changed source or a new/edited response; no unchanged repeated inspection.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16660#discussion_r4419960483",
           "https://github.com/gvisor/gvisor/pull/16378",
-          "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580"
+          "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580",
+          "https://github.com/google/gvisor/pull/16660#discussion_r4726647437"
         ],
-        "disposition": "Approved source-bound review/reply is posted; await substantive contributor response. Whole-PR approval is not implied.",
-        "curatedAt": "2026-11-26T17:20:00.247741+00:00"
+        "disposition": "The author’s current response has been inspected against source 2c1ea17a6. Retaining retransmitted-probe handling for #16378 addresses the scope request. Only native resolution of thread PRRT_kwDOB9IlXs6xkn1w is awaiting a decision; no new comment, whole-PR approval or foreign-source commitment is proposed.",
+        "curatedAt": "2026-11-28T14:39:11.468899+00:00"
       },
-      "recheckCondition": "Substantive response, changed source or relevant new evidence.",
+      "recheckCondition": "Exact resolution answer, changed source or a new/edited response; no unchanged repeated inspection.",
       "settledReviews": [
         {
           "kind": "reply",
@@ -112360,7 +112373,20 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580"
         }
       ],
-      "updatedAt": "2026-11-26T17:20:00.247741+00:00"
+      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "head": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
+        "url": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437",
+        "title": "Resolve the addressed #16660 review thread",
+        "summary": "The author confirmed retaining retransmitted-probe handling for #16378 and asked whether anything else remains. The other Tamir thread is resolved. The decision to natively resolve only this addressed thread is pending; no comment or whole-PR approval is proposed.",
+        "body": "Resolve only the existing review thread at https://github.com/google/gvisor/pull/16660#discussion_r4726647437 on source 2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc. The author confirmed the requested scope split: retransmitted probes remain with #16378. Do not post a new comment, submit a whole-PR approval, or resolve any other thread.",
+        "nativeAction": {
+          "mutation": "resolveReviewThread",
+          "threadId": "PRRT_kwDOB9IlXs6xkn1w"
+        }
+      }
     },
     {
       "id": "pr:17873",
@@ -114230,8 +114256,8 @@
       "title": "Embed the website's trust roots",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
-      "summary": "Approved fallback-roots amendment f9ed4cde7 and its reply are delivered at equivalent signed/DCO 8f59a623b. DCO passed. First Pass 3078: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
+      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
+      "summary": "The f9ed/8f59 amendment and reply 7239135822 answered comment 7204934476; its exact source-bound feedback is handled. Native requests to EtiennePerot and riverafernando are verified at 8f59a623b. Await the next review/admission event. First Pass 3078 was refused before agent assignment by the author’s rolling quota; no tests ran.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -114269,13 +114295,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6",
-        "providerHead": "b8c204be9daf2ea1132727b9e4b735f818a1ba76",
+        "providerHead": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-26T20:31:29.209734+00:00",
-        "disposition": "Approved fallback-roots amendment f9ed4cde7 and its reply are delivered at equivalent signed/DCO 8f59a623b. DCO passed. First Pass 3078: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-        "nextAction": "Follow maintainer review and actual quota admission; the Google-to-NSS trust-anchor change and scratch-profile serving scope remain explicit.",
-        "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
-        "curatedAt": "2026-11-28T12:30:29.204554+00:00",
+        "observedAt": "2026-11-28T14:39:11.468899+00:00",
+        "disposition": "The f9ed/8f59 amendment and reply 7239135822 answered comment 7204934476; its exact source-bound feedback is handled. Native requests to EtiennePerot and riverafernando are verified at 8f59a623b. Await the next review/admission event. First Pass 3078 was refused before agent assignment by the author’s rolling quota; no tests ran.",
+        "nextAction": "Await the next substantive native review or actual CI-admission event. The source-bound feedback is handled and the native review request is delivered; do not send an extra comment/request or retry unchanged CI.",
+        "recheckCondition": "New review, source or provider-admission event.",
+        "curatedAt": "2026-11-28T14:39:11.468899+00:00",
         "bundleAvailability": {
           "currentSHA256": "ec989df46c8f4419ef2ee2517cad7619d555e4973f3307be697662aa2497e480",
           "bytes": 38766,
@@ -114298,7 +114324,7 @@
             "url": "https://buildkite.com/gvisor/first-pass/builds/3026",
             "state": "FAILURE"
           },
-          "historical": false,
+          "historical": true,
           "exitStatus": 80,
           "stackErrored": true,
           "agentAssigned": false,
@@ -114340,8 +114366,111 @@
                 }
               ]
             }
+          },
+          {
+            "reason": "author-feedback",
+            "title": "Fallback-root feedback answered; native re-review requested",
+            "nextAction": "The f9ed/8f59 amendment and posted reply answered this source-bound feedback. EtiennePerot and riverafernando are now natively requested; await the next review or actual CI-admission event without another ping.",
+            "evidence": [
+              "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7204934476",
+              "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7239135822"
+            ],
+            "binding": {
+              "reviewDecision": "CHANGES_REQUESTED",
+              "approvedHead": null,
+              "approvedAt": null,
+              "headCommittedAt": "2026-11-28T12:16:08Z",
+              "headIntroducedAt": "2026-11-28T12:17:11Z",
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 0,
+                "total": 0,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABrXBuWQ",
+                    "url": "https://github.com/google/gvisor/pull/18012#issuecomment-7204793945",
+                    "body": "> Isn't this URL very likely to change over time?\r\n\r\nYes - this is explicitly acknowledged in the description: \r\n\r\n> The Google URL remains mutable: if it rotates to different bytes, a fresh fetch fails until the checksum and catalog entry are deliberately updated.\r\n\r\nInherently problematic to have mutable inputs in the build graph though ",
+                    "createdAt": "2026-11-26T22:34:06Z",
+                    "updatedAt": "2026-11-26T22:34:06Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABrXKTTA",
+                    "url": "https://github.com/google/gvisor/pull/18012#issuecomment-7204934476",
+                    "body": "> > Isn't this URL very likely to change over time?\r\n> \r\n> Yes - this is explicitly acknowledged in the description:\r\n> \r\n> > The Google URL remains mutable: if it rotates to different bytes, a fresh fetch fails until the checksum and catalog entry are deliberately updated.\r\n> \r\n> Inherently problematic to have mutable inputs in the build graph though\r\n\r\nThen can this instead move to a pinned-but-updated-often-enough moving target? In #15986 for example @relkochta found that `golang.org/x/crypto/x509roots/fallback` contains a set of roots we could use, and then those roots can be updated over time the same way we bump other package versions.",
+                    "createdAt": "2026-11-26T22:43:46Z",
+                    "updatedAt": "2026-11-26T22:43:46Z",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABrXeiGQ",
+                    "url": "https://github.com/google/gvisor/pull/18012#issuecomment-7205265945",
+                    "body": "I'll look into it!",
+                    "createdAt": "2026-11-26T23:06:52Z",
+                    "updatedAt": "2026-11-26T23:06:52Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABr3xyTg",
+                    "url": "https://github.com/google/gvisor/pull/18012#issuecomment-7239135822",
+                    "body": "I've prepared a version using golang.org/x/crypto/x509roots/fallback, pinned to v0.0.0-20261123192653-4dc4fb521066. It removes the separate certificate fetch and image copy. The serving binary fetched and rendered an existing GCS profile in a scratch image without system roots. This changes the trust anchors from Google's bundle to NSS, including its distrust constraints.\n\nPosted by Codex on behalf of @tamird.\n",
+                    "createdAt": "2026-11-28T12:18:26Z",
+                    "updatedAt": "2026-11-28T12:18:26Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABal6q7A",
+                    "url": "https://github.com/google/gvisor/pull/18012#pullrequestreview-6079556332",
+                    "body": "Isn't this URL very likely to change over time?",
+                    "state": "CHANGES_REQUESTED",
+                    "submittedAt": "2026-11-26T19:30:10Z",
+                    "updatedAt": "2026-11-26T19:30:10Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "b8c204be9daf2ea1132727b9e4b735f818a1ba76"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6"
+            }
           }
-        ]
+        ],
+        "nativeReviewRequest": {
+          "head": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6",
+          "reviewers": [
+            "EtiennePerot",
+            "riverafernando"
+          ],
+          "delivered": true,
+          "recordedAt": "2026-11-28T14:39:11.468899+00:00",
+          "source": "Root posted standing-authorized request and separately verified the native requested-user list on this exact head."
+        }
       },
       "settledReviews": [
         {
@@ -114388,7 +114517,8 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7239135822",
           "observedAt": "2026-11-28T12:30:29.204554+00:00"
         }
-      ]
+      ],
+      "recheckCondition": "New review, source or provider-admission event."
     },
     {
       "id": "pr:18013",
@@ -156824,18 +156954,28 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/46153242794"
         }
       ],
-      "summary": "The prospective quota implementation 73a996892 passed its owning unit/compiler, source and Firestore-emulator gates, but independent review requires two corrections: earlier-day transaction retries can drop newer quota buckets, and repeated scans from the front can let one slow lookup indefinitely delay later refunds. approved_rebase_queue is fixing transaction ordering, bounded per-item lookups and forward pagination. No opening decision is pending. No live GCE release, deployment or realized refund has been measured; observed job time is not total VM usage.",
-      "nextStep": "approved_rebase_queue fixes both review findings, validates their regression boundaries and obtains focused final review before any source/publication decision. Preserve admission reservations, existing quota limits and conservative provider-confirmed settlement; do not infer historical refunds or deployed savings.",
-      "updatedAt": "2026-11-28T14:20:02.536954+00:00",
+      "summary": "The frozen 682189b91 revision is prepared to address the two 73a review findings, using transaction ReadTime and budgeted forward reconciliation with bounded per-item calls. Goimports/spelling passed; the existing owner’s terminal binary/unit/all-three-NoGo and Firestore regression receipts are pending. No publication decision is pending, and no deployed or realized refund has been measured.",
+      "nextStep": "The existing owner consumes the current binary/unit/NoGo and Firestore jobs, then obtains focused final review of the corrected source. Preserve source-bound prior proof and no-realized-refund limits; no new opening question or duplicate watcher.",
+      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "The prospective quota implementation 73a996892 passed its owning unit/compiler, source and Firestore-emulator gates, but independent review requires two corrections: earlier-day transaction retries can drop newer quota buckets, and repeated scans from the front can let one slow lookup indefinitely delay later refunds. approved_rebase_queue is fixing transaction ordering, bounded per-item lookups and forward pagination. No opening decision is pending. No live GCE release, deployment or realized refund has been measured; observed job time is not total VM usage.",
-        "nextAction": "approved_rebase_queue fixes both review findings, validates their regression boundaries and obtains focused final review before any source/publication decision. Preserve admission reservations, existing quota limits and conservative provider-confirmed settlement; do not infer historical refunds or deployed savings.",
-        "recheckCondition": "Corrected exact source and affected qualification/review results; actual deployment and realized usage are separate later gates.",
-        "curatedAt": "2026-11-28T14:20:02.536954+00:00",
-        "sourceHead": "73a996892b5b89bc8264d9432ee6732db78f208d",
-        "stage": "Revision required after independent review; no upstream-opening decision.",
-        "qualification": {
+        "disposition": "The frozen 682189b91 revision is prepared to address the two 73a review findings, using transaction ReadTime and budgeted forward reconciliation with bounded per-item calls. Goimports/spelling passed; the existing owner’s terminal binary/unit/all-three-NoGo and Firestore regression receipts are pending. No publication decision is pending, and no deployed or realized refund has been measured.",
+        "nextAction": "The existing owner consumes the current binary/unit/NoGo and Firestore jobs, then obtains focused final review of the corrected source. Preserve source-bound prior proof and no-realized-refund limits; no new opening question or duplicate watcher.",
+        "recheckCondition": "Owner terminal qualification receipt for 682189b91 and subsequent final review.",
+        "curatedAt": "2026-11-28T14:39:11.468899+00:00",
+        "sourceHead": "682189b91c313ef1712129a352410d16c811281e",
+        "stage": "Corrections prepared; owning qualification in progress; final review/publication not ready.",
+        "reviewFindings": [
+          {
+            "finding": "An earlier-debit-day transaction retry can drop newer quota buckets.",
+            "disposition": "Source correction prepared in 682189b91; owning qualification and final review still required."
+          },
+          {
+            "finding": "Reconciliation restarts at the front each minute; a persistent slow early lookup can exhaust the deadline and indefinitely postpone later refunds.",
+            "disposition": "Source correction prepared in 682189b91; owning qualification and final review still required."
+          }
+        ],
+        "priorQualification": {
           "source": "73a996892b5b89bc8264d9432ee6732db78f208d",
           "testedGoSource": "ba24bc3c600d7c4f52ad7276baad37b38c4355b5",
           "sourceBinding": "BUILD local tag removed; manual retained; explicit local TestRunner invocation documented. All Go files, target source/dependency lists and source/toolchain base unchanged.",
@@ -156866,19 +157006,35 @@
             "No full C++ lint run; C++ inputs are unchanged."
           ]
         },
-        "reviewFindings": [
-          {
-            "finding": "An earlier-debit-day transaction retry can drop newer quota buckets.",
-            "disposition": "Owner correcting transaction ordering; source not ready for publication."
+        "qualification": {
+          "source": "682189b91c313ef1712129a352410d16c811281e",
+          "ci": "8ed24b6b17bf51ee2d34a4350d5fe967afb9bc56",
+          "gates": {
+            "sourceFormat": {
+              "run": 46155251625,
+              "result": "PASS: goimports and spelling"
+            },
+            "binaryUnitNoGo": {
+              "run": 46155250712,
+              "result": "Owner terminal receipt pending; last reported live"
+            },
+            "FirestoreRegressions": {
+              "run": 46155252585,
+              "result": "Owner terminal receipt pending; last reported live"
+            }
           },
-          {
-            "finding": "Reconciliation restarts at the front each minute; a persistent slow early lookup can exhaust the deadline and indefinitely postpone later refunds.",
-            "disposition": "Owner implementing bounded per-item lookups and forward pagination."
-          }
-        ]
+          "limits": [
+            "No live GCE release, service deployment or realized refund measurement.",
+            "First observed exact-instance404 is a conservative end observation; delayed observation can reduce refunds. Charges never exceed the original reservation.",
+            "VM reset/reimage can preserve numeric identity; no per-job refund claim.",
+            "Prospective reservation intervals start at reservation; legacy aggregate-only debits remain unchanged.",
+            "New per-VM Firestore collection deployment permissions and production contention/latency have not been exercised.",
+            "No full C++ lint run; C++ inputs are unchanged."
+          ]
+        }
       },
-      "recheckCondition": "Corrected exact source and affected qualification/review results; actual deployment and realized usage are separate later gates."
+      "recheckCondition": "Owner terminal qualification receipt for 682189b91 and subsequent final review."
     }
   ],
-  "updatedAt": "2026-11-28T14:20:29.446304+00:00"
+  "updatedAt": "2026-11-28T14:39:11.468899+00:00"
 }
