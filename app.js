@@ -1660,10 +1660,10 @@ function drawReviewPlans() {
   const shown = reviewerFilter ? matching.filter(plan => ($("review-include-requested").checked
     || !plan.candidates.find(person => person.login === reviewerFilter).requested)
     && !activeReviewHold(plan.node, plan.node.github)) : matching;
-  $("review-copy-control").hidden = !reviewerFilter;
-  $("review-copy").value = reviewerFilter ? shown.map(plan => plan.node.url).join("\n") : "";
+  $("review-requested-control").hidden = !reviewerFilter;
+  $("review-copy").value = shown.map(plan => plan.node.url).join("\n");
   $("review-copy").rows = Math.min(12, Math.max(3, shown.length));
-  $("review-copy-note").textContent = `${shown.length} PRs, in the same order as the table below. Reviewer totals include already-requested and held reviews. ${$("review-include-requested").checked ? "Already-requested reviews included for follow-up." : "Already-requested reviews omitted."} Explicitly held requests are omitted. Drag to select any consecutive lines, then copy.`;
+  $("review-copy-note").textContent = `${shown.length} PRs, in the same order as the table below. ${reviewerFilter ? `Reviewer totals include already-requested and held reviews. ${$("review-include-requested").checked ? "Already-requested reviews included for follow-up." : "Already-requested reviews omitted."} Explicitly held requests are omitted.` : "This overview includes requested, held and merge-follow-up rows. Choose a reviewer for a request-filtered list."} Drag to select any consecutive lines, then copy.`;
   const body = $("review-plan-body"); body.replaceChildren();
   for (const plan of shown) {
     const { node, agreements } = plan, tr = element("tr"); tr.dataset.node = node.id;
