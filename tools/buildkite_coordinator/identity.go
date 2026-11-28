@@ -220,7 +220,7 @@ func (id *instanceIdentity) getAgent(ctx context.Context, svc *compute.Service) 
 
 // setExpiryTime records when the instance's current job times out.
 func (id *instanceIdentity) setExpiryTime(ctx context.Context, svc *compute.Service, expiry time.Time) error {
-	return id.setMetadata(ctx, svc, expiryMetadataKey, expiry.UTC().Format(time.RFC3339), true /* replace */)
+	return id.setMetadata(ctx, svc, expiryMetadataKey, expiry.UTC().Format(time.RFC3339Nano), true /* replace */)
 }
 
 // groupDeletionPollInterval is how often forceDelete checks whether the group
