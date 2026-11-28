@@ -3363,5 +3363,20 @@ class ReapprovalReminderTest(unittest.TestCase):
                 self.assertIsNone(result["importSnapshotAt"])
 
 
+class ReviewFileInputsTest(unittest.TestCase):
+    def test_file_changes_keep_head_and_pagination_separate_from_paths(self) -> None:
+        raw = raw_pr(17641)
+        raw["files"] = {"pageInfo": {"hasNextPage": False}, "nodes": [
+            {"path": "tools/backport.patch", "additions": 0, "deletions": 170, "changeType": "DELETED"}]}
+        result = updater.normalize(raw)
+        self.assertEqual(result["files"], ["tools/backport.patch"])
+        self.assertEqual(result["fileChanges"], {"head": raw["headRefOid"], "complete": True,
+                                                 "items": raw["files"]["nodes"]})
+        raw["files"]["pageInfo"]["hasNextPage"] = True
+        self.assertFalse(updater.normalize(raw)["fileChanges"]["complete"])
+        raw["files"]["nodes"] = [{"path": "old-format.go"}]
+        self.assertNotIn("fileChanges", updater.normalize(raw))
+
+
 if __name__ == "__main__":
     unittest.main()

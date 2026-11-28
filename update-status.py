@@ -108,8 +108,8 @@ reviewThreads(first:100) { totalCount pageInfo { hasNextPage } nodes {
   } }
 } }
 """ + CHECKS
-OUTREACH_FIELDS = """
-files(first:100) { pageInfo { hasNextPage } nodes { path } }
+FILE_FIELDS = "files(first:100) { pageInfo { hasNextPage } nodes { path additions deletions changeType } }\n"
+OUTREACH_FIELDS = FILE_FIELDS + """
 reviewTimeline:timelineItems(last:100,itemTypes:[REVIEW_REQUESTED_EVENT,REVIEW_REQUEST_REMOVED_EVENT,READY_FOR_REVIEW_EVENT,REOPENED_EVENT]) {
   pageInfo { hasPreviousPage }
   nodes { __typename
@@ -775,8 +775,14 @@ def normalize(pr: dict, previous: dict | None = None) -> dict:
         normalized["reviewTimeline"] = {"complete": not timeline["pageInfo"]["hasPreviousPage"],
             "items": [{"kind": kinds[e["__typename"]], "id": e["id"], "at": e["createdAt"],
                        "actor": e["actor"], "reviewer": e.get("requestedReviewer")} for e in timeline["nodes"]]}
+    if "files" in pr:
         normalized["files"] = [f["path"] for f in pr["files"]["nodes"]]
         normalized["filesComplete"] = not pr["files"]["pageInfo"]["hasNextPage"]
+        if all(all(key in file for key in ("additions", "deletions", "changeType"))
+               for file in pr["files"]["nodes"]):
+            normalized["fileChanges"] = {"head": pr["headRefOid"],
+                                         "complete": normalized["filesComplete"],
+                                         "items": pr["files"]["nodes"]}
     if (opinions := pr.get("latestOpinionatedReviews")) is not None:
         normalized["reviewOpinions"] = {"head": pr["headRefOid"],
                                         "complete": not opinions["pageInfo"]["hasNextPage"],
@@ -792,8 +798,8 @@ def fetch_numbers(numbers: list[int], timeline: bool, repo: str = REPO, *, team_
     owner, name = repo.split("/")
     # Reminder decisions need individual reviews, not organization team names.
     selected_fields = FIELDS if team_details else FIELDS.replace(" ... on Team { name slug }", "")
-    if timeline and repo == "google/gvisor":
-        selected_fields += OUTREACH_FIELDS
+    if timeline:
+        selected_fields += OUTREACH_FIELDS if repo == "google/gvisor" else FILE_FIELDS
     for start in range(0, len(numbers), PR_BATCH_SIZE):
         print(json.dumps({"prBatch": {"repo": repo, "numbers": numbers[start:start + PR_BATCH_SIZE],
                                       "nextRequest": requests + 1}}), flush=True)

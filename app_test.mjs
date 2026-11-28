@@ -4120,3 +4120,64 @@ test('review ranking rewards smaller diffs, remaining approvals and active depen
   vm.runInContext('impact = id => ({ prs: id === "pr:1" ? 3 : 0 })', c);
   assert.equal(score(0).value, 4);
 });
+
+
+test('review footprint separates retired patch text without discounting code or fixtures', () => {
+  const c = client();
+  c.pr = { head: 'a'.repeat(40), changedFiles: 5, additions: 5, deletions: 188,
+    fileChanges: { head: 'a'.repeat(40), complete: true, items: [
+      { path: 'MODULE.bazel', additions: 1, deletions: 12, changeType: 'MODIFIED' },
+      { path: 'tools/BUILD', additions: 0, deletions: 2, changeType: 'MODIFIED' },
+      { path: 'tools/licensecheck/dependencies.yaml', additions: 4, deletions: 4, changeType: 'MODIFIED' },
+      { path: 'tools/one.patch', additions: 0, deletions: 56, changeType: 'DELETED' },
+      { path: 'tools/two.patch', additions: 0, deletions: 114, changeType: 'DELETED' },
+    ] } };
+  const footprint = () => vm.runInContext('reviewFootprint(pr)', c);
+  assert.equal(footprint().label, 'Trivial');
+  assert.equal(footprint().lines, 193);
+  assert.equal(footprint().editedLines, 23);
+  assert.equal(footprint().retiredLines, 170);
+  c.pr.fileChanges.items[3].path = 'pkg/old.go';
+  assert.equal(footprint().editedLines, 79);
+  assert.equal(footprint().label, 'Small');
+  c.pr.fileChanges.items[4].path = 'tools/testdata/license.txt';
+  assert.equal(footprint().editedLines, 193);
+  c.pr.fileChanges.items[4].path = 'pkg/example_test.go';
+  assert.equal(footprint().editedLines, 193);
+});
+
+test('incomplete, inconsistent and stale file data never lightens a patch', () => {
+  const c = client();
+  c.pr = { head: 'a'.repeat(40), changedFiles: 1, additions: 0, deletions: 1000,
+    fileChanges: { head: 'a'.repeat(40), complete: true,
+      items: [{ path: 'old.patch', additions: 0, deletions: 1000, changeType: 'DELETED' }] } };
+  const footprint = () => vm.runInContext('reviewFootprint(pr)', c);
+  assert.equal(footprint().label, 'Trivial');
+  c.pr.fileChanges.complete = false;
+  assert.equal(footprint().label, 'Large');
+  c.pr.fileChanges.complete = true; c.pr.fileChanges.head = 'b'.repeat(40);
+  assert.equal(footprint().retiredLines, 0);
+  c.pr.fileChanges.head = c.pr.head; c.pr.fileChanges.items[0].deletions = 999;
+  assert.equal(footprint().label, 'Large');
+  delete c.pr.additions;
+  assert.equal(footprint().label, 'Unknown');
+  assert.equal(footprint().weight, null);
+});
+
+test('unrecorded repository approval policy has no invented review-cost rank', () => {
+  const c = client();
+  c.node = { id: 'pr:other:1', github: { repo: 'other/repo', additions: 1, deletions: 1, changedFiles: 1 } };
+  vm.runInContext('impact = () => ({ prs: 0 })', c);
+  const plan = vm.runInContext('reviewPlan(node, {})', c);
+  assert.equal(plan.score, null);
+  assert.equal(vm.runInContext('reviewAgreementLabel(node.github, reviewAgreements(node.github))', c), 'Review requirement unknown');
+  c.node.github.head = 'a'.repeat(40);
+  c.node.github.authorLogin = 'writer';
+  c.node.github.reviewOpinions = { head: c.node.github.head, complete: true, items: ['one', 'two'].map(login =>
+    ({ state: 'APPROVED', author: { login, __typename: 'User' } })) };
+  assert.equal(vm.runInContext('reviewPlan(node, {}).reviewComplete', c), false);
+  assert.equal(vm.runInContext('reviewAgreementLabel(node.github, reviewAgreements(node.github))', c), 'Review requirement unknown');
+  delete c.node.github.reviewOpinions;
+  c.node.github.repo = 'google/gvisor';
+  assert.equal(vm.runInContext('reviewAgreementLabel(node.github, reviewAgreements(node.github))', c), '1–2 more agreements (unverified)');
+});

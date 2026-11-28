@@ -1539,14 +1539,17 @@ function reviewAgreements(pr) {
     const approvals = Number(match[1]), needed = Number(match[2]);
     const uncertain = /if the author/.test(gate.description);
     return { approvals, remaining: gate.state === "SUCCESS" ? 0 : Math.max(1, needed - approvals),
+      lower: uncertain ? Math.max(0, needed - approvals) : null,
       upper: uncertain ? Math.max(0, 2 - approvals) : null, evidence: gate.url,
       text: gate.description, known: !uncertain };
   }
   // Without the project status, count only demonstrably current approvals.
   const approvals = planningApprovers(pr).filter(login => pr.repo !== "google/gvisor" || pr.maintainerReviewers?.includes(login)).length;
   return { approvals, remaining: Math.max(0, 2 - approvals), known: false,
+    lower: pr.repo === "google/gvisor" ? Math.max(0, 1 - approvals) : null,
+    upper: pr.repo === "google/gvisor" ? Math.max(0, 2 - approvals) : null,
     text: pr.repo === "google/gvisor" ? "Author credit / project status not recorded; up to two maintainer agreements."
-      : "Repository review requirement not recorded; effort estimate assumes two reviews." };
+      : "Repository review requirement not recorded; no review-cost rank assigned." };
 }
 // A surviving native approval is a reason not to ask that person again.
 // Merge-readiness has stricter source/time guards; those guards must not turn
@@ -1598,22 +1601,51 @@ function reviewCandidates(pr, snapshot) {
     for (const login of people) offer(login, 1, `Maintainer for ${path}/`, "https://github.com/gvisor/gvisor/blob/master/governance/areas.yaml");
   return [...choices.values()].sort((a, b) => b.level - a.level || Number(b.requested) - Number(a.requested) || a.login.localeCompare(b.login));
 }
+// These are diff-footprint bands, not measured review time or complexity.
+function reviewFootprint(pr) {
+  const validCount = value => Number.isInteger(value) && value >= 0;
+  const files = validCount(pr.changedFiles) ? pr.changedFiles : null;
+  const lines = validCount(pr.additions) && validCount(pr.deletions) ? pr.additions + pr.deletions : null;
+  const changes = pr.fileChanges;
+  const complete = changes?.complete === true && typeof pr.head === "string" && changes.head === pr.head && Array.isArray(changes.items)
+    && changes.items.length === files && changes.items.every(file => typeof file.path === "string"
+      && validCount(file.additions) && validCount(file.deletions) && typeof file.changeType === "string")
+    && changes.items.reduce((sum, file) => sum + file.additions, 0) === pr.additions
+    && changes.items.reduce((sum, file) => sum + file.deletions, 0) === pr.deletions;
+  const retired = complete ? changes.items.filter(file => file.changeType === "DELETED"
+    && file.path.endsWith(".patch") && file.additions === 0) : [];
+  const retiredLines = retired.reduce((sum, file) => sum + file.deletions, 0);
+  const editedLines = lines === null ? null : lines - retiredLines;
+  const band = editedLines === null ? null : editedLines <= 25 ? 0 : editedLines <= 200 ? 1 : editedLines <= 600 ? 2 : 3;
+  return { files, lines, editedLines, retiredLines, retiredFiles: retired.length, complete,
+    label: band === null ? "Unknown" : ["Trivial", "Small", "Medium", "Large"][band],
+    weight: band === null ? null : [1, 2, 4, 8][band] };
+}
+function reviewAgreementLabel(pr, agreements) {
+  if (pr.repo !== "google/gvisor" && !agreements.known) return "Review requirement unknown";
+  if (!agreements.remaining) return "No further agreement recorded as needed";
+  const lower = agreements.lower ?? agreements.remaining, upper = agreements.upper ?? agreements.remaining;
+  return `${lower === upper ? lower : lower + "–" + upper} more agreement${upper === 1 ? "" : "s"}${agreements.known ? "" : " (unverified)"}`;
+}
 function reviewPlan(node, snapshot) {
   const pr = node.github, agreements = reviewAgreements(pr), downstream = impact(node.id).prs;
   const labels = (pr.labels || []).map(label => typeof label === "string" ? label : label.name);
   const urgent = labels.filter(label => /(?:^|[:/ -])(?:p[01]|critical|regression)(?:$|[:/ -])/i.test(label));
   const value = 1 + downstream + (urgent.length ? 2 : 0);
-  const files = Number.isInteger(pr.changedFiles) ? pr.changedFiles : pr.filesComplete && Array.isArray(pr.files) ? pr.files.length : null;
-  const lines = Number.isInteger(pr.additions) && Number.isInteger(pr.deletions) ? pr.additions + pr.deletions : null;
-  const effort = files === null || lines === null ? null : Math.sqrt(Math.max(1, files + lines / 50)) * Math.max(1, agreements.upper ?? agreements.remaining);
-  return { node, agreements, downstream, urgent, files, value, effort,
-    lines, score: effort === null ? null : value / effort, candidates: agreements.remaining ? reviewCandidates(pr, snapshot) : [] };
+  const scope = reviewFootprint(pr);
+  const reviewCount = agreements.upper ?? agreements.remaining;
+  const cost = scope.weight === null || !agreements.remaining || pr.repo !== "google/gvisor" && !agreements.known
+    ? null : scope.weight * reviewCount;
+  const reviewComplete = !agreements.remaining && (pr.repo === "google/gvisor" || agreements.known);
+  return { node, agreements, reviewComplete, downstream, urgent, files: scope.files, lines: scope.lines, value, scope,
+    score: cost === null ? null : value / cost, candidates: agreements.remaining ? reviewCandidates(pr, snapshot) : [] };
 }
 function reviewPlans() {
   return model.nodes.filter(node => node.type === "pr" && node.github?.status === "open" && matchesBase(node)
     && primaryAttention(attentionReasons(node, registry.meta.owner))?.owner === "maintainer")
-    .map(node => reviewPlan(node, liveSnapshot)).sort((a, b) => Number(a.agreements.remaining === 0) - Number(b.agreements.remaining === 0)
+    .map(node => reviewPlan(node, liveSnapshot)).sort((a, b) => Number(a.reviewComplete) - Number(b.reviewComplete)
       || (b.score ?? -1) - (a.score ?? -1)
+      || (a.scope.editedLines ?? Infinity) - (b.scope.editedLines ?? Infinity)
       || a.node.number - b.node.number);
 }
 function drawReviewPlans() {
@@ -1637,13 +1669,17 @@ function drawReviewPlans() {
     const { node, agreements } = plan, tr = element("tr"); tr.dataset.node = node.id;
     const name = element("td"); name.append(link(`${label(node)} · ${node.title}`, node.url),
       button("Details", () => select(node.id), "subtle"));
-    const value = element("td", "", `${plan.value} value / ${plan.effort?.toFixed(1) || "?"} effort`);
-    value.append(element("p", "detail-meta", `One PR + ${plan.downstream} active dependent PRs${plan.urgent.length ? " + priority: " + plan.urgent.join(", ") : ""}`));
-    const effort = element("td", "", `${agreements.approvals} current approvals · ${agreements.remaining}${agreements.upper === null || agreements.upper === undefined || agreements.upper === agreements.remaining ? "" : "–" + agreements.upper} more${agreements.known ? "" : " (estimate)"}`);
-    effort.append(element("p", "detail-meta", `${plan.files ?? "Unknown"} files · ${plan.lines ?? "unknown"} lines changed. ${agreements.text}`));
+    const value = element("td", "", `${plan.value} value · ${plan.scope.label} patch footprint`);
+    value.append(element("p", "detail-meta", `One PR + ${plan.downstream} active dependent PRs${plan.urgent.length ? " + priority: " + plan.urgent.join(", ") : ""}`),
+      element("p", "detail-meta", `${plan.files ?? "Unknown"} ${plan.files === 1 ? "file" : "files"} · ${plan.lines ?? "unknown"} raw lines changed${plan.scope.retiredLines ? ` · ${plan.scope.editedLines} edited + ${plan.scope.retiredLines} removed patch lines (${plan.scope.retiredFiles} files)` : ""}. ${plan.lines === null ? "Diff size unavailable; no calculated rank." : plan.scope.complete ? "" : "Per-file breakdown unavailable or incomplete; full raw total used."}`));
+    if (plan.scope.retiredLines) value.append(element("p", "detail-meta", "Review why the patch files were removed and any replacement/provenance."));
+    const effort = element("td", "", `${agreements.approvals} current approvals · ${reviewAgreementLabel(node.github, agreements)}`);
+    effort.append(element("p", "detail-meta", agreements.text));
     if (agreements.evidence) effort.append(link("Head approval status", agreements.evidence));
     const people = element("td");
-    if (!agreements.remaining) people.append(element("p", "", "Agreement gate satisfied; follow up on merge / import, not another review."));
+    if (node.github.repo !== "google/gvisor" && !agreements.known)
+      people.append(element("p", "", "Repository review policy is unknown; existing approvals do not establish that its gate is satisfied."));
+    else if (plan.reviewComplete) people.append(element("p", "", "Agreement gate satisfied; follow up on merge / import, not another review."));
     else if (!plan.candidates.length) people.append(element("p", "", "No evidenced reviewer match in this snapshot."));
     for (const person of plan.candidates) {
       const row = element("p", "review-candidate");

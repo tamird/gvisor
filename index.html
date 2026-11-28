@@ -68,12 +68,18 @@
         </section>
         <section id="reviews-pane" class="table-pane review-plans" aria-label="Review value and effort" hidden>
           <h2>Where will a review help most?</h2>
-          <p>Ranked by estimated value per review effort. Every PR has value; active dependent PRs and explicit priority/regression labels add weight. Effort uses diff size, changed-file count and remaining maintainer agreements. This is a planning estimate, not a measure of engineering benefit or review time.</p>
-          <details><summary>How ranking and approvals work</summary><p>Value = 1 + active downstream PRs + 2 for an explicit P0, P1, critical or regression label. Effort = √(changed files + changed lines / 50) × remaining reviews (minimum 1). Missing diff sizes sort last. The head’s maintainer-approval status supplies the two-agreement rule and any eligible author credit; without it the review count is an estimate. Satisfied gates need merge/import follow-up, not another reviewer.</p><p>Reviewer suggestions use existing project specializations, prior reviews of this PR and authorship of changed files. Existing undismissed approvals exclude that reviewer even after a preserved head change, unless a later explicit human re-review request is recorded. Suggestions are evidence of fit, not a promise of availability. No requests are sent by this view.</p></details>
+          <p>Prioritize value relative to patch footprint and remaining agreements. Patch size and approval work are shown separately; neither is a measured review time or behavioral-risk assessment.</p>
+          <details><summary>How ranking and approvals work</summary>
+            <p>Value starts at one per PR, adds active dependent PRs, and adds two for explicit priority/regression labels. Divide value by the footprint weight and the remaining agreement count (the upper bound when author credit is unverified). Unknown sizes or repository review requirements have no calculated rank; completed agreement gates sort after actionable reviews.</p>
+            <p>Footprint bands use edited lines: Trivial ≤25 (weight 1), Small ≤200 (2), Medium ≤600 (4), Large >600 (8). Changed-file counts are reported, not a penalty. Fully deleted .patch text is listed separately; review the removal and any replacement/provenance. Tests, fixtures and new code all count. Missing or incomplete per-file data uses the full raw total, never a partial-file estimate.</p>
+            <p>The head’s maintainer-approval status supplies the two-agreement rule and any eligible author credit; without it the review count is an estimate. Satisfied gates need merge/import follow-up, not another reviewer.</p>
+            <p>Reviewer suggestions use existing project specializations, prior reviews of this PR and authorship of changed files. Existing undismissed approvals exclude that reviewer even after a preserved head change, unless a later explicit human re-review request is recorded. Suggestions are evidence of fit, not a promise of availability. No requests are sent by this view.</p>
+          </details>
+
           <label>Reviewer <select id="reviewer-filter"><option value="">All reviewers</option></select></label>
           <p id="review-plan-count"></p>
           <div id="review-copy-control" hidden><label><input id="review-include-requested" type="checkbox"> Include already-requested reviews for follow-up</label><label for="review-copy">PR links to copy</label><p id="review-copy-note"></p><textarea id="review-copy" readonly spellcheck="false" rows="6"></textarea></div>
-          <table><thead><tr><th scope="col">PR</th><th scope="col">Value / effort</th><th scope="col">Remaining review work</th><th scope="col">Suggested reviewers</th></tr></thead><tbody id="review-plan-body"></tbody></table>
+          <table><thead><tr><th scope="col">PR</th><th scope="col">Value and patch footprint</th><th scope="col">Remaining review work</th><th scope="col">Suggested reviewers</th></tr></thead><tbody id="review-plan-body"></tbody></table>
         </section>
         <section id="investigations-pane" class="investigations-pane" aria-label="Investigations and findings" hidden>
           <p class="investigation-intro">Research and tasks can start before a Git branch exists. Use Show history for concluded investigations; direct links always remain available.</p>
