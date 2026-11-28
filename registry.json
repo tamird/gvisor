@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+    "updatedAt": "2026-11-28T16:23:54.393271+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -110940,13 +110940,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Tamir approved e62e0bfb6 with new comment/spacing instructions; root owns the edits and delivery, so its opening ask is retired. Retain the qualified linked-worktree Go jobs and shared-cache/225-license proof at their original source scope. The #17832 issue-prose decision remains independent; no upstream PR is yet recorded.",
+      "summary": "The approved cache source is delivered as #18050 at 4eee7d5b3, with only approved comments/spacing after e62 and verified parsed-YAML equality. Its upstream workflows reject third-party setup-bazel before Bazel; actions_bazel_cache owns a GitHub-owned actions/cache repair. The source opening queue is complete. The #17832 issue-prose decision remains independent; existing cache/Go proofs remain source-bound.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Tamir approved e62e0bfb6 with new comment/spacing instructions; root owns the edits and delivery, so its opening ask is retired. Retain the qualified linked-worktree Go jobs and shared-cache/225-license proof at their original source scope. The #17832 issue-prose decision remains independent; no upstream PR is yet recorded.",
-        "nextAction": "Root applies the requested comment/spacing edits and completes the authorized source delivery, preserving source-bound qualification. Keep the separate #17832 issue-prose decision and retired f850/b245/64d histories distinct.",
-        "recheckCondition": "Root publishes the revised source/PR or a substantive new requirement appears.",
+        "disposition": "The approved cache source is delivered as #18050 at 4eee7d5b3, with only approved comments/spacing after e62 and verified parsed-YAML equality. Its upstream workflows reject third-party setup-bazel before Bazel; actions_bazel_cache owns a GitHub-owned actions/cache repair. The source opening queue is complete. The #17832 issue-prose decision remains independent; existing cache/Go proofs remain source-bound.",
+        "nextAction": "Follow #18050’s owned action-policy repair and changed-source qualification. Preserve the separate #17832 issue-prose decision; no duplicate PR-opening question or policy relaxation.",
+        "recheckCondition": "Owner’s repair/source or substantive #18050 CI/review change; independent issue-prose decision.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -110976,7 +110976,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -111295,9 +111295,14 @@
           "scope": "Safe-case admission/identity feasible only. GHA image versions differ; RBE host kernel/hardware not attested. No speedup, full-matrix or selected-coverage inference.",
           "failedAdmission": 45860199770,
           "recovery": "Standard sandboxed,local respects existing nogo no-sandbox; no source/publication change."
+        },
+        "publishedSource": {
+          "head": "4eee7d5b3430ee461d63ce41667205db1487b970",
+          "url": "https://github.com/google/gvisor/pull/18050",
+          "approvedSource": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512"
         }
       },
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
       "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
       "reviewWatch": {
         "inspected": [
@@ -111433,10 +111438,12 @@
           "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-pr-body.txt",
           "sourceSha256": "4a5629d48b2b97e44538d90f90f40946b5cf205d7e0f4f1143a922bd301ca96c",
           "reviewCommand": "git show e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
-          "outcome": "approved",
+          "outcome": "posted",
           "approvalOutcome": "approved",
-          "observedAt": "2026-11-28T16:07:17.254690+00:00",
-          "note": "User LGTM with additional comment/spacing instructions. Root owns edits and delivery; this opening ask is no longer pending. Retain existing source-bound cache/Go qualification."
+          "observedAt": "2026-11-28T16:23:54.393271+00:00",
+          "note": "User approved with comment/spacing instructions; those edits were applied and the standalone PR was published. Current action-policy repair remains distinct.",
+          "postedURL": "https://github.com/google/gvisor/pull/18050",
+          "publishedHead": "4eee7d5b3430ee461d63ce41667205db1487b970"
         }
       ],
       "evidence": [
@@ -111487,6 +111494,10 @@
         {
           "label": "Both Go worktree consumers and bundle qualification pass",
           "url": "https://github.com/tamird/gvisor/actions/runs/46150987130"
+        },
+        {
+          "label": "Published cache PR",
+          "url": "https://github.com/google/gvisor/pull/18050"
         }
       ],
       "contributorReview": {
@@ -115492,17 +115503,25 @@
       "url": "https://github.com/google/gvisor/pull/18048",
       "head": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
       "status": "open",
-      "summary": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 reports failure; its cause was not inspected in this publication readback. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "summary": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
+      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
         "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "disposition": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 reports failure; its cause was not inspected in this publication readback. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
-        "nextAction": "Follow exact-head native CI and maintainer review through the existing owner. Preserve qualification limits; do not infer the First Pass failure cause or retry unchanged CI from this readback.",
+        "disposition": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
+        "nextAction": "Follow existing native review requests and actual quota admission through the current owner. Preserve passing source qualification; no code-test failure or unchanged rerun follows from this pre-agent refusal.",
         "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
-        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
-        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json"
+        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
+        "admission": {
+          "build": 3085,
+          "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+          "stage": "pipeline-upload before agent/tests",
+          "exitCode": 80,
+          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
+          "evidence": "https://buildkite.com/gvisor/first-pass/builds/3085"
+        }
       },
       "evidence": [
         {
@@ -115525,17 +115544,25 @@
       "url": "https://github.com/google/gvisor/pull/18049",
       "head": "ecf50964e86f5c565bee988acdebc00f973a98df",
       "status": "open",
-      "summary": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 reports failure; its cause was not inspected in this publication readback. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "summary": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
+      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
         "approvedSource": "77c39a2438d0701304016f8a2845eb8614c838a3",
-        "disposition": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 reports failure; its cause was not inspected in this publication readback. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
-        "nextAction": "Follow exact-head native CI and maintainer review through the existing owner. Preserve qualification limits; do not infer the First Pass failure cause or retry unchanged CI from this readback.",
+        "disposition": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
+        "nextAction": "Follow existing native review requests and actual quota admission through the current owner. Preserve passing source qualification; no code-test failure or unchanged rerun follows from this pre-agent refusal.",
         "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
-        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
-        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json"
+        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
+        "admission": {
+          "build": 3086,
+          "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
+          "stage": "pipeline-upload before agent/tests",
+          "exitCode": 80,
+          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
+          "evidence": "https://buildkite.com/gvisor/first-pass/builds/3086"
+        }
       },
       "evidence": [
         {
@@ -115545,6 +115572,60 @@
         {
           "label": "First Pass 3086",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3086"
+        }
+      ]
+    },
+    {
+      "id": "pr:18050",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18050,
+      "group": "rbe",
+      "title": "Cache Bazel builds in GitHub Actions",
+      "url": "https://github.com/google/gvisor/pull/18050",
+      "ref": "review/actions-bazel-cache-go-worktree",
+      "head": "4eee7d5b3430ee461d63ce41667205db1487b970",
+      "status": "open",
+      "summary": "The approved cache change is published as #18050 at 4eee7d5b3. Comments/spacing were updated; parsed YAML is equivalent to qualified e62. Upstream-owned workflows reject the third-party setup-bazel action before Bazel runs. actions_bazel_cache owns the repair using GitHub-owned actions/cache; no policy relaxation or unchanged retry. First Pass admission is separate. Earned cache-sharing and Go-worktree proofs retain their original source scope.",
+      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "followup": {
+        "owner": "actions_bazel_cache",
+        "sourceHead": "4eee7d5b3430ee461d63ce41667205db1487b970",
+        "approvedSource": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+        "disposition": "The approved cache change is published as #18050 at 4eee7d5b3. Comments/spacing were updated; parsed YAML is equivalent to qualified e62. Upstream-owned workflows reject the third-party setup-bazel action before Bazel runs. actions_bazel_cache owns the repair using GitHub-owned actions/cache; no policy relaxation or unchanged retry. First Pass admission is separate. Earned cache-sharing and Go-worktree proofs retain their original source scope.",
+        "nextAction": "Replace the rejected third-party setup-bazel integration with GitHub-owned actions/cache through the existing owner, then qualify the changed mechanism. Keep upstream action policy intact; follow First Pass admission separately. Existing reviewer requests are already captured.",
+        "recheckCondition": "Owner’s repaired source/qualification, substantive review or separate First Pass admission evidence.",
+        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "qualification": {
+          "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
+          "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
+          "sourceCorrespondence": "Published 4eee differs from qualified e62 only approved comments/spacing; root verified parsed-YAML equality.",
+          "limits": "Immutable shared cache is first-writer subset; no cumulative outputs, full reuse or speedup claim. Future repair requires changed-input qualification."
+        },
+        "workflowPolicyFailure": {
+          "sourceHead": "4eee7d5b3430ee461d63ce41667205db1487b970",
+          "owner": "actions_bazel_cache",
+          "evidence": "https://github.com/gvisor/gvisor/actions/runs/46163872111/job/141036977363",
+          "stage": "Rejected third-party setup-bazel before any Bazel work",
+          "repair": "GitHub-owned actions/cache; no policy change."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Published cache PR",
+          "url": "https://github.com/google/gvisor/pull/18050"
+        },
+        {
+          "label": "Upstream action-policy rejection",
+          "url": "https://github.com/gvisor/gvisor/actions/runs/46163872111/job/141036977363"
+        },
+        {
+          "label": "Qualified worktree Go jobs",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46150987130"
+        },
+        {
+          "label": "Cross-workflow cache restore proof",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46148909179"
         }
       ]
     }
@@ -143761,8 +143842,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
-      "summary": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 report failure with causes not inspected in this readback. Existing #18022 and other incident dispositions remain independent.",
+      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "summary": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 refused upload with exit 80 at the author’s rolling 30-day quota; no tests ran. Existing #18022 and other incident dispositions remain independent.",
       "findings": [
         {
           "text": "Buildkite #54191 recovered an ARM64 unit job and four syscall shards. Each original log records agent cancellation. The first unit retry also exited −1 and its log ends during compilation. The next unit attempt and all four final syscall attempts passed.",
@@ -144562,7 +144643,7 @@
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-24T08:14:16.668124+00:00",
-        "disposition": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 report failure with causes not inspected in this readback. Existing #18022 and other incident dispositions remain independent.",
+        "disposition": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 refused upload with exit 80 at the author’s rolling 30-day quota; no tests ran. Existing #18022 and other incident dispositions remain independent.",
         "nextAction": "Follow #18048/#18049 through their canonical PR cards and current source-bound CI/review. No duplicate opening, outreach or unchanged test retry.",
         "recheckCondition": "New source-bound CI/review or independent incident evidence.",
         "evidence": [
@@ -144571,7 +144652,7 @@
           "https://github.com/gvisor/gvisor/commit/3767e597a341236280bff142471f063a755ec2ff",
           "https://github.com/google/gvisor/pull/18022"
         ],
-        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
         "qualifiedProposals": [
           {
             "source": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
@@ -157384,5 +157465,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T16:09:58.323579+00:00"
+  "updatedAt": "2026-11-28T16:23:54.393271+00:00"
 }
