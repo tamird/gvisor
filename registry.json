@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T15:19:11.283334+00:00",
+    "updatedAt": "2026-11-28T15:27:22.411871+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140356,9 +140356,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-26T01:47:16.498762+00:00",
-      "lastReviewedAt": "2026-11-26T01:47:16.498762+00:00",
-      "summary": "Completed source-bound feedback reconciliation for all 101 changed-work leads and current feedback inventories on 223 open owned PRs. Reviewed 76 recent external posts plus 9 unchanged-head updates and 13 Lucas optional/nit rows. The apparent optional-cleanup gaps already have published fixes; stale mount-test, merged benchmark, stable-Protobuf and delivered Node/backport descriptions are corrected. No new unowned implementation request was found.",
+      "updatedAt": "2026-11-28T15:27:22.411871+00:00",
+      "lastReviewedAt": "2026-11-28T15:27:22.411871+00:00",
+      "summary": "Completed the overdue daily review of 53 changed-work leads and 17 new/edited external feedback rows since November26, including unchanged heads. All754 retained feedback inventories are complete. #18012 is handled; #16660 retains its exact pending thread-resolution decision. #16788 merged, resolving the neighbor-cache admission wait. No new unowned implementation request was found.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -140853,6 +140853,15 @@
               "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2514#issuecomment-6834594978"
             }
           ]
+        },
+        {
+          "text": "The November28 daily review closed #16788’s admission wait after its merge at bed29d1f9. Targeted checks of six current investigation-only links found no other newly terminal prerequisite. The historical a526 website-publisher lead has no current card; root found no exact successor in the current registry/mainline. It remains an unmatched historical lead with no opening decision.",
+          "evidence": [
+            {
+              "label": "Neighbor-cache fix merged",
+              "url": "https://github.com/gvisor/gvisor/pull/16788"
+            }
+          ]
         }
       ],
       "nextStep": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
@@ -140884,23 +140893,21 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-26T01:23:16.161346+00:00",
-        "curatedAt": "2026-11-26T01:47:16.498762+00:00",
-        "disposition": "Completed source-bound feedback reconciliation for all 101 changed-work leads and current feedback inventories on 223 open owned PRs. Reviewed 76 recent external posts plus 9 unchanged-head updates and 13 Lucas optional/nit rows. The apparent optional-cleanup gaps already have published fixes; stale mount-test, merged benchmark, stable-Protobuf and delivered Node/backport descriptions are corrected. No new unowned implementation request was found.",
+        "observedAt": "2026-11-28T15:17:02.396062+00:00",
+        "curatedAt": "2026-11-28T15:27:22.411871+00:00",
+        "disposition": "Completed the overdue daily review of 53 changed-work leads and 17 new/edited external feedback rows since November26, including unchanged heads. All754 retained feedback inventories are complete. #18012 is handled; #16660 retains its exact pending thread-resolution decision. #16788 merged, resolving the neighbor-cache admission wait. No new unowned implementation request was found.",
         "nextAction": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
-          "completedAt": "2026-11-26T01:47:16.498762+00:00",
-          "sourceObservationAt": "2026-11-26T01:23:16.161346+00:00",
-          "leads": 101,
-          "openOwnedPRs": 223,
-          "externalRecentRows": 76,
-          "unchangedHeadRows": 9,
-          "LucasCleanupRows": 13,
+          "completedAt": "2026-11-28T15:27:22.411871+00:00",
+          "sourceObservationAt": "2026-11-28T15:17:02.396062+00:00",
+          "leads": 53,
+          "externalRecentRows": 17,
+          "feedbackInventories": 754,
           "newUnownedImplementationActions": 0,
           "receipt": "project-feedback-current-audit.json",
-          "sha256": "a4650311c6ebb7eddd9b3fb409c3f7ef525e89e758aecb5e415fc8ebc912f178",
-          "limits": "Feedback reconciliation with retained exact-source reviews;no source builds/timing/outreach or new whole-implementation approval."
+          "sha256": "27ba171c87c7abdc42121b68f4dc8273a5b59c46a9c495759ad1328fc49f7eed",
+          "limits": "Read retained source-bound reviews/current feedback and targeted investigation lifecycle only. No new collection, outreach, builds or whole-implementation approval. Weekly merged audit remains root-owned; branch cleanup blocked by inconsistent in-progress inventory."
         }
       }
     },
@@ -145299,11 +145306,11 @@
     {
       "id": "investigation:ci-flake-cached-neighbor",
       "title": "Neighbor-cache test times out waiting for the new MAC",
-      "status": "active",
+      "status": "concluded",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-27T13:46:22.675005+00:00",
-      "summary": "Contributor adios-404 merged master into #16788 head26a13d0e3. Approval and auto-merge are present, zero unresolved threads, and DCO/First Pass/maintainer-approval checks are green. Required buildkite/pipeline/pr is absent on that head. The contributor already explained the old fork-fetch failure and requested a run; this is an admission/check gap, not an unanswered review request.",
+      "updatedAt": "2026-11-28T15:27:22.411871+00:00",
+      "summary": "The neighbor-cache fix #16788 merged on November28 at bed29d1f9a74a74d98c112c3f0308177a522621c (source26a13d0e3); its admission wait is resolved. Import #17503 closed unmerged. No claim that the flake cannot recur; preserve independent #17470 DCO evidence.",
       "findings": [
         {
           "text": "With 0–2 ms delays around the operations, the author reported 160 failures in 300 runs before the change and none in 300 afterward. They also distinguished a separate two-second stall that they had only seen with an injected delay.",
@@ -145315,7 +145322,7 @@
           ]
         }
       ],
-      "nextStep": "Root rechecks actual required main-check admission or a substantive lifecycle/source event. Do not duplicate the existing run request or change contributor source. Preserve the independent #17470 DCO wrong-range hold.",
+      "nextStep": "No remaining admission request or source action. Reopen this investigation only on a concrete post-fix failure recurrence, using that failure’s exact source and job evidence.",
       "evidence": [
         {
           "label": "Change under review",
@@ -145324,37 +145331,32 @@
         {
           "label": "Current neighbor-cache PR lifecycle",
           "url": "https://github.com/gvisor/gvisor/pull/16788"
+        },
+        {
+          "label": "Landed neighbor-cache fix",
+          "url": "https://github.com/gvisor/gvisor/commit/bed29d1f9a74a74d98c112c3f0308177a522621c"
         }
       ],
       "technicalOwner": "CI flake triage",
-      "recheckCondition": "Actual buildkite/pipeline/pr check/admission, contributor source/lifecycle change or natural failure recurrence.",
+      "recheckCondition": "Observed neighbor-cache failure on fixed ancestry or new substantive regression evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root rechecks actual required main-check admission or a substantive lifecycle/source event. Do not duplicate the existing run request or change contributor source. Preserve the independent #17470 DCO wrong-range hold.",
-        "recheckCondition": "Actual buildkite/pipeline/pr check/admission, contributor source/lifecycle change or natural failure recurrence."
+        "nextAction": "No remaining admission request or source action. Reopen this investigation only on a concrete post-fix failure recurrence, using that failure’s exact source and job evidence.",
+        "recheckCondition": "Observed neighbor-cache failure on fixed ancestry or new substantive regression evidence."
       },
       "followup": {
         "owner": "root",
-        "disposition": "Contributor adios-404 merged master into #16788 head26a13d0e3. Approval and auto-merge are present, zero unresolved threads, and DCO/First Pass/maintainer-approval checks are green. Required buildkite/pipeline/pr is absent on that head. The contributor already explained the old fork-fetch failure and requested a run; this is an admission/check gap, not an unanswered review request.",
-        "nextAction": "Root rechecks actual required main-check admission or a substantive lifecycle/source event. Do not duplicate the existing run request or change contributor source. Preserve the independent #17470 DCO wrong-range hold.",
-        "recheckCondition": "Actual buildkite/pipeline/pr check/admission, contributor source/lifecycle change or natural failure recurrence.",
-        "curatedAt": "2026-11-27T13:46:22.675005+00:00",
+        "disposition": "The neighbor-cache fix #16788 merged on November28 at bed29d1f9a74a74d98c112c3f0308177a522621c (source26a13d0e3); its admission wait is resolved. Import #17503 closed unmerged. No claim that the flake cannot recur; preserve independent #17470 DCO evidence.",
+        "nextAction": "No remaining admission request or source action. Reopen this investigation only on a concrete post-fix failure recurrence, using that failure’s exact source and job evidence.",
+        "recheckCondition": "Observed neighbor-cache failure on fixed ancestry or new substantive regression evidence.",
+        "curatedAt": "2026-11-28T15:27:22.411871+00:00",
         "currentLifecycle": {
-          "headPrefix": "26a13d0e3",
-          "author": "adios-404",
-          "source": "Root verified live GitHub current-head state and master required rule",
-          "approved": true,
-          "autoMergePresent": true,
-          "unresolvedThreads": 0,
-          "green": [
-            "DCO",
-            "First Pass",
-            "maintainer-approval/master"
-          ],
-          "requiredMainContext": "buildkite/pipeline/pr",
-          "mainContext": "Absent on observed head",
-          "contributorRunRequest": "Already posted; no duplicate outreach",
-          "independentHold": "#17470 DCO wrong-range unchanged"
+          "state": "MERGED",
+          "sourceHead": "26a13d0e3f453302d196400570ad37371383c836",
+          "mergedAt": "2026-11-28T13:39:51Z",
+          "mergeCommit": "bed29d1f9a74a74d98c112c3f0308177a522621c",
+          "import17503": "CLOSED unmerged; root verified",
+          "source": "Targeted native GitHub lifecycle read; main56048 on merge SHA per root"
         },
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16788"
@@ -157089,5 +157091,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T15:19:11.283334+00:00"
+  "updatedAt": "2026-11-28T15:27:22.411871+00:00"
 }
