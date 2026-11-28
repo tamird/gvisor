@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T15:02:12.659416+00:00",
+    "updatedAt": "2026-11-28T15:19:11.283334+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -108392,9 +108392,25 @@
           "https://github.com/gvisor/gvisor/pull/17733",
           "https://github.com/gvisor/gvisor/blob/bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa/CODEOWNERS#L5",
           "https://github.com/gvisor/gvisor/pull/17733#issuecomment-6934127399"
-        ]
+        ],
+        "coverageAudit": {
+          "observedAt": "2026-11-28T15:19:11.283334+00:00",
+          "build": 3040,
+          "disposition": "No coverage or timeout change justified by this audit. Five lightweight targets were selected in both unit/container jobs and were cached in both; neither duplicate execution nor reserved-job savings is demonstrated. Blanket exclusion would remove standalone unit, main ARM unit and proposed lockdep unit coverage.",
+          "evidence": [
+            {
+              "label": "First Pass 3040 unit job",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3040#01a21958-1156-43f5-a9f2-07c1361b6b8c"
+            },
+            {
+              "label": "First Pass 3040 container job",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3040#01a21958-1157-4079-baa1-f968a3ccf24d"
+            }
+          ]
+        },
+        "curatedAt": "2026-11-28T15:19:11.283334+00:00"
       },
-      "updatedAt": "2026-11-17T21:08:30.872483+00:00",
+      "updatedAt": "2026-11-28T15:19:11.283334+00:00",
       "settledReviews": [
         {
           "kind": "reply",
@@ -157073,5 +157089,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T15:02:12.659416+00:00"
+  "updatedAt": "2026-11-28T15:19:11.283334+00:00"
 }
