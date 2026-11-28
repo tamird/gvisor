@@ -1,31 +1,8 @@
-FROM ubuntu:jammy
-RUN apt-get update && apt-get install -y \
-  curl \
-  dumb-init \
-  g++ \
-  make \
-  patch \
-  python3.10
+# The Node binary and its test suite were built with the recipe at
+# https://github.com/gvisor/gvisor/tree/0ba046fea/images/runtimes/nodejs22.2.0
+FROM us-central1-docker.pkg.dev/gvisor-presubmit/gvisor-presubmit-images/runtimes/nodejs22.2.0_x86_64@sha256:68af6d298e743e15b8e8b518393d4dd023dcb8209d718bd9d0fcae66a088006e
 
-WORKDIR /root
-ARG VERSION=v22.2.0
-RUN curl -o node-${VERSION}.tar.gz https://nodejs.org/dist/${VERSION}/node-${VERSION}.tar.gz \
- && tar -zxf node-${VERSION}.tar.gz \
- && rm -f node-${VERSION}.tar.gz
-
-# Patch in a timeout increase to reduce test flakiness on gVisor
-WORKDIR /root/node-${VERSION}
-COPY timeouts.patch /tmp/timeouts.patch
-RUN patch -p1 --no-backup-if-mismatch < /tmp/timeouts.patch \
-  && rm -f /tmp/timeouts.patch
-
-RUN ./configure
-RUN make -j $(nproc) test-build
-
-# Use node --check on the files we patched
-RUN out/Release/node --check test/common/index.js \
-  && out/Release/node --check test/parallel/test-http-outgoing-end-cork.js
-
-# Including dumb-init emulates the Linux "init" process, preventing the failure
-# of tests involving worker processes.
-ENTRYPOINT ["/usr/bin/dumb-init"]
+COPY headers-timeout.patch /tmp/headers-timeout.patch
+RUN patch -p1 --no-backup-if-mismatch < /tmp/headers-timeout.patch \
+  && out/Release/node --check test/parallel/test-http-server-headers-timeout-keepalive.js \
+  && rm -f /tmp/headers-timeout.patch
