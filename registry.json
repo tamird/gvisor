@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T15:58:13.938477+00:00",
+    "updatedAt": "2026-11-28T16:09:58.323579+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115,6 +115,13 @@
         "qa": "Existing staged-tree QA now invokes the actual candidate branch_cleanup_handoff; old7aef fails the same owner invariant.",
         "apiClockUntilRecovery": "2026-11-18T23:21:49.882507+00:00"
       }
+    },
+    "publicReplyAuthorization": {
+      "principal": "tamird",
+      "scope": "Standing authorization covers individual public comments and GitHub reviews within authorized work; no per-reply confirmation is required.",
+      "attribution": "Keep delegated attribution in public prose.",
+      "boundaries": "Preserve separate source, publication, merge and sensitive-work holds; this is not permission for unrelated outreach.",
+      "recordedAt": "2026-11-28T16:07:17.254690+00:00"
     }
   },
   "groups": [
@@ -61043,15 +61050,15 @@
       "title": "Run both iperf3 benchmark endpoints on Ubuntu Jammy",
       "group": "bazel",
       "status": "Approved source; P64 functional completion held",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
       "url": "https://github.com/tamird/gvisor/commit/67601a14c",
-      "summary": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137. The qualified3.18 consumer backport remains separate from released software. Reviewed downstream backport integration versus compatible release/BCR adoption is unresolved and unapproved; prior tiny Sentry accounting discrepancy remains scoped.",
+      "summary": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137. Downstream waits for upstream acceptance and a compatible BCR release before actual-consumer revalidation; no fork-only backport deadline exists. Prior P64 and 3.18 accounting evidence retains its original source scope.",
       "followup": {
         "owner": "root",
         "sourceHead": "67601a14c6ffdf37d7e27a9124170a9d54ef0e12",
         "observedAt": "2026-11-02T17:47:05.918366+00:00",
-        "disposition": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137. The qualified3.18 consumer backport remains separate from released software. Reviewed downstream backport integration versus compatible release/BCR adoption is unresolved and unapproved; prior tiny Sentry accounting discrepancy remains scoped.",
-        "nextAction": "Follow supplier #2137 review/landing and resolve the distinct downstream source choice. No supplier-opening approval wait, new build request or stock-release equivalence.",
+        "disposition": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137. Downstream waits for upstream acceptance and a compatible BCR release before actual-consumer revalidation; no fork-only backport deadline exists. Prior P64 and 3.18 accounting evidence retains its original source scope.",
+        "nextAction": "Wait for upstream acceptance and a compatible BCR release containing the fix, then revalidate the actual consumer. No fork-only downstream backport, stale P64 completion rerun, outreach or new approval question.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/6e6276344...05f0c6fea",
           "https://github.com/tamird/gvisor/actions/runs/41177931871/artifacts/13034770208",
@@ -61095,8 +61102,8 @@
           "owner": "root"
         },
         "technicalOwner": "analysis_delivery / root",
-        "recheckCondition": "Actual supplier/release event or downstream source/adoption decision.",
-        "curatedAt": "2026-11-27T12:43:45.159584+00:00",
+        "recheckCondition": "Upstream #2137 acceptance and availability of a compatible BCR release containing the fix, followed by actual consumer revalidation.",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "bcrPublication": {
           "pr": 11518,
           "merge": "70404f85e",
@@ -102023,14 +102030,14 @@
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "Source-equivalent ad7b865833 is already published and source approval is complete. The standing-authorized rebase notice is unposted: automatic approval review rejected gh pr comment17444 under a public-reply hold. A notice-only execution override has now actually been requested; no earlier override or previous retry was found. Existing qualification and review limits remain.",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "summary": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation.",
       "followup": {
         "owner": "root",
         "sourceHead": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Source-equivalent ad7b865833 is already published and source approval is complete. The standing-authorized rebase notice is unposted: automatic approval review rejected gh pr comment17444 under a public-reply hold. A notice-only execution override has now actually been requested; no earlier override or previous retry was found. Existing qualification and review limits remain.",
-        "nextAction": "Root awaits the actual notice-only execution override outcome, then posts only the existing authorized notice if permitted. Follow genuine PR lifecycle events separately; no new source approval, retry or alternative posting route.",
+        "disposition": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation.",
+        "nextAction": "Follow genuinely new source-bound review, CI or lifecycle evidence. The approved action is complete; no repeated reply, review request or source approval is needed.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -102104,10 +102111,11 @@
           "https://github.com/tamird/gvisor/actions/runs/45737435451",
           "https://github.com/tamird/gvisor/actions/runs/45737647916",
           "https://github.com/tamird/gvisor/actions/runs/45737005712",
-          "https://github.com/tamird/gvisor/actions/runs/45737438146"
+          "https://github.com/tamird/gvisor/actions/runs/45737438146",
+          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Outcome of the actually requested notice-only override, or a source-bound CI/review event.",
+        "recheckCondition": "New or edited substantive feedback, source/head or actual CI/lifecycle change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -102131,7 +102139,7 @@
             }
           }
         ],
-        "curatedAt": "2026-11-27T14:54:23.907715+00:00",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "mainBootstrap": {
           "build": 55988,
           "sourceHead": "53f2efd95be8bed7e53be3e681a37f7a519a7c16",
@@ -102179,6 +102187,12 @@
           "previousRetry": false,
           "posted": false,
           "priorRejection": "Automatic approval review applied separate public-reply hold"
+        },
+        "deliveredAction": {
+          "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+          "url": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
+          "verifiedAt": "2026-11-28T16:07:17.254690+00:00",
+          "kind": "attributed-rebase-notice"
         }
       },
       "settledReviews": [
@@ -102237,6 +102251,19 @@
           "at": "2026-11-11T00:47:02+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17444",
           "note": "Opened as one commit at the reviewed head."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/google/gvisor/pull/17444",
+          "title": "Resolve the #17444 notice-only execution override",
+          "summary": "Actual execution-override request is pending. Source and notice content are already authorized; this is not another source/prose approval. No previous override/retry.",
+          "body": "Automatic approval review rejected `gh pr comment 17444 --repo gvisor/gvisor` under a separate public-reply hold. Root has now actually requested a notice-only execution override. Preserve the published source and standing notice-content grant; no retry or alternate posting route has occurred.\n\nExact authorized notice:\n\nRebased on master to pick up the fork CI bootstrap fix in #17735.\n\nPosted by Codex on behalf of @tamird.\n",
+          "outcome": "posted",
+          "approvalOutcome": "approved",
+          "observedAt": "2026-11-28T16:07:17.254690+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
+          "note": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation."
         }
       ],
       "evidence": [
@@ -102514,14 +102541,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/google/gvisor/pull/17444",
-        "title": "Resolve the #17444 notice-only execution override",
-        "summary": "Actual execution-override request is pending. Source and notice content are already authorized; this is not another source/prose approval. No previous override/retry.",
-        "body": "Automatic approval review rejected `gh pr comment 17444 --repo gvisor/gvisor` under a separate public-reply hold. Root has now actually requested a notice-only execution override. Preserve the published source and standing notice-content grant; no retry or alternate posting route has occurred.\n\nExact authorized notice:\n\nRebased on master to pick up the fork CI bootstrap fix in #17735.\n\nPosted by Codex on behalf of @tamird.\n"
       }
     },
     {
@@ -110921,13 +110940,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The exact e62e0bfb6 cache PR-opening decision is pending after both native Go jobs and two independent final reviews passed. Detached linked worktrees preserve the source/manifests; export bundle and cache post-steps passed. Earlier shared-cache and 225-license proof remains valid for unchanged cache code. The #17832 prose decision is independent. Retired 64d/b245/f850 opening prompts remain historical; no upstream PR has been opened.",
+      "summary": "Tamir approved e62e0bfb6 with new comment/spacing instructions; root owns the edits and delivery, so its opening ask is retired. Retain the qualified linked-worktree Go jobs and shared-cache/225-license proof at their original source scope. The #17832 issue-prose decision remains independent; no upstream PR is yet recorded.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The exact e62e0bfb6 cache PR-opening decision is pending after both native Go jobs and two independent final reviews passed. Detached linked worktrees preserve the source/manifests; export bundle and cache post-steps passed. Earlier shared-cache and 225-license proof remains valid for unchanged cache code. The #17832 prose decision is independent. Retired 64d/b245/f850 opening prompts remain historical; no upstream PR has been opened.",
-        "nextAction": "Root consumes the exact e62 upstream PR-opening answer separately from the #17832 issue-prose decision. Publish only after the corresponding approval; preserve retired source prompts and source-bound qualification limits.",
-        "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
+        "disposition": "Tamir approved e62e0bfb6 with new comment/spacing instructions; root owns the edits and delivery, so its opening ask is retired. Retain the qualified linked-worktree Go jobs and shared-cache/225-license proof at their original source scope. The #17832 issue-prose decision remains independent; no upstream PR is yet recorded.",
+        "nextAction": "Root applies the requested comment/spacing edits and completes the authorized source delivery, preserving source-bound qualification. Keep the separate #17832 issue-prose decision and retired f850/b245/64d histories distinct.",
+        "recheckCondition": "Root publishes the revised source/PR or a substantive new requirement appears.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -110957,7 +110976,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T14:00:23.206098+00:00",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -111278,7 +111297,7 @@
           "recovery": "Standard sandboxed,local respects existing nogo no-sandbox; no source/publication change."
         }
       },
-      "updatedAt": "2026-11-28T14:00:23.206098+00:00",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
       "recheckCondition": "Actual e62 opening answer or independent issue-prose decision; new changed-source evidence only if required.",
       "reviewWatch": {
         "inspected": [
@@ -111401,6 +111420,23 @@
           "outcome": "changes_requested",
           "settledAt": "2026-11-28T13:38:53.030318+00:00",
           "note": "User requested changing the Go caller to a linked worktree. actions_bazel_cache owns implementation and actual Go/bundle/cache-post qualification. Preserve earned cache-sharing and 225-license evidence; no upstream opening remains pending."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+          "baseHead": "bf581410aba9e69e4337501a125fc71559e0e001",
+          "url": "https://github.com/tamird/gvisor/commit/e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+          "title": "Cache Bazel builds in GitHub Actions",
+          "summary": "Open the upstream PR for the qualified linked-worktree revision. Both native Go jobs, source/manifests, cache post-steps and export bundle checks passed; two independent final reviews found no blocker. The exact opening decision is pending. Prior shared-cache and 225-license proof remains valid for unchanged cache code; no cumulative cache or speedup claim.",
+          "body": "Restore Bazel disk, repository and Bazelisk caches across the nine Bazel job definitions in eight GitHub Actions workflows. Share the cache namespace across workflows and pass the action-managed disk and repository caches into Docker-wrapped Make builds.\n\nInclude referenced local action metadata in the existing workflow lint inputs. Use GitHub’s existing merge-ref isolation for PR cache writes. Build the generated Go branch in a detached linked worktree, keeping the source checkout and build manifests available for cache post-processing and creating the bundle from the generated Go ref.\n\nPosted by Codex on behalf of @tamird.\n",
+          "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-pr-body.txt",
+          "sourceSha256": "4a5629d48b2b97e44538d90f90f40946b5cf205d7e0f4f1143a922bd301ca96c",
+          "reviewCommand": "git show e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
+          "outcome": "approved",
+          "approvalOutcome": "approved",
+          "observedAt": "2026-11-28T16:07:17.254690+00:00",
+          "note": "User LGTM with additional comment/spacing instructions. Root owns edits and delivery; this opening ask is no longer pending. Retain existing source-bound cache/Go qualification."
         }
       ],
       "evidence": [
@@ -111463,21 +111499,7 @@
         "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/rbe-cache-research/refresh-issue-body-draft.txt",
         "sourceSha256": "dad064956ebe73773fd479c37ae825facfa43f725512a97bda00f732a689e5b9"
       },
-      "additionalReviews": [
-        {
-          "kind": "proposal",
-          "status": "pending",
-          "head": "e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
-          "baseHead": "bf581410aba9e69e4337501a125fc71559e0e001",
-          "url": "https://github.com/tamird/gvisor/commit/e62e0bfb6f71092bcf09d285bc6c98aa831f6512",
-          "title": "Cache Bazel builds in GitHub Actions",
-          "summary": "Open the upstream PR for the qualified linked-worktree revision. Both native Go jobs, source/manifests, cache post-steps and export bundle checks passed; two independent final reviews found no blocker. The exact opening decision is pending. Prior shared-cache and 225-license proof remains valid for unchanged cache code; no cumulative cache or speedup claim.",
-          "body": "Restore Bazel disk, repository and Bazelisk caches across the nine Bazel job definitions in eight GitHub Actions workflows. Share the cache namespace across workflows and pass the action-managed disk and repository caches into Docker-wrapped Make builds.\n\nInclude referenced local action metadata in the existing workflow lint inputs. Use GitHub’s existing merge-ref isolation for PR cache writes. Build the generated Go branch in a detached linked worktree, keeping the source checkout and build manifests available for cache post-processing and creating the bundle from the generated Go ref.\n\nPosted by Codex on behalf of @tamird.\n",
-          "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-pr-body.txt",
-          "sourceSha256": "4a5629d48b2b97e44538d90f90f40946b5cf205d7e0f4f1143a922bd301ca96c",
-          "reviewCommand": "git show e62e0bfb6f71092bcf09d285bc6c98aa831f6512"
-        }
-      ]
+      "additionalReviews": []
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -112335,7 +112357,7 @@
       "title": "tcp: send new data as the loss probe when the congestion window is full",
       "url": "https://github.com/google/gvisor/pull/16660",
       "status": "open",
-      "summary": "The author’s current response has been inspected against source 2c1ea17a6. Retaining retransmitted-probe handling for #16378 addresses the scope request. Only native resolution of thread PRRT_kwDOB9IlXs6xkn1w is awaiting a decision; no new comment, whole-PR approval or foreign-source commitment is proposed.",
+      "summary": "Approved native resolution of only PRRT_kwDOB9IlXs6xkn1w verified at unchanged source 2c1ea17a6. No new comment, other resolution or whole-PR approval.",
       "reviewWatch": {
         "owner": "root",
         "reviewers": [
@@ -112374,16 +112396,24 @@
         "owner": "root",
         "sourceHead": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
         "observedAt": "2026-11-28T14:39:11.468899+00:00",
-        "nextAction": "Root consumes the exact one-thread resolution answer. Resolve only the named thread if approved, then follow any genuinely new review/source event; no additional comment or whole-PR approval.",
-        "recheckCondition": "Exact resolution answer, changed source or a new/edited response; no unchanged repeated inspection.",
+        "nextAction": "Follow genuinely new source-bound review, CI or lifecycle evidence. The approved action is complete; no repeated reply, review request or source approval is needed.",
+        "recheckCondition": "New or edited substantive feedback, source/head or actual CI/lifecycle change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16660#discussion_r4419960483",
           "https://github.com/gvisor/gvisor/pull/16378",
           "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580",
-          "https://github.com/google/gvisor/pull/16660#discussion_r4726647437"
+          "https://github.com/google/gvisor/pull/16660#discussion_r4726647437",
+          "https://github.com/gvisor/gvisor/pull/16660#discussion_r4726647437"
         ],
-        "disposition": "The author’s current response has been inspected against source 2c1ea17a6. Retaining retransmitted-probe handling for #16378 addresses the scope request. Only native resolution of thread PRRT_kwDOB9IlXs6xkn1w is awaiting a decision; no new comment, whole-PR approval or foreign-source commitment is proposed.",
-        "curatedAt": "2026-11-28T14:39:11.468899+00:00"
+        "disposition": "Approved native resolution of only PRRT_kwDOB9IlXs6xkn1w verified at unchanged source 2c1ea17a6. No new comment, other resolution or whole-PR approval.",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "deliveredAction": {
+          "head": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
+          "url": "https://github.com/gvisor/gvisor/pull/16660#discussion_r4726647437",
+          "verifiedAt": "2026-11-28T16:07:17.254690+00:00",
+          "kind": "native-thread-resolution",
+          "threadId": "PRRT_kwDOB9IlXs6xkn1w"
+        }
       },
       "recheckCondition": "Exact resolution answer, changed source or a new/edited response; no unchanged repeated inspection.",
       "settledReviews": [
@@ -112399,22 +112429,27 @@
           "note": "Actual approved review/reply posted; #15449 PR body was not edited.",
           "recordedAt": "2026-11-26T17:20:00.247741+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16660#discussion_r4711571580"
+        },
+        {
+          "kind": "review",
+          "status": "settled",
+          "head": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
+          "url": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437",
+          "title": "Resolve the addressed #16660 review thread",
+          "summary": "The author confirmed retaining retransmitted-probe handling for #16378 and asked whether anything else remains. The other Tamir thread is resolved. The decision to natively resolve only this addressed thread is pending; no comment or whole-PR approval is proposed.",
+          "body": "Resolve only the existing review thread at https://github.com/google/gvisor/pull/16660#discussion_r4726647437 on source 2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc. The author confirmed the requested scope split: retransmitted probes remain with #16378. Do not post a new comment, submit a whole-PR approval, or resolve any other thread.",
+          "nativeAction": {
+            "mutation": "resolveReviewThread",
+            "threadId": "PRRT_kwDOB9IlXs6xkn1w"
+          },
+          "outcome": "resolved",
+          "approvalOutcome": "approved",
+          "observedAt": "2026-11-28T16:07:17.254690+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16660#discussion_r4726647437",
+          "note": "Approved native resolution of only PRRT_kwDOB9IlXs6xkn1w verified at unchanged source 2c1ea17a6. No new comment, other resolution or whole-PR approval."
         }
       ],
-      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
-      "contributorReview": {
-        "kind": "review",
-        "status": "pending",
-        "head": "2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc",
-        "url": "https://github.com/google/gvisor/pull/16660#discussion_r4726647437",
-        "title": "Resolve the addressed #16660 review thread",
-        "summary": "The author confirmed retaining retransmitted-probe handling for #16378 and asked whether anything else remains. The other Tamir thread is resolved. The decision to natively resolve only this addressed thread is pending; no comment or whole-PR approval is proposed.",
-        "body": "Resolve only the existing review thread at https://github.com/google/gvisor/pull/16660#discussion_r4726647437 on source 2c1ea17a6be7c217a0bc8c52631ee0e2fd7539fc. The author confirmed the requested scope split: retransmitted probes remain with #16378. Do not post a new comment, submit a whole-PR approval, or resolve any other thread.",
-        "nativeAction": {
-          "mutation": "resolveReviewThread",
-          "threadId": "PRRT_kwDOB9IlXs6xkn1w"
-        }
-      }
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00"
     },
     {
       "id": "pr:17873",
@@ -115446,6 +115481,72 @@
         }
       ],
       "inactive": true
+    },
+    {
+      "id": "pr:18048",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18048,
+      "group": "ci-flakes",
+      "title": "Backport Node's header-timeout test fix",
+      "url": "https://github.com/google/gvisor/pull/18048",
+      "head": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+      "status": "open",
+      "summary": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 reports failure; its cause was not inspected in this publication readback. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+        "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
+        "disposition": "Approved df38bf9fb is published as #18048 at be6c26bd8 with the identical source tree. DCO passed; native review remains required. First Pass 3085 reports failure; its cause was not inspected in this publication readback. Named Node test passed once on runc and systrap; exact post-build Docker layer validated. No full Node rebuild or suite claim.",
+        "nextAction": "Follow exact-head native CI and maintainer review through the existing owner. Preserve qualification limits; do not infer the First Pass failure cause or retry unchanged CI from this readback.",
+        "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json"
+      },
+      "evidence": [
+        {
+          "label": "Published source PR",
+          "url": "https://github.com/google/gvisor/pull/18048"
+        },
+        {
+          "label": "First Pass 3085",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3085"
+        }
+      ]
+    },
+    {
+      "id": "pr:18049",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18049,
+      "group": "ci-flakes",
+      "title": "Let statefile tests own their sandbox wait",
+      "url": "https://github.com/google/gvisor/pull/18049",
+      "head": "ecf50964e86f5c565bee988acdebc00f973a98df",
+      "status": "open",
+      "summary": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 reports failure; its cause was not inspected in this publication readback. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
+        "approvedSource": "77c39a2438d0701304016f8a2845eb8614c838a3",
+        "disposition": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 reports failure; its cause was not inspected in this publication readback. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
+        "nextAction": "Follow exact-head native CI and maintainer review through the existing owner. Preserve qualification limits; do not infer the First Pass failure cause or retry unchanged CI from this readback.",
+        "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json"
+      },
+      "evidence": [
+        {
+          "label": "Published source PR",
+          "url": "https://github.com/google/gvisor/pull/18049"
+        },
+        {
+          "label": "First Pass 3086",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3086"
+        }
+      ]
     }
   ],
   "edges": [
@@ -143660,8 +143761,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-28T15:49:03.828080+00:00",
-      "summary": "Two separate build 56048 fixes are qualified and independently reviewed: Node header-timeout backport df38bf9fb and TestStatefile reaper removal 77c39a243. Their exact upstream-opening decisions are pending. Existing UDP bind(0) work is delivered as #18022; independent CI incidents remain source-scoped.",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "summary": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 report failure with causes not inspected in this readback. Existing #18022 and other incident dispositions remain independent.",
       "findings": [
         {
           "text": "Buildkite #54191 recovered an ARM64 unit job and four syscall shards. Each original log records agent cancellation. The first unit retry also exited −1 and its log ends during compilation. The next unit attempt and all four final syscall attempts passed.",
@@ -144385,7 +144486,7 @@
           ]
         }
       ],
-      "nextStep": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
+      "nextStep": "Follow #18048/#18049 through their canonical PR cards and current source-bound CI/review. No duplicate opening, outreach or unchanged test retry.",
       "evidence": [
         {
           "label": "GitHub issues mentioning “flaky”",
@@ -144452,32 +144553,32 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/46161231422"
         }
       ],
-      "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence.",
+      "recheckCondition": "New source-bound CI/review or independent incident evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
-        "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence."
+        "nextAction": "Follow #18048/#18049 through their canonical PR cards and current source-bound CI/review. No duplicate opening, outreach or unchanged test retry.",
+        "recheckCondition": "New source-bound CI/review or independent incident evidence."
       },
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-24T08:14:16.668124+00:00",
-        "disposition": "Two separate build 56048 fixes are qualified and independently reviewed: Node header-timeout backport df38bf9fb and TestStatefile reaper removal 77c39a243. Their exact upstream-opening decisions are pending. Existing UDP bind(0) work is delivered as #18022; independent CI incidents remain source-scoped.",
-        "nextAction": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
-        "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence.",
+        "disposition": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 report failure with causes not inspected in this readback. Existing #18022 and other incident dispositions remain independent.",
+        "nextAction": "Follow #18048/#18049 through their canonical PR cards and current source-bound CI/review. No duplicate opening, outreach or unchanged test retry.",
+        "recheckCondition": "New source-bound CI/review or independent incident evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16591",
           "https://github.com/gvisor/gvisor/pull/16591#issuecomment-7079160484",
           "https://github.com/gvisor/gvisor/commit/3767e597a341236280bff142471f063a755ec2ff",
           "https://github.com/google/gvisor/pull/18022"
         ],
-        "curatedAt": "2026-11-28T15:49:03.828080+00:00",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "qualifiedProposals": [
           {
             "source": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
             "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
             "scope": "Node 22.2 pinned-image named test passed once on runc and once on systrap; actual Docker builder validated the exact post-build COPY/RUN layer. No full Node rebuild or runtime-suite claim.",
             "independentReview": "Both independent final reviews clear.",
-            "publication": "Exact opening question accepted and pending; no upstream PR opened.",
+            "publication": "Delivered as #18048; no opening decision remains.",
             "runs": [
               {
                 "run": 46160873567,
@@ -144489,14 +144590,16 @@
                 "url": "https://github.com/tamird/gvisor/actions/runs/46161055838",
                 "result": "PASS"
               }
-            ]
+            ],
+            "publishedURL": "https://github.com/google/gvisor/pull/18048",
+            "publishedHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1"
           },
           {
             "source": "77c39a2438d0701304016f8a2845eb8614c838a3",
             "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
             "scope": "Full cmd_test passed remotely and uncached on AMD64 and ARM64, including actual graph/wire TestStatefile execution. Existing coretags/KVM capability skips remain; no separate process-inventory assertion.",
             "independentReview": "Both independent final reviews clear.",
-            "publication": "Exact opening question accepted and pending; no upstream PR opened.",
+            "publication": "Delivered as #18049; no opening decision remains.",
             "runs": [
               {
                 "run": 46161203354,
@@ -144508,7 +144611,9 @@
                 "url": "https://github.com/tamird/gvisor/actions/runs/46161231422",
                 "result": "PASS"
               }
-            ]
+            ],
+            "publishedURL": "https://github.com/google/gvisor/pull/18049",
+            "publishedHead": "ecf50964e86f5c565bee988acdebc00f973a98df"
           }
         ]
       },
@@ -144614,25 +144719,29 @@
           "note": "Approved exact UDP test source is public as #18022; opening question complete.",
           "recordedAt": "2026-11-27T12:43:45.159584+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18022"
-        }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "baseHead": "bed29d1f9a74a74d98c112c3f0308177a522621c",
-        "url": "https://github.com/tamird/gvisor/commit/df38bf9fb",
-        "title": "Backport Node's header-timeout test fix",
-        "summary": "Open the standalone upstream PR for exact df38bf9fb. Both independent final reviews are clear; the accepted opening question is unanswered. Node 22.2 pinned-image named test passed once on runc and once on systrap; actual Docker builder validated the exact post-build COPY/RUN layer. No full Node rebuild or runtime-suite claim.",
-        "body": "Node 22.2.0’s keepalive test can complete the second request before another periodic header-timeout check. Pipeline 56048 observed HTTP 200 instead of the expected 408, then passed on retry [1].\n\nBackport Node’s test-only fix [2] so the request remains incomplete across multiple timeout checks. Apply the patch after compilation and check its syntax with the image’s Node binary. The HTTP 200/408 assertions stay intact. Node 26.12.0 includes the fix; its separate upgrade remains blocked on license-checker prerequisites.\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/56048#01a22262-63cd-4cc1-8be2-8b30ff9617fd\n[2]: https://github.com/nodejs/node/commit/8e51a6122\n\nPosted by Codex on behalf of @tamird.\n",
-        "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-proposed-pr-body.txt",
-        "sourceSha256": "73447de786b9f46f8fb12fca740bd64c84228748c4cf12f08bdeb24c34513443",
-        "reviewCommand": "git show df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3"
-      },
-      "additionalReviews": [
+        },
         {
           "kind": "proposal",
-          "status": "pending",
+          "status": "settled",
+          "head": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
+          "baseHead": "bed29d1f9a74a74d98c112c3f0308177a522621c",
+          "url": "https://github.com/tamird/gvisor/commit/df38bf9fb",
+          "title": "Backport Node's header-timeout test fix",
+          "summary": "Open the standalone upstream PR for exact df38bf9fb. Both independent final reviews are clear; the accepted opening question is unanswered. Node 22.2 pinned-image named test passed once on runc and once on systrap; actual Docker builder validated the exact post-build COPY/RUN layer. No full Node rebuild or runtime-suite claim.",
+          "body": "Node 22.2.0’s keepalive test can complete the second request before another periodic header-timeout check. Pipeline 56048 observed HTTP 200 instead of the expected 408, then passed on retry [1].\n\nBackport Node’s test-only fix [2] so the request remains incomplete across multiple timeout checks. Apply the patch after compilation and check its syntax with the image’s Node binary. The HTTP 200/408 assertions stay intact. Node 26.12.0 includes the fix; its separate upgrade remains blocked on license-checker prerequisites.\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/56048#01a22262-63cd-4cc1-8be2-8b30ff9617fd\n[2]: https://github.com/nodejs/node/commit/8e51a6122\n\nPosted by Codex on behalf of @tamird.\n",
+          "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-proposed-pr-body.txt",
+          "sourceSha256": "73447de786b9f46f8fb12fca740bd64c84228748c4cf12f08bdeb24c34513443",
+          "reviewCommand": "git show df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
+          "outcome": "posted",
+          "approvalOutcome": "approved",
+          "postedURL": "https://github.com/google/gvisor/pull/18048",
+          "observedAt": "2026-11-28T16:07:17.254690+00:00",
+          "publishedHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+          "note": "User approved exact source; published metadata replacement has identical source tree. DCO passed; maintainer review/CI remain separate."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
           "head": "77c39a2438d0701304016f8a2845eb8614c838a3",
           "baseHead": "bed29d1f9a74a74d98c112c3f0308177a522621c",
           "url": "https://github.com/tamird/gvisor/commit/77c39a243",
@@ -144641,9 +144750,16 @@
           "body": "TestStatefile creates its sandbox directly, so Container and Sandbox own waiting for its child processes. Its background test reaper could collect the sandbox before the synchronous checkpoint wait introduced by [38e906416](https://github.com/gvisor/gvisor/commit/38e906416), producing the intermittent ECHILD in [build 56048](https://buildkite.com/gvisor/pipeline/builds/56048#01a22262-6394-473a-86c0-d7eccc20bf01).\n\nRemove that reaper. Container teardown already waits for its sandbox and gofer, and the statefile commands use RunCmd to wait for their own children.\n\nPosted by Codex on behalf of @tamird.\n",
           "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-pr-body.txt",
           "sourceSha256": "ecb283ac7b51bda2ab26f0475d3509fbc5c9f24479ee3ed1f1d71b956979e539",
-          "reviewCommand": "git show 77c39a2438d0701304016f8a2845eb8614c838a3"
+          "reviewCommand": "git show 77c39a2438d0701304016f8a2845eb8614c838a3",
+          "outcome": "posted",
+          "approvalOutcome": "approved",
+          "postedURL": "https://github.com/google/gvisor/pull/18049",
+          "observedAt": "2026-11-28T16:07:17.254690+00:00",
+          "publishedHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
+          "note": "User approved exact source; published metadata replacement has identical source tree. DCO passed; maintainer review/CI remain separate."
         }
-      ]
+      ],
+      "additionalReviews": []
     },
     {
       "id": "investigation:ci-flake-cuda-no-device",
@@ -146310,7 +146426,7 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-26T07:41:31.491746+00:00",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
       "summary": "Public exports #16647/#17006/#17398 each have eight final TestSudo integration timeouts on ancestry lacking merged fix #17556; #17398 also has four independent checkout HTTP403 failures. The fix’s public explanation matches the strace/group-stop hang. Private internal36128/36132/36082 causes remain unknown; no new failure on corrected master is established.",
       "findings": [
         {
@@ -146505,7 +146621,7 @@
           ]
         }
       ],
-      "nextStep": "Importing maintainers refresh the existing integrations onto fixed ancestry and qualify the affected integration partition. Root awaits the one actual comment-approval question on #16842; no duplicate request on #16854, new patch, unchanged retry or claim about private causes.",
+      "nextStep": "The request to refresh the existing imports was delivered on #16842 in comment 7218410213 on November27. Follow changed exact export ancestry containing merged #17556 and the owning integration result. No duplicate comment, new patch, unchanged retry or inference about private failures.",
       "evidence": [
         {
           "label": "Cgroup v1 original",
@@ -146645,18 +146761,18 @@
           "postedURL": "https://github.com/google/gvisor/pull/17432#pullrequestreview-5851917183"
         }
       ],
-      "recheckCondition": "Changed export head incorporating the corrected reland, then its owning integration result.",
+      "recheckCondition": "Changed exact export ancestry containing the corrected reland, then its owning integration result.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Importing maintainers refresh the existing integrations onto fixed ancestry and qualify the affected integration partition. Root awaits the one actual comment-approval question on #16842; no duplicate request on #16854, new patch, unchanged retry or claim about private causes.",
-        "recheckCondition": "Changed exact export ancestry and owning test evidence, or an answer to the actual one-comment outreach question."
+        "nextAction": "The request to refresh the existing imports was delivered on #16842 in comment 7218410213 on November27. Follow changed exact export ancestry containing merged #17556 and the owning integration result. No duplicate comment, new patch, unchanged retry or inference about private failures.",
+        "recheckCondition": "Changed exact export ancestry containing the corrected reland, then its owning integration result."
       },
       "followup": {
         "disposition": "Public exports #16647/#17006/#17398 each have eight final TestSudo integration timeouts on ancestry lacking merged fix #17556; #17398 also has four independent checkout HTTP403 failures. The fix’s public explanation matches the strace/group-stop hang. Private internal36128/36132/36082 causes remain unknown; no new failure on corrected master is established.",
-        "nextAction": "Importing maintainers refresh the existing integrations onto fixed ancestry and qualify the affected integration partition. Root awaits the one actual comment-approval question on #16842; no duplicate request on #16854, new patch, unchanged retry or claim about private causes.",
-        "recheckCondition": "Changed exact export ancestry and owning test evidence, or an answer to the actual one-comment outreach question.",
+        "nextAction": "The request to refresh the existing imports was delivered on #16842 in comment 7218410213 on November27. Follow changed exact export ancestry containing merged #17556 and the owning integration result. No duplicate comment, new patch, unchanged retry or inference about private failures.",
+        "recheckCondition": "Changed exact export ancestry containing the corrected reland, then its owning integration result.",
         "owner": "root",
-        "curatedAt": "2026-11-26T07:41:31.491746+00:00",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "staleExports": {
           "16647": "08242cbb1",
           "17398": "414a285f6",
@@ -146665,7 +146781,8 @@
         },
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17556",
-          "https://github.com/gvisor/gvisor/commit/dd72c9dc6"
+          "https://github.com/gvisor/gvisor/commit/dd72c9dc6",
+          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
         "threeExportResults": {
           "scope": "Public export CI only; no private Buildkite cause inferred.",
@@ -146710,7 +146827,8 @@
             "ancestry": "None of the three exact export heads contains either rollback or fixed reland."
           },
           "remainingUnknown": "Private internal builds36128/36132/36082 remain undiagnosed; public evidence cannot establish their causes."
-        }
+        },
+        "deliveredRequest": "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
       }
     },
     {
@@ -155043,9 +155161,9 @@
       "title": "Report client aggregate Iperf bandwidth",
       "owner": "root",
       "head": "67601a14c6ffdf37d7e27a9124170a9d54ef0e12",
-      "updatedAt": "2026-11-26T15:52:16.104921+00:00",
-      "summary": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 after Linux AMD64 qualification and two independent reviews. The fork-only original-interval 3.18 remedy separately passed the native/Sentry 32-row matrix and longer accounting checks. Reviewed backport integration versus compatible BCR release/adoption remains unresolved and unapproved downstream; neither is released software. Older tiny paced Sentry accounting discrepancy remains scoped.",
-      "nextStep": "Follow supplier #2137 CI/review. Root resolves the distinct downstream choice between reviewed backport integration and compatible release/BCR adoption before changing consumer source. Preserve the qualified 3.18 evidence and no throughput or stock-release equivalence claim.",
+      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
+      "summary": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 and remains open with no comments or reviews. Downstream will wait for upstream acceptance and a compatible BCR release, then revalidate the actual consumer. The BCR currently contains only 3.18.0 and 3.18.0.bcr.1. No downstream deadline justifies maintaining a fork-only backport; retained 3.18 functional/accounting evidence remains historical and is not released-software or throughput proof.",
+      "nextStep": "Wait for upstream acceptance and a compatible BCR release containing the fix, then revalidate the actual consumer. No fork-only downstream backport, stale P64 completion rerun, outreach or new approval question.",
       "evidence": [
         {
           "label": "Exact reviewable source and included DCO",
@@ -155149,10 +155267,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 after Linux AMD64 qualification and two independent reviews. The fork-only original-interval 3.18 remedy separately passed the native/Sentry 32-row matrix and longer accounting checks. Reviewed backport integration versus compatible BCR release/adoption remains unresolved and unapproved downstream; neither is released software. Older tiny paced Sentry accounting discrepancy remains scoped.",
-        "nextAction": "Follow supplier #2137 CI/review. Root resolves the distinct downstream choice between reviewed backport integration and compatible release/BCR adoption before changing consumer source. Preserve the qualified 3.18 evidence and no throughput or stock-release equivalence claim.",
-        "recheckCondition": "Actual supplier review/release or downstream source decision.",
-        "curatedAt": "2026-11-26T15:52:16.104921+00:00",
+        "disposition": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 and remains open with no comments or reviews. Downstream will wait for upstream acceptance and a compatible BCR release, then revalidate the actual consumer. The BCR currently contains only 3.18.0 and 3.18.0.bcr.1. No downstream deadline justifies maintaining a fork-only backport; retained 3.18 functional/accounting evidence remains historical and is not released-software or throughput proof.",
+        "nextAction": "Wait for upstream acceptance and a compatible BCR release containing the fix, then revalidate the actual consumer. No fork-only downstream backport, stale P64 completion rerun, outreach or new approval question.",
+        "recheckCondition": "Upstream #2137 acceptance and availability of a compatible BCR release containing the fix, followed by actual consumer revalidation.",
+        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "remoteBuild": {
           "run": 45691659853,
           "operation": "make rebuild-moby ARCH=x86_64 DOCKER_BUILD=false",
@@ -156062,10 +156180,20 @@
         "supplierPublication": {
           "head": "ee3f2f309b11fa3d7c9a5f91e23b315ee363895e",
           "url": "https://github.com/esnet/iperf/pull/2137",
-          "scope": "Supplier source published. Qualified 3.18 backport integration versus compatible release/BCR adoption unresolved; neither downstream source path approved."
+          "scope": "Upstream source published; downstream waits for upstream acceptance and compatible BCR release. No fork-only backport route remains pending."
+        },
+        "downstreamDisposition": {
+          "supplierHead": "ee3f2f309b11fa3d7c9a5f91e23b315ee363895e",
+          "supplierState": "OPEN; no comments/reviews observed by root",
+          "publishedBCRVersions": [
+            "3.18.0",
+            "3.18.0.bcr.1"
+          ],
+          "choice": "Wait for upstream acceptance and compatible BCR release, then revalidate actual consumer.",
+          "reason": "No downstream deadline justifies a maintained fork-only backport."
         }
       },
-      "recheckCondition": "Actual new source/functional evidence that localizes or resolves P64 completion, or an explicit owning technical disposition. No new run is authorized by this metadata update.",
+      "recheckCondition": "Upstream #2137 acceptance and availability of a compatible BCR release containing the fix, followed by actual consumer revalidation.",
       "settledReviews": [
         {
           "kind": "exception",
@@ -157256,5 +157384,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T15:58:13.938477+00:00"
+  "updatedAt": "2026-11-28T16:09:58.323579+00:00"
 }
