@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T15:50:45.545257+00:00",
+    "updatedAt": "2026-11-28T15:58:13.938477+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114793,12 +114793,48 @@
       "title": "Allow UDP bind(0) to exhaust reusable ports",
       "group": "ci-flakes",
       "status": "open",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
-      "summary": "Approved UDP test source published at aa1518e26. Original7.4-rc4 trace remains distinct from20 passing cases on6.18.57; native source checks passed.",
+      "updatedAt": "2026-11-28T15:58:13.938477+00:00",
+      "summary": "Published UDP test fix aa1518e26 directly matches release-candidate failures on both architectures in seven main builds (56037, 56038, 56040, 56042, 56045, 56046, 56048), including the only terminal failing test in the last five. The additional older seccomp failure is addressed by merged #18032. First Pass 3047 refused upload before tests because the author reached the rolling 30-day 360,000 compute-minute quota. Ayush and Milan are already requested. Direct 7.4-RC qualification is unavailable through the current fork; retained 20 passing 6.18.57 cases do not establish RC coverage.",
       "evidence": [
         {
           "label": "Published UDP test PR",
           "url": "https://github.com/google/gvisor/pull/18022"
+        },
+        {
+          "label": "Main 56037 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56037"
+        },
+        {
+          "label": "Main 56038 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56038"
+        },
+        {
+          "label": "Main 56040 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56040"
+        },
+        {
+          "label": "Main 56042 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56042"
+        },
+        {
+          "label": "Main 56045 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56045"
+        },
+        {
+          "label": "Main 56046 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56046"
+        },
+        {
+          "label": "Main 56048 RC failure impact",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56048"
+        },
+        {
+          "label": "First Pass3047 quota refusal",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3047"
+        },
+        {
+          "label": "Merged older seccomp correction",
+          "url": "https://github.com/gvisor/gvisor/pull/18032"
         }
       ],
       "followup": {
@@ -114807,10 +114843,43 @@
         "providerHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-27T12:40:02.632933+00:00",
-        "disposition": "Source opening complete; actual PR owns CI/review.",
-        "nextAction": "Follow source-bound CI and substantive reviewer/lifecycle events; preserve original qualification limits.",
-        "recheckCondition": "Actual CI/review/source or landing event.",
-        "curatedAt": "2026-11-27T12:43:45.159584+00:00"
+        "disposition": "Published UDP test fix aa1518e26 directly matches release-candidate failures on both architectures in seven main builds (56037, 56038, 56040, 56042, 56045, 56046, 56048), including the only terminal failing test in the last five. The additional older seccomp failure is addressed by merged #18032. First Pass 3047 refused upload before tests because the author reached the rolling 30-day 360,000 compute-minute quota. Ayush and Milan are already requested. Direct 7.4-RC qualification is unavailable through the current fork; retained 20 passing 6.18.57 cases do not establish RC coverage.",
+        "nextAction": "Follow existing ayushr2/milantracy reviews and actual First Pass admission. Recheck direct RC qualification when a selectable 7.4-RC worker or maintained bootable syscall-test entrypoint is available; do not retry the unchanged quota refusal or substitute 6.18.57/user-mode QEMU evidence.",
+        "recheckCondition": "Substantive reviewer or source/landing event, actual quota/admission change, or an available 7.4-RC kernel qualification route.",
+        "curatedAt": "2026-11-28T15:58:13.938477+00:00",
+        "mainFailureImpact": {
+          "sourceHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+          "builds": [
+            56037,
+            56038,
+            56040,
+            56042,
+            56045,
+            56046,
+            56048
+          ],
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "finding": "Existing source directly matches both-architecture RC failures in all seven builds; it accounts for the only terminal failing test in the last five.",
+          "olderAdditionalFailure": "Seccomp test failure in two older builds is addressed by merged #18032."
+        },
+        "admission": {
+          "build": 3047,
+          "result": "Upload exit80 before tests",
+          "cause": "Structured stack_error_detail: author rolling 30-day 360,000 compute-minute quota.",
+          "reviewersAlreadyRequested": [
+            "ayushr2",
+            "milantracy"
+          ]
+        },
+        "directRCQualification": {
+          "owner": "approved_rebase_queue",
+          "result": "No supported route currently available.",
+          "prerequisite": "Selectable 7.4-RC worker or maintained bootable 7.4 syscall-test entrypoint.",
+          "limits": "Current fork Ubuntu runners and 6.18.57 RBE workers do not supply that kernel. User-mode rules_qemu is not a kernel boot/test route. No RC run or confinement change attempted. Original 7.4-rc4 failure trace and 20 passing 6.18.57 cases remain distinct."
+        }
       }
     },
     {
@@ -157187,5 +157256,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T15:50:45.545257+00:00"
+  "updatedAt": "2026-11-28T15:58:13.938477+00:00"
 }
