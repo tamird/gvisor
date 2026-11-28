@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T15:27:22.411871+00:00",
+    "updatedAt": "2026-11-28T15:50:45.545257+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7299,11 +7299,17 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the existing Represent the cgroup mode as a build setting work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
+        "nextAction": "The extraction needs an actual cgroup-v1 worker/fixture and outer TestRunner configuration that supplies the host mode. Keep c65a28969’s CGROUPV2 test-cache discriminator; deleting it globally or publishing a flag-only change would not establish equivalent coverage. Preserve the existing component and bounded qualification; present the implemented extraction for review when these prerequisites are met.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544950+00:00"
+        "observedAt": "2026-11-17T19:58:24.544950+00:00",
+        "curatedAt": "2026-11-28T15:50:45.545257+00:00",
+        "extractionPrerequisite": {
+          "source": "c65a28969e954258f29835228810e7a5392a1f4e",
+          "evidence": "https://github.com/gvisor/gvisor/commit/c65a28969",
+          "reason": "CGROUPV2 deliberately partitions test-result cache by actual host mode. The a9d9 setting and 0db5 selection extraction still need an actual v1 worker/fixture and the outer TestRunner configuration that supplies that mode. Keep the discriminator; a global cache-key deletion or flag-only PR would not establish equivalent coverage."
+        }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-11-28T15:50:45.545257+00:00"
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -7420,11 +7426,17 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the existing Configure cgroup profiles per test target work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
+        "nextAction": "The extraction needs an actual cgroup-v1 worker/fixture and outer TestRunner configuration that supplies the host mode. Keep c65a28969’s CGROUPV2 test-cache discriminator; deleting it globally or publishing a flag-only change would not establish equivalent coverage. Preserve the existing component and bounded qualification; present the implemented extraction for review when these prerequisites are met.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544967+00:00"
+        "observedAt": "2026-11-17T19:58:24.544967+00:00",
+        "curatedAt": "2026-11-28T15:50:45.545257+00:00",
+        "extractionPrerequisite": {
+          "source": "c65a28969e954258f29835228810e7a5392a1f4e",
+          "evidence": "https://github.com/gvisor/gvisor/commit/c65a28969",
+          "reason": "CGROUPV2 deliberately partitions test-result cache by actual host mode. The a9d9 setting and 0db5 selection extraction still need an actual v1 worker/fixture and the outer TestRunner configuration that supplies that mode. Keep the discriminator; a global cache-key deletion or flag-only PR would not establish equivalent coverage."
+        }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-11-28T15:50:45.545257+00:00"
     },
     {
       "id": "branch:rbe-artifact-selection",
@@ -143579,8 +143591,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
-      "summary": "UDP bind(0) test aa1518e26 is published as #18022. The original7.4-rc4 exhaustion trace and20 passing6.18.57 cases remain scoped; current PR owns CI/review. Other CI incidents, including seccomp EINVAL/EFAULT, remain separate.",
+      "updatedAt": "2026-11-28T15:49:03.828080+00:00",
+      "summary": "Two separate build 56048 fixes are qualified and independently reviewed: Node header-timeout backport df38bf9fb and TestStatefile reaper removal 77c39a243. Their exact upstream-opening decisions are pending. Existing UDP bind(0) work is delivered as #18022; independent CI incidents remain source-scoped.",
       "findings": [
         {
           "text": "Buildkite #54191 recovered an ARM64 unit job and four syscall shards. Each original log records agent cancellation. The first unit retry also exited −1 and its log ends during compilation. The next unit attempt and all four final syscall attempts passed.",
@@ -144304,7 +144316,7 @@
           ]
         }
       ],
-      "nextStep": "Follow the actual #18022 lifecycle through its canonical PR card; continue only independent unresolved CI incidents. No duplicate opening or unchanged test retry.",
+      "nextStep": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
       "evidence": [
         {
           "label": "GitHub issues mentioning “flaky”",
@@ -144353,27 +144365,83 @@
         {
           "label": "Published UDP test PR",
           "url": "https://github.com/google/gvisor/pull/18022"
+        },
+        {
+          "label": "Backport Node's header-timeout test fix qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46160873567"
+        },
+        {
+          "label": "Backport Node's header-timeout test fix qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46161055838"
+        },
+        {
+          "label": "Let statefile tests own their sandbox wait qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46161203354"
+        },
+        {
+          "label": "Let statefile tests own their sandbox wait qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46161231422"
         }
       ],
-      "recheckCondition": "Actual #18022 lifecycle or independent incident evidence.",
+      "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Follow the actual #18022 lifecycle through its canonical PR card; continue only independent unresolved CI incidents. No duplicate opening or unchanged test retry.",
-        "recheckCondition": "Actual #18022 lifecycle or independent incident evidence."
+        "nextAction": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
+        "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence."
       },
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-24T08:14:16.668124+00:00",
-        "disposition": "UDP bind(0) test aa1518e26 is published as #18022. The original7.4-rc4 exhaustion trace and20 passing6.18.57 cases remain scoped; current PR owns CI/review. Other CI incidents, including seccomp EINVAL/EFAULT, remain separate.",
-        "nextAction": "Follow the actual #18022 lifecycle through its canonical PR card; continue only independent unresolved CI incidents. No duplicate opening or unchanged test retry.",
-        "recheckCondition": "Actual #18022 lifecycle or independent incident evidence.",
+        "disposition": "Two separate build 56048 fixes are qualified and independently reviewed: Node header-timeout backport df38bf9fb and TestStatefile reaper removal 77c39a243. Their exact upstream-opening decisions are pending. Existing UDP bind(0) work is delivered as #18022; independent CI incidents remain source-scoped.",
+        "nextAction": "Tamir decides each exact standalone opening. Preserve qualification limits and independent CI incidents; no new build, collection or upstream publication is implied.",
+        "recheckCondition": "Answers to the two exact opening questions, or genuinely new incident evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16591",
           "https://github.com/gvisor/gvisor/pull/16591#issuecomment-7079160484",
           "https://github.com/gvisor/gvisor/commit/3767e597a341236280bff142471f063a755ec2ff",
           "https://github.com/google/gvisor/pull/18022"
         ],
-        "curatedAt": "2026-11-27T12:43:45.159584+00:00"
+        "curatedAt": "2026-11-28T15:49:03.828080+00:00",
+        "qualifiedProposals": [
+          {
+            "source": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
+            "scope": "Node 22.2 pinned-image named test passed once on runc and once on systrap; actual Docker builder validated the exact post-build COPY/RUN layer. No full Node rebuild or runtime-suite claim.",
+            "independentReview": "Both independent final reviews clear.",
+            "publication": "Exact opening question accepted and pending; no upstream PR opened.",
+            "runs": [
+              {
+                "run": 46160873567,
+                "url": "https://github.com/tamird/gvisor/actions/runs/46160873567",
+                "result": "PASS"
+              },
+              {
+                "run": 46161055838,
+                "url": "https://github.com/tamird/gvisor/actions/runs/46161055838",
+                "result": "PASS"
+              }
+            ]
+          },
+          {
+            "source": "77c39a2438d0701304016f8a2845eb8614c838a3",
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
+            "scope": "Full cmd_test passed remotely and uncached on AMD64 and ARM64, including actual graph/wire TestStatefile execution. Existing coretags/KVM capability skips remain; no separate process-inventory assertion.",
+            "independentReview": "Both independent final reviews clear.",
+            "publication": "Exact opening question accepted and pending; no upstream PR opened.",
+            "runs": [
+              {
+                "run": 46161203354,
+                "url": "https://github.com/tamird/gvisor/actions/runs/46161203354",
+                "result": "PASS"
+              },
+              {
+                "run": 46161231422,
+                "url": "https://github.com/tamird/gvisor/actions/runs/46161231422",
+                "result": "PASS"
+              }
+            ]
+          }
+        ]
       },
       "releaseCandidateContractEvidence": {
         "builds": [
@@ -144477,6 +144545,34 @@
           "note": "Approved exact UDP test source is public as #18022; opening question complete.",
           "recordedAt": "2026-11-27T12:43:45.159584+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18022"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
+        "baseHead": "bed29d1f9a74a74d98c112c3f0308177a522621c",
+        "url": "https://github.com/tamird/gvisor/commit/df38bf9fb",
+        "title": "Backport Node's header-timeout test fix",
+        "summary": "Open the standalone upstream PR for exact df38bf9fb. Both independent final reviews are clear; the accepted opening question is unanswered. Node 22.2 pinned-image named test passed once on runc and once on systrap; actual Docker builder validated the exact post-build COPY/RUN layer. No full Node rebuild or runtime-suite claim.",
+        "body": "Node 22.2.0’s keepalive test can complete the second request before another periodic header-timeout check. Pipeline 56048 observed HTTP 200 instead of the expected 408, then passed on retry [1].\n\nBackport Node’s test-only fix [2] so the request remains incomplete across multiple timeout checks. Apply the patch after compilation and check its syntax with the image’s Node binary. The HTTP 200/408 assertions stay intact. Node 26.12.0 includes the fix; its separate upgrade remains blocked on license-checker prerequisites.\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/56048#01a22262-63cd-4cc1-8be2-8b30ff9617fd\n[2]: https://github.com/nodejs/node/commit/8e51a6122\n\nPosted by Codex on behalf of @tamird.\n",
+        "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-proposed-pr-body.txt",
+        "sourceSha256": "73447de786b9f46f8fb12fca740bd64c84228748c4cf12f08bdeb24c34513443",
+        "reviewCommand": "git show df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3"
+      },
+      "additionalReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "77c39a2438d0701304016f8a2845eb8614c838a3",
+          "baseHead": "bed29d1f9a74a74d98c112c3f0308177a522621c",
+          "url": "https://github.com/tamird/gvisor/commit/77c39a243",
+          "title": "Let statefile tests own their sandbox wait",
+          "summary": "Open the standalone upstream PR for exact 77c39a243. Both independent final reviews are clear; the accepted opening question is unanswered. Full cmd_test passed remotely and uncached on AMD64 and ARM64, including actual graph/wire TestStatefile execution. Existing coretags/KVM capability skips remain; no separate process-inventory assertion.",
+          "body": "TestStatefile creates its sandbox directly, so Container and Sandbox own waiting for its child processes. Its background test reaper could collect the sandbox before the synchronous checkpoint wait introduced by [38e906416](https://github.com/gvisor/gvisor/commit/38e906416), producing the intermittent ECHILD in [build 56048](https://buildkite.com/gvisor/pipeline/builds/56048#01a22262-6394-473a-86c0-d7eccc20bf01).\n\nRemove that reaper. Container teardown already waits for its sandbox and gofer, and the statefile commands use RunCmd to wait for their own children.\n\nPosted by Codex on behalf of @tamird.\n",
+          "sourcePath": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-pr-body.txt",
+          "sourceSha256": "ecb283ac7b51bda2ab26f0475d3509fbc5c9f24479ee3ed1f1d71b956979e539",
+          "reviewCommand": "git show 77c39a2438d0701304016f8a2845eb8614c838a3"
         }
       ]
     },
@@ -157091,5 +157187,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-28T15:27:22.411871+00:00"
+  "updatedAt": "2026-11-28T15:50:45.545257+00:00"
 }
