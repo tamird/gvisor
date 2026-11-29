@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T19:31:11.640185+00:00",
+    "updatedAt": "2026-11-29T19:36:17.039653+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157108,14 +157108,14 @@
     {
       "id": "investigation:httpd-client-capacity",
       "repo": "google/gvisor",
-      "status": "active",
+      "status": "concluded",
       "group": "analysis",
       "title": "Allow HTTPD's maximum client concurrency",
       "owner": "root",
       "head": "57691bada17528444d5137569d164234536009fa",
-      "updatedAt": "2026-11-21T21:04:48.775519+00:00",
-      "summary": "HTTPD e383 approval and requested narrow edits are delivered as#17862 at57691bada. Native head is mergeable/DCO-successful; FirstPass admission quota and current CI are owned by approved_rebase_queue. No publication approval remains. Normal SSH delivery now works; the old availability request is closed without a permission override.",
-      "nextStep": "Follow canonical pr:17862 under approved_rebase_queue; no duplicate source/CI question. No source or SSH-unlock question remains pending.",
+      "updatedAt": "2026-11-29T19:36:17.039653+00:00",
+      "summary": "The HTTPD client-capacity fix is merged as #17862 on 2026-11-29T00:14:37Z at 1e42daf25797352ae91f67c3e5dbd72008f39069, from source 57691bada17528444d5137569d164234536009fa. The investigation’s delivery objective is complete; no publication, review, CI-admission or SSH-unlock wait remains. Existing functional evidence is retained. This does not clear separate benchmark stability or comparison gates.",
+      "nextStep": "No remaining delivery action. Keep baseline and candidate measurements on the same fixture configuration; existing benchmark owners retain their actual qualification gates. Reopen only for a concrete capacity regression or substantive fixture change.",
       "findings": [],
       "evidence": [
         {
@@ -157137,6 +157137,14 @@
         {
           "label": "Unchanged-input strict C++ proof",
           "url": "https://github.com/tamird/gvisor/actions/runs/44945623947"
+        },
+        {
+          "label": "Canonical merged PR",
+          "url": "https://github.com/gvisor/gvisor/pull/17862"
+        },
+        {
+          "label": "Merged implementation",
+          "url": "https://github.com/gvisor/gvisor/commit/1e42daf25797352ae91f67c3e5dbd72008f39069"
         }
       ],
       "settledReviews": [
@@ -157152,7 +157160,22 @@
           "outcome": "APPROVED",
           "postedURL": "https://github.com/gvisor/gvisor/pull/17862"
         }
-      ]
+      ],
+      "concludedAt": "2026-11-29T00:14:37Z",
+      "mergeCommit": "1e42daf25797352ae91f67c3e5dbd72008f39069",
+      "recheckCondition": "Concrete HTTPD client-capacity regression or substantive fixture change.",
+      "followup": {
+        "owner": "root / approved_rebase_queue",
+        "sourceHead": "57691bada17528444d5137569d164234536009fa",
+        "disposition": "The HTTPD client-capacity fix is merged as #17862 on 2026-11-29T00:14:37Z at 1e42daf25797352ae91f67c3e5dbd72008f39069, from source 57691bada17528444d5137569d164234536009fa. The investigation’s delivery objective is complete; no publication, review, CI-admission or SSH-unlock wait remains. Existing functional evidence is retained. This does not clear separate benchmark stability or comparison gates.",
+        "nextAction": "No remaining delivery action. Keep baseline and candidate measurements on the same fixture configuration; existing benchmark owners retain their actual qualification gates. Reopen only for a concrete capacity regression or substantive fixture change.",
+        "stage": "Merged; investigation delivery complete.",
+        "mergedAt": "2026-11-29T00:14:37Z",
+        "mergeCommit": "1e42daf25797352ae91f67c3e5dbd72008f39069",
+        "observedAt": "2026-11-29T19:27:52.819117+00:00",
+        "curatedAt": "2026-11-29T19:36:17.039653+00:00",
+        "recheckCondition": "Concrete HTTPD client-capacity regression or substantive fixture change."
+      }
     },
     {
       "id": "investigation:legacy-state-udp-benchmarks",
@@ -158346,5 +158369,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T19:31:11.640185+00:00"
+  "updatedAt": "2026-11-29T19:36:17.039653+00:00"
 }
