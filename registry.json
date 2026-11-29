@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+    "updatedAt": "2026-11-29T19:10:15.419317+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -92630,13 +92630,13 @@
       "repo": "google/gvisor",
       "number": 17221,
       "ref": "research/checkpoint-dir-without-docker",
-      "head": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+      "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
       "title": "Check Docker only when capturing a checkpoint",
       "url": "https://github.com/google/gvisor/pull/17221",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
-      "summary": "EtiennePerot approved cba5d1b3 and separately requested a rebase and DCO in comment 7247946099. The current source remains bound to open, mergeable import #17435 at 19df45fada0a. This requires owner/import coordination before rewriting the export; approval alone does not resolve the requested maintenance. The owner is preparing an equivalent rebase while preserving the original import ref; no new published source is claimed.",
+      "updatedAt": "2026-11-29T19:10:15.419317+00:00",
+      "summary": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; current native checks and maintainer/import lifecycle remain. No personal Tamir decision is required.",
       "evidence": [
         {
           "label": "Native checkpoint capture, three round trips, EncodeStatefile and live Docker control",
@@ -92649,6 +92649,14 @@
         {
           "label": "Copybara #17435 imports the published checkpoint benchmark fix",
           "url": "https://github.com/google/gvisor/pull/17435"
+        },
+        {
+          "label": "Delivered source",
+          "url": "https://github.com/gvisor/gvisor/commit/6fa73554a419c7a0f68cf43ef805342e8a3c24fa"
+        },
+        {
+          "label": "Rebase completion notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17221#issuecomment-7260987490"
         }
       ],
       "settledReviews": [
@@ -92668,10 +92676,10 @@
       ],
       "followup": {
         "owner": "root / approved_rebase_queue",
-        "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
-        "observedAt": "2026-11-11T00:17:51+00:00",
-        "disposition": "EtiennePerot approved cba5d1b3 and separately requested a rebase and DCO in comment 7247946099. The current source remains bound to open, mergeable import #17435 at 19df45fada0a. This requires owner/import coordination before rewriting the export; approval alone does not resolve the requested maintenance. The owner is preparing an equivalent rebase while preserving the original import ref; no new published source is claimed.",
-        "nextAction": "Existing source owner completes and qualifies the equivalent rebase/DCO work under import coordination, preserving the original import ref. This tracker task performs no source rewrite or outreach.",
+        "sourceHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+        "observedAt": "2026-11-29T19:06:05.036293+00:00",
+        "disposition": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; current native checks and maintainer/import lifecycle remain. No personal Tamir decision is required.",
+        "nextAction": "Follow the actual new-head CI and maintainer/import lifecycle. The requested rebase, DCO and completion notice are delivered; do not repeat preparation, sign-off requests, notices or reviewer pings.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17221",
           "https://github.com/tamird/gvisor/commit/cba5d1b3f",
@@ -92679,45 +92687,22 @@
           "https://github.com/gvisor/gvisor/pull/17435",
           "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099"
         ],
-        "recheckCondition": "New substantive feedback or source/import status change. DCO coordination recheck: The listed exact import merges/closes, changes its footer source revision, or its importing maintainer explicitly confirms the source metadata rewrite can proceed. Recheck live source/fork heads immediately before any write.",
-        "currentDCOAudit": {
-          "number": 17221,
-          "head": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
-          "reviewDecision": "APPROVED",
-          "mergeable": "MERGEABLE",
-          "commitCount": 1,
-          "signedOff": false,
-          "dcoRuns": 0,
-          "dcoSuites": 0,
-          "activeImports": [
-            {
-              "number": 17435,
-              "head": "19df45fada0ac413bacff7f7482a2b88ffe1f9ff",
-              "status": "open",
-              "body": null,
-              "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
-              "sourceRevision": null
-            }
-          ],
-          "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
-          "observedAt": "2026-11-26T07:22:31.393956+00:00",
-          "requiredApp": 974774
-        },
-        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "recheckCondition": "Substantive new-head CI, review, source or import event.",
+        "curatedAt": "2026-11-29T19:10:15.419317+00:00",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
-            "title": "Rebase and DCO requested on an approved source",
-            "nextAction": "Existing source owner completes and qualifies the equivalent rebase/DCO work under import coordination, preserving the original import ref. This tracker task performs no source rewrite or outreach.",
+            "title": "Requested rebase and DCO delivered",
+            "nextAction": "Follow the actual new-head CI and maintainer/import lifecycle. The requested rebase, DCO and completion notice are delivered; do not repeat preparation, sign-off requests, notices or reviewer pings.",
             "evidence": [
               "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099"
             ],
             "binding": {
-              "reviewDecision": "APPROVED",
-              "approvedHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
-              "approvedAt": "2026-11-29T00:11:22Z",
-              "headCommittedAt": "2026-11-08T11:16:35Z",
-              "headIntroducedAt": null,
+              "reviewDecision": "REVIEW_REQUIRED",
+              "approvedHead": null,
+              "approvedAt": null,
+              "headCommittedAt": "2026-11-29T10:05:16Z",
+              "headIntroducedAt": "2026-11-29T10:13:16Z",
               "headHistoryComplete": true,
               "threads": {
                 "unresolved": 0,
@@ -92736,6 +92721,30 @@
                     "updatedAt": "2026-11-29T00:12:06Z",
                     "author": {
                       "login": "EtiennePerot",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsMngYg",
+                    "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7260987490",
+                    "body": "Rebased and added the DCO sign-off in 6fa73554a. The patch is unchanged.\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-11-29T19:04:37Z",
+                    "updatedAt": "2026-11-29T19:04:37Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsMn79w",
+                    "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7260994551",
+                    "body": "Done.",
+                    "createdAt": "2026-11-29T19:05:07Z",
+                    "updatedAt": "2026-11-29T19:05:07Z",
+                    "author": {
+                      "login": "tamird",
                       "__typename": "User"
                     }
                   },
@@ -92763,14 +92772,14 @@
                     "body": "",
                     "state": "APPROVED",
                     "submittedAt": "2026-11-10T23:13:32Z",
-                    "updatedAt": "2026-11-10T23:13:32Z",
+                    "updatedAt": "2026-11-29T10:13:15Z",
                     "authorAssociation": "MEMBER",
                     "author": {
                       "login": "rexren-gif",
                       "__typename": "User"
                     },
                     "commit": {
-                      "oid": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+                      "oid": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa"
                     }
                   },
                   {
@@ -92780,30 +92789,96 @@
                     "body": "",
                     "state": "APPROVED",
                     "submittedAt": "2026-11-29T00:11:22Z",
-                    "updatedAt": "2026-11-29T00:11:22Z",
+                    "updatedAt": "2026-11-29T10:13:15Z",
                     "authorAssociation": "MEMBER",
                     "author": {
                       "login": "EtiennePerot",
                       "__typename": "User"
                     },
                     "commit": {
-                      "oid": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+                      "oid": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa"
                     }
                   }
                 ]
               },
-              "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+              "sourceHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa"
             }
           }
         ],
         "feedbackAssignment": {
           "owner": "root / approved_rebase_queue",
-          "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+          "sourceHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
           "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099",
           "assignedAt": "2026-11-29T10:04:25.553682+00:00",
-          "status": "Owner working on equivalent rebase; original import ref preserved."
+          "status": "Requested rebase/DCO and completion notice delivered; no preparation action remains."
         },
-        "stage": "Equivalent rebase in progress; original import ref preserved."
+        "stage": "Rebase/DCO delivered; native CI and maintainer/import lifecycle.",
+        "historicalDCOAudit": {
+          "number": 17221,
+          "head": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+          "reviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "commitCount": 1,
+          "signedOff": false,
+          "dcoRuns": 0,
+          "dcoSuites": 0,
+          "activeImports": [
+            {
+              "number": 17435,
+              "head": "19df45fada0ac413bacff7f7482a2b88ffe1f9ff",
+              "status": "open",
+              "body": null,
+              "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+              "sourceRevision": null
+            }
+          ],
+          "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
+          "observedAt": "2026-11-26T07:22:31.393956+00:00",
+          "requiredApp": 974774,
+          "status": "Historical; superseded by explicit maintainer rebase/DCO request and delivered6fa73554a4."
+        },
+        "currentDCOAudit": {
+          "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+          "signedOff": true,
+          "dcoStatus": "SUCCESS",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/17221-rebase-receipt.json",
+          "personalDecisionRequired": false
+        },
+        "deliveredRebase": {
+          "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+          "base": "d6bc91f79b8f231e6f9ee675d152c4254a16f24a",
+          "logicalPatchId": "0c0f2f52e8a0a947f128b6e87a21232164f2cfa2",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/17221-rebase-receipt.json",
+          "gates": {
+            "build": {
+              "run": 46250638372,
+              "target": "//test/benchmarks/checkpointfile:checkpointfile_test",
+              "result": "completed SUCCESS, binary linked",
+              "invocation": "362dcfc2-5b9c-4154-8ddd-ec93884b3f5a"
+            },
+            "nogo": {
+              "run": 46250636671,
+              "target": "//test/benchmarks/checkpointfile:checkpointfile_test_nogo",
+              "result": "1 actual remote case PASS, XML0failure0skip",
+              "invocation": "d98f611d-478c-41b6-8e2b-24b7abf52e80"
+            },
+            "source": {
+              "run": 46250666784,
+              "result": "canonical Goimports and spelling PASS"
+            }
+          },
+          "limits": [
+            "Prior saved-checkpoint round-trip and live-Docker functional record remains original-source evidence, not full current-base runtime qualification.",
+            "No new timing, protected implementation changes, export mutation, notices or reviewer requests authorized in this sweep."
+          ],
+          "retainedImport": {
+            "pr": 17435,
+            "head": "19df45fada0ac413bacff7f7482a2b88ffe1f9ff",
+            "footerSource": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+            "status": "OPEN, no reviews/comments/autoMerge; old source retained"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/17221#issuecomment-7260987490"
+        }
       },
       "dcoCoordination": {
         "owner": "root",
@@ -92821,6 +92896,20 @@
         "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
         "recheckCondition": "Exact import/source lifecycle change or explicit importing-owner coordination before any source rewrite.",
         "holdsPreserved": {}
+      },
+      "recheckCondition": "Substantive new-head CI, review, source or import event.",
+      "approvedPatch": {
+        "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+        "approvedHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+        "oldPatchId": "0c0f2f52e8a0a947f128b6e87a21232164f2cfa2",
+        "newPatchId": "0c0f2f52e8a0a947f128b6e87a21232164f2cfa2",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-11-29T19:09:43.715408+00:00",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABa6DK3g",
+        "reviewer": "EtiennePerot",
+        "submittedAt": "2026-11-29T00:11:22Z",
+        "reviewURL": "https://github.com/google/gvisor/pull/17221#pullrequestreview-6100667102",
+        "evidence": "/private/tmp/gvisor-owner-20261117.knEPWo/17221-rebase-receipt.json"
       }
     },
     {
@@ -115975,16 +116064,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Relkochta asks about safe cross-PR cache sharing in comment 7246125520. The owner’s assessment confirms that GitHub shares default-branch caches with pull requests, while caches created by a PR are scoped to its merge ref. No source change or broader cache-write access is indicated. The published implementation and caller proofs remain unchanged; no public answer has been posted by this task.",
-      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "summary": "Root answered the cross-PR cache-sharing question in comment 7260997637: default-branch caches are reusable by PRs, while PR-created caches remain merge-ref scoped. The answer is delivered with no source or access change. Retain the published 977d30f63 implementation, earned caller evidence, immutable first-writer limits and separate native review/admission lifecycle.",
+      "updatedAt": "2026-11-29T19:07:17.324482+00:00",
       "followup": {
         "owner": "actions_bazel_cache",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Relkochta asks about safe cross-PR cache sharing in comment 7246125520. The owner’s assessment confirms that GitHub shares default-branch caches with pull requests, while caches created by a PR are scoped to its merge ref. No source change or broader cache-write access is indicated. The published implementation and caller proofs remain unchanged; no public answer has been posted by this task.",
-        "nextAction": "Root retains the existing reviewer question with the completed default-branch/PR-merge-ref scope assessment. No source change or outreach is authorized in this task; do not weaken cache-write isolation.",
+        "disposition": "Root answered the cross-PR cache-sharing question in comment 7260997637: default-branch caches are reusable by PRs, while PR-created caches remain merge-ref scoped. The answer is delivered with no source or access change. Retain the published 977d30f63 implementation, earned caller evidence, immutable first-writer limits and separate native review/admission lifecycle.",
+        "nextAction": "Follow substantive native review and actual CI/admission changes. The cross-PR cache question is answered; no duplicate reply, source amendment or cache-write expansion is needed.",
         "recheckCondition": "Substantive native review, source/lifecycle or actual quota admission change.",
-        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "curatedAt": "2026-11-29T19:07:17.324482+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -115999,7 +116088,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Cache-sharing assessment completed; public question remains unanswered.",
+        "stage": "Cache scope reply delivered; native review/admission lifecycle.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -116032,10 +116121,10 @@
         "attentionDispositions": [
           {
             "reason": "author-feedback",
-            "title": "Assess safe cross-PR cache sharing",
-            "nextAction": "Root retains the existing reviewer question with the completed default-branch/PR-merge-ref scope assessment. No source change or outreach is authorized in this task; do not weaken cache-write isolation.",
+            "title": "Cross-PR cache-sharing question answered",
+            "nextAction": "Follow substantive native review and actual CI/admission changes. The cross-PR cache question is answered; no duplicate reply, source amendment or cache-write expansion is needed.",
             "evidence": [
-              "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520"
+              "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7260997637"
             ],
             "binding": {
               "reviewDecision": "REVIEW_REQUIRED",
@@ -116075,6 +116164,18 @@
                       "login": "relkochta",
                       "__typename": "User"
                     }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsMoIBQ",
+                    "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7260997637",
+                    "body": "Yes. Once this lands, PRs on the same OS and architecture can reuse the cache populated by builds on master. GitHub scopes anything a PR writes to its own merge ref, so one PR cannot change what another PR restores. [GitHub cache scoping](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-11-29T19:05:21Z",
+                    "updatedAt": "2026-11-29T19:05:21Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
                   }
                 ]
               },
@@ -116087,7 +116188,7 @@
           "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
           "assignedAt": "2026-11-29T10:04:25.553682+00:00",
-          "status": "Assessment completed; existing public question not yet answered."
+          "status": "Answered publicly in comment 7260997637; reply obligation retired."
         },
         "evidence": [
           "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520"
@@ -116096,7 +116197,8 @@
           "result": "Default-branch caches are shared across pull requests; PR-created caches are merge-ref scoped.",
           "source": "Root-provided owner assessment, November29 morning",
           "sourceChangeNeeded": false,
-          "publicReplyPosted": false
+          "publicReplyPosted": true,
+          "replyURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7260997637"
         }
       },
       "evidence": [
@@ -158098,5 +158200,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T10:04:25.553682+00:00"
+  "updatedAt": "2026-11-29T19:10:15.419317+00:00"
 }

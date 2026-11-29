@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-11-29T16:59:02.778426+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-11-29T10:04:25.553682+00:00",
+  "registryDate": "2026-11-29T19:10:15.419317+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -390575,7 +390575,7 @@
       "branchHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-11-29T16:57:24.032037+00:00",
+      "mergeabilityCheckedAt": "2026-11-29T19:06:05.035571+00:00",
       "headCommittedAt": "2026-11-29T10:05:16Z",
       "headHistoryComplete": true,
       "headRebasedFrom": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
@@ -390583,7 +390583,7 @@
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-29T10:13:16Z",
+      "updatedAt": "2026-11-29T19:05:22Z",
       "createdAt": "2026-11-08T12:55:09Z",
       "mergedAt": null,
       "closedAt": null,
@@ -390621,6 +390621,30 @@
             "label": {
               "name": "ready to pull"
             }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "id": "LE_lADOB9IlXs8AAAABdcnnnc8AAAAIwtkDeQ",
+            "createdAt": "2026-11-29T19:05:14Z",
+            "actor": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "label": {
+              "name": "ready to test"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "id": "UNLE_lADOB9IlXs8AAAABdcnnnc8AAAAIwtkcng",
+            "createdAt": "2026-11-29T19:05:22Z",
+            "actor": {
+              "login": "github-actions",
+              "__typename": "Bot"
+            },
+            "label": {
+              "name": "ready to test"
+            }
           }
         ]
       },
@@ -390641,6 +390665,30 @@
             "updatedAt": "2026-11-29T00:12:06Z",
             "author": {
               "login": "EtiennePerot",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABsMngYg",
+            "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7260987490",
+            "body": "Rebased and added the DCO sign-off in 6fa73554a. The patch is unchanged.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-11-29T19:04:37Z",
+            "updatedAt": "2026-11-29T19:04:37Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABsMn79w",
+            "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7260994551",
+            "body": "Done.",
+            "createdAt": "2026-11-29T19:05:07Z",
+            "updatedAt": "2026-11-29T19:05:07Z",
+            "author": {
+              "login": "tamird",
               "__typename": "User"
             }
           },
@@ -390698,9 +390746,9 @@
         ]
       },
       "checks": {
-        "state": "SUCCESS",
-        "total": 14,
-        "reportedTotal": 14,
+        "state": "PENDING",
+        "total": 16,
+        "reportedTotal": 16,
         "supersededContexts": [],
         "complete": true,
         "contexts": [
@@ -390825,6 +390873,21 @@
             "purpose": "validation"
           },
           {
+            "id": "CR_kwDOB9IlXs8AAAAg75yx2w",
+            "name": "remove",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46298878295/job/141458977243",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Remove \"ready to test\" label",
+            "workflowId": "W_kwDOB9IlXs4ZO0Xm",
+            "runNumber": 150,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
             "id": "CR_kwDOB9IlXs8AAAAg5rcYkA",
             "name": "do-tests (arm64)",
             "state": "SUCCESS",
@@ -390867,6 +390930,16 @@
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
             "runNumber": 68953,
             "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOB9IlXs8AAAAOAbAvvg",
+            "name": "buildkite/pipeline/pr",
+            "state": "PENDING",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56083",
+            "description": "Build #56083 started",
+            "app": null,
+            "kind": "status",
             "purpose": "validation"
           },
           {
@@ -391019,15 +391092,6 @@
       "reviewDecision": "REVIEW_REQUIRED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-11-29T16:58:26.180744+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
-        "base": "d6bc91f79b8f231e6f9ee675d152c4254a16f24a",
-        "checkedAt": "2026-11-29T16:57:24.032037+00:00"
-      },
-      "importsComplete": true,
-      "importPolicy": "none",
       "imports": [
         {
           "number": 17435,
@@ -391367,49 +391431,13 @@
           "maintainerReviewers": []
         }
       ],
+      "importsComplete": true,
+      "importPolicy": "none",
       "maintainerReviewers": [
         "etienneperot",
         "rexren-gif"
       ],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [
-            "ready to pull"
-          ],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": [
-              {
-                "__typename": "LabeledEvent",
-                "id": "LE_lADOB9IlXs8AAAABdcnnnc8AAAAIUkvDQg",
-                "createdAt": "2026-11-10T23:13:46Z",
-                "actor": {
-                  "login": "rexren-gif",
-                  "__typename": "User"
-                },
-                "label": {
-                  "name": "ready to pull"
-                }
-              }
-            ]
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "present"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "checkedAt": "2026-11-29T19:06:05.036293+00:00"
     },
     {
       "number": 17223,
@@ -445880,7 +445908,7 @@
       "branchHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-11-29T16:58:18.220911+00:00",
+      "mergeabilityCheckedAt": "2026-11-29T19:06:05.036253+00:00",
       "headCommittedAt": "2026-11-28T16:44:55Z",
       "headHistoryComplete": true,
       "headRebasedFrom": "4eee7d5b3430ee461d63ce41667205db1487b970",
@@ -445888,7 +445916,7 @@
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-28T21:35:10Z",
+      "updatedAt": "2026-11-29T19:05:21Z",
       "createdAt": "2026-11-28T16:12:07Z",
       "mergedAt": null,
       "closedAt": null,
@@ -445950,6 +445978,18 @@
             "updatedAt": "2026-11-28T21:35:10Z",
             "author": {
               "login": "relkochta",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABsMoIBQ",
+            "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7260997637",
+            "body": "Yes. Once this lands, PRs on the same OS and architecture can reuse the cache populated by builds on master. GitHub scopes anything a PR writes to its own merge ref, so one PR cannot change what another PR restores. [GitHub cache scoping](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-11-29T19:05:21Z",
+            "updatedAt": "2026-11-29T19:05:21Z",
+            "author": {
+              "login": "tamird",
               "__typename": "User"
             }
           }
@@ -446302,41 +446342,11 @@
       "reviewDecision": "REVIEW_REQUIRED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-11-29T16:58:26.180744+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "base": "d6bc91f79b8f231e6f9ee675d152c4254a16f24a",
-        "checkedAt": "2026-11-29T16:58:18.220911+00:00"
-      },
+      "imports": [],
       "importsComplete": true,
       "importPolicy": "none",
-      "imports": [],
       "maintainerReviewers": [],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": []
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "unknown"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "checkedAt": "2026-11-29T19:06:05.036293+00:00"
     },
     {
       "number": 18051,
@@ -483524,7 +483534,7 @@
       "url": "https://github.com/google/gvisor/pull/17962#issuecomment-7254631239",
       "author": "ayushr2",
       "updatedAt": "2026-11-29T10:43:57Z",
-      "newOrChanged": true,
+      "newOrChanged": false,
       "awaitingAuthor": false,
       "assigned": false,
       "feedbackComplete": true,
@@ -483543,7 +483553,7 @@
       "url": "https://github.com/google/gvisor/pull/17982#issuecomment-7254675323",
       "author": "ayushr2",
       "updatedAt": "2026-11-29T10:47:54Z",
-      "newOrChanged": true,
+      "newOrChanged": false,
       "awaitingAuthor": false,
       "assigned": false,
       "feedbackComplete": true,
@@ -498423,12 +498433,12 @@
       }
     },
     "pr:17221": {
-      "maintainer-review": {
-        "scope": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
-        "since": "2026-11-29T16:58:26.180744+00:00",
+      "checks-pending": {
+        "scope": "17221:6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+        "since": "2026-11-29T19:06:05.036293+00:00",
         "basis": "observed",
-        "qualifier": "No effective approval for the current head",
-        "observedAt": "2026-11-29T16:58:26.180744+00:00"
+        "qualifier": null,
+        "observedAt": "2026-11-29T19:06:05.036293+00:00"
       }
     },
     "pr:17223": {
@@ -499940,14 +499950,14 @@
         "since": "2026-11-28T17:05:52.502680+00:00",
         "basis": "observed",
         "qualifier": "Source checks failing",
-        "observedAt": "2026-11-29T16:58:26.180744+00:00"
+        "observedAt": "2026-11-29T19:06:05.036293+00:00"
       },
       "maintainer-review": {
         "scope": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "since": "2026-11-28T17:05:52.502680+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T16:58:26.180744+00:00"
+        "observedAt": "2026-11-29T19:06:05.036293+00:00"
       }
     },
     "pr:18051": {
@@ -500598,7 +500608,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -500607,7 +500617,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -500616,7 +500626,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -500625,7 +500635,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -500634,7 +500644,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -500643,7 +500653,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -500652,7 +500662,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -500661,7 +500671,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -500670,7 +500680,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-11-29T10:04:25.553682+00:00"
+        "observedAt": "2026-11-29T19:10:15.419317+00:00"
       }
     }
   },
