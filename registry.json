@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T20:24:14.349921+00:00",
+    "updatedAt": "2026-11-29T20:49:00.692813+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -92695,7 +92695,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-11-29T19:10:15.419317+00:00",
-      "summary": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; current native checks and maintainer/import lifecycle remain. No personal Tamir decision is required.",
+      "summary": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; main pipeline 56083 now passed on the delivered head; maintainer/import lifecycle remains. No personal Tamir decision is required.",
       "evidence": [
         {
           "label": "Native checkpoint capture, three round trips, EncodeStatefile and live Docker control",
@@ -92737,8 +92737,8 @@
         "owner": "root / approved_rebase_queue",
         "sourceHead": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
         "observedAt": "2026-11-29T19:06:05.036293+00:00",
-        "disposition": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; current native checks and maintainer/import lifecycle remain. No personal Tamir decision is required.",
-        "nextAction": "Follow the actual new-head CI and maintainer/import lifecycle. The requested rebase, DCO and completion notice are delivered; do not repeat preparation, sign-off requests, notices or reviewer pings.",
+        "disposition": "The requested equivalent rebase and DCO are delivered at 6fa73554a4 on d6bc91f79, with identical logical patch ID and owning build, NoGo and source gates passed. DCO passed; the original #17435 import ref and old source are retained unchanged. Root posted the completion notice once. Preparation and passive import-preservation waits are retired; main pipeline 56083 now passed on the delivered head; maintainer/import lifecycle remains. No personal Tamir decision is required.",
+        "nextAction": "Follow maintainer review and the retained import lifecycle. Main pipeline 56083 passed on the delivered head; no repeat rebase, notice or reviewer ping is needed.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17221",
           "https://github.com/tamird/gvisor/commit/cba5d1b3f",
@@ -92747,7 +92747,7 @@
           "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099"
         ],
         "recheckCondition": "Substantive new-head CI, review, source or import event.",
-        "curatedAt": "2026-11-29T19:10:15.419317+00:00",
+        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
@@ -92871,7 +92871,7 @@
           "assignedAt": "2026-11-29T10:04:25.553682+00:00",
           "status": "Requested rebase/DCO and completion notice delivered; no preparation action remains."
         },
-        "stage": "Rebase/DCO delivered; native CI and maintainer/import lifecycle.",
+        "stage": "Rebase/DCO and main pipeline passed; maintainer/import lifecycle.",
         "historicalDCOAudit": {
           "number": 17221,
           "head": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
@@ -92937,6 +92937,14 @@
             "status": "OPEN, no reviews/comments/autoMerge; old source retained"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17221#issuecomment-7260987490"
+        },
+        "nativePipeline": {
+          "head": "6fa73554a419c7a0f68cf43ef805342e8a3c24fa",
+          "build": 56083,
+          "state": "SUCCESS",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56083",
+          "description": "Build #56083 passed (21 minutes, 14 seconds)",
+          "observedInSnapshot": "2026-11-29T20:43:26.642346+00:00"
         }
       },
       "dcoCoordination": {
@@ -112280,16 +112288,16 @@
       "head": "b64c59c1b06d72919b250766609b328d87a05076",
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
-      "status": "open",
+      "status": "merged",
       "updatedAt": "2026-11-29T19:31:11.640185+00:00",
-      "summary": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate. Tamir already requested maintainer merging in comment 7260969671; no repeat request or agent merge is authorized.",
+      "summary": "Merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. The exact b64c59c1b source had both maintainer approvals; the landing wait is complete. Follow natural post-merge package-setup evidence in the existing apt-lock investigation; agent deployment and elimination of all APT lock failures are not established.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076",
         "mergeable": "MERGEABLE",
-        "disposition": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate. Tamir already requested maintainer merging in comment 7260969671; no repeat request or agent merge is authorized.",
-        "nextAction": "Await the existing maintainer landing request and substantive source/check/import events. Both approvals and Tamir’s merge request are present; no duplicate outreach or agent merge.",
-        "recheckCondition": "Substantive source/check/admission, import or landing event.",
+        "disposition": "Merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. The exact b64c59c1b source had both maintainer approvals; the landing wait is complete. Follow natural post-merge package-setup evidence in the existing apt-lock investigation; agent deployment and elimination of all APT lock failures are not established.",
+        "nextAction": "No source landing or review request remains. Retain natural post-merge package-setup recovery and recurrence follow-up in the existing apt-lock investigation.",
+        "recheckCondition": "Natural post-merge package-setup evidence or substantive import event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17854",
           "https://buildkite.com/gvisor/first-pass/builds/2285#01a1fdf7-c201-49b6-beb5-06067deda5b0",
@@ -112432,7 +112440,7 @@
             }
           }
         ],
-        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
+        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
         "observedAt": "2026-11-23T16:07:56.932949+00:00",
         "feedbackInspection": {
           "head": "b64c59c1b06d72919b250766609b328d87a05076",
@@ -112448,9 +112456,12 @@
         "mergeRequest": {
           "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7260969671",
           "postedBy": "tamird",
-          "status": "Posted; awaiting maintainer action.",
+          "status": "Fulfilled by merge 8b03a9963df28ecc05f4551843120d6f6479b860.",
           "agentMergeAuthorized": false
-        }
+        },
+        "stage": "Merged; source landing complete.",
+        "mergedAt": "2026-11-29T20:13:49Z",
+        "mergeCommit": "8b03a9963df28ecc05f4551843120d6f6479b860"
       },
       "recheckCondition": "Substantive source/check/admission, import or landing event."
     },
@@ -151902,8 +151913,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-23T22:28:52.692599+00:00",
-      "summary": "Existing apt-lock evidence now includes main55741 Java shard8’s exhausted pre-command attempts and main55739’s IPTables setup failure. The lock belongs to unattended-upgrades; these attempts did not reach Bazel. Maintainer17854’s accepted disabling-updates plan is not proof of deployment. The canceled55741 build and complete retry chains, not intermediate retry=failed entries, control its disposition; separate image-test timeouts are not erased or assigned this cause.",
+      "updatedAt": "2026-11-29T20:49:00.692813+00:00",
+      "summary": "The package-setup fix #17854 merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. It skips APT when the required packages and running-kernel headers are already installed; the installation branch remains. Retained release and main-pipeline lock failures predate this landing. Natural post-merge recovery or recurrence is still unobserved here; disabling unattended-upgrades on agents is not established, and separate image-test timeouts retain their own causes.",
       "findings": [
         {
           "text": "The original job logged 623 lock refusals from 07:37:14 through 08:35:58 UTC, each naming unattended-upgr PID 3661. The worker ran apt-get update again on each turn.",
@@ -151945,7 +151956,7 @@
           ]
         }
       ],
-      "nextStep": "Follow actual17854/package-setup recovery or a naturally admitted replacement/head event. Reuse existing job evidence; no duplicate fix, operator outreach, blind retry or new diagnostic framework.",
+      "nextStep": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
       "evidence": [
         {
           "label": "Release #7761 · pre-command timed out before the CUDA test",
@@ -152004,18 +152015,28 @@
         }
       ],
       "technicalOwner": "CI flake triage",
-      "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
+      "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
-        "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+        "nextAction": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
+        "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence."
       },
       "followup": {
         "observedAt": "2026-11-23T22:28:52.692599+00:00",
         "evidence": [
           "https://buildkite.com/gvisor/pipeline/builds/55741#01a20a3a-3dfa-4936-bc7a-1c82d48bae3e",
           "https://buildkite.com/gvisor/pipeline/builds/55739#01a20a32-1ffd-4ccf-97d3-b2ad4f78eea7"
-        ]
+        ],
+        "disposition": "The package-setup fix #17854 merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. It skips APT when the required packages and running-kernel headers are already installed; the installation branch remains. Retained release and main-pipeline lock failures predate this landing. Natural post-merge recovery or recurrence is still unobserved here; disabling unattended-upgrades on agents is not established, and separate image-test timeouts retain their own causes.",
+        "nextAction": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
+        "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence.",
+        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
+        "mergedPR": {
+          "number": 17854,
+          "mergeCommit": "8b03a9963df28ecc05f4551843120d6f6479b860",
+          "mergedAt": "2026-11-29T20:13:49Z",
+          "url": "https://github.com/gvisor/gvisor/pull/17854"
+        }
       }
     },
     {
@@ -158121,14 +158142,14 @@
           "url": "https://buildkite.com/docs/pipelines/configure/skipping"
         }
       ],
-      "summary": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration.",
-      "updatedAt": "2026-11-28T14:00:23.206098+00:00",
+      "summary": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting.",
+      "updatedAt": "2026-11-29T20:49:00.692813+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration.",
+        "disposition": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting.",
         "nextAction": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
         "recheckCondition": "Identified owning pipeline configuration or actual settings visibility; no repeated unauthenticated API probe.",
-        "curatedAt": "2026-11-28T14:00:23.206098+00:00",
+        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
         "retainedSource": "a751910943a5e0fa05c7715ac3ccf5421a9a005a",
         "accessBoundary": {
           "repositorySearch": {
@@ -158161,6 +158182,17 @@
             "projectTree": "No Buildkite configuration found",
             "limit": "Does not establish private settings or configuration ownership."
           }
+        },
+        "sameCommitPassGate": {
+          "builds": [
+            3090,
+            3124
+          ],
+          "gateOnly": 12,
+          "olderIdenticalCommitPassCited": 12,
+          "reportedBy": "root; existing canonical First Pass audit",
+          "observedAt": "2026-11-29T20:49:00.692813+00:00",
+          "meaning": "Existing same-commit pass gate; distinct from superseded-revision cancellation settings. No reserved-job savings or attributable refund effect established."
         }
       },
       "nextStep": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
@@ -158292,15 +158324,15 @@
           "url": "https://github.com/tamird/gvisor/commit/de4adac93"
         }
       ],
-      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open.",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open. All 12 gate-only builds cited an older passing build of the identical commit; this is the existing same-commit pass gate, not evidence of superseded-revision cancellation or reserved-job savings.",
       "nextStep": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
-      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
+      "updatedAt": "2026-11-29T20:49:00.692813+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open.",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open. All 12 gate-only builds cited an older passing build of the identical commit; this is the existing same-commit pass gate, not evidence of superseded-revision cancellation or reserved-job savings.",
         "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
         "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
-        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
+        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
         "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
         "stage": "Published #18051; native review/CI lifecycle.",
         "qualification": {
@@ -158382,7 +158414,18 @@
           "evidence": [
             "https://buildkite.com/gvisor/first-pass/builds/3090",
             "https://buildkite.com/gvisor/first-pass/builds/3124"
-          ]
+          ],
+          "sameCommitPassGate": {
+            "builds": [
+              3090,
+              3124
+            ],
+            "gateOnly": 12,
+            "olderIdenticalCommitPassCited": 12,
+            "reportedBy": "root; existing canonical First Pass audit",
+            "observedAt": "2026-11-29T20:49:00.692813+00:00",
+            "meaning": "Existing same-commit pass gate; distinct from superseded-revision cancellation settings. No reserved-job savings or attributable refund effect established."
+          }
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -158428,5 +158471,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T20:24:14.349921+00:00"
+  "updatedAt": "2026-11-29T20:49:00.692813+00:00"
 }
