@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T19:10:15.419317+00:00",
+    "updatedAt": "2026-11-29T19:31:11.640185+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -112222,14 +112222,14 @@
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
       "status": "open",
-      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
-      "summary": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate.",
+      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
+      "summary": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate. Tamir already requested maintainer merging in comment 7260969671; no repeat request or agent merge is authorized.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076",
         "mergeable": "MERGEABLE",
-        "disposition": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate.",
-        "nextAction": "Follow source-bound checks and the native import/landing lifecycle. Both recorded maintainer approvals are present; do not repeat reviewer requests or infer merge authority.",
+        "disposition": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate. Tamir already requested maintainer merging in comment 7260969671; no repeat request or agent merge is authorized.",
+        "nextAction": "Await the existing maintainer landing request and substantive source/check/import events. Both approvals and Tamir’s merge request are present; no duplicate outreach or agent merge.",
         "recheckCondition": "Substantive source/check/admission, import or landing event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17854",
@@ -112265,7 +112265,7 @@
           {
             "reason": "author-feedback",
             "title": "Maintainer approved and confirmed continued relevance",
-            "nextAction": "Follow source-bound checks and the native import/landing lifecycle. Both recorded maintainer approvals are present; do not repeat reviewer requests or infer merge authority.",
+            "nextAction": "Await the existing maintainer landing request and substantive source/check/import events. Both approvals and Tamir’s merge request are present; no duplicate outreach or agent merge.",
             "evidence": [
               "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
               "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791"
@@ -112322,6 +112322,18 @@
                     }
                   },
                   {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsMmaxw",
+                    "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7260969671",
+                    "body": "May I have a merge please?",
+                    "createdAt": "2026-11-29T19:03:18Z",
+                    "updatedAt": "2026-11-29T19:03:18Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
                     "kind": "review",
                     "id": "PRR_kwDOB9IlXs8AAAABa5QvFw",
                     "url": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791",
@@ -112361,7 +112373,7 @@
             }
           }
         ],
-        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
         "observedAt": "2026-11-23T16:07:56.932949+00:00",
         "feedbackInspection": {
           "head": "b64c59c1b06d72919b250766609b328d87a05076",
@@ -112373,6 +112385,12 @@
           "outcome": "Both exact-head maintainer approvals recorded; no requested-review wait remains.",
           "reviewerRequestDisposition": "Relkochta approved the exact current head in review6100158454; no pending request wait.",
           "additionalReview": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6100158454"
+        },
+        "mergeRequest": {
+          "url": "https://github.com/google/gvisor/pull/17854#issuecomment-7260969671",
+          "postedBy": "tamird",
+          "status": "Posted; awaiting maintainer action.",
+          "agentMergeAuthorized": false
         }
       },
       "recheckCondition": "Substantive source/check/admission, import or landing event."
@@ -113648,19 +113666,19 @@
       "url": "https://github.com/google/gvisor/pull/17962",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-25T16:21:48.259782+00:00",
+      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/8044063a9a1f7d76cca2656cdbee0310d2bb1266"
         }
       ],
-      "summary": "TAP-only source 8044063a remains open. Shayon formally approved this exact head; the aggregate remains REVIEW_REQUIRED. Main 55910 passed. Current FirstPass 2816 independently failed before agent allocation on author 1535036’s rolling 30-day 360000 compute-minute quota. Ayush’s reporter-wording report and Tamir’s existing scope question remain unresolved; no semantic defect is independently verified.",
+      "summary": "Ayush clarified that Node TAP adds TODO to successful known-flaky cases, not failures, then explicitly accepted the change and formally approved exact 8044063a. Shayon’s approval also remains. The earlier reporter-wording discussion no longer requests an amendment. Retain the actual TAP limitation, passing main 55910 and separate First Pass 2816 quota refusal as source-scoped evidence.",
       "recheckCondition": "Actual discussion response, source/review/check or quota-admission change.",
       "followup": {
         "owner": "root",
-        "disposition": "TAP-only source 8044063a remains open. Shayon formally approved this exact head; the aggregate remains REVIEW_REQUIRED. Main 55910 passed. Current FirstPass 2816 independently failed before agent allocation on author 1535036’s rolling 30-day 360000 compute-minute quota. Ayush’s reporter-wording report and Tamir’s existing scope question remain unresolved; no semantic defect is independently verified.",
-        "nextAction": "Root follows the existing reporter-wording discussion, maintainer review and actual admission/check changes. Preserve original FLAKY/source limits; no duplicate reply, source amendment, approval question, retry or quota outreach.",
+        "disposition": "Ayush clarified that Node TAP adds TODO to successful known-flaky cases, not failures, then explicitly accepted the change and formally approved exact 8044063a. Shayon’s approval also remains. The earlier reporter-wording discussion no longer requests an amendment. Retain the actual TAP limitation, passing main 55910 and separate First Pass 2816 quota refusal as source-scoped evidence.",
+        "nextAction": "Follow current native maintainer/landing and actual CI-admission events. The wording feedback is inspected and accepted; no new source/message change, reply, reviewer ping or unchanged retry is required.",
         "recheckCondition": "Actual discussion response, source/review/check or quota-admission change.",
         "observedAt": "2026-11-25T12:53:06.511271+00:00",
         "evidence": [
@@ -113670,25 +113688,27 @@
           "https://github.com/google/gvisor/pull/17962#issuecomment-7162785797",
           "https://github.com/gvisor/gvisor/pull/17962#pullrequestreview-6057963834",
           "https://buildkite.com/gvisor/pipeline/builds/55910",
-          "https://buildkite.com/gvisor/first-pass/builds/2816#01a212c4-6c4b-437e-8a46-63f9934e4a19"
+          "https://buildkite.com/gvisor/first-pass/builds/2816#01a212c4-6c4b-437e-8a46-63f9934e4a19",
+          "https://github.com/google/gvisor/pull/17962#issuecomment-7254631239",
+          "https://github.com/google/gvisor/pull/17962#pullrequestreview-6102523839"
         ],
         "sourceHead": "8044063a9a1f7d76cca2656cdbee0310d2bb1266",
         "providerHead": "8044063a9a1f7d76cca2656cdbee0310d2bb1266",
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-11-25T16:21:48.259782+00:00",
+        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
-            "title": "Reporter-wording report triaged; Tamir already replied",
-            "nextAction": "Root reconciles the reporter-wording feedback with Tamir’s existing reply before any description/source-message change or new reply. Preserve Node/FLAKY evidence limits and provider-admission follow-through; do not duplicate approval, outreach or unchanged CI retries.",
+            "title": "Reporter clarification accepted and approved",
+            "nextAction": "Follow current native maintainer/landing and actual CI-admission events. The wording feedback is inspected and accepted; no new source/message change, reply, reviewer ping or unchanged retry is required.",
             "evidence": [
-              "https://github.com/google/gvisor/pull/17962#issuecomment-7162691048",
-              "https://github.com/google/gvisor/pull/17962#issuecomment-7162785797"
+              "https://github.com/google/gvisor/pull/17962#issuecomment-7254631239",
+              "https://github.com/google/gvisor/pull/17962#pullrequestreview-6102523839"
             ],
             "binding": {
-              "reviewDecision": "REVIEW_REQUIRED",
-              "approvedHead": null,
-              "approvedAt": null,
+              "reviewDecision": "APPROVED",
+              "approvedHead": "8044063a9a1f7d76cca2656cdbee0310d2bb1266",
+              "approvedAt": "2026-11-29T10:44:05Z",
               "headCommittedAt": "2026-11-23T19:47:12Z",
               "headIntroducedAt": null,
               "headHistoryComplete": true,
@@ -113723,6 +113743,52 @@
                       "login": "tamird",
                       "__typename": "User"
                     }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsGjjRw",
+                    "url": "https://github.com/google/gvisor/pull/17962#issuecomment-7254631239",
+                    "body": "@tamird I think Codex was saying that the PR description claims that \"It records case names and marks known-flaky outcomes with TODO annotations\", but it only adds `TODO` on successful test runs. On failures, it doesn't print TODO. So when investigating a failure, we won't know which of the failures are known-flaky outcomes.\r\n\r\nBut I think we can look at past successful runs and do analysis on that. LGTM",
+                    "createdAt": "2026-11-29T10:43:57Z",
+                    "updatedAt": "2026-11-29T10:43:57Z",
+                    "author": {
+                      "login": "ayushr2",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABaRUxOg",
+                    "url": "https://github.com/google/gvisor/pull/17962#pullrequestreview-6057963834",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-25T12:53:10Z",
+                    "updatedAt": "2026-11-25T12:53:10Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "shayonj",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "8044063a9a1f7d76cca2656cdbee0310d2bb1266"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABa70fvw",
+                    "url": "https://github.com/google/gvisor/pull/17962#pullrequestreview-6102523839",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-29T10:44:05Z",
+                    "updatedAt": "2026-11-29T10:44:05Z",
+                    "authorAssociation": "CONTRIBUTOR",
+                    "author": {
+                      "login": "ayushr2",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "8044063a9a1f7d76cca2656cdbee0310d2bb1266"
+                    }
                   }
                 ]
               },
@@ -113733,7 +113799,7 @@
             "reason": "author-public-checks",
             "action": "ci-infrastructure-retry",
             "title": "FirstPass 2816: own verified pre-agent rolling 30-day quota",
-            "nextAction": "Root follows the existing reporter-wording discussion, maintainer review and actual admission/check changes. Preserve original FLAKY/source limits; no duplicate reply, source amendment, approval question, retry or quota outreach.",
+            "nextAction": "Follow current native maintainer/landing and actual CI-admission events. The wording feedback is inspected and accepted; no new source/message change, reply, reviewer ping or unchanged retry is required.",
             "evidence": [
               "https://buildkite.com/gvisor/first-pass/builds/2816"
             ],
@@ -113753,7 +113819,15 @@
               ]
             }
           }
-        ]
+        ],
+        "stage": "Reporter clarification accepted; maintainer/admission lifecycle.",
+        "feedbackInspection": {
+          "head": "8044063a9a1f7d76cca2656cdbee0310d2bb1266",
+          "comment": "https://github.com/google/gvisor/pull/17962#issuecomment-7254631239",
+          "review": "https://github.com/google/gvisor/pull/17962#pullrequestreview-6102523839",
+          "outcome": "Clarification followed by explicit LGTM and native APPROVED review; no outstanding wording request.",
+          "inspectedAt": "2026-11-29T19:31:11.640185+00:00"
+        }
       }
     },
     {
@@ -114085,15 +114159,15 @@
       "title": "Extract systrap bytes and offsets from one ELF",
       "url": "https://github.com/google/gvisor/pull/17982",
       "status": "open",
-      "summary": "Approved source e0b8562208 is published as #17982, OPEN/MERGEABLE with DCO passing and review required. FirstPass 2865 failed before agent allocation: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No source tests ran in that build.",
+      "summary": "Ayush recommended konstantin-s-bogom in comment 7254675323. Native requests already include konstantin-s-bogom and xinzhong on exact e0b8562208, so this reviewer-routing feedback is handled. The source remains open with review required; prior DCO and First Pass 2865 quota evidence remain separate. No source change or duplicate request is needed.",
       "recheckCondition": "Quota reset, new CI/review event, actual head change or merge.",
-      "updatedAt": "2026-11-25T20:13:29.584037+00:00",
+      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Approved source e0b8562208 is published as #17982, OPEN/MERGEABLE with DCO passing and review required. FirstPass 2865 failed before agent allocation: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No source tests ran in that build.",
-        "nextAction": "Root follows the actual current-head CI and maintainer review. Recheck on quota reset or a new CI event; no source repair is indicated by the admission failure. Retain the PR head ref until merged.",
+        "disposition": "Ayush recommended konstantin-s-bogom in comment 7254675323. Native requests already include konstantin-s-bogom and xinzhong on exact e0b8562208, so this reviewer-routing feedback is handled. The source remains open with review required; prior DCO and First Pass 2865 quota evidence remain separate. No source change or duplicate request is needed.",
+        "nextAction": "Await the existing native reviewer requests and substantive source/check/admission events. The reviewer suggestion is already reflected on GitHub; do not send a duplicate request or reply.",
         "recheckCondition": "Quota reset, new CI/review event, actual head change or merge.",
-        "curatedAt": "2026-11-25T20:13:29.584037+00:00",
+        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
         "sourceHead": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
         "providerHead": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
         "observedAt": "2026-11-25T20:11:49.549967+00:00",
@@ -114103,10 +114177,10 @@
           "ref": "qualification/systrap-stub-data-landed-parent-native-20261125",
           "status": "open",
           "mergeable": "MERGEABLE",
-          "checkedAt": "2026-11-25T20:11:49.549967+00:00",
+          "checkedAt": "2026-11-29T19:27:52.819117+00:00",
           "reviewRequests": [
-            "ayushr2",
-            "xinzhong"
+            "xinzhong",
+            "konstantin-s-bogom"
           ],
           "firstPass": {
             "build": 2865,
@@ -114118,7 +114192,8 @@
         },
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17982",
-          "https://buildkite.com/gvisor/first-pass/builds/2865"
+          "https://buildkite.com/gvisor/first-pass/builds/2865",
+          "https://github.com/google/gvisor/pull/17982#issuecomment-7254675323"
         ],
         "attentionDispositions": [
           {
@@ -114140,8 +114215,58 @@
                 }
               ]
             }
+          },
+          {
+            "reason": "author-feedback",
+            "title": "Suggested reviewer already requested",
+            "nextAction": "Await the existing native reviewer requests and substantive source/check/admission events. The reviewer suggestion is already reflected on GitHub; do not send a duplicate request or reply.",
+            "evidence": [
+              "https://github.com/google/gvisor/pull/17982#issuecomment-7254675323"
+            ],
+            "binding": {
+              "reviewDecision": "REVIEW_REQUIRED",
+              "approvedHead": null,
+              "approvedAt": null,
+              "headCommittedAt": "2026-11-25T19:05:02Z",
+              "headIntroducedAt": null,
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 0,
+                "total": 0,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsGmPew",
+                    "url": "https://github.com/google/gvisor/pull/17982#issuecomment-7254675323",
+                    "body": "Probably @konstantin-s-bogom is the right reviewer here.",
+                    "createdAt": "2026-11-29T10:47:54Z",
+                    "updatedAt": "2026-11-29T10:47:54Z",
+                    "author": {
+                      "login": "ayushr2",
+                      "__typename": "User"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "e0b856220893da40f3f6cb219463d3fcfb0bff97"
+            }
           }
-        ]
+        ],
+        "stage": "Suggested reviewer already requested; maintainer review pending.",
+        "feedbackInspection": {
+          "head": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
+          "comment": "https://github.com/google/gvisor/pull/17982#issuecomment-7254675323",
+          "requested": [
+            "xinzhong",
+            "konstantin-s-bogom"
+          ],
+          "outcome": "Suggestion already fulfilled; no outreach needed.",
+          "inspectedAt": "2026-11-29T19:31:11.640185+00:00"
+        }
       }
     },
     {
@@ -158085,15 +158210,15 @@
           "url": "https://github.com/tamird/gvisor/commit/de4adac93"
         }
       ],
-      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
+      "summary": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open.",
       "nextStep": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
-      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
+      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim.",
+        "disposition": "Approved smaller quota proposal is published as #18051 at f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3, including the requested scoped error calls and checked field/helper guards. DCO and scoped fork validation passed. First Pass 3089 refused pipeline upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. All applicable upstream GitHub Actions passed; maintainer review remains pending; no deployment or realized-refund claim. In the subsequent observed First Pass window 3090–3124, 23 builds fanned out and 12 were gate-only; none was quota-refused at upload, versus 9 of the preceding 40-build sample. This is an admission observation, not an attributable refund effect; #18051 remains open.",
         "nextAction": "Follow #18051 native review and source-bound checks; recheck First Pass on actual admission change, without unchanged quota retries.",
         "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
-        "curatedAt": "2026-11-28T18:30:28.797644+00:00",
+        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
         "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
         "stage": "Published #18051; native review/CI lifecycle.",
         "qualification": {
@@ -158155,6 +158280,27 @@
           "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
           "observedAt": "2026-11-28T18:28:33.338383+00:00",
           "result": "All applicable GitHub Actions passed; First Pass3089 quota refusal and review requirement remain separate."
+        },
+        "subsequentAdmissionWindow": {
+          "pipeline": "gvisor/first-pass",
+          "builds": [
+            3090,
+            3124
+          ],
+          "fannedOut": 23,
+          "gateOnly": 12,
+          "quotaRefusedAtUpload": 0,
+          "precedingSample": {
+            "builds": 40,
+            "quotaRefusedAtUpload": 9
+          },
+          "reportedBy": "root; existing canonical First Pass audit",
+          "observedAt": "2026-11-29T19:31:11.640185+00:00",
+          "attribution": "No attributable refund effect; #18051 is still open.",
+          "evidence": [
+            "https://buildkite.com/gvisor/first-pass/builds/3090",
+            "https://buildkite.com/gvisor/first-pass/builds/3124"
+          ]
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -158200,5 +158346,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T19:10:15.419317+00:00"
+  "updatedAt": "2026-11-29T19:31:11.640185+00:00"
 }
