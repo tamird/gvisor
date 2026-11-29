@@ -3504,6 +3504,12 @@ test('history URLs round-trip in every view and old resolved links retain their 
     vm.runInContext('applyView(readViewURL())', context);
     assert.equal(controls.get('show-resolved').checked, false);
   }
+  context.location = new URL('https://example.test/?view=reviews&reviewer=zkoopmans&excludeApprovedBy=carzh');
+  vm.runInContext('applyView(readViewURL())', context);
+  assert.equal(vm.runInContext('currentViewURL()', context), '/?view=reviews&reviewer=zkoopmans&excludeApprovedBy=carzh');
+  assert.equal(vm.runInContext('approvalFilter', context), 'carzh');
+  vm.runInContext('resetFilters(false)', context);
+  assert.equal(vm.runInContext('currentViewURL()', context), '/?view=reviews');
   context.location = new URL('https://example.test/?view=table&resolved=1');
   vm.runInContext('applyView(readViewURL())', context);
   assert.equal(vm.runInContext('currentViewURL()', context), '/?view=table&history=1');

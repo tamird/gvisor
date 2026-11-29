@@ -6,7 +6,7 @@ const CACHE_KEY = "gvisor-work-map-attributes-v1";
 const UI_KEY = "gvisor-work-map-view-v1";
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const VIEWS = ["dag", "table", "reviews", "investigations"];
-let reviewerFilter = "";
+let reviewerFilter = "", approvalFilter = "";
 const SORT_KEYS = ["number", "title", "impact", "direct", "age", "review", "checks", "group"];
 const STATE_LABELS = { "author-feedback": "Agent: review follow-up", "contributor-review": "Contributor input", "maintainer-review": "Maintainer review", "proposed-update": "Prepared proposals", "changes-requested": "Changes requested",
   "awaiting-import": "Awaiting public export", importing: "Import PR open", "waiting-merge": "Waiting for merge", failing: "Failing checks",
@@ -1411,7 +1411,7 @@ function stateAge(node) {
   const records = Object.entries(states(node)).filter(([state, record]) => record.basis !== "unknown" && (!stateFilters.size || stateFilters.has(state)));
   return records.length ? Math.max(...records.map(([, record]) => Date.parse(record.observedAt || model.checkedAt) - Date.parse(record.since))) : -1;
 }
-const URL_FIELDS = ["view", "state", "reason", "group-by", "sort", "order", "q", "group", "history", "resolved", "focus", "investigation-status", "reviewer"];
+const URL_FIELDS = ["view", "state", "reason", "group-by", "sort", "order", "q", "group", "history", "resolved", "focus", "investigation-status", "reviewer", "excludeApprovedBy"];
 function selectedFromURL() {
   try { return decodeURIComponent(location.hash.slice(1)) || null; } catch { return null; }
 }
@@ -1420,6 +1420,7 @@ function currentViewURL(selection = selected) {
   url.searchParams.set("view", view);
   if ($("show-resolved").checked) url.searchParams.set("history", "1");
   if (view === "reviews" && reviewerFilter) url.searchParams.set("reviewer", reviewerFilter);
+  if (view === "reviews" && approvalFilter) url.searchParams.set("excludeApprovedBy", approvalFilter);
   if (view === "investigations") {
     if ($("investigation-search").value) url.searchParams.set("q", $("investigation-search").value);
     if ($("investigation-filter").value) url.searchParams.set("investigation-status", $("investigation-filter").value);
@@ -1447,6 +1448,7 @@ function readViewURL() {
     reasonFilters: params.getAll("reason"), sortKey: params.get("sort") || "impact", sortDirection: params.get("order") === "asc" ? 1 : -1,
     stateFilters: params.getAll("state"), search: params.get("q") || "", group: params.get("group") || "",
     investigationStatus: params.get("investigation-status") || "", reviewer: params.get("reviewer") || "",
+    excludeApprovedBy: params.get("excludeApprovedBy") || "",
     history: params.get("history") === "1" || params.get("resolved") === "1" ||
       !params.has("history") && params.get("view") === "investigations" && params.get("investigation-status") === "concluded", selected: selectedFromURL(), focus: params.get("focus") || null };
 }
@@ -1454,6 +1456,7 @@ function applyView(saved) {
   view = saved.view === "handoff" ? "table" : VIEWS.includes(saved.view) ? saved.view : "dag";
   tableGrouping = saved.view === "handoff" || saved.tableGrouping === true;
   reviewerFilter = typeof saved.reviewer === "string" ? saved.reviewer : "";
+  approvalFilter = typeof saved.excludeApprovedBy === "string" ? saved.excludeApprovedBy.toLowerCase() : "";
   // Older links and saved views used one filter for all contributor decisions.
   const reasons = (Array.isArray(saved.reasonFilters) ? saved.reasonFilters : []).flatMap(id => id === "author-proposal" ? DECISION_REASONS.map(reason => reason.id) : [id]);
   reasonFilters = new Set(reasons.filter(id => QUEUE_FILTERS.includes(id) || ATTENTION_REASONS.some(reason => reason.id === id)));
@@ -1487,7 +1490,7 @@ function syncViewURL(navigation) {
 }
 function saveView() {
   if (initializing) return;
-  try { localStorage.setItem(UI_KEY, JSON.stringify({ url: currentViewURL(), view, reviewer: reviewerFilter, tableGrouping, reasonFilters: [...reasonFilters], stateFilters: [...stateFilters], selected, focus, camera, sortKey, sortDirection,
+  try { localStorage.setItem(UI_KEY, JSON.stringify({ url: currentViewURL(), view, reviewer: reviewerFilter, excludeApprovedBy: approvalFilter, tableGrouping, reasonFilters: [...reasonFilters], stateFilters: [...stateFilters], selected, focus, camera, sortKey, sortDirection,
     search: view === "investigations" ? $("investigation-search").value : $("search").value,
     workSearch: $("search").value, investigationSearch: $("investigation-search").value, investigationStatus: $("investigation-filter").value,
     group: $("group-filter").value, history: $("show-resolved").checked })); } catch { /* Storage is optional. */ }
@@ -1656,7 +1659,15 @@ function drawReviewPlans() {
   for (const [login, count] of [...counts].sort(([a], [b]) => a.localeCompare(b))) chooser.add(new Option(`@${login} · ${count} matches before filters`, login));
   if (!counts.has(reviewerFilter)) reviewerFilter = "";
   chooser.value = reviewerFilter;
-  const matching = reviewerFilter ? plans.filter(plan => plan.candidates.some(person => person.login === reviewerFilter)) : plans;
+  const approvers = new Set([...(liveSnapshot?.reviewerActivity?.logins || []), ...counts.keys(),
+    ...plans.flatMap(plan => planningApprovers(plan.node.github))].map(login => login.toLowerCase()));
+  const approvalChooser = $("review-approval-filter");
+  approvalChooser.replaceChildren(new Option("No exclusion", ""));
+  for (const login of [...approvers].sort()) approvalChooser.add(new Option(`@${login}`, login));
+  if (!approvers.has(approvalFilter)) approvalFilter = "";
+  approvalChooser.value = approvalFilter;
+  const unapproved = approvalFilter ? plans.filter(plan => !planningApprovers(plan.node.github).includes(approvalFilter)) : plans;
+  const matching = reviewerFilter ? unapproved.filter(plan => plan.candidates.some(person => person.login === reviewerFilter)) : unapproved;
   const shown = reviewerFilter ? matching.filter(plan => ($("review-include-requested").checked
     || !plan.candidates.find(person => person.login === reviewerFilter).requested)
     && !activeReviewHold(plan.node, plan.node.github)) : matching;
@@ -1689,7 +1700,8 @@ function drawReviewPlans() {
     if (activeReviewHold(node, node.github)) people.append(element("p", "notice", "Review outreach is explicitly held."));
     tr.append(name, value, effort, people); body.append(tr);
   }
-  $("review-plan-count").textContent = reviewerFilter ? `${shown.length} visible of ${matching.length} matches · @${reviewerFilter}` : `${shown.length} maintainer-attention PRs`;
+  $("review-plan-count").textContent = (reviewerFilter ? `${shown.length} visible of ${matching.length} matches · @${reviewerFilter}` : `${shown.length} maintainer-attention PRs`)
+    + (approvalFilter ? ` · excluding approvals by @${approvalFilter}` : "");
   return shown.map(plan => plan.node);
 }
 
@@ -3194,7 +3206,7 @@ function resetFilters(redraw = true) {
     $("investigation-search").value = ""; $("investigation-filter").value = ""; selected = null;
     if (redraw) render(false, "push"); return;
   }
-  $("search").value = ""; $("group-filter").value = ""; $("show-resolved").checked = false; focus = null; reviewerFilter = ""; stateFilters.clear(); reasonFilters.clear();
+  $("search").value = ""; $("group-filter").value = ""; $("show-resolved").checked = false; focus = null; reviewerFilter = ""; approvalFilter = ""; stateFilters.clear(); reasonFilters.clear();
   if (redraw) render(true, "push");
 }
 function initialize() {
@@ -3245,6 +3257,7 @@ function initialize() {
   });
   $("review-include-requested").addEventListener("change", () => render());
   $("reviewer-filter").addEventListener("change", () => { reviewerFilter = $("reviewer-filter").value; render(false, "push"); });
+  $("review-approval-filter").addEventListener("change", () => { approvalFilter = $("review-approval-filter").value; render(false, "push"); });
   $("chain-filter").addEventListener("change", () => { focus = $("chain-filter").value || null; selected = null; render(true, "push"); });
   for (const next of VIEWS) $(`${next}-view`).addEventListener("click", () => setView(next));
   for (const id of ["reset-filters", "toolbar-reset"]) $(id).addEventListener("click", () => resetFilters());
