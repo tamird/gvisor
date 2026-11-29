@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-28T20:05:53.211857+00:00",
+    "updatedAt": "2026-11-29T10:04:25.553682+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -92635,8 +92635,8 @@
       "url": "https://github.com/google/gvisor/pull/17221",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-11T00:17:51+00:00",
-      "summary": "Supplying -checkpoint-dir currently makes the reader query Docker before it opens the saved files. The fork checks Docker only for live capture. The existing round-trip test and EncodeStatefile ran on the same saved kernel without a Docker client or daemon.",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "summary": "EtiennePerot approved cba5d1b3 and separately requested a rebase and DCO in comment 7247946099. The current source remains bound to open, mergeable import #17435 at 19df45fada0a. This requires owner/import coordination before rewriting the export; approval alone does not resolve the requested maintenance. The owner is preparing an equivalent rebase while preserving the original import ref; no new published source is claimed.",
       "evidence": [
         {
           "label": "Native checkpoint capture, three round trips, EncodeStatefile and live Docker control",
@@ -92667,16 +92667,17 @@
         }
       ],
       "followup": {
-        "owner": "root",
+        "owner": "root / approved_rebase_queue",
         "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
         "observedAt": "2026-11-11T00:17:51+00:00",
-        "disposition": "Open Copybara #17435 identifies the approved source cba5d1b3f in its integration footer.",
-        "nextAction": "Follow checks and landing of #17435. DCO import coordination: Root coordinates #17435 at 19df45fada0a. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch. DCO audit: this exact unsigned head has no DCO run/suite and remains bound to a live exact-source import; preserve it until importing-owner coordination before any same-tree sign-off rewrite.",
+        "disposition": "EtiennePerot approved cba5d1b3 and separately requested a rebase and DCO in comment 7247946099. The current source remains bound to open, mergeable import #17435 at 19df45fada0a. This requires owner/import coordination before rewriting the export; approval alone does not resolve the requested maintenance. The owner is preparing an equivalent rebase while preserving the original import ref; no new published source is claimed.",
+        "nextAction": "Existing source owner completes and qualifies the equivalent rebase/DCO work under import coordination, preserving the original import ref. This tracker task performs no source rewrite or outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17221",
           "https://github.com/tamird/gvisor/commit/cba5d1b3f",
           "https://github.com/google/gvisor/pull/17435",
-          "https://github.com/gvisor/gvisor/pull/17435"
+          "https://github.com/gvisor/gvisor/pull/17435",
+          "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099"
         ],
         "recheckCondition": "New substantive feedback or source/import status change. DCO coordination recheck: The listed exact import merges/closes, changes its footer source revision, or its importing maintainer explicitly confirms the source metadata rewrite can proceed. Recheck live source/fork heads immediately before any write.",
         "currentDCOAudit": {
@@ -92702,7 +92703,107 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "attentionDispositions": [
+          {
+            "reason": "author-feedback",
+            "title": "Rebase and DCO requested on an approved source",
+            "nextAction": "Existing source owner completes and qualifies the equivalent rebase/DCO work under import coordination, preserving the original import ref. This tracker task performs no source rewrite or outreach.",
+            "evidence": [
+              "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099"
+            ],
+            "binding": {
+              "reviewDecision": "APPROVED",
+              "approvedHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+              "approvedAt": "2026-11-29T00:11:22Z",
+              "headCommittedAt": "2026-11-08T11:16:35Z",
+              "headIntroducedAt": null,
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 0,
+                "total": 0,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABsALhcw",
+                    "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099",
+                    "body": "Needs rebase + DCO",
+                    "createdAt": "2026-11-29T00:12:06Z",
+                    "updatedAt": "2026-11-29T00:12:06Z",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABWseqxQ",
+                    "url": "https://github.com/google/gvisor/pull/17221#pullrequestreview-5818002117",
+                    "body": "[🤖] Review agent has no findings.\n\n---\n<sub>Posted by an AI review agent on behalf of @rexren-gif. Please address valid findings before human review, or close them with a reason.</sub>\n\n<!-- gvisor-pr-review v1 sha=cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e round=1 fp= -->",
+                    "state": "COMMENTED",
+                    "submittedAt": "2026-11-08T13:07:29Z",
+                    "updatedAt": "2026-11-08T13:07:29Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "rexren-gif",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABXL6b3A",
+                    "url": "https://github.com/google/gvisor/pull/17221#pullrequestreview-5850962908",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-10T23:13:32Z",
+                    "updatedAt": "2026-11-10T23:13:32Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "rexren-gif",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABa6DK3g",
+                    "url": "https://github.com/google/gvisor/pull/17221#pullrequestreview-6100667102",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-29T00:11:22Z",
+                    "updatedAt": "2026-11-29T00:11:22Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "EtiennePerot",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e"
+            }
+          }
+        ],
+        "feedbackAssignment": {
+          "owner": "root / approved_rebase_queue",
+          "sourceHead": "cba5d1b3f0a94c5ac55c10fc8f29af4fd8d6978e",
+          "url": "https://github.com/google/gvisor/pull/17221#issuecomment-7247946099",
+          "assignedAt": "2026-11-29T10:04:25.553682+00:00",
+          "status": "Owner working on equivalent rebase; original import ref preserved."
+        },
+        "stage": "Equivalent rebase in progress; original import ref preserved."
       },
       "dcoCoordination": {
         "owner": "root",
@@ -101781,9 +101882,9 @@
       "title": "Wait for the idle UDP flow to release its netgofer slot",
       "url": "https://github.com/google/gvisor/pull/17416",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-11-18T20:11:46.639485+00:00",
-      "summary": "Equivalent bootstrap rebase 24841003c42c262436c161885db756eef1496a40 is delivered with strict range-diff equality and both-architecture owning tests/Nogo/source qualification. FirstPass2320 and all current native GHA/DCO passed; public source is open/mergeable, REVIEW_REQUIRED with manninglucas pending. New-head main Pipeline and import are not established. Earlier Nogo/unit failures retain historical source-bound scope and are not applied to this passing head.",
+      "status": "merged",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "summary": "Merged on 2026-11-29T00:17:34Z as e22d6601f0c52f6c53fef0b1525c9b3c8e99d135, from source 24841003c42c262436c161885db756eef1496a40. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
       "evidence": [
         {
           "label": "All 22 ARM64 cases, eight slower releases and three failing controls",
@@ -101824,6 +101925,10 @@
         {
           "label": "Original ARM64 results for the revised test and its three controls",
           "url": "https://github.com/tamird/gvisor/actions/runs/42904315957/artifacts/13803319428"
+        },
+        {
+          "label": "Merged source",
+          "url": "https://github.com/gvisor/gvisor/commit/e22d6601f0c52f6c53fef0b1525c9b3c8e99d135"
         }
       ],
       "settledReviews": [
@@ -101873,8 +101978,8 @@
         "owner": "approved_rebase_queue / root",
         "sourceHead": "24841003c42c262436c161885db756eef1496a40",
         "observedAt": "2026-11-18T20:06:11.890448+00:00",
-        "disposition": "Equivalent bootstrap rebase 24841003c42c262436c161885db756eef1496a40 is delivered with strict range-diff equality and both-architecture owning tests/Nogo/source qualification. FirstPass2320 and all current native GHA/DCO passed; public source is open/mergeable, REVIEW_REQUIRED with manninglucas pending. New-head main Pipeline and import are not established. Earlier Nogo/unit failures retain historical source-bound scope and are not applied to this passing head.",
-        "nextAction": "Follow existing maintainer review and actual new-head main/import lifecycle. Preserve pending manninglucas and historical evidence; no repeated reviewer request, manual CI retry or additional source edit.",
+        "disposition": "Merged on 2026-11-29T00:17:34Z as e22d6601f0c52f6c53fef0b1525c9b3c8e99d135, from source 24841003c42c262436c161885db756eef1496a40. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+        "nextAction": "No remaining source or review action for this merged PR. Recheck only an attributable regression or concrete follow-up; branch cleanup remains separate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17416",
           "https://github.com/tamird/gvisor/commit/79d4294d4",
@@ -101892,7 +101997,7 @@
           "https://github.com/tamird/gvisor/blob/9667c31dac0426442b7ae872d8449ebb518df1b4/registry.json"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New maintainer feedback, actual main/import result or changed current head/check state.",
+        "recheckCondition": "Attributable regression or concrete follow-up.",
         "latestReviewObservation": {
           "checkedAt": "2026-11-18T19:22:58.577211+00:00",
           "head": "60a7129eb22bacfcddb598d35f78f1d022047473",
@@ -101917,7 +102022,7 @@
             }
           ]
         },
-        "curatedAt": "2026-11-18T20:11:46.639485+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "latestCI": {
           "build": 1749,
           "head": "60a7129eb22bacfcddb598d35f78f1d022047473",
@@ -101936,7 +102041,10 @@
             "syscall AMD64 shard18"
           ],
           "owner": "root"
-        }
+        },
+        "stage": "Merged",
+        "mergeCommit": "e22d6601f0c52f6c53fef0b1525c9b3c8e99d135",
+        "mergedAt": "2026-11-29T00:17:34Z"
       },
       "number": 17416,
       "dcoAmendment": {
@@ -101960,7 +102068,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "recheckCondition": "Attributable regression or concrete follow-up."
     },
     {
       "id": "branch:sysmsg-memcpy-contract",
@@ -110941,11 +111050,11 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized.",
+      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized.",
+        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
         "nextAction": "Root assesses the scoped measurement evidence and cold-local toolchain prerequisite before any new RBE proposal. Preserve the withdrawn issue edit and separate #18050 review/admission lifecycle; no additional runs or outreach are implied.",
         "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
         "evidence": [
@@ -110977,7 +111086,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-28T20:05:53.211857+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -111365,9 +111474,46 @@
             "Cold RBE completes with genuine compile misses and overlapping worker metadata spans; cold local fails and cannot be compared as successful equivalent work."
           ],
           "observedAt": "2026-11-28T20:05:53.211857+00:00"
+        },
+        "syscallSubgroupComparison": {
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/rbe-cache-research/syscall-hotspot-pair-terminal-receipt.json",
+          "receiptSha256": "01c38dfc2e5bb4d7801bf53e5c07c0052a7191d82ee63d4229e3b331bdb8cd2c",
+          "run": 46186335879,
+          "nativeSource": "7a2c71f23018436fa630ef906701485369f1f0f9",
+          "ciSource": "acbd0d8eeaef6b005730f8d39d9400ceece97314",
+          "targets": [
+            "//test/syscalls:semaphore_test_runsc_systrap_directfs",
+            "//test/syscalls:packet_socket_dgram_test_runsc_systrap_directfs",
+            "//test/syscalls:socket_unix_pair_test_runsc_systrap_shared"
+          ],
+          "productsMatched": 12,
+          "testRunnerActionsPerArm": 13,
+          "xmlPerArm": {
+            "cases": 53,
+            "passed": 47,
+            "skipped": 6,
+            "failed": 0
+          },
+          "localSeconds": 69.516866024,
+          "rbeSeconds": 67.891821477,
+          "order": [
+            "local",
+            "rbe"
+          ],
+          "cacheOrRetries": "None; actual local/remote TestRunner actions, first attempts.",
+          "fullShard": "1462-target shard unsupported on tested RBE profile: /dev/kvm absent, including original 281.3s mmap KVM hotspot.",
+          "limits": [
+            "One fixed-order visit per arm; descriptive observation, no stable speedup estimate.",
+            "Full shard blocked by absent /dev/kvm on tested RBE profile, including original 281.3s mmap_eternal KVM hotspot.",
+            "Three real systrap target configurations only; identical default-mode qualified products, not original Buildkite stamped binary identity.",
+            "Local 4-CPU UID1001 kernel7.0 vs each remote action3-CPU UID0 kernel7.2; hardware/kernel/privilege differ.",
+            "60-second packet WrongType case dominates both arms; XML time60015ms local/60011ms remote.",
+            "No source, upstream or checkout mutation; sole completion watcher terminated."
+          ],
+          "observedAt": "2026-11-29T10:04:25.553682+00:00"
         }
       },
-      "updatedAt": "2026-11-28T20:05:53.211857+00:00",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
       "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
       "reviewWatch": {
         "inspected": [
@@ -111608,6 +111754,10 @@
         {
           "label": "Cold local toolchain admission failure",
           "url": "https://github.com/tamird/gvisor/actions/runs/46175344500"
+        },
+        {
+          "label": "Supported systrap subgroup comparison",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46186335879"
         }
       ],
       "additionalReviews": []
@@ -111983,22 +112133,23 @@
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
       "status": "open",
-      "updatedAt": "2026-11-28T20:05:53.211857+00:00",
-      "summary": "EtiennePerot approved the current b64c59c1b head and confirmed in comment 7244886427 that the PR remains valid regardless of the unattended-upgrades change. The existing relkochta review request remains present; no author reply, duplicate review request or source change is needed for this feedback. Existing First Pass admission and import obligations remain separate.",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "summary": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "b64c59c1b06d72919b250766609b328d87a05076",
         "mergeable": "MERGEABLE",
-        "disposition": "EtiennePerot approved the current b64c59c1b head and confirmed in comment 7244886427 that the PR remains valid regardless of the unattended-upgrades change. The existing relkochta review request remains present; no author reply, duplicate review request or source change is needed for this feedback. Existing First Pass admission and import obligations remain separate.",
-        "nextAction": "Follow the existing native review request and source/check/import lifecycle. The maintainer feedback is inspected and needs no duplicate reply or request; no merge or retry is authorized.",
-        "recheckCondition": "Substantive native review, source/check/admission or import event.",
+        "disposition": "EtiennePerot and relkochta approved the exact b64c59c1b source. Relkochta’s review 6100158454 supersedes the earlier requested-review wait. Etienne’s clarification confirms continued relevance; no author reply or duplicate request is needed. First Pass admission and import remain separate.",
+        "nextAction": "Follow source-bound checks and the native import/landing lifecycle. Both recorded maintainer approvals are present; do not repeat reviewer requests or infer merge authority.",
+        "recheckCondition": "Substantive source/check/admission, import or landing event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17854",
           "https://buildkite.com/gvisor/first-pass/builds/2285#01a1fdf7-c201-49b6-beb5-06067deda5b0",
           "https://github.com/google/gvisor/pull/17854#issuecomment-7105927794",
           "https://github.com/google/gvisor/pull/17854#issuecomment-7243555728",
           "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
-          "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791"
+          "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791",
+          "https://github.com/google/gvisor/pull/17854#pullrequestreview-6100158454"
         ],
         "attentionDispositions": [
           {
@@ -112025,7 +112176,7 @@
           {
             "reason": "author-feedback",
             "title": "Maintainer approved and confirmed continued relevance",
-            "nextAction": "Follow the existing native review request and source/check/import lifecycle. The maintainer feedback is inspected and needs no duplicate reply or request; no merge or retry is authorized.",
+            "nextAction": "Follow source-bound checks and the native import/landing lifecycle. Both recorded maintainer approvals are present; do not repeat reviewer requests or infer merge authority.",
             "evidence": [
               "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
               "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791"
@@ -112033,7 +112184,7 @@
             "binding": {
               "reviewDecision": "APPROVED",
               "approvedHead": "b64c59c1b06d72919b250766609b328d87a05076",
-              "approvedAt": "2026-11-28T19:53:45Z",
+              "approvedAt": "2026-11-28T21:28:42Z",
               "headCommittedAt": "2026-11-21T10:28:49Z",
               "headIntroducedAt": null,
               "headHistoryComplete": true,
@@ -112097,6 +112248,23 @@
                     "commit": {
                       "oid": "b64c59c1b06d72919b250766609b328d87a05076"
                     }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABa5kH9g",
+                    "url": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6100158454",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-11-28T21:28:42Z",
+                    "updatedAt": "2026-11-28T21:28:42Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "b64c59c1b06d72919b250766609b328d87a05076"
+                    }
                   }
                 ]
               },
@@ -112104,19 +112272,21 @@
             }
           }
         ],
-        "curatedAt": "2026-11-28T20:05:53.211857+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "observedAt": "2026-11-23T16:07:56.932949+00:00",
         "feedbackInspection": {
           "head": "b64c59c1b06d72919b250766609b328d87a05076",
           "comment": "https://github.com/gvisor/gvisor/pull/17854#issuecomment-7244886427",
           "review": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6099840791",
           "reviewState": "APPROVED",
-          "existingRequestedReviewer": "relkochta",
-          "inspectedAt": "2026-11-28T20:05:53.211857+00:00",
-          "outcome": "No author action required; retain native approval and existing request."
+          "existingRequestedReviewer": null,
+          "inspectedAt": "2026-11-29T10:04:25.553682+00:00",
+          "outcome": "Both exact-head maintainer approvals recorded; no requested-review wait remains.",
+          "reviewerRequestDisposition": "Relkochta approved the exact current head in review6100158454; no pending request wait.",
+          "additionalReview": "https://github.com/google/gvisor/pull/17854#pullrequestreview-6100158454"
         }
       },
-      "recheckCondition": "Substantive native review, source/check/admission or import event."
+      "recheckCondition": "Substantive source/check/admission, import or landing event."
     },
     {
       "id": "pr:17855",
@@ -112420,16 +112590,16 @@
       "head": "57691bada17528444d5137569d164234536009fa",
       "title": "Allow HTTPD's maximum client concurrency",
       "url": "https://github.com/google/gvisor/pull/17862",
-      "status": "open",
-      "updatedAt": "2026-11-21T22:39:02.228805+00:00",
-      "summary": "Owner-audited main55624 PASSED on exact57691bada17528444d5137569d164234536009fa, alongside FirstPass2321 and all native GHA/DCO. Final ARM retry4 finished10:28:47 UTC and freshly executed5/5 targets, including integration_runtime_test PASS13.1s; individual Go case names were not logged. The missing-journal attempt recovered automatically as a possible flake, with cause unknown and no HTTPD defect established. The PR remains open/mergeable, REVIEW_REQUIRED, with Milan approved and zkoopmans requested. No auto-merge operation or source change is inferred.",
+      "status": "merged",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "summary": "Merged on 2026-11-29T00:14:37Z as 1e42daf25797352ae91f67c3e5dbd72008f39069, from source 57691bada17528444d5137569d164234536009fa. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "57691bada17528444d5137569d164234536009fa",
         "mergeable": "MERGEABLE",
-        "disposition": "Owner-audited main55624 PASSED on exact57691bada17528444d5137569d164234536009fa, alongside FirstPass2321 and all native GHA/DCO. Final ARM retry4 finished10:28:47 UTC and freshly executed5/5 targets, including integration_runtime_test PASS13.1s; individual Go case names were not logged. The missing-journal attempt recovered automatically as a possible flake, with cause unknown and no HTTPD defect established. The PR remains open/mergeable, REVIEW_REQUIRED, with Milan approved and zkoopmans requested. No auto-merge operation or source change is inferred.",
-        "nextAction": "Follow existing maintainer review and import on the green published head. All execution watches are closed; no CI retry, repeated reviewer request, source amendment or auto-merge action.",
-        "recheckCondition": "Substantive maintainer feedback, import/merge event or a changed current source/check state.",
+        "disposition": "Merged on 2026-11-29T00:14:37Z as 1e42daf25797352ae91f67c3e5dbd72008f39069, from source 57691bada17528444d5137569d164234536009fa. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+        "nextAction": "No remaining source or review action for this merged PR. Recheck only an attributable regression or concrete follow-up; branch cleanup remains separate.",
+        "recheckCondition": "Attributable regression or concrete follow-up.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17862",
           "https://buildkite.com/gvisor/first-pass/builds/2302#01a20034-67c3-44f5-aa12-41cc6c0a9a9e",
@@ -112461,8 +112631,19 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "stage": "Merged",
+        "mergeCommit": "1e42daf25797352ae91f67c3e5dbd72008f39069",
+        "mergedAt": "2026-11-29T00:14:37Z"
+      },
+      "recheckCondition": "Attributable regression or concrete follow-up.",
+      "evidence": [
+        {
+          "label": "Merged source",
+          "url": "https://github.com/gvisor/gvisor/commit/1e42daf25797352ae91f67c3e5dbd72008f39069"
+        }
+      ]
     },
     {
       "id": "pr:17871",
@@ -113556,21 +113737,25 @@
       "group": "tests",
       "ref": "fix/sysbench-summary-output-20261124",
       "head": "24419d916114737a9d50690a7647c11d9fd66fe9",
-      "status": "open",
-      "updatedAt": "2026-11-25T13:17:35.233413+00:00",
+      "status": "merged",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
       "evidence": [
         {
           "label": "Approved published source",
           "url": "https://github.com/tamird/gvisor/commit/24419d916114737a9d50690a7647c11d9fd66fe9"
+        },
+        {
+          "label": "Merged source",
+          "url": "https://github.com/gvisor/gvisor/commit/77ed90355154e608819fdd97eb54451c489c3fd6"
         }
       ],
-      "summary": "Published #17970 retains its exact approved source. Current main 55962 and First Pass 2902 passed; prior admission/attempt failures remain historical. Native GitHub reports APPROVED, while required maintainer-approval/master explicitly reports “Maintainer approvals: 1, needs 2.” The second approval remains outstanding.",
-      "recheckCondition": "Actual additional approval, changed source/check event or landing.",
+      "summary": "Merged on 2026-11-29T00:14:17Z as 77ed90355154e608819fdd97eb54451c489c3fd6, from source 24419d916114737a9d50690a7647c11d9fd66fe9. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+      "recheckCondition": "Attributable regression or concrete follow-up.",
       "followup": {
         "owner": "root",
-        "disposition": "Published #17970 retains its exact approved source. Current main 55962 and First Pass 2902 passed; prior admission/attempt failures remain historical. Native GitHub reports APPROVED, while required maintainer-approval/master explicitly reports “Maintainer approvals: 1, needs 2.” The second approval remains outstanding.",
-        "nextAction": "Root follows the existing second-approval and current-head maintainer lifecycle. No CI repair, quota retry, duplicate reviewer request, source amendment or merge is authorized.",
-        "recheckCondition": "Actual additional approval, changed source/check event or landing.",
+        "disposition": "Merged on 2026-11-29T00:14:17Z as 77ed90355154e608819fdd97eb54451c489c3fd6, from source 24419d916114737a9d50690a7647c11d9fd66fe9. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+        "nextAction": "No remaining source or review action for this merged PR. Recheck only an attributable regression or concrete follow-up; branch cleanup remains separate.",
+        "recheckCondition": "Attributable regression or concrete follow-up.",
         "observedAt": "2026-11-25T13:17:35.233413+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/17970",
@@ -113621,14 +113806,17 @@
             }
           }
         ],
-        "curatedAt": "2026-11-25T23:15:02.675448+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "historicalFirstPassAdmission": {
           "build": 2819,
           "url": "https://buildkite.com/gvisor/first-pass/builds/2819#01a212d2-1af6-4e73-b7fb-763668dba7a2",
           "exit": 80,
           "agentStarted": false,
           "cause": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
-        }
+        },
+        "stage": "Merged",
+        "mergeCommit": "77ed90355154e608819fdd97eb54451c489c3fd6",
+        "mergedAt": "2026-11-29T00:14:17Z"
       }
     },
     {
@@ -113974,7 +114162,7 @@
       "title": "Build only the release archive installed by Kind",
       "url": "https://github.com/google/gvisor/pull/16962",
       "group": "release",
-      "status": "open",
+      "status": "merged",
       "evidence": [
         {
           "label": "Current PR lifecycle",
@@ -113987,17 +114175,21 @@
         {
           "label": "Source-bound pre-command upload failure",
           "url": "https://buildkite.com/gvisor/pipeline/builds/55936"
+        },
+        {
+          "label": "Merged source",
+          "url": "https://github.com/gvisor/gvisor/commit/9714974b933ff211f799232d6d4fc2601ba250b4"
         }
       ],
-      "summary": "Published b2b018bfeb has passing GitHub Actions validation, DCO and exact-head First Pass 2936 with zero failed attempts. The newer full snapshot reports MERGEABLE, superseding the saved 00:12 UNKNOWN without any conflict inference. Native GitHub APPROVED remains distinct from effective review and required “Maintainer approvals: 1, needs 2.” No required main, new Kind cluster or runtime pass is observed.",
-      "recheckCondition": "Actual maintainer/main/source/mergeability event.",
-      "updatedAt": "2026-11-25T21:37:40.347012+00:00",
+      "summary": "Merged on 2026-11-29T00:30:30Z as 9714974b933ff211f799232d6d4fc2601ba250b4, from source b2b018bfebc6ecd5e1f7e4b8dd32ad66d0b6e8b3. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+      "recheckCondition": "Attributable regression or concrete follow-up.",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Published b2b018bfeb has passing GitHub Actions validation, DCO and exact-head First Pass 2936 with zero failed attempts. The newer full snapshot reports MERGEABLE, superseding the saved 00:12 UNKNOWN without any conflict inference. Native GitHub APPROVED remains distinct from effective review and required “Maintainer approvals: 1, needs 2.” No required main, new Kind cluster or runtime pass is observed.",
-        "nextAction": "Root follows actual additional approval, main/check/source or conflict events. The local CI observer is closed; preserve nybidari’s pending request. No recurring polling, unchanged retry, source churn or merge.",
-        "recheckCondition": "Actual maintainer/main/source/mergeability event.",
-        "curatedAt": "2026-11-26T00:22:54.469787+00:00",
+        "disposition": "Merged on 2026-11-29T00:30:30Z as 9714974b933ff211f799232d6d4fc2601ba250b4, from source b2b018bfebc6ecd5e1f7e4b8dd32ad66d0b6e8b3. Existing qualification remains source-scoped history; earlier pending review/import prose is retired. No branch deletion or new source work is authorized.",
+        "nextAction": "No remaining source or review action for this merged PR. Recheck only an attributable regression or concrete follow-up; branch cleanup remains separate.",
+        "recheckCondition": "Attributable regression or concrete follow-up.",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "sourceHead": "b2b018bfebc6ecd5e1f7e4b8dd32ad66d0b6e8b3",
         "providerHead": "b2b018bfebc6ecd5e1f7e4b8dd32ad66d0b6e8b3",
         "mergeable": "MERGEABLE",
@@ -114096,7 +114288,10 @@
           "source": "16962-terminal-ci-receipt.json",
           "supersededByAPISample": "2026-11-26T00:19:47.268281+00:00",
           "latestState": "MERGEABLE"
-        }
+        },
+        "stage": "Merged",
+        "mergeCommit": "9714974b933ff211f799232d6d4fc2601ba250b4",
+        "mergedAt": "2026-11-29T00:30:30Z"
       },
       "settledReviews": [
         {
@@ -115780,16 +115975,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. All applicable upstream GitHub Actions passed, including both architectures, Go generation and cache post-steps; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
-      "updatedAt": "2026-11-28T17:21:43.779392+00:00",
+      "summary": "Relkochta asks about safe cross-PR cache sharing in comment 7246125520. The owner’s assessment confirms that GitHub shares default-branch caches with pull requests, while caches created by a PR are scoped to its merge ref. No source change or broader cache-write access is indicated. The published implementation and caller proofs remain unchanged; no public answer has been posted by this task.",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
       "followup": {
         "owner": "actions_bazel_cache",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Approved GitHub-owned cache repair c70634592 is delivered as #18050 at 977d30f63 with the identical source tree. All applicable upstream GitHub Actions passed, including both architectures, Go generation and cache post-steps; the action-policy blocker is resolved and DCO passed. Reviewer notice 7242512889 is delivered. First Pass 3088 refused upload with exit 80 before builds because author 1535036 reached the rolling 30-day 360,000 compute-minute quota. No pending amendment remains; immutable first-writer cache limits and source-scoped qualification remain.",
-        "nextAction": "Follow existing reviewer requests and genuine source-bound CI/admission changes. The setup-bazel policy repair and amendment are delivered; no duplicate notice, approval ask or unchanged quota retry.",
+        "disposition": "Relkochta asks about safe cross-PR cache sharing in comment 7246125520. The owner’s assessment confirms that GitHub shares default-branch caches with pull requests, while caches created by a PR are scoped to its merge ref. No source change or broader cache-write access is indicated. The published implementation and caller proofs remain unchanged; no public answer has been posted by this task.",
+        "nextAction": "Root retains the existing reviewer question with the completed default-branch/PR-merge-ref scope assessment. No source change or outreach is authorized in this task; do not weaken cache-write isolation.",
         "recheckCondition": "Substantive native review, source/lifecycle or actual quota admission change.",
-        "curatedAt": "2026-11-28T17:21:43.779392+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -115804,7 +115999,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Amendment delivered; current review/CI lifecycle.",
+        "stage": "Cache-sharing assessment completed; public question remains unanswered.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -115833,6 +116028,75 @@
           "exitCode": 80,
           "stage": "pipeline-upload before builds",
           "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+        },
+        "attentionDispositions": [
+          {
+            "reason": "author-feedback",
+            "title": "Assess safe cross-PR cache sharing",
+            "nextAction": "Root retains the existing reviewer question with the completed default-branch/PR-merge-ref scope assessment. No source change or outreach is authorized in this task; do not weaken cache-write isolation.",
+            "evidence": [
+              "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520"
+            ],
+            "binding": {
+              "reviewDecision": "REVIEW_REQUIRED",
+              "approvedHead": null,
+              "approvedAt": null,
+              "headCommittedAt": "2026-11-28T16:44:55Z",
+              "headIntroducedAt": "2026-11-28T16:46:23Z",
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 0,
+                "total": 0,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABr6_5-Q",
+                    "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7242512889",
+                    "body": "Replaced the disallowed setup action with GitHub-owned actions/cache, pinned to a full SHA. The [fork qualification](https://github.com/tamird/gvisor/actions/runs/46165073615) passed native Gazelle and Docker Governance, including saving and restoring the same cache snapshot.\n\nPosted by Codex on behalf of @tamird.\n",
+                    "createdAt": "2026-11-28T16:47:18Z",
+                    "updatedAt": "2026-11-28T16:47:18Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABr-cZ0A",
+                    "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
+                    "body": "Is there a safe way to get this cache shared across pull requests?",
+                    "createdAt": "2026-11-28T21:35:10Z",
+                    "updatedAt": "2026-11-28T21:35:10Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
+            }
+          }
+        ],
+        "feedbackAssignment": {
+          "owner": "actions_bazel_cache",
+          "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+          "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
+          "assignedAt": "2026-11-29T10:04:25.553682+00:00",
+          "status": "Assessment completed; existing public question not yet answered."
+        },
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520"
+        ],
+        "crossPrCacheAssessment": {
+          "result": "Default-branch caches are shared across pull requests; PR-created caches are merge-ref scoped.",
+          "source": "Root-provided owner assessment, November29 morning",
+          "sourceChangeNeeded": false,
+          "publicReplyPosted": false
         }
       },
       "evidence": [
@@ -140935,9 +141199,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-28T15:27:22.411871+00:00",
-      "lastReviewedAt": "2026-11-28T15:27:22.411871+00:00",
-      "summary": "Completed the overdue daily review of 53 changed-work leads and 17 new/edited external feedback rows since November26, including unchanged heads. All754 retained feedback inventories are complete. #18012 is handled; #16660 retains its exact pending thread-resolution decision. #16788 merged, resolving the neighbor-cache admission wait. No new unowned implementation request was found.",
+      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
+      "lastReviewedAt": "2026-11-29T08:11:26.157259+00:00",
+      "summary": "Completed the due daily inspection of 10 changed-work leads and 16 external feedback entries, including unchanged heads, through the 08:11Z snapshot. Routed two open obligations: #17221 rebase/DCO under import coordination and #18050 safe cross-PR cache sharing. Recorded current approvals, retired four merged review waits, and preserved existing holds. No outreach, collection or source work occurred.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -141472,21 +141736,30 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-28T15:17:02.396062+00:00",
-        "curatedAt": "2026-11-28T15:27:22.411871+00:00",
-        "disposition": "Completed the overdue daily review of 53 changed-work leads and 17 new/edited external feedback rows since November26, including unchanged heads. All754 retained feedback inventories are complete. #18012 is handled; #16660 retains its exact pending thread-resolution decision. #16788 merged, resolving the neighbor-cache admission wait. No new unowned implementation request was found.",
+        "observedAt": "2026-11-29T08:11:26.157259+00:00",
+        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "disposition": "Completed the due daily inspection of 10 changed-work leads and 16 external feedback entries, including unchanged heads, through the 08:11Z snapshot. Routed two open obligations: #17221 rebase/DCO under import coordination and #18050 safe cross-PR cache sharing. Recorded current approvals, retired four merged review waits, and preserved existing holds. No outreach, collection or source work occurred.",
         "nextAction": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
-          "completedAt": "2026-11-28T15:27:22.411871+00:00",
-          "sourceObservationAt": "2026-11-28T15:17:02.396062+00:00",
-          "leads": 53,
-          "externalRecentRows": 17,
-          "feedbackInventories": 754,
-          "newUnownedImplementationActions": 0,
-          "receipt": "project-feedback-current-audit.json",
-          "sha256": "27ba171c87c7abdc42121b68f4dc8273a5b59c46a9c495759ad1328fc49f7eed",
-          "limits": "Read retained source-bound reviews/current feedback and targeted investigation lifecycle only. No new collection, outreach, builds or whole-implementation approval. Weekly merged audit remains root-owned; branch cleanup blocked by inconsistent in-progress inventory."
+          "completedAt": "2026-11-29T10:04:25.553682+00:00",
+          "sourceObservationAt": "2026-11-29T08:11:26.157259+00:00",
+          "reviewedSince": "2026-11-28T15:27:22.411871+00:00",
+          "leads": 10,
+          "externalRecentRows": 16,
+          "newOpenObligations": [
+            17221,
+            18050
+          ],
+          "mergedWaitsRetired": [
+            16962,
+            17416,
+            17862,
+            17970
+          ],
+          "receipt": "morning-1129-feedback-inspection.json",
+          "sha256": "a90588b96215680f1befa53f546b7bd0d6463b6df04ada20a16381563f65a0b4",
+          "limits": "All retained feedback inventories were complete. Source observation clock stops at the snapshot; no new collection, outreach, benchmark or source action. Weekly merged audit and branch cleanup remain separate."
         }
       }
     },
@@ -157825,5 +158098,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-28T20:05:53.211857+00:00"
+  "updatedAt": "2026-11-29T10:04:25.553682+00:00"
 }
