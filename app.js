@@ -2601,7 +2601,8 @@ function applyLive(snapshot, nextRegistry = registry) {
     const node = { ...existing, id, type: "pr", number: pr.number, repo: prRepo(pr), title: pr.title, url: pr.url,
       status: pr.status, updatedAt: pr.updatedAt, ref: pr.ref || existing?.ref, group: existing?.group || branch?.group || "new",
       workStates: stateRecords(snapshot, { ...existing, id, type: "pr", github: pr }), github: pr.head ? pr : existing?.github };
-    if (branch && ["open", "draft", "merged"].includes(pr.status) && !pendingDecisions(branch).some(decision => decision.replyBody)) {
+    // Publishing source must not hide independent pending decisions.
+    if (branch && ["open", "draft", "merged"].includes(pr.status) && !pendingDecisions(branch).length) {
       aliases.set(branch.id, id); node.promotedFrom = branch.ref; node.summary ||= branch.summary;
       // A branch's last published revision can also be the starting point of
       // a pending PR amendment. Keep that amendment's full comparison ranges.

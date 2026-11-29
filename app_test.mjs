@@ -960,6 +960,27 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   assert.equal(vm.runInContext('refinementComparison(nodeInput)', context), null);
 });
 
+test('branch issue decisions survive source promotion until settled', () => {
+  for (const status of ['open', 'merged']) {
+    const context = client(), head = 'a'.repeat(40);
+    const decision = { kind: 'issue', status: 'pending', url: 'https://github.com/bazelbuild/bazel/issues/new',
+      title: 'Expose the owning BUILD file', summary: 'File the existing draft', body: 'Please expose this input.' };
+    const branch = { id: 'branch:lint-tools', type: 'branch', repo: 'tamird/gvisor', ref: 'supplier', head,
+      contributorReview: decision };
+    context.registryInput = { ...context.registryInput, nodes: [branch], edges: [], groups: [] };
+    context.snapshotInput.prs = [{ ...attentionNode().github, head, status, ref: 'supplier', headRepo: 'tamird/gvisor' }];
+    context.document = { getElementById: () => ({ scrollTop: 0, scrollLeft: 0, querySelectorAll: () => [], scrollTo() {} }) };
+    const apply = () => vm.runInContext('updateRegistryControls = render = setFreshness = () => {}; applyLive(snapshotInput, registryInput)', context);
+    apply();
+    assert.equal(vm.runInContext('model.nodes.length', context), 2);
+    assert.equal(vm.runInContext('primaryAttention(attentionReasons(model.nodes.find(n => n.type === "branch"), "tamird")).id', context), 'post-reply');
+    branch.settledReviews = [{ ...decision, outcome: 'withdrawn' }];
+    apply();
+    assert.equal(vm.runInContext('model.nodes.length', context), 1);
+    assert.equal(vm.runInContext('model.nodes[0].type', context), 'pr');
+  }
+});
+
 test('promotion uses an exact-head branch refinement when the PR comparison is stale', () => {
   const before = 'a'.repeat(40), after = 'b'.repeat(40), old = 'c'.repeat(40), earlier = 'd'.repeat(40);
   const branchRefinement = { before: { head: before }, after: { head: after } };
