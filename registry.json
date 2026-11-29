@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T19:36:17.039653+00:00",
+    "updatedAt": "2026-11-29T20:24:14.349921+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -66384,9 +66384,9 @@
       "title": "Check the set lock when accessing SysV semaphores",
       "url": "https://github.com/tamird/gvisor/commit/09b196bf630b2a6be83ab28e6c7611f7e766a023",
       "group": "runtime",
-      "status": "Ordinary ARM functional complete; remaining qualification open",
-      "updatedAt": "2026-11-26T04:19:05.042657+00:00",
-      "summary": "Native 09b196bf63 is unchanged. Ordinary ARM functional coverage is complete: eight Go, 30 native Linux and 30 systrap cases passed fresh and remotely. Run 45753550154 executed exactly SemOpNamespace, with no skip or failure, filling the sole earlier capability skip. Source/index/credential cleanup guards passed; five safe log/XML/metadata files and no state/archive were published. Race-resume exit 66 remains unexplained; ARM checkpoint/race, #17127, performance and publication limits remain.",
+      "status": "Observed checkpoint race; remaining qualification open",
+      "updatedAt": "2026-11-29T20:24:14.349921+00:00",
+      "summary": "Frozen source 09b196bf63 now has a retained checkpoint-generation data-race report from AMD64 race save/resume run 46303613086. It failed on its first uncached remote attempt after 63.511s: two guest cases passed and the third started before race exit 66, so the 30-case gate is incomplete. Producer-diagnostic retention is resolved. Semaphore causation is not established; the older discarded-log exit 66 remains unexplained. Existing ordinary AMD/ARM, race Go/ordinary/save passes remain valid; ARM checkpoint/race, #17127, performance and publication gates remain.",
       "evidence": [
         {
           "label": "Two architecture analyzers on all 23 marked cases in fa6b9080f",
@@ -66463,6 +66463,10 @@
         {
           "label": "Named native ARM namespace execution closes the sole skip",
           "url": "https://github.com/tamird/gvisor/actions/runs/45753550154/artifacts/15086731827"
+        },
+        {
+          "label": "Failed race-resume gate with retained checkpoint-generation race",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46303613086/artifacts/15328225532"
         }
       ],
       "settledReviews": [
@@ -66512,8 +66516,8 @@
         "owner": "root",
         "sourceHead": "09b196bf630b2a6be83ab28e6c7611f7e766a023",
         "observedAt": "2026-11-18T21:05:51.124797+00:00",
-        "disposition": "Native 09b196bf63 is unchanged. Ordinary ARM functional coverage is complete: eight Go, 30 native Linux and 30 systrap cases passed fresh and remotely. Run 45753550154 executed exactly SemOpNamespace, with no skip or failure, filling the sole earlier capability skip. Source/index/credential cleanup guards passed; five safe log/XML/metadata files and no state/archive were published. Race-resume exit 66 remains unexplained; ARM checkpoint/race, #17127, performance and publication limits remain.",
-        "nextAction": "Root assesses the separate remaining race save/resume, ARM checkpoint/race, #17127 and performance/source-publication gates. Ordinary ARM is complete; no remaining namespace dispatch or repeated ordinary cases are needed. Do not infer host-wide IPC cleanup, the old failure’s cause or full qualification.",
+        "disposition": "Frozen source 09b196bf63 now has a retained checkpoint-generation data-race report from AMD64 race save/resume run 46303613086. It failed on its first uncached remote attempt after 63.511s: two guest cases passed and the third started before race exit 66, so the 30-case gate is incomplete. Producer-diagnostic retention is resolved. Semaphore causation is not established; the older discarded-log exit 66 remains unexplained. Existing ordinary AMD/ARM, race Go/ordinary/save passes remain valid; ARM checkpoint/race, #17127, performance and publication gates remain.",
+        "nextAction": "Root assesses the observed checkpoint-generation race under the existing source holds. No rerun or protected-source investigation is authorized by this result. Preserve the independent ARM checkpoint/race, #17127, performance and publication gates and all valid prior passes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42954488637/artifacts/13827402659",
           "https://github.com/tamird/gvisor/actions/runs/42958677889/artifacts/13828218556",
@@ -66529,7 +66533,8 @@
           "https://github.com/tamird/gvisor/actions/runs/45751139112/artifacts/15085649162",
           "https://github.com/tamird/gvisor/actions/runs/45752935381",
           "https://github.com/tamird/gvisor/actions/runs/45753550154",
-          "https://github.com/tamird/gvisor/actions/runs/45753550154/artifacts/15086731827"
+          "https://github.com/tamird/gvisor/actions/runs/45753550154/artifacts/15086731827",
+          "https://github.com/tamird/gvisor/actions/runs/46303613086/artifacts/15328225532"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -66538,7 +66543,7 @@
           "observedAt": "2026-11-18T16:46:00.239336+00:00",
           "state": "present; exact remote ref read back",
           "owner": "root",
-          "nextAction": "Owner prepares missing-only ARM execution, race, C++ and performance qualification, reusing valid source/native evidence and unchanged compiler inputs. Keep prerequisite #17127 and explicit publication approval separate.",
+          "nextAction": "Root assesses the observed checkpoint-generation race under the existing source holds. No rerun or protected-source investigation is authorized by this result. Preserve the independent ARM checkpoint/race, #17127, performance and publication gates and all valid prior passes.",
           "recheckCondition": "Remaining-gate plan/result, prerequisite landing, source or contributor decision changes."
         },
         "technicalOwner": "root",
@@ -66956,10 +66961,10 @@
             "Exact source gate44322450121 passed canonical lint, three nogo owners on both architectures and eight native AMD64 cases. The old-checker control rejects the valid owner on both architectures.",
             "Exact consumer44347958039 passed30 ordinary,30 save/restore and30 save/resume cases;30 native Linux cases reused from44337494099. Full opaque runtime identity and cleanup were verified."
           ],
-          "nextAction": "Root moves the missing race-save/resume diagnostic retention and native ARM functional gates into permanent Bazel owners/thin Actions. Preserve actual save30PASS, failed resume exit66 and missing producer logs; no race-cause claim or repeated per-item retry. CI-only authorization is settled; prerequisite17127 and performance/source-publication gates remain separate.",
+          "nextAction": "Root assesses the observed checkpoint-generation race under the existing source holds. No rerun or protected-source investigation is authorized by this result. Preserve the independent ARM checkpoint/race, #17127, performance and publication gates and all valid prior passes.",
           "recheckCondition": "Permanent owner/diagnostic retention result, actual remaining-gate evidence, prerequisite landing or source event.",
           "runtimeOrCheckerTestsRun": true,
-          "actualExecutionLimit": "NormalAMD/source/checker/C++ and scoped AMD race Go/ordinary/save cases retain exact receipts. Race resume failed with unretained producer diagnostics; ARM preflight is availability only; native ARM functional and performance scopes remain open."
+          "actualExecutionLimit": "Current ordinary ARM coverage is complete. Latest AMD race save/resume failed with one retained checkpoint-generation race report, two passing guest cases and an incomplete 30-case gate. Historical run44400554546 retains its save30 pass and unknown resume exit66; no retrospective cause or semaphore attribution is established. Other remaining gates are unchanged."
         },
         "preparedPrerequisite": {
           "number": 17127,
@@ -66972,7 +66977,7 @@
           "deliveryOwner": "root",
           "scope": "Reuse the existing approved real-queue clearing fix as an explicit prerequisite; do not duplicate it in owner-link work. Existing regression retained."
         },
-        "preparationState": "Exact source09b retains normal source/checker/Linux/C++ and90 Sentry case passes. AMD race Go8/ordinary30/save30 passed; resume exit66 causeUNKNOWN. ARM availability preflight passed, native ARMfunctional/performance remain open.",
+        "preparationState": "Frozen 09b retains normal source/checker/Linux/C++ and 90 Sentry case passes, AMD race Go8/ordinary30/save30, and complete ordinary ARM Go8/native30/systrap30 coverage. Latest AMD race save/resume is FAILED with an observed checkpoint-generation race and retained diagnostics; the older exit66 remains unknown. ARM checkpoint/race, prerequisite, performance and publication remain open.",
         "preparedLocalRevision": "09b196bf630b2a6be83ab28e6c7611f7e766a023",
         "qualificationPlan": {
           "owner": "root",
@@ -67004,7 +67009,7 @@
             44316942020
           ]
         },
-        "curatedAt": "2026-11-26T04:19:05.042657+00:00",
+        "curatedAt": "2026-11-29T20:24:14.349921+00:00",
         "preparedSyscallConsumer": {
           "source": "09b196bf630b2a6be83ab28e6c7611f7e766a023",
           "plan": "8adfbf18fadfd0c5a5cd3c64528939c3c90b55ce",
@@ -67097,7 +67102,13 @@
           "run": 45750566922,
           "artifact": 15085466612,
           "runner": "ba5ec30744 unchanged",
-          "scope": "Published run/gofer and empty boot logs;no checkpoint/state/archive;expected invalid-platform config failure only;source/cleanupPASS"
+          "scope": "Published run/gofer and empty boot logs;no checkpoint/state/archive;expected invalid-platform config failure only;source/cleanupPASS",
+          "latestProducerReport": {
+            "run": 46303613086,
+            "artifact": 15328225532,
+            "result": "One genuine race report retained with run/gofer/boot logs; exactly eight safe members, no state/archive.",
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/semaphore-race-resume-retained-evidence.json"
+          }
         },
         "ordinaryARM": {
           "run": 45751139112,
@@ -67138,6 +67149,54 @@
           "failed": 0,
           "strategy": "fresh remote",
           "cleanup": "Source/index/credential guards PASS;five safe files;no state/archive;no host-wide IPC inventory claim"
+        },
+        "raceCheckpointResumeDiagnostic": {
+          "native": "09b196bf630b2a6be83ab28e6c7611f7e766a023",
+          "ci": "48c56653559c6bd264cfb55754d926e17013862e",
+          "run": 46303613086,
+          "artifact": 15328225532,
+          "url": "https://github.com/tamird/gvisor/actions/runs/46303613086/artifacts/15328225532",
+          "state": "FAILED: observed checkpoint-generation race; diagnostic-retention blocker resolved, race gate incomplete.",
+          "target": "//test/syscalls:semaphore_test_runsc_systrap_directfs_save_resume",
+          "TestRunner": {
+            "strategy": "remote",
+            "status": "FAILED",
+            "duration": "63.511s",
+            "attempt": 1,
+            "cached": false
+          },
+          "BazelExit": 3,
+          "guestCases": {
+            "passed": [
+              "SemaphoreTest.SemGet",
+              "SemaphoreTest.SemGetSystemLimits"
+            ],
+            "started": [
+              "SemaphoreTest.SemGet",
+              "SemaphoreTest.SemGetSystemLimits",
+              "SemaphoreTest.SemOpSingleNoBlock"
+            ],
+            "complete30CaseXML": false,
+            "outerXML": "Bazel fallback reports one failed wrapper, not complete guest XML"
+          },
+          "race": {
+            "reports": 1,
+            "read": "state.Sink.SaveUint32 -> kernel.CheckpointGeneration.StateSave (generated serialization)",
+            "previousWrite": "kernel.Kernel.OnCheckpointAttempt kernel_restore.go:141 <- boot.Loader.postResume restore.go:946",
+            "exit": 66,
+            "scope": "Observed exact-source checkpoint/save-resume race; no proof semaphore patch introduced it or same cause as historical run44400554546. No protected-source investigation performed."
+          },
+          "artifactMembers": 8,
+          "stateOrArchivePublished": false,
+          "guards": "Source, index and credential guards passed.",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/semaphore-race-resume-retained-evidence.json",
+          "receiptSha256": "d9d30fc3c70f3b661e849db43c9ea6958b8057434556d04c4223501bf7c46c4d",
+          "historicalFailure": {
+            "run": 44400554546,
+            "scope": "Earlier resume exit66 with discarded producer logs; cause remains unknown. Its save30 pass remains retained."
+          },
+          "remaining": "Root decides responsible checkpoint race follow-through before this gate can pass; no more reruns. ARM checkpoint/race, #17127, performance/publication limits remain.",
+          "observedAt": "2026-11-29T20:24:14.349921+00:00"
         }
       },
       "contributorChangesRequested": {
@@ -158369,5 +158428,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T19:36:17.039653+00:00"
+  "updatedAt": "2026-11-29T20:24:14.349921+00:00"
 }
