@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-30T12:09:44.083024+00:00",
+    "updatedAt": "2026-11-30T12:20:41.975572+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17438,7 +17438,7 @@
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "New exact-head review raises three distinct reference-clock obligations: __vdso_time may read an untouched timespec after a clock_gettime failure; NoSyscall assumes calibrated VDSO acceleration even in reference mode; restore documentation must place the clock-source flag on create for a pre-created destination. These are reviewer findings awaiting assessment, not independent reproduction or approved source changes.",
+      "summary": "The exact e1e2d03562 review is assessed, and fork candidate 948d0e209d addresses the vDSO failure fallback, clock-mode runner/test selection and restore documentation. Public #15647 remains e1e2d03562; no amendment or personal review decision has been requested. Prior unit/NoGo, linked-binary and clock results remain bound to the old source and do not qualify the changed candidate.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
@@ -17469,10 +17469,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "New exact-head review raises three distinct reference-clock obligations: __vdso_time may read an untouched timespec after a clock_gettime failure; NoSyscall assumes calibrated VDSO acceleration even in reference mode; restore documentation must place the clock-source flag on create for a pre-created destination. These are reviewer findings awaiting assessment, not independent reproduction or approved source changes.",
+        "disposition": "The exact e1e2d03562 review is assessed, and fork candidate 948d0e209d addresses the vDSO failure fallback, clock-mode runner/test selection and restore documentation. Public #15647 remains e1e2d03562; no amendment or personal review decision has been requested. Prior unit/NoGo, linked-binary and clock results remain bound to the old source and do not qualify the changed candidate.",
         "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Root/source owner assesses the error path, clock-mode test contract and create-versus-restore documentation against review6106811116. Keep runtime behavior, test selection and documentation obligations separate; preserve current source holds and independent performance/import/CI requirements. No source adoption, qualification or outreach in this task.",
+        "nextAction": "Root owns candidate 948d0e209d: complete dual-ISA build/link, the clock suite in both clock modes, affected source/static checks and required independent review/performance evidence. Keep the public head and independent CI/import/performance blockers intact. This is a source handoff, not a personal review request; no outreach or qualification in this tracker update.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -17501,7 +17501,7 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
-        "curatedAt": "2026-11-30T12:09:44.083024+00:00",
+        "curatedAt": "2026-11-30T12:20:41.975572+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -17511,7 +17511,7 @@
         "candidateQualification": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
-          "status": "Owning unit/NoGo, both binaries and six clock cases per architecture passed; actual source-publication decision remains pending",
+          "status": "Prior published e1e2d03562 qualification only; does not qualify fork review-fix candidate 948d0e209d.",
           "unitRuns": [
             45692327878,
             45692333700
@@ -17556,7 +17556,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "New post-snapshot correctness review requires assessment.",
+        "stage": "Fork review-fix candidate prepared; changed-input validation pending.",
         "postSnapshotFeedback": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "author": "tamird",
@@ -17645,6 +17645,23 @@
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "commentId": "PRR_kwDOB9IlXs8AAAABa_6K7A",
           "url": "https://github.com/google/gvisor/pull/15647#pullrequestreview-6106811116"
+        },
+        "reviewFixCandidate": {
+          "head": "948d0e209d04103c2023b9cb7f30610107ff1546",
+          "baseHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+          "url": "https://github.com/tamird/gvisor/commit/948d0e209d04103c2023b9cb7f30610107ff1546",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-review-fixes-candidate.json",
+          "owner": "root",
+          "upstreamAmended": false,
+          "qualified": false,
+          "personalDecisionRequested": false,
+          "remainingValidation": [
+            "Dual-ISA owning build/link",
+            "Clock suite in calibrated and reference modes",
+            "Affected source/static checks",
+            "Required independent review and performance evidence"
+          ],
+          "priorEvidence": "Existing results remain source-scoped to e1e2d03562 and unchanged inputs only; no changed vDSO/runner/test qualification carried over."
         }
       },
       "dcoAmendment": {
@@ -142340,7 +142357,7 @@
           ]
         }
       ],
-      "nextStep": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+      "nextStep": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -142364,7 +142381,7 @@
       "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition."
       },
       "followup": {
@@ -142372,7 +142389,7 @@
         "observedAt": "2026-11-30T04:09:37.521098+00:00",
         "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "disposition": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
-        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
           "completedAt": "2026-11-30T10:04:50.447289+00:00",
@@ -142567,7 +142584,13 @@
                 }
               ],
               "threadInventoryComplete": true,
-              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task."
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+              "owner": "root",
+              "assessment": "Completed; actual fork review-fix candidate prepared.",
+              "candidate": "https://github.com/tamird/gvisor/commit/948d0e209d04103c2023b9cb7f30610107ff1546",
+              "candidateReceipt": "15647-review-fixes-candidate.json",
+              "nextAction": "Root owns candidate 948d0e209d: complete dual-ISA build/link, the clock suite in both clock modes, affected source/static checks and required independent review/performance evidence. Keep the public head and independent CI/import/performance blockers intact. This is a source handoff, not a personal review request; no outreach or qualification in this tracker update.",
+              "personalDecisionRequested": false
             },
             "16509": {
               "head": "eb64fdf149e71dc2179a2317bdc1c7b0165d7297",
@@ -159121,5 +159144,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-30T12:09:44.083024+00:00"
+  "updatedAt": "2026-11-30T12:20:41.975572+00:00"
 }
