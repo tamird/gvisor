@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-30T12:03:48.741040+00:00",
+    "updatedAt": "2026-11-30T12:09:44.083024+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6997,14 +6997,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Published 40d658b147; MERGEABLE, native review required. Rebase notice posted. Both-architecture scoped netstack/stack/NoGo and linked-product evidence retained.",
+      "summary": "New exact-head review identifies two blocking-detach concerns: FD-backed Attach(nil) can join a dispatch worker while Stack.Wait holds s.mu, and AF_XDP detach can recursively acquire its endpoint lock or join a worker that needs it. Existing open #17929 at 2bc38caf6 and stacked #17931 at abfa80485 are candidate prerequisites. They are not integrated or verified fixes for this proposal.",
       "number": 15189,
       "reviewDecision": "",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
       "followup": {
-        "disposition": "Published 40d658b147; MERGEABLE, native review required. Rebase notice posted. Both-architecture scoped netstack/stack/NoGo and linked-product evidence retained.",
+        "disposition": "New exact-head review identifies two blocking-detach concerns: FD-backed Attach(nil) can join a dispatch worker while Stack.Wait holds s.mu, and AF_XDP detach can recursively acquire its endpoint lock or join a worker that needs it. Existing open #17929 at 2bc38caf6 and stacked #17931 at abfa80485 are candidate prerequisites. They are not integrated or verified fixes for this proposal.",
         "owner": "root",
-        "nextAction": "Root follows source-bound CI and substantive reviewer events; preserve independent performance/import conditions. No duplicate reviewer request.",
+        "nextAction": "Root assesses #17929 and stacked #17931 against the two exact #15189 review findings, rechecking actual integrated code and preserving NIC unregistration and queue cancellation serialization. Reuse the existing candidate work; no duplicate implementation, rebase, synchronization edit, qualification or outreach is authorized here.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7029,13 +7029,16 @@
           "https://github.com/tamird/gvisor/actions/runs/45692951218",
           "https://github.com/tamird/gvisor/actions/runs/45692957318",
           "https://github.com/tamird/gvisor/actions/runs/45692962660",
-          "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521"
+          "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521",
+          "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
+          "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
+          "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060"
         ],
         "sourceHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-26T17:18:35.571048+00:00",
-        "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
-        "curatedAt": "2026-11-26T17:20:00.247741+00:00",
+        "observedAt": "2026-11-30T12:09:44.083024+00:00",
+        "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
+        "curatedAt": "2026-11-30T12:09:44.083024+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -7106,6 +7109,91 @@
           "provenance": "Root inspected each build separately through canonical reader data/jobs structured records; empty logs are not the diagnosis.",
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
+        },
+        "stage": "New post-snapshot correctness review requires assessment.",
+        "postSnapshotFeedback": {
+          "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+          "author": "tamird",
+          "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+          "comments": [],
+          "reviews": [
+            {
+              "id": "PRR_kwDOB9IlXs8AAAABa_8DzA",
+              "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060",
+              "body": "The callback accounting covers normal resolution and overflow. The two inline comments identify link detach paths that need to finish safely now that namespace destruction waits for them.\n\nCodex posting on behalf of Ayush",
+              "state": "COMMENTED",
+              "submittedAt": "2026-11-30T04:19:30Z",
+              "updatedAt": "2026-11-30T04:19:30Z",
+              "author": {
+                "login": "ayushr2"
+              },
+              "commit": {
+                "oid": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe"
+              }
+            }
+          ],
+          "threads": [
+            {
+              "id": "PRRT_kwDOB9IlXs69WbDc",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/tcpip/stack/nic.go",
+              "line": 441,
+              "comments": [
+                {
+                  "id": "PRRC_kwDOB9IlXs8AAAABGjlv_w",
+                  "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
+                  "body": "`Attach(nil)` can itself wait here while `Stack.Wait` holds `s.mu`. With one receive processor per channel, an FD-backed link delivers packets on the dispatch goroutine that `Attach(nil)` joins. An IPv4 packet already past the enabled check can be waiting for `s.mu.RLock()` in `FindNICNameFromID`. Neither side can then finish, and the new synchronous `Destroy` blocks sandbox shutdown.\n\nPlease release `s.mu` before the blocking detach and the subsequent `NetworkLinkEndpoint.Wait()`, while keeping NIC unregistration and queue cancellation serialized. Moving only the explicit `Wait()` would leave the join inside `Attach(nil)`.\n\nCodex posting on behalf of Ayush",
+                  "createdAt": "2026-11-30T04:19:30Z",
+                  "updatedAt": "2026-11-30T04:19:30Z",
+                  "author": {
+                    "login": "ayushr2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "PRRT_kwDOB9IlXs69WbDf",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/sentry/socket/netstack/stack.go",
+              "line": 131,
+              "comments": [
+                {
+                  "id": "PRRC_kwDOB9IlXs8AAAABGjlwAw",
+                  "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
+                  "body": "With an AF_XDP link, this synchronous call can hang even when the NIC is idle. During removal, `xdp.endpoint.Attach(nil)` takes `ep.mu` for writing and calls `IsAttached()`, which takes the same mutex for reading. Previously the cleanup goroutine could get stuck here while namespace destruction returned. Now `Kernel.Release` waits for it.\n\nPlease fix the XDP detach path here or land that fix first. Check attachment under the lock already held, then release the endpoint lock before joining the receive worker, which also reads it during dispatch.\n\nCodex posting on behalf of Ayush",
+                  "createdAt": "2026-11-30T04:19:30Z",
+                  "updatedAt": "2026-11-30T04:19:30Z",
+                  "author": {
+                    "login": "ayushr2"
+                  }
+                }
+              ]
+            }
+          ],
+          "threadInventoryComplete": true,
+          "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+          "candidatePrerequisites": {
+            "a": {
+              "number": 17929,
+              "state": "OPEN",
+              "headRefOid": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+              "url": "https://github.com/gvisor/gvisor/pull/17929"
+            },
+            "b": {
+              "number": 17931,
+              "state": "OPEN",
+              "headRefOid": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+              "url": "https://github.com/gvisor/gvisor/pull/17931"
+            }
+          }
+        },
+        "actionableComment": {
+          "kind": "review",
+          "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+          "commentId": "PRR_kwDOB9IlXs8AAAABa_8DzA",
+          "url": "https://github.com/google/gvisor/pull/15189#pullrequestreview-6106842060"
         }
       },
       "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
@@ -17350,7 +17438,7 @@
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Published e1e2d03562; MERGEABLE, native review required. Rebase notice posted. Source-equivalent trivial refresh delivered. Existing fvoznika and konstantin-s-bogom requests remain. First Pass3031 failed pre-agent upload exit80 from its own structured 30-day author compute quota record; no tests ran.",
+      "summary": "New exact-head review raises three distinct reference-clock obligations: __vdso_time may read an untouched timespec after a clock_gettime failure; NoSyscall assumes calibrated VDSO acceleration even in reference mode; restore documentation must place the clock-source flag on create for a pre-created destination. These are reviewer findings awaiting assessment, not independent reproduction or approved source changes.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
@@ -17381,10 +17469,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Published e1e2d03562; MERGEABLE, native review required. Rebase notice posted. Source-equivalent trivial refresh delivered. Existing fvoznika and konstantin-s-bogom requests remain. First Pass3031 failed pre-agent upload exit80 from its own structured 30-day author compute quota record; no tests ran.",
+        "disposition": "New exact-head review raises three distinct reference-clock obligations: __vdso_time may read an untouched timespec after a clock_gettime failure; NoSyscall assumes calibrated VDSO acceleration even in reference mode; restore documentation must place the clock-source flag on create for a pre-created destination. These are reviewer findings awaiting assessment, not independent reproduction or approved source changes.",
         "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
-        "observedAt": "2026-11-26T17:18:35.571055+00:00",
-        "nextAction": "Root follows source-bound CI and substantive reviewer events; preserve independent performance/import conditions. No duplicate reviewer request.",
+        "observedAt": "2026-11-30T12:09:44.083024+00:00",
+        "nextAction": "Root/source owner assesses the error path, clock-mode test contract and create-versus-restore documentation against review6106811116. Keep runtime behavior, test selection and documentation obligations separate; preserve current source holds and independent performance/import/CI requirements. No source adoption, qualification or outreach in this task.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -17405,11 +17493,15 @@
           "https://github.com/tamird/gvisor/actions/runs/45692342931",
           "https://github.com/tamird/gvisor/actions/runs/45692327878",
           "https://github.com/tamird/gvisor/actions/runs/45692333700",
-          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7198541273"
+          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7198541273",
+          "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917082",
+          "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917087",
+          "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917092",
+          "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
-        "curatedAt": "2026-11-26T17:20:00.247741+00:00",
+        "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
+        "curatedAt": "2026-11-30T12:09:44.083024+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -17463,6 +17555,96 @@
           "provenance": "Root inspected each build separately through canonical reader data/jobs structured records; empty logs are not the diagnosis.",
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
+        },
+        "stage": "New post-snapshot correctness review requires assessment.",
+        "postSnapshotFeedback": {
+          "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+          "author": "tamird",
+          "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+          "comments": [],
+          "reviews": [
+            {
+              "id": "PRR_kwDOB9IlXs8AAAABa_6K7A",
+              "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116",
+              "body": "Codex posting on behalf of Ayush",
+              "state": "COMMENTED",
+              "submittedAt": "2026-11-30T04:14:43Z",
+              "updatedAt": "2026-11-30T04:14:44Z",
+              "author": {
+                "login": "ayushr2"
+              },
+              "commit": {
+                "oid": "e1e2d03562b5215e8815237efb607627fe2c6033"
+              }
+            }
+          ],
+          "threads": [
+            {
+              "id": "PRRT_kwDOB9IlXs69WXx3",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/sentry/time/reference_clock.go",
+              "line": 35,
+              "comments": [
+                {
+                  "id": "PRRC_kwDOB9IlXs8AAAABGjkZ2g",
+                  "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917082",
+                  "body": "With `RealtimeOk` permanently false, amd64 `__vdso_time` always takes the `ClockRealtime(&ts)` fallback. If a guest seccomp filter returns `EPERM` for `clock_gettime`, that call leaves `ts` untouched. `__vdso_time` ignores the error and returns `ts.tv_sec`, also writing it to `*t` when supplied. A calibrated sandbox only encounters this path while calibration is unavailable. Could you handle the failure before reading `ts`? Falling back to the existing `time` syscall would also preserve `time()` for filters that allow it.\n\nCodex posting on behalf of Ayush",
+                  "createdAt": "2026-11-30T04:14:44Z",
+                  "updatedAt": "2026-11-30T04:14:44Z",
+                  "author": {
+                    "login": "ayushr2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "PRRT_kwDOB9IlXs69WXx7",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "test/runner/main.go",
+              "line": 440,
+              "comments": [
+                {
+                  "id": "PRRC_kwDOB9IlXs8AAAABGjkZ3w",
+                  "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917087",
+                  "body": "Could the runner also expose the selected clock source to the guest test? I ran `vdso_clock_gettime_test_runsc_systrap_shared_save` with `--test_arg=--clock-source=reference`. Both ordering cases passed, but `VDSOClockTest.NoSyscall` blocked `clock_gettime` and retried 1,000 times waiting for VDSO acceleration. Reference mode always takes that syscall. Please gate the acceleration assertion on calibrated mode so the full target can run in either configuration.\n\nCodex posting on behalf of Ayush",
+                  "createdAt": "2026-11-30T04:14:44Z",
+                  "updatedAt": "2026-11-30T04:14:44Z",
+                  "author": {
+                    "login": "ayushr2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "PRRT_kwDOB9IlXs69WXyA",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "g3doc/user_guide/platforms.md",
+              "line": 71,
+              "comments": [
+                {
+                  "id": "PRRC_kwDOB9IlXs8AAAABGjkZ5A",
+                  "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917092",
+                  "body": "For a pre-created destination, please specify that `--clock-source=reference` must be set on `runsc create`. The restore RPC uses `l.root.conf` from the running Sentry, so setting the flag only on the later `runsc restore` leaves that sandbox on the source chosen at creation. Passing it to `restore` works when `restore` creates the destination itself.\n\nCodex posting on behalf of Ayush",
+                  "createdAt": "2026-11-30T04:14:44Z",
+                  "updatedAt": "2026-11-30T04:14:44Z",
+                  "author": {
+                    "login": "ayushr2"
+                  }
+                }
+              ]
+            }
+          ],
+          "threadInventoryComplete": true,
+          "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task."
+        },
+        "actionableComment": {
+          "kind": "review",
+          "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+          "commentId": "PRR_kwDOB9IlXs8AAAABa_6K7A",
+          "url": "https://github.com/google/gvisor/pull/15647#pullrequestreview-6106811116"
         }
       },
       "dcoAmendment": {
@@ -141650,7 +141832,7 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-30T10:04:50.447289+00:00",
+      "updatedAt": "2026-11-30T12:09:44.083024+00:00",
       "lastReviewedAt": "2026-11-30T04:09:37.521098+00:00",
       "summary": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
       "findings": [
@@ -142158,7 +142340,7 @@
           ]
         }
       ],
-      "nextStep": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
+      "nextStep": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -142182,7 +142364,7 @@
       "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition."
       },
       "followup": {
@@ -142190,7 +142372,7 @@
         "observedAt": "2026-11-30T04:09:37.521098+00:00",
         "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "disposition": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
-        "nextAction": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 clock error/test/docs findings, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
           "completedAt": "2026-11-30T10:04:50.447289+00:00",
@@ -142215,6 +142397,282 @@
           "limits": "Daily feedback inspection only. No collection, outreach, source work, build or test by this owner; snapshot clock unchanged. New reviewer runtime observations are not independently verified or adopted. Existing holds and distinct source-scoped CI/performance/import gates remain.",
           "receipt": "nov30-daily-feedback-inspection.json",
           "sha256": "17c6367f8ab518cf7c86f7f92a5ea38f5ab7208f8978c1a730c82c4501d2bad8"
+        },
+        "postSnapshotReview": {
+          "inspectedAt": "2026-11-30T12:09:44.083024+00:00",
+          "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
+          "receipt": "post-snapshot-feedback-inspection.json",
+          "searchTotal": 41,
+          "trackedMatches": [
+            15189,
+            15647
+          ],
+          "obligations": {
+            "15189": {
+              "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+              "author": "tamird",
+              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+              "comments": [],
+              "reviews": [
+                {
+                  "id": "PRR_kwDOB9IlXs8AAAABa_8DzA",
+                  "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060",
+                  "body": "The callback accounting covers normal resolution and overflow. The two inline comments identify link detach paths that need to finish safely now that namespace destruction waits for them.\n\nCodex posting on behalf of Ayush",
+                  "state": "COMMENTED",
+                  "submittedAt": "2026-11-30T04:19:30Z",
+                  "updatedAt": "2026-11-30T04:19:30Z",
+                  "author": {
+                    "login": "ayushr2"
+                  },
+                  "commit": {
+                    "oid": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe"
+                  }
+                }
+              ],
+              "threads": [
+                {
+                  "id": "PRRT_kwDOB9IlXs69WbDc",
+                  "isResolved": false,
+                  "isOutdated": false,
+                  "path": "pkg/tcpip/stack/nic.go",
+                  "line": 441,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjlv_w",
+                      "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
+                      "body": "`Attach(nil)` can itself wait here while `Stack.Wait` holds `s.mu`. With one receive processor per channel, an FD-backed link delivers packets on the dispatch goroutine that `Attach(nil)` joins. An IPv4 packet already past the enabled check can be waiting for `s.mu.RLock()` in `FindNICNameFromID`. Neither side can then finish, and the new synchronous `Destroy` blocks sandbox shutdown.\n\nPlease release `s.mu` before the blocking detach and the subsequent `NetworkLinkEndpoint.Wait()`, while keeping NIC unregistration and queue cancellation serialized. Moving only the explicit `Wait()` would leave the join inside `Attach(nil)`.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:19:30Z",
+                      "updatedAt": "2026-11-30T04:19:30Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "PRRT_kwDOB9IlXs69WbDf",
+                  "isResolved": false,
+                  "isOutdated": false,
+                  "path": "pkg/sentry/socket/netstack/stack.go",
+                  "line": 131,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjlwAw",
+                      "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
+                      "body": "With an AF_XDP link, this synchronous call can hang even when the NIC is idle. During removal, `xdp.endpoint.Attach(nil)` takes `ep.mu` for writing and calls `IsAttached()`, which takes the same mutex for reading. Previously the cleanup goroutine could get stuck here while namespace destruction returned. Now `Kernel.Release` waits for it.\n\nPlease fix the XDP detach path here or land that fix first. Check attachment under the lock already held, then release the endpoint lock before joining the receive worker, which also reads it during dispatch.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:19:30Z",
+                      "updatedAt": "2026-11-30T04:19:30Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "threadInventoryComplete": true,
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+              "candidatePrerequisites": {
+                "a": {
+                  "number": 17929,
+                  "state": "OPEN",
+                  "headRefOid": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+                  "url": "https://github.com/gvisor/gvisor/pull/17929"
+                },
+                "b": {
+                  "number": 17931,
+                  "state": "OPEN",
+                  "headRefOid": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+                  "url": "https://github.com/gvisor/gvisor/pull/17931"
+                }
+              }
+            },
+            "15647": {
+              "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+              "author": "tamird",
+              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+              "comments": [],
+              "reviews": [
+                {
+                  "id": "PRR_kwDOB9IlXs8AAAABa_6K7A",
+                  "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116",
+                  "body": "Codex posting on behalf of Ayush",
+                  "state": "COMMENTED",
+                  "submittedAt": "2026-11-30T04:14:43Z",
+                  "updatedAt": "2026-11-30T04:14:44Z",
+                  "author": {
+                    "login": "ayushr2"
+                  },
+                  "commit": {
+                    "oid": "e1e2d03562b5215e8815237efb607627fe2c6033"
+                  }
+                }
+              ],
+              "threads": [
+                {
+                  "id": "PRRT_kwDOB9IlXs69WXx3",
+                  "isResolved": false,
+                  "isOutdated": false,
+                  "path": "pkg/sentry/time/reference_clock.go",
+                  "line": 35,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ2g",
+                      "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917082",
+                      "body": "With `RealtimeOk` permanently false, amd64 `__vdso_time` always takes the `ClockRealtime(&ts)` fallback. If a guest seccomp filter returns `EPERM` for `clock_gettime`, that call leaves `ts` untouched. `__vdso_time` ignores the error and returns `ts.tv_sec`, also writing it to `*t` when supplied. A calibrated sandbox only encounters this path while calibration is unavailable. Could you handle the failure before reading `ts`? Falling back to the existing `time` syscall would also preserve `time()` for filters that allow it.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:14:44Z",
+                      "updatedAt": "2026-11-30T04:14:44Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "PRRT_kwDOB9IlXs69WXx7",
+                  "isResolved": false,
+                  "isOutdated": false,
+                  "path": "test/runner/main.go",
+                  "line": 440,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ3w",
+                      "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917087",
+                      "body": "Could the runner also expose the selected clock source to the guest test? I ran `vdso_clock_gettime_test_runsc_systrap_shared_save` with `--test_arg=--clock-source=reference`. Both ordering cases passed, but `VDSOClockTest.NoSyscall` blocked `clock_gettime` and retried 1,000 times waiting for VDSO acceleration. Reference mode always takes that syscall. Please gate the acceleration assertion on calibrated mode so the full target can run in either configuration.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:14:44Z",
+                      "updatedAt": "2026-11-30T04:14:44Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "PRRT_kwDOB9IlXs69WXyA",
+                  "isResolved": false,
+                  "isOutdated": false,
+                  "path": "g3doc/user_guide/platforms.md",
+                  "line": 71,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ5A",
+                      "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917092",
+                      "body": "For a pre-created destination, please specify that `--clock-source=reference` must be set on `runsc create`. The restore RPC uses `l.root.conf` from the running Sentry, so setting the flag only on the later `runsc restore` leaves that sandbox on the source chosen at creation. Passing it to `restore` works when `restore` creates the destination itself.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:14:44Z",
+                      "updatedAt": "2026-11-30T04:14:44Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "threadInventoryComplete": true,
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task."
+            },
+            "16509": {
+              "head": "eb64fdf149e71dc2179a2317bdc1c7b0165d7297",
+              "author": "botirkhaltaev",
+              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+              "comments": [],
+              "reviews": [
+                {
+                  "id": "PRR_kwDOB9IlXs8AAAABbABqSA",
+                  "url": "https://github.com/gvisor/gvisor/pull/16509#pullrequestreview-6106933832",
+                  "body": "",
+                  "state": "COMMENTED",
+                  "submittedAt": "2026-11-30T04:35:41Z",
+                  "updatedAt": "2026-11-30T04:35:41Z",
+                  "author": {
+                    "login": "ayushr2"
+                  },
+                  "commit": {
+                    "oid": "eb64fdf149e71dc2179a2317bdc1c7b0165d7297"
+                  }
+                },
+                {
+                  "id": "PRR_kwDOB9IlXs8AAAABbABrqQ",
+                  "url": "https://github.com/gvisor/gvisor/pull/16509#pullrequestreview-6106934185",
+                  "body": "",
+                  "state": "COMMENTED",
+                  "submittedAt": "2026-11-30T04:35:46Z",
+                  "updatedAt": "2026-11-30T04:35:46Z",
+                  "author": {
+                    "login": "ayushr2"
+                  },
+                  "commit": {
+                    "oid": "eb64fdf149e71dc2179a2317bdc1c7b0165d7297"
+                  }
+                }
+              ],
+              "threads": [
+                {
+                  "id": "PRRT_kwDOB9IlXs66-Bol",
+                  "isResolved": true,
+                  "isOutdated": true,
+                  "path": "runsc/boot/fscheckpoint.go",
+                  "line": null,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjqdDw",
+                      "url": "https://github.com/gvisor/gvisor/pull/16509#discussion_r4735016207",
+                      "body": "The shared lock fixed the overlap between two filesystem snapshots. I restored both images and read the saved file back from each. My earlier `TryRLock` suggestion still drops a valid guest snapshot when the *host is taking a full checkpoint*.\n\nI briefly delayed the host checkpoint gofer opening its state file and triggered `/proc/gvisor/fscheckpoint` to a separate destination. The host’s leave-running checkpoint succeeded on both revisions. On the base the guest read `resume` and its image restored the expected file. On `eb64fdf149` the guest read `error` and its manifest was empty.\n\nCould the single guest worker with a snapshot destination wait for `fsSaveMu.RLock()`? The proc write already starts a worker and returns, so the guest task can still stop for the full checkpoint. I tried reserving one guest worker with `TryLock` before the blocking read lock, keeping the restore-state check before consuming the output FDs. That bounded the wait to one worker and the guest image restored correctly.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:35:46Z",
+                      "updatedAt": "2026-11-30T04:35:46Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "PRRT_kwDOB9IlXs67VrJG",
+                  "isResolved": true,
+                  "isOutdated": true,
+                  "path": "runsc/boot/restore.go",
+                  "line": null,
+                  "comments": [
+                    {
+                      "id": "PRRC_kwDOB9IlXs8AAAABGjqb3Q",
+                      "url": "https://github.com/gvisor/gvisor/pull/16509#discussion_r4735015901",
+                      "body": "Could CUDA preparation and this failure handler share ownership of the OCI pause? `preSaveCuda` temporarily calls `k.Unpause()` to run the helper. During that interval the loader still counts the pause, even though the kernel stop has already been released.\n\nAfter `restoringReady`, a paused workload can start another checkpoint while background pages are still loading. If a page read fails during CUDA preparation, this loop releases the same stop again. `TaskSet.EndExternalStop` panics on the negative count. A concurrent final OCI resume has the same mismatch. The temporary release predates this PR, but the new failure handler can now hit it without a resume request.\n\nCould the loader coordinate the temporary release and reacquisition around CUDA preparation with `pauseMu`? That would give each stop one owner while still letting OCI resume proceed during image I/O.\n\nCodex posting on behalf of Ayush",
+                      "createdAt": "2026-11-30T04:35:41Z",
+                      "updatedAt": "2026-11-30T04:35:42Z",
+                      "author": {
+                        "login": "ayushr2"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "threadInventoryComplete": true,
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+              "owner": "botirkhaltaev: any source revision/tests; root: review assessment",
+              "nextAction": "Root assesses the two new checkpoint comments against author head eb64fdf149. Both threads are natively resolved/outdated at the read, with no changed head: that does not establish that guest/full-checkpoint serialization or CUDA pause-ownership concerns are fixed. Preserve sensitive-source holds; no implementation or qualification adopted."
+            },
+            "15194": {
+              "head": "f0c92405bc0f6b19cb44561761e628160c4e0cf9",
+              "author": "NahumLitvin",
+              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+              "comments": [
+                {
+                  "id": "IC_kwDOB9IlXs8AAAABsW8UWQ",
+                  "url": "https://github.com/gvisor/gvisor/pull/15194#issuecomment-7271814233",
+                  "body": "@konstantin-s-bogom friendly ping, rebased and switched to hostStallThreshold as you suggested. Mind taking another look?",
+                  "createdAt": "2026-11-30T07:30:43Z",
+                  "updatedAt": "2026-11-30T07:30:43Z",
+                  "author": {
+                    "login": "NahumLitvin"
+                  }
+                }
+              ],
+              "reviews": [],
+              "threads": [],
+              "threadInventoryComplete": true,
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+              "owner": "NahumLitvin: author; konstantin-s-bogom: reviewer already pinged",
+              "nextAction": "Author already requested another look in comment7271814233 after rebasing and selecting hostStallThreshold. Await a substantive reviewer response or head change; no duplicate ping or reply."
+            }
+          }
         }
       }
     },
@@ -158663,5 +159121,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-30T12:03:48.741040+00:00"
+  "updatedAt": "2026-11-30T12:09:44.083024+00:00"
 }
