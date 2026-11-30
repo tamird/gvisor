@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-30T10:04:50.447289+00:00",
+    "updatedAt": "2026-11-30T12:03:48.741040+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2378,11 +2378,11 @@
       "status": "open",
       "reviewDecision": null,
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "New review on exact d5d4d36bb4 questions whether the three callback TODOs describe capabilities that #16868 actually provides: WithChildrenMu acquires its own lock, and the reviewer reports the ignores remain necessary. Root owns assessment of the wording and checker capability against the existing callback proposal. No synchronization change, suppression removal or reply has been adopted; prior CI, performance and import conditions remain separate.",
+      "summary": "Exact comment-only candidate bba13b5920 removes the three misleading #16868 TODOs and explains the two still-needed suppressions. The existing async amendment/reply question is pending. Public #14361 remains d5d4d36bb4; no source amendment or reply has been sent. Independent performance, CI and import conditions remain.",
       "followup": {
-        "disposition": "New review on exact d5d4d36bb4 questions whether the three callback TODOs describe capabilities that #16868 actually provides: WithChildrenMu acquires its own lock, and the reviewer reports the ignores remain necessary. Root owns assessment of the wording and checker capability against the existing callback proposal. No synchronization change, suppression removal or reply has been adopted; prior CI, performance and import conditions remain separate.",
+        "disposition": "Exact comment-only candidate bba13b5920 removes the three misleading #16868 TODOs and explains the two still-needed suppressions. The existing async amendment/reply question is pending. Public #14361 remains d5d4d36bb4; no source amendment or reply has been sent. Independent performance, CI and import conditions remain.",
         "owner": "root",
-        "nextAction": "Root assesses discussion_r4733322479 against the current TODO wording and #16868 capability, routing any justified comment-only correction to the existing LisaFS owner. Preserve all executable locking and necessary annotations; no automatic acknowledgement or duplicate review request.",
+        "nextAction": "Await Tamir’s existing exact-source amendment/reply decision. On approval, the authorized owner delivers bba13b5920 and the supplied attributed reply; otherwise preserve public d5d4d36bb4. Do not ask again or treat approval as clearing independent holds.",
         "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -2401,7 +2401,7 @@
         ],
         "observedAt": "2026-11-30T10:04:50.447289+00:00",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
-        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
+        "curatedAt": "2026-11-30T12:03:21.354644+00:00",
         "candidate": {
           "head": "9c2cdb32898e9b4b03ec6ee594f1ad59abd4e7a0",
           "ciPrefix": "cdc33a4850e7",
@@ -2572,7 +2572,7 @@
           "commentId": "PRR_kwDOB9IlXs8AAAABa-JBuA",
           "url": "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368"
         },
-        "stage": "New reviewer findings routed for assessment.",
+        "stage": "Comment-only amendment and reply awaiting Tamir decision.",
         "dailyFeedbackInspection": {
           "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
           "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
@@ -2713,7 +2713,20 @@
           "reviewedAt": "2026-10-10T14:31:51.129671+00:00"
         }
       },
-      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change."
+      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "bba13b59204b3d6e273a18505d7a30af8010f462",
+        "baseHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+        "url": "https://github.com/tamird/gvisor/commit/bba13b59204b3d6e273a18505d7a30af8010f462",
+        "title": "Remove misleading callback TODOs",
+        "summary": "The exact comment-only amendment and supplied reply were submitted in the existing async question and remain unanswered. Amend #14361 and post the reply only after Tamir answers; independent qualification, performance and import holds remain.",
+        "body": "Remove the three TODOs that incorrectly suggest #16868 will propagate the locks required by these callbacks. Keep both necessary +checklocksignore annotations and every executable statement unchanged.\n\nProposed reply:\n\nRemoved all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
+        "replyBody": "Removed all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
+        "reviewCommand": "git diff d5d4d36bb4ff63e5750adf5a1306ffa7586ff754 bba13b59204b3d6e273a18505d7a30af8010f462",
+        "recordedAt": "2026-11-30T12:03:21.354644+00:00"
+      }
     },
     {
       "id": "pr:14360",
@@ -68261,7 +68274,7 @@
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "New review on exact 856ba0e2a1 reports that read/readv may still block after UDP/raw SHUT_RD while RecvMsg handles shutdown. Separate comments propose consolidating stream recvClosed handling, removing a Linux implementation-name comment, and adding a compatibility tag with its reason. These are reviewer observations and proposals, not independently established runtime defects or adopted changes. Source author adios-404 owns any revision; root owns review assessment. Earlier c32 CI timeouts remain historical, not current-head diagnosis.",
+      "summary": "Root verified exact 856ba0e2a: Socket.Read uses the host fd directly without a recvClosed check; the sole check is in RecvMsg and excludes streams, while Shutdown stores true for non-packet sockets including streams. The runtime outcomes remain Shayon’s report, not independent reproduction. Source author adios-404 owns any revision/tests, compatibility tag/rationale and ABI-only wording; root retains reviewer assessment. Existing source holds and source-scoped CI gates remain.",
       "updatedAt": "2026-11-18T13:38:30.011543+00:00",
       "evidence": [
         {
@@ -68326,8 +68339,8 @@
         "mergeable": "MERGEABLE",
         "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "observedAt": "2026-11-30T10:04:50.447289+00:00",
-        "disposition": "New review on exact 856ba0e2a1 reports that read/readv may still block after UDP/raw SHUT_RD while RecvMsg handles shutdown. Separate comments propose consolidating stream recvClosed handling, removing a Linux implementation-name comment, and adding a compatibility tag with its reason. These are reviewer observations and proposals, not independently established runtime defects or adopted changes. Source author adios-404 owns any revision; root owns review assessment. Earlier c32 CI timeouts remain historical, not current-head diagnosis.",
-        "nextAction": "Root assesses the three new unresolved review threads and compatibility-tag request with source author adios-404. Keep read/readv behavior, stream flag ownership and comment/tag concerns distinct; preserve the sensitive-source hold and existing CI gates. No source adoption, qualification, outreach or rerun is implied.",
+        "disposition": "Root verified exact 856ba0e2a: Socket.Read uses the host fd directly without a recvClosed check; the sole check is in RecvMsg and excludes streams, while Shutdown stores true for non-packet sockets including streams. The runtime outcomes remain Shayon’s report, not independent reproduction. Source author adios-404 owns any revision/tests, compatibility tag/rationale and ABI-only wording; root retains reviewer assessment. Existing source holds and source-scoped CI gates remain.",
+        "nextAction": "Recheck a changed head or substantive author response. adios-404 owns any justified code/tests, compatibility tag/rationale and ABI-only wording; root retains review assessment. No outreach, source adoption or qualification in this task.",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16793",
@@ -68337,7 +68350,7 @@
           "https://github.com/google/gvisor/pull/16793#discussion_r4733323540"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
+        "curatedAt": "2026-11-30T12:03:48.741040+00:00",
         "ownAuthorDCOLineage": {
           "observedAt": "2026-11-18T11:43:42.194827+00:00",
           "pr": 16793,
@@ -68514,7 +68527,14 @@
             }
           ],
           "nativeThreadReceipt": "nov30-daily-native-threads.json",
-          "outcome": "Routed to root for assessment; no external response or source commitment."
+          "outcome": "Routed to root for assessment; no external response or source commitment.",
+          "sourceAssessment": {
+            "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+            "reportedBy": "root; bounded immutable source inspection",
+            "finding": "Root verified exact 856ba0e2a: Socket.Read uses the host fd directly without a recvClosed check; the sole check is in RecvMsg and excludes streams, while Shutdown stores true for non-packet sockets including streams. The runtime outcomes remain Shayon’s report, not independent reproduction.",
+            "sourceAuthor": "adios-404",
+            "nextCondition": "Changed head or author response; no outreach or qualification."
+          }
         }
       }
     },
@@ -158643,5 +158663,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-30T10:04:50.447289+00:00"
+  "updatedAt": "2026-11-30T12:03:48.741040+00:00"
 }
