@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-30T12:20:41.975572+00:00",
+    "updatedAt": "2026-11-30T20:57:15.672046+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17438,7 +17438,7 @@
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "The exact e1e2d03562 review is assessed, and fork candidate 948d0e209d addresses the vDSO failure fallback, clock-mode runner/test selection and restore documentation. Public #15647 remains e1e2d03562; no amendment or personal review decision has been requested. Prior unit/NoGo, linked-binary and clock results remain bound to the old source and do not qualify the changed candidate.",
+      "summary": "Final fork candidate 6e9b367388 replaces 948d0e209d after formatting and full-PR review corrections. AMD64 and ARM64 each passed 42 Go cases, ELF and time NoGo checks; source and strict checks passed. The four systrap clock-mode/architecture jobs passed 16 ordering cases and four calibrated acceleration cases, with four intended reference-mode skips and real save/restore. Two independent reviewers accepted the corrective delta. Performance comparisons remain outstanding; KVM guest execution is not qualified. Public #15647 stays e1e2d03562, with no personal publication decision requested.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
@@ -17469,10 +17469,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The exact e1e2d03562 review is assessed, and fork candidate 948d0e209d addresses the vDSO failure fallback, clock-mode runner/test selection and restore documentation. Public #15647 remains e1e2d03562; no amendment or personal review decision has been requested. Prior unit/NoGo, linked-binary and clock results remain bound to the old source and do not qualify the changed candidate.",
+        "disposition": "Final fork candidate 6e9b367388 replaces 948d0e209d after formatting and full-PR review corrections. AMD64 and ARM64 each passed 42 Go cases, ELF and time NoGo checks; source and strict checks passed. The four systrap clock-mode/architecture jobs passed 16 ordering cases and four calibrated acceleration cases, with four intended reference-mode skips and real save/restore. Two independent reviewers accepted the corrective delta. Performance comparisons remain outstanding; KVM guest execution is not qualified. Public #15647 stays e1e2d03562, with no personal publication decision requested.",
         "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Root owns candidate 948d0e209d: complete dual-ISA build/link, the clock suite in both clock modes, affected source/static checks and required independent review/performance evidence. Keep the public head and independent CI/import/performance blockers intact. This is a source handoff, not a personal review request; no outreach or qualification in this tracker update.",
+        "nextAction": "Root owns the outstanding performance comparisons and the separate KVM caller prerequisite. Tested RBE workers lack /dev/kvm; the KVM-capable controller never started the guest. Run 46510807804 isolates mapped-root EACCES on both the bundle/test temporary root and declared outputs, even with a run-owned --test_tmpdir. The shared caller needs traversable owned bundle and diagnostic roots plus output return; no permission changes or KVM pass are implied. Preserve publication, import and other independent holds; no new qualification or outreach in this handoff.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -17497,11 +17497,22 @@
           "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917082",
           "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917087",
           "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917092",
-          "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116"
+          "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116",
+          "https://github.com/tamird/gvisor/commit/6e9b36738876584499c7580c6920ccd5853844a0",
+          "https://github.com/tamird/gvisor/actions/runs/46506561491",
+          "https://github.com/tamird/gvisor/actions/runs/46506565752",
+          "https://github.com/tamird/gvisor/actions/runs/46506570074",
+          "https://github.com/tamird/gvisor/actions/runs/46506573465",
+          "https://github.com/tamird/gvisor/actions/runs/46506577568",
+          "https://github.com/tamird/gvisor/actions/runs/46508056160",
+          "https://github.com/tamird/gvisor/actions/runs/46508061037",
+          "https://github.com/tamird/gvisor/actions/runs/46508065343",
+          "https://github.com/tamird/gvisor/actions/runs/46508069110",
+          "https://github.com/tamird/gvisor/actions/runs/46510807804"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
-        "curatedAt": "2026-11-30T12:20:41.975572+00:00",
+        "recheckCondition": "Actual performance evidence, responsible shared-caller correction and KVM guest result, substantive review or publication decision.",
+        "curatedAt": "2026-11-30T20:57:15.672046+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -17511,7 +17522,7 @@
         "candidateQualification": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
-          "status": "Prior published e1e2d03562 qualification only; does not qualify fork review-fix candidate 948d0e209d.",
+          "status": "Historical qualification of public e1e2d03562 only; final corrective candidate results are separately source-bound in reviewFixCandidate.",
           "unitRuns": [
             45692327878,
             45692333700
@@ -17556,7 +17567,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Fork review-fix candidate prepared; changed-input validation pending.",
+        "stage": "Scoped dual-ISA and systrap validation complete; performance/KVM/publication limits remain.",
         "postSnapshotFeedback": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "author": "tamird",
@@ -17647,22 +17658,88 @@
           "url": "https://github.com/google/gvisor/pull/15647#pullrequestreview-6106811116"
         },
         "reviewFixCandidate": {
-          "head": "948d0e209d04103c2023b9cb7f30610107ff1546",
+          "head": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "ci": "8189a29db5b28ef3f4d59c93c0cc8b44ac3596ca",
           "baseHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
-          "url": "https://github.com/tamird/gvisor/commit/948d0e209d04103c2023b9cb7f30610107ff1546",
-          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-review-fixes-candidate.json",
+          "url": "https://github.com/tamird/gvisor/commit/6e9b36738876584499c7580c6920ccd5853844a0",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-recovery-candidate.json",
           "owner": "root",
           "upstreamAmended": false,
           "qualified": false,
+          "functionalValidation": "Scoped dual-ISA Go/ELF/NoGo and systrap matrix PASS; not performance or KVM qualification.",
           "personalDecisionRequested": false,
           "remainingValidation": [
-            "Dual-ISA owning build/link",
-            "Clock suite in calibrated and reference modes",
-            "Affected source/static checks",
-            "Required independent review and performance evidence"
+            "Performance comparisons",
+            "Separate KVM caller/guest execution prerequisite"
           ],
-          "priorEvidence": "Existing results remain source-scoped to e1e2d03562 and unchanged inputs only; no changed vDSO/runner/test qualification carried over."
-        }
+          "gates": {
+            "amd64": {
+              "run": 46506561491,
+              "goCases": 42,
+              "result": "PASS: Go, ELF and time NoGo"
+            },
+            "arm64": {
+              "run": 46506565752,
+              "goCases": 42,
+              "result": "PASS: Go, ELF and time NoGo"
+            },
+            "source": {
+              "run": 46506570074,
+              "result": "PASS"
+            },
+            "strictAMD64": {
+              "run": 46506573465,
+              "result": "PASS"
+            },
+            "strictARM64": {
+              "run": 46506577568,
+              "result": "PASS"
+            },
+            "systrap": {
+              "runs": [
+                46508056160,
+                46508061037,
+                46508065343,
+                46508069110
+              ],
+              "orderingPass": 16,
+              "calibratedAccelerationPass": 4,
+              "intendedReferenceSkips": 4,
+              "saveRestore": "Actual save/restore executed"
+            }
+          },
+          "independentReview": "Two independent reviewers accepted corrective delta; reported by root.",
+          "priorEvidence": "Prior e1e, 948 and b4 results remain source-scoped; final results are recorded separately.",
+          "kvm": {
+            "guestStarted": false,
+            "testedRBE": "/dev/kvm absent",
+            "controller": "KVM available; guest never started",
+            "diagnosticRun": 46510807804,
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-kvm-traversal-evidence.json",
+            "blocker": "Mapped-root EACCES at bundle/test temporary root and declared output roots, including run-owned --test_tmpdir. Shared caller requires traversable owned bundle/diagnostic roots and output return.",
+            "permissionChanges": false,
+            "kvmPass": false
+          }
+        },
+        "reviewFixCandidateHistory": [
+          {
+            "head": "948d0e209d04103c2023b9cb7f30610107ff1546",
+            "baseHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+            "url": "https://github.com/tamird/gvisor/commit/948d0e209d04103c2023b9cb7f30610107ff1546",
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-review-fixes-candidate.json",
+            "owner": "root",
+            "upstreamAmended": false,
+            "qualified": false,
+            "personalDecisionRequested": false,
+            "remainingValidation": [
+              "Dual-ISA owning build/link",
+              "Clock suite in calibrated and reference modes",
+              "Affected source/static checks",
+              "Required independent review and performance evidence"
+            ],
+            "priorEvidence": "Existing results remain source-scoped to e1e2d03562 and unchanged inputs only; no changed vDSO/runner/test qualification carried over."
+          }
+        ]
       },
       "dcoAmendment": {
         "oldHead": "80bbb7478312a10e7335a5475c9683a76d5c17d6",
@@ -142357,7 +142434,7 @@
           ]
         }
       ],
-      "nextStep": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+      "nextStep": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 final 6e9b367388 performance/KVM follow-through, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -142381,7 +142458,7 @@
       "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 final 6e9b367388 performance/KVM follow-through, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition."
       },
       "followup": {
@@ -142389,7 +142466,7 @@
         "observedAt": "2026-11-30T04:09:37.521098+00:00",
         "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "disposition": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
-        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 candidate 948d0e209d changed-input validation, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
+        "nextAction": "Root assesses new #15189 detach findings using existing #17929/#17931 candidates, #15647 final 6e9b367388 performance/KVM follow-through, and #16509 checkpoint review on the author head. #15194 author already pinged its reviewer. Preserve the completed daily pass and pending #14361 decision; no duplicate outreach or automatic source adoption.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
           "completedAt": "2026-11-30T10:04:50.447289+00:00",
@@ -142586,10 +142663,10 @@
               "threadInventoryComplete": true,
               "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
               "owner": "root",
-              "assessment": "Completed; actual fork review-fix candidate prepared.",
-              "candidate": "https://github.com/tamird/gvisor/commit/948d0e209d04103c2023b9cb7f30610107ff1546",
-              "candidateReceipt": "15647-review-fixes-candidate.json",
-              "nextAction": "Root owns candidate 948d0e209d: complete dual-ISA build/link, the clock suite in both clock modes, affected source/static checks and required independent review/performance evidence. Keep the public head and independent CI/import/performance blockers intact. This is a source handoff, not a personal review request; no outreach or qualification in this tracker update.",
+              "assessment": "Corrective candidate and focused validation complete; performance and KVM gaps remain.",
+              "candidate": "https://github.com/tamird/gvisor/commit/6e9b36738876584499c7580c6920ccd5853844a0",
+              "candidateReceipt": "15647-recovery-candidate.json",
+              "nextAction": "Root owns the outstanding performance comparisons and the separate KVM caller prerequisite. Tested RBE workers lack /dev/kvm; the KVM-capable controller never started the guest. Run 46510807804 isolates mapped-root EACCES on both the bundle/test temporary root and declared outputs, even with a run-owned --test_tmpdir. The shared caller needs traversable owned bundle and diagnostic roots plus output return; no permission changes or KVM pass are implied. Preserve publication, import and other independent holds; no new qualification or outreach in this handoff.",
               "personalDecisionRequested": false
             },
             "16509": {
@@ -159144,5 +159221,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-30T12:20:41.975572+00:00"
+  "updatedAt": "2026-11-30T20:57:15.672046+00:00"
 }
