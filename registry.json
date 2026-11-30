@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-11-29T20:49:00.692813+00:00",
+    "updatedAt": "2026-11-30T10:04:50.447289+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2378,11 +2378,11 @@
       "status": "open",
       "reviewDecision": null,
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Published d5d4d36bb4; MERGEABLE, native review required. Rebase notice posted. Requested callback TODO clarification and obsolete paragraph correction delivered. No reviewer reply or re-request occurred; after-reply authority does not apply to a rebase notice.",
+      "summary": "New review on exact d5d4d36bb4 questions whether the three callback TODOs describe capabilities that #16868 actually provides: WithChildrenMu acquires its own lock, and the reviewer reports the ignores remain necessary. Root owns assessment of the wording and checker capability against the existing callback proposal. No synchronization change, suppression removal or reply has been adopted; prior CI, performance and import conditions remain separate.",
       "followup": {
-        "disposition": "Published d5d4d36bb4; MERGEABLE, native review required. Rebase notice posted. Requested callback TODO clarification and obsolete paragraph correction delivered. No reviewer reply or re-request occurred; after-reply authority does not apply to a rebase notice.",
+        "disposition": "New review on exact d5d4d36bb4 questions whether the three callback TODOs describe capabilities that #16868 actually provides: WithChildrenMu acquires its own lock, and the reviewer reports the ignores remain necessary. Root owns assessment of the wording and checker capability against the existing callback proposal. No synchronization change, suppression removal or reply has been adopted; prior CI, performance and import conditions remain separate.",
         "owner": "root",
-        "nextAction": "Root follows source-bound CI and substantive reviewer events; preserve independent performance/import conditions. No duplicate reviewer request.",
+        "nextAction": "Root assesses discussion_r4733322479 against the current TODO wording and #16868 capability, routing any justified comment-only correction to the existing LisaFS owner. Preserve all executable locking and necessary annotations; no automatic acknowledgement or duplicate review request.",
         "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -2395,11 +2395,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/1445#01a1ead1-be31-4430-8185-f9fee90713f1",
           "https://github.com/tamird/gvisor/commit/f58e824c1d1670c250438d0fac942d8fbfc2f86d",
           "https://github.com/tamird/gvisor/commit/9c2cdb32898e9b4b03ec6ee594f1ad59abd4e7a0",
-          "https://github.com/gvisor/gvisor/pull/14361#issuecomment-7198613515"
+          "https://github.com/gvisor/gvisor/pull/14361#issuecomment-7198613515",
+          "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368",
+          "https://github.com/google/gvisor/pull/14361#discussion_r4733322479"
         ],
-        "observedAt": "2026-11-26T17:18:35.571051+00:00",
-        "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
-        "curatedAt": "2026-11-26T17:20:00.247741+00:00",
+        "observedAt": "2026-11-30T10:04:50.447289+00:00",
+        "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
+        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "candidate": {
           "head": "9c2cdb32898e9b4b03ec6ee594f1ad59abd4e7a0",
           "ciPrefix": "cdc33a4850e7",
@@ -2563,6 +2565,56 @@
           "provenance": "Root inspected each build separately through canonical reader data/jobs structured records; empty logs are not the diagnosis.",
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
+        },
+        "actionableComment": {
+          "kind": "review",
+          "head": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+          "commentId": "PRR_kwDOB9IlXs8AAAABa-JBuA",
+          "url": "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368"
+        },
+        "stage": "New reviewer findings routed for assessment.",
+        "dailyFeedbackInspection": {
+          "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+          "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
+          "inspectedAt": "2026-11-30T10:04:50.447289+00:00",
+          "items": [
+            {
+              "kind": "review",
+              "id": "PRR_kwDOB9IlXs8AAAABa-JBuA",
+              "url": "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368",
+              "body": "_claude on behalf of shayon_",
+              "state": "COMMENTED",
+              "submittedAt": "2026-11-29T21:46:35Z",
+              "updatedAt": "2026-11-29T21:46:36Z",
+              "authorAssociation": "MEMBER",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              },
+              "commit": {
+                "oid": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754"
+              }
+            },
+            {
+              "kind": "inline",
+              "threadId": "PRRT_kwDOB9IlXs69SnyN",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/lisafs/node.go",
+              "line": 191,
+              "id": "PRRC_kwDOB9IlXs8AAAABGiDE7w",
+              "url": "https://github.com/google/gvisor/pull/14361#discussion_r4733322479",
+              "body": "Looks like #16868 only lets a callback use locks its caller already holds, while `WithChildrenMu` takes `childrenMu` itself. With #16868 applied on top of this, `newControlFDLisa` and `DecRefLocked` still fail checklocks once their `+checklocksignore` is dropped, so these three TODOs may point at work that won’t retire them IIUC?",
+              "createdAt": "2026-11-29T21:46:36Z",
+              "updatedAt": "2026-11-29T21:46:36Z",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              }
+            }
+          ],
+          "nativeThreadReceipt": "nov30-daily-native-threads.json",
+          "outcome": "Routed to root for assessment; no external response or source commitment."
         }
       },
       "head": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
@@ -68209,7 +68261,7 @@
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "The author addressed both review findings. A reconnected TCP stream uses the host’s receive state. On AF_PACKET, a rejected shutdown leaves reads enabled. The new syscall test checks that recv times out with EAGAIN after SHUT_RD and SHUT_RDWR on both raw and datagram packet sockets. The author reports 10 passing hostinet runs and passes on native Linux and netstack.",
+      "summary": "New review on exact 856ba0e2a1 reports that read/readv may still block after UDP/raw SHUT_RD while RecvMsg handles shutdown. Separate comments propose consolidating stream recvClosed handling, removing a Linux implementation-name comment, and adding a compatibility tag with its reason. These are reviewer observations and proposals, not independently established runtime defects or adopted changes. Source author adios-404 owns any revision; root owns review assessment. Earlier c32 CI timeouts remain historical, not current-head diagnosis.",
       "updatedAt": "2026-11-18T13:38:30.011543+00:00",
       "evidence": [
         {
@@ -68270,18 +68322,22 @@
       "followup": {
         "owner": "root",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
-        "providerHead": "c32c37e2619b54263e15f2d8b74878b6afb60bd9",
+        "providerHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "mergeable": "MERGEABLE",
-        "sourceHead": "c32c37e2619b54263e15f2d8b74878b6afb60bd9",
-        "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "Exact c32 First Pass1703 failed with three timeouts. adios-404 is the verified source author; root owns review/integration watch and the source author owns the CI follow-up obligation. No new source defect, assertion cause, OOM diagnosis or review approval is established.",
-        "nextAction": "Root follows the existing exact-head review and CI obligation; source author adios-404 owns CI follow-up. Watch replacement attempts, maintainer feedback or import. Read-only CI credentials cannot rerun; no outreach or mutation.",
-        "recheckCondition": "Exact-head replacement CI attempt, substantive reviewer/source update or import.",
+        "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+        "observedAt": "2026-11-30T10:04:50.447289+00:00",
+        "disposition": "New review on exact 856ba0e2a1 reports that read/readv may still block after UDP/raw SHUT_RD while RecvMsg handles shutdown. Separate comments propose consolidating stream recvClosed handling, removing a Linux implementation-name comment, and adding a compatibility tag with its reason. These are reviewer observations and proposals, not independently established runtime defects or adopted changes. Source author adios-404 owns any revision; root owns review assessment. Earlier c32 CI timeouts remain historical, not current-head diagnosis.",
+        "nextAction": "Root assesses the three new unresolved review threads and compatibility-tag request with source author adios-404. Keep read/readv behavior, stream flag ownership and comment/tag concerns distinct; preserve the sensitive-source hold and existing CI gates. No source adoption, qualification, outreach or rerun is implied.",
+        "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16793"
+          "https://github.com/google/gvisor/pull/16793",
+          "https://github.com/google/gvisor/pull/16793#pullrequestreview-6104958479",
+          "https://github.com/google/gvisor/pull/16793#discussion_r4733323523",
+          "https://github.com/google/gvisor/pull/16793#discussion_r4733323532",
+          "https://github.com/google/gvisor/pull/16793#discussion_r4733323540"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-11-18T13:38:30.011543+00:00",
+        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "ownAuthorDCOLineage": {
           "observedAt": "2026-11-18T11:43:42.194827+00:00",
           "pr": 16793,
@@ -68381,6 +68437,84 @@
             "sha256": "17b450c4269ac9746f96a546674eab6e7f3a913400e50a0c26000cd02dd8bd21"
           },
           "retryAuthority": "Existing service account is read-only; no rerun performed or authorized by this record."
+        },
+        "stage": "New reviewer findings routed for assessment.",
+        "dailyFeedbackInspection": {
+          "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+          "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
+          "inspectedAt": "2026-11-30T10:04:50.447289+00:00",
+          "items": [
+            {
+              "kind": "review",
+              "id": "PRR_kwDOB9IlXs8AAAABa-JGDw",
+              "url": "https://github.com/google/gvisor/pull/16793#pullrequestreview-6104958479",
+              "body": "_claude on behalf of shayon_\n\nBTW, `AGENTS.md` now asks compatibility fixes to carry a compatibility tag with a reason, and neither the description nor the commit has one yet.",
+              "state": "COMMENTED",
+              "submittedAt": "2026-11-29T21:46:54Z",
+              "updatedAt": "2026-11-29T21:46:55Z",
+              "authorAssociation": "MEMBER",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              },
+              "commit": {
+                "oid": "856ba0e2a119657f32d7393835fcccdc56361bb2"
+              }
+            },
+            {
+              "kind": "inline",
+              "threadId": "PRRT_kwDOB9IlXs69Sn78",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/sentry/socket/hostinet/socket.go",
+              "line": 698,
+              "id": "PRRC_kwDOB9IlXs8AAAABGiDJAw",
+              "url": "https://github.com/google/gvisor/pull/16793#discussion_r4733323523",
+              "body": "I noticed `read(2)` and `readv(2)` on the same UDP or raw socket still wait on hostinet (systrap) after `shutdown(SHUT_RD)`, returning EAGAIN once `SO_RCVTIMEO` expires or blocking for good without one, where Linux and netstack return 0 at once. Looks like `Socket.Read` goes straight to the host fd, so this check never sees them. Perhaps `Read` could return 0 the same way when the host read would block and the fd isn’t `O_NONBLOCK`, with a `read()` at the end of `ReadShutdown` to cover it.",
+              "createdAt": "2026-11-29T21:46:55Z",
+              "updatedAt": "2026-11-29T21:46:55Z",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              }
+            },
+            {
+              "kind": "inline",
+              "threadId": "PRRT_kwDOB9IlXs69Sn8D",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/sentry/socket/hostinet/socket.go",
+              "line": 589,
+              "id": "PRRC_kwDOB9IlXs8AAAABGiDJDA",
+              "url": "https://github.com/google/gvisor/pull/16793#discussion_r4733323532",
+              "body": "Looks like nothing reads `recvClosed` on a stream socket anymore, which is why the field comment now has to name its caller. Perhaps skipping `SOCK_STREAM` here as well would let `RecvMsg` (and a `Read` fix) check the flag alone, so this `if` is the one place that decides which sockets get the early 0.",
+              "createdAt": "2026-11-29T21:46:55Z",
+              "updatedAt": "2026-11-29T21:46:55Z",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              }
+            },
+            {
+              "kind": "inline",
+              "threadId": "PRRT_kwDOB9IlXs69Sn8G",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "pkg/sentry/socket/hostinet/socket.go",
+              "line": 587,
+              "id": "PRRC_kwDOB9IlXs8AAAABGiDJFA",
+              "url": "https://github.com/google/gvisor/pull/16793#discussion_r4733323540",
+              "body": "Small one: `AGENTS.md` keeps Linux references in comments to the ABI, so perhaps drop `(sock_no_shutdown)` here, since the `EOPNOTSUPP` from `shutdown(2)` already says it.",
+              "createdAt": "2026-11-29T21:46:55Z",
+              "updatedAt": "2026-11-29T21:46:55Z",
+              "author": {
+                "login": "shayonj",
+                "__typename": "User"
+              }
+            }
+          ],
+          "nativeThreadReceipt": "nov30-daily-native-threads.json",
+          "outcome": "Routed to root for assessment; no external response or source commitment."
         }
       }
     },
@@ -141496,9 +141630,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
-      "lastReviewedAt": "2026-11-29T08:11:26.157259+00:00",
-      "summary": "Completed the due daily inspection of 10 changed-work leads and 16 external feedback entries, including unchanged heads, through the 08:11Z snapshot. Routed two open obligations: #17221 rebase/DCO under import coordination and #18050 safe cross-PR cache sharing. Recorded current approvals, retired four merged review waits, and preserved existing holds. No outreach, collection or source work occurred.",
+      "updatedAt": "2026-11-30T10:04:50.447289+00:00",
+      "lastReviewedAt": "2026-11-30T04:09:37.521098+00:00",
+      "summary": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -142033,30 +142167,34 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-29T08:11:26.157259+00:00",
-        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
-        "disposition": "Completed the due daily inspection of 10 changed-work leads and 16 external feedback entries, including unchanged heads, through the 08:11Z snapshot. Routed two open obligations: #17221 rebase/DCO under import coordination and #18050 safe cross-PR cache sharing. Recorded current approvals, retired four merged review waits, and preserved existing holds. No outreach, collection or source work occurred.",
+        "observedAt": "2026-11-30T04:09:37.521098+00:00",
+        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
+        "disposition": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
         "nextAction": "Recheck genuinely new source-bound feedback, proposal/landing changes and the next due daily review. Preserve existing owners and actual pending decisions; optional comments remain evidence to assess, not automatic new source commitments. Current multi-commit contributions are allowed; historical one-commit counts are not a submission restriction.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
-          "completedAt": "2026-11-29T10:04:25.553682+00:00",
-          "sourceObservationAt": "2026-11-29T08:11:26.157259+00:00",
-          "reviewedSince": "2026-11-28T15:27:22.411871+00:00",
-          "leads": 10,
-          "externalRecentRows": 16,
+          "completedAt": "2026-11-30T10:04:50.447289+00:00",
+          "sourceObservationAt": "2026-11-30T04:09:37.521098+00:00",
+          "reviewedSince": "2026-11-29T08:11:26.157259+00:00",
+          "collectorRun": 46351076518,
+          "collectorJob": 141624498250,
+          "collectorConclusion": "SUCCESS",
+          "leads": 3,
+          "externalRecentRows": 11,
           "newOpenObligations": [
+            14361,
+            16793
+          ],
+          "alreadyHandled": [
             17221,
-            18050
+            17962,
+            17982
           ],
-          "mergedWaitsRetired": [
-            16962,
-            17416,
-            17862,
-            17970
-          ],
-          "receipt": "morning-1129-feedback-inspection.json",
-          "sha256": "a90588b96215680f1befa53f546b7bd0d6463b6df04ada20a16381563f65a0b4",
-          "limits": "All retained feedback inventories were complete. Source observation clock stops at the snapshot; no new collection, outreach, benchmark or source action. Weekly merged audit and branch cleanup remain separate."
+          "feedbackInventoriesComplete": true,
+          "nativeThreadsComplete": true,
+          "limits": "Daily feedback inspection only. No collection, outreach, source work, build or test by this owner; snapshot clock unchanged. New reviewer runtime observations are not independently verified or adopted. Existing holds and distinct source-scoped CI/performance/import gates remain.",
+          "receipt": "nov30-daily-feedback-inspection.json",
+          "sha256": "17c6367f8ab518cf7c86f7f92a5ea38f5ab7208f8978c1a730c82c4501d2bad8"
         }
       }
     },
@@ -144728,7 +144866,7 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "updatedAt": "2026-11-30T10:04:50.447289+00:00",
       "summary": "The two reviewed build 56048 fixes are delivered as #18048 (Node header-timeout backport) and #18049 (TestStatefile reaper removal), with identical approved source trees and passing DCO. Their exact opening decisions are consumed. Native review and CI remain separate; First Pass 3085/3086 refused upload with exit 80 at the author’s rolling 30-day quota; no tests ran. Existing #18022 and other incident dispositions remain independent.",
       "findings": [
         {
@@ -145538,7 +145676,7 @@
           "https://github.com/gvisor/gvisor/commit/3767e597a341236280bff142471f063a755ec2ff",
           "https://github.com/google/gvisor/pull/18022"
         ],
-        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "qualifiedProposals": [
           {
             "source": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
@@ -145582,7 +145720,26 @@
             "publishedURL": "https://github.com/google/gvisor/pull/18049",
             "publishedHead": "ecf50964e86f5c565bee988acdebc00f973a98df"
           }
-        ]
+        ],
+        "build56085UDPObservation": {
+          "build": 56085,
+          "source": "8b03a9963df28ecc05f4551843120d6f6479b860",
+          "test": "UDPBindMayBindOtherBoundPortsReuseAddr",
+          "position": "socket_inet_loopback_nogotsan.cc:205",
+          "error": "EADDRINUSE",
+          "attempts": [
+            {
+              "mode": "RC Linux AMD64 native",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56085#01a228fe-a765-4509-b902-5ceb1e675004"
+            },
+            {
+              "mode": "ARM64 systrap-hostnet",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56085#01a228fd-5199-4d72-aa52-13896fa10963"
+            }
+          ],
+          "disposition": "Both terminal attempts reached the test after package setup. Cause remains unknown; distinct from APT acquisition and LisaFS startup failures. Historical merged #13873 addressed oversized ephemeral ranges, EMFILE and timeouts; association beyond the same test is unverified. No new source or publication action.",
+          "reportedBy": "root; retained job evidence"
+        }
       },
       "releaseCandidateContractEvidence": {
         "builds": [
@@ -151913,8 +152070,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-29T20:49:00.692813+00:00",
-      "summary": "The package-setup fix #17854 merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. It skips APT when the required packages and running-kernel headers are already installed; the installation branch remains. Retained release and main-pipeline lock failures predate this landing. Natural post-merge recovery or recurrence is still unobserved here; disabling unattended-upgrades on agents is not established, and separate image-test timeouts retain their own causes.",
+      "updatedAt": "2026-11-30T10:04:50.447289+00:00",
+      "summary": "Post-merge build 56085 sampled three passing hooks, each installing 35 packages. Of 58 failed attempts observed while the build was running, 48 logs exposed pre-command output with no matching APT/dpkg acquisition error; ten had no observed hook. APT ran on the sampled workers, so this does not demonstrate the installed-package fast path, fleet-wide recovery or lock savings. Existing historical lock evidence and natural recurrence follow-up remain.",
       "findings": [
         {
           "text": "The original job logged 623 lock refusals from 07:37:14 through 08:35:58 UTC, each naming unattended-upgr PID 3661. The worker ran apt-get update again on each turn.",
@@ -151956,7 +152113,7 @@
           ]
         }
       ],
-      "nextStep": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
+      "nextStep": "Follow naturally occurring package-setup recovery or lock recurrence on a source containing 8b03a9963. Preserve the bounded build 56085 sample; no new diagnostic retry, worker change or operator outreach.",
       "evidence": [
         {
           "label": "Release #7761 · pre-command timed out before the CUDA test",
@@ -152018,7 +152175,7 @@
       "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
+        "nextAction": "Follow naturally occurring package-setup recovery or lock recurrence on a source containing 8b03a9963. Preserve the bounded build 56085 sample; no new diagnostic retry, worker change or operator outreach.",
         "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence."
       },
       "followup": {
@@ -152027,15 +152184,30 @@
           "https://buildkite.com/gvisor/pipeline/builds/55741#01a20a3a-3dfa-4936-bc7a-1c82d48bae3e",
           "https://buildkite.com/gvisor/pipeline/builds/55739#01a20a32-1ffd-4ccf-97d3-b2ad4f78eea7"
         ],
-        "disposition": "The package-setup fix #17854 merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. It skips APT when the required packages and running-kernel headers are already installed; the installation branch remains. Retained release and main-pipeline lock failures predate this landing. Natural post-merge recovery or recurrence is still unobserved here; disabling unattended-upgrades on agents is not established, and separate image-test timeouts retain their own causes.",
-        "nextAction": "Follow naturally occurring package-setup evidence on a source containing merge 8b03a9963df28ecc05f4551843120d6f6479b860. No duplicate fix, operator outreach, blind retry or new diagnostic run.",
+        "disposition": "Post-merge build 56085 sampled three passing hooks, each installing 35 packages. Of 58 failed attempts observed while the build was running, 48 logs exposed pre-command output with no matching APT/dpkg acquisition error; ten had no observed hook. APT ran on the sampled workers, so this does not demonstrate the installed-package fast path, fleet-wide recovery or lock savings. Existing historical lock evidence and natural recurrence follow-up remain.",
+        "nextAction": "Follow naturally occurring package-setup recovery or lock recurrence on a source containing 8b03a9963. Preserve the bounded build 56085 sample; no new diagnostic retry, worker change or operator outreach.",
         "recheckCondition": "Natural package-setup success or lock recurrence on a source containing the merged fix, or actual agent deployment evidence.",
-        "curatedAt": "2026-11-29T20:49:00.692813+00:00",
+        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
         "mergedPR": {
           "number": 17854,
           "mergeCommit": "8b03a9963df28ecc05f4551843120d6f6479b860",
           "mergedAt": "2026-11-29T20:13:49Z",
           "url": "https://github.com/gvisor/gvisor/pull/17854"
+        },
+        "postMergeObservation": {
+          "build": 56085,
+          "source": "8b03a9963df28ecc05f4551843120d6f6479b860",
+          "statusAtObservation": "running",
+          "sampledPassingHooks": 3,
+          "packagesInstalledPerSample": 35,
+          "failedAttemptsAtObservation": 58,
+          "failedAttemptLogsWithVisibleHook": 48,
+          "matchingAPTOrDpkgAcquisitionErrors": 0,
+          "hookUnobserved": 10,
+          "evidence": [
+            "https://buildkite.com/gvisor/pipeline/builds/56085#01a228f2-8260-4baa-a624-511f129494df"
+          ],
+          "limits": "APT ran on the three sampled workers. No fast-path, fleet-wide recovery, unattended-upgrades deployment or lock-savings inference. Zero searched acquisition errors applies only to 48 failed-attempt logs with visible hook output."
         }
       }
     },
@@ -158471,5 +158643,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T20:49:00.692813+00:00"
+  "updatedAt": "2026-11-30T10:04:50.447289+00:00"
 }
