@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T15:18:02.194393+00:00",
+    "updatedAt": "2026-12-01T19:07:12.049399+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -905,14 +905,14 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-11-25T21:04:58.790048+00:00",
-      "summary": "Approved source amendment is public at f2476ffea1406271832b4792a9b018f312a1dad9, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain. The independent internal merge hold remains active.",
+      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
+      "summary": "Relkochta approved f2476ffea and the requested sentence has been removed from the description. Etienne’s internal-exceptions hold remains active.",
       "followup": {
         "owner": "root",
-        "disposition": "Approved source amendment is public at f2476ffea1406271832b4792a9b018f312a1dad9, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain. The independent internal merge hold remains active.",
+        "disposition": "Relkochta approved f2476ffea and the requested sentence has been removed from the description. Etienne’s internal-exceptions hold remains active.",
         "sourceHead": "f2476ffea1406271832b4792a9b018f312a1dad9",
-        "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "nextAction": "Follow exact-head upstream CI and maintainer review; preserve independent holds. No source/publication or DCO execution question remains.",
+        "observedAt": "2026-12-01T19:07:12.049399+00:00",
+        "nextAction": "Track Etienne’s internal-exceptions hold and the outstanding fvoznika review request.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15114#issuecomment-6269971682",
           "https://github.com/tamird/gvisor/commit/7856cf4d0b68716fb257595d34c90c7d5b21e1ba",
@@ -927,11 +927,12 @@
           "https://github.com/gvisor/gvisor/pull/15114#discussion_r4744330954",
           "https://github.com/gvisor/gvisor/pull/15114#discussion_r4744330962",
           "https://github.com/gvisor/gvisor/pull/15114#discussion_r4744330969",
-          "https://github.com/gvisor/gvisor/pull/15114#discussion_r4744330979"
+          "https://github.com/gvisor/gvisor/pull/15114#discussion_r4744330979",
+          "https://github.com/gvisor/gvisor/pull/15114#pullrequestreview-6136146219"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T12:11:05.963045+00:00",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "Etienne clears the hold, another reviewer responds, or the head changes.",
+        "curatedAt": "2026-12-01T19:07:12.049399+00:00",
         "currentConflictObservation": {
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
           "basePrefix": "d6f0d47621",
@@ -1095,7 +1096,7 @@
           "nextAction": "Root awaits the existing maintainer hold disposition; do not send another follow-up or revise source under the hold. Any later authorized revision must preserve the landed SPDX LicenseRef handling and graph.repoRefs refactor in the sole conflicting file.",
           "sourceHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf"
         },
-        "stage": "Approved amendment and reply delivered; upstream follow-up.",
+        "stage": "Relkochta approved f2476ffea and the requested sentence has been removed from the description.",
         "actionableComment": {
           "kind": "review",
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
@@ -1285,7 +1286,7 @@
           }
         }
       },
-      "recheckCondition": "Maintainer’s exception/hold response or explicit user direction, then source-bound conflict assessment and required validation.",
+      "recheckCondition": "Etienne clears the hold, another reviewer responds, or the head changes.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -7314,14 +7315,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Authorized temporary stack is public on #15189 at 2dcd7b797: four commits targeting master, complete tree identical to qualified 05e3ff5048. Both Ayush replies are posted and threads resolved; native re-request saved, prior reviewers preserved. First Pass 3424 is pre-agent quota-blocked. Reconcile/drop landed prerequisites and rebase on first observed prerequisite merge/head change; no personal decision remains.",
+      "summary": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race. He requested the fix in prerequisite #17929, still at 2bc38caf6.",
       "number": 15189,
-      "reviewDecision": "",
-      "updatedAt": "2026-11-26T17:20:00.247741+00:00",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
       "followup": {
-        "disposition": "Authorized temporary stack is public on #15189 at 2dcd7b797: four commits targeting master, complete tree identical to qualified 05e3ff5048. Both Ayush replies are posted and threads resolved; native re-request saved, prior reviewers preserved. First Pass 3424 is pre-agent quota-blocked. Reconcile/drop landed prerequisites and rebase on first observed prerequisite merge/head change; no personal decision remains.",
+        "disposition": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race. He requested the fix in prerequisite #17929, still at 2bc38caf6.",
         "owner": "root",
-        "nextAction": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication. Trigger on first observed prerequisite merge/head change via existing lifecycle. First Pass 3424 is pre-agent quota-blocked; subscriber wait, no retry/ping.",
+        "nextAction": "Follow the bridge correction in #17929, then update and validate the dependent stack. Drop prerequisites as they land.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7349,13 +7350,14 @@
           "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521",
           "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
           "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
-          "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060"
+          "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060",
+          "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756831568"
         ],
         "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
-        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
+        "observedAt": "2026-12-01T19:07:12.049399+00:00",
+        "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
+        "curatedAt": "2026-12-01T19:07:12.049399+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -7427,7 +7429,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Temporary stack and replies delivered; integration rebase obligation active.",
+        "stage": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race.",
         "postSnapshotFeedback": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "author": "tamird",
@@ -7758,7 +7760,7 @@
         },
         "historicalOutreachClockHead": "4677b6d5ab8676013afe8e5074ca776e9aabaafd"
       },
-      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
+      "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -7790,8 +7792,8 @@
       ],
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication.",
-        "recheckCondition": "First existing native notification/current tracker collection observing any #17929/#17930/#17931 merge or head change",
+        "nextAction": "Follow the bridge correction in #17929, then update and validate the dependent stack. Drop prerequisites as they land.",
+        "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
         "mechanism": "Existing canonical lifecycle; no new watcher or age timer."
       }
     },
@@ -58136,12 +58138,12 @@
       "number": 16743,
       "group": "runtime",
       "ref": "review/vfio-device-gofer",
-      "head": "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
+      "head": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "Approved deferred-cleanup amendment is public at 1483832d9, with the attributed reply and existing review requests preserved. DCO passed; prior dual-ISA owning/source gates apply by exact tree. First Pass 3412 uploaded its pipeline but fan-out allocations were refused before agents started because of the rolling 30-day compute quota. Await external admission/review; no retry or ping.",
-      "updatedAt": "2026-11-19T01:19:23.138983+00:00",
+      "summary": "The direct posix_error dependency is public in 99558da887. Ayush received the reply and a new review request. DCO passed. First Pass failed on this head.",
+      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -58213,10 +58215,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
-        "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Approved deferred-cleanup amendment is public at 1483832d9, with the attributed reply and existing review requests preserved. DCO passed; prior dual-ISA owning/source gates apply by exact tree. First Pass 3412 uploaded its pipeline but fan-out allocations were refused before agents started because of the rolling 30-day compute quota. Await external admission/review; no retry or ping.",
-        "nextAction": "Wait for quota/admission or maintainer review events. Do not retry qualification or ping reviewers; preserved device/performance limits remain.",
+        "sourceHead": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
+        "observedAt": "2026-12-01T19:07:12.049399+00:00",
+        "disposition": "The direct posix_error dependency is public in 99558da887. Ayush received the reply and a new review request. DCO passed. First Pass failed on this head.",
+        "nextAction": "Follow the new head’s First Pass result and reviewer responses.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58246,11 +58248,12 @@
           "https://github.com/tamird/gvisor/actions/runs/44355859825",
           "https://github.com/gvisor/gvisor/pull/16743#pullrequestreview-6122113107",
           "https://github.com/gvisor/gvisor/pull/16743#issuecomment-7294604187",
-          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4746736764"
+          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4746736764",
+          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4759356937"
         ],
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
+        "recheckCondition": "A changed CI result or reviewer response.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "mergeable": "CONFLICTING",
+        "mergeable": "MERGEABLE",
         "qualificationHistory": [
           {
             "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58655,8 +58658,8 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
-        "technicalOwner": "fuse_full20_resume",
+        "curatedAt": "2026-12-01T19:07:12.049399+00:00",
+        "technicalOwner": "root",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
           "source": "4f51c3b3a663f39cb1dec661f83406e4f014348a",
@@ -58783,7 +58786,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Amendment delivered; quota-blocked upstream fan-out.",
+        "stage": "The direct posix_error dependency is public in 99558da887.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -59089,7 +59092,9 @@
           "bodySHA256": "9f9949e84390946a59828fd4eb1983b752e40e620fb33c2ffe4942063806dcf7",
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
-      }
+      },
+      "reviewDecision": "REVIEW_REQUIRED",
+      "recheckCondition": "A changed CI result or reviewer response."
     },
     {
       "id": "branch:vfio-eventfd-irq-syscall",
@@ -115473,22 +115478,28 @@
       "url": "https://github.com/google/gvisor/pull/17873",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-11-22T22:40:51.591862+00:00",
-      "summary": "Exact 967d146c remains OPEN/MERGEABLE/REVIEW_REQUIRED. Native Go export 45077224798 is now SUCCESS, as are lint/Gazelle/header and DCO. First Pass 2354 still fails pipeline upload exit 80; both canonical log reads were empty, so its cause remains unverified and no tests ran. No quota or retry inference follows.",
+      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
+      "summary": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a moves reset and verification into the operation table and updates the existing benchmark loop. Fork qualification is running.",
       "followup": {
-        "owner": "root",
+        "owner": "fd_review",
         "sourceHead": "967d146c614ab2c3897fdfb28a42ad96db423a5c",
-        "observedAt": "2026-11-22T22:40:51.591862+00:00",
-        "disposition": "Exact 967d146c remains OPEN/MERGEABLE/REVIEW_REQUIRED. Native Go export 45077224798 is now SUCCESS, as are lint/Gazelle/header and DCO. First Pass 2354 still fails pipeline upload exit 80; both canonical log reads were empty, so its cause remains unverified and no tests ran. No quota or retry inference follows.",
-        "nextAction": "Root alone follows canonical First Pass 2354 evidence and existing relkochta/shailend-g review requests. Native completion does not clear the failed upload or establish main-pipeline results. No manual retry or duplicate outreach is authorized.",
-        "recheckCondition": "Actual provider evidence/check change, reviewer feedback, source/head or landing event.",
+        "observedAt": "2026-12-01T19:07:12.049399+00:00",
+        "disposition": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a moves reset and verification into the operation table and updates the existing benchmark loop. Fork qualification is running.",
+        "nextAction": "Read the terminal qualification result, then present the qualified amendment for Tamir’s review.",
+        "recheckCondition": "Fork run 46722045134 completes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17873",
           "https://buildkite.com/gvisor/first-pass/builds/2354#01a20559-397d-4670-9135-7495bc8ccee8",
           "https://github.com/tamird/gvisor/actions/runs/45077224798",
-          "https://github.com/gvisor/gvisor/actions/runs/45077224798/job/137377043905"
-        ]
-      }
+          "https://github.com/gvisor/gvisor/actions/runs/45077224798/job/137377043905",
+          "https://github.com/gvisor/gvisor/pull/17873#pullrequestreview-6136090748",
+          "https://github.com/tamird/gvisor/commit/25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
+          "https://github.com/tamird/gvisor/actions/runs/46722045134"
+        ],
+        "curatedAt": "2026-12-01T19:07:12.049399+00:00"
+      },
+      "reviewDecision": "APPROVED",
+      "recheckCondition": "Fork run 46722045134 completes."
     },
     {
       "id": "pr:bazel-contrib/rules_lint:1112",
@@ -162562,5 +162573,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T15:18:02.194393+00:00"
+  "updatedAt": "2026-12-01T19:07:12.049399+00:00"
 }
