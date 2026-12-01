@@ -45,6 +45,14 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 	if fn == nil || fn.Parent() != nil || fn.Signature.Recv() == nil {
 		return nil
 	}
+	// Promoted and bound-method wrappers may share the method's Object but
+	// take a different receiver layout. Only generic instances retain the
+	// declaration's field indices.
+	if origin := fn.Origin(); origin != nil {
+		fn = origin
+	} else if fn.Synthetic != "" {
+		return nil
+	}
 	obj, ok := fn.Object().(*types.Func)
 	if !ok {
 		return nil
@@ -56,8 +64,19 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 		}
 		return nil
 	}
-	if len(fn.Params) != 2 || len(fn.Blocks) != 1 {
+	if len(fn.Params) != 2 || len(fn.Blocks) == 0 {
 		return nil
+	}
+	// SSA adds a return-only recovery block for functions with defers.
+	// No additional ordinary control-flow path is part of this contract.
+	for _, block := range fn.Blocks[1:] {
+		if block != fn.Recover || len(block.Instrs) != 1 {
+			return nil
+		}
+		ret, ok := block.Instrs[0].(*ssa.Return)
+		if !ok || len(ret.Results) != 0 {
+			return nil
+		}
 	}
 	sig, ok := fn.Params[1].Type().Underlying().(*types.Signature)
 	if !ok || sig.Params().Len() != 0 || sig.Results().Len() != 0 {
