@@ -1113,12 +1113,7 @@ func (pc *passContext) checkFunction(call callCommon, fn *ssa.Function, lff *loc
 		// they are not explicitly invoked here. Note that this can
 		// happen if the anonymous functions are e.g. passed only as
 		// parameters or used to initialize some structure.
-		// A named helper's inline return does not validate its declaration's
-		// exit contract. Keep its standalone analysis pending regardless of
-		// whether a caller appears earlier in the source.
-		if parent == nil || fn.Object() == nil {
-			pc.functions[fn] = struct{}{}
-		}
+		pc.functions[fn] = struct{}{}
 	}()
 	if _, ok := pc.functions[fn]; !force && ok {
 		// This function has already been analyzed at least once.
