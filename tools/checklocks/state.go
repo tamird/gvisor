@@ -89,6 +89,8 @@ type lockState struct {
 
 // valueIDAllocator allocates deterministic unique numbers for SSA values.
 type valueIDAllocator struct {
+	// root's parameters already have unique names in the initial lock state.
+	root *ssa.Function
 	mu   sync.Mutex
 	ids  map[ssa.Value]uint64
 	next uint64
@@ -444,6 +446,50 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
+// forgetCallMemory invalidates cached contents reachable from reference
+// arguments. Evaluated loads still identify the original pointer, but a
+// later dereference must not reuse a value the callee could have overwritten.
+func (l *lockState) forgetCallMemory(args []ssa.Value) {
+	reachable := make(map[string]struct{})
+	for _, arg := range args {
+		switch arg.Type().Underlying().(type) {
+		case *types.Pointer, *types.Interface, *types.Map, *types.Slice:
+			key, _ := l.valueAndObject(arg)
+			reachable[key] = struct{}{}
+		}
+	}
+	var changed []string
+	seen := make(map[string]struct{})
+	for len(reachable) != 0 {
+		next := make(map[string]struct{})
+		for addr, value := range l.stored {
+			if _, ok := seen[addr]; ok {
+				continue
+			}
+			for base := range reachable {
+				if addr != base && !strings.HasPrefix(addr, "&("+base+".") && !strings.HasPrefix(addr, "&("+base+"[") {
+					continue
+				}
+				changed = append(changed, addr)
+				seen[addr] = struct{}{}
+				next[value.key] = struct{}{}
+				break
+			}
+		}
+		reachable = next
+	}
+	if len(changed) == 0 {
+		return
+	}
+	slices.Sort(changed)
+	l.modify()
+	for _, addr := range changed {
+		l.stored[addr] = valueIdentity{
+			key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1)), object: l.stored[addr].object,
+		}
+	}
+}
+
 // returnFrom imports a synchronous callee's effects while preserving the
 // caller's evaluated values, bindings and pending defers.
 func (l *lockState) returnFrom(other *lockState) {
@@ -463,6 +509,12 @@ func (l *lockState) intersect(other *lockState) {
 		return !ok || info.exclusive != otherInfo.exclusive
 	})
 	maps.DeleteFunc(l.aliases, func(key, value string) bool { return other.aliases[key] != value })
+	l.intersectValues(other)
+}
+
+// intersectValues retains the known values shared by both paths.
+func (l *lockState) intersectValues(other *lockState) {
+	l.modify()
 	maps.DeleteFunc(l.bindings, func(key, value ssa.Value) bool { return other.bindings[key] != value })
 	// Once any memory facts disagree, missing entries cannot mean untouched
 	// initial contents. Cached reads that agree remain valid across the join.
@@ -610,6 +662,11 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 	v = l.bound(v)
 	switch x := v.(type) {
 	case *ssa.Parameter:
+		// An unbound callback parameter is not a caller parameter with
+		// the same name. Explicit argument bindings were followed above.
+		if l.valueIDs != nil && x.Parent() != l.valueIDs.root {
+			return fmt.Sprintf("{param:%s#%d}", x.Name(), l.valueIDs.idFor(x)), x.Object()
+		}
 		return fmt.Sprintf("{param:%s}", x.Name()), x.Object()
 	case *ssa.Global:
 		return globalLockKey(x.Pkg.Pkg.Path(), x.Name()), x.Object()
