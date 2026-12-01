@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T10:14:18.425966+00:00",
+    "updatedAt": "2026-12-01T12:13:13.245522+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -122,6 +122,12 @@
       "attribution": "Keep delegated attribution in public prose.",
       "boundaries": "Preserve separate source, publication, merge and sensitive-work holds; this is not permission for unrelated outreach.",
       "recordedAt": "2026-11-28T16:07:17.254690+00:00"
+    },
+    "sourceApprovalAuthorization": {
+      "principal": "tamird",
+      "scope": "LGTM means code approval and DCO approval for the reviewed change. Native review re-request is always allowed within authorized work.",
+      "recordedAt": "2026-12-01T12:08:03.497370+00:00",
+      "boundaries": "Preserve exact source/publication/merge and sensitive-work holds; no merge or unrelated outreach authority."
     }
   },
   "groups": [
@@ -900,13 +906,13 @@
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
       "updatedAt": "2026-11-25T21:04:58.790048+00:00",
-      "summary": "Fork 3aa1b019f replaces the unused wheel parser and unrelated cleanup with a fail-closed pip guard in repoRefs and one regression. All 51 Go cases, two NoGo validators, source checks and the 226-dependency catalog passed; both final source reviews cleared it. Root’s amendment/trailer-execution-override/reply question is pending. Public e43144b9c is unchanged and the internal merge hold remains.",
+      "summary": "Approved source amendment is public at f2476ffea1406271832b4792a9b018f312a1dad9, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain. The independent internal merge hold remains active.",
       "followup": {
         "owner": "root",
-        "disposition": "Fork 3aa1b019f replaces the unused wheel parser and unrelated cleanup with a fail-closed pip guard in repoRefs and one regression. All 51 Go cases, two NoGo validators, source checks and the 226-dependency catalog passed; both final source reviews cleared it. Root’s amendment/trailer-execution-override/reply question is pending. Public e43144b9c is unchanged and the internal merge hold remains.",
-        "sourceHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
+        "disposition": "Approved source amendment is public at f2476ffea1406271832b4792a9b018f312a1dad9, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain. The independent internal merge hold remains active.",
+        "sourceHead": "f2476ffea1406271832b4792a9b018f312a1dad9",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "nextAction": "Await the existing exact amendment/trailer-execution-override/reply decision; root owns authorized delivery after approval. Preserve the internal-exception propagation hold before merge. No retry of the rejected trailer operation, upstream update, reply or new personal question by the tracker owner.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review; preserve independent holds. No source/publication or DCO execution question remains.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15114#issuecomment-6269971682",
           "https://github.com/tamird/gvisor/commit/7856cf4d0b68716fb257595d34c90c7d5b21e1ba",
@@ -925,7 +931,7 @@
         ],
         "mergeable": "CONFLICTING",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
+        "curatedAt": "2026-12-01T12:11:05.963045+00:00",
         "currentConflictObservation": {
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
           "basePrefix": "d6f0d47621",
@@ -1089,7 +1095,7 @@
           "nextAction": "Root awaits the existing maintainer hold disposition; do not send another follow-up or revise source under the hold. Any later authorized revision must preserve the landed SPDX LicenseRef handling and graph.repoRefs refactor in the sole conflicting file.",
           "sourceHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf"
         },
-        "stage": "Qualified minimal pip guard; amendment/trailer/reply decision pending.",
+        "stage": "Approved amendment and reply delivered; upstream follow-up.",
         "actionableComment": {
           "kind": "review",
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
@@ -1207,9 +1213,11 @@
           "qualifiedForSourceReview": true,
           "upstreamAmended": false,
           "internalMergeHold": "Preserved; source/publication approval does not authorize merge."
-        }
+        },
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/15114#issuecomment-7310684967",
+        "publicationReceipt": "18051-15114-approved-publication-receipt.json"
       },
-      "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
+      "head": "f2476ffea1406271832b4792a9b018f312a1dad9",
       "evidence": [
         {
           "label": "Current conflicting master",
@@ -1278,19 +1286,24 @@
         }
       },
       "recheckCondition": "Maintainer’s exception/hold response or explicit user direction, then source-bound conflict assessment and required validation.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
-        "baseHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
-        "url": "https://github.com/tamird/gvisor/commit/3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
-        "title": "Reject unaudited pip hubs",
-        "summary": "Root’s exact amendment, trailer-execution override and supplied reply question was accepted by the async tool; unanswered. Owning51-case/two-NoGo, source and all 226 catalog checks passed, and both final reviewers cleared 3aa. The internal merge hold remains.",
-        "body": "Dependency enumeration treats unrecognized extensions as toolchains, so importing a pip hub could silently omit its wheel dependencies from the license catalog.\n\nReject pip extensions in repoRefs until wheel auditing is introduced with the first imported hub. The current module defines Python toolchains but no pip hub. This replaces the unexercised wheel parser with the requested fail-closed guard and a regression test at the repository-selection boundary.\n\nPosted by Codex on behalf of @tamird.\n\n\nThe candidate has no DCO trailer because automatic review rejected that authorized commit operation. The existing question includes the exact execution override to add the trailer before publication; no repeated attempt or new human-certification request is implied. The existing internal-exception propagation hold before merge is unchanged.\n\nProposed reply:\n\nReplaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Replaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git range-diff e43144b9c14879ea75fb6e7a0221da20d55698cf^! 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca^!",
-        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
+          "baseHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
+          "url": "https://github.com/tamird/gvisor/commit/3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
+          "title": "Reject unaudited pip hubs",
+          "summary": "Root’s exact amendment, trailer-execution override and supplied reply question was accepted by the async tool; unanswered. Owning51-case/two-NoGo, source and all 226 catalog checks passed, and both final reviewers cleared 3aa. The internal merge hold remains.",
+          "body": "Dependency enumeration treats unrecognized extensions as toolchains, so importing a pip hub could silently omit its wheel dependencies from the license catalog.\n\nReject pip extensions in repoRefs until wheel auditing is introduced with the first imported hub. The current module defines Python toolchains but no pip hub. This replaces the unexercised wheel parser with the requested fail-closed guard and a regression test at the repository-selection boundary.\n\nPosted by Codex on behalf of @tamird.\n\n\nThe candidate has no DCO trailer because automatic review rejected that authorized commit operation. The existing question includes the exact execution override to add the trailer before publication; no repeated attempt or new human-certification request is implied. The existing internal-exception propagation hold before merge is unchanged.\n\nProposed reply:\n\nReplaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Replaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
+          "reviewCommand": "git range-diff e43144b9c14879ea75fb6e7a0221da20d55698cf^! 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca^!",
+          "recordedAt": "2026-12-01T02:26:28.073711+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:11:05.963045+00:00",
+          "note": "User approved exact amendment/reply and DCO execution; final published head verified by owner."
+        }
+      ]
     },
     {
       "id": "pr:15111",
@@ -2670,11 +2683,11 @@
       "status": "open",
       "reviewDecision": null,
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Exact comment-only candidate bba13b5920 removes the three misleading #16868 TODOs and explains the two still-needed suppressions. The existing async amendment/reply question is pending. Public #14361 remains d5d4d36bb4; no source amendment or reply has been sent. Independent performance, CI and import conditions remain.",
+      "summary": "The bba13b comment-only amendment/reply decision is withdrawn. Root is pursuing helper-acquired callback lock support in open #16868; preserve both necessary suppressions and all independent performance, CI and import holds. Public source is unchanged.",
       "followup": {
-        "disposition": "Exact comment-only candidate bba13b5920 removes the three misleading #16868 TODOs and explains the two still-needed suppressions. The existing async amendment/reply question is pending. Public #14361 remains d5d4d36bb4; no source amendment or reply has been sent. Independent performance, CI and import conditions remain.",
+        "disposition": "The bba13b comment-only amendment/reply decision is withdrawn. Root is pursuing helper-acquired callback lock support in open #16868; preserve both necessary suppressions and all independent performance, CI and import holds. Public source is unchanged.",
         "owner": "root",
-        "nextAction": "Await Tamir’s existing exact-source amendment/reply decision. On approval, the authorized owner delivers bba13b5920 and the supplied attributed reply; otherwise preserve public d5d4d36bb4. Do not ask again or treat approval as clearing independent holds.",
+        "nextAction": "Root owns the #16868 helper-acquired callback-lock work. Recheck actual checker capability before revising #14361; no bba13b publication or duplicate question.",
         "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -2693,7 +2706,7 @@
         ],
         "observedAt": "2026-11-30T10:04:50.447289+00:00",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
-        "curatedAt": "2026-11-30T12:03:21.354644+00:00",
+        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
         "candidate": {
           "head": "9c2cdb32898e9b4b03ec6ee594f1ad59abd4e7a0",
           "ciPrefix": "cdc33a4850e7",
@@ -2864,7 +2877,7 @@
           "commentId": "PRR_kwDOB9IlXs8AAAABa-JBuA",
           "url": "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368"
         },
-        "stage": "Comment-only amendment and reply awaiting Tamir decision.",
+        "stage": "Callback-checker follow-up; obsolete amendment withdrawn.",
         "dailyFeedbackInspection": {
           "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
           "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
@@ -2977,6 +2990,22 @@
           "note": "Verified delivery; no remaining amendment question.",
           "recordedAt": "2026-11-26T17:20:00.247741+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/14361#issuecomment-7198613515"
+        },
+        {
+          "kind": "amendment",
+          "status": "superseded",
+          "head": "bba13b59204b3d6e273a18505d7a30af8010f462",
+          "baseHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+          "url": "https://github.com/tamird/gvisor/commit/bba13b59204b3d6e273a18505d7a30af8010f462",
+          "title": "Remove misleading callback TODOs",
+          "summary": "The exact comment-only amendment and supplied reply were submitted in the existing async question and remain unanswered. Amend #14361 and post the reply only after Tamir answers; independent qualification, performance and import holds remain.",
+          "body": "Remove the three TODOs that incorrectly suggest #16868 will propagate the locks required by these callbacks. Keep both necessary +checklocksignore annotations and every executable statement unchanged.\n\nProposed reply:\n\nRemoved all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
+          "replyBody": "Removed all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
+          "reviewCommand": "git diff d5d4d36bb4ff63e5750adf5a1306ffa7586ff754 bba13b59204b3d6e273a18505d7a30af8010f462",
+          "recordedAt": "2026-11-30T12:03:21.354644+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "Tamir withdrew bba13b comment-only amendment; root is addressing helper-acquired callback locks via open #16868. #16866 is unrelated merged SysV IPC work."
         }
       ],
       "dcoAmendment": {
@@ -3005,20 +3034,7 @@
           "reviewedAt": "2026-10-10T14:31:51.129671+00:00"
         }
       },
-      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "bba13b59204b3d6e273a18505d7a30af8010f462",
-        "baseHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
-        "url": "https://github.com/tamird/gvisor/commit/bba13b59204b3d6e273a18505d7a30af8010f462",
-        "title": "Remove misleading callback TODOs",
-        "summary": "The exact comment-only amendment and supplied reply were submitted in the existing async question and remain unanswered. Amend #14361 and post the reply only after Tamir answers; independent qualification, performance and import holds remain.",
-        "body": "Remove the three TODOs that incorrectly suggest #16868 will propagate the locks required by these callbacks. Keep both necessary +checklocksignore annotations and every executable statement unchanged.\n\nProposed reply:\n\nRemoved all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
-        "replyBody": "Removed all three TODOs pointing to #16868. Both suppressions are still needed.\n\nPosted by Codex on behalf of @tamird.",
-        "reviewCommand": "git diff d5d4d36bb4ff63e5750adf5a1306ffa7586ff754 bba13b59204b3d6e273a18505d7a30af8010f462",
-        "recordedAt": "2026-11-30T12:03:21.354644+00:00"
-      }
+      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change."
     },
     {
       "id": "pr:14360",
@@ -39918,13 +39934,13 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-11-24T12:39:14.280154+00:00",
-      "summary": "Source-equivalent conflict refresh 2d30495f2a is delivered. AMD64/ARM64 Tomcat archive/context builds and Buildifier/spelling passed; notice 7298338418 is posted. Relkochta’s old approval was dismissed; zkoopmans is already requested. Automatic review blocked the native re-request despite standing authority. Root’s exact-operation override question is pending; no new source decision or blind rebase is required.",
+      "summary": "Source-equivalent conflict refresh 2d30495f2a and packaging/source checks remain delivered. Relkochta and zkoopmans are both natively requested; exact-operation override completed and verified. No source or execution decision remains.",
       "followup": {
         "owner": "root",
         "sourceHead": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
         "observedAt": "2026-11-24T13:45:26.628504+00:00",
-        "disposition": "Source-equivalent conflict refresh 2d30495f2a is delivered. AMD64/ARM64 Tomcat archive/context builds and Buildifier/spelling passed; notice 7298338418 is posted. Relkochta’s old approval was dismissed; zkoopmans is already requested. Automatic review blocked the native re-request despite standing authority. Root’s exact-operation override question is pending; no new source decision or blind rebase is required.",
-        "nextAction": "Root follows the existing exact-operation override question for relkochta’s native re-request, then genuine current-head CI/review/import events. Preserve the pending zkoopmans request. No tracker retry, duplicate notice, source edit or merge action.",
+        "disposition": "Source-equivalent conflict refresh 2d30495f2a and packaging/source checks remain delivered. Relkochta and zkoopmans are both natively requested; exact-operation override completed and verified. No source or execution decision remains.",
+        "nextAction": "Follow requested maintainer review and exact-head CI; no duplicate re-request.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ce539633fa36f5f73f9e85a1cdc907be23ef1be5",
           "https://github.com/tamird/gvisor/actions/runs/45330776339",
@@ -40010,8 +40026,8 @@
           "nextAction": "Root follows actual quota/admission recovery, a newly admitted current-head run, maintainer review or import. Canonical diagnosis is complete; no unchanged retry, duplicate diagnosis, quota outreach, source amendment or merge is authorized.",
           "sourceHead": "ce539633fa36f5f73f9e85a1cdc907be23ef1be5"
         },
-        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
-        "stage": "Rebase delivered; exact reviewer-request execution override pending.",
+        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
+        "stage": "Review requests delivered.",
         "deliveredConflictRefresh": {
           "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16462-conflict-refresh.json",
@@ -40130,16 +40146,21 @@
         "owner": "root",
         "nextAction": "This conflict is the dated pre-delivery observation at 9354eb0ee. The publisher verified delivered current source ce539633f as MERGEABLE and posted its notice. Follow actual current-head CI/review/import; do not prepare another rebase from this older observation."
       },
-      "contributorReview": {
-        "kind": "exception",
-        "status": "pending",
-        "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
-        "url": "https://github.com/tamird/gvisor/commit/2d30495f2a721aed81f388b9c1420701e8cf21fd",
-        "title": "Allow the existing reviewer re-request",
-        "summary": "Root’s exact-operation override question was accepted by the async tool and is unanswered. Standing outreach authorization already exists; automatic review blocked this one native operation after the rebase dismissed relkochta’s approval. This is not a new source review or merge decision.",
-        "body": "Allow the native POST repos/gvisor/gvisor/pulls/16462/requested_reviewers with reviewers[]=relkochta on exact head 2d30495f2a721aed81f388b9c1420701e8cf21fd. Preserve zkoopmans’s existing request. The source-equivalent rebase, both architecture packaging builds, source checks and rebase notice are delivered.\n\nAutomatic approval review rejected the re-request by claiming absent reviewer-notification authority, despite the existing standing user grant. Root owns this execution override; no retry or duplicate request was made by the tracker owner.",
-        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "exception",
+          "status": "delivered",
+          "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
+          "url": "https://github.com/tamird/gvisor/commit/2d30495f2a721aed81f388b9c1420701e8cf21fd",
+          "title": "Allow the existing reviewer re-request",
+          "summary": "Root’s exact-operation override question was accepted by the async tool and is unanswered. Standing outreach authorization already exists; automatic review blocked this one native operation after the rebase dismissed relkochta’s approval. This is not a new source review or merge decision.",
+          "body": "Allow the native POST repos/gvisor/gvisor/pulls/16462/requested_reviewers with reviewers[]=relkochta on exact head 2d30495f2a721aed81f388b9c1420701e8cf21fd. Preserve zkoopmans’s existing request. The source-equivalent rebase, both architecture packaging builds, source checks and rebase notice are delivered.\n\nAutomatic approval review rejected the re-request by claiming absent reviewer-notification authority, despite the existing standing user grant. Root owns this execution override; no retry or duplicate request was made by the tracker owner.",
+          "recordedAt": "2026-12-01T02:26:28.073711+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "Exact native reviewer request execution override completed. Earlier automatic-review rejection is history, not an outstanding gate."
+        }
+      ]
     },
     {
       "id": "branch:proc-immutable-pid-dirs-synthetic",
@@ -57909,7 +57930,7 @@
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "Fork 3f393c79ae passed 39 Go cases with two declared UDS skips, production NoGo, all five source checks, both-ISA runsc/VFIO builds, six runner Go cases plus runner NoGo per consumer, and strict checks with zero diagnostics. Both independent reviews cleared the source. The existing amendment/DCO-override/reply question is pending; public c7aee950f is unchanged. No fresh hardware, EMFILE/device reproduction or performance result is claimed.",
+      "summary": "The 3f393c79a amendment decision is withdrawn. Owner is revising Open to defer cleanup and transfer ownership explicitly on success. Prior qualification stays scoped to3f; public c7 remains unchanged and conflicting. No amendment or DCO override is pending for the rejected candidate.",
       "updatedAt": "2026-11-19T01:19:23.138983+00:00",
       "settledReviews": [
         {
@@ -57930,6 +57951,22 @@
           "outcome": "posted",
           "at": "2026-11-18T02:42:04.017074+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16743#discussion_r4608553187"
+        },
+        {
+          "kind": "amendment",
+          "status": "superseded",
+          "head": "3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
+          "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+          "url": "https://github.com/tamird/gvisor/commit/3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
+          "title": "Correct exclusive-device descriptor cleanup",
+          "summary": "Root’s exact amendment, DCO execution override and supplied reply question was accepted by the async tool; unanswered. Required affected validation and both independent reviews passed. Public c7 remains unchanged; physical-device and performance limits retain their scope.",
+          "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Close that newly opened descriptor if mandatory duplication fails, before returning the error. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\n\nThe preview has no DCO trailer because automatic review rejected the authorized trailer operation. Root’s existing question includes the exact execution override; no repeated attempt or new human-certification request was made.\n\nProposed reply:\n\nClosed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Closed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+          "reviewCommand": "git range-diff c7aee950fd7b714652f8122c1b0ff4c52406bb0e^! 3f393c79aeede9867d89e992e5afdcd7aadcbdcc^!",
+          "recordedAt": "2026-12-01T02:28:23.757833+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-01T12:10:00.026165+00:00",
+          "note": "Tamir did not approve3f393c79a; amendment decision withdrawn. Owner revising Open with deferred cleanup and explicit successful ownership transfer."
         }
       ],
       "evidence": [
@@ -57950,8 +57987,8 @@
         "owner": "root",
         "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Fork 3f393c79ae passed 39 Go cases with two declared UDS skips, production NoGo, all five source checks, both-ISA runsc/VFIO builds, six runner Go cases plus runner NoGo per consumer, and strict checks with zero diagnostics. Both independent reviews cleared the source. The existing amendment/DCO-override/reply question is pending; public c7aee950f is unchanged. No fresh hardware, EMFILE/device reproduction or performance result is claimed.",
-        "nextAction": "Await Tamir’s existing exact amendment/DCO-execution-override/reply decision. Root owns any authorized delivery. Preserve the explicit physical-device, performance and historical-evidence limits; no new source, rejected-operation retry, qualification or outreach by the tracker owner.",
+        "disposition": "The 3f393c79a amendment decision is withdrawn. Owner is revising Open to defer cleanup and transfer ownership explicitly on success. Prior qualification stays scoped to3f; public c7 remains unchanged and conflicting. No amendment or DCO override is pending for the rejected candidate.",
+        "nextAction": "Owning agent revises Open cleanup/ownership transfer, qualifies affected inputs and returns a new candidate for review; preserve device/performance limits and existing requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58390,7 +58427,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T02:28:23.757833+00:00",
+        "curatedAt": "2026-12-01T12:10:00.026165+00:00",
         "technicalOwner": "fuse_full20_resume",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -58518,7 +58555,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Qualified correction; amendment/DCO override/reply decision pending.",
+        "stage": "Revision required; previous decision withdrawn.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58805,19 +58842,6 @@
           "bodySHA256": "9f9949e84390946a59828fd4eb1983b752e40e620fb33c2ffe4942063806dcf7",
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
-        "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
-        "url": "https://github.com/tamird/gvisor/commit/3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
-        "title": "Correct exclusive-device descriptor cleanup",
-        "summary": "Root’s exact amendment, DCO execution override and supplied reply question was accepted by the async tool; unanswered. Required affected validation and both independent reviews passed. Public c7 remains unchanged; physical-device and performance limits retain their scope.",
-        "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Close that newly opened descriptor if mandatory duplication fails, before returning the error. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\n\nThe preview has no DCO trailer because automatic review rejected the authorized trailer operation. Root’s existing question includes the exact execution override; no repeated attempt or new human-certification request was made.\n\nProposed reply:\n\nClosed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Closed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git range-diff c7aee950fd7b714652f8122c1b0ff4c52406bb0e^! 3f393c79aeede9867d89e992e5afdcd7aadcbdcc^!",
-        "recordedAt": "2026-12-01T02:28:23.757833+00:00"
       }
     },
     {
@@ -69766,7 +69790,7 @@
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "Root verified exact 856ba0e2a: Socket.Read uses the host fd directly without a recvClosed check; the sole check is in RecvMsg and excludes streams, while Shutdown stores true for non-packet sockets including streams. The runtime outcomes remain Shayon’s report, not independent reproduction. Source author adios-404 owns any revision/tests, compatibility tag/rationale and ABI-only wording; root retains reviewer assessment. Existing source holds and source-scoped CI gates remain.",
+      "summary": "Tamir’s TCP reconnect and AF_PACKET thread is answered and resolved on exact 856ba0e2a, with attributed reply 4753895621. Independently Shayon’s read/readv, stream flag assignment, ABI wording and compatibility-tag findings remain author-owned; no whole-PR approval or source adoption.",
       "updatedAt": "2026-11-18T13:38:30.011543+00:00",
       "evidence": [
         {
@@ -69822,6 +69846,20 @@
           "outcome": "approved",
           "at": "2026-11-03T14:06:49Z",
           "url": "https://github.com/google/gvisor/pull/16793#discussion_r4455752167"
+        },
+        {
+          "kind": "reply",
+          "status": "delivered",
+          "head": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+          "url": "https://github.com/google/gvisor/pull/16793",
+          "title": "Reply and resolve Tamir’s addressed thread",
+          "summary": "The existing accepted question authorizes the supplied reply and resolution of only PRRT_kwDOB9IlXs6yvcUu if Tamir answers; still unanswered. Separate Shayon findings remain author-owned.",
+          "body": "856ba0e2a addresses both cases I raised: TCP reconnect uses the normal receive path, and rejected packet-socket shutdown leaves receive waiting. Thanks for adding the regression tests.\n\nPosted by Codex on behalf of @tamird.",
+          "recordedAt": "2026-12-01T12:12:55.380159+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:13:13.245522+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16793#discussion_r4753895621",
+          "note": "Tamir approved; root posted exact attributed reply and resolved only PRRT_kwDOB9IlXs6yvcUu, readback isResolved:true."
         }
       ],
       "followup": {
@@ -69830,19 +69868,20 @@
         "providerHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "mergeable": "MERGEABLE",
         "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
-        "observedAt": "2026-11-30T10:04:50.447289+00:00",
-        "disposition": "Root verified exact 856ba0e2a: Socket.Read uses the host fd directly without a recvClosed check; the sole check is in RecvMsg and excludes streams, while Shutdown stores true for non-packet sockets including streams. The runtime outcomes remain Shayon’s report, not independent reproduction. Source author adios-404 owns any revision/tests, compatibility tag/rationale and ABI-only wording; root retains reviewer assessment. Existing source holds and source-scoped CI gates remain.",
-        "nextAction": "Recheck a changed head or substantive author response. adios-404 owns any justified code/tests, compatibility tag/rationale and ABI-only wording; root retains review assessment. No outreach, source adoption or qualification in this task.",
+        "observedAt": "2026-12-01T12:12:55.380159+00:00",
+        "disposition": "Tamir’s TCP reconnect and AF_PACKET thread is answered and resolved on exact 856ba0e2a, with attributed reply 4753895621. Independently Shayon’s read/readv, stream flag assignment, ABI wording and compatibility-tag findings remain author-owned; no whole-PR approval or source adoption.",
+        "nextAction": "adios-404 owns the separate Shayon read/readv, stream flag assignment, ABI wording and compatibility-tag findings. Recheck actual author revision or response; Tamir’s addressed thread needs no further reply or decision.",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16793",
           "https://github.com/google/gvisor/pull/16793#pullrequestreview-6104958479",
           "https://github.com/google/gvisor/pull/16793#discussion_r4733323523",
           "https://github.com/google/gvisor/pull/16793#discussion_r4733323532",
-          "https://github.com/google/gvisor/pull/16793#discussion_r4733323540"
+          "https://github.com/google/gvisor/pull/16793#discussion_r4733323540",
+          "https://github.com/google/gvisor/pull/16793#discussion_r4462404944"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-11-30T12:03:48.741040+00:00",
+        "curatedAt": "2026-12-01T12:13:13.245522+00:00",
         "ownAuthorDCOLineage": {
           "observedAt": "2026-11-18T11:43:42.194827+00:00",
           "pr": 16793,
@@ -69943,7 +69982,7 @@
           },
           "retryAuthority": "Existing service account is read-only; no rerun performed or authorized by this record."
         },
-        "stage": "New reviewer findings routed for assessment.",
+        "stage": "Reviewer thread resolved; separate author findings remain.",
         "dailyFeedbackInspection": {
           "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
           "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
@@ -70027,6 +70066,25 @@
             "sourceAuthor": "adios-404",
             "nextCondition": "Changed head or author response; no outreach or qualification."
           }
+        },
+        "reviewerFollowthrough": {
+          "threadId": "PRRT_kwDOB9IlXs6yvcUu",
+          "rootURL": "https://github.com/google/gvisor/pull/16793#discussion_r4444407246",
+          "authorReplyURL": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944",
+          "head": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+          "decision": "Approved reply posted and only Tamir’s thread resolved.",
+          "causeOfMiss": "Earlier inspected marker cited the author response itself, prematurely hiding unresolved reviewer follow-through. Removed that marker; retained existing role separation.",
+          "supersededInspection": [
+            {
+              "id": "PRRC_kwDOB9IlXs8AAAABCfrlUA",
+              "url": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944",
+              "head": "8f7a1936f76cfcdf91ca815a4349471a80f3ded5",
+              "updatedAt": "2026-11-04T01:10:37Z",
+              "evidence": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944"
+            }
+          ],
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16793#discussion_r4753895621",
+          "isResolved": true
         }
       }
     },
@@ -107235,13 +107293,13 @@
       "repo": "google/gvisor",
       "number": 17490,
       "ref": "review/go-select-disk-test-subtests",
-      "head": "3adf654e7e15881c2c526487e333ea7ace6cf776",
+      "head": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
       "title": "Run the selected Go testdir subtests",
       "url": "https://github.com/google/gvisor/pull/17490",
       "group": "tests",
       "status": "open",
       "updatedAt": "2026-11-19T11:00:16.411290+00:00",
-      "summary": "Add -count=1 to the existing on-disk Go test command. The actual proctor repeated the selected case twice without a cached result; historical selection proof remains separately scoped. Exact fork 25be88e14a2a1af1667ee97f13401aa078b6b64f is qualified and cleared by final review. The existing amendment/reply question is pending; public 3adf654e7e15881c2c526487e333ea7ace6cf776 is unchanged.",
+      "summary": "Approved amendment is public at 25be88e14a2a1af1667ee97f13401aa078b6b64f. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
       "evidence": [
         {
           "label": "All 51 original systrap batch logs and complete case inventory",
@@ -107253,9 +107311,9 @@
         }
       ],
       "followup": {
-        "sourceHead": "3adf654e7e15881c2c526487e333ea7ace6cf776",
+        "sourceHead": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
         "owner": "root",
-        "nextAction": "Await Tamir’s existing exact-source amendment/reply decision. Do not ask again, update upstream source or post the reply before that decision. Preserve independent CI/import and source-scoped evidence limits.",
+        "nextAction": "Follow exact-head upstream checks and requested maintainer review; preserve other workstream holds.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
@@ -107268,8 +107326,8 @@
           "https://github.com/gvisor/gvisor/pull/17490#pullrequestreview-6118947258",
           "https://github.com/gvisor/gvisor/pull/17490#discussion_r4744266598"
         ],
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
-        "disposition": "Add -count=1 to the existing on-disk Go test command. The actual proctor repeated the selected case twice without a cached result; historical selection proof remains separately scoped. Exact fork 25be88e14a2a1af1667ee97f13401aa078b6b64f is qualified and cleared by final review. The existing amendment/reply question is pending; public 3adf654e7e15881c2c526487e333ea7ace6cf776 is unchanged.",
+        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
+        "disposition": "Approved amendment is public at 25be88e14a2a1af1667ee97f13401aa078b6b64f. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
         "currentAssessment": {
           "file": "proctor17490-readiness-assessment.json",
           "sha256": "fdb2da8ee997bc83495a2cfea995ab22bbb32ac1f34b8fad6ff93c27109d34ad"
@@ -107332,7 +107390,7 @@
           "nextAction": "Prepare missing-only latest-tip owner validation when provider capacity actually recovers or source/base changes require it. The fresh17808 build demonstrates a30-day compute quota rejection; do not rewrite source or blindly trigger the known rejected shared check.",
           "sourceHead": "3adf654e7e15881c2c526487e333ea7ace6cf776"
         },
-        "stage": "Qualified amendment and reply awaiting Tamir decision.",
+        "stage": "Amendment and reply delivered; CI/review follow-up.",
         "actionableComment": {
           "kind": "review",
           "head": "3adf654e7e15881c2c526487e333ea7ace6cf776",
@@ -107348,7 +107406,8 @@
           "qualifiedForSourceReview": true,
           "upstreamAmended": false,
           "personalQuestion": "Actual accepted async amendment/reply question, unanswered."
-        }
+        },
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/17490#discussion_r4753811841"
       },
       "dcoAmendment": {
         "oldHead": "9f3e63e134254bd8cd2a2e0ad49790d6dfe784ce",
@@ -107372,19 +107431,24 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
-        "baseHead": "3adf654e7e15881c2c526487e333ea7ace6cf776",
-        "url": "https://github.com/tamird/gvisor/commit/25be88e14a2a1af1667ee97f13401aa078b6b64f",
-        "title": "Execute every Go testdir repetition",
-        "summary": "The exact amendment and supplied attributed reply were asked in the existing accepted async question; unanswered per root. Source qualification and root’s final independent review are complete; public source is unchanged.",
-        "body": "Add -count=1 to the existing on-disk Go test command. The actual proctor repeated the selected case twice without a cached result; historical selection proof remains separately scoped.\n\nProposed reply:\n\nAdded `-count=1` so each proctor repetition executes the selected tests.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Added `-count=1` so each proctor repetition executes the selected tests.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git range-diff 3adf654e7e15881c2c526487e333ea7ace6cf776^! 25be88e14a2a1af1667ee97f13401aa078b6b64f^!",
-        "recordedAt": "2026-12-01T02:08:34.011997+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
+          "baseHead": "3adf654e7e15881c2c526487e333ea7ace6cf776",
+          "url": "https://github.com/tamird/gvisor/commit/25be88e14a2a1af1667ee97f13401aa078b6b64f",
+          "title": "Execute every Go testdir repetition",
+          "summary": "The exact amendment and supplied attributed reply were asked in the existing accepted async question; unanswered per root. Source qualification and root’s final independent review are complete; public source is unchanged.",
+          "body": "Add -count=1 to the existing on-disk Go test command. The actual proctor repeated the selected case twice without a cached result; historical selection proof remains separately scoped.\n\nProposed reply:\n\nAdded `-count=1` so each proctor repetition executes the selected tests.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Added `-count=1` so each proctor repetition executes the selected tests.\n\nPosted by Codex on behalf of @tamird.\n",
+          "reviewCommand": "git range-diff 3adf654e7e15881c2c526487e333ea7ace6cf776^! 25be88e14a2a1af1667ee97f13401aa078b6b64f^!",
+          "recordedAt": "2026-12-01T02:08:34.011997+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "User approved; exact source amendment, reply and relkochta re-request delivered and read back."
+        }
+      ]
     },
     {
       "id": "pr:17492",
@@ -115158,13 +115222,13 @@
       "type": "pr",
       "number": 17884,
       "repo": "google/gvisor",
-      "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
+      "head": "c2b66b50427c0f427996f1871744148ecf252d8c",
       "title": "Include fields and methods in linkname signatures",
       "url": "https://github.com/google/gvisor/pull/17884",
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "Reuse method.Signature directly, remove the unreachable receiver branch, and add the minimal composite regression that fails on the broken checker. Exact fork c2b66b50427c0f427996f1871744148ecf252d8c is qualified and cleared by final review. The existing amendment/reply question is pending; public 0c7e69e359dbfc284a7d109ad007395086a70cd4 is unchanged.",
+      "summary": "Approved amendment is public at c2b66b50427c0f427996f1871744148ecf252d8c. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
       "evidence": [
         {
           "label": "Published source",
@@ -115177,10 +115241,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
+        "sourceHead": "c2b66b50427c0f427996f1871744148ecf252d8c",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Reuse method.Signature directly, remove the unreachable receiver branch, and add the minimal composite regression that fails on the broken checker. Exact fork c2b66b50427c0f427996f1871744148ecf252d8c is qualified and cleared by final review. The existing amendment/reply question is pending; public 0c7e69e359dbfc284a7d109ad007395086a70cd4 is unchanged.",
-        "nextAction": "Await Tamir’s existing exact-source amendment/reply decision. Do not ask again, update upstream source or post the reply before that decision. Preserve independent CI/import and source-scoped evidence limits.",
+        "disposition": "Approved amendment is public at c2b66b50427c0f427996f1871744148ecf252d8c. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
+        "nextAction": "Follow exact-head upstream checks and requested maintainer review; preserve other workstream holds.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17884",
@@ -115190,7 +115254,7 @@
           "https://github.com/gvisor/gvisor/pull/17884#pullrequestreview-6118652953",
           "https://github.com/gvisor/gvisor/pull/17884#discussion_r4744054564"
         ],
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -115261,7 +115325,7 @@
           "nextAction": "Root follows existing ci-flake-dind-bridge integration/evidence conditions and real PR lifecycle events. Do not retry blindly, transfer quota causes to56035 or edit checklinkname source from this failure.",
           "sourceHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4"
         },
-        "stage": "Qualified amendment and reply awaiting Tamir decision.",
+        "stage": "Amendment and reply delivered; CI/review follow-up.",
         "actionableComment": {
           "kind": "review",
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -115277,21 +115341,27 @@
           "qualifiedForSourceReview": true,
           "upstreamAmended": false,
           "personalQuestion": "Actual accepted async amendment/reply question, unanswered."
-        }
+        },
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/17884#discussion_r4753812182"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "c2b66b50427c0f427996f1871744148ecf252d8c",
-        "baseHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
-        "url": "https://github.com/tamird/gvisor/commit/c2b66b50427c0f427996f1871744148ecf252d8c",
-        "title": "Simplify linkname method signatures",
-        "summary": "The exact amendment and supplied attributed reply were asked in the existing accepted async question; unanswered per root. Source qualification and root’s final independent review are complete; public source is unchanged.",
-        "body": "Reuse method.Signature directly, remove the unreachable receiver branch, and add the minimal composite regression that fails on the broken checker.\n\nProposed reply:\n\nRemoved the receiver branch and now pass `method.Signature()` directly. Added composite-signature regression coverage.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Removed the receiver branch and now pass `method.Signature()` directly. Added composite-signature regression coverage.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git range-diff 0c7e69e359dbfc284a7d109ad007395086a70cd4^! c2b66b50427c0f427996f1871744148ecf252d8c^!",
-        "recordedAt": "2026-12-01T02:08:34.011997+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "c2b66b50427c0f427996f1871744148ecf252d8c",
+          "baseHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
+          "url": "https://github.com/tamird/gvisor/commit/c2b66b50427c0f427996f1871744148ecf252d8c",
+          "title": "Simplify linkname method signatures",
+          "summary": "The exact amendment and supplied attributed reply were asked in the existing accepted async question; unanswered per root. Source qualification and root’s final independent review are complete; public source is unchanged.",
+          "body": "Reuse method.Signature directly, remove the unreachable receiver branch, and add the minimal composite regression that fails on the broken checker.\n\nProposed reply:\n\nRemoved the receiver branch and now pass `method.Signature()` directly. Added composite-signature regression coverage.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Removed the receiver branch and now pass `method.Signature()` directly. Added composite-signature regression coverage.\n\nPosted by Codex on behalf of @tamird.\n",
+          "reviewCommand": "git range-diff 0c7e69e359dbfc284a7d109ad007395086a70cd4^! c2b66b50427c0f427996f1871744148ecf252d8c^!",
+          "recordedAt": "2026-12-01T02:08:34.011997+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "User approved; exact source amendment, reply and relkochta re-request delivered and read back."
+        }
+      ]
     },
     {
       "id": "pr:17885",
@@ -117862,9 +117932,9 @@
       "url": "https://github.com/google/gvisor/pull/18022",
       "title": "Allow UDP bind(0) to exhaust reusable ports",
       "group": "ci-flakes",
-      "status": "open",
+      "status": "closed",
       "updatedAt": "2026-11-28T15:58:13.938477+00:00",
-      "summary": "Milan’s exact-head review says #18066 replaces this proposal. That alternative merged as b0a3b9e2d; root verified its updated UDP expectation and bind-to-EADDRINUSE assertion cover #18022. The existing closure-only question is pending. Public aa1518e26 remains open; the seven-build impact, old quota refusal and missing direct 7.4-RC route are retained as historical evidence, not an immediate retry/worker request.",
+      "summary": "Closed unmerged at aa1518e26 as superseded by merged #18066/b0a3b9e2d, whose UDP exhaustion expectation covers this proposal. Historical RC impact and quota/worker limits remain evidence; no source or closure decision remains.",
       "evidence": [
         {
           "label": "Published UDP test PR",
@@ -117913,10 +117983,10 @@
         "providerHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-01T10:14:18.425966+00:00",
-        "disposition": "Milan’s exact-head review says #18066 replaces this proposal. That alternative merged as b0a3b9e2d; root verified its updated UDP expectation and bind-to-EADDRINUSE assertion cover #18022. The existing closure-only question is pending. Public aa1518e26 remains open; the seven-build impact, old quota refusal and missing direct 7.4-RC route are retained as historical evidence, not an immediate retry/worker request.",
-        "nextAction": "Await Tamir’s existing closure-only decision for #18022. Root owns any later authorized closure; no new amendment question, reply, qualification, worker request or quota retry.",
+        "disposition": "Closed unmerged at aa1518e26 as superseded by merged #18066/b0a3b9e2d, whose UDP exhaustion expectation covers this proposal. Historical RC impact and quota/worker limits remain evidence; no source or closure decision remains.",
+        "nextAction": "No closure, amendment or qualification action remains; retain supersession evidence.",
         "recheckCondition": "Actual closure decision or substantive contradictory source/coverage evidence.",
-        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
+        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
         "mainFailureImpact": {
           "sourceHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
           "builds": [
@@ -117950,7 +118020,7 @@
           "prerequisite": "Selectable 7.4-RC worker or maintained bootable 7.4 syscall-test entrypoint.",
           "limits": "Current fork Ubuntu runners and 6.18.57 RBE workers do not supply that kernel. User-mode rules_qemu is not a kernel boot/test route. No RC run or confinement change attempted. Original 7.4-rc4 failure trace and 20 passing 6.18.57 cases remain distinct."
         },
-        "stage": "Verified supersession; closure-only decision pending.",
+        "stage": "Closed as superseded.",
         "actionableComment": {
           "kind": "review",
           "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
@@ -117973,16 +118043,21 @@
           "noExternalAction": true
         }
       },
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
-        "url": "https://github.com/google/gvisor/pull/18022",
-        "title": "Close #18022 as superseded by #18066",
-        "summary": "The existing closure-only question was accepted by the async tool and remains unanswered per root. This is separate from the six pending source amendments; no amendment, reply or closure occurred here.",
-        "body": "Close #18022 as superseded by merged #18066?\n\nRoot verified that merged b0a3b9e2d392a0cc3cb6314a84c175b825058b32 removes the old UDP reuse expectation and explicitly asserts bind returning EADDRINUSE after exhaustion, covering this proposal. Retain the historical seven-build impact, pre-agent quota failure and unavailable direct RC route as evidence; no new qualification is queued before the closure decision.",
-        "recordedAt": "2026-12-01T10:14:18.425966+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "closure",
+          "status": "closed",
+          "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+          "url": "https://github.com/google/gvisor/pull/18022",
+          "title": "Close #18022 as superseded by #18066",
+          "summary": "The existing closure-only question was accepted by the async tool and remains unanswered per root. This is separate from the six pending source amendments; no amendment, reply or closure occurred here.",
+          "body": "Close #18022 as superseded by merged #18066?\n\nRoot verified that merged b0a3b9e2d392a0cc3cb6314a84c175b825058b32 removes the old UDP reuse expectation and explicitly asserts bind returning EADDRINUSE after exhaustion, covering this proposal. Retain the historical seven-build impact, pre-agent quota failure and unavailable direct RC route as evidence; no new qualification is queued before the closure decision.",
+          "recordedAt": "2026-12-01T10:14:18.425966+00:00",
+          "outcome": "closed",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "User approved closure as superseded by merged #18066; live REST confirms closed, unmerged, exact aa1518e26."
+        }
+      ]
     },
     {
       "id": "branch:first-pass-syscall-fanout",
@@ -118676,16 +118751,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Fork 2c2342a971 passed AMD64 and ARM64 Do tests plus the native Gazelle reader in run 46558506842. Each architecture saved one entry; Gazelle restored the exact AMD64 entry and skipped its saver step. Both independent reviews cleared the full interface. The existing amendment/reply question is pending; public 977d30f63 is unchanged. Snapshots contain the designated producer’s outputs; no aggregate all-job output or speedup claim.",
+      "summary": "Minimal fork b3bde52ddf changes only key/restore-prefix workflow scoping against public 977d30f63. Actual concurrent Gazelle and Docker Governance callers passed, each saving a distinct workflow cache entry at the same revision; 2 checks each and cache-path/mount proofs passed. Root source review clear; final independent review pending. No upstream amendment or active approval question.",
       "updatedAt": "2026-11-29T19:07:17.324482+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Fork 2c2342a971 passed AMD64 and ARM64 Do tests plus the native Gazelle reader in run 46558506842. Each architecture saved one entry; Gazelle restored the exact AMD64 entry and skipped its saver step. Both independent reviews cleared the full interface. The existing amendment/reply question is pending; public 977d30f63 is unchanged. Snapshots contain the designated producer’s outputs; no aggregate all-job output or speedup claim.",
-        "nextAction": "Await Tamir’s existing exact2c amendment/reply decision. No upstream amendment or reply before that decision; no new qualification, duplicate question or cache/access-policy expansion.",
+        "disposition": "Minimal fork b3bde52ddf changes only key/restore-prefix workflow scoping against public 977d30f63. Actual concurrent Gazelle and Docker Governance callers passed, each saving a distinct workflow cache entry at the same revision; 2 checks each and cache-path/mount proofs passed. Root source review clear; final independent review pending. No upstream amendment or active approval question.",
+        "nextAction": "Complete proportional independent final review and return exact candidate for root source/publication decision. No upstream amendment yet.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
+        "curatedAt": "2026-12-01T12:10:00.026165+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -118700,7 +118775,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Qualified cache amendment/reply awaiting Tamir decision.",
+        "stage": "Minimal per-workflow replacement qualified; final review.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -118902,6 +118977,19 @@
           "qualifiedForSourceReview": true,
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/18050-single-writer-qualification-receipt.json",
           "upstreamAmended": false
+        },
+        "replacementCandidate": {
+          "head": "b3bde52ddf488e7050836e3e83eee3715a3d1330",
+          "base": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+          "url": "https://github.com/tamird/gvisor/commit/b3bde52ddf488e7050836e3e83eee3715a3d1330",
+          "ci": "d8955c66dbd11bd91476d4f28be0f44e798e89ce",
+          "runs": [
+            46642805423,
+            46642809186
+          ],
+          "scope": "Two key/prefix lines, workflow-scoped restores and saves. Matrix OS/ISA separation retained; Go caching jobs event-exclusive.",
+          "state": "Qualified actual native/Docker callers; final review pending",
+          "qualificationReceipt": "18050-workflow-key-candidate.json"
         }
       },
       "evidence": [
@@ -118957,21 +119045,24 @@
           "postedURL": "https://github.com/google/gvisor/pull/18050",
           "publishedHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "note": "Approved c706 source delivered at signed/DCO 977d30f63 with the identical tree; attributed reviewer notice delivered once."
+        },
+        {
+          "kind": "amendment",
+          "status": "superseded",
+          "head": "2c2342a971814812e1bd23257c47fb28dd0b3751",
+          "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+          "url": "https://github.com/tamird/gvisor/commit/2c2342a971814812e1bd23257c47fb28dd0b3751",
+          "title": "Use one Bazel cache writer per architecture",
+          "summary": "The exact 2c amendment and supplied reply were asked through the existing accepted async question; unanswered per root. Actual dual-ISA producer/reader/schema qualification and both independent source reviews passed; public 977d is unchanged.",
+          "body": "Restore Bazel disk, repository and Bazelisk caches across GitHub Actions workflows. Let Do tests produce the shared snapshot for each architecture after a successful build, and make the other callers restore-only. This avoids competing saves under one immutable key without duplicating archives per workflow. Each snapshot contains the writer’s outputs; readers still build anything missing.\n\nConfigure the same disk and repository directories for native Bazel and Make’s Docker builder. Build the exported Go branch in a linked worktree so generation leaves the workflow checkout intact. Keep local action manifests available to the workflow checker.\n\nGitHub scopes PR-created caches to the PR merge ref; default-branch caches remain reusable by PRs. No cache speedup or aggregate all-job output coverage is claimed.\n\n\nProposed reply:\n\nAll the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "All the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
+          "reviewCommand": "git range-diff 977d30f634d7070e5a6f390f971b2de2fa7f923f^! 2c2342a971814812e1bd23257c47fb28dd0b3751^!",
+          "recordedAt": "2026-12-01T02:26:28.073711+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-01T12:08:03.497370+00:00",
+          "note": "Tamir rejected the designated-writer design2c2342; replaced by minimal per-workflow key/prefix candidate b3bde52."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "2c2342a971814812e1bd23257c47fb28dd0b3751",
-        "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "url": "https://github.com/tamird/gvisor/commit/2c2342a971814812e1bd23257c47fb28dd0b3751",
-        "title": "Use one Bazel cache writer per architecture",
-        "summary": "The exact 2c amendment and supplied reply were asked through the existing accepted async question; unanswered per root. Actual dual-ISA producer/reader/schema qualification and both independent source reviews passed; public 977d is unchanged.",
-        "body": "Restore Bazel disk, repository and Bazelisk caches across GitHub Actions workflows. Let Do tests produce the shared snapshot for each architecture after a successful build, and make the other callers restore-only. This avoids competing saves under one immutable key without duplicating archives per workflow. Each snapshot contains the writer’s outputs; readers still build anything missing.\n\nConfigure the same disk and repository directories for native Bazel and Make’s Docker builder. Build the exported Go branch in a linked worktree so generation leaves the workflow checkout intact. Keep local action manifests available to the workflow checker.\n\nGitHub scopes PR-created caches to the PR merge ref; default-branch caches remain reusable by PRs. No cache speedup or aggregate all-job output coverage is claimed.\n\n\nProposed reply:\n\nAll the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "All the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git range-diff 977d30f634d7070e5a6f390f971b2de2fa7f923f^! 2c2342a971814812e1bd23257c47fb28dd0b3751^!",
-        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
-      }
+      ]
     },
     {
       "id": "pr:18051",
@@ -118982,19 +119073,19 @@
       "title": "Refund unused First Pass VM time",
       "url": "https://github.com/google/gvisor/pull/18051",
       "ref": "review/first-pass-timeout-refunds-20261128",
-      "head": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+      "head": "c7b2387071599738a8d2e7ce62bdc3263531b755",
       "status": "open",
-      "summary": "Final fork c7b2387071 addresses all four requests and the independent ambiguous-expiry failure finding. Binary, two functional cases, production/fixture NoGo and source checks pass; both final reviewers cleared exact c7. The actual amendment/replies question is pending. Public f5c911bd and deployment/realized-refund limits are unchanged.",
+      "summary": "Approved source amendment is public at c7b2387071599738a8d2e7ce62bdc3263531b755, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain.",
       "updatedAt": "2026-11-28T18:30:28.797644+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
-        "disposition": "Final fork c7b2387071 addresses all four requests and the independent ambiguous-expiry failure finding. Binary, two functional cases, production/fixture NoGo and source checks pass; both final reviewers cleared exact c7. The actual amendment/replies question is pending. Public f5c911bd and deployment/realized-refund limits are unchanged.",
-        "nextAction": "Await Tamir’s existing c7 amendment/four-thread-replies decision. Do not ask again, amend upstream source, resolve threads or send replies in this tracker update.",
+        "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+        "disposition": "Approved source amendment is public at c7b2387071599738a8d2e7ce62bdc3263531b755, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review; preserve independent holds. No source/publication or DCO execution question remains.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "stage": "Qualified c7 amendment and four replies awaiting Tamir decision.",
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
-        "publicationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/timeout-refunds-18051-published.json",
+        "stage": "Approved amendment and reply delivered; upstream follow-up.",
+        "curatedAt": "2026-12-01T12:11:05.963045+00:00",
+        "publicationReceipt": "18051-15114-approved-publication-receipt.json",
         "admission": {
           "build": 3089,
           "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
@@ -119242,7 +119333,8 @@
             "qualified": false,
             "personalDecisionRequested": false
           }
-        ]
+        ],
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6130954265"
       },
       "evidence": [
         {
@@ -119262,41 +119354,46 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/3089"
         }
       ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "baseHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
-        "url": "https://github.com/tamird/gvisor/commit/c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "title": "Correct First Pass refund ownership",
-        "summary": "The exact c7 amendment and four supplied thread replies were asked through the existing accepted async question; unanswered per root. Final affected validation and both independent reviews passed. Public f5c911bd is unchanged.",
-        "body": "First Pass reserves the full job timeout even when an agent finishes early. Keep that admission charge, then refund whole unused minutes when the existing timeout controller confirms VM deletion or replaces the timeout.\n\nKeep one callback on the VM timer and compute the refund next to the existing accounting calls. Setup, idle time and observed deletion latency remain charged. GCE accepting or scheduling deletion is insufficient: the existing deletion path waits until the exact instance is absent.\n\nFailures before expiry recording undo the accounting. An expiry-recording error keeps the charge because the metadata update may already have taken effect.\n\nClear the callback before attempting the refund, and do not retry an ambiguous result that might already have applied. A restart restores timeouts without callbacks while retaining committed charges. This does not promise exact post-crash refunds or provider billing.\n\nPosted by Codex on behalf of @tamird.\n\n\nProposed replies to the four existing threads:\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979553:\n\nRelease() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979564:\n\nThe timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979569:\n\nUpdated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979578:\n\nUpdated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird.",
-        "replyBody": "Reply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979553:\n\nRelease() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979564:\n\nThe timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979569:\n\nUpdated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979578:\n\nUpdated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird.",
-        "threadReplies": [
-          {
-            "thread": "PRRT_kwDOB9IlXs69rfev",
-            "comment": 4743979553,
-            "body": "Release() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird."
-          },
-          {
-            "thread": "PRRT_kwDOB9IlXs69rfe1",
-            "comment": 4743979564,
-            "body": "The timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird."
-          },
-          {
-            "thread": "PRRT_kwDOB9IlXs69rfe6",
-            "comment": 4743979569,
-            "body": "Updated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird."
-          },
-          {
-            "thread": "PRRT_kwDOB9IlXs69rffB",
-            "comment": 4743979578,
-            "body": "Updated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird."
-          }
-        ],
-        "reviewCommand": "git range-diff f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3^! c7b2387071599738a8d2e7ce62bdc3263531b755^!",
-        "recordedAt": "2026-12-01T02:08:34.011997+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "baseHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+          "url": "https://github.com/tamird/gvisor/commit/c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "title": "Correct First Pass refund ownership",
+          "summary": "The exact c7 amendment and four supplied thread replies were asked through the existing accepted async question; unanswered per root. Final affected validation and both independent reviews passed. Public f5c911bd is unchanged.",
+          "body": "First Pass reserves the full job timeout even when an agent finishes early. Keep that admission charge, then refund whole unused minutes when the existing timeout controller confirms VM deletion or replaces the timeout.\n\nKeep one callback on the VM timer and compute the refund next to the existing accounting calls. Setup, idle time and observed deletion latency remain charged. GCE accepting or scheduling deletion is insufficient: the existing deletion path waits until the exact instance is absent.\n\nFailures before expiry recording undo the accounting. An expiry-recording error keeps the charge because the metadata update may already have taken effect.\n\nClear the callback before attempting the refund, and do not retry an ambiguous result that might already have applied. A restart restores timeouts without callbacks while retaining committed charges. This does not promise exact post-crash refunds or provider billing.\n\nPosted by Codex on behalf of @tamird.\n\n\nProposed replies to the four existing threads:\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979553:\n\nRelease() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979564:\n\nThe timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979569:\n\nUpdated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979578:\n\nUpdated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird.",
+          "replyBody": "Reply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979553:\n\nRelease() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979564:\n\nThe timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979569:\n\nUpdated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird.\n\nReply to https://github.com/gvisor/gvisor/pull/18051#discussion_r4743979578:\n\nUpdated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird.",
+          "threadReplies": [
+            {
+              "thread": "PRRT_kwDOB9IlXs69rfev",
+              "comment": 4743979553,
+              "body": "Release() now follows successful RegisterTimeout. Failures before expiry recording retain the full-refund cleanup. An expiry-recording error conservatively keeps the charge because the metadata update may already have taken effect, even if waiting for its result failed.\n\nPosted by Codex on behalf of @tamird."
+            },
+            {
+              "thread": "PRRT_kwDOB9IlXs69rfe1",
+              "comment": 4743979564,
+              "body": "The timeout controller now stores one onEnd callback and calls it once after replacement or confirmed deletion. The request handler computes unused minutes and refunds the original accounting day.\n\nPosted by Codex on behalf of @tamird."
+            },
+            {
+              "thread": "PRRT_kwDOB9IlXs69rfe6",
+              "comment": 4743979569,
+              "body": "Updated the comments to use timeout, callback and accounted time, and made the helper comment describe calling and clearing the callback.\n\nPosted by Codex on behalf of @tamird."
+            },
+            {
+              "thread": "PRRT_kwDOB9IlXs69rffB",
+              "comment": 4743979578,
+              "body": "Updated UnaccountForTime’s contract to permit a partial refund, bounded by the original rounded accounting duration and using the same author and accounting day.\n\nPosted by Codex on behalf of @tamird."
+            }
+          ],
+          "reviewCommand": "git range-diff f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3^! c7b2387071599738a8d2e7ce62bdc3263531b755^!",
+          "recordedAt": "2026-12-01T02:08:34.011997+00:00",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:11:05.963045+00:00",
+          "note": "User approved exact amendment/reply and DCO execution; final published head verified by owner."
+        }
+      ]
     }
   ],
   "edges": [
@@ -144065,13 +144162,6 @@
             "evidence": "https://github.com/google/gvisor/pull/16887#pullrequestreview-5756434671"
           },
           {
-            "id": "PRRC_kwDOB9IlXs8AAAABCfrlUA",
-            "url": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944",
-            "head": "8f7a1936f76cfcdf91ca815a4349471a80f3ded5",
-            "updatedAt": "2026-11-04T01:10:37Z",
-            "evidence": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944"
-          },
-          {
             "id": "PRR_kwDOB9IlXs8AAAABVzsLwQ",
             "url": "https://github.com/google/gvisor/pull/15972#pullrequestreview-5758454721",
             "head": "32045814e05bcfcf3a6ea55a65e7329ab423b3fd",
@@ -144175,6 +144265,13 @@
             "head": "a6a26052fcf59e25cb748093fb5017932c088c80",
             "updatedAt": "2026-11-06T10:31:14Z",
             "evidence": "https://github.com/google/gvisor/pull/15972#issuecomment-6850617919"
+          },
+          {
+            "id": "PRRC_kwDOB9IlXs8AAAABCfrlUA",
+            "url": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944",
+            "head": "8f7a1936f76cfcdf91ca815a4349471a80f3ded5",
+            "updatedAt": "2026-11-04T01:10:37Z",
+            "evidence": "https://github.com/gvisor/gvisor/pull/16793#discussion_r4753895621"
           }
         ]
       },
@@ -161913,5 +162010,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T10:14:18.425966+00:00"
+  "updatedAt": "2026-12-01T12:13:13.245522+00:00"
 }
