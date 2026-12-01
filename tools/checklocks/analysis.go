@@ -914,10 +914,18 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 			if fact := pc.receiverCallbackLock(x.Call.StaticCallee()); fact != nil {
 				guard := makeResolvedValue(x.Call.Args[0], fieldList{&fieldStruct{Field: fact.Field}})
 				borrowed := ls.fork()
-				if _, ok := borrowed.lockField(guard, fact.Exclusive); ok {
-					pc.checkCallback(site.Pos(), callback, lff, borrowed)
+				if lock, ok := borrowed.lockField(guard, fact.Exclusive); ok {
+					// This wrapper calls its callback exactly once. Unlike a
+					// predicate helper, it does not require a zero-or-more join.
+					before := borrowed.fork()
+					pc.checkCall(&callSite{args: &ssa.CallCommon{Value: callback}, pos: site.Pos()}, lff, borrowed)
+					if !before.hasSameLocks(borrowed) && !lff.Ignore {
+						pc.maybeFail(site.Pos(), "callback must preserve held locks (before: %s, after: %s)", before, borrowed)
+					}
 					borrowed.unlockField(guard, fact.Exclusive)
 					ls.returnFrom(borrowed)
+				} else if !lff.Ignore {
+					pc.maybeFail(site.Pos(), "%s already locked (locks: %s)", lock, ls)
 				}
 			} else {
 				pc.checkCallback(site.Pos(), callback, lff, ls)

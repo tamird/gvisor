@@ -154,6 +154,12 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	called := false
 	for _, block := range fn.Blocks {
 		for _, inst := range block.Instrs {
+			if _, ok := inst.(*ssa.Go); ok {
+				return nil
+			}
+			if d, ok := inst.(*ssa.Defer); ok && (d.Call.IsInvoke() || d.Call.StaticCallee() == nil) {
+				return nil
+			}
 			if c, ok := inst.(*ssa.Call); ok {
 				if c.Call.Value == callback {
 					called = true
