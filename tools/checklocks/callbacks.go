@@ -83,6 +83,7 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 		return nil
 	}
 	var field *ssa.FieldAddr
+	var acquire *types.Func
 	stage := 0
 	fact := &callbackLock{Slot: 1}
 	for _, inst := range fn.Blocks[0].Instrs {
@@ -97,6 +98,10 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 			if stage == 0 && field != nil && len(x.Call.Args) == 1 && x.Call.Args[0] == field {
 				callee := x.Call.StaticCallee()
 				if callee == nil || callee.Object() == nil || !mutexRE.MatchString(callee.Object().(*types.Func).FullName()) {
+					return nil
+				}
+				acquire = callee.Object().(*types.Func)
+				if acquire.Signature().Recv() == nil {
 					return nil
 				}
 				switch callee.Name() {
@@ -119,6 +124,11 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 				name = "Unlock"
 			}
 			if stage != 1 || callee == nil || callee.Name() != name || len(x.Call.Args) != 1 || x.Call.Args[0] != field {
+				return nil
+			}
+			release, ok := callee.Object().(*types.Func)
+			if !ok || release.Signature().Recv() == nil || release.Pkg() != acquire.Pkg() ||
+				!types.Identical(release.Signature().Recv().Type(), acquire.Signature().Recv().Type()) {
 				return nil
 			}
 			stage++

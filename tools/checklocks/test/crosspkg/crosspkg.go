@@ -50,6 +50,17 @@ func (g *GenericGuard[T]) WithMu(fn func()) {
 	fn()
 }
 
+func Unlock(*sync.Mutex) {}
+
+// WithDeferredFunction calls a function named Unlock, not a mutex method.
+//
+// +checklocksacquire:g.Mu
+func (g *GenericGuard[T]) WithDeferredFunction(fn func()) {
+	g.Mu.Lock()
+	defer Unlock(&g.Mu)
+	fn()
+}
+
 // WithRead invokes fn while holding the receiver's read lock.
 //
 // +checklocksexclude:g.OtherMu

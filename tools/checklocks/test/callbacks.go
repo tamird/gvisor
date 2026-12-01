@@ -36,6 +36,13 @@ func testImportedReadLock(g *crosspkg.ReadAnyGuard[int]) {
 	})
 }
 
+func testDeferredFunctionIsNotMutexMethod(g *crosspkg.GenericGuard[int]) {
+	g.WithDeferredFunction(func() {
+		g.Value = 1 // +checklocksfail=invalid field access
+	})
+	g.Mu.Unlock()
+}
+
 func decrementAndDestroy(count *atomicbitops.Int64, destroy func()) {
 	if count.Add(-1) == 0 && destroy != nil {
 		destroy()
