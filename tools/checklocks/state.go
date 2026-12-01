@@ -77,7 +77,7 @@ type lockState struct {
 	valueIDs *valueIDAllocator
 
 	// loaded records evaluated values independently of subsequent stores.
-	loaded map[*ssa.UnOp]valueIdentity
+	loaded map[ssa.Value]valueIdentity
 
 	// defers are the stack of defers that have been pushed.
 	defers []*ssa.Defer
@@ -89,6 +89,8 @@ type lockState struct {
 
 // valueIDAllocator allocates deterministic unique numbers for SSA values.
 type valueIDAllocator struct {
+	// root's parameters already have unique names in the initial lock state.
+	root *ssa.Function
 	mu   sync.Mutex
 	ids  map[ssa.Value]uint64
 	next uint64
@@ -115,7 +117,7 @@ func newLockState() *lockState {
 		stored:        make(map[string]valueIdentity),
 		memoryIDs:     new(atomic.Uint64),
 		valueIDs:      &valueIDAllocator{ids: make(map[ssa.Value]uint64)},
-		loaded:        make(map[*ssa.UnOp]valueIdentity),
+		loaded:        make(map[ssa.Value]valueIdentity),
 		defers:        make([]*ssa.Defer, 0),
 		refs:          &refs,
 	}
@@ -322,6 +324,90 @@ func (l *lockState) forgetContents(base string) {
 	l.unknownMemory = true
 }
 
+// invalidateIndexedMemory drops cached map and indexed collection contents.
+// A map write may use an alias for any tracked map or key.
+func (l *lockState) invalidateIndexedMemory() {
+	l.modify()
+	maps.DeleteFunc(l.stored, func(key string, _ valueIdentity) bool {
+		return strings.Contains(key, "[")
+	})
+	l.unknownMemory = true
+}
+
+// invalidateMutableMemory discards facts that an opaque call may change.
+// Evaluated values, immutable captured cells, and struct-copy snapshots keep
+// their identities.
+func (l *lockState) invalidateMutableMemory() {
+	stable := make(map[string]struct{})
+	preserve := func(v ssa.Value) {
+		if alloc, ok := l.bound(v).(*ssa.Alloc); ok && immutableCapturedCell(alloc, make(map[ssa.Value]struct{})) {
+			key, _ := l.valueAndObject(alloc)
+			stable[key] = struct{}{}
+		}
+	}
+	for _, bound := range l.bindings {
+		bound = l.bound(bound)
+		preserve(bound)
+		if closure, ok := bound.(*ssa.MakeClosure); ok {
+			for _, captured := range closure.Bindings {
+				preserve(captured)
+			}
+		}
+	}
+	l.modify()
+	maps.DeleteFunc(l.stored, func(key string, _ valueIdentity) bool {
+		if _, ok := stable[key]; ok {
+			return false
+		}
+		for strings.HasPrefix(key, "&(") {
+			key = strings.TrimPrefix(key, "&(")
+		}
+		return !strings.HasPrefix(key, "{memory:")
+	})
+	l.unknownMemory = true
+}
+
+// immutableCapturedCell reports whether a cell is initialized once and every
+// captured reference only reads it. An aliased or written address is mutable.
+func immutableCapturedCell(addr ssa.Value, seen map[ssa.Value]struct{}) bool {
+	if _, ok := seen[addr]; ok {
+		return true
+	}
+	seen[addr] = struct{}{}
+	stores := 0
+	refs := addr.Referrers()
+	if refs == nil {
+		return false
+	}
+	for _, ref := range *refs {
+		switch x := ref.(type) {
+		case *ssa.Store:
+			if x.Addr != addr {
+				return false
+			}
+			stores++
+		case *ssa.UnOp:
+			if x.Op != token.MUL || x.X != addr {
+				return false
+			}
+		case *ssa.MakeClosure:
+			fn := x.Fn.(*ssa.Function)
+			for i, binding := range x.Bindings {
+				if binding == addr && !immutableCapturedCell(fn.FreeVars[i], seen) {
+					return false
+				}
+			}
+		case *ssa.DebugRef:
+		default:
+			return false
+		}
+	}
+	if _, ok := addr.(*ssa.Alloc); ok {
+		return stores == 1
+	}
+	return stores == 0
+}
+
 // storeValue copies field contents, not their addresses: a copied pointer still
 // refers to the original object, but an embedded mutex has distinct storage.
 func (l *lockState) storeValue(dst string, value valueIdentity, typ types.Type) {
@@ -444,6 +530,30 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
+// loadLookup snapshots a map read before later writes change the map entry.
+func (l *lockState) loadLookup(inst *ssa.Lookup) {
+	key, _ := l.valueAndObject(inst.X)
+	index, _ := l.valueAndObject(inst.Index)
+	slot := fmt.Sprintf("%s[%s]", key, index)
+	typ := inst.Type()
+	if inst.CommaOk {
+		typ = typ.(*types.Tuple).At(0).Type()
+	}
+	value := l.snapshot(slot, nil, typ)
+	l.modify()
+	l.loaded[inst] = value
+}
+
+// storeMapUpdate invalidates aliases before recording the written map entry.
+func (l *lockState) storeMapUpdate(inst *ssa.MapUpdate) {
+	key, _ := l.valueAndObject(inst.Map)
+	index, _ := l.valueAndObject(inst.Key)
+	slot := fmt.Sprintf("%s[%s]", key, index)
+	valueKey, obj := l.valueAndObject(inst.Value)
+	l.invalidateIndexedMemory()
+	l.storeValue(slot, valueIdentity{key: valueKey, object: obj}, inst.Value.Type())
+}
+
 // returnFrom imports a synchronous callee's effects while preserving the
 // caller's evaluated values, bindings and pending defers.
 func (l *lockState) returnFrom(other *lockState) {
@@ -463,12 +573,18 @@ func (l *lockState) intersect(other *lockState) {
 		return !ok || info.exclusive != otherInfo.exclusive
 	})
 	maps.DeleteFunc(l.aliases, func(key, value string) bool { return other.aliases[key] != value })
+	l.intersectValues(other)
+}
+
+// intersectValues retains the known values shared by both paths.
+func (l *lockState) intersectValues(other *lockState) {
+	l.modify()
 	maps.DeleteFunc(l.bindings, func(key, value ssa.Value) bool { return other.bindings[key] != value })
 	// Once any memory facts disagree, missing entries cannot mean untouched
 	// initial contents. Cached reads that agree remain valid across the join.
 	l.unknownMemory = l.unknownMemory || other.unknownMemory || !maps.Equal(l.stored, other.stored)
 	maps.DeleteFunc(l.stored, func(key string, value valueIdentity) bool { return other.stored[key] != value })
-	maps.DeleteFunc(l.loaded, func(key *ssa.UnOp, value valueIdentity) bool { return other.loaded[key] != value })
+	maps.DeleteFunc(l.loaded, func(key ssa.Value, value valueIdentity) bool { return other.loaded[key] != value })
 }
 
 // equivalent includes the facts and pending work that can affect analysis of
@@ -610,6 +726,11 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 	v = l.bound(v)
 	switch x := v.(type) {
 	case *ssa.Parameter:
+		// An unbound callback parameter is not a caller parameter with
+		// the same name. Explicit argument bindings were followed above.
+		if l.valueIDs != nil && x.Parent() != l.valueIDs.root {
+			return fmt.Sprintf("{param:%s#%d}", x.Name(), l.valueIDs.idFor(x)), x.Object()
+		}
 		return fmt.Sprintf("{param:%s}", x.Name()), x.Object()
 	case *ssa.Global:
 		return globalLockKey(x.Pkg.Pkg.Path(), x.Name()), x.Object()
@@ -652,10 +773,16 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 		s, _ := l.valueAndObject(x.X)
 		return fmt.Sprintf("&(%s[%s])", s, l.indexKey(x.Index)), nil
 	case *ssa.Lookup:
+		if value, ok := l.loaded[x]; ok {
+			return value.key, value.object
+		}
 		s, _ := l.valueAndObject(x.X)
 		i, _ := l.valueAndObject(x.Index)
-		return fmt.Sprintf("%s[%s]", s, i), nil
+		return l.loadKeyAndObject(fmt.Sprintf("%s[%s]", s, i), nil)
 	case *ssa.Extract:
+		if lookup, ok := x.Tuple.(*ssa.Lookup); ok && lookup.CommaOk && x.Index == 0 {
+			return l.valueAndObject(lookup)
+		}
 		s, _ := l.valueAndObject(x.Tuple)
 		return fmt.Sprintf("%s[%d]", s, x.Index), nil
 	}
