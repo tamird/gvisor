@@ -45,16 +45,16 @@ func (pc *passContext) receiverCallbackLock(fn *ssa.Function) *callbackLock {
 	if fn == nil || fn.Parent() != nil || fn.Signature.Recv() == nil {
 		return nil
 	}
-	// Promoted and bound-method wrappers may share the method's Object but
-	// take a different receiver layout. Only generic instances retain the
-	// declaration's field indices.
+	// Generic instances retain the declaration's field indices.
 	if origin := fn.Origin(); origin != nil {
 		fn = origin
-	} else if fn.Synthetic != "" {
-		return nil
 	}
 	obj, ok := fn.Object().(*types.Func)
-	if !ok {
+	// Imported declarations also have a Synthetic description. Compare their
+	// receiver types instead: promoted wrappers may share the method's Object
+	// while accepting a different receiver layout.
+	if !ok || obj.Signature().Recv() == nil ||
+		!types.Identical(fn.Signature.Recv().Type(), obj.Signature().Recv().Type()) {
 		return nil
 	}
 	if obj.Pkg() != pc.pass.Pkg {

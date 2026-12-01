@@ -30,7 +30,6 @@ import (
 	"go/ast"
 	"go/token"
 	"go/types"
-	"strings"
 
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/buildssa"
@@ -203,11 +202,6 @@ func run(pass *analysis.Pass) (any, error) {
 			continue
 		}
 		// Export a callback fact even if this package has no callers.
-		if fn.Name() == "WithChildrenMu" {
-			var body strings.Builder
-			fn.WriteTo(&body)
-			pc.pass.Reportf(fn.Pos(), "qualification helper SSA: %s", body.String())
-		}
 		pc.callbackSlot(fn)
 		pc.receiverCallbackLock(fn)
 		var lff lockFunctionFacts

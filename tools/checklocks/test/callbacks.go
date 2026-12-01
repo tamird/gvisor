@@ -29,6 +29,11 @@ func testImportedReceiverLock(g, other *crosspkg.GenericGuard[int]) {
 	g.Value = 3 // +checklocksfail=invalid field access
 }
 
+func testImportedNonGenericReceiver(g *crosspkg.ReceiverGuard) {
+	g.WithMu(func() { g.Value = 1 })
+	g.Value = 2 // +checklocksfail=invalid field access
+}
+
 func testImportedReadLock(g *crosspkg.ReadAnyGuard[int]) {
 	g.WithRead(func() {
 		_ = g.Value

@@ -27,6 +27,22 @@ var (
 	FooMu sync.Mutex
 )
 
+// ReceiverGuard exercises facts imported for a non-generic method.
+type ReceiverGuard struct {
+	Mu sync.Mutex
+	// +checklocks:Mu
+	Value int
+}
+
+// WithMu invokes fn with the receiver's mutex held.
+//
+// +checklocksexclude:g.Mu
+func (g *ReceiverGuard) WithMu(fn func()) {
+	g.Mu.Lock()
+	defer g.Mu.Unlock()
+	fn()
+}
+
 // StandaloneFoo is a guarded global declared outside a var block.
 //
 // +checklocks:FooMu
