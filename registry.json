@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T12:58:44.046068+00:00",
+    "updatedAt": "2026-12-01T15:18:02.194393+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7314,14 +7314,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Root’s fork-only integration 05e3ff5048 passed seven owning targets per architecture, including AMD64/ARM64 tests and NoGo. Independent source review cleared callback/teardown ordering. The preview is ready for source review; publication still waits for #17929/#17930/#17931 actual integration. Public 40d658b147 and independent performance/import limits remain.",
+      "summary": "Authorized temporary stack is public on #15189 at 2dcd7b797: four commits targeting master, complete tree identical to qualified 05e3ff5048. Both Ayush replies are posted and threads resolved; native re-request saved, prior reviewers preserved. First Pass 3424 is pre-agent quota-blocked. Reconcile/drop landed prerequisites and rebase on first observed prerequisite merge/head change; no personal decision remains.",
       "number": 15189,
       "reviewDecision": "",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
       "followup": {
-        "disposition": "Root’s fork-only integration 05e3ff5048 passed seven owning targets per architecture, including AMD64/ARM64 tests and NoGo. Independent source review cleared callback/teardown ordering. The preview is ready for source review; publication still waits for #17929/#17930/#17931 actual integration. Public 40d658b147 and independent performance/import limits remain.",
+        "disposition": "Authorized temporary stack is public on #15189 at 2dcd7b797: four commits targeting master, complete tree identical to qualified 05e3ff5048. Both Ayush replies are posted and threads resolved; native re-request saved, prior reviewers preserved. First Pass 3424 is pre-agent quota-blocked. Reconcile/drop landed prerequisites and rebase on first observed prerequisite merge/head change; no personal decision remains.",
         "owner": "root",
-        "nextAction": "Root owns source review and the three actual prerequisite landings. Do not open a duplicate PR, publish the stacked preview early, repeat the passed gates or infer performance qualification.",
+        "nextAction": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication. Trigger on first observed prerequisite merge/head change via existing lifecycle. First Pass 3424 is pre-agent quota-blocked; subscriber wait, no retry/ping.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7351,11 +7351,11 @@
           "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
           "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060"
         ],
-        "sourceHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+        "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-30T12:09:44.083024+00:00",
+        "observedAt": "2026-12-01T15:18:02.194393+00:00",
         "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
-        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
+        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -7404,7 +7404,7 @@
             ]
           }
         ],
-        "providerHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+        "providerHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "nativeReviewRequests": [
           "nybidari",
           "trantoji"
@@ -7427,7 +7427,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Scoped stacked integration validated; prerequisite landing hold.",
+        "stage": "Temporary stack and replies delivered; integration rebase obligation active.",
         "postSnapshotFeedback": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "author": "tamird",
@@ -7611,9 +7611,100 @@
             17931
           ],
           "publication": "Waits for actual prerequisite integrations; no duplicate PR."
+        },
+        "reviewerReply": {
+          "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+          "reviewer": "ayushr2",
+          "threadIds": [
+            "PRRT_kwDOB9IlXs69WbDc",
+            "PRRT_kwDOB9IlXs69WbDf"
+          ],
+          "threadURLs": [
+            "https://github.com/google/gvisor/pull/15189#discussion_r4734939135",
+            "https://github.com/google/gvisor/pull/15189#discussion_r4734939139"
+          ],
+          "decision": "Authorized stack, two replies and both thread resolutions delivered; no pending decision.",
+          "scope": "Prepared response only; no upstream amendment or thread resolution.",
+          "obligation": "Timely reviewer response remains owned independently of source publication/integration holds.",
+          "owner": "root",
+          "deliveryReceipt": "15189-stack-publication.json"
+        },
+        "temporaryStackDelivery": {
+          "owner": "root for canonical PR lifecycle; analysis_delivery publication complete",
+          "pr": 15189,
+          "source": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+          "qualifiedSource": "05e3ff50486fbfa17ecd5a3348d39d474f557e04",
+          "oldHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+          "target": "master",
+          "commits": 4,
+          "mergeable": true,
+          "tree": "239a34c4599b0330a269c3395046039249b87aec",
+          "qualificationReuse": "Complete Git tree byte-identical to qualified05e; own-tip DCO metadata only, no source tests rerun.",
+          "ownAuthor": "Tamir Duberstein <tamird@gmail.com>",
+          "prerequisiteAuthor": "Alexander Cueva <alexcueva@google.com>",
+          "prerequisites": [
+            {
+              "pr": 17929,
+              "head": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+              "parent": "d6f0d476218c6875919817aa35bc5ce09613a84b",
+              "state": "open"
+            },
+            {
+              "pr": 17930,
+              "head": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
+              "parent": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+              "state": "open"
+            },
+            {
+              "pr": 17931,
+              "head": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+              "parent": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
+              "state": "open"
+            }
+          ],
+          "preservation": "Exact prerequisite commits, authors and parent chain preserved. Authorized DCO added only to own tip; normal signing succeeded.",
+          "body": "/private/tmp/gvisor-owner-20261117.knEPWo/15189-stack-pr-body.txt",
+          "comparison": "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
+          "comparisonReadback": "GitHub ahead1/behind0, one own commit,6files206+/13−",
+          "notice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7315565065",
+          "replies": [
+            "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756289917",
+            "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756290397"
+          ],
+          "requestedReviewers": [
+            "ayushr2",
+            "nybidari",
+            "trantoji"
+          ],
+          "reviewRequest": "ayushr2 native request posted/read back after replies; existing nybidari/trantoji requests preserved",
+          "recheck": {
+            "owner": "root canonical PR lifecycle",
+            "trigger": "First existing native notification/current tracker collection observing any #17929/#17930/#17931 merge or head change",
+            "action": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication.",
+            "mechanism": "Register explicit prerequisite edges/rebase obligation in existing canonical tracker queue; no extra scheduler or watcher."
+          },
+          "disposition": "Delivered and awaiting review/CI/integration; no pending source approval or publication step.",
+          "safety": "No upstream merge, auto-merge, prerequisite branch rewrite or target retarget; existing master target retained.",
+          "checkout": "Released/restored review/first-pass-refund-feedback-20261130@bbd0adfffeaeb747209c385e462d607b1e32b680, only original pycache.",
+          "bothThreadsResolved": true,
+          "receipt": "15189-stack-publication.json"
+        },
+        "rebaseObligation": {
+          "owner": "root canonical PR lifecycle",
+          "trigger": "First existing native notification/current tracker collection observing any #17929/#17930/#17931 merge or head change",
+          "action": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication.",
+          "mechanism": "Register explicit prerequisite edges/rebase obligation in existing canonical tracker queue; no extra scheduler or watcher."
+        },
+        "latestNativeCI": {
+          "source": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+          "FirstPass": 3424,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3424",
+          "classification": "Verified pre-agent exit80; author1535036 reached rolling30-day360000 compute-minute quota. No source failure/retry.",
+          "stack_error_detail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
+          "owner": "root current-head lifecycle; no duplicate observer."
         }
       },
-      "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+      "head": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -7682,8 +7773,27 @@
           "note": "Verified delivery; no remaining amendment question.",
           "recordedAt": "2026-11-26T17:20:00.247741+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521"
+        },
+        {
+          "kind": "reply",
+          "status": "superseded",
+          "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+          "url": "https://github.com/google/gvisor/pull/15189",
+          "title": "Reply to Ayush’s review on #15189",
+          "summary": "The distinct reply-only question was accepted by the async tool and is unanswered. This authorizes no source amendment or thread resolution; existing publication and validation holds remain independent.",
+          "body": "Agreed on both detach paths. #17929 moves detach and wait outside the stack lock; #17931 fixes the XDP endpoint lock and join. I’ve tested this PR on their stack in 05e3ff5048. All seven affected test and NoGo targets passed on amd64 and arm64. I’ll update this PR when the prerequisites land.\n\nPosted by Codex on behalf of @tamird.\n",
+          "recordedAt": "2026-12-01T15:08:46.289344+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-01T15:11:01.280169+00:00",
+          "note": "Tamir superseded status-only reply question with explicit temporary stack publication and thread handling. Owner verifies live prerequisite ancestry; rebase after prerequisite landing."
         }
-      ]
+      ],
+      "lifecycleCoordination": {
+        "owner": "root",
+        "nextAction": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication.",
+        "recheckCondition": "First existing native notification/current tracker collection observing any #17929/#17930/#17931 merge or head change",
+        "mechanism": "Existing canonical lifecycle; no new watcher or age timer."
+      }
     },
     {
       "id": "pr:15188",
@@ -17918,13 +18028,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "time-reference-clock",
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+      "head": "6e9b36738876584499c7580c6920ccd5853844a0",
       "title": "Add an explicit host-reference clock source",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Fork 6e9b367388 retains its passing scoped dual-ISA and systrap functional evidence. Existing native benchstat now records same-candidate amd64 systrap clock costs: calibrated/reference medians are 20.85/6091 ns for CLOCK_MONOTONIC and 21.05/6014.5 ns for CLOCK_REALTIME (roughly 292×/286× reference cost, both p<0.001, n=10). A/A uncertainty reaches ±32%, adequate for this large opt-in contrast only. Default-regression, broad-workload, KVM/mapped-root and publication holds remain; public e1e2d03562 is unchanged.",
+      "summary": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
@@ -17955,10 +18065,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fork 6e9b367388 retains its passing scoped dual-ISA and systrap functional evidence. Existing native benchstat now records same-candidate amd64 systrap clock costs: calibrated/reference medians are 20.85/6091 ns for CLOCK_MONOTONIC and 21.05/6014.5 ns for CLOCK_REALTIME (roughly 292×/286× reference cost, both p<0.001, n=10). A/A uncertainty reaches ±32%, adequate for this large opt-in contrast only. Default-regression, broad-workload, KVM/mapped-root and publication holds remain; public e1e2d03562 is unchanged.",
-        "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+        "disposition": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains.",
+        "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Root retains default-regression and broad-workload comparisons, mapped-root/KVM prerequisites and the source/publication decision. Reuse the three immutable terminal runs and native benchstat output; do not repeat timing, dispatch qualification or relax permissions from this daily update. Apply the exact per-stage inputs.source/target predispatch check to any later already-authorized work.",
+        "nextAction": "Root follows exact-head native CI and requested reviews; First Pass3423 is quota-blocked before agent/test execution, wait for admission without retry/ping. Continue only separately authorized default/broad performance and KVM prerequisite work as qualification/merge gaps; no source update or reply decision remains.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -18001,7 +18111,7 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "User-directed next scope, genuine missing prerequisite resolution or substantive new source/performance evidence.",
-        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
+        "curatedAt": "2026-12-01T15:12:17.989775+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -18033,10 +18143,20 @@
             }
           }
         ],
-        "providerHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+        "providerHead": "6e9b36738876584499c7580c6920ccd5853844a0",
         "nativeReviewRequests": [
-          "fvoznika",
-          "konstantin-s-bogom"
+          {
+            "__typename": "User",
+            "login": "fvoznika"
+          },
+          {
+            "__typename": "User",
+            "login": "konstantin-s-bogom"
+          },
+          {
+            "__typename": "User",
+            "login": "ayushr2"
+          }
         ],
         "firstPassAdmission": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
@@ -18056,7 +18176,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Scoped mode-cost evidence complete; broader performance/KVM/publication holds remain.",
+        "stage": "Approved source update and three thread replies delivered.",
         "postSnapshotFeedback": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "author": "tamird",
@@ -18153,7 +18273,7 @@
           "url": "https://github.com/tamird/gvisor/commit/6e9b36738876584499c7580c6920ccd5853844a0",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15647-recovery-candidate.json",
           "owner": "root",
-          "upstreamAmended": false,
+          "upstreamAmended": true,
           "qualified": false,
           "functionalValidation": "Scoped dual-ISA Go/ELF/NoGo and systrap matrix PASS; not performance or KVM qualification.",
           "personalDecisionRequested": false,
@@ -18245,8 +18365,7 @@
             "remainingHolds": [
               "Default-regression comparison",
               "Broad workload/category coverage",
-              "KVM and mapped-root caller prerequisites",
-              "Publication decision"
+              "KVM and mapped-root caller prerequisites"
             ]
           }
         },
@@ -18405,8 +18524,7 @@
           "remainingHolds": [
             "Default-regression comparison",
             "Broad workload/category coverage",
-            "KVM and mapped-root caller prerequisites",
-            "Publication decision"
+            "KVM and mapped-root caller prerequisites"
           ]
         },
         "predispatchSourceCorrection": {
@@ -18418,6 +18536,76 @@
           "reportingCheckout": "d227d5c46b7752532d87f44ee583ac7da3623fd3",
           "reportingCommand": "run @org_golang_x_perf//cmd/benchstat:benchstat",
           "correction": "Before an already-authorized dispatch, verify the exact inputs.source tree, workflow bootstrap/helper and the stage’s verb/target registration. Select the stage checkout rather than infer availability from another worktree. No new helper, workflow, qualification or benchmark is authorized by this record."
+        },
+        "reviewerReply": {
+          "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "reviewer": "ayushr2",
+          "threadIds": [
+            "PRRT_kwDOB9IlXs69WXx3",
+            "PRRT_kwDOB9IlXs69WXx7",
+            "PRRT_kwDOB9IlXs69WXyA"
+          ],
+          "threadURLs": [
+            "https://github.com/google/gvisor/pull/15647#discussion_r4734917082",
+            "https://github.com/google/gvisor/pull/15647#discussion_r4734917087",
+            "https://github.com/google/gvisor/pull/15647#discussion_r4734917092"
+          ],
+          "decision": "Authorized source amendment and all three substantive replies delivered; threads resolved.",
+          "scope": "Prepared response only; no upstream amendment or thread resolution.",
+          "obligation": "Timely reviewer response remains owned independently of source publication/integration holds.",
+          "owner": "root",
+          "deliveryReceipt": "15647-approved-publication-receipt.json"
+        },
+        "upstreamAmended": true,
+        "authorisedDelivery": {
+          "source": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "oldHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+          "receipt": "15647-approved-publication-receipt.json",
+          "threads": [
+            {
+              "id": "PRRT_kwDOB9IlXs69WXx3",
+              "resolved": true,
+              "reply": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756240944"
+            },
+            {
+              "id": "PRRT_kwDOB9IlXs69WXx7",
+              "resolved": true,
+              "reply": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756241908"
+            },
+            {
+              "id": "PRRT_kwDOB9IlXs69WXyA",
+              "resolved": true,
+              "reply": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756242587"
+            }
+          ],
+          "reviewRequests": [
+            {
+              "__typename": "User",
+              "login": "fvoznika"
+            },
+            {
+              "__typename": "User",
+              "login": "konstantin-s-bogom"
+            },
+            {
+              "__typename": "User",
+              "login": "ayushr2"
+            }
+          ],
+          "mergeable": "MERGEABLE",
+          "DCO": "SUCCESS",
+          "limits": "Default regression and broad workload comparison remain open; amd64 systrap mode-cost measurement only. KVM caller did not start guest. No new qualification run or merge."
+        },
+        "latestNativeCI": {
+          "source": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "DCO": "SUCCESS",
+          "GHA": "Live at owner readback",
+          "FirstPass": "3423 pre-agent exit80; author1535036 reached rolling30-day360000 compute-minute quota. No source-test failure or retry.",
+          "owner": "root for current-head follow-through",
+          "receipt": "15647-approved-publication-receipt.json",
+          "FirstPassURL": "https://buildkite.com/gvisor/first-pass/builds/3423",
+          "FirstPassVerifiedBy": "Root canonical native readback",
+          "FirstPassError": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
         }
       },
       "dcoAmendment": {
@@ -18457,6 +18645,19 @@
           "note": "Verified delivery; no remaining amendment question.",
           "recordedAt": "2026-11-26T17:20:00.247741+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7198541273"
+        },
+        {
+          "kind": "reply",
+          "status": "superseded",
+          "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+          "url": "https://github.com/google/gvisor/pull/15647",
+          "title": "Reply to Ayush’s review on #15647",
+          "summary": "The distinct reply-only question was accepted by the async tool and is unanswered. This authorizes no source amendment or thread resolution; existing publication and validation holds remain independent.",
+          "body": "I’ve prepared the three fixes in 6e9b367388: amd64 time() falls back to the time syscall if the clock read fails, the acceleration assertion runs only in calibrated mode, and the restore docs say when to set the flag on create. Both clock modes passed the systrap ordering checks. The revision is on my fork while KVM and performance qualification remain open.\n\nPosted by Codex on behalf of @tamird.\n",
+          "recordedAt": "2026-12-01T15:08:46.289344+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-01T15:09:32.993023+00:00",
+          "note": "Tamir superseded reply-only decision with authorized PR source update. Owner publishes exact6e9b367388 before replying on verified live head; no further question."
         }
       ]
     },
@@ -76392,13 +76593,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Single amended fork e2b94ed8e extends synchronous callback checking to imported receiver-lock wrappers and acyclic local zero-argument helpers, preserving caller identities and standalone exit-contract checks. Final checker fixture and actual LisaFS/Gofer consumers passed with three matching suppressions removed only in the dependent integration. Source checks and independent reviews are clear; old-code negative controls miss both new diagnostics as expected. The existing exact amendment decision is pending; public source remains unchanged.",
+      "summary": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -76587,14 +76788,31 @@
           "at": "2026-11-11T11:11:00+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16868#discussion_r4536990180",
           "note": "Published the approved single commit and replied on the original thread."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "baseHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+          "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "title": "Infer synchronous callback lock contracts",
+          "summary": "The exact single-commit amendment question was accepted by the async tool and remains unanswered. Final focused qualification and independent reviews are complete. No new reply was proposed or posted; public7c55bad5b is unchanged.",
+          "body": "checklocks: infer synchronous callback lock contracts\n\nA bound method passed to slices.ContainsFunc can require a mutex that\nthe caller holds. Checking it as an escaped closure reports a missing\nlock even though the predicate runs during the call.\n\nExport a fact for helpers that only read data and invoke or forward one\ncallback. Check closures, bound methods and named predicates at their\ncall sites without guessing the arguments supplied by the helper.\nRequire zero-or-more predicate invocations to preserve held locks and\ntheir modes, joining memory facts across invocations. Keep diagnostics\ndistinct by source operation and declared guard.\n\nAlso infer the receiver field held by a straight-line helper that locks\nit, defers the matching unlock, and invokes one zero-argument callback.\nThis lets callers of LisaFS WithChildrenMu use its acquired lock across\npackages. Reject receiver adapters with a different layout.\n\nAnalyze acyclic local zero-argument callback helpers from their bodies\nwhen the callback cannot escape. Generated reference-count destructors\ncan then use the caller's held locks despite atomic bookkeeping.\nReject additional function-valued calls, goroutines and unknown deferred\ncalls; unknown iterators such as SortedFunc retain their existing checks.\n\nFixes #15728\n\nSigned-off-by: Tamir Duberstein <tamird@gmail.com>\n",
+          "recordedAt": "2026-12-01T12:58:44.046068+00:00",
+          "artifact": "16868-helper-qualification.json",
+          "artifactSHA256": "6be43a84e0ad7002f29cb509c1fd5f60dcb9885bec9cc9096ef80ac5b4c76b65",
+          "outcome": "delivered",
+          "at": "2026-12-01T15:09:32.993023+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
+          "note": "Exact approved single-commit amendment published/read back. Existing nybidari request retained; no duplicate re-request."
         }
       ],
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Single amended fork e2b94ed8e extends synchronous callback checking to imported receiver-lock wrappers and acyclic local zero-argument helpers, preserving caller identities and standalone exit-contract checks. Final checker fixture and actual LisaFS/Gofer consumers passed with three matching suppressions removed only in the dependent integration. Source checks and independent reviews are clear; old-code negative controls miss both new diagnostics as expected. The existing exact amendment decision is pending; public source remains unchanged.",
-        "nextAction": "Await Tamir’s existing e2b94ed8e amendment decision; do not ask again or publish before the answer. After checker integration, follow the retained dependent #14361 annotation-removal patch; unrelated Conn identity suppression remains outside.",
-        "sourceHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+        "disposition": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains.",
+        "nextAction": "Root follows current-head native CI, nybidari review and actual checker integration. #14361 annotation removal remains dependent on integration, not merely publication; unrelated Conn identity suppression stays separate.",
+        "sourceHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
@@ -76608,8 +76826,8 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
-        "stage": "Qualified/reviewed; exact single-commit amendment decision pending.",
-        "curatedAt": "2026-12-01T12:58:44.046068+00:00",
+        "stage": "Approved amendment and notice delivered.",
+        "curatedAt": "2026-12-01T15:09:32.993023+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -76628,7 +76846,7 @@
           "negative": 46650219270,
           "receipt": "16868-helper-qualification.json",
           "independentReview": "Final acceptance CLEAR; source-order and loop/alias regression corrections qualified.",
-          "publicSource": "Unchanged at7c55bad5b; no upstream amendment/reply."
+          "publicSource": "Approved e2b94ed8e delivered as one commit; no pending amendment question."
         },
         "consumerProofs": [
           {
@@ -76648,6 +76866,21 @@
           "run": 46650219270,
           "result": "Expected failure on old checker: misses source-order lock tc.mu and lock-loop already-unlocked diagnostics on both target GOARCHs.",
           "qualificationScope": "One configured full source graph covers both target GOARCHs; no broad corpus/rerun or new measurements."
+        },
+        "publication": {
+          "pr": "https://github.com/gvisor/gvisor/pull/16868",
+          "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "commits": 1,
+          "mergeable": true,
+          "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
+          "noticeId": 7315402560,
+          "requestedReviewers": [
+            "nybidari"
+          ],
+          "reviewAction": "Existing nybidari request retained; no duplicate re-request",
+          "authority": "Root confirmed explicit user approval for exact amendment; existing DCO preserved",
+          "push": "Normal SSH, expected old-head lease7c55→e2",
+          "connectorNoticeWrite": "Integration403; existing authenticated gh posting succeeded/read back, no access change"
         }
       },
       "dcoAmendment": {
@@ -76671,19 +76904,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-        "baseHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-        "title": "Infer synchronous callback lock contracts",
-        "summary": "The exact single-commit amendment question was accepted by the async tool and remains unanswered. Final focused qualification and independent reviews are complete. No new reply was proposed or posted; public7c55bad5b is unchanged.",
-        "body": "checklocks: infer synchronous callback lock contracts\n\nA bound method passed to slices.ContainsFunc can require a mutex that\nthe caller holds. Checking it as an escaped closure reports a missing\nlock even though the predicate runs during the call.\n\nExport a fact for helpers that only read data and invoke or forward one\ncallback. Check closures, bound methods and named predicates at their\ncall sites without guessing the arguments supplied by the helper.\nRequire zero-or-more predicate invocations to preserve held locks and\ntheir modes, joining memory facts across invocations. Keep diagnostics\ndistinct by source operation and declared guard.\n\nAlso infer the receiver field held by a straight-line helper that locks\nit, defers the matching unlock, and invokes one zero-argument callback.\nThis lets callers of LisaFS WithChildrenMu use its acquired lock across\npackages. Reject receiver adapters with a different layout.\n\nAnalyze acyclic local zero-argument callback helpers from their bodies\nwhen the callback cannot escape. Generated reference-count destructors\ncan then use the caller's held locks despite atomic bookkeeping.\nReject additional function-valued calls, goroutines and unknown deferred\ncalls; unknown iterators such as SortedFunc retain their existing checks.\n\nFixes #15728\n\nSigned-off-by: Tamir Duberstein <tamird@gmail.com>\n",
-        "recordedAt": "2026-12-01T12:58:44.046068+00:00",
-        "artifact": "16868-helper-qualification.json",
-        "artifactSHA256": "6be43a84e0ad7002f29cb509c1fd5f60dcb9885bec9cc9096ef80ac5b4c76b65"
       }
     },
     {
@@ -119605,6 +119825,81 @@
           "source": "Root verified canonical structured Buildkite job data."
         }
       }
+    },
+    {
+      "id": "pr:17929",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 17929,
+      "title": "Detach link endpoints without holding the stack lock",
+      "url": "https://github.com/google/gvisor/pull/17929",
+      "group": "runtime",
+      "status": "open",
+      "head": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
+      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at 2bc38caf62849fa5e18b7aed087c5113bc3ddf40. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "followup": {
+        "owner": "root lifecycle only",
+        "sourceHead": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+        "observedAt": "2026-12-01T15:18:02.194393+00:00",
+        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
+        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
+        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/17929",
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+        ]
+      }
+    },
+    {
+      "id": "pr:17930",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 17930,
+      "title": "Make FD-based link endpoints safe to re-attach after detach",
+      "url": "https://github.com/google/gvisor/pull/17930",
+      "group": "runtime",
+      "status": "open",
+      "head": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
+      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
+      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at 2a033a51f30f0f71a2d54d57eadb22313f50ca8e. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "followup": {
+        "owner": "root lifecycle only",
+        "sourceHead": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
+        "observedAt": "2026-12-01T15:18:02.194393+00:00",
+        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
+        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
+        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/17930",
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+        ]
+      }
+    },
+    {
+      "id": "pr:17931",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 17931,
+      "title": "Make XDP-based link endpoints safe to re-attach after detach",
+      "url": "https://github.com/google/gvisor/pull/17931",
+      "group": "runtime",
+      "status": "open",
+      "head": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
+      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at abfa804850d475b7bde97b87348b7d96c365c7c2. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "followup": {
+        "owner": "root lifecycle only",
+        "sourceHead": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+        "observedAt": "2026-12-01T15:18:02.194393+00:00",
+        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
+        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
+        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/17931",
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+        ]
+      }
     }
   ],
   "edges": [
@@ -123810,6 +124105,36 @@
       "reason": "Renderer dcba is built above standalone HTML1be6; its actual opening question is conditional on that prerequisite landing. Distinct decisions; no #18012 dependency.",
       "evidence": [
         "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994"
+      ]
+    },
+    {
+      "from": "pr:17929",
+      "to": "pr:15189",
+      "type": "depends_on",
+      "reason": "Temporary stack includes this prerequisite. First observed merge/head change triggers root reconciliation against master, dropping landed patches and rebasing; all three landed returns #15189 to its own commit.",
+      "evidence": [
+        "https://github.com/google/gvisor/pull/17929",
+        "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+      ]
+    },
+    {
+      "from": "pr:17930",
+      "to": "pr:15189",
+      "type": "depends_on",
+      "reason": "Temporary stack includes this prerequisite. First observed merge/head change triggers root reconciliation against master, dropping landed patches and rebasing; all three landed returns #15189 to its own commit.",
+      "evidence": [
+        "https://github.com/google/gvisor/pull/17930",
+        "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+      ]
+    },
+    {
+      "from": "pr:17931",
+      "to": "pr:15189",
+      "type": "depends_on",
+      "reason": "Temporary stack includes this prerequisite. First observed merge/head change triggers root reconciliation against master, dropping landed patches and rebasing; all three landed returns #15189 to its own commit.",
+      "evidence": [
+        "https://github.com/google/gvisor/pull/17931",
+        "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
       ]
     }
   ],
@@ -162237,5 +162562,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T12:58:44.046068+00:00"
+  "updatedAt": "2026-12-01T15:18:02.194393+00:00"
 }

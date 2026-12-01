@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-01T05:51:28.426771+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-01T12:58:44.046068+00:00",
+  "registryDate": "2026-12-01T15:18:02.194393+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -49275,20 +49275,20 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "status": "open",
       "ref": "netstack-packet-cleanup",
-      "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-      "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-      "branchHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+      "head": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+      "base": "5b3efba64e90f2845228f40020347220c527f9e8",
+      "branchHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-12-01T05:48:48.195462+00:00",
-      "headCommittedAt": "2026-11-25T20:07:44Z",
+      "mergeabilityCheckedAt": "2026-12-01T15:15:31.384905+00:00",
+      "headCommittedAt": "2026-12-01T15:11:51Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "88b54c90a3442188496cedaa3590d10409590861",
-      "headIntroducedAt": "2026-11-26T17:05:20Z",
+      "headRebasedFrom": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+      "headIntroducedAt": "2026-12-01T15:12:41Z",
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-30T04:19:30Z",
+      "updatedAt": "2026-12-01T15:14:21Z",
       "createdAt": "2026-10-01T15:55:39Z",
       "mergedAt": null,
       "closedAt": null,
@@ -49308,6 +49308,10 @@
         {
           "__typename": "User",
           "login": "trantoji"
+        },
+        {
+          "__typename": "User",
+          "login": "ayushr2"
         }
       ],
       "codeOwnerRequests": [],
@@ -49319,7 +49323,7 @@
         "items": []
       },
       "threads": {
-        "unresolved": 2,
+        "unresolved": 0,
         "total": 2,
         "complete": true
       },
@@ -49329,7 +49333,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABY3IXsg",
-            "url": "https://github.com/google/gvisor/pull/15189#issuecomment-5963388850",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-5963388850",
             "body": "Rebased onto current master, @EtiennePerot.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-10-03T00:03:14Z",
             "updatedAt": "2026-10-03T00:03:14Z",
@@ -49341,7 +49345,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABkrtufw",
-            "url": "https://github.com/google/gvisor/pull/15189#issuecomment-6756724351",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-6756724351",
             "body": "@parth-opensrc, could you review the ordering between network namespace destruction and MemoryFile teardown? The NIC queues need to release their retained packets while the backing memory is still available.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 15189:4677b6d5ab8676013afe8e5074ca776e9aabaafd:parth-opensrc -->",
             "createdAt": "2026-11-10T01:55:15Z",
             "updatedAt": "2026-11-10T01:55:15Z",
@@ -49353,7 +49357,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABlgruvg",
-            "url": "https://github.com/google/gvisor/pull/15189#issuecomment-6812266174",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-6812266174",
             "body": "@rexren-gif, could you review the changes to `pkg/tcpip/stack/nic.go` in this PR? You worked on this file in #15008.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 15189:4677b6d5ab8676013afe8e5074ca776e9aabaafd:rexren-gif -->",
             "createdAt": "2026-11-12T02:07:07Z",
             "updatedAt": "2026-11-12T02:07:07Z",
@@ -49365,7 +49369,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABrRBTIQ",
-            "url": "https://github.com/google/gvisor/pull/15189#issuecomment-7198495521",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521",
             "body": "Rebased on master.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-26T17:05:52Z",
             "updatedAt": "2026-11-26T17:05:52Z",
@@ -49375,14 +49379,26 @@
             }
           },
           {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABtAqqCQ",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7315565065",
+            "body": "Updated the stack to include #17929, #17930 and #17931; the description links the standalone change.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:13:55Z",
+            "updatedAt": "2026-12-01T15:13:55Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABa_8DzA",
-            "url": "https://github.com/google/gvisor/pull/15189#pullrequestreview-6106842060",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060",
             "body": "The callback accounting covers normal resolution and overflow. The two inline comments identify link detach paths that need to finish safely now that namespace destruction waits for them.\n\nCodex posting on behalf of Ayush",
             "state": "COMMENTED",
             "submittedAt": "2026-11-30T04:19:30Z",
             "updatedAt": "2026-11-30T04:19:30Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "ayushr2",
               "__typename": "User"
@@ -49392,14 +49408,48 @@
             }
           },
           {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbZ9XIQ",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6134126369",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-01T15:13:56Z",
+            "updatedAt": "2026-12-01T15:13:56Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51"
+            }
+          },
+          {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbZ9Z0Q",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6134127057",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-01T15:13:58Z",
+            "updatedAt": "2026-12-01T15:13:58Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51"
+            }
+          },
+          {
             "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs69WbDc",
-            "isResolved": false,
-            "isOutdated": false,
+            "isResolved": true,
+            "isOutdated": true,
             "path": "pkg/tcpip/stack/nic.go",
-            "line": 441,
+            "line": null,
             "id": "PRRC_kwDOB9IlXs8AAAABGjlv_w",
-            "url": "https://github.com/google/gvisor/pull/15189#discussion_r4734939135",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
             "body": "`Attach(nil)` can itself wait here while `Stack.Wait` holds `s.mu`. With one receive processor per channel, an FD-backed link delivers packets on the dispatch goroutine that `Attach(nil)` joins. An IPv4 packet already past the enabled check can be waiting for `s.mu.RLock()` in `FindNICNameFromID`. Neither side can then finish, and the new synchronous `Destroy` blocks sandbox shutdown.\n\nPlease release `s.mu` before the blocking detach and the subsequent `NetworkLinkEndpoint.Wait()`, while keeping NIC unregistration and queue cancellation serialized. Moving only the explicit `Wait()` would leave the join inside `Attach(nil)`.\n\nCodex posting on behalf of Ayush",
             "createdAt": "2026-11-30T04:19:30Z",
             "updatedAt": "2026-11-30T04:19:30Z",
@@ -49410,13 +49460,30 @@
           },
           {
             "kind": "inline",
+            "threadId": "PRRT_kwDOB9IlXs69WbDc",
+            "isResolved": true,
+            "isOutdated": true,
+            "path": "pkg/tcpip/stack/nic.go",
+            "line": null,
+            "id": "PRRC_kwDOB9IlXs8AAAABG385fQ",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756289917",
+            "body": "Included #17929, which moves both `Attach(nil)` and `Wait()` outside `s.mu`.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:13:56Z",
+            "updatedAt": "2026-12-01T15:13:56Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs69WbDf",
-            "isResolved": false,
+            "isResolved": true,
             "isOutdated": false,
             "path": "pkg/sentry/socket/netstack/stack.go",
             "line": 131,
             "id": "PRRC_kwDOB9IlXs8AAAABGjlwAw",
-            "url": "https://github.com/google/gvisor/pull/15189#discussion_r4734939139",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
             "body": "With an AF_XDP link, this synchronous call can hang even when the NIC is idle. During removal, `xdp.endpoint.Attach(nil)` takes `ep.mu` for writing and calls `IsAttached()`, which takes the same mutex for reading. Previously the cleanup goroutine could get stuck here while namespace destruction returned. Now `Kernel.Release` waits for it.\n\nPlease fix the XDP detach path here or land that fix first. Check attachment under the lock already held, then release the endpoint lock before joining the receive worker, which also reads it during dispatch.\n\nCodex posting on behalf of Ayush",
             "createdAt": "2026-11-30T04:19:30Z",
             "updatedAt": "2026-11-30T04:19:30Z",
@@ -49424,26 +49491,73 @@
               "login": "ayushr2",
               "__typename": "User"
             }
+          },
+          {
+            "kind": "inline",
+            "threadId": "PRRT_kwDOB9IlXs69WbDf",
+            "isResolved": true,
+            "isOutdated": false,
+            "path": "pkg/sentry/socket/netstack/stack.go",
+            "line": 131,
+            "id": "PRRC_kwDOB9IlXs8AAAABG387XQ",
+            "url": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756290397",
+            "body": "Included #17931, which releases the XDP endpoint lock before waiting for the receive worker.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:13:58Z",
+            "updatedAt": "2026-12-01T15:13:58Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
           }
         ]
       },
       "checks": {
         "state": "FAILURE",
-        "total": 13,
-        "reportedTotal": 14,
+        "total": 14,
+        "reportedTotal": 17,
         "supersededContexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHunDw",
+            "id": "CR_kwDOB9IlXs8AAAAhPEe3JQ",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670617/job/140064302863",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676375162/job/142745253669",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 507,
+            "runNumber": 1531,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPE5wwQ",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676496045/job/142745694401",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1532,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPFSLFg",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676606381/job/142746094358",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1533,
             "runAttempt": 1,
             "purpose": "validation"
           }
@@ -49451,182 +49565,197 @@
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHuoBA",
+            "id": "CR_kwDOB9IlXs8AAAAhPEexpQ",
             "name": "license-check",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670584/job/140064303108",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374367/job/142745252261",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Dependency licenses",
             "workflowId": "W_kwDOB9IlXs4ZXufC",
-            "runNumber": 383,
+            "runNumber": 738,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHup0w",
+            "id": "CR_kwDOB9IlXs8AAAAhPEe8Cg",
             "name": "do-tests (amd64)",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670518/job/140064303571",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374975/job/142745254922",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Do tests",
             "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 45,
+            "runNumber": 400,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHun8A",
-            "name": "gazelle",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670520/job/140064303088",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Gazelle",
-            "workflowId": "W_kwDOB9IlXs4WaLny",
-            "runNumber": 9019,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAgnHulog",
+            "id": "CR_kwDOB9IlXs8AAAAhPEe2Zg",
             "name": "generate",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670549/job/140064302498",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374909/job/142745253478",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68861,
+            "runNumber": 69212,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHuqmA",
-            "name": "governance-check",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670641/job/140064303768",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Governance",
-            "workflowId": "W_kwDOB9IlXs4ZXufE",
-            "runNumber": 383,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAgnHupHg",
-            "name": "fileheader",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670789/job/140064303390",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "License header",
-            "workflowId": "W_kwDOB9IlXs4U0Mzi",
-            "runNumber": 11291,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAgnHvcyw",
+            "id": "CR_kwDOB9IlXs8AAAAhPEe3og",
             "name": "lint",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670546/job/140064316619",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374916/job/142745253794",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Lint",
             "workflowId": "W_kwDOB9IlXs4UkKPI",
-            "runNumber": 12428,
+            "runNumber": 12783,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg-cBuaQ",
+            "id": "CR_kwDOB9IlXs8AAAAhPEfEeg",
+            "name": "gazelle",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676375777/job/142745257082",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Gazelle",
+            "workflowId": "W_kwDOB9IlXs4WaLny",
+            "runNumber": 9374,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPEe05Q",
+            "name": "governance-check",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374828/job/142745253093",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Governance",
+            "workflowId": "W_kwDOB9IlXs4ZXufE",
+            "runNumber": 738,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPEe5YQ",
+            "name": "fileheader",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374940/job/142745254241",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "License header",
+            "workflowId": "W_kwDOB9IlXs4U0Mzi",
+            "runNumber": 11599,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPFT97g",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46352531314/job/141629091433",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676613992/job/142746123758",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 862,
+            "runNumber": 1534,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHurTw",
-            "name": "do-tests (arm64)",
+            "id": "CR_kwDOB9IlXs8AAAAhPEeGAw",
+            "name": "retrigger",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670518/job/140064303951",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676368878/job/142745241091",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Re-run Pipeline after rebase",
+            "workflowId": "W_kwDOB9IlXs4aAauP",
+            "runNumber": 65,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPEe-cA",
+            "name": "do-tests (arm64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374975/job/142745255536",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Do tests",
             "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 45,
+            "runNumber": 400,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHuv4Q",
+            "id": "CR_kwDOB9IlXs8AAAAhPEfC5Q",
             "name": "build",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670549/job/140064305121",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374909/job/142745256677",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68861,
+            "runNumber": 69212,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHuxNA",
+            "id": "CR_kwDOB9IlXs8AAAAhPEfI0g",
             "name": "push",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864670549/job/140064305460",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46676374909/job/142745258194",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68861,
+            "runNumber": 69212,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "SC_kwDOB9IlXs8AAAAN96qd0w",
+            "id": "SC_kwDOB9IlXs8AAAAODCkBOg",
             "name": "buildkite/first-pass/pr",
             "state": "FAILURE",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/3030",
-            "description": "Build #3030 failed",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3424",
+            "description": "Build #3424 failed",
             "app": null,
             "kind": "status",
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnHs_pg",
+            "id": "CR_kwDOB9IlXs8AAAAhPEcTwA",
             "name": "DCO",
             "state": "SUCCESS",
             "url": "https://github.com/cncf/dco2",
@@ -49642,140 +49771,21 @@
           }
         ]
       },
-      "crossReferences": {
-        "complete": true,
-        "items": []
-      },
-      "reviewTimeline": {
-        "complete": true,
-        "items": [
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABUarKLs8AAAAHg0wLgQ",
-            "at": "2026-10-01T16:00:56Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "nybidari"
-            }
-          },
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABUarKLs8AAAAHg0wL4A",
-            "at": "2026-10-01T16:00:56Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "trantoji"
-            }
-          }
-        ]
-      },
-      "files": [
-        "pkg/sentry/socket/netstack/BUILD",
-        "pkg/sentry/socket/netstack/stack.go",
-        "pkg/sentry/socket/netstack/stack_test.go",
-        "pkg/tcpip/stack/nic.go",
-        "pkg/tcpip/stack/pending_packets.go",
-        "pkg/tcpip/stack/stack_test.go"
-      ],
-      "filesComplete": true,
-      "fileChanges": {
-        "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-        "complete": true,
-        "items": [
-          {
-            "path": "pkg/sentry/socket/netstack/BUILD",
-            "additions": 0,
-            "deletions": 1,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/sentry/socket/netstack/stack.go",
-            "additions": 3,
-            "deletions": 7,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/sentry/socket/netstack/stack_test.go",
-            "additions": 53,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/tcpip/stack/nic.go",
-            "additions": 9,
-            "deletions": 7,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/tcpip/stack/pending_packets.go",
-            "additions": 24,
-            "deletions": 5,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/tcpip/stack/stack_test.go",
-            "additions": 124,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          }
-        ]
-      },
       "reviewOpinions": {
-        "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
+        "head": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "complete": true,
         "items": []
       },
-      "additions": 213,
-      "deletions": 20,
-      "changedFiles": 6,
+      "additions": 770,
+      "deletions": 56,
+      "changedFiles": 18,
       "reviewDecision": "REVIEW_REQUIRED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-01T05:50:32.562163+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-        "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-        "checkedAt": "2026-12-01T05:48:48.195462+00:00"
-      },
-      "importsComplete": true,
-      "importPolicy": "none",
+      "checkedAt": "2026-12-01T15:15:31.384905+00:00",
       "imports": [],
-      "maintainerReviewers": [
-        "ayushr2"
-      ],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": []
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "unknown"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "importsComplete": true,
+      "importPolicy": "none"
     },
     {
       "number": 15202,
@@ -109361,20 +109371,20 @@
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "ref": "time-reference-clock",
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-      "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-      "branchHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
+      "head": "6e9b36738876584499c7580c6920ccd5853844a0",
+      "base": "5b3efba64e90f2845228f40020347220c527f9e8",
+      "branchHead": "6e9b36738876584499c7580c6920ccd5853844a0",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-12-01T05:48:51.842217+00:00",
-      "headCommittedAt": "2026-11-25T20:03:08Z",
+      "mergeabilityCheckedAt": "2026-12-01T15:15:31.384905+00:00",
+      "headCommittedAt": "2026-11-30T20:26:04Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "94e3488d99cba57f92c7acc767eae3d2d4b0f5a5",
-      "headIntroducedAt": "2026-11-26T17:07:18Z",
+      "headRebasedFrom": "e1e2d03562b5215e8815237efb607627fe2c6033",
+      "headIntroducedAt": "2026-12-01T15:09:48Z",
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-30T04:14:44Z",
+      "updatedAt": "2026-12-01T15:11:09Z",
       "createdAt": "2026-10-11T11:10:17Z",
       "mergedAt": null,
       "closedAt": null,
@@ -109394,6 +109404,10 @@
         {
           "__typename": "User",
           "login": "konstantin-s-bogom"
+        },
+        {
+          "__typename": "User",
+          "login": "ayushr2"
         }
       ],
       "codeOwnerRequests": [],
@@ -109405,7 +109419,7 @@
         "items": []
       },
       "threads": {
-        "unresolved": 3,
+        "unresolved": 0,
         "total": 3,
         "complete": true
       },
@@ -109415,7 +109429,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABkrt-NQ",
-            "url": "https://github.com/google/gvisor/pull/15647#issuecomment-6756728373",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#issuecomment-6756728373",
             "body": "@aaltinaydev, could you review how runsc selects the host reference clock? A vDSO monotonic read can otherwise go backwards relative to the preceding clock_gettime syscall when the host CPUs disagree.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 15647:80bbb7478312a10e7335a5475c9683a76d5c17d6:aaltinaydev -->",
             "createdAt": "2026-11-10T01:55:30Z",
             "updatedAt": "2026-11-10T01:55:30Z",
@@ -109427,7 +109441,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABlgr13Q",
-            "url": "https://github.com/google/gvisor/pull/15647#issuecomment-6812267997",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#issuecomment-6812267997",
             "body": "@kerumeto, could you review the changes to `runsc/boot/restore.go` in this PR? You worked on this file in #16735.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 15647:80bbb7478312a10e7335a5475c9683a76d5c17d6:kerumeto -->",
             "createdAt": "2026-11-12T02:07:14Z",
             "updatedAt": "2026-11-12T02:07:14Z",
@@ -109439,7 +109453,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABrREF2Q",
-            "url": "https://github.com/google/gvisor/pull/15647#issuecomment-7198541273",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7198541273",
             "body": "Rebased on master; the patch is unchanged.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-26T17:07:45Z",
             "updatedAt": "2026-11-26T17:07:45Z",
@@ -109451,12 +109465,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABa_6K7A",
-            "url": "https://github.com/google/gvisor/pull/15647#pullrequestreview-6106811116",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6106811116",
             "body": "Codex posting on behalf of Ayush",
             "state": "COMMENTED",
             "submittedAt": "2026-11-30T04:14:43Z",
             "updatedAt": "2026-11-30T04:14:44Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "ayushr2",
               "__typename": "User"
@@ -109466,14 +109480,65 @@
             }
           },
           {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbZ5gXw",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6134063199",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-01T15:10:36Z",
+            "updatedAt": "2026-12-01T15:10:36Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "6e9b36738876584499c7580c6920ccd5853844a0"
+            }
+          },
+          {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbZ5lMQ",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6134064433",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-01T15:10:40Z",
+            "updatedAt": "2026-12-01T15:10:40Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "6e9b36738876584499c7580c6920ccd5853844a0"
+            }
+          },
+          {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbZ5o0A",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6134065360",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-01T15:10:43Z",
+            "updatedAt": "2026-12-01T15:10:43Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "6e9b36738876584499c7580c6920ccd5853844a0"
+            }
+          },
+          {
             "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs69WXx3",
-            "isResolved": false,
+            "isResolved": true,
             "isOutdated": false,
             "path": "pkg/sentry/time/reference_clock.go",
             "line": 35,
             "id": "PRRC_kwDOB9IlXs8AAAABGjkZ2g",
-            "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917082",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917082",
             "body": "With `RealtimeOk` permanently false, amd64 `__vdso_time` always takes the `ClockRealtime(&ts)` fallback. If a guest seccomp filter returns `EPERM` for `clock_gettime`, that call leaves `ts` untouched. `__vdso_time` ignores the error and returns `ts.tv_sec`, also writing it to `*t` when supplied. A calibrated sandbox only encounters this path while calibration is unavailable. Could you handle the failure before reading `ts`? Falling back to the existing `time` syscall would also preserve `time()` for filters that allow it.\n\nCodex posting on behalf of Ayush",
             "createdAt": "2026-11-30T04:14:44Z",
             "updatedAt": "2026-11-30T04:14:44Z",
@@ -109484,13 +109549,30 @@
           },
           {
             "kind": "inline",
+            "threadId": "PRRT_kwDOB9IlXs69WXx3",
+            "isResolved": true,
+            "isOutdated": false,
+            "path": "pkg/sentry/time/reference_clock.go",
+            "line": 35,
+            "id": "PRRC_kwDOB9IlXs8AAAABG356MA",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756240944",
+            "body": "Handled the returned ClockRealtime error before reading the timespec; amd64 __vdso_time now falls back to the native time syscall.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:10:36Z",
+            "updatedAt": "2026-12-01T15:10:37Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs69WXx7",
-            "isResolved": false,
+            "isResolved": true,
             "isOutdated": false,
             "path": "test/runner/main.go",
             "line": 440,
             "id": "PRRC_kwDOB9IlXs8AAAABGjkZ3w",
-            "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917087",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917087",
             "body": "Could the runner also expose the selected clock source to the guest test? I ran `vdso_clock_gettime_test_runsc_systrap_shared_save` with `--test_arg=--clock-source=reference`. Both ordering cases passed, but `VDSOClockTest.NoSyscall` blocked `clock_gettime` and retried 1,000 times waiting for VDSO acceleration. Reference mode always takes that syscall. Please gate the acceleration assertion on calibrated mode so the full target can run in either configuration.\n\nCodex posting on behalf of Ayush",
             "createdAt": "2026-11-30T04:14:44Z",
             "updatedAt": "2026-11-30T04:14:44Z",
@@ -109501,13 +109583,30 @@
           },
           {
             "kind": "inline",
-            "threadId": "PRRT_kwDOB9IlXs69WXyA",
-            "isResolved": false,
+            "threadId": "PRRT_kwDOB9IlXs69WXx7",
+            "isResolved": true,
             "isOutdated": false,
+            "path": "test/runner/main.go",
+            "line": 440,
+            "id": "PRRC_kwDOB9IlXs8AAAABG3599A",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756241908",
+            "body": "The runner now exposes GVISOR_CLOCK_SOURCE to the guest. The acceleration assertion is limited to calibrated mode; ordering checks passed in both modes, including save/restore, on amd64 and arm64 systrap.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:10:40Z",
+            "updatedAt": "2026-12-01T15:10:40Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "inline",
+            "threadId": "PRRT_kwDOB9IlXs69WXyA",
+            "isResolved": true,
+            "isOutdated": true,
             "path": "g3doc/user_guide/platforms.md",
-            "line": 71,
+            "line": null,
             "id": "PRRC_kwDOB9IlXs8AAAABGjkZ5A",
-            "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917092",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4734917092",
             "body": "For a pre-created destination, please specify that `--clock-source=reference` must be set on `runsc create`. The restore RPC uses `l.root.conf` from the running Sentry, so setting the flag only on the later `runsc restore` leaves that sandbox on the source chosen at creation. Passing it to `restore` works when `restore` creates the destination itself.\n\nCodex posting on behalf of Ayush",
             "createdAt": "2026-11-30T04:14:44Z",
             "updatedAt": "2026-11-30T04:14:44Z",
@@ -109515,26 +109614,88 @@
               "login": "ayushr2",
               "__typename": "User"
             }
+          },
+          {
+            "kind": "inline",
+            "threadId": "PRRT_kwDOB9IlXs69WXyA",
+            "isResolved": true,
+            "isOutdated": true,
+            "path": "g3doc/user_guide/platforms.md",
+            "line": null,
+            "id": "PRRC_kwDOB9IlXs8AAAABG36Amw",
+            "url": "https://github.com/gvisor/gvisor/pull/15647#discussion_r4756242587",
+            "body": "Clarified that pre-created destinations select the clock on runsc create; set the flag on runsc restore when restore creates the destination itself.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:10:43Z",
+            "updatedAt": "2026-12-01T15:10:43Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
           }
         ]
       },
       "checks": {
         "state": "FAILURE",
-        "total": 13,
-        "reportedTotal": 14,
+        "total": 14,
+        "reportedTotal": 18,
         "supersededContexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsf4A",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgdrQ",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967219/job/140065316832",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800034/job/142743182765",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 508,
+            "runNumber": 1526,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPDCkvA",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675959384/job/142743741628",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1528,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPDCoKw",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675959322/job/142743742507",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1527,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPDFW_g",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675971724/job/142743787262",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1529,
             "runAttempt": 1,
             "purpose": "validation"
           }
@@ -109542,182 +109703,197 @@
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsjNw",
+            "id": "CR_kwDOB9IlXs8AAAAhPCggBA",
+            "name": "do-tests (amd64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800002/job/142743183364",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Do tests",
+            "workflowId": "W_kwDOB9IlXs4ZkR65",
+            "runNumber": 399,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPCgi7A",
+            "name": "generate",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743184108",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Go",
+            "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+            "runNumber": 69211,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPCgYpQ",
             "name": "license-check",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967305/job/140065317687",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675799779/job/142743181477",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Dependency licenses",
             "workflowId": "W_kwDOB9IlXs4ZXufC",
-            "runNumber": 384,
+            "runNumber": 737,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIslSg",
-            "name": "do-tests (amd64)",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967436/job/140065318218",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Do tests",
-            "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 46,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsiww",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgX-g",
             "name": "gazelle",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967501/job/140065317571",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675799783/job/142743181306",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Gazelle",
             "workflowId": "W_kwDOB9IlXs4WaLny",
-            "runNumber": 9020,
+            "runNumber": 9373,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsmSw",
-            "name": "generate",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967468/job/140065318475",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Go",
-            "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68862,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsjZw",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgZFg",
             "name": "governance-check",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967425/job/140065317735",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675799722/job/142743181590",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Governance",
             "workflowId": "W_kwDOB9IlXs4ZXufE",
-            "runNumber": 384,
+            "runNumber": 737,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsmtw",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgbGQ",
             "name": "fileheader",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967550/job/140065318583",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675799837/job/142743182105",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "License header",
             "workflowId": "W_kwDOB9IlXs4U0Mzi",
-            "runNumber": 11292,
+            "runNumber": 11598,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIshZg",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgdTQ",
             "name": "lint",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967332/job/140065317222",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800016/job/142743182669",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Lint",
             "workflowId": "W_kwDOB9IlXs4UkKPI",
-            "runNumber": 12429,
+            "runNumber": 12782,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg-afbJg",
+            "id": "CR_kwDOB9IlXs8AAAAhPDHKiw",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46352012981/job/141627480870",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675980060/job/142743816843",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 858,
+            "runNumber": 1530,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsjVg",
-            "name": "do-tests (arm64)",
+            "id": "CR_kwDOB9IlXs8AAAAhPCfxlA",
+            "name": "retrigger",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967436/job/140065317718",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675794958/job/142743171476",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Re-run Pipeline after rebase",
+            "workflowId": "W_kwDOB9IlXs4aAauP",
+            "runNumber": 64,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPCgdEA",
+            "name": "do-tests (arm64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800002/job/142743182608",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Do tests",
             "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 46,
+            "runNumber": 399,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsvTg",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgt4A",
             "name": "build",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967468/job/140065320782",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743186912",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68862,
+            "runNumber": 69211,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIsyEw",
+            "id": "CR_kwDOB9IlXs8AAAAhPCgx_Q",
             "name": "push",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/45864967468/job/140065321491",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743187965",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68862,
+            "runNumber": 69211,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "SC_kwDOB9IlXs8AAAAN96zyeg",
+            "id": "SC_kwDOB9IlXs8AAAAODCRmcg",
             "name": "buildkite/first-pass/pr",
             "state": "FAILURE",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/3031",
-            "description": "Build #3031 failed",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3423",
+            "description": "Build #3423 failed",
             "app": null,
             "kind": "status",
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAgnIqb-g",
+            "id": "CR_kwDOB9IlXs8AAAAhPCd3Rg",
             "name": "DCO",
             "state": "SUCCESS",
             "url": "https://github.com/cncf/dco2",
@@ -109733,194 +109909,21 @@
           }
         ]
       },
-      "crossReferences": {
-        "complete": true,
-        "items": []
-      },
-      "reviewTimeline": {
-        "complete": true,
-        "items": [
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABWbzIBc8AAAAHrez3zA",
-            "at": "2026-10-11T11:15:35Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "EtiennePerot"
-            }
-          },
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABWbzIBc8AAAAHrez3-w",
-            "at": "2026-10-11T11:15:35Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "fvoznika"
-            }
-          },
-          {
-            "kind": "remove",
-            "id": "RRRE_lADOB9IlXs8AAAABWbzIBc8AAAAHtDKNpA",
-            "at": "2026-10-12T23:26:13Z",
-            "actor": {
-              "login": "EtiennePerot",
-              "__typename": "User"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "EtiennePerot"
-            }
-          },
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABWbzIBc8AAAAHtDKN-Q",
-            "at": "2026-10-12T23:26:13Z",
-            "actor": {
-              "login": "EtiennePerot",
-              "__typename": "User"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "konstantin-s-bogom"
-            }
-          }
-        ]
-      },
-      "files": [
-        "g3doc/user_guide/platforms.md",
-        "pkg/sentry/time/BUILD",
-        "pkg/sentry/time/reference_clock.go",
-        "pkg/sentry/time/reference_clock_test.go",
-        "runsc/boot/loader.go",
-        "runsc/boot/restore.go",
-        "runsc/config/config.go",
-        "runsc/config/config_test.go",
-        "runsc/config/flags.go",
-        "test/runner/main.go"
-      ],
-      "filesComplete": true,
-      "fileChanges": {
-        "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-        "complete": true,
-        "items": [
-          {
-            "path": "g3doc/user_guide/platforms.md",
-            "additions": 20,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/sentry/time/BUILD",
-            "additions": 3,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "pkg/sentry/time/reference_clock.go",
-            "additions": 62,
-            "deletions": 0,
-            "changeType": "ADDED"
-          },
-          {
-            "path": "pkg/sentry/time/reference_clock_test.go",
-            "additions": 65,
-            "deletions": 0,
-            "changeType": "ADDED"
-          },
-          {
-            "path": "runsc/boot/loader.go",
-            "additions": 11,
-            "deletions": 1,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "runsc/boot/restore.go",
-            "additions": 1,
-            "deletions": 2,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "runsc/config/config.go",
-            "additions": 49,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "runsc/config/config_test.go",
-            "additions": 10,
-            "deletions": 2,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "runsc/config/flags.go",
-            "additions": 1,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "test/runner/main.go",
-            "additions": 5,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          }
-        ]
-      },
       "reviewOpinions": {
-        "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
+        "head": "6e9b36738876584499c7580c6920ccd5853844a0",
         "complete": true,
         "items": []
       },
-      "additions": 227,
-      "deletions": 5,
-      "changedFiles": 10,
+      "additions": 275,
+      "deletions": 19,
+      "changedFiles": 16,
       "reviewDecision": "REVIEW_REQUIRED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-01T05:50:32.562163+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-        "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-        "checkedAt": "2026-12-01T05:48:51.842217+00:00"
-      },
-      "importsComplete": true,
-      "importPolicy": "none",
+      "checkedAt": "2026-12-01T15:15:31.384905+00:00",
       "imports": [],
-      "maintainerReviewers": [
-        "ayushr2"
-      ],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": []
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "unknown"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "importsComplete": true,
+      "importPolicy": "none"
     },
     {
       "number": 15648,
@@ -336722,20 +336725,20 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "status": "open",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-      "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-      "branchHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+      "base": "5b3efba64e90f2845228f40020347220c527f9e8",
+      "branchHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "mergeable": "MERGEABLE",
-      "mergeState": "UNKNOWN",
-      "mergeabilityCheckedAt": "2026-12-01T05:51:23.822631+00:00",
-      "headCommittedAt": "2026-11-17T18:45:23Z",
+      "mergeState": "BLOCKED",
+      "mergeabilityCheckedAt": "2026-12-01T15:09:56.502250+00:00",
+      "headCommittedAt": "2026-12-01T12:49:07Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-      "headIntroducedAt": "2026-11-17T18:45:29Z",
+      "headRebasedFrom": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "headIntroducedAt": "2026-12-01T15:07:32Z",
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-17T18:45:29Z",
+      "updatedAt": "2026-12-01T15:08:08Z",
       "createdAt": "2026-11-02T20:49:05Z",
       "mergedAt": null,
       "closedAt": null,
@@ -336770,14 +336773,26 @@
         "complete": true,
         "items": [
           {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABtAgvQA",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
+            "body": "Added support for `WithChildrenMu` and synchronous refcount destructor callbacks. Both LisaFS packages pass without the corresponding checklocks ignores.\n\nPosted by Codex on behalf of @tamird.",
+            "createdAt": "2026-12-01T15:08:08Z",
+            "updatedAt": "2026-12-01T15:08:08Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABVnjj0A",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5745730512",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5745730512",
             "body": "[🤖] Review agent has no findings.\n\n---\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "state": "COMMENTED",
             "submittedAt": "2026-11-03T01:11:17Z",
             "updatedAt": "2026-11-03T01:11:17Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "aaltinaydev",
               "__typename": "User"
@@ -336789,12 +336804,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXHWlWA",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5846181208",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5846181208",
             "body": "[🤖] 1 issue found:\n\n- **[minor · bug]** Callback violations reported twice because dedup keys on unstable message text (`tools/checklocks/callbacks.go:156`, inline)\n\n---\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "state": "COMMENTED",
             "submittedAt": "2026-11-10T17:15:26Z",
             "updatedAt": "2026-11-10T17:15:26Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "aaltinaydev",
               "__typename": "User"
@@ -336806,12 +336821,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXIkJQQ",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5847451969",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5847451969",
             "body": "",
             "state": "COMMENTED",
             "submittedAt": "2026-11-10T18:45:59Z",
             "updatedAt": "2026-11-10T18:45:59Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "tamird",
               "__typename": "User"
@@ -336823,12 +336838,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXJsm_Q",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5848639229",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5848639229",
             "body": "[🤖] The duplicate-diagnostic issue is fixed: the key is now (position, format, guard), and `testCallbackReportsOnce`, `testCallbackDistinctFailures` and `testCallbackDistinctGuards` cover it. All //tools/checklocks/... tests pass at the new head.\n\n1 issue found:\n\n- **[minor · bug]** `+checklocksignore` does not suppress unresolved-guard errors for named callbacks (`tools/checklocks/analysis.go:675`, inline)\n\n---\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "state": "COMMENTED",
             "submittedAt": "2026-11-10T20:12:19Z",
             "updatedAt": "2026-11-10T20:12:19Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "aaltinaydev",
               "__typename": "User"
@@ -336840,12 +336855,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXKPy8A",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5849215728",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5849215728",
             "body": "",
             "state": "COMMENTED",
             "submittedAt": "2026-11-10T20:55:34Z",
             "updatedAt": "2026-11-10T20:55:34Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "tamird",
               "__typename": "User"
@@ -336857,12 +336872,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXL5hUQ",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5850947921",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5850947921",
             "body": "[🤖] The `+checklocksignore` issue is fixed: `testIgnoredCallbacks` passes, and the full-tree nogo suite passes with this head.\n\n1 issue found:\n\n- **[minor · bug]** Range-over-func lock changes are reported at NoPos and silently dropped (`tools/checklocks/analysis.go:893`, inline)\n\n---\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "state": "COMMENTED",
             "submittedAt": "2026-11-10T23:11:53Z",
             "updatedAt": "2026-11-10T23:11:54Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "aaltinaydev",
               "__typename": "User"
@@ -336874,12 +336889,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXSQGjA",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5857609356",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5857609356",
             "body": "",
             "state": "COMMENTED",
             "submittedAt": "2026-11-11T10:53:20Z",
             "updatedAt": "2026-11-11T10:53:20Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "tamird",
               "__typename": "User"
@@ -336891,12 +336906,12 @@
           {
             "kind": "review",
             "id": "PRR_kwDOB9IlXs8AAAABXa1ksQ",
-            "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5866611889",
             "body": "[🤖] Review agent has no findings.\n\nThe range-over-func position issue is fixed. A range body that changes the caller's locks is now reported at the `range` keyword. The new `testChangesRangeBodyLock` case passes, and the full nogo suite passes with this head.\n\n---\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "state": "COMMENTED",
             "submittedAt": "2026-11-11T23:15:45Z",
             "updatedAt": "2026-11-11T23:15:45Z",
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "MEMBER",
             "author": {
               "login": "aaltinaydev",
               "__typename": "User"
@@ -336911,9 +336926,9 @@
             "isResolved": false,
             "isOutdated": false,
             "path": "tools/checklocks/callbacks.go",
-            "line": 188,
+            "line": 412,
             "id": "PRRC_kwDOB9IlXs8AAAABDeT01w",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4528075991",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4528075991",
             "body": "[🤖] **[minor · bug] Callback violations reported twice because dedup keys on unstable message text**\n\n`checkCallback` tries to report each diagnostic once across fixed-point iterations by keying on (pos, msg). The message includes resolved lock keys such as `*(&({param:h}.tc))`, and these change once the first iteration's join sets `unknownMemory` (they become `{memory:N}`). So one bad access inside a callback produces two diagnostics, which contradicts the comment above the code. A `+checklocksfail` annotation on such a line must also expect two failures. The same callback body invoked directly reports once.\n\n**Suggested fix:** Key the per-iteration suppression on position only, so later iterations do not re-report a line that already failed:\n```go\nvar reported map[token.Pos]int\n...\nif remaining[pos] > 0 { remaining[pos]--; return }\n...\nreported[pos]++\n```\nAn alternative is to buffer each iteration's diagnostics and emit only those of the final iteration. I checked the position-only variant: all `//tools/checklocks/...` tests pass with the test above added.\n\n<details><summary>Details (evidence, reproduction and test code)</summary>\n\n**Evidence:** `intersect` (state.go) sets `unknownMemory` whenever `stored` differs. The first invocation lazily caches loads made only inside the callback (e.g. `stored[\"&({param:h}.tc)\"]`), so the join sets `unknownMemory`. `equivalent` then returns false and a second iteration runs. In that iteration `loadKeyAndObject` hands out fresh `{memory:N}` identities. The same violation now has a different message, so `remaining[failure{pos,msg}]` does not suppress it.\n\nThe added test:\n```go\ntype callbackHolder struct{ tc *oneGuardStruct }\nfunc testCallbackReportsOnce(h *callbackHolder, xs []int) bool {\n\treturn slices.ContainsFunc(xs, func(i int) bool {\n\t\treturn h.tc.guardedField == i // +checklocksfail=invalid field access\n\t})\n}\n```\nOutput on the PR head:\n```\ncallbacks.go:155:15: invalid field access, mu (&({memory:1}.mu)) must be locked ...\n```\nThis comes on top of the expected `&(*(&({param:h}.tc)).mu)` diagnostic. The same body as a directly invoked closure (`func(i int) bool {...}(1)`) reports once. Promoted-method values (`slices.ContainsFunc(xs, o.matches)` with embedded `*oneGuardStruct`) also report twice. No false positive appeared in the locked variants I tried.\n\n**Reproduced with a test** (`tools/checklocks/test/callbacks.go`): `bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors` → On the PR head `test_nogo` fails with an extra `{memory:1}` diagnostic at callbacks.go:155. With dedup keyed by position only, all `//tools/checklocks/...` tests pass, including the new case.\n\n**Test code:**\n\n```diff\ndiff --git a/tools/checklocks/test/callbacks.go b/tools/checklocks/test/callbacks.go\nindex c686dc215..e233c967d 100644\n--- a/tools/checklocks/test/callbacks.go\n+++ b/tools/checklocks/test/callbacks.go\n@@ -145,3 +145,13 @@ func testSortedFunc(order int) []int {\n \t\treturn a - b\n \t})\n }\n+\n+type callbackHolder struct {\n+\ttc *oneGuardStruct\n+}\n+\n+func testCallbackReportsOnce(h *callbackHolder, xs []int) bool {\n+\treturn slices.ContainsFunc(xs, func(i int) bool {\n+\t\treturn h.tc.guardedField == i // +checklocksfail=invalid field access\n+\t})\n+}\n```\n\n</details>\n\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "createdAt": "2026-11-10T17:15:26Z",
             "updatedAt": "2026-11-10T17:15:26Z",
@@ -336928,9 +336943,9 @@
             "isResolved": false,
             "isOutdated": false,
             "path": "tools/checklocks/callbacks.go",
-            "line": 188,
+            "line": 412,
             "id": "PRRC_kwDOB9IlXs8AAAABDfPeXA",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4529053276",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4529053276",
             "body": "You’re right. The same read of `h.ptr.guardedField` was reported twice when checklocks gave the pointer a new internal name on the second visit. I kept the check and declared guard in the key as well as the position: a callback can call the same helper with an excluded lock held on one visit and a required lock missing on the next. The regression tests cover both cases.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-10T18:45:59Z",
             "updatedAt": "2026-11-10T18:46:00Z",
@@ -336945,9 +336960,9 @@
             "isResolved": false,
             "isOutdated": false,
             "path": "tools/checklocks/analysis.go",
-            "line": 679,
+            "line": 697,
             "id": "PRRC_kwDOB9IlXs8AAAABDgHQtg",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4529967286",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4529967286",
             "body": "[🤖] **[minor · bug] `+checklocksignore` does not suppress unresolved-guard errors for named callbacks**\n\nA function marked `+checklocksignore` now gets an error when it passes a named function with a parameter guard to a proven helper, for example `slices.ContainsFunc(elements, guardedElement)`. The README says this annotation \"prevents any local analysis from taking place\", and the same code passes on the merge-base. Every other callback diagnostic respects `lff.Ignore`, including \"callback must preserve held locks\", \"must hold\" and \"cannot resolve callback receiver\". Only the \"field %s cannot be resolved\" reports do not. That error also cannot be forced, so the only workaround is a `+checklocksignore` comment on each call line.\n\n**Suggested fix:** Apply the existing `Ignore` gate to the unresolved-guard reports in `checkFunctionCall` (and the matching ones in `postFunctionCallUpdate`):\n```go\nif !r.valid() {\n\tif !lff.Ignore {\n\t\tpc.reportFailure(callPos, fieldName, \"field %s cannot be resolved\", fieldName)\n\t}\n\tcontinue\n}\n```\nAlternatively, skip guard resolution for callback sites in `checkCallback` when `lff.Ignore` is set. I checked the first option: with the test above added, all //tools/checklocks/... tests pass, and the PR's `testNamedPredicate` still gets its expected failure.\n\n<details><summary>Details (evidence, reproduction and test code)</summary>\n\n**Evidence:** `checkCallback` builds a `callSite` with no arguments. For a named callback, `checkCall` → `checkFunctionCall` resolves the callee's `HeldOnEntry`/`ExcludedOnEntry` guards with `parameterGuard.resolveCall`, which returns an invalid value when `p.Index >= len(args)` (facts.go:274-277). The `!r.valid()` branches in `checkFunctionCall` (analysis.go:658-661, 676-679) call `pc.reportFailure(...)` unconditionally. The `!forced && !lff.Ignore` gate only covers the held/excluded checks that come after them. The same unconditional pattern is in `postFunctionCallUpdate` (analysis.go:589-592, 607-610). `lff.Ignore` is inherited from the caller in `checkCall` (`nlff.Ignore = nlff.Ignore || lff.Ignore`), so the information is there but unused. On the merge-base a named function passed as a value is not checked at all, so the ignored function was clean.\n\nTest (tools/checklocks/test/callbacks_ignore.go):\n```go\n// +checklocks:x.mu\nfunc ignoredCallbackElement(x *oneGuardStruct) bool { return x.guardedField != 0 }\n\n// +checklocksignore\nfunc testIgnoredNamedCallback(elements []*oneGuardStruct) bool {\n\treturn slices.ContainsFunc(elements, ignoredCallbackElement)\n}\n```\nOutput at the PR head:\n```\nchecklocks: tools/checklocks/test/callbacks_ignore.go:26:28: field x.mu cannot be resolved\n```\n\n**Reproduced with a test** (`tools/checklocks/test/callbacks_ignore.go`, `tools/checklocks/test/BUILD`): `bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors ; bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors` → test_nogo fails at the PR head with \"field x.mu cannot be resolved\" inside the `+checklocksignore` function, and passes at the merge-base with the same test file added.\n\n**Test code:**\n\n```diff\ndiff --git a/tools/checklocks/test/BUILD b/tools/checklocks/test/BUILD\nindex 5ff84f058..485740085 100644\n--- a/tools/checklocks/test/BUILD\n+++ b/tools/checklocks/test/BUILD\n@@ -15,6 +15,7 @@ go_library(\n         \"basics.go\",\n         \"branches.go\",\n         \"callbacks.go\",\n+        \"callbacks_ignore.go\",\n         \"closures.go\",\n         \"cyclic.go\",\n         \"declarations.go\",\ndiff --git a/tools/checklocks/test/callbacks_ignore.go b/tools/checklocks/test/callbacks_ignore.go\nnew file mode 100644\nindex 000000000..b4f8e74d3\n--- /dev/null\n+++ b/tools/checklocks/test/callbacks_ignore.go\n@@ -0,0 +1,27 @@\n+// Copyright 2026 The gVisor Authors.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+package test\n+\n+import \"slices\"\n+\n+// +checklocks:x.mu\n+func ignoredCallbackElement(x *oneGuardStruct) bool { return x.guardedField != 0 }\n+\n+// A function-level ignore disables local analysis, including callbacks.\n+//\n+// +checklocksignore\n+func testIgnoredNamedCallback(elements []*oneGuardStruct) bool {\n+\treturn slices.ContainsFunc(elements, ignoredCallbackElement)\n+}\n```\n\n</details>\n\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "createdAt": "2026-11-10T20:12:19Z",
             "updatedAt": "2026-11-10T20:12:19Z",
@@ -336962,9 +336977,9 @@
             "isResolved": false,
             "isOutdated": false,
             "path": "tools/checklocks/analysis.go",
-            "line": 679,
+            "line": 697,
             "id": "PRRC_kwDOB9IlXs8AAAABDgib5A",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4530412516",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4530412516",
             "body": "Fixed in b968f4def. The regression covers both a named predicate and a closure inside a function marked `+checklocksignore`. The same unresolved guard still gets reported in an ordinary caller. The analyzer suite passed on AMD64 and ARM64.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-10T20:55:34Z",
             "updatedAt": "2026-11-10T20:55:34Z",
@@ -336977,11 +336992,11 @@
             "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs618dzH",
             "isResolved": false,
-            "isOutdated": false,
+            "isOutdated": true,
             "path": "tools/checklocks/analysis.go",
-            "line": 895,
+            "line": null,
             "id": "PRRC_kwDOB9IlXs8AAAABDhzHpQ",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4531734437",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4531734437",
             "body": "[🤖] **[minor · bug] Range-over-func lock changes are reported at NoPos and silently dropped**\n\nA range-over-func loop over a proven package-level iterator, such as `for range seq { tc.mu.Unlock() }`, is now checked as a callback. SSA emits the iterator call with no position, so `checkCallback` reports \"callback must preserve held locks\" at `token.NoPos`. The nogo config excludes checklocks findings at `-` (`exclude: \"^-$\"`), so the error disappears. The caller's lock state stays unchanged, so later code is checked as if the lock were still held. The merge-base flagged this body. With this PR, a real double unlock passes with no diagnostics.\n\n**Suggested fix:** When the call has no position, report at the synthesized yield function's position (the `range` keyword). In `checkCallback`:\n```go\nif mc, ok := callback.(*ssa.MakeClosure); ok && !pos.IsValid() {\n\t// A range-over-func loop calls its iterator without a position.\n\tpos = mc.Fn.Pos()\n}\nsite := &callSite{args: &ssa.CallCommon{Value: callback}, pos: pos}\n```\nAlso add the test above as a regression test. I checked this fix: with the test added, all //tools/checklocks/... tests pass. Another option is to skip callback inference when the helper call has no valid position.\n\n<details><summary>Details (evidence, reproduction and test code)</summary>\n\n**Evidence:** x/tools `go/ssa/builder.go` `rangeFunc` emits the iterator call as `Call{Call: CallCommon{Value: x, Args: []Value{c}, pos: token.NoPos}}`. In `checkInstruction`, `site.Pos()` is therefore invalid. The function is not inline, so `callPos` is invalid too, and `checkCallback(site.Pos(), ...)` passes NoPos to `pc.maybeFail(pos, \"callback must preserve held locks ...\")` (callbacks.go:192). `nogo.yaml` has `checklocks: internal: exclude: [\"^-$\"]`, so the finding is dropped. After a failed preserve check, `checkCallback` returns without changing `ls`, so a later `tc.mu.Unlock()` in the caller looks valid.\n\nTest `tools/checklocks/test/callbacks_rangefunc.go`:\n```go\nfunc rangeSeq(yield func(int) bool) { if yield(1) { yield(2) } }\n\nfunc testRangeFuncReleasesLock(tc *oneGuardStruct) {\n\ttc.mu.Lock()\n\tfor range rangeSeq { // +checklocksfail=callback must preserve held locks\n\t\ttc.mu.Unlock()\n\t}\n\ttc.mu.Unlock()\n}\n```\nAn identical body passed as `rangeSeq(func(int) bool {...})` reports correctly at 35:10. Results without the annotations:\n- merge-base: `callbacks_rangefunc.go:27:15: &(*({freevar:tc}).mu) already unlocked` and `36:15: ...`\n- PR head: only `35:10: callback must preserve held locks`. Nothing at all for the range loop.\n\n**Reproduced with a test** (`tools/checklocks/test/callbacks_rangefunc.go`, `tools/checklocks/test/BUILD`): `bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors ; (unannotated copy) bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors ; bazel test //tools/checklocks/test:test_nogo --nocache_test_results --test_output=errors` → At the PR head, test_nogo fails with `callbacks_rangefunc.go:26:23: missing expected failure \"callback must preserve held locks\"`. The unannotated range loop gets no diagnostics at the head, but the merge-base flags it. With the suggested fix, all //tools/checklocks/... tests pass.\n\n**Test code:**\n\n```diff\ndiff --git a/tools/checklocks/test/BUILD b/tools/checklocks/test/BUILD\nindex 5ff84f058..1e46ecb1d 100644\n--- a/tools/checklocks/test/BUILD\n+++ b/tools/checklocks/test/BUILD\n@@ -15,6 +15,7 @@ go_library(\n         \"basics.go\",\n         \"branches.go\",\n         \"callbacks.go\",\n+        \"callbacks_rangefunc.go\",\n         \"closures.go\",\n         \"cyclic.go\",\n         \"declarations.go\",\ndiff --git a/tools/checklocks/test/callbacks_rangefunc.go b/tools/checklocks/test/callbacks_rangefunc.go\nnew file mode 100644\nindex 000000000..7df370ac6\n--- /dev/null\n+++ b/tools/checklocks/test/callbacks_rangefunc.go\n@@ -0,0 +1,40 @@\n+// Copyright 2026 The gVisor Authors.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+package test\n+\n+func rangeSeq(yield func(int) bool) {\n+\tif yield(1) {\n+\t\tyield(2)\n+\t}\n+}\n+\n+// The loop body releases tc.mu, and the caller releases it again after the loop.\n+func testRangeFuncReleasesLock(tc *oneGuardStruct) {\n+\ttc.mu.Lock()\n+\tfor range rangeSeq { // +checklocksfail=callback must preserve held locks\n+\t\ttc.mu.Unlock()\n+\t}\n+\ttc.mu.Unlock()\n+}\n+\n+// The same body passed as an ordinary callback.\n+func testCallbackReleasesLock(tc *oneGuardStruct) {\n+\ttc.mu.Lock()\n+\trangeSeq(func(int) bool { // +checklocksfail=callback must preserve held locks\n+\t\ttc.mu.Unlock()\n+\t\treturn true\n+\t})\n+\ttc.mu.Unlock()\n+}\n```\n\n</details>\n\n<sub>Automated review agent. Please address valid findings before human review, or close them with a reason.</sub>\n",
             "createdAt": "2026-11-10T23:11:54Z",
             "updatedAt": "2026-11-10T23:11:54Z",
@@ -336994,11 +337009,11 @@
             "kind": "inline",
             "threadId": "PRRT_kwDOB9IlXs618dzH",
             "isResolved": false,
-            "isOutdated": false,
+            "isOutdated": true,
             "path": "tools/checklocks/analysis.go",
-            "line": 895,
+            "line": null,
             "id": "PRRC_kwDOB9IlXs8AAAABDmz55A",
-            "url": "https://github.com/google/gvisor/pull/16868#discussion_r4536990180",
+            "url": "https://github.com/gvisor/gvisor/pull/16868#discussion_r4536990180",
             "body": "Thanks, confirmed on both architectures. The published analyzer accepted the loop. I used the yield function’s source position so the diagnostic now points at the `range` keyword, and added that loop to the existing callback tests.\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-11T10:53:20Z",
             "updatedAt": "2026-11-11T10:53:20Z",
@@ -337011,98 +337026,203 @@
       },
       "checks": {
         "state": "FAILURE",
-        "total": 7,
-        "reportedTotal": 7,
+        "total": 14,
+        "reportedTotal": 14,
         "supersededContexts": [],
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7ZluQ",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9TlQ",
+            "name": "license-check",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353899/job/142741558165",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Dependency licenses",
+            "workflowId": "W_kwDOB9IlXs4ZXufC",
+            "runNumber": 736,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA9PfA",
+            "name": "do-tests (amd64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353732/job/142741557116",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Do tests",
+            "workflowId": "W_kwDOB9IlXs4ZkR65",
+            "runNumber": 398,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA9M9g",
             "name": "gazelle",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/44151286817/job/134280013241",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353654/job/142741556470",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Gazelle",
             "workflowId": "W_kwDOB9IlXs4WaLny",
-            "runNumber": 7781,
+            "runNumber": 9372,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7Zl3g",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9NIw",
             "name": "generate",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/44151286742/job/134280013278",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353775/job/142741556515",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 67627,
+            "runNumber": 69210,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7ZmMg",
-            "name": "label",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9N9A",
+            "name": "governance-check",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/44151286979/job/134280013362",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353613/job/142741556724",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Labeler",
-            "workflowId": "MDg6V29ya2Zsb3cxMTAyMTgx",
-            "runNumber": 60586,
+            "workflow": "Governance",
+            "workflowId": "W_kwDOB9IlXs4ZXufE",
+            "runNumber": 736,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7ZjXw",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9M0g",
             "name": "fileheader",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/44151286753/job/134280012639",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353673/job/142741556434",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "License header",
             "workflowId": "W_kwDOB9IlXs4U0Mzi",
-            "runNumber": 10226,
+            "runNumber": 11597,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7ZnbQ",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9X9A",
             "name": "lint",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/44151287012/job/134280013677",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353694/job/142741559284",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Lint",
             "workflowId": "W_kwDOB9IlXs4UkKPI",
-            "runNumber": 11189,
+            "runNumber": 12781,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "SC_kwDOB9IlXs8AAAANxyVhxw",
+            "id": "CR_kwDOB9IlXs8AAAAhPA9LfQ",
+            "name": "notify",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353597/job/142741556093",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Pull Request Change",
+            "workflowId": "W_kwDOB9IlXs4ZQb07",
+            "runNumber": 1525,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA8lxg",
+            "name": "retrigger",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675348301/job/142741546438",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Re-run Pipeline after rebase",
+            "workflowId": "W_kwDOB9IlXs4aAauP",
+            "runNumber": 63,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA9Spw",
+            "name": "do-tests (arm64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353732/job/142741557927",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Do tests",
+            "workflowId": "W_kwDOB9IlXs4ZkR65",
+            "runNumber": 398,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA9brg",
+            "name": "build",
+            "state": "SKIPPED",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353775/job/142741560238",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Go",
+            "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+            "runNumber": 69210,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhPA9Zxg",
+            "name": "push",
+            "state": "SKIPPED",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46675353775/job/142741559750",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Go",
+            "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+            "runNumber": 69210,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOB9IlXs8AAAAODCDXiA",
             "name": "buildkite/first-pass/pr",
             "state": "FAILURE",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/1515",
-            "description": "Build #1515 failed (20 minutes, 33 seconds)",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3422",
+            "description": "Build #3422 failed",
             "app": null,
             "kind": "status",
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAfQ7XpbQ",
+            "id": "CR_kwDOB9IlXs8AAAAhPA6weg",
             "name": "DCO",
             "state": "SUCCESS",
             "url": "https://github.com/cncf/dco2",
@@ -337118,223 +337238,21 @@
           }
         ]
       },
-      "crossReferences": {
-        "complete": true,
-        "items": [
-          {
-            "id": "CRE_kwDOB9IlXs8AAAAEny4mXg",
-            "createdAt": "2026-11-04T17:20:40Z",
-            "source": {
-              "__typename": "PullRequest",
-              "number": 15867,
-              "url": "https://github.com/google/gvisor/pull/15867",
-              "title": "checklocks: honor locks in synchronous slice callbacks",
-              "body": "Fixes #15728 by checking closure callbacks passed to recognized synchronous helpers in the standard-library `slices` package using the lock state at the call site. Callback lock changes are not propagated to the caller. The analyzer fixture covers `slices.ContainsFunc` and `slices.IndexFunc`; closures passed to unknown helpers remain treated as escaped.\n\nValidation:\n- `go run ./tools/checklocks/cmd/checklocks ./tools/checklocks/test` — passed.\n- Ran the issue's `callback_locked.go` reproducer through the updated analyzer — passed.\n- `go test ./tools/checklocks/...` could not build the fixture packages on Windows because `pkg/sync/runtime_spinning_amd64.tmpl.s` is a gVisor assembly template; the analyzer and command packages compiled.\n- The repository's Bazel gate still needs a Linux run.\n\nAssisted-by: Codex (GPT-6).\n\nDraft for contributor review; Google CLA confirmation is still required before marking ready.",
-              "updatedAt": "2026-11-04T17:20:39Z",
-              "headRefOid": "0bf36f79214fa3be21b86435714026a0ed1b1c42",
-              "author": {
-                "login": "dannyward630"
-              },
-              "repository": {
-                "nameWithOwner": "google/gvisor",
-                "isPrivate": false
-              }
-            }
-          },
-          {
-            "id": "CRE_kwDOB9IlXs8AAAAGCWegBw",
-            "createdAt": "2026-11-29T21:46:37Z",
-            "source": {
-              "__typename": "PullRequest",
-              "number": 14361,
-              "url": "https://github.com/google/gvisor/pull/14361",
-              "title": "Fix LisaFS socket lifetimes",
-              "body": "Listen and Accept acquired a BoundSocketFD reference for each request\nwithout releasing it. Drop these references after leaving filesystem\nlocks so closing the client descriptor can destroy the socket.\n\nCheck that the control FD and bound socket retain independent file\ndescriptors and lifetimes. This regression covers the separation already\npresent in the implementation.\n\nExtend the existing UDS tests to check these lifetimes, enable UDS\ncoverage with a short mount path, and restore leak checks in the\nhost-socket syscall tests. Extend the node tests to cover the unlinked\nnode lifetime fixed by 04b138ba0. Document the associated node and FD\nlock contracts alongside the existing filesystem annotations.\n",
-              "updatedAt": "2026-11-29T21:46:36Z",
-              "headRefOid": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
-              "author": {
-                "login": "tamird"
-              },
-              "repository": {
-                "nameWithOwner": "google/gvisor",
-                "isPrivate": false
-              }
-            }
-          }
-        ]
-      },
-      "reviewTimeline": {
-        "complete": true,
-        "items": [
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABb82MD88AAAAII3IEcw",
-            "at": "2026-11-02T20:55:29Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "aaltinaydev"
-            }
-          },
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABb82MD88AAAAII3IFIA",
-            "at": "2026-11-02T20:55:29Z",
-            "actor": {
-              "login": "github-actions",
-              "__typename": "Bot"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "nybidari"
-            }
-          }
-        ]
-      },
-      "files": [
-        "tools/checklocks/BUILD",
-        "tools/checklocks/README.md",
-        "tools/checklocks/analysis.go",
-        "tools/checklocks/annotations.go",
-        "tools/checklocks/callbacks.go",
-        "tools/checklocks/checklocks.go",
-        "tools/checklocks/facts.go",
-        "tools/checklocks/state.go",
-        "tools/checklocks/test/BUILD",
-        "tools/checklocks/test/callbacks.go",
-        "tools/checklocks/test/closures.go",
-        "tools/checklocks/test/crosspkg/crosspkg.go"
-      ],
-      "filesComplete": true,
-      "fileChanges": {
-        "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "complete": true,
-        "items": [
-          {
-            "path": "tools/checklocks/BUILD",
-            "additions": 1,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/README.md",
-            "additions": 14,
-            "deletions": 23,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/analysis.go",
-            "additions": 93,
-            "deletions": 59,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/annotations.go",
-            "additions": 8,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/callbacks.go",
-            "additions": 209,
-            "deletions": 0,
-            "changeType": "ADDED"
-          },
-          {
-            "path": "tools/checklocks/checklocks.go",
-            "additions": 5,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/facts.go",
-            "additions": 13,
-            "deletions": 6,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/state.go",
-            "additions": 7,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/test/BUILD",
-            "additions": 1,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/test/callbacks.go",
-            "additions": 201,
-            "deletions": 0,
-            "changeType": "ADDED"
-          },
-          {
-            "path": "tools/checklocks/test/closures.go",
-            "additions": 9,
-            "deletions": 10,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/checklocks/test/crosspkg/crosspkg.go",
-            "additions": 10,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          }
-        ]
-      },
       "reviewOpinions": {
-        "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+        "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
         "complete": true,
         "items": []
       },
-      "additions": 571,
-      "deletions": 98,
+      "additions": 970,
+      "deletions": 100,
       "changedFiles": 12,
       "reviewDecision": "REVIEW_REQUIRED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-01T05:51:23.822631+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-        "checkedAt": "2026-12-01T05:51:23.822631+00:00"
-      },
-      "importsComplete": true,
-      "importPolicy": "none",
+      "checkedAt": "2026-12-01T15:09:56.502250+00:00",
       "imports": [],
-      "maintainerReviewers": [
-        "aaltinaydev"
-      ],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": []
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "unknown"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "importsComplete": true,
+      "importPolicy": "none"
     },
     {
       "number": 16869,
@@ -483753,146 +483671,6 @@
     },
     {
       "repo": "google/gvisor",
-      "number": 15647,
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-      "sourceNumber": 15647,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "inline",
-      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ2g",
-      "createdAt": "2026-11-30T04:14:44Z",
-      "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917082",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:14:44Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15647,
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-      "sourceNumber": 15647,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "inline",
-      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ3w",
-      "createdAt": "2026-11-30T04:14:44Z",
-      "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917087",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:14:44Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15647,
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-      "sourceNumber": 15647,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "inline",
-      "id": "PRRC_kwDOB9IlXs8AAAABGjkZ5A",
-      "createdAt": "2026-11-30T04:14:44Z",
-      "url": "https://github.com/google/gvisor/pull/15647#discussion_r4734917092",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:14:44Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15647,
-      "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
-      "sourceNumber": 15647,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "review",
-      "id": "PRR_kwDOB9IlXs8AAAABa_6K7A",
-      "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/15647#pullrequestreview-6106811116",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:14:44Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15189,
-      "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-      "sourceNumber": 15189,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "inline",
-      "id": "PRRC_kwDOB9IlXs8AAAABGjlv_w",
-      "createdAt": "2026-11-30T04:19:30Z",
-      "url": "https://github.com/google/gvisor/pull/15189#discussion_r4734939135",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:19:30Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15189,
-      "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-      "sourceNumber": 15189,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "inline",
-      "id": "PRRC_kwDOB9IlXs8AAAABGjlwAw",
-      "createdAt": "2026-11-30T04:19:30Z",
-      "url": "https://github.com/google/gvisor/pull/15189#discussion_r4734939139",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:19:30Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 15189,
-      "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-      "sourceNumber": 15189,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "review",
-      "id": "PRR_kwDOB9IlXs8AAAABa_8DzA",
-      "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/15189#pullrequestreview-6106842060",
-      "author": "ayushr2",
-      "updatedAt": "2026-11-30T04:19:30Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
       "number": 15114,
       "head": "f2476ffea1406271832b4792a9b018f312a1dad9",
       "sourceNumber": 15114,
@@ -484181,13 +483959,13 @@
     {
       "repo": "google/gvisor",
       "number": 16868,
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "sourceNumber": 16868,
       "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABVnjj0A",
       "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5745730512",
+      "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5745730512",
       "author": "aaltinaydev",
       "updatedAt": "2026-11-03T01:11:17Z",
       "newOrChanged": false,
@@ -484764,13 +484542,13 @@
     {
       "repo": "google/gvisor",
       "number": 16868,
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "sourceNumber": 16868,
       "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABXHWlWA",
       "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5846181208",
+      "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5846181208",
       "author": "aaltinaydev",
       "updatedAt": "2026-11-10T17:15:26Z",
       "newOrChanged": false,
@@ -484819,13 +484597,13 @@
     {
       "repo": "google/gvisor",
       "number": 16868,
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "sourceNumber": 16868,
       "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABXJsm_Q",
       "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5848639229",
+      "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5848639229",
       "author": "aaltinaydev",
       "updatedAt": "2026-11-10T20:12:19Z",
       "newOrChanged": false,
@@ -484875,13 +484653,13 @@
     {
       "repo": "google/gvisor",
       "number": 16868,
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "sourceNumber": 16868,
       "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABXL5hUQ",
       "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5850947921",
+      "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5850947921",
       "author": "aaltinaydev",
       "updatedAt": "2026-11-10T23:11:54Z",
       "newOrChanged": false,
@@ -484947,13 +484725,13 @@
     {
       "repo": "google/gvisor",
       "number": 16868,
-      "head": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
       "sourceNumber": 16868,
       "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABXa1ksQ",
       "needsTriage": false,
-      "url": "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
+      "url": "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-5866611889",
       "author": "aaltinaydev",
       "updatedAt": "2026-11-11T23:15:45Z",
       "newOrChanged": false,
@@ -494983,18 +494761,25 @@
     },
     "pr:15189": {
       "failing": {
-        "scope": "15189:40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-        "since": "2026-11-26T17:18:35.571048+00:00",
+        "scope": "15189:2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+        "since": "2026-12-01T15:15:31.384905+00:00",
         "basis": "observed",
         "qualifier": "Source checks failing",
-        "observedAt": "2026-12-01T05:50:32.562163+00:00"
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
       },
-      "maintainer-review": {
-        "scope": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-        "since": "2026-11-26T17:18:35.571048+00:00",
+      "checks-pending": {
+        "scope": "15189:2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+        "since": "2026-12-01T15:15:31.384905+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T05:50:32.562163+00:00"
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
+      },
+      "maintainer-review": {
+        "scope": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+        "since": "2026-12-01T15:15:31.384905+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
       }
     },
     "pr:15202": {
@@ -495932,18 +495717,25 @@
     },
     "pr:15647": {
       "failing": {
-        "scope": "15647:e1e2d03562b5215e8815237efb607627fe2c6033",
-        "since": "2026-11-26T17:18:35.571055+00:00",
+        "scope": "15647:6e9b36738876584499c7580c6920ccd5853844a0",
+        "since": "2026-12-01T15:15:31.384905+00:00",
         "basis": "observed",
         "qualifier": "Source checks failing",
-        "observedAt": "2026-12-01T05:50:32.562163+00:00"
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
       },
-      "maintainer-review": {
-        "scope": "e1e2d03562b5215e8815237efb607627fe2c6033",
-        "since": "2026-11-26T17:18:35.571055+00:00",
+      "checks-pending": {
+        "scope": "15647:6e9b36738876584499c7580c6920ccd5853844a0",
+        "since": "2026-12-01T15:15:31.384905+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T05:50:32.562163+00:00"
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
+      },
+      "maintainer-review": {
+        "scope": "6e9b36738876584499c7580c6920ccd5853844a0",
+        "since": "2026-12-01T15:15:31.384905+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T15:15:31.384905+00:00"
       }
     },
     "pr:15648": {
@@ -499032,25 +498824,25 @@
     },
     "pr:16868": {
       "failing": {
-        "scope": "16868:7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "since": "2026-11-17T19:11:47.868378+00:00",
+        "scope": "16868:e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+        "since": "2026-12-01T15:09:56.502250+00:00",
         "basis": "observed",
         "qualifier": "Source checks failing",
-        "observedAt": "2026-12-01T05:51:23.822631+00:00"
+        "observedAt": "2026-12-01T15:09:56.502250+00:00"
+      },
+      "checks-pending": {
+        "scope": "16868:e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+        "since": "2026-12-01T15:09:56.502250+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T15:09:56.502250+00:00"
       },
       "maintainer-review": {
-        "scope": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "since": "2026-11-17T19:11:47.868378+00:00",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-01T05:51:23.822631+00:00"
-      },
-      "contributor-review": {
         "scope": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-        "since": "2026-12-01T12:58:44.046068+00:00",
+        "since": "2026-12-01T15:09:56.502250+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:09:56.502250+00:00"
       }
     },
     "pr:16869": {
@@ -502308,7 +502100,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -502317,7 +502109,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -502326,7 +502118,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -502335,7 +502127,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -502344,7 +502136,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -502353,7 +502145,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -502362,7 +502154,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -502371,7 +502163,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -502380,7 +502172,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:58:44.046068+00:00"
+        "observedAt": "2026-12-01T15:18:02.194393+00:00"
       }
     }
   },
