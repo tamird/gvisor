@@ -9,8 +9,8 @@ runs:
         ~/.cache/bazelisk
         ~/.cache/bazel-disk
         ~/.cache/bazel-repo
-      key: bazel-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
-      restore-keys: bazel-${{ runner.os }}-${{ runner.arch }}-
+      key: bazel-${{ github.workflow }}-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+      restore-keys: bazel-${{ github.workflow }}-${{ runner.os }}-${{ runner.arch }}-
   - name: Configure native and Docker caches
     shell: bash
     run: |
