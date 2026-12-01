@@ -21,6 +21,16 @@ import (
 	"gvisor.dev/gvisor/tools/checklocks/test/crosspkg"
 )
 
+func testHelperDeclaredLater(tc *oneGuardStruct) {
+	helperMissingAcquisition(tc, func() {})
+}
+
+// +checklocksacquire:tc.mu
+func helperMissingAcquisition(tc *oneGuardStruct, fn func()) {
+	fn()
+	return // +checklocksfail=lock tc.mu
+}
+
 func testImportedReceiverLock(g, other *crosspkg.GenericGuard[int]) {
 	g.WithMu(func() {
 		g.Value = 1
