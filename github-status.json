@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-01T05:51:28.426771+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-01T12:15:13.861677+00:00",
+  "registryDate": "2026-12-01T12:22:29.256613+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -447248,25 +447248,25 @@
       "url": "https://github.com/google/gvisor/pull/18050",
       "status": "open",
       "ref": "review/actions-bazel-cache-go-worktree",
-      "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-      "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-      "branchHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+      "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+      "base": "5b3efba64e90f2845228f40020347220c527f9e8",
+      "branchHead": "16fb770d00d18101f70123fe9db4434cf8d6d399",
       "mergeable": "MERGEABLE",
-      "mergeState": "UNKNOWN",
-      "mergeabilityCheckedAt": "2026-12-01T05:51:27.097474+00:00",
-      "headCommittedAt": "2026-11-28T16:44:55Z",
+      "mergeState": "BLOCKED",
+      "mergeabilityCheckedAt": "2026-12-01T12:22:47.763248+00:00",
+      "headCommittedAt": "2026-12-01T12:20:37Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "4eee7d5b3430ee461d63ce41667205db1487b970",
-      "headIntroducedAt": "2026-11-28T16:46:23Z",
+      "headRebasedFrom": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+      "headIntroducedAt": "2026-12-01T12:20:40Z",
       "headOwner": "tamird",
       "headRepo": "tamird/gvisor",
       "authorLogin": "tamird",
-      "updatedAt": "2026-11-30T18:26:08Z",
+      "updatedAt": "2026-12-01T12:21:10Z",
       "createdAt": "2026-11-28T16:12:07Z",
       "mergedAt": null,
       "closedAt": null,
       "mergeCommit": null,
-      "githubReviewDecision": "REVIEW_REQUIRED",
+      "githubReviewDecision": "CHANGES_REQUESTED",
       "reviewsComplete": true,
       "commentsComplete": true,
       "reviewDismissals": {
@@ -447305,7 +447305,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABr6_5-Q",
-            "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7242512889",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7242512889",
             "body": "Replaced the disallowed setup action with GitHub-owned actions/cache, pinned to a full SHA. The [fork qualification](https://github.com/tamird/gvisor/actions/runs/46165073615) passed native Gazelle and Docker Governance, including saving and restoring the same cache snapshot.\n\nPosted by Codex on behalf of @tamird.\n",
             "createdAt": "2026-11-28T16:47:18Z",
             "updatedAt": "2026-11-28T16:47:18Z",
@@ -447317,7 +447317,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABr-cZ0A",
-            "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7246125520",
             "body": "Is there a safe way to get this cache shared across pull requests?",
             "createdAt": "2026-11-28T21:35:10Z",
             "updatedAt": "2026-11-28T21:35:10Z",
@@ -447329,7 +447329,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABsMoIBQ",
-            "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7260997637",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7260997637",
             "body": "Yes. Once this lands, PRs on the same OS and architecture can reuse the cache populated by builds on master. GitHub scopes anything a PR writes to its own merge ref, so one PR cannot change what another PR restores. [GitHub cache scoping](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)\n\nPosted by Codex on behalf of @tamird.",
             "createdAt": "2026-11-29T19:05:21Z",
             "updatedAt": "2026-11-29T19:05:21Z",
@@ -447341,7 +447341,7 @@
           {
             "kind": "comment",
             "id": "IC_kwDOB9IlXs8AAAABsmOxBg",
-            "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7287845126",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126",
             "body": "I'm not sure the GitHub cache is designed to be used across jobs like this. I'm seeing this error in most of the runs for this PR:\r\n\r\n```\r\nRun actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9\r\n16s\r\n  Post job cleanup.\r\n  /usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/gvisor/gvisor --files-from manifest.txt --use-compress-program zstdmt\r\n  Failed to save: Unable to reserve cache with key bazel-Linux-X64-079123eeeab932dc99e37d9b39f11a95da87b337, another job may be creating this cache.\r\n```",
             "createdAt": "2026-11-30T18:26:08Z",
             "updatedAt": "2026-11-30T18:26:08Z",
@@ -447349,26 +447349,55 @@
               "login": "relkochta",
               "__typename": "User"
             }
+          },
+          {
+            "kind": "comment",
+            "id": "IC_kwDOB9IlXs8AAAABs8UifQ",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7311008381",
+            "body": "Changed both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
+            "createdAt": "2026-12-01T12:21:10Z",
+            "updatedAt": "2026-12-01T12:21:10Z",
+            "author": {
+              "login": "tamird",
+              "__typename": "User"
+            }
+          },
+          {
+            "kind": "review",
+            "id": "PRR_kwDOB9IlXs8AAAABbSXp5g",
+            "url": "https://github.com/gvisor/gvisor/pull/18050#pullrequestreview-6126168550",
+            "body": "all jobs share one cache key per commit. thhe key has no workflow or job part, so only the first job to finish saves the cache. That is usually a small job, like governance or license check. the slow builds (the go branch build) almost never get their results saved, so they rebuild nearly everything on every commit.\n \nit also explains the \"Unable to reserve cache\" error that @relkochta reported on the PR;\n\nat least it adds ${{ github.workflow }}-${{ github.job }} to the key, or let slow job saves (which is not deterministic)\n",
+            "state": "CHANGES_REQUESTED",
+            "submittedAt": "2026-12-01T06:24:00Z",
+            "updatedAt": "2026-12-01T06:24:00Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "milantracy",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
+            }
           }
         ]
       },
       "checks": {
-        "state": "FAILURE",
-        "total": 13,
-        "reportedTotal": 14,
+        "state": "PENDING",
+        "total": 14,
+        "reportedTotal": 15,
         "supersededContexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXzCA",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1ltg",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936067/job/141046444808",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198362/job/142634476982",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 643,
+            "runNumber": 1429,
             "runAttempt": 1,
             "purpose": "validation"
           }
@@ -447376,182 +447405,197 @@
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXy8g",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1yow",
             "name": "license-check",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936023/job/141046444786",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645199141/job/142634480291",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Dependency licenses",
             "workflowId": "W_kwDOB9IlXs4ZXufC",
-            "runNumber": 453,
+            "runNumber": 724,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXzWg",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1uAw",
             "name": "do-tests (amd64)",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936050/job/141046444890",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198876/job/142634479107",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Do tests",
             "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 115,
+            "runNumber": 386,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wX0sA",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1pPA",
             "name": "gazelle",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936124/job/141046445232",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198329/job/142634477884",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Gazelle",
             "workflowId": "W_kwDOB9IlXs4WaLny",
-            "runNumber": 9089,
+            "runNumber": 9360,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wX0AQ",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1qyw",
             "name": "generate",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936134/job/141046445057",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198688/job/142634478283",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68931,
+            "runNumber": 69198,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXzgg",
-            "name": "governance-check",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936012/job/141046444930",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Governance",
-            "workflowId": "W_kwDOB9IlXs4ZXufE",
-            "runNumber": 453,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXzGA",
-            "name": "fileheader",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936021/job/141046444824",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "License header",
-            "workflowId": "W_kwDOB9IlXs4U0Mzi",
-            "runNumber": 11353,
-            "runAttempt": 1,
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXzcA",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1nJw",
             "name": "lint",
-            "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936032/job/141046444912",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198557/job/142634477351",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Lint",
             "workflowId": "W_kwDOB9IlXs4UkKPI",
-            "runNumber": 12498,
+            "runNumber": 12769,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1whXzA",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1nEg",
+            "name": "governance-check",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198487/job/142634477330",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Governance",
+            "workflowId": "W_kwDOB9IlXs4ZXufE",
+            "runNumber": 724,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhNa1qFg",
+            "name": "fileheader",
+            "state": "SUCCESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198661/job/142634478102",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "License header",
+            "workflowId": "W_kwDOB9IlXs4U0Mzi",
+            "runNumber": 11585,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhNbF_kg",
             "name": "notify",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166985361/job/141046601676",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645275502/job/142634745746",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Pull Request Change",
             "workflowId": "W_kwDOB9IlXs4ZQb07",
-            "runNumber": 644,
+            "runNumber": 1430,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wX0Qw",
-            "name": "do-tests (arm64)",
+            "id": "CR_kwDOB9IlXs8AAAAhNa1iAw",
+            "name": "retrigger",
             "state": "SUCCESS",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936050/job/141046445123",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645196187/job/142634476035",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Re-run Pipeline after rebase",
+            "workflowId": "W_kwDOB9IlXs4aAauP",
+            "runNumber": 53,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOB9IlXs8AAAAhNa1rfg",
+            "name": "do-tests (arm64)",
+            "state": "IN_PROGRESS",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198876/job/142634478462",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Do tests",
             "workflowId": "W_kwDOB9IlXs4ZkR65",
-            "runNumber": 115,
+            "runNumber": 386,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wX4Fg",
+            "id": "CR_kwDOB9IlXs8AAAAhNa116g",
             "name": "build",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936134/job/141046446102",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198688/job/142634481130",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68931,
+            "runNumber": 69198,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wX4cQ",
+            "id": "CR_kwDOB9IlXs8AAAAhNa136g",
             "name": "push",
             "state": "SKIPPED",
-            "url": "https://github.com/gvisor/gvisor/actions/runs/46166936134/job/141046446193",
+            "url": "https://github.com/gvisor/gvisor/actions/runs/46645198688/job/142634481642",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Go",
             "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-            "runNumber": 68931,
+            "runNumber": 69198,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "SC_kwDOB9IlXs8AAAAN_wFNBQ",
+            "id": "SC_kwDOB9IlXs8AAAAOCzYWCQ",
             "name": "buildkite/first-pass/pr",
-            "state": "FAILURE",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/3088",
-            "description": "Build #3088 failed",
+            "state": "PENDING",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3410",
+            "description": "Build #3410 started",
             "app": null,
             "kind": "status",
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOB9IlXs8AAAAg1wXEqQ",
+            "id": "CR_kwDOB9IlXs8AAAAhNazyTg",
             "name": "DCO",
             "state": "SUCCESS",
             "url": "https://github.com/cncf/dco2",
@@ -447567,173 +447611,33 @@
           }
         ]
       },
-      "crossReferences": {
-        "complete": true,
-        "items": []
-      },
-      "reviewTimeline": {
-        "complete": true,
-        "items": [
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABjXHO-88AAAAIvs4OAg",
-            "at": "2026-11-28T16:12:08Z",
-            "actor": {
-              "login": "tamird",
-              "__typename": "User"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "EtiennePerot"
-            }
-          },
-          {
-            "kind": "request",
-            "id": "RRE_lADOB9IlXs8AAAABjXHO-88AAAAIvs4OZw",
-            "at": "2026-11-28T16:12:08Z",
-            "actor": {
-              "login": "tamird",
-              "__typename": "User"
-            },
-            "reviewer": {
-              "__typename": "User",
-              "login": "relkochta"
-            }
-          }
-        ]
-      },
-      "files": [
-        ".github/actions/setup-bazel/action.yml",
-        ".github/workflows/build.yml",
-        ".github/workflows/do.yml",
-        ".github/workflows/gazelle.yml",
-        ".github/workflows/go.yml",
-        ".github/workflows/governance.yml",
-        ".github/workflows/issue_reviver.yml",
-        ".github/workflows/license_check.yml",
-        ".github/workflows/lint.yml",
-        "BUILD",
-        "tools/bazel.mk"
-      ],
-      "filesComplete": true,
-      "fileChanges": {
-        "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "complete": true,
-        "items": [
-          {
-            "path": ".github/actions/setup-bazel/action.yml",
-            "additions": 23,
-            "deletions": 0,
-            "changeType": "ADDED"
-          },
-          {
-            "path": ".github/workflows/build.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/do.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/gazelle.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/go.yml",
-            "additions": 10,
-            "deletions": 2,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/governance.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/issue_reviver.yml",
-            "additions": 1,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/license_check.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": ".github/workflows/lint.yml",
-            "additions": 2,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "BUILD",
-            "additions": 3,
-            "deletions": 1,
-            "changeType": "MODIFIED"
-          },
-          {
-            "path": "tools/bazel.mk",
-            "additions": 18,
-            "deletions": 0,
-            "changeType": "MODIFIED"
-          }
-        ]
-      },
       "reviewOpinions": {
-        "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+        "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
         "complete": true,
-        "items": []
+        "items": [
+          {
+            "state": "CHANGES_REQUESTED",
+            "submittedAt": "2026-12-01T06:24:00Z",
+            "author": {
+              "login": "milantracy",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
+            }
+          }
+        ]
       },
       "additions": 67,
       "deletions": 3,
       "changedFiles": 11,
-      "reviewDecision": "REVIEW_REQUIRED",
+      "reviewDecision": "CHANGES_REQUESTED",
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-01T05:51:27.097474+00:00",
-      "mergeabilityObservation": {
-        "state": "MERGEABLE",
-        "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "base": "e0fd29a38fec6a6667513708250f5dc1315deef6",
-        "checkedAt": "2026-12-01T05:51:27.097474+00:00"
-      },
-      "importsComplete": true,
-      "importPolicy": "none",
+      "checkedAt": "2026-12-01T12:22:47.763248+00:00",
       "imports": [],
-      "maintainerReviewers": [],
-      "publicImportDisposition": {
-        "binding": {
-          "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-          "approvedHead": null,
-          "currentApproval": false,
-          "complete": true,
-          "labels": [],
-          "labelsComplete": true,
-          "labelHistory": {
-            "complete": true,
-            "items": []
-          },
-          "imports": [],
-          "eligible": false
-        },
-        "scope": "none",
-        "state": "not-applicable",
-        "action": null,
-        "trigger": {
-          "label": "ready to pull",
-          "state": "unknown"
-        },
-        "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
-      }
+      "importsComplete": true,
+      "importPolicy": "none"
     },
     {
       "number": 18051,
@@ -483640,27 +483544,6 @@
     },
     {
       "repo": "google/gvisor",
-      "number": 18050,
-      "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-      "sourceNumber": 18050,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
-      "kind": "comment",
-      "id": "IC_kwDOB9IlXs8AAAABsmOxBg",
-      "needsTriage": false,
-      "createdAt": "2026-11-30T18:26:08Z",
-      "url": "https://github.com/google/gvisor/pull/18050#issuecomment-7287845126",
-      "author": "relkochta",
-      "updatedAt": "2026-11-30T18:26:08Z",
-      "newOrChanged": false,
-      "awaitingAuthor": true,
-      "assigned": true,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
       "number": 15114,
       "head": "f2476ffea1406271832b4792a9b018f312a1dad9",
       "sourceNumber": 15114,
@@ -485631,12 +485514,12 @@
       "mergeabilityCheckedAt": "2026-12-01T05:49:12.546333+00:00",
       "sourceBranchMismatch": false,
       "owner": "root",
-      "action": "Owning agent follows the existing affected gates and independent review for e55612b8af; return actual terminal evidence before a new source decision. No upstream amendment or duplicate gate.",
+      "action": "Await Tamir’s existing e556 single-commit amendment/reply decision, including DCO. Preserve separate hardware/performance gates and existing reviewers; do not publish rejected3f.",
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
-        "disposition": "Fork-only replacement e55612b8af implements deferred cleanup and explicit ownership transfer, superseding unapproved3f393c79a. Owning qualification and review are pending under the existing owner; public c7 remains unchanged and conflicting. No source amendment or DCO decision is pending.",
-        "nextAction": "Owning agent follows the existing affected gates and independent review for e55612b8af; return actual terminal evidence before a new source decision. No upstream amendment or duplicate gate."
+        "disposition": "Fork e55612b8af implements deferred cleanup and explicit successful ownership transfer. Both architecture owning gates and source checks passed; independent reviews are clear. The exact single-commit amendment/reply/DCO question is pending. Old 3f was not approved; public source remains unchanged. Hardware/performance limits remain scoped.",
+        "nextAction": "Await Tamir’s existing e556 single-commit amendment/reply decision, including DCO. Preserve separate hardware/performance gates and existing reviewers; do not publish rejected3f."
       },
       "conflictObservedSince": "2026-11-17T19:11:47.868378+00:00"
     },
@@ -498029,6 +497912,13 @@
         "basis": "observed",
         "qualifier": null,
         "observedAt": "2026-12-01T05:50:32.562163+00:00"
+      },
+      "contributor-review": {
+        "scope": "e55612b8af8b4f4449828835a26276a93d35672e",
+        "since": "2026-12-01T12:22:29.256613+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "pr:16745": {
@@ -501421,26 +501311,19 @@
       }
     },
     "pr:18050": {
-      "failing": {
-        "scope": "18050:977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "since": "2026-11-28T17:05:52.502680+00:00",
-        "basis": "observed",
-        "qualifier": "Source checks failing",
-        "observedAt": "2026-12-01T05:51:27.097474+00:00"
-      },
-      "maintainer-review": {
-        "scope": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "since": "2026-11-28T17:05:52.502680+00:00",
+      "checks-pending": {
+        "scope": "18050:16fb770d00d18101f70123fe9db4434cf8d6d399",
+        "since": "2026-12-01T12:22:47.763248+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T05:51:27.097474+00:00"
+        "observedAt": "2026-12-01T12:22:47.763248+00:00"
       },
-      "contributor-review": {
-        "scope": "b3bde52ddf488e7050836e3e83eee3715a3d1330",
-        "since": "2026-12-01T12:15:13.861677+00:00",
+      "changes-requested": {
+        "scope": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+        "since": "2026-12-01T12:22:47.763248+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:47.763248+00:00"
       }
     },
     "pr:18051": {
@@ -502098,7 +501981,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -502107,7 +501990,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -502116,7 +501999,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -502125,7 +502008,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -502134,7 +502017,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -502143,7 +502026,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -502152,7 +502035,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -502161,7 +502044,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -502170,7 +502053,16 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T12:15:13.861677+00:00"
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
+      }
+    },
+    "branch:licensecheck-collections": {
+      "contributor-review": {
+        "scope": "cbff49931be2503a757be56e4de47a6f6526a490",
+        "since": "2026-12-01T12:22:29.256613+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T12:22:29.256613+00:00"
       }
     }
   },

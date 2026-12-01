@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T12:15:13.861677+00:00",
+    "updatedAt": "2026-12-01T12:22:29.256613+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57930,7 +57930,7 @@
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "Fork-only replacement e55612b8af implements deferred cleanup and explicit ownership transfer, superseding unapproved3f393c79a. Owning qualification and review are pending under the existing owner; public c7 remains unchanged and conflicting. No source amendment or DCO decision is pending.",
+      "summary": "Fork e55612b8af implements deferred cleanup and explicit successful ownership transfer. Both architecture owning gates and source checks passed; independent reviews are clear. The exact single-commit amendment/reply/DCO question is pending. Old 3f was not approved; public source remains unchanged. Hardware/performance limits remain scoped.",
       "updatedAt": "2026-11-19T01:19:23.138983+00:00",
       "settledReviews": [
         {
@@ -57987,8 +57987,8 @@
         "owner": "root",
         "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Fork-only replacement e55612b8af implements deferred cleanup and explicit ownership transfer, superseding unapproved3f393c79a. Owning qualification and review are pending under the existing owner; public c7 remains unchanged and conflicting. No source amendment or DCO decision is pending.",
-        "nextAction": "Owning agent follows the existing affected gates and independent review for e55612b8af; return actual terminal evidence before a new source decision. No upstream amendment or duplicate gate.",
+        "disposition": "Fork e55612b8af implements deferred cleanup and explicit successful ownership transfer. Both architecture owning gates and source checks passed; independent reviews are clear. The exact single-commit amendment/reply/DCO question is pending. Old 3f was not approved; public source remains unchanged. Hardware/performance limits remain scoped.",
+        "nextAction": "Await Tamir’s existing e556 single-commit amendment/reply decision, including DCO. Preserve separate hardware/performance gates and existing reviewers; do not publish rejected3f.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58427,7 +58427,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T12:10:00.026165+00:00",
+        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
         "technicalOwner": "fuse_full20_resume",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -58555,7 +58555,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Deferred-ownership replacement qualifying.",
+        "stage": "Qualified/reviewed replacement; exact amendment decision pending.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58820,7 +58820,7 @@
           "head": "e55612b8af8b4f4449828835a26276a93d35672e",
           "ci": "d4d680ea4688c4cceb4f2cf877abfc6344a41c98",
           "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
-          "state": "Fork-only preparation; qualification and review pending.",
+          "state": "Qualified and independently clear; actual accepted amendment/reply question pending.",
           "receipt": "16743-deferred-and-license-cleanup-candidates.json",
           "runsReceipt": "16743-deferred-and-license-cleanup-runs.json"
         }
@@ -58850,6 +58850,20 @@
           "bodySHA256": "9f9949e84390946a59828fd4eb1983b752e40e620fb33c2ffe4942063806dcf7",
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e55612b8af8b4f4449828835a26276a93d35672e",
+        "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+        "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
+        "title": "Defer device-gofer opens to the application",
+        "summary": "Root submitted the exact single-commit amendment/reply question including DCO; accepted and unanswered. Both architecture owning gates/source checks and independent reviews passed. Public source unchanged.",
+        "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Keep the newly opened descriptor in deferred cleanup until it transfers to the open FD. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nPlaced openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+        "replyBody": "Placed openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+        "recordedAt": "2026-12-01T12:22:29.256613+00:00",
+        "artifact": "16743-deferred-final-receipt.json",
+        "artifactSHA256": "4eb7ffc423b2ef10a007980da5a1121d12b23a2398c42d71c64bf549f6227246"
       }
     },
     {
@@ -118757,18 +118771,18 @@
       "title": "Cache Bazel builds in GitHub Actions",
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
-      "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+      "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
       "status": "open",
-      "summary": "Minimal fork b3bde52ddf changes only the cache key and restore-prefix workflow scoping against public977d30f63. Actual concurrent native Gazelle and Docker Governance callers passed and saved separate entries at the same revision. Both independent reviews are clear. The exact amendment/reply question is pending; public source remains unchanged.",
+      "summary": "Approved per-workflow cache amendment is public at 16fb770d00 as one amended original commit, not a child. Parent and original author are preserved; tree exactly matches approved b3bde52ddf. The attributed reply is posted and existing EtiennePerot/relkochta review requests remain. Prior actual Gazelle/Governance qualification applies by exact tree; follow current upstream CI/review.",
       "updatedAt": "2026-11-29T19:07:17.324482+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+        "sourceHead": "16fb770d00d18101f70123fe9db4434cf8d6d399",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Minimal fork b3bde52ddf changes only the cache key and restore-prefix workflow scoping against public977d30f63. Actual concurrent native Gazelle and Docker Governance callers passed and saved separate entries at the same revision. Both independent reviews are clear. The exact amendment/reply question is pending; public source remains unchanged.",
-        "nextAction": "Await Tamir’s existing exact b3bde52 amendment/reply decision. No upstream amendment or repeated validation before that answer.",
+        "disposition": "Approved per-workflow cache amendment is public at 16fb770d00 as one amended original commit, not a child. Parent and original author are preserved; tree exactly matches approved b3bde52ddf. The attributed reply is posted and existing EtiennePerot/relkochta review requests remain. Prior actual Gazelle/Governance qualification applies by exact tree; follow current upstream CI/review.",
+        "nextAction": "Follow exact-head upstream CI and requested maintainer reviews. No source/publication decision or duplicate review request remains.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T12:15:13.861677+00:00",
+        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -118783,7 +118797,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Qualified and reviewed; exact amendment/reply decision pending.",
+        "stage": "Single-commit amendment and reply delivered.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -118998,6 +119012,14 @@
           "scope": "Two key/prefix lines, workflow-scoped restores and saves. Matrix OS/ISA separation retained; Go caching jobs event-exclusive.",
           "state": "Qualified; both independent reviews clear; existing exact amendment/reply question pending.",
           "qualificationReceipt": "18050-workflow-key-candidate.json"
+        },
+        "publication": {
+          "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+          "parent": "bf581410aba9e69e4337501a125fc71559e0e001",
+          "approvedTree": "d84c322218c197d4bd864743f3772c553fd8692d",
+          "singlePRCommit": true,
+          "replyURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7311008381",
+          "receipt": "18050-amended-publication.json"
         }
       },
       "evidence": [
@@ -119069,22 +119091,26 @@
           "outcome": "superseded",
           "at": "2026-12-01T12:08:03.497370+00:00",
           "note": "Tamir rejected the designated-writer design2c2342; replaced by minimal per-workflow key/prefix candidate b3bde52."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "b3bde52ddf488e7050836e3e83eee3715a3d1330",
+          "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+          "url": "https://github.com/tamird/gvisor/commit/b3bde52ddf488e7050836e3e83eee3715a3d1330",
+          "title": "Separate Bazel caches by workflow",
+          "summary": "Root submitted the exact b3 amendment/reply question through the async tool; accepted and unanswered. Actual native Gazelle/Docker Governance callers and both independent reviews passed. Public977d remains unchanged.",
+          "body": "Cache Bazel builds in GitHub Actions\n\nRestore Bazel disk, repository and Bazelisk caches for native and Docker-wrapped builds. Scope both revision keys and restore prefixes by workflow, OS and architecture so unrelated jobs retain their own outputs instead of racing to save one immutable archive.\n\nKeep cache paths available to Docker builds and build the exported Go branch in a linked worktree, preserving the checked-out cache action for its post step. GitHub’s normal branch and pull-request cache access rules apply.\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nChanged both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Changed both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
+          "recordedAt": "2026-12-01T12:15:13.861677+00:00",
+          "artifact": "18050-workflow-key-candidate.json",
+          "artifactSHA256": "9728dadf248f8834eca9b7d9b6ccc11fcdecfb783501a9b298bee588055d074f",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:22:29.256613+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7311008381",
+          "note": "Tamir approved with original-commit-amendment condition. Published16fb770d00 is one amended commit with original parent/author and exact approvedb3 tree, verified signature/DCO."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "b3bde52ddf488e7050836e3e83eee3715a3d1330",
-        "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
-        "url": "https://github.com/tamird/gvisor/commit/b3bde52ddf488e7050836e3e83eee3715a3d1330",
-        "title": "Separate Bazel caches by workflow",
-        "summary": "Root submitted the exact b3 amendment/reply question through the async tool; accepted and unanswered. Actual native Gazelle/Docker Governance callers and both independent reviews passed. Public977d remains unchanged.",
-        "body": "Cache Bazel builds in GitHub Actions\n\nRestore Bazel disk, repository and Bazelisk caches for native and Docker-wrapped builds. Scope both revision keys and restore prefixes by workflow, OS and architecture so unrelated jobs retain their own outputs instead of racing to save one immutable archive.\n\nKeep cache paths available to Docker builds and build the exported Go branch in a linked worktree, preserving the checked-out cache action for its post step. GitHub’s normal branch and pull-request cache access rules apply.\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nChanged both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Changed both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
-        "recordedAt": "2026-12-01T12:15:13.861677+00:00",
-        "artifact": "18050-workflow-key-candidate.json",
-        "artifactSHA256": "9728dadf248f8834eca9b7d9b6ccc11fcdecfb783501a9b298bee588055d074f"
-      }
+      ]
     },
     {
       "id": "pr:18051",
@@ -119416,6 +119442,43 @@
           "note": "User approved exact amendment/reply and DCO execution; final published head verified by owner."
         }
       ]
+    },
+    {
+      "id": "branch:licensecheck-collections",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/licensecheck-collections-20261201",
+      "head": "cbff49931be2503a757be56e4de47a6f6526a490",
+      "title": "Use sets and slices in the license checker",
+      "url": "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490",
+      "group": "bazel",
+      "status": "review",
+      "updatedAt": "2026-12-01T12:22:29.256613+00:00",
+      "summary": "Independent two-file license checker collection/iterator cleanup is qualified: 50 Go cases, 2 NoGo and actual 226-entry catalog passed; source checks and independent reviews clear. Existing LicenseRef behavior and pip policy unchanged. The exact standalone PR opening question is accepted and unanswered.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "cbff49931be2503a757be56e4de47a6f6526a490",
+        "url": "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490",
+        "title": "Use sets and slices in the license checker",
+        "summary": "Root submitted the exact standalone PR opening question through the async tool; accepted and unanswered. No upstream PR.",
+        "body": "Represent the checker's license, dependency and exception sets with empty-struct maps. Use slices sorting helpers and iterate Bazel repository output with strings.SplitSeq.\n\nPosted by Codex on behalf of @tamird.\n",
+        "recordedAt": "2026-12-01T12:22:29.256613+00:00",
+        "artifact": "licensecheck-collections-final-receipt.json",
+        "artifactSHA256": "2c7a4209e9ee6f71e99e00735440c4c62ce10866e631d154967fb39d62fe10a2"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "cbff49931be2503a757be56e4de47a6f6526a490",
+        "observedAt": "2026-12-01T12:22:29.256613+00:00",
+        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
+        "disposition": "Independent two-file license checker collection/iterator cleanup is qualified: 50 Go cases, 2 NoGo and actual 226-entry catalog passed; source checks and independent reviews clear. Existing LicenseRef behavior and pip policy unchanged. The exact standalone PR opening question is accepted and unanswered.",
+        "nextAction": "Await Tamir’s existing standalone PR opening decision; no new question or upstream write.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490"
+        ],
+        "qualificationReceipt": "licensecheck-collections-final-receipt.json"
+      }
     }
   ],
   "edges": [
@@ -162032,5 +162095,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T12:15:13.861677+00:00"
+  "updatedAt": "2026-12-01T12:22:29.256613+00:00"
 }
