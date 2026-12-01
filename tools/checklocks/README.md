@@ -266,11 +266,12 @@ unlock, and calls a zero-argument callback exports that lock to its callers.
 This includes callers in other packages. The callback must preserve the lock
 and its mode, and the lock is not held after the helper returns.
 
-When a same-package helper has one zero-argument function parameter that it
-only calls or compares with nil, checklocks can instead analyze its body with
-the caller's argument identities. This accounts for locks acquired inside the
-helper and conditional destructor callbacks. Helpers that save the callback
-or call another unknown function value do not use this source-body analysis.
+When an acyclic same-package helper has one zero-argument function
+parameter that it only calls or compares with nil, checklocks can analyze
+its body with the caller's argument identities. This accounts for locks
+acquired inside the helper and conditional destructor callbacks. Helpers
+that save the callback or call another unknown function value do not use
+this analysis.
 
 ### Mixed Atomic Access and Lock Enforcement
 

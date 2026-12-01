@@ -64,6 +64,18 @@ func decrementAndDestroy(count *atomicbitops.Int64, destroy func()) {
 	}
 }
 
+func repeatAndDecrement(count *atomicbitops.Int64, fn func()) {
+	for count.Add(-1) > 0 {
+		fn()
+	}
+}
+
+func testLoopCallbackCannotBorrow(tc *oneGuardStruct, count *atomicbitops.Int64) {
+	tc.mu.Lock()
+	repeatAndDecrement(count, func() { tc.mu.Unlock() }) // +checklocksfail=already unlocked
+	tc.mu.Unlock()
+}
+
 func testDestructorCallback(tc *oneGuardStruct, count *atomicbitops.Int64) {
 	tc.mu.Lock()
 	decrementAndDestroy(count, func() { tc.guardedField = 1 })

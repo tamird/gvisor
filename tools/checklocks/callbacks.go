@@ -15,6 +15,7 @@
 package checklocks
 
 import (
+	"go/ast"
 	"go/token"
 	"go/types"
 	"maps"
@@ -166,6 +167,29 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	pc.importLockFunctionFacts(fn.Object().(*types.Func), &facts)
 	if facts.Ignore {
 		// Ignoring the helper's body must not ignore its caller's callback.
+		return nil
+	}
+	// Do not expand callbacks through loops whose changing lock states the
+	// general block walker bounds. Structured loops have dominance backedges;
+	// reject goto too, since it can introduce irreducible cycles.
+	for _, block := range fn.Blocks {
+		for _, successor := range block.Succs {
+			if successor.Dominates(block) {
+				return nil
+			}
+		}
+	}
+	if fn.Syntax() == nil {
+		return nil
+	}
+	hasGoto := false
+	ast.Inspect(fn.Syntax(), func(node ast.Node) bool {
+		if branch, ok := node.(*ast.BranchStmt); ok && branch.Tok == token.GOTO {
+			hasGoto = true
+		}
+		return !hasGoto
+	})
+	if hasGoto {
 		return nil
 	}
 	var callback *ssa.Parameter
