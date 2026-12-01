@@ -1,32 +1,97 @@
-# Checks that BUILD files in GAZELLE_PACKAGES match gazelle's output.
-# See tools/gazelle.bzl.
 name: Gazelle
-
 "on":
-  pull_request:
-  push:
-    branches:
-      - master
-      - "release/**"
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+  workflow_dispatch:
 permissions:
   contents: read
-
 jobs:
+  do-tests:
+    name: do-tests (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        fetch-depth: 2
+
+    - name: Verify native source projection
+      env:
+        NATIVE_SOURCE: 2c2342a971814812e1bd23257c47fb28dd0b3751
+      run: |
+        set -euo pipefail
+        git diff --exit-code "$NATIVE_SOURCE" HEAD -- . ':!.github/workflows/gazelle.yml'
+        test -z "$(git status --porcelain --untracked-files=no)"
+        sha256sum .github/actions/setup-bazel/action.yml .github/workflows/do.yml
+        printf 'NATIVE_SOURCE=%s\nCACHE_KEY=bazel-%s-%s-%s\n' "$NATIVE_SOURCE" "$RUNNER_OS" "$RUNNER_ARCH" "$GITHUB_SHA"
+
+    # This build produces the shared cache snapshot for each architecture.
+    - uses: ./.github/actions/setup-bazel
+      with:
+        save-cache: true
+
+    # Ubuntu 23.10+ uses AppArmor to restrict unprivileged user namespaces,
+    # which breaks rootless runsc.
+    - name: Allow unprivileged user namespaces
+      run: |
+        if [[ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null)" == "1" ]]; then
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+        fi
+
+    - run: make do-tests
+    - name: Verify source preservation and cache paths
+      run: |
+        set -euo pipefail
+        test -z "$(git status --porcelain --untracked-files=no)"
+        test -d "$HOME/.cache/bazel-disk"
+        test -d "$HOME/.cache/bazel-repo"
+        test -w "$HOME/.cache/bazel-disk"
+        test -w "$HOME/.cache/bazel-repo"
+        du -sh "$HOME/.cache/bazel-disk" "$HOME/.cache/bazel-repo"
+        echo SOURCE_AND_CACHE_PATH_GUARDS_PASS
+
   gazelle:
+    needs: do-tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        fetch-depth: 2
+
+    - name: Verify native source projection
+      env:
+        NATIVE_SOURCE: 2c2342a971814812e1bd23257c47fb28dd0b3751
+      run: |
+        set -euo pipefail
+        git diff --exit-code "$NATIVE_SOURCE" HEAD -- . ':!.github/workflows/gazelle.yml'
+        test -z "$(git status --porcelain --untracked-files=no)"
+        sha256sum .github/actions/setup-bazel/action.yml .github/workflows/do.yml
+        printf 'NATIVE_SOURCE=%s\nCACHE_KEY=bazel-%s-%s-%s\n' "$NATIVE_SOURCE" "$RUNNER_OS" "$RUNNER_ARCH" "$GITHUB_SHA"
 
     - uses: ./.github/actions/setup-bazel
+
+    - name: Validate workflows and local action inputs
+      run: bazel test //:github_workflows_test //:github_actions_test
 
     # The runner's bazel is bazelisk, which honors .bazelversion.
     - name: Check BUILD files (apply reported diffs with bazel run //:gazelle_fix)
       run: bazel run //:gazelle_check
+    - name: Verify source preservation and cache paths
+      run: |
+        set -euo pipefail
+        test -z "$(git status --porcelain --untracked-files=no)"
+        test -d "$HOME/.cache/bazel-disk"
+        test -d "$HOME/.cache/bazel-repo"
+        test -w "$HOME/.cache/bazel-disk"
+        test -w "$HOME/.cache/bazel-repo"
+        du -sh "$HOME/.cache/bazel-disk" "$HOME/.cache/bazel-repo"
+        echo SOURCE_AND_CACHE_PATH_GUARDS_PASS
