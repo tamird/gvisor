@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T02:08:34.011997+00:00",
+    "updatedAt": "2026-12-01T02:28:23.757833+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -900,13 +900,13 @@
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
       "updatedAt": "2026-11-25T21:04:58.790048+00:00",
-      "summary": "Reviewer-offered minimal fail-closed %pip guard, replacing unused parser/cleanup scope; internal merge hold remains. Exact fork 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca is prepared and under qualification. Public source is unchanged; no personal publication question.",
+      "summary": "Fork 3aa1b019f replaces the unused wheel parser and unrelated cleanup with a fail-closed pip guard in repoRefs and one regression. All 51 Go cases, two NoGo validators, source checks and the 226-dependency catalog passed; both final source reviews cleared it. Root’s amendment/trailer-execution-override/reply question is pending. Public e43144b9c is unchanged and the internal merge hold remains.",
       "followup": {
-        "owner": "approved_rebase_queue",
-        "disposition": "Reviewer-offered minimal fail-closed %pip guard, replacing unused parser/cleanup scope; internal merge hold remains. Exact fork 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca is prepared and under qualification. Public source is unchanged; no personal publication question.",
+        "owner": "root",
+        "disposition": "Fork 3aa1b019f replaces the unused wheel parser and unrelated cleanup with a fail-closed pip guard in repoRefs and one regression. All 51 Go cases, two NoGo validators, source checks and the 226-dependency catalog passed; both final source reviews cleared it. Root’s amendment/trailer-execution-override/reply question is pending. Public e43144b9c is unchanged and the internal merge hold remains.",
         "sourceHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "nextAction": "approved_rebase_queue owns affected preflights, source-bound validation and final review; root retains publication and any held-scope decision. No duplicate implementation or test run by tracker owner.",
+        "nextAction": "Await the existing exact amendment/trailer-execution-override/reply decision; root owns authorized delivery after approval. Preserve the internal-exception propagation hold before merge. No retry of the rejected trailer operation, upstream update, reply or new personal question by the tracker owner.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15114#issuecomment-6269971682",
           "https://github.com/tamird/gvisor/commit/7856cf4d0b68716fb257595d34c90c7d5b21e1ba",
@@ -925,7 +925,7 @@
         ],
         "mergeable": "CONFLICTING",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
         "currentConflictObservation": {
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
           "basePrefix": "d6f0d47621",
@@ -1089,7 +1089,7 @@
           "nextAction": "Root awaits the existing maintainer hold disposition; do not send another follow-up or revise source under the hold. Any later authorized revision must preserve the landed SPDX LicenseRef handling and graph.repoRefs refactor in the sole conflicting file.",
           "sourceHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf"
         },
-        "stage": "Fork correction prepared; owning qualification pending.",
+        "stage": "Qualified minimal pip guard; amendment/trailer/reply decision pending.",
         "actionableComment": {
           "kind": "review",
           "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
@@ -1097,37 +1097,116 @@
           "url": "https://github.com/google/gvisor/pull/15114#pullrequestreview-6119039366"
         },
         "reviewFixCandidate": {
+          "pr": 15114,
           "native": "3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
-          "base": "e104cd9d6b544f12423197df30d5e71a0ad72aa4",
-          "branch": "review/15114-feedback-20261201",
           "nativeURL": "https://github.com/tamird/gvisor/commit/3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
-          "signing": "scoped unsigned after signing failure",
-          "state": "PREPARED_QUALIFICATION_PENDING",
-          "publicHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
-          "dco": "Not added; exact automatic-review rejection retained for root delivery decision.",
+          "base": "e104cd9d6b544f12423197df30d5e71a0ad72aa4",
           "ci": "3b366a8779e5ab250d19a366e6b1fd3f101581c7",
-          "ciBranch": "ci/15114-feedback-20261201",
-          "supportSource": "19e1bc9b17",
-          "supportPaths": [
-            ".bazelrc",
-            "BUILD",
-            "MODULE.bazel",
-            "tools/BUILD",
-            "tools/bazeldefs/BUILD",
-            "tools/bazeldefs/cc.bzl",
-            "tools/buildbuddy/BUILD",
-            "tools/buildbuddy/README.md",
-            "tools/buildbuddy/credential_helper.py",
-            "tools/buildbuddy/credential_helper_test.py",
-            "tools/crosstool-arm-dirs.patch",
-            "tools/rules_go_proto_exec.patch"
-          ],
-          "dependencyPinsPreserved": true,
-          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-15114-feedback-candidates.json",
+          "publicHeadUnchanged": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
+          "scope": "Replace unexercised wheel parser and unrelated modernizations with fail-closed pip-extension guard in current repoRefs and one owning regression; actual MODULE has Python toolchain but no pip hub.",
+          "gates": {
+            "owningUnitNoGo": 46558393957,
+            "canonicalSource": 46558393611,
+            "canonicalCatalog": 46559855367,
+            "catalogResult": "all226dependencies current and conform to governance/licensing.yaml",
+            "preflightAudit": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-15114-feedback-preflight-audit.json",
+            "xml": [
+              {
+                "file": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-preflight-artifacts/bazel-amd64-46558393957-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/licensecheck/licensecheck_test_nogo/test.xml",
+                "cases": [
+                  "tools/licensecheck/licensecheck_test_nogo"
+                ],
+                "failures": 0,
+                "skips": 0
+              },
+              {
+                "file": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-preflight-artifacts/bazel-amd64-46558393957-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/licensecheck/licensecheck_nogo/test.xml",
+                "cases": [
+                  "tools/licensecheck/licensecheck_nogo"
+                ],
+                "failures": 0,
+                "skips": 0
+              },
+              {
+                "file": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-preflight-artifacts/bazel-amd64-46558393957-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/licensecheck/licensecheck_test/test.xml",
+                "cases": [
+                  "TestArtifactLicensePolicy",
+                  "TestCheckPolicy",
+                  "TestClassify",
+                  "TestEnumerateAndFetchQemuLicenseSource",
+                  "TestEnumerateAndFetchQemuLicenseSource/empty_user_archives",
+                  "TestEnumerateAndFetchQemuLicenseSource/hub_mapping_error",
+                  "TestEnumerateAndFetchQemuLicenseSource/missing_hub",
+                  "TestEnumerateAndFetchQemuLicenseSource/root_mapping_error",
+                  "TestFetchArtifactAudit",
+                  "TestFetchArtifactAudit/changed_SHA",
+                  "TestFetchArtifactAudit/changed_URL",
+                  "TestFetchArtifactAudit/custom_bundle",
+                  "TestFetchArtifactAudit/duplicate_entries",
+                  "TestFetchArtifactAudit/invalid_SHA",
+                  "TestFetchArtifactAudit/invalid_explicit_source",
+                  "TestFetchArtifactAudit/invalid_reference",
+                  "TestFetchArtifactAudit/misspelled_reference",
+                  "TestFetchArtifactAudit/reference_and_source",
+                  "TestLLVMSourceDependency",
+                  "TestLLVMSourceDependency/missing_URL",
+                  "TestLLVMSourceDependency/missing_checksum",
+                  "TestLLVMSourceDependency/pinned_source",
+                  "TestLicensePolicy",
+                  "TestLicenseSourceIdentity",
+                  "TestLicenseSourceIdentity/automatic",
+                  "TestLicenseSourceIdentity/changed_artifact",
+                  "TestLicenseSourceIdentity/changed_digest",
+                  "TestLicenseSourceIdentity/encoded_traversal",
+                  "TestLicenseSourceIdentity/go_module",
+                  "TestLicenseSourceIdentity/mutable_notice",
+                  "TestLicenseSourceIdentity/notice_traversal",
+                  "TestLicenseSourceIdentity/pinned",
+                  "TestLicenseSourceIdentity/unpinned_artifact",
+                  "TestModuleLicenses",
+                  "TestModuleLicenses/primary_notices_take_precedence",
+                  "TestModuleLicenses/readme_grant",
+                  "TestModuleLicenses/readme_reference_is_not_a_grant",
+                  "TestModuleLicenses/root_membership",
+                  "TestModuleLicenses/source_files_alongside_notices",
+                  "TestModuleLicenses/split_notices",
+                  "TestModuleLicenses/unrecognized_notice_alongside_known_notice",
+                  "TestModuleLicenses/unrecognized_primary_notice",
+                  "TestParseGitHubCodeloadURL",
+                  "TestParseGitHubCodeloadURL/https://codeload.github.com/example/project/tar.gz/refs/heads/release/v1",
+                  "TestParseGitHubCodeloadURL/https://codeload.github.com/example/project/zip/refs/tags/v1.0",
+                  "TestParseGitHubCodeloadURL/https://codeload.github.com/torvalds/linux/tar.gz/fd73f4a6659897191fa0d40695fe370925dd3780",
+                  "TestQemuUserRepoRefs",
+                  "TestReadRepoMapping",
+                  "TestRejectPipExtension",
+                  "TestVerifyLicenseSource",
+                  "TestVerifyProblems"
+                ],
+                "failures": 0,
+                "skips": 0
+              }
+            ]
+          },
+          "priorFailedCaller": {
+            "run": 46558959272,
+            "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-catalog-failure.json",
+            "recoveredWithoutSourceChange": true
+          },
+          "reviews": {
+            "root": "CLEAR exact3aa1b019f; real repoRefs consumed before show_repo",
+            "analysis_delivery": "CLEAR exact3aa1b019f; no dormant wheel code/unrelated rewrites"
+          },
+          "draftBody": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-proposed-body.txt",
+          "draftReply": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-reply-draft.txt",
+          "rangeDiff": "git range-diff e43144b9c14879ea75fb6e7a0221da20d55698cf^! 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca^!",
+          "dco": "No trailer in native candidate. Exact automatic rejection retained in16743-15114-feedback-authority.json. Root handles combined amendment/trailer-override/reply question; no repeated DCO attempt.",
+          "publication": "Fork-only; no upstream amendment/reply/re-request/merge by owner. Root owns publication decision and existing internal-exception merge hold.",
+          "cleanup": "Own temporary index removed; no live15114run; canonical lease transferred to analysis_pass_inventory; no checkout mutation for candidate.",
           "owner": "approved_rebase_queue",
-          "qualified": false,
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/15114-feedback-final-receipt.json",
+          "qualifiedForSourceReview": true,
           "upstreamAmended": false,
-          "personalDecisionRequested": false
+          "internalMergeHold": "Preserved; source/publication approval does not authorize merge."
         }
       },
       "head": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
@@ -1198,7 +1277,20 @@
           }
         }
       },
-      "recheckCondition": "Maintainer’s exception/hold response or explicit user direction, then source-bound conflict assessment and required validation."
+      "recheckCondition": "Maintainer’s exception/hold response or explicit user direction, then source-bound conflict assessment and required validation.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
+        "baseHead": "e43144b9c14879ea75fb6e7a0221da20d55698cf",
+        "url": "https://github.com/tamird/gvisor/commit/3aa1b019fa9f556620aefc8ec2430ac59d1d2eca",
+        "title": "Reject unaudited pip hubs",
+        "summary": "Root’s exact amendment, trailer-execution override and supplied reply question was accepted by the async tool; unanswered. Owning51-case/two-NoGo, source and all 226 catalog checks passed, and both final reviewers cleared 3aa. The internal merge hold remains.",
+        "body": "Dependency enumeration treats unrecognized extensions as toolchains, so importing a pip hub could silently omit its wheel dependencies from the license catalog.\n\nReject pip extensions in repoRefs until wheel auditing is introduced with the first imported hub. The current module defines Python toolchains but no pip hub. This replaces the unexercised wheel parser with the requested fail-closed guard and a regression test at the repository-selection boundary.\n\nPosted by Codex on behalf of @tamird.\n\n\nThe candidate has no DCO trailer because automatic review rejected that authorized commit operation. The existing question includes the exact execution override to add the trailer before publication; no repeated attempt or new human-certification request is implied. The existing internal-exception propagation hold before merge is unchanged.\n\nProposed reply:\n\nReplaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
+        "replyBody": "Replaced the unexercised wheel parser with the minimal fail-closed pip guard in repoRefs, as suggested, and removed the unrelated rewrites. The regression test checks that an imported pip extension cannot be silently omitted from the audit. The commit message now describes this scope.\n\nPosted by Codex on behalf of @tamird.\n",
+        "reviewCommand": "git range-diff e43144b9c14879ea75fb6e7a0221da20d55698cf^! 3aa1b019fa9f556620aefc8ec2430ac59d1d2eca^!",
+        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
+      }
     },
     {
       "id": "pr:15111",
@@ -7197,14 +7289,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Root prepared fork-only integration05e3ff5048 directly atop the exact #17929/#17931 prerequisite stack. The real nic.go conflict preserves unlocked detach and waits for callbacks before optional close. Owning AMD/ARM tests and NoGo are running; this is not a verified integrated fix. Public source stays40d658b147.",
+      "summary": "Root’s fork-only integration 05e3ff5048 passed seven owning targets per architecture, including AMD64/ARM64 tests and NoGo. Independent source review cleared callback/teardown ordering. The preview is ready for source review; publication still waits for #17929/#17930/#17931 actual integration. Public 40d658b147 and independent performance/import limits remain.",
       "number": 15189,
       "reviewDecision": "",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
       "followup": {
-        "disposition": "Root prepared fork-only integration05e3ff5048 directly atop the exact #17929/#17931 prerequisite stack. The real nic.go conflict preserves unlocked detach and waits for callbacks before optional close. Owning AMD/ARM tests and NoGo are running; this is not a verified integrated fix. Public source stays40d658b147.",
+        "disposition": "Root’s fork-only integration 05e3ff5048 passed seven owning targets per architecture, including AMD64/ARM64 tests and NoGo. Independent source review cleared callback/teardown ordering. The preview is ready for source review; publication still waits for #17929/#17930/#17931 actual integration. Public 40d658b147 and independent performance/import limits remain.",
         "owner": "root",
-        "nextAction": "Root owns the two existing qualification runs. Publication still waits for the prerequisite landings; no duplicate PR, source implementation or observer.",
+        "nextAction": "Root owns source review and the three actual prerequisite landings. Do not open a duplicate PR, publish the stacked preview early, repeat the passed gates or infer performance qualification.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7238,7 +7330,7 @@
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
         "recheckCondition": "Responsible-owner assessment, substantive reviewer/author response, actual integrated prerequisite or changed head.",
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -7310,7 +7402,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Fork stacked integration under qualification; prerequisite landing hold.",
+        "stage": "Scoped stacked integration validated; prerequisite landing hold.",
         "postSnapshotFeedback": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "author": "tamird",
@@ -7481,8 +7573,19 @@
             46558388102,
             46558387024
           ],
-          "state": "Fork-only integration preview; qualification running",
-          "upstreamAmended": false
+          "state": "Seven owning targets per architecture PASS; independent source review CLEAR; fork-only source-review ready.",
+          "upstreamAmended": false,
+          "perArchitectureTargetsPassed": 7,
+          "runs": {
+            "amd64": 46558388102,
+            "arm64": 46558387024
+          },
+          "prerequisitePRs": [
+            17929,
+            17930,
+            17931
+          ],
+          "publication": "Waits for actual prerequisite integrations; no duplicate PR."
         }
       },
       "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
@@ -8702,7 +8805,7 @@
       "url": "https://github.com/google/gvisor/pull/15368",
       "group": "bazel",
       "status": "open",
-      "summary": "Root rebased the unchanged patch to d61ab3bda8 after upstream e9457a225 restored thread.getSignalInfo, which base4c7ed132a had deleted. Native head and range-diff equality are verified; existing auto-merge remained on. Reviewer notice7298140592 is delivered. Previous b8 check failures are source-bound history; current-head CI remains to observe.",
+      "summary": "Exact d61ab3bda8 build/test checks are green after the unchanged-patch rebase onto the restored integration base. The sole pending check is maintainer-approval/master; relkochta approved and carzh is requested. The completion notice is delivered and the existing auto-merge setting remains untouched. No Tamir source decision or new outreach.",
       "head": "459e7ad8fa5534c2c7be4f4a6f3f2b492e29b827",
       "updatedAt": "2026-11-17T19:04:43.853615+00:00",
       "number": 15368,
@@ -8710,8 +8813,8 @@
         "owner": "root",
         "sourceHead": "d61ab3bda8b8197ced28112d10f1b08a8b000847",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Root rebased the unchanged patch to d61ab3bda8 after upstream e9457a225 restored thread.getSignalInfo, which base4c7ed132a had deleted. Native head and range-diff equality are verified; existing auto-merge remained on. Reviewer notice7298140592 is delivered. Previous b8 check failures are source-bound history; current-head CI remains to observe.",
-        "nextAction": "Existing lifecycle owner follows exact d61ab3bda8 CI and maintainer/import events. No Tamir decision, duplicate notice, new auto-merge action or unchanged retry.",
+        "disposition": "Exact d61ab3bda8 build/test checks are green after the unchanged-patch rebase onto the restored integration base. The sole pending check is maintainer-approval/master; relkochta approved and carzh is requested. The completion notice is delivered and the existing auto-merge setting remains untouched. No Tamir source decision or new outreach.",
+        "nextAction": "Existing lifecycle owner follows the native maintainer gate and actual carzh review; no duplicate reviewer request, notice, rebuild or new auto-merge action.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17430",
           "https://github.com/google/gvisor/actions/runs/42918605079/job/130187378168",
@@ -8776,8 +8879,8 @@
           "nextAction": "Have the importing maintainer regenerate from the current approved source instead of reformatting that source again. Verify the resulting test table and current formatter; inspect distinct internal failure if it persists. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 459e7ad8fa5534c2c7be4f4a6f3f2b492e29b827; observed 2026-11-17T19:29:29.454062+00:00): build 1452 has buildkite/first-pass/pr FAILURE. Pipeline upload exits 1 because .buildkite/first-pass.yaml is absent. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Coordinate a supported source/pipeline bootstrap update with the upstream CI owner, preserving the topic and dependency requirements; validate remotely once provider capacity permits. Recheck: Exact source head gains a supported pipeline entry point and provider quota permits validation, or upstream CI changes pipeline selection.",
           "sourceHead": "459e7ad8fa5534c2c7be4f4a6f3f2b492e29b827"
         },
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
-        "stage": "Equivalent rebase delivered; exact-head CI follow-up.",
+        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
+        "stage": "Rebase delivered; build/test checks green, maintainer gate pending.",
         "previousRevisionFailures": {
           "head": "b8bf8ffae7ea225ce85ed94e44745d644a58404a",
           "cause": "Base4c7ed132a removed thread.getSignalInfo; restored upstream by e9457a225. Root verified unchanged-patch rebase."
@@ -8789,6 +8892,14 @@
           "logicalPatch": "Root verified range-diff =",
           "notice": "https://github.com/gvisor/gvisor/pull/15368#issuecomment-7298140592",
           "autoMerge": "Existing setting preserved by root; no new action authorized here."
+        },
+        "currentNativeChecks": {
+          "head": "d61ab3bda8b8197ced28112d10f1b08a8b000847",
+          "at": "2026-12-01T02:22:28.506574+00:00",
+          "allBuildAndTestChecks": "SUCCESS",
+          "remaining": "maintainer-approval/master PENDING",
+          "review": "relkochta approved; carzh requested per root",
+          "existingAutoMerge": "Preserved; no new action."
         }
       },
       "evidence": [
@@ -39715,13 +39826,13 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-11-24T12:39:14.280154+00:00",
-      "summary": "New native approval from relkochta is recorded on exact ce539633fa. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain. The current source is conflicting and requires a source-bound rebase assessment.",
+      "summary": "Source-equivalent conflict refresh 2d30495f2a is delivered. AMD64/ARM64 Tomcat archive/context builds and Buildifier/spelling passed; notice 7298338418 is posted. Relkochta’s old approval was dismissed; zkoopmans is already requested. Automatic review blocked the native re-request despite standing authority. Root’s exact-operation override question is pending; no new source decision or blind rebase is required.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ce539633fa36f5f73f9e85a1cdc907be23ef1be5",
+        "sourceHead": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
         "observedAt": "2026-11-24T13:45:26.628504+00:00",
-        "disposition": "New native approval from relkochta is recorded on exact ce539633fa. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain. The current source is conflicting and requires a source-bound rebase assessment.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Root assesses the actual source conflict without broad changes. Retain independent prior requirements: Root follows actual quota/admission recovery, a newly admitted current-head run, maintainer review or import. Canonical diagnosis is complete; no unchanged retry, duplicate diagnosis, quota outreach, source amendment or merge is authorized.",
+        "disposition": "Source-equivalent conflict refresh 2d30495f2a is delivered. AMD64/ARM64 Tomcat archive/context builds and Buildifier/spelling passed; notice 7298338418 is posted. Relkochta’s old approval was dismissed; zkoopmans is already requested. Automatic review blocked the native re-request despite standing authority. Root’s exact-operation override question is pending; no new source decision or blind rebase is required.",
+        "nextAction": "Root follows the existing exact-operation override question for relkochta’s native re-request, then genuine current-head CI/review/import events. Preserve the pending zkoopmans request. No tracker retry, duplicate notice, source edit or merge action.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ce539633fa36f5f73f9e85a1cdc907be23ef1be5",
           "https://github.com/tamird/gvisor/actions/runs/45330776339",
@@ -39807,8 +39918,42 @@
           "nextAction": "Root follows actual quota/admission recovery, a newly admitted current-head run, maintainer review or import. Canonical diagnosis is complete; no unchanged retry, duplicate diagnosis, quota outreach, source amendment or merge is authorized.",
           "sourceHead": "ce539633fa36f5f73f9e85a1cdc907be23ef1be5"
         },
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
+        "stage": "Rebase delivered; exact reviewer-request execution override pending.",
+        "deliveredConflictRefresh": {
+          "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16462-conflict-refresh.json",
+          "gates": {
+            "amd64": {
+              "run": 46558177847,
+              "status": "PASS",
+              "targets": [
+                "//images/basic:tomcat_archive",
+                "//images/basic:tomcat_context"
+              ]
+            },
+            "arm64": {
+              "run": 46558180823,
+              "status": "PASS",
+              "targets": [
+                "//images/basic:tomcat_archive",
+                "//images/basic:tomcat_context"
+              ]
+            },
+            "source": {
+              "run": 46558182220,
+              "status": "PASS",
+              "checks": [
+                "buildifier",
+                "spelling"
+              ]
+            }
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/16462#issuecomment-7298338418",
+          "deliveryMergeability": "Root/owner verified mergeable=true at delivery; latest targeted read is UNKNOWN against advanced base53c013a2b2, not a verified new conflict.",
+          "standingRequestAuthority": true,
+          "executionOverrideQuestion": "Actual exact-operation async question accepted; unanswered."
+        }
       },
       "evidence": [
         {
@@ -39892,6 +40037,16 @@
         "sourceHead": "9354eb0eeba8d44da40cdae3235e51e890e82b63",
         "owner": "root",
         "nextAction": "This conflict is the dated pre-delivery observation at 9354eb0ee. The publisher verified delivered current source ce539633f as MERGEABLE and posted its notice. Follow actual current-head CI/review/import; do not prepare another rebase from this older observation."
+      },
+      "contributorReview": {
+        "kind": "exception",
+        "status": "pending",
+        "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
+        "url": "https://github.com/tamird/gvisor/commit/2d30495f2a721aed81f388b9c1420701e8cf21fd",
+        "title": "Allow the existing reviewer re-request",
+        "summary": "Root’s exact-operation override question was accepted by the async tool and is unanswered. Standing outreach authorization already exists; automatic review blocked this one native operation after the rebase dismissed relkochta’s approval. This is not a new source review or merge decision.",
+        "body": "Allow the native POST repos/gvisor/gvisor/pulls/16462/requested_reviewers with reviewers[]=relkochta on exact head 2d30495f2a721aed81f388b9c1420701e8cf21fd. Preserve zkoopmans’s existing request. The source-equivalent rebase, both architecture packaging builds, source checks and rebase notice are delivered.\n\nAutomatic approval review rejected the re-request by claiming absent reviewer-notification authority, despite the existing standing user grant. Root owns this execution override; no retry or duplicate request was made by the tracker owner.",
+        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
       }
     },
     {
@@ -57662,7 +57817,7 @@
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "Scoped device-gofer replay plus mandatory-Dup-error FD cleanup; both independent setup blocks retained. Exact fork 3f393c79aeede9867d89e992e5afdcd7aadcbdcc is prepared and under qualification. Public source is unchanged; no personal publication question.",
+      "summary": "Fork 3f393c79ae passed 39 Go cases with two declared UDS skips, production NoGo, all five source checks, both-ISA runsc/VFIO builds, six runner Go cases plus runner NoGo per consumer, and strict checks with zero diagnostics. Both independent reviews cleared the source. The existing amendment/DCO-override/reply question is pending; public c7aee950f is unchanged. No fresh hardware, EMFILE/device reproduction or performance result is claimed.",
       "updatedAt": "2026-11-19T01:19:23.138983+00:00",
       "settledReviews": [
         {
@@ -57700,11 +57855,11 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Scoped device-gofer replay plus mandatory-Dup-error FD cleanup; both independent setup blocks retained. Exact fork 3f393c79aeede9867d89e992e5afdcd7aadcbdcc is prepared and under qualification. Public source is unchanged; no personal publication question.",
-        "nextAction": "approved_rebase_queue owns affected preflights, source-bound validation and final review; root retains publication and any held-scope decision. No duplicate implementation or test run by tracker owner.",
+        "disposition": "Fork 3f393c79ae passed 39 Go cases with two declared UDS skips, production NoGo, all five source checks, both-ISA runsc/VFIO builds, six runner Go cases plus runner NoGo per consumer, and strict checks with zero diagnostics. Both independent reviews cleared the source. The existing amendment/DCO-override/reply question is pending; public c7aee950f is unchanged. No fresh hardware, EMFILE/device reproduction or performance result is claimed.",
+        "nextAction": "Await Tamir’s existing exact amendment/DCO-execution-override/reply decision. Root owns any authorized delivery. Preserve the explicit physical-device, performance and historical-evidence limits; no new source, rejected-operation retry, qualification or outreach by the tracker owner.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58143,7 +58298,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "curatedAt": "2026-12-01T02:28:23.757833+00:00",
         "technicalOwner": "fuse_full20_resume",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -58271,7 +58426,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Fork correction prepared; owning qualification pending.",
+        "stage": "Qualified correction; amendment/DCO override/reply decision pending.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58279,37 +58434,258 @@
           "url": "https://github.com/google/gvisor/pull/16743#issuecomment-7294604187"
         },
         "reviewFixCandidate": {
+          "pr": 16743,
           "native": "3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
-          "base": "e104cd9d6b544f12423197df30d5e71a0ad72aa4",
-          "branch": "review/16743-feedback-20261201",
           "nativeURL": "https://github.com/tamird/gvisor/commit/3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
-          "signing": "scoped unsigned after signing failure",
-          "state": "PREPARED_QUALIFICATION_PENDING",
-          "publicHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
-          "dco": "Not added; exact automatic-review rejection retained for root delivery decision.",
+          "base": "e104cd9d6b544f12423197df30d5e71a0ad72aa4",
           "ci": "3314933a5f707219a85b6e4ec39c01f2c8ca489f",
-          "ciBranch": "ci/16743-feedback-20261201",
-          "supportSource": "19e1bc9b17",
-          "supportPaths": [
-            ".bazelrc",
-            "BUILD",
-            "MODULE.bazel",
-            "tools/BUILD",
-            "tools/bazeldefs/BUILD",
-            "tools/bazeldefs/cc.bzl",
-            "tools/buildbuddy/BUILD",
-            "tools/buildbuddy/README.md",
-            "tools/buildbuddy/credential_helper.py",
-            "tools/buildbuddy/credential_helper_test.py",
-            "tools/crosstool-arm-dirs.patch",
-            "tools/rules_go_proto_exec.patch"
+          "publicHeadUnchanged": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+          "scope": "Clean automatic replay of existing qualified1b37f9cf onto e104, preserving both addHostRandom/addHostVFIO setup blocks and direct posix_error.h include. Only additional behavior is closing owned unregistered openHostFD on mandatory Dup failure. O_PATH remains device-gofer-only.",
+          "nativeDiff": {
+            "files": 6,
+            "additions": 131,
+            "deletions": 3
+          },
+          "gates": {
+            "goferUnitAndProductionNoGo": {
+              "run": 46558393235,
+              "xml": [
+                {
+                  "file": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-preflight-artifacts/bazel-amd64-46558393235-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/runsc/gofer/fs/lisafs_test/test.xml",
+                  "cases": 41,
+                  "failed": 0,
+                  "skip": [
+                    "TestFSGofer/passthrough/UDS",
+                    "TestFSGofer/virtual/UDS"
+                  ]
+                },
+                {
+                  "file": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-preflight-artifacts/bazel-amd64-46558393235-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/runsc/gofer/fs/fs_nogo/test.xml",
+                  "cases": 1,
+                  "failed": 0,
+                  "skip": []
+                }
+              ]
+            },
+            "canonicalAllFiveSourceChecks": 46558393335,
+            "dualArchitectureConsumers": {
+              "amd64": {
+                "run": 46558958709,
+                "source": "3314933a5f707219a85b6e4ec39c01f2c8ca489f",
+                "targets": [
+                  {
+                    "label": "//test/syscalls/linux:vfio_pci_device_test",
+                    "success": true
+                  },
+                  {
+                    "label": "//runsc:runsc",
+                    "success": true
+                  },
+                  {
+                    "label": "//test/runner:runner_test",
+                    "success": true
+                  },
+                  {
+                    "label": "//test/runner:runner_test_nogo",
+                    "success": true
+                  }
+                ],
+                "results": [
+                  {
+                    "label": "//test/runner:runner_test",
+                    "status": "PASSED",
+                    "strategy": "remote",
+                    "cached": false
+                  },
+                  {
+                    "label": "//test/runner:runner_test_nogo",
+                    "status": "PASSED",
+                    "strategy": "remote",
+                    "cached": false
+                  }
+                ],
+                "xml": [
+                  {
+                    "path": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-consumers-amd64-artifacts/bazel-amd64-46558958709-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/test/runner/runner_test/test.xml",
+                    "cases": [
+                      {
+                        "name": "TestCollateXMLs",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestCollateXMLsMalformedReport",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestCollateXMLsNoReports",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir/graph",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir/wire",
+                        "failed": false,
+                        "skip": false
+                      }
+                    ]
+                  },
+                  {
+                    "path": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-consumers-amd64-artifacts/bazel-amd64-46558958709-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/test/runner/runner_test_nogo/test.xml",
+                    "cases": [
+                      {
+                        "name": "test/runner/runner_test_nogo",
+                        "failed": false,
+                        "skip": false
+                      }
+                    ]
+                  }
+                ],
+                "sourcePreserved": true
+              },
+              "arm64": {
+                "run": 46558958703,
+                "source": "3314933a5f707219a85b6e4ec39c01f2c8ca489f",
+                "targets": [
+                  {
+                    "label": "//test/syscalls/linux:vfio_pci_device_test",
+                    "success": true
+                  },
+                  {
+                    "label": "//runsc:runsc",
+                    "success": true
+                  },
+                  {
+                    "label": "//test/runner:runner_test",
+                    "success": true
+                  },
+                  {
+                    "label": "//test/runner:runner_test_nogo",
+                    "success": true
+                  }
+                ],
+                "results": [
+                  {
+                    "label": "//test/runner:runner_test",
+                    "status": "PASSED",
+                    "strategy": "remote",
+                    "cached": false
+                  },
+                  {
+                    "label": "//test/runner:runner_test_nogo",
+                    "status": "PASSED",
+                    "strategy": "remote",
+                    "cached": false
+                  }
+                ],
+                "xml": [
+                  {
+                    "path": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-consumers-arm64-artifacts/bazel-arm64-46558958703-1/gvisor/gvisor/bazel-out/aarch64-fastbuild/testlogs/test/runner/runner_test/test.xml",
+                    "cases": [
+                      {
+                        "name": "TestCollateXMLs",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestCollateXMLsMalformedReport",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestCollateXMLsNoReports",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir/graph",
+                        "failed": false,
+                        "skip": false
+                      },
+                      {
+                        "name": "TestPrintCheckpointDir/wire",
+                        "failed": false,
+                        "skip": false
+                      }
+                    ]
+                  },
+                  {
+                    "path": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-consumers-arm64-artifacts/bazel-arm64-46558958703-1/gvisor/gvisor/bazel-out/aarch64-fastbuild/testlogs/test/runner/runner_test_nogo/test.xml",
+                    "cases": [
+                      {
+                        "name": "test/runner/runner_test_nogo",
+                        "failed": false,
+                        "skip": false
+                      }
+                    ]
+                  }
+                ],
+                "sourcePreserved": true
+              }
+            },
+            "affectedCpp": {
+              "amd64": {
+                "run": 46558958778,
+                "scope": "Affected target compilation database:12entries; exactly one vfio_pci_device.cc entry",
+                "canonicalExit": 0,
+                "directAffectedExit": 0,
+                "stdoutBytes": 0,
+                "stderrBytes": 0,
+                "compatibility": "Retained original DB; removed only exact GCC-specific -fno-canonical-system-headers flag for Clang",
+                "sourcePreserved": true
+              },
+              "arm64": {
+                "run": 46558958448,
+                "scope": "Affected target compilation database:12entries; exactly one vfio_pci_device.cc entry",
+                "canonicalExit": 0,
+                "directAffectedExit": 0,
+                "stdoutBytes": 0,
+                "stderrBytes": 0,
+                "compatibility": "Retained original DB; removed only exact GCC-specific -fno-canonical-system-headers flag for Clang",
+                "sourcePreserved": true
+              }
+            }
+          },
+          "reviews": {
+            "root": "CLEAR exact3f; descriptor ownership and handler error-before-donation verified",
+            "analysis_delivery": "CLEAR exact3f; security/ownership/control-descriptor callers, narrow scope and independent setup blocks verified"
+          },
+          "preservedHistoricalEvidence": {
+            "source": "1b37f9cfca65287f8c153314e392d4fbf7c4094b",
+            "vfioCapabilityRun": 44237381349,
+            "scope": "Historical native/systrap/directfs Open on QEMU-emulated provisioned PCI/VFIO group, not fresh current-base device execution, physical TPU or ARM runtime. Historical ordinary-gofer N1/full20 capability is not statistical qualification."
+          },
+          "limits": [
+            "No fresh assigned VFIO group/device run on new source. Current gates build/link VFIO binary both ISA and run ordinary Gofer/runner tests.",
+            "No EMFILE exhaustion, vulnerability/security reproduction or stress harness. Error cleanup verified by ownership source review.",
+            "No transferred statistical/full-category performance clearance, physical-device result or ARM VFIO runtime evidence.",
+            "C++ strict checks use affected target DB, not a new whole-tree baseline.",
+            "Source candidate has no personal DCO trailer after exact automatic rejection; root handles combined certification/publication decision."
           ],
-          "dependencyPinsPreserved": true,
-          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-15114-feedback-candidates.json",
-          "owner": "approved_rebase_queue",
-          "qualified": false,
+          "draftBody": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-proposed-body.txt",
+          "draftReply": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-reply-draft.txt",
+          "rangeDiff": "git range-diff c7aee950fd7b714652f8122c1b0ff4c52406bb0e^! 3f393c79aeede9867d89e992e5afdcd7aadcbdcc^!",
+          "publication": "No upstream amendment/reply/re-review/merge. Last native public state stillOPEN/CONFLICTING with existing fvoznika/ayushr2/relkochta requests unchanged.",
+          "cleanup": "No live run/watcher or own temporary index. Main checkout transferred clean to analysis_pass_inventory; all subsequent preparation object-only.",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16743-feedback-final-receipt.json",
+          "qualifiedForSourceReview": true,
           "upstreamAmended": false,
-          "personalDecisionRequested": false
+          "personalQuestion": "Actual exact amendment/DCO override/reply question accepted; unanswered."
         }
       },
       "dcoAmendment": {
@@ -58337,6 +58713,19 @@
           "bodySHA256": "9f9949e84390946a59828fd4eb1983b752e40e620fb33c2ffe4942063806dcf7",
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
+        "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+        "url": "https://github.com/tamird/gvisor/commit/3f393c79aeede9867d89e992e5afdcd7aadcbdcc",
+        "title": "Correct exclusive-device descriptor cleanup",
+        "summary": "Root’s exact amendment, DCO execution override and supplied reply question was accepted by the async tool; unanswered. Required affected validation and both independent reviews passed. Public c7 remains unchanged; physical-device and performance limits retain their scope.",
+        "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Close that newly opened descriptor if mandatory duplication fails, before returning the error. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\n\nThe preview has no DCO trailer because automatic review rejected the authorized trailer operation. Root’s existing question includes the exact execution override; no repeated attempt or new human-certification request was made.\n\nProposed reply:\n\nClosed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+        "replyBody": "Closed openHostFD when mandatory Dup fails, and rebased while preserving both the VFIO and addHostRandom setup blocks. O_PATH remains scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+        "reviewCommand": "git range-diff c7aee950fd7b714652f8122c1b0ff4c52406bb0e^! 3f393c79aeede9867d89e992e5afdcd7aadcbdcc^!",
+        "recordedAt": "2026-12-01T02:28:23.757833+00:00"
       }
     },
     {
@@ -118160,16 +118549,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Fork 2c2342a971 makes Do tests the sole cache producer per architecture and all other callers restore-only, avoiding competing saves without per-workflow archive duplication. Actual native Do tests/Gazelle qualification46558506842 is live on immutable CI4a9f4af. Single-producer partial-cache semantics remain explicit; no merged-output or speedup claim. Public #18050 remains 977d30f63.",
+      "summary": "Fork 2c2342a971 passed AMD64 and ARM64 Do tests plus the native Gazelle reader in run 46558506842. Each architecture saved one entry; Gazelle restored the exact AMD64 entry and skipped its saver step. Both independent reviews cleared the full interface. The existing amendment/reply question is pending; public 977d30f63 is unchanged. Snapshots contain the designated producer’s outputs; no aggregate all-job output or speedup claim.",
       "updatedAt": "2026-11-29T19:07:17.324482+00:00",
       "followup": {
-        "owner": "analysis_pass_inventory",
+        "owner": "root",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Fork 2c2342a971 makes Do tests the sole cache producer per architecture and all other callers restore-only, avoiding competing saves without per-workflow archive duplication. Actual native Do tests/Gazelle qualification46558506842 is live on immutable CI4a9f4af. Single-producer partial-cache semantics remain explicit; no merged-output or speedup claim. Public #18050 remains 977d30f63.",
-        "nextAction": "analysis_pass_inventory owns the sole actual-caller run through terminal, then proportional final independent review. No upstream update, reply or new personal question before source qualification/review and root’s publication decision.",
+        "disposition": "Fork 2c2342a971 passed AMD64 and ARM64 Do tests plus the native Gazelle reader in run 46558506842. Each architecture saved one entry; Gazelle restored the exact AMD64 entry and skipped its saver step. Both independent reviews cleared the full interface. The existing amendment/reply question is pending; public 977d30f63 is unchanged. Snapshots contain the designated producer’s outputs; no aggregate all-job output or speedup claim.",
+        "nextAction": "Await Tamir’s existing exact2c amendment/reply decision. No upstream amendment or reply before that decision; no new qualification, duplicate question or cache/access-policy expansion.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "curatedAt": "2026-12-01T02:26:28.073711+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -118184,7 +118573,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Sole-writer cache correction published on fork; actual caller qualification live.",
+        "stage": "Qualified cache amendment/reply awaiting Tamir decision.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -118343,7 +118732,7 @@
             ".github/workflows/do.yml"
           ],
           "signing": "operation-scoped unsigned fallback",
-          "state": "QUALIFICATION_RUNNING",
+          "state": "QUALIFIED_AND_INDEPENDENTLY_REVIEWED_FORK_ONLY",
           "contract": "Do tests is sole producer per architecture; all existing other callers restore-only. Immutable partial snapshot, not merged all-job outputs.",
           "push": [
             {
@@ -118379,10 +118768,13 @@
           ],
           "run": 46558506842,
           "runURL": "https://github.com/tamird/gvisor/actions/runs/46558506842",
-          "owner": "analysis_pass_inventory",
-          "upstreamAmended": false,
-          "qualified": false,
-          "personalDecisionRequested": false
+          "reviews": {
+            "analysis_delivery": "CLEAR exact2c; full affected source and callers",
+            "approved_rebase_queue": "CLEAR exact2c; final free-range/catch-all, no additional specialist/rerun needed"
+          },
+          "qualifiedForSourceReview": true,
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/18050-single-writer-qualification-receipt.json",
+          "upstreamAmended": false
         }
       },
       "evidence": [
@@ -118439,7 +118831,20 @@
           "publishedHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "note": "Approved c706 source delivered at signed/DCO 977d30f63 with the identical tree; attributed reviewer notice delivered once."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "2c2342a971814812e1bd23257c47fb28dd0b3751",
+        "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+        "url": "https://github.com/tamird/gvisor/commit/2c2342a971814812e1bd23257c47fb28dd0b3751",
+        "title": "Use one Bazel cache writer per architecture",
+        "summary": "The exact 2c amendment and supplied reply were asked through the existing accepted async question; unanswered per root. Actual dual-ISA producer/reader/schema qualification and both independent source reviews passed; public 977d is unchanged.",
+        "body": "Restore Bazel disk, repository and Bazelisk caches across GitHub Actions workflows. Let Do tests produce the shared snapshot for each architecture after a successful build, and make the other callers restore-only. This avoids competing saves under one immutable key without duplicating archives per workflow. Each snapshot contains the writer’s outputs; readers still build anything missing.\n\nConfigure the same disk and repository directories for native Bazel and Make’s Docker builder. Build the exported Go branch in a linked worktree so generation leaves the workflow checkout intact. Keep local action manifests available to the workflow checker.\n\nGitHub scopes PR-created caches to the PR merge ref; default-branch caches remain reusable by PRs. No cache speedup or aggregate all-job output coverage is claimed.\n\n\nProposed reply:\n\nAll the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
+        "replyBody": "All the jobs used the same immutable cache key, so only the first save could succeed. Later saves reported the reservation conflict, and their additional outputs were not included.\n\nThe change makes Do tests the writer for each architecture; the other jobs restore its snapshot without saving. Do tests already builds runsc on AMD64 and ARM64. This keeps one shared archive per architecture and revision, containing that writer’s outputs. Readers still build anything missing.\n\nPosted by Codex on behalf of @tamird.\n",
+        "reviewCommand": "git range-diff 977d30f634d7070e5a6f390f971b2de2fa7f923f^! 2c2342a971814812e1bd23257c47fb28dd0b3751^!",
+        "recordedAt": "2026-12-01T02:26:28.073711+00:00"
+      }
     },
     {
       "id": "pr:18051",
@@ -161363,5 +161768,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T02:08:34.011997+00:00"
+  "updatedAt": "2026-12-01T02:28:23.757833+00:00"
 }
