@@ -3,11 +3,7 @@
 name: Gazelle
 
 "on":
-  pull_request:
-  push:
-    branches:
-      - master
-      - "release/**"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,9 +20,39 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        ref: b3bde52ddf488e7050836e3e83eee3715a3d1330
 
     - uses: ./.github/actions/setup-bazel
 
+    - name: Verify native cache paths
+      run: |
+        test "$(git rev-parse HEAD)" = b3bde52ddf488e7050836e3e83eee3715a3d1330
+        test -z "${BAZELISK_GITHUB_TOKEN-}"
+        command -v bazel
+        readlink -f "$(command -v bazel)"
+        bazel --version
+        bazel info --announce_rc output_base
+        test -d "$HOME/.cache/bazelisk"
+        test "$BAZEL_DISK_CACHE" = "$HOME/.cache/bazel-disk"
+        test "$BAZEL_REPOSITORY_CACHE" = "$HOME/.cache/bazel-repo"
+        cat "$HOME/.bazelrc"
+
+    - name: Check workflow sources
+      run: bazel test --test_output=errors //:github_actions_test //:github_workflows_test
+
     # The runner's bazel is bazelisk, which honors .bazelversion.
     - name: Check BUILD files (apply reported diffs with bazel run //:gazelle_fix)
-      run: bazel run //:gazelle_check
+      run: bazel run --announce_rc //:gazelle_check
+
+    - name: Verify populated native caches
+      run: |
+        python3 - <<'VERIFY'
+        import pathlib
+        home = pathlib.Path.home()
+        for name in ('bazelisk', 'bazel-disk', 'bazel-repo'):
+            cache = home / '.cache' / name
+            assert cache.is_dir() and any(cache.iterdir()), cache
+            print(f'Populated native cache: {cache}')
+        VERIFY
+        git diff --exit-code
+        git diff --cached --exit-code

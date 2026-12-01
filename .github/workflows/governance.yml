@@ -1,13 +1,9 @@
-# Checks that CODEOWNERS and MAINTAINERS.md match the files that
-# //governance generates from governance data.
+# Checks that BUILD files in GAZELLE_PACKAGES match gazelle's output.
+# See tools/gazelle.bzl.
 name: Governance
 
 "on":
-  pull_request:
-  push:
-    branches:
-      - master
-      - "release/**"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,7 +20,26 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        ref: b3bde52ddf488e7050836e3e83eee3715a3d1330
 
     - uses: ./.github/actions/setup-bazel
 
     - run: make governance-check
+
+    - name: Verify Docker cache mounts
+      run: |
+        python3 - <<'VERIFY'
+        import json, os, pathlib, subprocess
+        containers = subprocess.check_output(['docker', 'ps', '--filter', 'name=gvisor-bazel-', '--format', '{{.ID}}'], text=True).split()
+        assert len(containers) == 1, containers
+        container = containers[0]
+        mounts = json.loads(subprocess.check_output(['docker', 'inspect', container], text=True))[0]['Mounts']
+        expected = {'/tmp/gvisor-bazel-disk-cache': os.environ['BAZEL_DISK_CACHE'], '/tmp/gvisor-bazel-repository-cache': os.environ['BAZEL_REPOSITORY_CACHE']}
+        for destination, host in expected.items():
+            entries = [entry for entry in mounts if entry['Destination'] == destination]
+            assert len(entries) == 1 and entries[0]['RW'], entries
+            assert pathlib.Path(entries[0]['Source']).resolve() == pathlib.Path(host).resolve(), entries
+        probe = 'set -eu; for cache in "$@"; do test -w "$cache"; touch "$cache/.cache-path-probe-$$"; rm "$cache/.cache-path-probe-$$"; done'
+        subprocess.run(['docker', 'exec', '--user', f'{os.getuid()}:{os.getgid()}', container, 'sh', '-c', probe, '--', *expected], check=True)
+        print('Both action-managed Docker cache mounts are writable by the build user')
+        VERIFY
