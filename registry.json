@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T12:13:13.245522+00:00",
+    "updatedAt": "2026-12-01T12:15:13.861677+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57930,7 +57930,7 @@
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "The 3f393c79a amendment decision is withdrawn. Owner is revising Open to defer cleanup and transfer ownership explicitly on success. Prior qualification stays scoped to3f; public c7 remains unchanged and conflicting. No amendment or DCO override is pending for the rejected candidate.",
+      "summary": "Fork-only replacement e55612b8af implements deferred cleanup and explicit ownership transfer, superseding unapproved3f393c79a. Owning qualification and review are pending under the existing owner; public c7 remains unchanged and conflicting. No source amendment or DCO decision is pending.",
       "updatedAt": "2026-11-19T01:19:23.138983+00:00",
       "settledReviews": [
         {
@@ -57987,8 +57987,8 @@
         "owner": "root",
         "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "The 3f393c79a amendment decision is withdrawn. Owner is revising Open to defer cleanup and transfer ownership explicitly on success. Prior qualification stays scoped to3f; public c7 remains unchanged and conflicting. No amendment or DCO override is pending for the rejected candidate.",
-        "nextAction": "Owning agent revises Open cleanup/ownership transfer, qualifies affected inputs and returns a new candidate for review; preserve device/performance limits and existing requests.",
+        "disposition": "Fork-only replacement e55612b8af implements deferred cleanup and explicit ownership transfer, superseding unapproved3f393c79a. Owning qualification and review are pending under the existing owner; public c7 remains unchanged and conflicting. No source amendment or DCO decision is pending.",
+        "nextAction": "Owning agent follows the existing affected gates and independent review for e55612b8af; return actual terminal evidence before a new source decision. No upstream amendment or duplicate gate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58555,7 +58555,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Revision required; previous decision withdrawn.",
+        "stage": "Deferred-ownership replacement qualifying.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58815,6 +58815,14 @@
           "qualifiedForSourceReview": true,
           "upstreamAmended": false,
           "personalQuestion": "Actual exact amendment/DCO override/reply question accepted; unanswered."
+        },
+        "replacementCandidate": {
+          "head": "e55612b8af8b4f4449828835a26276a93d35672e",
+          "ci": "d4d680ea4688c4cceb4f2cf877abfc6344a41c98",
+          "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
+          "state": "Fork-only preparation; qualification and review pending.",
+          "receipt": "16743-deferred-and-license-cleanup-candidates.json",
+          "runsReceipt": "16743-deferred-and-license-cleanup-runs.json"
         }
       },
       "dcoAmendment": {
@@ -118751,16 +118759,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
       "status": "open",
-      "summary": "Minimal fork b3bde52ddf changes only key/restore-prefix workflow scoping against public 977d30f63. Actual concurrent Gazelle and Docker Governance callers passed, each saving a distinct workflow cache entry at the same revision; 2 checks each and cache-path/mount proofs passed. Root source review clear; final independent review pending. No upstream amendment or active approval question.",
+      "summary": "Minimal fork b3bde52ddf changes only the cache key and restore-prefix workflow scoping against public977d30f63. Actual concurrent native Gazelle and Docker Governance callers passed and saved separate entries at the same revision. Both independent reviews are clear. The exact amendment/reply question is pending; public source remains unchanged.",
       "updatedAt": "2026-11-29T19:07:17.324482+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Minimal fork b3bde52ddf changes only key/restore-prefix workflow scoping against public 977d30f63. Actual concurrent Gazelle and Docker Governance callers passed, each saving a distinct workflow cache entry at the same revision; 2 checks each and cache-path/mount proofs passed. Root source review clear; final independent review pending. No upstream amendment or active approval question.",
-        "nextAction": "Complete proportional independent final review and return exact candidate for root source/publication decision. No upstream amendment yet.",
+        "disposition": "Minimal fork b3bde52ddf changes only the cache key and restore-prefix workflow scoping against public977d30f63. Actual concurrent native Gazelle and Docker Governance callers passed and saved separate entries at the same revision. Both independent reviews are clear. The exact amendment/reply question is pending; public source remains unchanged.",
+        "nextAction": "Await Tamir’s existing exact b3bde52 amendment/reply decision. No upstream amendment or repeated validation before that answer.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T12:10:00.026165+00:00",
+        "curatedAt": "2026-12-01T12:15:13.861677+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -118775,7 +118783,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Minimal per-workflow replacement qualified; final review.",
+        "stage": "Qualified and reviewed; exact amendment/reply decision pending.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -118988,7 +118996,7 @@
             46642809186
           ],
           "scope": "Two key/prefix lines, workflow-scoped restores and saves. Matrix OS/ISA separation retained; Go caching jobs event-exclusive.",
-          "state": "Qualified actual native/Docker callers; final review pending",
+          "state": "Qualified; both independent reviews clear; existing exact amendment/reply question pending.",
           "qualificationReceipt": "18050-workflow-key-candidate.json"
         }
       },
@@ -119062,7 +119070,21 @@
           "at": "2026-12-01T12:08:03.497370+00:00",
           "note": "Tamir rejected the designated-writer design2c2342; replaced by minimal per-workflow key/prefix candidate b3bde52."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "b3bde52ddf488e7050836e3e83eee3715a3d1330",
+        "baseHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
+        "url": "https://github.com/tamird/gvisor/commit/b3bde52ddf488e7050836e3e83eee3715a3d1330",
+        "title": "Separate Bazel caches by workflow",
+        "summary": "Root submitted the exact b3 amendment/reply question through the async tool; accepted and unanswered. Actual native Gazelle/Docker Governance callers and both independent reviews passed. Public977d remains unchanged.",
+        "body": "Cache Bazel builds in GitHub Actions\n\nRestore Bazel disk, repository and Bazelisk caches for native and Docker-wrapped builds. Scope both revision keys and restore prefixes by workflow, OS and architecture so unrelated jobs retain their own outputs instead of racing to save one immutable archive.\n\nKeep cache paths available to Docker builds and build the exported Go branch in a linked worktree, preserving the checked-out cache action for its post step. GitHub’s normal branch and pull-request cache access rules apply.\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nChanged both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
+        "replyBody": "Changed both the cache key and restore prefix to include the workflow name. Each workflow now retains its own Bazel outputs instead of competing for the first immutable archive. The existing OS and architecture components still separate the Do tests matrix.\n\nPosted by Codex on behalf of @tamird.\n",
+        "recordedAt": "2026-12-01T12:15:13.861677+00:00",
+        "artifact": "18050-workflow-key-candidate.json",
+        "artifactSHA256": "9728dadf248f8834eca9b7d9b6ccc11fcdecfb783501a9b298bee588055d074f"
+      }
     },
     {
       "id": "pr:18051",
@@ -162010,5 +162032,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T12:13:13.245522+00:00"
+  "updatedAt": "2026-12-01T12:15:13.861677+00:00"
 }
