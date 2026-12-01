@@ -447,6 +447,8 @@ func (n *nic) remove(closeLinkEndpoint bool) (func(), tcpip.Error) {
 	// Packets delivered before the detach are dropped, as n is disabled.
 	return func() {
 		ep.Attach(nil)
+		// Resolution callbacks may re-enter the stack.
+		n.linkResQueue.wait()
 		if closeLinkEndpoint {
 			ep.Close()
 		}
