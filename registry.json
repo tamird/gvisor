@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T12:39:01.993429+00:00",
+    "updatedAt": "2026-12-01T12:58:44.046068+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2683,11 +2683,11 @@
       "status": "open",
       "reviewDecision": null,
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "The bba13b comment-only amendment/reply decision is withdrawn. Root is pursuing helper-acquired callback lock support in open #16868; preserve both necessary suppressions and all independent performance, CI and import holds. Public source is unchanged.",
+      "summary": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
       "followup": {
-        "disposition": "The bba13b comment-only amendment/reply decision is withdrawn. Root is pursuing helper-acquired callback lock support in open #16868; preserve both necessary suppressions and all independent performance, CI and import holds. Public source is unchanged.",
+        "disposition": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
         "owner": "root",
-        "nextAction": "Root owns the #16868 helper-acquired callback-lock work. Recheck actual checker capability before revising #14361; no bba13b publication or duplicate question.",
+        "nextAction": "After #16868 actually integrates, reuse the exact retained three-suppression removal patch and integration proof on #14361, then reassess current source. No separate premature source question; Conn identity suppression stays unchanged.",
         "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -2706,7 +2706,7 @@
         ],
         "observedAt": "2026-11-30T10:04:50.447289+00:00",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
-        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
+        "curatedAt": "2026-12-01T12:58:44.046068+00:00",
         "candidate": {
           "head": "9c2cdb32898e9b4b03ec6ee594f1ad59abd4e7a0",
           "ciPrefix": "cdc33a4850e7",
@@ -2877,7 +2877,7 @@
           "commentId": "PRR_kwDOB9IlXs8AAAABa-JBuA",
           "url": "https://github.com/google/gvisor/pull/14361#pullrequestreview-6104957368"
         },
-        "stage": "Callback-checker follow-up; obsolete amendment withdrawn.",
+        "stage": "Dependent annotation removal proven; waits for checker integration.",
         "dailyFeedbackInspection": {
           "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
           "snapshotAt": "2026-11-30T04:09:37.521098+00:00",
@@ -2920,6 +2920,15 @@
           ],
           "nativeThreadReceipt": "nov30-daily-native-threads.json",
           "outcome": "Routed to root for assessment; no external response or source commitment."
+        },
+        "callbackCheckerDependency": {
+          "source": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "integration": "2cb2de57e99caa6157bb5346a7d4cf740ef4cfb4",
+          "patch": "14361-callback-suppression-removal.patch",
+          "qualifiedRun": 46650208210,
+          "removed": "Three matching callback suppressions/TODOs only in dependent integration, not public PR.",
+          "retained": "Unrelated Conn identity ignore; independent runtime/performance/import holds.",
+          "next": "Actual #16868 integration."
         }
       },
       "head": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
@@ -76389,7 +76398,7 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Fork 82de9eccb0 extends callback lock inference, but independent review found a source-order hole: inline named-helper visits marked the helper checked while skipping standalone exit-contract validation. The owner accepted the finding and is correcting cache accounting with a caller-before-helper regression. Public 7c55bad5b remains unchanged; no source decision is ready.",
+      "summary": "Single amended fork e2b94ed8e extends synchronous callback checking to imported receiver-lock wrappers and acyclic local zero-argument helpers, preserving caller identities and standalone exit-contract checks. Final checker fixture and actual LisaFS/Gofer consumers passed with three matching suppressions removed only in the dependent integration. Source checks and independent reviews are clear; old-code negative controls miss both new diagnostics as expected. The existing exact amendment decision is pending; public source remains unchanged.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -76582,26 +76591,63 @@
       ],
       "number": 16868,
       "followup": {
-        "owner": "analysis_delivery",
-        "disposition": "Fork 82de9eccb0 extends callback lock inference, but independent review found a source-order hole: inline named-helper visits marked the helper checked while skipping standalone exit-contract validation. The owner accepted the finding and is correcting cache accounting with a caller-before-helper regression. Public 7c55bad5b remains unchanged; no source decision is ready.",
-        "nextAction": "Owner corrects standalone analysis accounting, qualifies the affected fixture and consumes the already-owned gate results. Keep old#14361 bba decision withdrawn; no upstream amendment or blanket suppression.",
+        "owner": "root",
+        "disposition": "Single amended fork e2b94ed8e extends synchronous callback checking to imported receiver-lock wrappers and acyclic local zero-argument helpers, preserving caller identities and standalone exit-contract checks. Final checker fixture and actual LisaFS/Gofer consumers passed with three matching suppressions removed only in the dependent integration. Source checks and independent reviews are clear; old-code negative controls miss both new diagnostics as expected. The existing exact amendment decision is pending; public source remains unchanged.",
+        "nextAction": "Await Tamir’s existing e2b94ed8e amendment decision; do not ask again or publish before the answer. After checker integration, follow the retained dependent #14361 annotation-removal patch; unrelated Conn identity suppression remains outside.",
         "sourceHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
           "https://github.com/gvisor/gvisor/pull/16868",
           "https://github.com/tamird/gvisor/commit/d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-          "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d"
+          "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+          "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "https://github.com/tamird/gvisor/actions/runs/46650208210/artifacts/15489128229",
+          "https://github.com/tamird/gvisor/actions/runs/46650214102/artifacts/15489757813",
+          "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
-        "stage": "Revision required after independent checker finding.",
-        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
+        "stage": "Qualified/reviewed; exact single-commit amendment decision pending.",
+        "curatedAt": "2026-12-01T12:58:44.046068+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
           "acceptedByOwner": true,
           "correction": "Only standalone named-function analysis counts as complete; retain anonymous inline tracking. Existing fixture caller-before-helper verifies false acquire annotation."
+        },
+        "candidate": {
+          "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "old": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+          "structure": "One amended commit, original parent, DCO; development tip preserved backup/checklocks-helper-development-20261201",
+          "sourceDelta": "Versus public7c55bad5b:6checker/documentation/fixture files,403 additions/6 deletions; no runtime source changes in checker candidate.",
+          "ci": "2cb2de57e99caa6157bb5346a7d4cf740ef4cfb4",
+          "combined": 46650208210,
+          "source": 46650214102,
+          "negative": 46650219270,
+          "receipt": "16868-helper-qualification.json",
+          "independentReview": "Final acceptance CLEAR; source-order and loop/alias regression corrections qualified.",
+          "publicSource": "Unchanged at7c55bad5b; no upstream amendment/reply."
+        },
+        "consumerProofs": [
+          {
+            "target": "//pkg/lisafs:lisafs_nogo",
+            "result": "PASS",
+            "run": 46650208210,
+            "contract": "Generated reference-count destructor uses caller-held locks. Removed only fd.destroyLocked() +checklocksignore and associated callback TODOs in dependent integration."
+          },
+          {
+            "target": "//runsc/gofer/fs:fs_nogo",
+            "result": "PASS",
+            "run": 46650208210,
+            "contract": "Imported WithChildrenMu acquires receiver childrenMu. Removed only LookupChildLocked/InitLocked callback ignores and associated TODOs in dependent integration."
+          }
+        ],
+        "regressionControls": {
+          "run": 46650219270,
+          "result": "Expected failure on old checker: misses source-order lock tc.mu and lock-loop already-unlocked diagnostics on both target GOARCHs.",
+          "qualificationScope": "One configured full source graph covers both target GOARCHs; no broad corpus/rerun or new measurements."
         }
       },
       "dcoAmendment": {
@@ -76625,6 +76671,19 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+        "baseHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+        "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+        "title": "Infer synchronous callback lock contracts",
+        "summary": "The exact single-commit amendment question was accepted by the async tool and remains unanswered. Final focused qualification and independent reviews are complete. No new reply was proposed or posted; public7c55bad5b is unchanged.",
+        "body": "checklocks: infer synchronous callback lock contracts\n\nA bound method passed to slices.ContainsFunc can require a mutex that\nthe caller holds. Checking it as an escaped closure reports a missing\nlock even though the predicate runs during the call.\n\nExport a fact for helpers that only read data and invoke or forward one\ncallback. Check closures, bound methods and named predicates at their\ncall sites without guessing the arguments supplied by the helper.\nRequire zero-or-more predicate invocations to preserve held locks and\ntheir modes, joining memory facts across invocations. Keep diagnostics\ndistinct by source operation and declared guard.\n\nAlso infer the receiver field held by a straight-line helper that locks\nit, defers the matching unlock, and invokes one zero-argument callback.\nThis lets callers of LisaFS WithChildrenMu use its acquired lock across\npackages. Reject receiver adapters with a different layout.\n\nAnalyze acyclic local zero-argument callback helpers from their bodies\nwhen the callback cannot escape. Generated reference-count destructors\ncan then use the caller's held locks despite atomic bookkeeping.\nReject additional function-valued calls, goroutines and unknown deferred\ncalls; unknown iterators such as SortedFunc retain their existing checks.\n\nFixes #15728\n\nSigned-off-by: Tamir Duberstein <tamird@gmail.com>\n",
+        "recordedAt": "2026-12-01T12:58:44.046068+00:00",
+        "artifact": "16868-helper-qualification.json",
+        "artifactSHA256": "6be43a84e0ad7002f29cb509c1fd5f60dcb9885bec9cc9096ef80ac5b4c76b65"
       }
     },
     {
@@ -162178,5 +162237,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T12:39:01.993429+00:00"
+  "updatedAt": "2026-12-01T12:58:44.046068+00:00"
 }
