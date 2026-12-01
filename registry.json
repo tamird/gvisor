@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T02:28:23.757833+00:00",
+    "updatedAt": "2026-12-01T10:14:18.425966+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17899,7 +17899,7 @@
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
       "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Final fork candidate 6e9b367388 replaces 948d0e209d after formatting and full-PR review corrections. AMD64 and ARM64 each passed 42 Go cases, ELF and time NoGo checks; source and strict checks passed. The four systrap clock-mode/architecture jobs passed 16 ordering cases and four calibrated acceleration cases, with four intended reference-mode skips and real save/restore. Two independent reviewers accepted the corrective delta. Performance comparisons remain outstanding; KVM guest execution is not qualified. Public #15647 stays e1e2d03562, with no personal publication decision requested.",
+      "summary": "Fork 6e9b367388 retains its passing scoped dual-ISA and systrap functional evidence. Existing native benchstat now records same-candidate amd64 systrap clock costs: calibrated/reference medians are 20.85/6091 ns for CLOCK_MONOTONIC and 21.05/6014.5 ns for CLOCK_REALTIME (roughly 292×/286× reference cost, both p<0.001, n=10). A/A uncertainty reaches ±32%, adequate for this large opt-in contrast only. Default-regression, broad-workload, KVM/mapped-root and publication holds remain; public e1e2d03562 is unchanged.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
@@ -17930,10 +17930,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Final fork candidate 6e9b367388 replaces 948d0e209d after formatting and full-PR review corrections. AMD64 and ARM64 each passed 42 Go cases, ELF and time NoGo checks; source and strict checks passed. The four systrap clock-mode/architecture jobs passed 16 ordering cases and four calibrated acceleration cases, with four intended reference-mode skips and real save/restore. Two independent reviewers accepted the corrective delta. Performance comparisons remain outstanding; KVM guest execution is not qualified. Public #15647 stays e1e2d03562, with no personal publication decision requested.",
+        "disposition": "Fork 6e9b367388 retains its passing scoped dual-ISA and systrap functional evidence. Existing native benchstat now records same-candidate amd64 systrap clock costs: calibrated/reference medians are 20.85/6091 ns for CLOCK_MONOTONIC and 21.05/6014.5 ns for CLOCK_REALTIME (roughly 292×/286× reference cost, both p<0.001, n=10). A/A uncertainty reaches ±32%, adequate for this large opt-in contrast only. Default-regression, broad-workload, KVM/mapped-root and publication holds remain; public e1e2d03562 is unchanged.",
         "sourceHead": "e1e2d03562b5215e8815237efb607627fe2c6033",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Root owns the outstanding performance comparisons and the separate KVM caller prerequisite. Tested RBE workers lack /dev/kvm; the KVM-capable controller never started the guest. Run 46510807804 isolates mapped-root EACCES on both the bundle/test temporary root and declared outputs, even with a run-owned --test_tmpdir. The shared caller needs traversable owned bundle and diagnostic roots plus output return; no permission changes or KVM pass are implied. Preserve publication, import and other independent holds; no new qualification or outreach in this handoff.",
+        "nextAction": "Root retains default-regression and broad-workload comparisons, mapped-root/KVM prerequisites and the source/publication decision. Reuse the three immutable terminal runs and native benchstat output; do not repeat timing, dispatch qualification or relax permissions from this daily update. Apply the exact per-stage inputs.source/target predispatch check to any later already-authorized work.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -17969,11 +17969,14 @@
           "https://github.com/tamird/gvisor/actions/runs/46508061037",
           "https://github.com/tamird/gvisor/actions/runs/46508065343",
           "https://github.com/tamird/gvisor/actions/runs/46508069110",
-          "https://github.com/tamird/gvisor/actions/runs/46510807804"
+          "https://github.com/tamird/gvisor/actions/runs/46510807804",
+          "https://github.com/tamird/gvisor/actions/runs/46560515319",
+          "https://github.com/tamird/gvisor/actions/runs/46563812683",
+          "https://github.com/tamird/gvisor/actions/runs/46565769665"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual performance evidence, responsible shared-caller correction and KVM guest result, substantive review or publication decision.",
-        "curatedAt": "2026-11-30T20:57:15.672046+00:00",
+        "recheckCondition": "User-directed next scope, genuine missing prerequisite resolution or substantive new source/performance evidence.",
+        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -18028,7 +18031,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Scoped dual-ISA and systrap validation complete; performance/KVM/publication limits remain.",
+        "stage": "Scoped mode-cost evidence complete; broader performance/KVM/publication holds remain.",
         "postSnapshotFeedback": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "author": "tamird",
@@ -18130,8 +18133,9 @@
           "functionalValidation": "Scoped dual-ISA Go/ELF/NoGo and systrap matrix PASS; not performance or KVM qualification.",
           "personalDecisionRequested": false,
           "remainingValidation": [
-            "Performance comparisons",
-            "Separate KVM caller/guest execution prerequisite"
+            "Default-regression comparison",
+            "Broad workload/category coverage",
+            "Separate KVM/mapped-root caller and guest prerequisite"
           ],
           "gates": {
             "amd64": {
@@ -18180,6 +18184,45 @@
             "blocker": "Mapped-root EACCES at bundle/test temporary root and declared output roots, including run-owned --test_tmpdir. Shared caller requires traversable owned bundle/diagnostic roots and output return.",
             "permissionChanges": false,
             "kvmPass": false
+          },
+          "modeCostEvidence": {
+            "candidate": "6e9b36738876584499c7580c6920ccd5853844a0",
+            "measurementSource": "8189a29db5b28ef3f4d59c93c0cc8b44ac3596ca",
+            "reportingSource": "d227d5c46b7752532d87f44ee583ac7da3623fd3",
+            "scope": "Same candidate, amd64 systrap, calibrated versus reference mode; ten fresh sandboxes per arm, alternating. One guest-clock workload and one ISA.",
+            "runs": {
+              "aa": "https://github.com/tamird/gvisor/actions/runs/46560515319",
+              "modeComparison": "https://github.com/tamird/gvisor/actions/runs/46563812683",
+              "nativeBenchstat": "https://github.com/tamird/gvisor/actions/runs/46565769665"
+            },
+            "aa": {
+              "monotonic": "21.80 ns ±12% versus 21.90 ns ±32%; p=0.669, n=10",
+              "realtime": "21.45 ns ±12% versus 21.85 ns ±6%; p=0.470, n=10",
+              "interpretation": "Native benchstat uncertainty reaches ±32%; supports only the very large opt-in contrast here, not precise small effects or general stationarity."
+            },
+            "modeComparison": {
+              "CLOCK_MONOTONIC": {
+                "calibratedNs": 20.85,
+                "referenceNs": 6091.0,
+                "referenceFactorApprox": 292,
+                "p": "<0.001",
+                "nPerArm": 10
+              },
+              "CLOCK_REALTIME": {
+                "calibratedNs": 21.05,
+                "referenceNs": 6014.5,
+                "referenceFactorApprox": 286,
+                "p": "<0.001",
+                "nPerArm": 10
+              }
+            },
+            "interpretation": "Reference-mode clock calls are roughly 292×/286× more costly in this narrow same-candidate measurement. This is not a before/after source speedup, default-regression result or broad performance qualification.",
+            "remainingHolds": [
+              "Default-regression comparison",
+              "Broad workload/category coverage",
+              "KVM and mapped-root caller prerequisites",
+              "Publication decision"
+            ]
           }
         },
         "reviewFixCandidateHistory": [
@@ -18301,6 +18344,55 @@
           "complete": true,
           "receipt": "dec1-review-audit-receipt.json",
           "qualificationTransferred": false
+        },
+        "guestClockModeCost": {
+          "candidate": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "measurementSource": "8189a29db5b28ef3f4d59c93c0cc8b44ac3596ca",
+          "reportingSource": "d227d5c46b7752532d87f44ee583ac7da3623fd3",
+          "scope": "Same candidate, amd64 systrap, calibrated versus reference mode; ten fresh sandboxes per arm, alternating. One guest-clock workload and one ISA.",
+          "runs": {
+            "aa": "https://github.com/tamird/gvisor/actions/runs/46560515319",
+            "modeComparison": "https://github.com/tamird/gvisor/actions/runs/46563812683",
+            "nativeBenchstat": "https://github.com/tamird/gvisor/actions/runs/46565769665"
+          },
+          "aa": {
+            "monotonic": "21.80 ns ±12% versus 21.90 ns ±32%; p=0.669, n=10",
+            "realtime": "21.45 ns ±12% versus 21.85 ns ±6%; p=0.470, n=10",
+            "interpretation": "Native benchstat uncertainty reaches ±32%; supports only the very large opt-in contrast here, not precise small effects or general stationarity."
+          },
+          "modeComparison": {
+            "CLOCK_MONOTONIC": {
+              "calibratedNs": 20.85,
+              "referenceNs": 6091.0,
+              "referenceFactorApprox": 292,
+              "p": "<0.001",
+              "nPerArm": 10
+            },
+            "CLOCK_REALTIME": {
+              "calibratedNs": 21.05,
+              "referenceNs": 6014.5,
+              "referenceFactorApprox": 286,
+              "p": "<0.001",
+              "nPerArm": 10
+            }
+          },
+          "interpretation": "Reference-mode clock calls are roughly 292×/286× more costly in this narrow same-candidate measurement. This is not a before/after source speedup, default-regression result or broad performance qualification.",
+          "remainingHolds": [
+            "Default-regression comparison",
+            "Broad workload/category coverage",
+            "KVM and mapped-root caller prerequisites",
+            "Publication decision"
+          ]
+        },
+        "predispatchSourceCorrection": {
+          "samplingAdmissionFailure": 46560309682,
+          "reportingAdmissionFailure": 46565544261,
+          "cause": "The selected source tree lacked the helper before sampling, then the timing tree lacked the registered benchstat target. These failures produced no timing result.",
+          "measurementCheckout": "8189a29db5b28ef3f4d59c93c0cc8b44ac3596ca",
+          "measurementRegistration": "tools/buildbuddy:credential_helper and the declared clock_gettime benchmark in test/perf are present.",
+          "reportingCheckout": "d227d5c46b7752532d87f44ee583ac7da3623fd3",
+          "reportingCommand": "run @org_golang_x_perf//cmd/benchstat:benchstat",
+          "correction": "Before an already-authorized dispatch, verify the exact inputs.source tree, workflow bootstrap/helper and the stage’s verb/target registration. Select the stage checkout rather than infer availability from another worktree. No new helper, workflow, qualification or benchmark is authorized by this record."
         }
       },
       "dcoAmendment": {
@@ -117589,9 +117681,9 @@
       "url": "https://github.com/google/gvisor/pull/18014",
       "title": "Reject Size results when cache reset fails",
       "group": "analysis",
-      "status": "open",
+      "status": "merged",
       "updatedAt": "2026-11-26T21:04:20.239849+00:00",
-      "summary": "Published 5ad880c7c; Etienne approved this head. Latest First Pass3040 passed; older admission failure remains historical. Source opening is complete.",
+      "summary": "Merged on 2026-12-01T02:27:03Z as 6e8251dca0a57c0c75225f55f56a15499b48f275, from exact source 5ad880c7c7b1b609fa792b121d30cf5964ccbbe4. The additional manninglucas approval and source landing are complete. Retain the existing benchmark/source evidence and separate consumer limits; no further source review, landing request or retry is queued.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -117608,10 +117700,10 @@
         "providerHead": "5ad880c7c7b1b609fa792b121d30cf5964ccbbe4",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-26T20:31:29.209734+00:00",
-        "disposition": "Published 5ad880c7c; Etienne approved this head. Latest First Pass3040 passed; older admission failure remains historical. Source opening is complete.",
-        "nextAction": "Follow the remaining actual maintainer/CI and landing events; preserve qualification limits and existing requests. No duplicate outreach or retry.",
-        "recheckCondition": "Actual review, quota availability, new CI or landing event.",
-        "curatedAt": "2026-11-26T21:04:20.239849+00:00",
+        "disposition": "Merged on 2026-12-01T02:27:03Z as 6e8251dca0a57c0c75225f55f56a15499b48f275, from exact source 5ad880c7c7b1b609fa792b121d30cf5964ccbbe4. The additional manninglucas approval and source landing are complete. Retain the existing benchmark/source evidence and separate consumer limits; no further source review, landing request or retry is queued.",
+        "nextAction": "No source landing or review action remains for #18014. Follow only genuinely new consumer or recurrence evidence in its existing workstream.",
+        "recheckCondition": "Substantive new consumer or recurrence evidence.",
+        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/18014#pullrequestreview-6079568459"
         ],
@@ -117632,7 +117724,10 @@
           "provenance": "Root inspected each build separately through canonical reader data/jobs structured records; empty logs are not the diagnosis.",
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
-        }
+        },
+        "stage": "Merged; source delivery complete.",
+        "mergedAt": "2026-12-01T02:27:03Z",
+        "mergeCommit": "6e8251dca0a57c0c75225f55f56a15499b48f275"
       }
     },
     {
@@ -117769,7 +117864,7 @@
       "group": "ci-flakes",
       "status": "open",
       "updatedAt": "2026-11-28T15:58:13.938477+00:00",
-      "summary": "Published UDP test fix aa1518e26 directly matches release-candidate failures on both architectures in seven main builds (56037, 56038, 56040, 56042, 56045, 56046, 56048), including the only terminal failing test in the last five. The additional older seccomp failure is addressed by merged #18032. First Pass 3047 refused upload before tests because the author reached the rolling 30-day 360,000 compute-minute quota. Ayush and Milan are already requested. Direct 7.4-RC qualification is unavailable through the current fork; retained 20 passing 6.18.57 cases do not establish RC coverage.",
+      "summary": "Milan’s exact-head review says #18066 replaces this proposal. That alternative merged as b0a3b9e2d; root verified its updated UDP expectation and bind-to-EADDRINUSE assertion cover #18022. The existing closure-only question is pending. Public aa1518e26 remains open; the seven-build impact, old quota refusal and missing direct 7.4-RC route are retained as historical evidence, not an immediate retry/worker request.",
       "evidence": [
         {
           "label": "Published UDP test PR",
@@ -117817,11 +117912,11 @@
         "sourceHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
         "providerHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-27T12:40:02.632933+00:00",
-        "disposition": "Published UDP test fix aa1518e26 directly matches release-candidate failures on both architectures in seven main builds (56037, 56038, 56040, 56042, 56045, 56046, 56048), including the only terminal failing test in the last five. The additional older seccomp failure is addressed by merged #18032. First Pass 3047 refused upload before tests because the author reached the rolling 30-day 360,000 compute-minute quota. Ayush and Milan are already requested. Direct 7.4-RC qualification is unavailable through the current fork; retained 20 passing 6.18.57 cases do not establish RC coverage.",
-        "nextAction": "Follow existing ayushr2/milantracy reviews and actual First Pass admission. Recheck direct RC qualification when a selectable 7.4-RC worker or maintained bootable syscall-test entrypoint is available; do not retry the unchanged quota refusal or substitute 6.18.57/user-mode QEMU evidence.",
-        "recheckCondition": "Substantive reviewer or source/landing event, actual quota/admission change, or an available 7.4-RC kernel qualification route.",
-        "curatedAt": "2026-11-28T15:58:13.938477+00:00",
+        "observedAt": "2026-12-01T10:14:18.425966+00:00",
+        "disposition": "Milan’s exact-head review says #18066 replaces this proposal. That alternative merged as b0a3b9e2d; root verified its updated UDP expectation and bind-to-EADDRINUSE assertion cover #18022. The existing closure-only question is pending. Public aa1518e26 remains open; the seven-build impact, old quota refusal and missing direct 7.4-RC route are retained as historical evidence, not an immediate retry/worker request.",
+        "nextAction": "Await Tamir’s existing closure-only decision for #18022. Root owns any later authorized closure; no new amendment question, reply, qualification, worker request or quota retry.",
+        "recheckCondition": "Actual closure decision or substantive contradictory source/coverage evidence.",
+        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
         "mainFailureImpact": {
           "sourceHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
           "builds": [
@@ -117854,7 +117949,39 @@
           "result": "No supported route currently available.",
           "prerequisite": "Selectable 7.4-RC worker or maintained bootable 7.4 syscall-test entrypoint.",
           "limits": "Current fork Ubuntu runners and 6.18.57 RBE workers do not supply that kernel. User-mode rules_qemu is not a kernel boot/test route. No RC run or confinement change attempted. Original 7.4-rc4 failure trace and 20 passing 6.18.57 cases remain distinct."
+        },
+        "stage": "Verified supersession; closure-only decision pending.",
+        "actionableComment": {
+          "kind": "review",
+          "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+          "commentId": "PRR_kwDOB9IlXs8AAAABbR3aWA",
+          "url": "https://github.com/google/gvisor/pull/18022#pullrequestreview-6125640280"
+        },
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18022#pullrequestreview-6125640280",
+          "https://github.com/gvisor/gvisor/pull/18066",
+          "https://github.com/gvisor/gvisor/commit/b0a3b9e2d392a0cc3cb6314a84c175b825058b32"
+        ],
+        "supersession": {
+          "review": "https://github.com/google/gvisor/pull/18022#pullrequestreview-6125640280",
+          "replacementPR": 18066,
+          "replacementHead": "e8b34a2815293aa30bf6ed8cb5bf396e3898bf99",
+          "mergeCommit": "b0a3b9e2d392a0cc3cb6314a84c175b825058b32",
+          "mergedAt": "2026-12-01T00:06:57Z",
+          "verifiedScope": "Root checked removal of old reuse expectation and explicit EADDRINUSE exhaustion assertion; covers #18022.",
+          "decision": "Actual accepted closure-only question; unanswered.",
+          "noExternalAction": true
         }
+      },
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+        "url": "https://github.com/google/gvisor/pull/18022",
+        "title": "Close #18022 as superseded by #18066",
+        "summary": "The existing closure-only question was accepted by the async tool and remains unanswered per root. This is separate from the six pending source amendments; no amendment, reply or closure occurred here.",
+        "body": "Close #18022 as superseded by merged #18066?\n\nRoot verified that merged b0a3b9e2d392a0cc3cb6314a84c175b825058b32 removes the old UDP reuse expectation and explicitly asserts bind returning EADDRINUSE after exhaustion, covering this proposal. Retain the historical seven-build impact, pre-agent quota failure and unavailable direct RC route as evidence; no new qualification is queued before the closure decision.",
+        "recordedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     {
@@ -144169,9 +144296,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-30T12:09:44.083024+00:00",
-      "lastReviewedAt": "2026-11-30T04:09:37.521098+00:00",
-      "summary": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
+      "updatedAt": "2026-12-01T10:14:18.425966+00:00",
+      "lastReviewedAt": "2026-12-01T05:51:28.426771+00:00",
+      "summary": "Completed the December 1 daily pass through the scheduled 05:51Z snapshot: eight changed-work leads and 52 external feedback entries, reusing the already-completed thirty-PR audit. The new #18022 supersession review is handled by root’s verified replacement scope and actual closure-only question; #18014’s merge is recorded. Six source amendment questions and their execution rejections remain unchanged. Existing #15647 timing/benchstat and per-stage source-selection corrections are folded in without new runs.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -144677,7 +144804,7 @@
           ]
         }
       ],
-      "nextStep": "Responsible owners assess the six new feedback groups: quota (#18051), cache save (#18050), checker (#17884), proctor repetitions (#17490), device FD cleanup (#16743), and pip-hub license integration (#15114). Keep #15189 prerequisites and #15647 performance/KVM follow-through with their existing owners. Approval-only PRs need no new source revision from this audit; preserve actual governance/check/import gates. Five source landing waits are complete.",
+      "nextStep": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -144701,39 +144828,50 @@
       "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Responsible owners assess the six new feedback groups: quota (#18051), cache save (#18050), checker (#17884), proctor repetitions (#17490), device FD cleanup (#16743), and pip-hub license integration (#15114). Keep #15189 prerequisites and #15647 performance/KVM follow-through with their existing owners. Approval-only PRs need no new source revision from this audit; preserve actual governance/check/import gates. Five source landing waits are complete.",
+        "nextAction": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition."
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-30T04:09:37.521098+00:00",
-        "curatedAt": "2026-11-30T10:04:50.447289+00:00",
-        "disposition": "Completed the November 30 daily inspection through the 04:09Z scheduled snapshot: three changed-work leads and eleven new/edited external feedback entries, including unchanged heads. Routed the callback TODO review on #14361 and shutdown/read-path plus compatibility/comment review on #16793 to root for assessment; the external source author retains revision ownership. Existing #17221 approvals, #17962 acceptance and #17982 reviewer routing were already handled. Preserved semaphore and other holds, and recorded the bounded build 56085 package-setup and distinct UDP failures without assigning a cause.",
-        "nextAction": "Responsible owners assess the six new feedback groups: quota (#18051), cache save (#18050), checker (#17884), proctor repetitions (#17490), device FD cleanup (#16743), and pip-hub license integration (#15114). Keep #15189 prerequisites and #15647 performance/KVM follow-through with their existing owners. Approval-only PRs need no new source revision from this audit; preserve actual governance/check/import gates. Five source landing waits are complete.",
+        "observedAt": "2026-12-01T05:51:28.426771+00:00",
+        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
+        "disposition": "Completed the December 1 daily pass through the scheduled 05:51Z snapshot: eight changed-work leads and 52 external feedback entries, reusing the already-completed thirty-PR audit. The new #18022 supersession review is handled by root’s verified replacement scope and actual closure-only question; #18014’s merge is recorded. Six source amendment questions and their execution rejections remain unchanged. Existing #15647 timing/benchstat and per-stage source-selection corrections are folded in without new runs.",
+        "nextAction": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
         "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
         "lastAudit": {
-          "completedAt": "2026-11-30T10:04:50.447289+00:00",
-          "sourceObservationAt": "2026-11-30T04:09:37.521098+00:00",
-          "reviewedSince": "2026-11-29T08:11:26.157259+00:00",
-          "collectorRun": 46351076518,
-          "collectorJob": 141624498250,
-          "collectorConclusion": "SUCCESS",
-          "leads": 3,
-          "externalRecentRows": 11,
-          "newOpenObligations": [
-            14361,
-            16793
+          "completedAt": "2026-12-01T10:14:18.425966+00:00",
+          "sourceObservationAt": "2026-12-01T05:51:28.426771+00:00",
+          "reviewedSince": "2026-11-30T04:09:37.521098+00:00",
+          "collectorRun": 46585654119,
+          "collectorJob": 142430794651,
+          "collectorResult": "SUCCESS",
+          "changedWorkLeads": 8,
+          "externalFeedbackRowsSinceDaily": 52,
+          "genuineNewFeedbackSincePriorHandoff": [
+            {
+              "pr": 18022,
+              "event": "Milan supersession review; root source verification and actual closure-only question recorded."
+            },
+            {
+              "pr": 18014,
+              "event": "New approval and merge recorded."
+            }
           ],
-          "alreadyHandled": [
-            17221,
-            17962,
-            17982
+          "normalizationOnlyRows": [
+            15189,
+            15647,
+            16743,
+            17963
           ],
-          "feedbackInventoriesComplete": true,
-          "nativeThreadsComplete": true,
-          "limits": "Daily feedback inspection only. No collection, outreach, source work, build or test by this owner; snapshot clock unchanged. New reviewer runtime observations are not independently verified or adopted. Existing holds and distinct source-scoped CI/performance/import gates remain.",
-          "receipt": "nov30-daily-feedback-inspection.json",
-          "sha256": "17c6367f8ab518cf7c86f7f92a5ea38f5ab7208f8978c1a730c82c4501d2bad8"
+          "issueFeedback": "No genuinely new or edited external issue comment since the prior handoff.",
+          "sourceInventoriesComplete": true,
+          "reviewWatch": "All four current rows are claimed by existing root owners; no new reply obligation.",
+          "mergeabilityHandoff": "No unclaimed triage entries.",
+          "reusedPriorReviewAudit": "Thirty authored-PR review/status records, six qualified source decisions and source-specific handoffs already reconciled; no unchanged thread reread.",
+          "timingEvidence": "Existing immutable #15647 runs only; no new local timing receipt, benchmark, collection or qualification.",
+          "limits": "Daily feedback review through the scheduled 05:51Z snapshot; targeted native reads only for the changed #18022 lead and merged alternative. Existing execution rejections, all source questions and independent holds preserved; no outreach or external mutation.",
+          "receipt": "dec1-daily-feedback-inspection.json",
+          "sha256": "0afa7ad4715178c355be6870dfa61df9c6b0c763ef0062d889f0ffd6aa741096"
         },
         "postSnapshotReview": {
           "inspectedAt": "2026-11-30T12:09:44.083024+00:00",
@@ -148641,6 +148779,13 @@
             "mergedAt": "2026-11-30T22:55:35Z",
             "url": "https://github.com/gvisor/gvisor/pull/17343"
           }
+        },
+        "udpRCSupersession": {
+          "pr": 18022,
+          "replacementPR": 18066,
+          "mergeCommit": "b0a3b9e2d392a0cc3cb6314a84c175b825058b32",
+          "nextAction": "Await Tamir’s existing closure-only decision for #18022. Root owns any later authorized closure; no new amendment question, reply, qualification, worker request or quota retry.",
+          "limits": "Historical RC failures and setup failures stay distinct; no claim that every flake or route failure is fixed."
         }
       },
       "releaseCandidateContractEvidence": {
@@ -161768,5 +161913,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T02:28:23.757833+00:00"
+  "updatedAt": "2026-12-01T10:14:18.425966+00:00"
 }

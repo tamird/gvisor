@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-01T05:51:28.426771+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-01T02:28:23.757833+00:00",
+  "registryDate": "2026-12-01T10:14:18.425966+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -484161,6 +484161,26 @@
     },
     {
       "repo": "google/gvisor",
+      "number": 18022,
+      "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+      "sourceNumber": 18022,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
+      "kind": "review",
+      "id": "PRR_kwDOB9IlXs8AAAABbR3aWA",
+      "needsTriage": false,
+      "url": "https://github.com/google/gvisor/pull/18022#pullrequestreview-6125640280",
+      "author": "milantracy",
+      "updatedAt": "2026-12-01T05:27:24Z",
+      "newOrChanged": false,
+      "awaitingAuthor": true,
+      "assigned": true,
+      "feedbackComplete": true,
+      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
+    },
+    {
+      "repo": "google/gvisor",
       "number": 16076,
       "head": "63bcfa2ad44882db0ecd5afab16df8c5e285e485",
       "sourceNumber": 16076,
@@ -485698,24 +485718,6 @@
       "assigned": false,
       "feedbackComplete": true,
       "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
-    },
-    {
-      "repo": "google/gvisor",
-      "number": 18022,
-      "head": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
-      "sourceNumber": 18022,
-      "owner": "Agent",
-      "kind": "review",
-      "id": "PRR_kwDOB9IlXs8AAAABbR3aWA",
-      "needsTriage": true,
-      "url": "https://github.com/google/gvisor/pull/18022#pullrequestreview-6125640280",
-      "author": "milantracy",
-      "updatedAt": "2026-12-01T05:27:24Z",
-      "newOrChanged": true,
-      "awaitingAuthor": false,
-      "assigned": false,
-      "feedbackComplete": true,
-      "action": "Read the complete thread and route substantive feedback to its owner before qualification or routine CI work; do not post an automatic acknowledgement."
     }
   ],
   "reviewWatchHandoff": [
@@ -486063,7 +486065,7 @@
         "disposition": "Delivered source 24959d472 is natively MERGEABLE/REVIEW_REQUIRED; GitHub validation and DCO pass. Exact-head FirstPass2650 failed before agent assignment/start: structured upload metadata explicitly reports author 1535036 rolling 30-day quota of 360000 compute-minutes. Exit 80 and empty logs establish no source build/test result; no source regression or FirstPass success is inferred. Source delivery and notices are complete; prior packaging/runtime/performance evidence retains its original scope.",
         "nextAction": "Root follows actual quota/admission recovery, a newly admitted current-head run, maintainer review or import. Canonical diagnosis is complete; no unchanged retry, duplicate diagnosis, quota outreach, source amendment or merge is authorized."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-01T05:51:23.822631+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -486207,7 +486209,7 @@
         "disposition": "Source-equivalent rebase 68390a1983 is delivered and MERGEABLE; the rebase notice is posted. Konstantin and Trantoji remain requested. Worker-property support for specutils is CI-only, not native source. Exact-head First Pass2986 failed upload before agent allocation: author30-day360000-compute-minute quota, not project test execution. DCO and all observed native Actions now pass or are skipped; exact-head First Pass quota failures and outstanding review requirements remain separate.",
         "nextAction": "Existing owner follows native CI/review events and quota availability. Conflict preparation/source delivery is complete; no unchanged retry, old-head failure transfer, duplicate review request or merge operation. Preserve independent import, performance and substantive review conditions."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-01T05:51:26.165161+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -486231,7 +486233,7 @@
         "disposition": "Approved source-bound review/reply is posted; await substantive contributor response. Whole-PR approval is not implied.",
         "nextAction": "Follow substantive author/reviewer response and independent technical or performance requirements."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-01T05:50:32.562163+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -486255,7 +486257,7 @@
         "disposition": "Published b57013d8ab has passing exact-head GitHub Actions validation, DCO and First Pass 2928; canonical First Pass had no failed attempts. Source delivery and notice are complete. Maintainer status remains pending, last detailed as “Maintainer approvals: 1, needs 2.” No main build is observed or inferred green.",
         "nextAction": "Follow event-driven additional maintainer approval, natural main/check events or source changes. Existing requested reviewers remain; no recurring CI polling, source question, retry, outreach or merge."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-01T05:51:26.165161+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -486296,14 +486298,14 @@
       "mergeabilityCheckedAt": "2026-12-01T05:50:24.208139+00:00",
       "sourceBranchMismatch": false,
       "owner": "root",
-      "action": "Follow existing ayushr2/milantracy reviews and actual First Pass admission. Recheck direct RC qualification when a selectable 7.4-RC worker or maintained bootable syscall-test entrypoint is available; do not retry the unchanged quota refusal or substitute 6.18.57/user-mode QEMU evidence.",
+      "action": "Await Tamir’s existing closure-only decision for #18022. Root owns any later authorized closure; no new amendment question, reply, qualification, worker request or quota retry.",
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
-        "disposition": "Published UDP test fix aa1518e26 directly matches release-candidate failures on both architectures in seven main builds (56037, 56038, 56040, 56042, 56045, 56046, 56048), including the only terminal failing test in the last five. The additional older seccomp failure is addressed by merged #18032. First Pass 3047 refused upload before tests because the author reached the rolling 30-day 360,000 compute-minute quota. Ayush and Milan are already requested. Direct 7.4-RC qualification is unavailable through the current fork; retained 20 passing 6.18.57 cases do not establish RC coverage.",
-        "nextAction": "Follow existing ayushr2/milantracy reviews and actual First Pass admission. Recheck direct RC qualification when a selectable 7.4-RC worker or maintained bootable syscall-test entrypoint is available; do not retry the unchanged quota refusal or substitute 6.18.57/user-mode QEMU evidence."
+        "disposition": "Milan’s exact-head review says #18066 replaces this proposal. That alternative merged as b0a3b9e2d; root verified its updated UDP expectation and bind-to-EADDRINUSE assertion cover #18022. The existing closure-only question is pending. Public aa1518e26 remains open; the seven-build impact, old quota refusal and missing direct 7.4-RC route are retained as historical evidence, not an immediate retry/worker request.",
+        "nextAction": "Await Tamir’s existing closure-only decision for #18022. Root owns any later authorized closure; no new amendment question, reply, qualification, worker request or quota retry."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-01T05:50:32.562163+00:00"
     },
     {
       "repo": "buildbuddy-io/buildbuddy",
@@ -494497,7 +494499,7 @@
         "since": "2026-11-30T12:03:21.354644+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:14458": {
@@ -494836,7 +494838,7 @@
         "since": "2026-12-01T02:26:28.073711+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:15115": {
@@ -497603,7 +497605,7 @@
         "since": "2026-12-01T02:26:28.073711+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:16466": {
@@ -498488,7 +498490,7 @@
         "since": "2026-12-01T02:28:23.757833+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:16745": {
@@ -501329,7 +501331,7 @@
         "since": "2026-12-01T02:08:34.011997+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:17492": {
@@ -501692,7 +501694,7 @@
         "since": "2026-12-01T02:08:34.011997+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:17885": {
@@ -501854,6 +501856,13 @@
         "basis": "observed",
         "qualifier": null,
         "observedAt": "2026-12-01T05:50:32.562163+00:00"
+      },
+      "contributor-review": {
+        "scope": "aa1518e26a0c441585ec08f6b4dc482fed20ea30",
+        "since": "2026-12-01T10:14:18.425966+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:18042": {
@@ -501928,7 +501937,7 @@
         "since": "2026-12-01T02:26:28.073711+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:18051": {
@@ -501951,7 +501960,7 @@
         "since": "2026-12-01T02:08:34.011997+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "pr:buildbuddy-io/buildbuddy:11090": {
@@ -502593,7 +502602,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -502602,7 +502611,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -502611,7 +502620,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -502620,7 +502629,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -502629,7 +502638,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -502638,7 +502647,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -502647,7 +502656,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -502656,7 +502665,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -502665,7 +502674,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-01T02:28:23.757833+00:00"
+        "observedAt": "2026-12-01T10:14:18.425966+00:00"
       }
     }
   },
@@ -504194,42 +504203,9 @@
     "lastCompletedScope": "Exact preserved last full local/fork audit; limited80-ref merged-only cleanup remains separately recorded and does not advance the broader audit clock."
   },
   "projectFeedbackReview": {
-    "lastReviewed": "2026-11-30T04:09:37.521098+00:00",
-    "dailyReviewDue": true,
-    "changedWork": {
-      "https://github.com/google/gvisor/pull/15368": {
-        "head": "d61ab3bda8b8197ced28112d10f1b08a8b000847",
-        "status": "open"
-      },
-      "https://github.com/google/gvisor/pull/16462": {
-        "head": "2d30495f2a721aed81f388b9c1420701e8cf21fd",
-        "status": "open"
-      },
-      "https://github.com/google/gvisor/pull/17343": {
-        "head": "7f28ffee3fae1a3c5e5fffecd865817d20fdcdc6",
-        "status": "merged"
-      },
-      "https://github.com/google/gvisor/pull/17479": {
-        "head": "a8328732a975736e1dbada0b81058afd61da268b",
-        "status": "merged"
-      },
-      "https://github.com/google/gvisor/pull/17856": {
-        "head": "2022728765e5e2a6a436272b09b13e5f04292826",
-        "status": "merged"
-      },
-      "https://github.com/google/gvisor/pull/17915": {
-        "head": "cafd7c0bb1ba8f37a32facc212e778ac84a1a3df",
-        "status": "merged"
-      },
-      "https://github.com/google/gvisor/pull/18013": {
-        "head": "d4b55cd9df05ea0519a124c00fd31f0f99468ec9",
-        "status": "merged"
-      },
-      "https://github.com/google/gvisor/pull/18014": {
-        "head": "5ad880c7c7b1b609fa792b121d30cf5964ccbbe4",
-        "status": "merged"
-      }
-    }
+    "lastReviewed": "2026-12-01T05:51:28.426771+00:00",
+    "dailyReviewDue": false,
+    "changedWork": {}
   },
   "ciFlakes": {
     "checkedAt": "2026-12-01T05:51:28.426771+00:00",
