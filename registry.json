@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T19:07:12.049399+00:00",
+    "updatedAt": "2026-12-01T19:07:51.318342+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115478,15 +115478,15 @@
       "url": "https://github.com/google/gvisor/pull/17873",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
-      "summary": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a moves reset and verification into the operation table and updates the existing benchmark loop. Fork qualification is running.",
+      "updatedAt": "2026-12-01T19:07:51.318342+00:00",
+      "summary": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a addresses both. On AMD64 both Bazel targets passed and all nine benchmarks completed ten iterations.",
       "followup": {
         "owner": "fd_review",
         "sourceHead": "967d146c614ab2c3897fdfb28a42ad96db423a5c",
-        "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "disposition": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a moves reset and verification into the operation table and updates the existing benchmark loop. Fork qualification is running.",
-        "nextAction": "Read the terminal qualification result, then present the qualified amendment for Tamir’s review.",
-        "recheckCondition": "Fork run 46722045134 completes.",
+        "observedAt": "2026-12-01T19:07:51.318342+00:00",
+        "disposition": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a addresses both. On AMD64 both Bazel targets passed and all nine benchmarks completed ten iterations.",
+        "nextAction": "Await Tamir’s decision on the prepared amendment and both review replies.",
+        "recheckCondition": "Tamir answers the pending amendment and reply request, or the reviewed head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17873",
           "https://buildkite.com/gvisor/first-pass/builds/2354#01a20559-397d-4670-9135-7495bc8ccee8",
@@ -115496,10 +115496,21 @@
           "https://github.com/tamird/gvisor/commit/25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
           "https://github.com/tamird/gvisor/actions/runs/46722045134"
         ],
-        "curatedAt": "2026-12-01T19:07:12.049399+00:00"
+        "curatedAt": "2026-12-01T19:07:51.318342+00:00"
       },
       "reviewDecision": "APPROVED",
-      "recheckCondition": "Fork run 46722045134 completes."
+      "recheckCondition": "Tamir answers the pending amendment and reply request, or the reviewed head changes.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "requestedAt": "2026-12-01T19:07:51.318342+00:00",
+        "head": "25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
+        "baseHead": "967d146c614ab2c3897fdfb28a42ad96db423a5c",
+        "title": "Amend #17873 and reply to both benchmark comments",
+        "url": "https://github.com/tamird/gvisor/commit/25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
+        "summary": "Approve the prepared amendment and replies to the two inline comments.",
+        "body": "Relkochta approved 967d146c6 with two nits. Candidate 25eb0800a addresses both. On AMD64 both Bazel targets passed and all nine benchmarks completed ten iterations. https://github.com/tamird/gvisor/actions/runs/46722045134"
+      }
     },
     {
       "id": "pr:bazel-contrib/rules_lint:1112",
@@ -162573,5 +162584,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T19:07:12.049399+00:00"
+  "updatedAt": "2026-12-01T19:07:51.318342+00:00"
 }
