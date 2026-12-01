@@ -41,6 +41,24 @@ type GenericGuard[T any] struct {
 	Value T
 }
 
+// WithMu invokes fn while holding the receiver's mutex.
+//
+// +checklocksexclude:g.Mu
+func (g *GenericGuard[T]) WithMu(fn func()) {
+	g.Mu.Lock()
+	defer g.Mu.Unlock()
+	fn()
+}
+
+// WithRead invokes fn while holding the receiver's read lock.
+//
+// +checklocksexclude:g.OtherMu
+func (g *ReadAnyGuard[T]) WithRead(fn func()) {
+	g.OtherMu.RLock()
+	defer g.OtherMu.RUnlock()
+	fn()
+}
+
 // ReadAnyGuard allows readers to hold either mutex; writers need both.
 type ReadAnyGuard[T any] struct {
 	Mu      sync.Mutex
@@ -177,3 +195,13 @@ func RequirePrivateStruct() {}
 // ExcludePrivateStruct requires the private struct's mutex not to be held.
 // +checklocksexclude:privateFieldStruct.mu
 func ExcludePrivateStruct() {}
+
+// Any reports whether visit accepts an element.
+func Any[T any](visit func(T) bool, values []T) bool {
+	for _, v := range values {
+		if visit(v) {
+			return true
+		}
+	}
+	return false
+}

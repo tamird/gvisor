@@ -109,10 +109,7 @@ func (fd *ControlFD) DecRef(context.Context) {
 // +checklocksexclude:fd.node.parent.childrenMu
 func (fd *ControlFD) DecRefLocked() {
 	fd.controlFDRefs.DecRef(func() {
-		// The destructor runs synchronously with the required rename lock held.
-		// TODO(gvisor.dev/issue/16868): Propagate caller locks through refcount
-		// destructor callbacks.
-		fd.destroyLocked() // +checklocksignore
+		fd.destroyLocked()
 	})
 }
 
