@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T12:22:29.256613+00:00",
+    "updatedAt": "2026-12-01T12:39:01.993429+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57926,11 +57926,11 @@
       "number": 16743,
       "group": "runtime",
       "ref": "review/vfio-device-gofer",
-      "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+      "head": "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "Fork e55612b8af implements deferred cleanup and explicit successful ownership transfer. Both architecture owning gates and source checks passed; independent reviews are clear. The exact single-commit amendment/reply/DCO question is pending. Old 3f was not approved; public source remains unchanged. Hardware/performance limits remain scoped.",
+      "summary": "Approved deferred-cleanup amendment is public at 1483832d9, with the attributed reply and existing review requests preserved. DCO passed; prior dual-ISA owning/source gates apply by exact tree. First Pass 3412 uploaded its pipeline but fan-out allocations were refused before agents started because of the rolling 30-day compute quota. Await external admission/review; no retry or ping.",
       "updatedAt": "2026-11-19T01:19:23.138983+00:00",
       "settledReviews": [
         {
@@ -57967,6 +57967,24 @@
           "outcome": "superseded",
           "at": "2026-12-01T12:10:00.026165+00:00",
           "note": "Tamir did not approve3f393c79a; amendment decision withdrawn. Owner revising Open with deferred cleanup and explicit successful ownership transfer."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "e55612b8af8b4f4449828835a26276a93d35672e",
+          "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+          "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
+          "title": "Defer device-gofer opens to the application",
+          "summary": "Root submitted the exact single-commit amendment/reply question including DCO; accepted and unanswered. Both architecture owning gates/source checks and independent reviews passed. Public source unchanged.",
+          "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Keep the newly opened descriptor in deferred cleanup until it transfers to the open FD. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nPlaced openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+          "replyBody": "Placed openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
+          "recordedAt": "2026-12-01T12:22:29.256613+00:00",
+          "artifact": "16743-deferred-final-receipt.json",
+          "artifactSHA256": "4eb7ffc423b2ef10a007980da5a1121d12b23a2398c42d71c64bf549f6227246",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:39:01.993429+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16743#issuecomment-7311338130",
+          "note": "Approved deferred-cleanup amendment delivered as single original commit; DCO-only from e556, same tree/parent."
         }
       ],
       "evidence": [
@@ -57985,10 +58003,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
+        "sourceHead": "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
         "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Fork e55612b8af implements deferred cleanup and explicit successful ownership transfer. Both architecture owning gates and source checks passed; independent reviews are clear. The exact single-commit amendment/reply/DCO question is pending. Old 3f was not approved; public source remains unchanged. Hardware/performance limits remain scoped.",
-        "nextAction": "Await Tamir’s existing e556 single-commit amendment/reply decision, including DCO. Preserve separate hardware/performance gates and existing reviewers; do not publish rejected3f.",
+        "disposition": "Approved deferred-cleanup amendment is public at 1483832d9, with the attributed reply and existing review requests preserved. DCO passed; prior dual-ISA owning/source gates apply by exact tree. First Pass 3412 uploaded its pipeline but fan-out allocations were refused before agents started because of the rolling 30-day compute quota. Await external admission/review; no retry or ping.",
+        "nextAction": "Wait for quota/admission or maintainer review events. Do not retry qualification or ping reviewers; preserved device/performance limits remain.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58427,7 +58445,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
+        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
         "technicalOwner": "fuse_full20_resume",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -58555,7 +58573,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Qualified/reviewed replacement; exact amendment decision pending.",
+        "stage": "Amendment delivered; quota-blocked upstream fan-out.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -58820,9 +58838,20 @@
           "head": "e55612b8af8b4f4449828835a26276a93d35672e",
           "ci": "d4d680ea4688c4cceb4f2cf877abfc6344a41c98",
           "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
-          "state": "Qualified and independently clear; actual accepted amendment/reply question pending.",
+          "state": "Approved and delivered as1483832d9; same e556 tree/parent.",
           "receipt": "16743-deferred-and-license-cleanup-candidates.json",
           "runsReceipt": "16743-deferred-and-license-cleanup-runs.json"
+        },
+        "publicationReceipt": "16743-license-cleanup-final-publication-receipt.json",
+        "firstPassAdmission": {
+          "build": 3412,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3412",
+          "pipelineUpload": "Succeeded",
+          "fanout": "All 27 exit-80 fan-out jobs in each reviewed build have started_at: null.",
+          "stack_error_detail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
+          "classification": "Admission/quota refusal before agent/test execution; not a source-test failure.",
+          "nextAction": "Subscriber wait for actual quota/admission event; no retry or ping.",
+          "source": "Root verified canonical structured Buildkite job data."
         }
       },
       "dcoAmendment": {
@@ -58850,20 +58879,6 @@
           "bodySHA256": "9f9949e84390946a59828fd4eb1983b752e40e620fb33c2ffe4942063806dcf7",
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e55612b8af8b4f4449828835a26276a93d35672e",
-        "baseHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
-        "url": "https://github.com/tamird/gvisor/commit/e55612b8af8b4f4449828835a26276a93d35672e",
-        "title": "Defer device-gofer opens to the application",
-        "summary": "Root submitted the exact single-commit amendment/reply question including DCO; accepted and unanswered. Both architecture owning gates/source checks and independent reviews passed. Public source unchanged.",
-        "body": "With DirectFS disabled, opening a VFIO group failed with EBUSY [1]. The device gofer had already opened the group for reading during path lookup, and a VFIO group permits only one open file description.\n\nUse O_PATH for device-gofer lookups so the application can open the group with its requested access mode. Keep the newly opened descriptor in deferred cleanup until it transfers to the open FD. Preserve the independent VFIO and random-device test setup.\n\nCOMPATIBILITY:SYNTHETIC: The behavior is established with a provisioned VFIO PCI device; no real application regression is established. The existing syscall test opens a VFIO group and obtains a PCI device through VFIO_GROUP_GET_DEVICE_FD [2]. Its variants run serially because they share the exclusive group.\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41074917348/artifacts/12987455909\n[2]: https://github.com/tamird/gvisor/actions/runs/41077957739/artifacts/12989396172\n\nPosted by Codex on behalf of @tamird.\n\nProposed reply:\n\nPlaced openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
-        "replyBody": "Placed openHostFD under deferred cleanup immediately after Openat and released that cleanup after newOpenFDLisa takes ownership. The rebase preserves both the VFIO and addHostRandom setup blocks, with O_PATH still scoped to the device gofer.\n\nPosted by Codex on behalf of @tamird.\n",
-        "recordedAt": "2026-12-01T12:22:29.256613+00:00",
-        "artifact": "16743-deferred-final-receipt.json",
-        "artifactSHA256": "4eb7ffc423b2ef10a007980da5a1121d12b23a2398c42d71c64bf549f6227246"
       }
     },
     {
@@ -76374,7 +76389,7 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "The analyzer reports a range callback that changes the caller’s lock state at the range keyword. Across all 41 affected Nogo targets on AMD64 and ARM64, the audit found no production suppression to remove for this change. The two newer lisafs renameMu suppressions also remained necessary on current master.",
+      "summary": "Fork 82de9eccb0 extends callback lock inference, but independent review found a source-order hole: inline named-helper visits marked the helper checked while skipping standalone exit-contract validation. The owner accepted the finding and is correcting cache accounting with a caller-before-helper regression. Public 7c55bad5b remains unchanged; no source decision is ready.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -76567,9 +76582,9 @@
       ],
       "number": 16868,
       "followup": {
-        "owner": "root",
-        "disposition": "The follow-up review verified the range-body position correction and reported no findings.",
-        "nextAction": "Await maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "owner": "analysis_delivery",
+        "disposition": "Fork 82de9eccb0 extends callback lock inference, but independent review found a source-order hole: inline named-helper visits marked the helper checked while skipping standalone exit-contract validation. The owner accepted the finding and is correcting cache accounting with a caller-before-helper regression. Public 7c55bad5b remains unchanged; no source decision is ready.",
+        "nextAction": "Owner corrects standalone analysis accounting, qualifies the affected fixture and consumes the already-owned gate results. Keep old#14361 bba decision withdrawn; no upstream amendment or blanket suppression.",
         "sourceHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
@@ -76579,7 +76594,15 @@
           "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
+        "stage": "Revision required after independent checker finding.",
+        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
+        "reviewFinding": {
+          "head": "82de9eccb0",
+          "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
+          "acceptedByOwner": true,
+          "correction": "Only standalone named-function analysis counts as complete; retain anonymous inline tracking. Existing fixture caller-before-helper verifies false acquire annotation."
+        }
       },
       "dcoAmendment": {
         "oldHead": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
@@ -119452,32 +119475,76 @@
       "title": "Use sets and slices in the license checker",
       "url": "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490",
       "group": "bazel",
-      "status": "review",
+      "status": "Published as #18109",
       "updatedAt": "2026-12-01T12:22:29.256613+00:00",
-      "summary": "Independent two-file license checker collection/iterator cleanup is qualified: 50 Go cases, 2 NoGo and actual 226-entry catalog passed; source checks and independent reviews clear. Existing LicenseRef behavior and pip policy unchanged. The exact standalone PR opening question is accepted and unanswered.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "cbff49931be2503a757be56e4de47a6f6526a490",
-        "url": "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490",
-        "title": "Use sets and slices in the license checker",
-        "summary": "Root submitted the exact standalone PR opening question through the async tool; accepted and unanswered. No upstream PR.",
-        "body": "Represent the checker's license, dependency and exception sets with empty-struct maps. Use slices sorting helpers and iterate Bazel repository output with strings.SplitSeq.\n\nPosted by Codex on behalf of @tamird.\n",
-        "recordedAt": "2026-12-01T12:22:29.256613+00:00",
-        "artifact": "licensecheck-collections-final-receipt.json",
-        "artifactSHA256": "2c7a4209e9ee6f71e99e00735440c4c62ce10866e631d154967fb39d62fe10a2"
-      },
+      "summary": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
       "followup": {
         "owner": "root",
         "sourceHead": "cbff49931be2503a757be56e4de47a6f6526a490",
         "observedAt": "2026-12-01T12:22:29.256613+00:00",
-        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
-        "disposition": "Independent two-file license checker collection/iterator cleanup is qualified: 50 Go cases, 2 NoGo and actual 226-entry catalog passed; source checks and independent reviews clear. Existing LicenseRef behavior and pip policy unchanged. The exact standalone PR opening question is accepted and unanswered.",
-        "nextAction": "Await Tamir’s existing standalone PR opening decision; no new question or upstream write.",
+        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
+        "disposition": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
+        "nextAction": "Follow #18109 upstream admission and review; no additional opening question, retry or reviewer ping.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490"
         ],
-        "qualificationReceipt": "licensecheck-collections-final-receipt.json"
+        "qualificationReceipt": "licensecheck-collections-final-receipt.json",
+        "stage": "Published as #18109; quota admission blocked."
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "head": "cbff49931be2503a757be56e4de47a6f6526a490",
+          "url": "https://github.com/tamird/gvisor/commit/cbff49931be2503a757be56e4de47a6f6526a490",
+          "title": "Use sets and slices in the license checker",
+          "summary": "Root submitted the exact standalone PR opening question through the async tool; accepted and unanswered. No upstream PR.",
+          "body": "Represent the checker's license, dependency and exception sets with empty-struct maps. Use slices sorting helpers and iterate Bazel repository output with strings.SplitSeq.\n\nPosted by Codex on behalf of @tamird.\n",
+          "recordedAt": "2026-12-01T12:22:29.256613+00:00",
+          "artifact": "licensecheck-collections-final-receipt.json",
+          "artifactSHA256": "2c7a4209e9ee6f71e99e00735440c4c62ce10866e631d154967fb39d62fe10a2",
+          "outcome": "delivered",
+          "at": "2026-12-01T12:39:01.993429+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18109",
+          "note": "Approved standalone cleanup published as#18109; same cbff tree/parent, shortened message and DCO."
+        }
+      ]
+    },
+    {
+      "id": "pr:18109",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18109,
+      "title": "Use sets and slices in the license checker",
+      "url": "https://github.com/google/gvisor/pull/18109",
+      "group": "bazel",
+      "status": "open",
+      "head": "ce7e5c9bdb465fe0eb04b993412e17cc82a74277",
+      "updatedAt": "2026-12-01T12:39:01.993429+00:00",
+      "summary": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "ce7e5c9bdb465fe0eb04b993412e17cc82a74277",
+        "observedAt": "2026-12-01T12:39:01.993429+00:00",
+        "curatedAt": "2026-12-01T12:39:01.993429+00:00",
+        "disposition": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
+        "stage": "Published; quota-blocked First Pass fan-out.",
+        "nextAction": "Wait for upstream admission/review events. No retry or ping; no source/publication question.",
+        "qualificationReceipt": "licensecheck-collections-final-receipt.json",
+        "publicationReceipt": "16743-license-cleanup-final-publication-receipt.json",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18109"
+        ],
+        "firstPassAdmission": {
+          "build": 3413,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3413",
+          "pipelineUpload": "Succeeded",
+          "fanout": "All 27 exit-80 fan-out jobs in each reviewed build have started_at: null.",
+          "stack_error_detail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
+          "classification": "Admission/quota refusal before agent/test execution; not a source-test failure.",
+          "nextAction": "Subscriber wait for actual quota/admission event; no retry or ping.",
+          "source": "Root verified canonical structured Buildkite job data."
+        }
       }
     }
   ],
@@ -162050,6 +162117,22 @@
           "cleanup": "No live watch or own temporary index; canonical checkout released directly to analysis_delivery, later released clean by that owner; final changes object-only on distinct refs.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/18051-feedback-final-receipt.json",
           "personalQuestion": "Actual accepted async amendment/replies question, unanswered."
+        },
+        "latestAdmissionEvidence": {
+          "builds": [
+            3412,
+            3413
+          ],
+          "links": [
+            "https://buildkite.com/gvisor/first-pass/builds/3412",
+            "https://buildkite.com/gvisor/first-pass/builds/3413"
+          ],
+          "result": "Pipeline uploads succeeded. All 27 exit-80 fan-out jobs in each build had no started_at and the exact rolling 30-day 360000 compute-minute quota error. No agent or test execution.",
+          "nextAction": "Wait for actual quota/admission event; no retry or ping.",
+          "sourceHeads": [
+            "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
+            "ce7e5c9bdb465fe0eb04b993412e17cc82a74277"
+          ]
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -162095,5 +162178,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T12:22:29.256613+00:00"
+  "updatedAt": "2026-12-01T12:39:01.993429+00:00"
 }
