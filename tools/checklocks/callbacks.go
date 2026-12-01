@@ -162,6 +162,12 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	if fn == nil || fn.Object() == nil || fn.Pkg == nil || fn.Pkg.Pkg != pc.pass.Pkg || len(fn.Blocks) == 0 || pc.inlineHelpers[fn] {
 		return nil
 	}
+	var facts lockFunctionFacts
+	pc.importLockFunctionFacts(fn.Object().(*types.Func), &facts)
+	if facts.Ignore {
+		// Ignoring the helper's body must not ignore its caller's callback.
+		return nil
+	}
 	var callback *ssa.Parameter
 	slot := -1
 	for i, param := range fn.Params {

@@ -56,6 +56,13 @@ func testDestructorCallback(tc *oneGuardStruct, count *atomicbitops.Int64) {
 	decrementAndDestroy(count, func() { tc.guardedField = 2 }) // +checklocksfail=invalid field access
 }
 
+// +checklocksignore
+func ignoredCallbackHelper(fn func()) { fn() }
+
+func testIgnoredHelperChecksCallback(tc *oneGuardStruct) {
+	ignoredCallbackHelper(func() { tc.guardedField = 1 }) // +checklocksfail=invalid field access
+}
+
 // +checklocks:tc.mu
 func (tc *oneGuardStruct) matches(i int) bool {
 	return tc.guardedField == i
