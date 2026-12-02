@@ -1547,7 +1547,8 @@ function reviewAgreements(pr) {
       text: gate.description, known: !uncertain };
   }
   // Without the project status, count only demonstrably current approvals.
-  const approvals = planningApprovers(pr).filter(login => pr.repo !== "google/gvisor" || pr.maintainerReviewers?.includes(login)).length;
+  const approvals = planningApprovers(pr).filter(login => (pr.repo !== "google/gvisor" || pr.maintainerReviewers?.includes(login))
+    && (!pr.liveReview || pr.reviewOpinions.items.some(item => item.author.login.toLowerCase() === login && item.commit.oid === pr.head))).length;
   return { approvals, remaining: Math.max(0, 2 - approvals), known: false,
     lower: pr.repo === "google/gvisor" ? Math.max(0, 1 - approvals) : null,
     upper: pr.repo === "google/gvisor" ? Math.max(0, 2 - approvals) : null,
@@ -1643,28 +1644,178 @@ function reviewPlan(node, snapshot) {
   return { node, agreements, reviewComplete, downstream, urgent, files: scope.files, lines: scope.lines, value, scope,
     score: cost === null ? null : value / cost, candidates: agreements.remaining ? reviewCandidates(pr, snapshot) : [] };
 }
+// Keep browser observations scoped to review planning. The published snapshot
+// remains the source for dependency, CI, and import state on the other views.
+const reviewUpdates = new Map();
+let reviewAttemptAt = 0, reviewScanAt = 0, reviewScanBusy = false, reviewScanMessage = "";
+const reviewResetAt = { search: 0, core: 0 };
+
+async function reviewAPI(path, resource) {
+  if (Date.now() < reviewResetAt[resource]) throw new Error(`GitHub rate limit until ${date(reviewResetAt[resource])}`);
+  const response = await fetch("https://api.github.com/" + path, {
+    cache: "no-cache", credentials: "omit", signal: AbortSignal.timeout(10000),
+  });
+  if (response.headers.get("x-ratelimit-remaining") === "0" || response.status === 429 || response.status === 403) {
+    reviewResetAt[resource] = Math.max(Date.now() + 60000, 1000 * Number(response.headers.get("x-ratelimit-reset")),
+      Date.now() + 1000 * Number(response.headers.get("retry-after")));
+  }
+  if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+  return { data: await response.json(), more: /rel="next"/.test(response.headers.get("link") || "") };
+}
+
+function recordReviewActivity(item, known) {
+  const native = /^https:\/\/api\.github\.com\/repos\/([\w.-]+\/[\w.-]+)$/.exec(item.repository_url)?.[1];
+  if (!native || !Number.isSafeInteger(item.number) || !item.pull_request || !Number.isFinite(Date.parse(item.updated_at))) return;
+  const repo = native === "gvisor/gvisor" ? "google/gvisor" : native;
+  const id = prIdentity({ repo, number: item.number }), node = known.get(id);
+  if (!node && (!Object.hasOwn(repositoryPolicies(registry), repo) || registry.meta.registeredOnlyRepositories?.includes(repo))) return;
+  if (Date.parse(node?.github?.updatedAt) >= Date.parse(item.updated_at)
+      && (node.github.status === item.state || item.state === "closed" && node.github.status === "merged")) {
+    if (Date.parse(node.github.updatedAt) >= Date.parse(reviewUpdates.get(id)?.updated)) reviewUpdates.delete(id);
+    return;
+  }
+  const prior = reviewUpdates.get(id);
+  if (prior?.updated === item.updated_at && prior.state === item.state) return;
+  reviewUpdates.set(id, { id, repo, path: `repos/${native}/pulls/${item.number}`, updated: item.updated_at,
+    state: item.state, events: [], page: 1 });
+}
+
+function liveReviewNode(update, previous) {
+  const p = update.detail, head = p.head.sha, sameHead = previous?.github?.head === head;
+  const opinions = new Map(), feedback = [], requests = [];
+  const dismissed = new Set(update.events.filter(e => e.event === "review_dismissed").map(e => e.dismissed_review?.review_id));
+  for (const r of update.events) {
+    if (r.event === "review_requested" && r.requested_reviewer?.login) {
+      requests.push({ kind: "request", reviewer: r.requested_reviewer, actor: { __typename: r.actor?.type }, at: r.created_at });
+    }
+    if (r.event !== "reviewed" || !r.user?.login || r.user.type !== "User") continue;
+    const item = { kind: "review", state: dismissed.has(r.id) ? "DISMISSED" : r.state.toUpperCase(), submittedAt: r.submitted_at,
+      url: r.html_url, author: { __typename: r.user.type, login: r.user.login }, authorAssociation: r.author_association,
+      commit: { oid: r.commit_id } };
+    feedback.push(item);
+    if (["APPROVED", "CHANGES_REQUESTED", "DISMISSED"].includes(item.state)) opinions.set(r.user.login.toLowerCase(), item);
+  }
+  const current = [...opinions.values()];
+  const pr = { repo: update.repo, number: p.number, title: p.title, url: p.html_url, head, status: p.state, authorLogin: p.user.login,
+    headOwner: p.head.user?.login, labels: p.labels, changedFiles: p.changed_files, additions: p.additions, deletions: p.deletions,
+    files: sameHead ? previous.github.files : [], fileChanges: sameHead ? previous.github.fileChanges : undefined,
+    maintainerReviewers: liveSnapshot?.reviewerActivity?.logins || [], reviewRequests: p.requested_reviewers,
+    liveReview: true, reviewTimeline: { items: requests }, reviewOpinions: { complete: true, head, items: current }, reviewsComplete: true, feedback: { items: feedback },
+    checks: { contexts: update.gate ? [update.gate] : [] } };
+  return { ...previous, id: update.id, type: "pr", group: previous?.group || "new", number: p.number, title: p.title,
+    url: p.html_url, repo: update.repo, github: pr, reviewBlocked: current.some(r => r.state === "CHANGES_REQUESTED" && r.commit.oid === head) || p.mergeable === false };
+}
+
+async function refreshReviewActivity() {
+  if (globalThis.location?.hostname !== "tamird.github.io" || document.visibilityState !== "visible" || view !== "reviews"
+      || !liveSnapshot?.checkedAt || reviewScanBusy || Date.now() - reviewAttemptAt < REFRESH_INTERVAL_MS) return;
+  reviewScanBusy = true; reviewAttemptAt = Date.now();
+  const known = new Map(model.nodes.map(n => [n.id, n]));
+  try {
+    for (const [id, update] of reviewUpdates) {
+      const pr = known.get(id)?.github;
+      if (pr && Date.parse(pr.updatedAt) >= Date.parse(update.updated) && Date.parse(pr.checkedAt) >= Date.parse(update.updated)
+          && (update.state === "closed" ? ["closed", "merged"].includes(pr.status) : pr.status === "open" && pr.head === update.detail?.head.sha))
+        reviewUpdates.delete(id);
+    }
+    const baseline = Math.min(Date.parse(liveSnapshot.checkedAt), ...model.nodes.filter(n => n.github?.status === "open")
+      .map(n => Date.parse(n.github.checkedAt)).filter(Number.isFinite));
+    const since = new Date(Math.max(reviewScanAt, baseline) - REFRESH_INTERVAL_MS).toISOString().replace(/\.\d{3}Z$/, "Z");
+    const query = encodeURIComponent(`is:pr author:${registry.meta.owner} updated:>=${since}`);
+    let complete = true, more = false;
+    for (let page = 1; page <= 10; page++) {
+      const result = await reviewAPI(`search/issues?q=${query}&per_page=100&sort=updated&order=desc&page=${page}`, "search");
+      for (const item of result.data.items) recordReviewActivity(item, known);
+      complete &&= !result.data.incomplete_results;
+      more = result.more;
+      if (!more) break;
+    }
+    if (complete && !more) reviewScanAt = reviewAttemptAt;
+    reviewScanMessage = complete && !more ? "" : "GitHub returned a partial search.";
+    if (view === "reviews") drawReviewPlans();
+    // Search has its own quota. Retain pagination across ticks so large review
+    // histories and bursts share the anonymous core budget with other tabs.
+    let budget = 12;
+    for (const update of reviewUpdates.values()) {
+      if (update.state !== "open" || update.ready) continue;
+      if (!budget || view !== "reviews" || document.visibilityState !== "visible") break;
+      try {
+        if (!update.detail) {
+          budget--;
+          update.detail = (await reviewAPI(update.path, "core")).data;
+          if (update.detail.state !== "open" || update.detail.draft) { update.ready = true; continue; }
+        }
+        while (budget && update.page) {
+          budget--;
+          const result = await reviewAPI(update.path.replace("/pulls/", "/issues/") + `/timeline?per_page=100&page=${update.page}`, "core");
+          update.events.push(...result.data.filter(e => ["reviewed", "review_dismissed", "review_requested"].includes(e.event)));
+          update.page = result.more ? update.page + 1 : 0;
+        }
+        if (update.page || !budget) break;
+        if (update.repo === "google/gvisor") {
+          budget--;
+          const result = await reviewAPI("repos/gvisor/gvisor/commits/" + update.detail.head.sha + "/status?per_page=100", "core");
+          const status = result.data.statuses.find(s => s.context === "maintainer-approval/master");
+          const stale = status && update.events.some(e => Date.parse(e.submitted_at || e.created_at) > Date.parse(status.updated_at));
+          if (status && !stale) update.gate = { kind: "status", name: status.context, url: status.target_url,
+            state: status.state.toUpperCase(), description: status.description };
+        }
+        update.ready = true;
+      } catch (error) {
+        reviewScanMessage = error.message;
+        if (Date.now() < reviewResetAt.core) break;
+        // Let another PR use the next request even if this one is unavailable.
+        reviewUpdates.delete(update.id); reviewUpdates.set(update.id, update);
+        break;
+      }
+    }
+  } catch (error) {
+    reviewScanMessage = error.message;
+  } finally {
+    reviewScanBusy = false;
+    if (view === "reviews") drawReviewPlans();
+  }
+}
+
 function reviewPlans() {
-  return model.nodes.filter(node => node.type === "pr" && node.github?.status === "open" && matchesBase(node)
-    && primaryAttention(attentionReasons(node, registry.meta.owner))?.owner === "maintainer")
+  const nodes = model.nodes.filter(node => !reviewUpdates.has(node.id) && node.type === "pr" && node.github?.status === "open"
+    && primaryAttention(attentionReasons(node, registry.meta.owner))?.owner === "maintainer");
+  const known = nodeMap();
+  for (const update of reviewUpdates.values()) {
+    if (update.state !== "open" || !update.ready || update.detail?.state !== "open" || update.detail.draft) continue;
+    const node = liveReviewNode(update, known.get(update.id));
+    if (node.reviewBlocked || contributorDecision(node) || humanAction(node)) continue;
+    const previous = known.get(update.id);
+    if (previous?.github?.head === node.github.head && !node.github.reviewRequests.length
+        && primaryAttention(attentionReasons(previous, registry.meta.owner))?.owner === "agent") continue;
+    nodes.push(node);
+  }
+  return nodes.filter(matchesBase)
     .map(node => reviewPlan(node, liveSnapshot)).sort((a, b) => Number(a.reviewComplete) - Number(b.reviewComplete)
       || (b.score ?? -1) - (a.score ?? -1)
       || (a.scope.editedLines ?? Infinity) - (b.scope.editedLines ?? Infinity)
       || a.node.number - b.node.number);
 }
 function drawReviewPlans() {
+  void refreshReviewActivity();
+  const pending = [...reviewUpdates.values()].filter(u => u.state === "open" && !u.ready).length;
+  const info = $("review-live-status");
+  if (info) info.textContent = [liveSnapshot?.checkedAt && `Baseline ${date(liveSnapshot.checkedAt)}.`,
+    reviewScanAt && `GitHub activity checked ${date(reviewScanAt)}.`, reviewScanBusy && "Checking GitHub…",
+    pending && `${pending} changed PRs awaiting verification; omitted from this list.`, reviewScanMessage].filter(Boolean).join(" ");
   const plans = reviewPlans(), chooser = $("reviewer-filter");
   const counts = new Map();
   for (const plan of plans) for (const person of plan.candidates) counts.set(person.login, (counts.get(person.login) || 0) + 1);
   chooser.replaceChildren(new Option("All reviewers", ""));
   for (const [login, count] of [...counts].sort(([a], [b]) => a.localeCompare(b))) chooser.add(new Option(`@${login} · ${count} matches before filters`, login));
-  if (!counts.has(reviewerFilter)) reviewerFilter = "";
+  if (reviewerFilter && !counts.has(reviewerFilter)) chooser.add(new Option(`@${reviewerFilter} · 0 matches`, reviewerFilter));
   chooser.value = reviewerFilter;
   const approvers = new Set([...(liveSnapshot?.reviewerActivity?.logins || []), ...counts.keys(),
     ...plans.flatMap(plan => planningApprovers(plan.node.github))].map(login => login.toLowerCase()));
   const approvalChooser = $("review-approval-filter");
   approvalChooser.replaceChildren(new Option("No exclusion", ""));
   for (const login of [...approvers].sort()) approvalChooser.add(new Option(`@${login}`, login));
-  if (!approvers.has(approvalFilter)) approvalFilter = "";
+  if (approvalFilter && !approvers.has(approvalFilter)) approvalChooser.add(new Option(`@${approvalFilter}`, approvalFilter));
   approvalChooser.value = approvalFilter;
   const unapproved = approvalFilter ? plans.filter(plan => !planningApprovers(plan.node.github).includes(approvalFilter)) : plans;
   const matching = reviewerFilter ? unapproved.filter(plan => plan.candidates.some(person => person.login === reviewerFilter)) : unapproved;
@@ -1678,8 +1829,8 @@ function drawReviewPlans() {
   const body = $("review-plan-body"); body.replaceChildren();
   for (const plan of shown) {
     const { node, agreements } = plan, tr = element("tr"); tr.dataset.node = node.id;
-    const name = element("td"); name.append(link(`${label(node)} · ${node.title}`, node.url),
-      button("Details", () => select(node.id), "subtle"));
+    const name = element("td"); name.append(link(`${label(node)} · ${node.title}`, node.url));
+    if (!node.github.liveReview) name.append(button("Details", () => select(node.id), "subtle"));
     const value = element("td", "", `${plan.value} value · ${plan.scope.label} patch footprint`);
     value.append(element("p", "detail-meta", `One PR + ${plan.downstream} active dependent PRs${plan.urgent.length ? " + priority: " + plan.urgent.join(", ") : ""}`),
       element("p", "detail-meta", `${plan.files ?? "Unknown"} ${plan.files === 1 ? "file" : "files"} · ${plan.lines ?? "unknown"} raw lines changed${plan.scope.retiredLines ? ` · ${plan.scope.editedLines} edited + ${plan.scope.retiredLines} removed patch lines (${plan.scope.retiredFiles} files)` : ""}. ${plan.lines === null ? "Diff size unavailable; no calculated rank." : plan.scope.complete ? "" : "Per-file breakdown unavailable or incomplete; full raw total used."}`));

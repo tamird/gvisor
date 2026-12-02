@@ -4208,3 +4208,61 @@ test('unrecorded repository approval policy has no invented review-cost rank', (
   c.node.github.repo = 'google/gvisor';
   assert.equal(vm.runInContext('reviewAgreementLabel(node.github, reviewAgreements(node.github))', c), '1–2 more agreements (unverified)');
 });
+
+test('live review planning retires closed rows and separates re-review from current-head credit', () => {
+  const c = client();
+  const head = 'b'.repeat(40), prior = 'a'.repeat(40);
+  c.old = { github: { head: prior, files: ['old.go'], checks: { contexts: [{ state: 'SUCCESS' }] } } };
+  c.row = { id: 'pr:3', repo: 'google/gvisor', events: [
+    { id: 1, event: 'reviewed', user: { type: 'User', login: 'alice' }, state: 'approved', commit_id: prior,
+      submitted_at: '2026-10-12T12:00:00Z' },
+    { id: 2, event: 'reviewed', user: { type: 'User', login: 'bob' }, state: 'approved', commit_id: head,
+      submitted_at: '2026-10-12T13:00:00Z' },
+    { event: 'review_requested', requested_reviewer: { login: 'alice' }, actor: { type: 'Bot' }, created_at: '2026-10-12T14:00:00Z' },
+  ], detail: { number: 3, title: 'Changed', head: { sha: head }, user: { login: 'writer' }, state: 'open',
+    requested_reviewers: [{login:'alice'}], labels: [], changed_files: 1, additions: 2, deletions: 0 } };
+  vm.runInContext("liveSnapshot = { reviewerActivity: { logins: ['alice','bob'] } }", c);
+  const node = () => vm.runInContext('liveReviewNode(row, old)', c);
+  c.pr = node().github;
+  assert.deepEqual(Array.from(c.pr.files), []);
+  assert.deepEqual(Array.from(c.pr.checks.contexts), []);
+  assert.deepEqual(Array.from(vm.runInContext('planningApprovers(pr)', c)), ['alice', 'bob']);
+  assert.equal(vm.runInContext('reviewAgreements(pr).approvals', c), 1);
+  c.row.events.at(-1).actor.type = 'User';
+  c.pr = node().github;
+  assert.deepEqual(Array.from(vm.runInContext('planningApprovers(pr)', c)), ['bob']);
+  c.item = { repository_url: 'https://api.github.com/repos/gvisor/gvisor', number: 3, pull_request: {}, state: 'closed',
+    updated_at: '2026-10-12T15:00:00Z' };
+  const state = () => vm.runInContext("recordReviewActivity(item, new Map()); reviewUpdates.get('pr:3').state", c);
+  assert.equal(state(), 'closed');
+  c.item.state = 'open';
+  assert.equal(state(), 'open');
+});
+
+test('an open review page discovers changed PRs and reports a failed later check', async () => {
+  const c = client(), head = 'e'.repeat(40);
+  const result = (data, status = 200) => ({ ok: status === 200, status, json: async () => data, headers: { get: () => null } });
+  c.document = { visibilityState: 'visible' };
+  c.location = { hostname: 'tamird.github.io' };
+  c.AbortSignal = AbortSignal;
+  const calls = [];
+  c.fetch = async (url, options) => {
+    assert.equal(options.credentials, 'omit');
+    calls.push(url);
+    if (url.includes('search/issues')) return result({ items: [{ number: 42, repository_url: 'https://api.github.com/repos/gvisor/gvisor',
+      pull_request: {}, state: 'open', updated_at: '2026-10-12T12:00:00Z' }] });
+    if (url.endsWith('/pulls/42')) return result({ number: 42, state: 'open', draft: false, head: { sha: head } });
+    if (url.includes('/timeline?')) return result([]);
+    if (url.includes('/commits/' + head + '/status')) return result({ statuses: [] });
+    assert.fail(url);
+  };
+  vm.runInContext("view='reviews'; liveSnapshot=snapshotInput; model={nodes:[]}; drawReviewPlans=()=>{}", c);
+  await vm.runInContext('refreshReviewActivity()', c);
+  assert.equal(calls.length, 4);
+  assert.equal(vm.runInContext("reviewUpdates.get('pr:42').ready", c), true);
+  const checked = vm.runInContext('reviewScanAt', c);
+  c.fetch = () => result({}, 429);
+  await vm.runInContext('reviewAttemptAt=0; refreshReviewActivity()', c);
+  assert.equal(vm.runInContext('reviewScanAt', c), checked);
+  assert.match(vm.runInContext('reviewScanMessage', c), /429/);
+});

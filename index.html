@@ -8,9 +8,9 @@
   <meta name="description" content="Track gVisor and BuildBuddy reviews, checks and dependencies, with branchless investigations and their findings.">
   <title>gVisor + BuildBuddy · Dependencies</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261128-review-sequence">
+  <link rel="stylesheet" href="style.css?v=20261202-review-activity">
   <script src="draft.js?v=20261112-draft" defer></script>
-  <script src="app.js?v=20261128-review-sequence" defer></script>
+  <script src="app.js?v=20261202-review-activity" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to work</a>
@@ -80,6 +80,7 @@
           <label>Hide PRs already approved by <select id="review-approval-filter"><option value="">No exclusion</option></select></label>
           <p class="detail-meta">Approval filtering is independent of reviewer suggestions. Explicit re-review requests remain visible.</p>
           <p id="review-plan-count"></p>
+          <p id="review-live-status" class="detail-meta" role="status"></p>
           <div id="review-copy-control"><label id="review-requested-control" hidden><input id="review-include-requested" type="checkbox"> Include already-requested reviews for follow-up</label><label for="review-copy">PR links to copy</label><p id="review-copy-note"></p><textarea id="review-copy" readonly spellcheck="false" rows="6"></textarea></div>
           <table><thead><tr><th scope="col">PR</th><th scope="col">Value and patch footprint</th><th scope="col">Remaining review work</th><th scope="col">Suggested reviewers</th></tr></thead><tbody id="review-plan-body"></tbody></table>
         </section>
