@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-01T19:40:52.363513+00:00",
+    "updatedAt": "2026-12-02T14:04:51.086439+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58138,12 +58138,12 @@
       "number": 16743,
       "group": "runtime",
       "ref": "review/vfio-device-gofer",
-      "head": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
+      "head": "f375b014d909e428df678f383621a659d756d1bf",
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
       "status": "open",
-      "summary": "99558da88 is public. f375b014d is ready for amendment and reply approval. Clarify what the DeviceGofer flag selects. Only comments changed. The diff was verified; tests were not rerun.",
-      "updatedAt": "2026-12-01T19:40:52.363513+00:00",
+      "summary": "Published f375b014d clarifying the DeviceGofer flag comment, replied to relkochta, and requested his review again.",
+      "updatedAt": "2026-12-02T14:04:51.086439+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -58197,6 +58197,20 @@
           "at": "2026-12-01T12:39:01.993429+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16743#issuecomment-7311338130",
           "note": "Approved deferred-cleanup amendment delivered as single original commit; DCO-only from e556, same tree/parent."
+        },
+        {
+          "kind": "amendment",
+          "title": "Amend #16743 and reply to review feedback",
+          "summary": "Clarify what the DeviceGofer flag selects.",
+          "body": "Clarify what the DeviceGofer flag selects. Only comments changed. The diff was verified; tests were not rerun.",
+          "head": "f375b014d909e428df678f383621a659d756d1bf",
+          "baseHead": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
+          "url": "https://github.com/tamird/gvisor/commit/f375b014d909e428df678f383621a659d756d1bf",
+          "status": "delivered",
+          "requestedAt": "2026-12-01T19:40:52.363513+00:00",
+          "outcome": "delivered",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16743#discussion_r4770742219",
+          "at": "2026-12-02T14:04:51.086439+00:00"
         }
       ],
       "evidence": [
@@ -58215,10 +58229,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
-        "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "disposition": "99558da88 is public. f375b014d is ready for amendment and reply approval. Clarify what the DeviceGofer flag selects. Only comments changed. The diff was verified; tests were not rerun.",
-        "nextAction": "Await Tamir’s decision on the amendment and reply.",
+        "sourceHead": "f375b014d909e428df678f383621a659d756d1bf",
+        "observedAt": "2026-12-02T14:04:51.086439+00:00",
+        "disposition": "Published f375b014d clarifying the DeviceGofer flag comment, replied to relkochta, and requested his review again.",
+        "nextAction": "Follow review and CI on f375b014d.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -58249,9 +58263,10 @@
           "https://github.com/gvisor/gvisor/pull/16743#pullrequestreview-6122113107",
           "https://github.com/gvisor/gvisor/pull/16743#issuecomment-7294604187",
           "https://github.com/gvisor/gvisor/pull/16743#discussion_r4746736764",
-          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4759356937"
+          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4759356937",
+          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4770742219"
         ],
-        "recheckCondition": "Tamir responds or the reviewed head changes.",
+        "recheckCondition": "A reviewer responds or exact-head CI changes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "qualificationHistory": [
@@ -58658,7 +58673,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-01T19:40:52.363513+00:00",
+        "curatedAt": "2026-12-02T14:04:51.086439+00:00",
         "technicalOwner": "root",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -58786,7 +58801,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "The direct posix_error dependency is public in 99558da887.",
+        "stage": "Amendment and review reply delivered.",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -59093,19 +59108,7 @@
           "requestedAt": "2026-11-17T16:17:28.405755+00:00"
         }
       },
-      "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "A changed CI result or reviewer response.",
-      "contributorReview": {
-        "kind": "amendment",
-        "title": "Amend #16743 and reply to review feedback",
-        "summary": "Clarify what the DeviceGofer flag selects.",
-        "body": "Clarify what the DeviceGofer flag selects. Only comments changed. The diff was verified; tests were not rerun.",
-        "head": "f375b014d909e428df678f383621a659d756d1bf",
-        "baseHead": "99558da887ad90cdb26a04486933ef5a0ea6d8af",
-        "url": "https://github.com/tamird/gvisor/commit/f375b014d909e428df678f383621a659d756d1bf",
-        "status": "pending",
-        "requestedAt": "2026-12-01T19:40:52.363513+00:00"
-      }
+      "recheckCondition": "A reviewer responds or exact-head CI changes."
     },
     {
       "id": "branch:vfio-eventfd-irq-syscall",
@@ -82252,12 +82255,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "proposal/fd-table-writer-contracts",
-      "head": "0449e8a37bba3dfdc846b847371c2e93ffa9577e",
+      "head": "4b50eb8580f3266dad53583681acb2955f83854f",
       "url": "https://github.com/google/gvisor/pull/17059",
       "title": "Check the FDTable writer locking contract",
       "status": "open",
-      "updatedAt": "2026-12-01T19:40:52.363513+00:00",
-      "summary": "0449e8a37 is public. 4b50eb858 is ready for amendment and reply approval. Clarify the restore helper and descriptor slice writer contract. Only comments changed. The diff was verified; tests were not rerun.",
+      "updatedAt": "2026-12-02T14:04:51.086439+00:00",
+      "summary": "Published 4b50eb858 clarifying the FDTable restore and writer-lock comments, replied to relkochta, and requested his review again.",
       "evidence": [
         {
           "label": "Three final analyzer owners and six deliberate missing-lock diagnostics on both architectures",
@@ -82290,15 +82293,29 @@
           "head": "b5c5589bad4519a4bd03ae2939379ebf0d09d2b1",
           "outcome": "approved",
           "at": "2026-11-02T16:25:23.256481+00:00"
+        },
+        {
+          "kind": "amendment",
+          "title": "Amend #17059 and reply to review feedback",
+          "summary": "Clarify the restore helper and descriptor slice writer contract.",
+          "body": "Clarify the restore helper and descriptor slice writer contract. Only comments changed. The diff was verified; tests were not rerun.",
+          "head": "4b50eb8580f3266dad53583681acb2955f83854f",
+          "baseHead": "0449e8a37bba3dfdc846b847371c2e93ffa9577e",
+          "url": "https://github.com/tamird/gvisor/commit/4b50eb8580f3266dad53583681acb2955f83854f",
+          "status": "delivered",
+          "requestedAt": "2026-12-01T19:40:52.363513+00:00",
+          "outcome": "delivered",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17059#discussion_r4770742701",
+          "at": "2026-12-02T14:04:51.086439+00:00"
         }
       ],
       "followup": {
-        "sourceHead": "0449e8a37bba3dfdc846b847371c2e93ffa9577e",
+        "sourceHead": "4b50eb8580f3266dad53583681acb2955f83854f",
         "owner": "root",
-        "nextAction": "Await Tamir’s decision on the amendment and reply.",
+        "nextAction": "Follow review and CI on 4b50eb858.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Tamir responds or the reviewed head changes.",
+        "observedAt": "2026-12-02T14:04:51.086439+00:00",
+        "recheckCondition": "A reviewer responds or exact-head CI changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17059",
           "https://github.com/tamird/gvisor/commit/a7429575661ff9d551e3627d6156c042513a4529",
@@ -82331,7 +82348,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1532#01a1ead8-7810-4301-b8b6-fb8ac3352439",
           "https://buildkite.com/gvisor/first-pass/builds/1532#01a1ead8-7811-45f5-a64a-6b323b1b6bf6",
           "https://buildkite.com/gvisor/first-pass/builds/1532#01a1ead8-7811-4dbf-8889-8caab26b32b8",
-          "https://buildkite.com/gvisor/first-pass/builds/1532#01a1ead8-7812-4a75-8b3b-8ca8a0316a95"
+          "https://buildkite.com/gvisor/first-pass/builds/1532#01a1ead8-7812-4a75-8b3b-8ca8a0316a95",
+          "https://github.com/gvisor/gvisor/pull/17059#discussion_r4770742701"
         ],
         "attentionDispositions": [
           {
@@ -82383,8 +82401,8 @@
             }
           }
         ],
-        "disposition": "0449e8a37 is public. 4b50eb858 is ready for amendment and reply approval. Clarify the restore helper and descriptor slice writer contract. Only comments changed. The diff was verified; tests were not rerun.",
-        "curatedAt": "2026-12-01T19:40:52.363513+00:00"
+        "disposition": "Published 4b50eb858 clarifying the FDTable restore and writer-lock comments, replied to relkochta, and requested his review again.",
+        "curatedAt": "2026-12-02T14:04:51.086439+00:00"
       },
       "dcoAmendment": {
         "oldHead": "a7429575661ff9d551e3627d6156c042513a4529",
@@ -82408,17 +82426,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "title": "Amend #17059 and reply to review feedback",
-        "summary": "Clarify the restore helper and descriptor slice writer contract.",
-        "body": "Clarify the restore helper and descriptor slice writer contract. Only comments changed. The diff was verified; tests were not rerun.",
-        "head": "4b50eb8580f3266dad53583681acb2955f83854f",
-        "baseHead": "0449e8a37bba3dfdc846b847371c2e93ffa9577e",
-        "url": "https://github.com/tamird/gvisor/commit/4b50eb8580f3266dad53583681acb2955f83854f",
-        "status": "pending",
-        "requestedAt": "2026-12-01T19:40:52.363513+00:00"
-      }
+      "recheckCondition": "A reviewer responds or exact-head CI changes."
     },
     {
       "id": "branch:fd-stale-lock-preconditions",
@@ -162614,5 +162622,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T19:40:52.363513+00:00"
+  "updatedAt": "2026-12-02T14:04:51.086439+00:00"
 }
