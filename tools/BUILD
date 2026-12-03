@@ -72,6 +72,8 @@ bzl_library(
     deps = [":defs_bzl"],
 )
 
+exports_files(["rules_go_proto_exec.patch"])
+
 exports_files([
     "benchmark-umbrella-exports.patch",
     "build_cover.sh",
