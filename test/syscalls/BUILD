@@ -615,11 +615,21 @@ syscall_test(
 )
 
 syscall_test(
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:poll_test",
 )
 
 syscall_test(
     size = "medium",
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:ppoll_test",
 )
 
@@ -695,6 +705,11 @@ syscall_test(
 
 syscall_test(
     size = "medium",
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:pselect_test",
 )
 
@@ -804,6 +819,11 @@ syscall_test(
 )
 
 syscall_test(
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:select_test",
 )
 
