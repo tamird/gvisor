@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T22:42:11.866646+00:00",
+    "updatedAt": "2026-12-03T22:50:12.396659+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -78327,13 +78327,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/robust-list-lock-contract",
-      "head": "7cc517cf12c1e38e8e09a3a2149c51b538af8d9e",
+      "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
       "title": "Check the robust-futex list pointer's lock",
       "url": "https://github.com/google/gvisor/pull/16928",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:05:02.369627+00:00",
-      "summary": "get_robust_list can read another task's robust-futex list pointer while that task sets or clears it. The three accessors already hold Task.mu; annotate the pointer so checklocks enforces the existing contract. The approved source is now public as #16928. The normal analyzer passed for AMD64 and ARM64; the deliberate unlocked control rejected all four accesses on each architecture. The original positive timeout is retained separately, and the only difference from the qualified source is the adjacent comment typo correction.",
+      "updatedAt": "2026-12-03T22:50:12.396659+00:00",
+      "summary": "Equivalent bootstrap-recovery rebase 02c5773ca6 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
       "evidence": [
         {
           "label": "Fresh positive analyzer, retained timeout and eight required unlocked-access observations",
@@ -78350,14 +78350,18 @@
         {
           "label": "Approved exact source published as #16928",
           "url": "https://github.com/google/gvisor/pull/16928"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16928#issuecomment-7394729309"
         }
       ],
       "followup": {
-        "owner": "root",
-        "sourceHead": "7cc517cf12c1e38e8e09a3a2149c51b538af8d9e",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Approved exact source published; public checks and review remain",
-        "nextAction": "Follow #16928 checks and maintainer feedback without requesting another contributor decision for this unchanged source. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 7cc517cf12c1e38e8e09a3a2149c51b538af8d9e; observed 2026-11-17T19:29:29.454062+00:00): build 1611 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "02c5773ca63343a29933470d499b394dbc48bfdd",
+        "observedAt": "2026-12-03T22:49:30.634810+00:00",
+        "disposition": "Equivalent bootstrap-recovery rebase 02c5773ca6 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat unchanged qualification or duplicate pending review requests.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/41723394622/artifacts/13272764172",
           "https://github.com/google/gvisor/pull/16928",
@@ -78369,7 +78373,7 @@
         ],
         "providerHead": "7cc517cf12c1e38e8e09a3a2149c51b538af8d9e",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Exact-head CI result, substantive reviewer feedback or source/import lifecycle change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -78392,7 +78396,39 @@
               ]
             }
           }
-        ]
+        ],
+        "technicalOwner": "approved_rebase_queue",
+        "curatedAt": "2026-12-03T22:50:12.396659+00:00",
+        "stage": "Equivalent bootstrap-recovery rebase and factual notice delivered; CI/review follow-up.",
+        "currentRebase": {
+          "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
+          "oldHead": "7cc517cf12c1e38e8e09a3a2149c51b538af8d9e",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "38fd5b03fd6f9ad0be2952169f385e805f20fbae",
+          "rangeDiff": "1:  7cc517cf12 = 1:  02c5773ca6 Check the robust-futex list pointer's lock",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/16928#issuecomment-7394729309",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Native decision remains approved; existing historical approvals are not a new exact-head review.",
+          "pendingReviewers": [
+            "nybidari"
+          ],
+          "autoMerge": "Existing maintainer setting preserved; no enable/disable/merge action performed.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3837"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56391"
+            }
+          ],
+          "qualificationReuse": "Existing source/owning qualification remains scoped; automatic identical logical patch replay, no new runtime behavior or full-current-base clearance"
+        }
       },
       "settledReviews": [
         {
@@ -82535,12 +82571,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "proposal/fd-table-writer-contracts",
-      "head": "4b50eb8580f3266dad53583681acb2955f83854f",
+      "head": "06947c5be543e04e63fdf9dd707f821b990f7f79",
       "url": "https://github.com/google/gvisor/pull/17059",
       "title": "Check the FDTable writer locking contract",
       "status": "open",
-      "updatedAt": "2026-12-02T14:04:51.086439+00:00",
-      "summary": "Published 4b50eb858 clarifying the FDTable restore and writer-lock comments, replied to relkochta, and requested his review again.",
+      "updatedAt": "2026-12-03T22:50:12.396659+00:00",
+      "summary": "Equivalent bootstrap-recovery rebase 06947c5be5 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
       "evidence": [
         {
           "label": "Three final analyzer owners and six deliberate missing-lock diagnostics on both architectures",
@@ -82565,6 +82601,10 @@
         {
           "label": "Published fdBitmap comment spacing",
           "url": "https://github.com/tamird/gvisor/commit/a74295756"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17059#issuecomment-7394729982"
         }
       ],
       "settledReviews": [
@@ -82590,12 +82630,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "4b50eb8580f3266dad53583681acb2955f83854f",
-        "owner": "root",
-        "nextAction": "Follow review and CI on 4b50eb858.",
+        "sourceHead": "06947c5be543e04e63fdf9dd707f821b990f7f79",
+        "owner": "approved_rebase_queue",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat unchanged qualification or duplicate pending review requests.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-02T14:04:51.086439+00:00",
-        "recheckCondition": "A reviewer responds or exact-head CI changes.",
+        "observedAt": "2026-12-03T22:49:31.968785+00:00",
+        "recheckCondition": "Exact-head CI result, substantive reviewer feedback or source/import lifecycle change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17059",
           "https://github.com/tamird/gvisor/commit/a7429575661ff9d551e3627d6156c042513a4529",
@@ -82681,8 +82721,40 @@
             }
           }
         ],
-        "disposition": "Published 4b50eb858 clarifying the FDTable restore and writer-lock comments, replied to relkochta, and requested his review again.",
-        "curatedAt": "2026-12-02T14:04:51.086439+00:00"
+        "disposition": "Equivalent bootstrap-recovery rebase 06947c5be5 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
+        "curatedAt": "2026-12-03T22:50:12.396659+00:00",
+        "technicalOwner": "approved_rebase_queue",
+        "stage": "Equivalent bootstrap-recovery rebase and factual notice delivered; CI/review follow-up.",
+        "currentRebase": {
+          "head": "06947c5be543e04e63fdf9dd707f821b990f7f79",
+          "oldHead": "4b50eb8580f3266dad53583681acb2955f83854f",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "af274bff351a85afcf255b1840530e1164f4bd02",
+          "rangeDiff": "1:  4b50eb8580 = 1:  06947c5be5 Check the FDTable writer locking contract",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17059#issuecomment-7394729982",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Native decision remains approved; existing historical approvals are not a new exact-head review.",
+          "pendingReviewers": [
+            "manninglucas",
+            "ayushr2"
+          ],
+          "autoMerge": "Existing maintainer setting preserved; no enable/disable/merge action performed.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3836"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56393"
+            }
+          ],
+          "qualificationReuse": "Existing source/owning qualification remains scoped; automatic identical logical patch replay, no new runtime behavior or full-current-base clearance"
+        }
       },
       "dcoAmendment": {
         "oldHead": "a7429575661ff9d551e3627d6156c042513a4529",
@@ -90811,13 +90883,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/tcp-receiver-sack-history-lock",
-      "head": "3bf47015069ff0e331d4caaeb0a64b1716d946c8",
+      "head": "923c0f13ac6281d9dce7a62846fea7cc3d5cf727",
       "title": "Check the endpoint lock on receive-side SACK blocks",
       "url": "https://github.com/google/gvisor/pull/17193",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:55.832924+00:00",
-      "summary": "The receiver updates its selective acknowledgment (SACK) blocks under the endpoint mutex. The ACK sender borrows the blocks and the TCP probe copies them under that same mutex. Annotating Endpoint.sack makes checklocks enforce the field access.\n\nA native AMD64 Linux job ran the TCP analyzer for AMD64 and ARM64. Both passed on the proposed source. Removing the lock precondition from currentSACKBlocks produced zero findings on its parent and two unlocked field reads per architecture with the annotation.",
+      "updatedAt": "2026-12-03T22:50:12.396659+00:00",
+      "summary": "Equivalent bootstrap-recovery rebase 923c0f13ac is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
       "evidence": [
         {
           "label": "Pristine source and both controls, with original TCP analyzer findings for AMD64 and ARM64",
@@ -90830,6 +90902,10 @@
         {
           "label": "Published single-commit pull request",
           "url": "https://github.com/google/gvisor/pull/17193"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17193#issuecomment-7394730668"
         }
       ],
       "settledReviews": [
@@ -90848,11 +90924,11 @@
         }
       ],
       "followup": {
-        "owner": "root",
-        "sourceHead": "3bf47015069ff0e331d4caaeb0a64b1716d946c8",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "#17193 publishes the approved 6adb2b882 patch at f1367bc99 after rebasing onto master.",
-        "nextAction": "Follow #17193 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 3bf47015069ff0e331d4caaeb0a64b1716d946c8; observed 2026-11-17T19:29:29.454062+00:00): build 1547 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "923c0f13ac6281d9dce7a62846fea7cc3d5cf727",
+        "observedAt": "2026-12-03T22:49:33.444381+00:00",
+        "disposition": "Equivalent bootstrap-recovery rebase 923c0f13ac is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat unchanged qualification or duplicate pending review requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17193",
           "https://github.com/tamird/gvisor/commit/6adb2b882",
@@ -90892,7 +90968,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1547#01a1eadc-4d8e-4733-a5f9-aa08b458a9fe"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Exact-head CI result, substantive reviewer feedback or source/import lifecycle change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -90943,7 +91019,40 @@
               ]
             }
           }
-        ]
+        ],
+        "technicalOwner": "approved_rebase_queue",
+        "curatedAt": "2026-12-03T22:50:12.396659+00:00",
+        "stage": "Equivalent bootstrap-recovery rebase and factual notice delivered; CI/review follow-up.",
+        "currentRebase": {
+          "head": "923c0f13ac6281d9dce7a62846fea7cc3d5cf727",
+          "oldHead": "3bf47015069ff0e331d4caaeb0a64b1716d946c8",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "7858461a1f835742d554c419a4131952c5c7aa12",
+          "rangeDiff": "1:  3bf4701506 = 1:  923c0f13ac tcp: check the endpoint lock on receive-side SACK blocks",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17193#issuecomment-7394730668",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Native decision remains approved; existing historical approvals are not a new exact-head review.",
+          "pendingReviewers": [
+            "nybidari",
+            "zkoopmans"
+          ],
+          "autoMerge": "Existing maintainer setting preserved; no enable/disable/merge action performed.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3838"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56392"
+            }
+          ],
+          "qualificationReuse": "Existing source/owning qualification remains scoped; automatic identical logical patch replay, no new runtime behavior or full-current-base clearance"
+        }
       },
       "number": 17193,
       "dcoAmendment": {
@@ -163695,5 +163804,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T22:42:11.866646+00:00"
+  "updatedAt": "2026-12-03T22:50:12.396659+00:00"
 }
