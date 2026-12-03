@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T19:16:32.198787+00:00",
+    "updatedAt": "2026-12-03T19:24:31.750145+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -26827,7 +26827,7 @@
       "group": "release",
       "status": "Validating the Node consumer and reviewing the revised npm checker",
       "updatedAt": "2026-12-03T19:16:32.198787+00:00",
-      "summary": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive.",
+      "summary": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive. Verify passed all 779 dependencies with both classifier prerequisites integrated.",
       "evidence": [
         {
           "label": "Owning checks and lint PASS",
@@ -26836,10 +26836,10 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "disposition": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive.",
+        "disposition": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive. Verify passed all 779 dependencies with both classifier prerequisites integrated.",
         "sourceHead": "33d097747a749b580ea5f11f7a0f206b85bd2523",
         "observedAt": "2026-11-24T00:28:40.976210+00:00",
-        "nextAction": "Inspect the integrated Verify result for all 552 npm records and eight policy exceptions, then complete independent source review. Deliver the checker with its Node consumer after the classifier prerequisite.",
+        "nextAction": "Complete source lint on 33d097747a and keep delivery paired with its approved Node consumer. The two classifier prerequisites remain outstanding.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8facdc0012a7714662f8c40a9cc5db1030ee2864",
           "https://github.com/gvisor/gvisor/commit/0cf6f98cb89bf2d9fbc6886bc11085a895b4eb23",
@@ -26857,7 +26857,10 @@
           "https://github.com/tamird/gvisor/actions/runs/47181137837",
           "https://github.com/tamird/gvisor/actions/runs/47181143427",
           "https://github.com/tamird/gvisor/actions/runs/47182626529",
-          "https://github.com/tamird/gvisor/actions/runs/47182622241"
+          "https://github.com/tamird/gvisor/actions/runs/47182622241",
+          "https://github.com/tamird/gvisor/actions/runs/47183767446",
+          "https://github.com/tamird/gvisor/actions/runs/47183768429",
+          "https://github.com/tamird/gvisor/actions/runs/47184461262"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -26871,8 +26874,8 @@
           "owner": "root"
         },
         "technicalOwner": "approved_delivery_batch",
-        "recheckCondition": "Integrated Verify completes or a source reviewer reports a finding.",
-        "curatedAt": "2026-12-03T19:16:32.198787+00:00",
+        "recheckCondition": "Source lint completes or a classifier prerequisite lands.",
+        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
         "qualification": {
           "source": "33d097747a749b580ea5f11f7a0f206b85bd2523",
           "test": "https://github.com/tamird/gvisor/actions/runs/47182626529",
@@ -26882,7 +26885,9 @@
             "result": "Passed on cd2a571a0c; revised source changes Go code and tests only.",
             "url": "https://github.com/tamird/gvisor/actions/runs/47181143427"
           },
-          "nodeVerify": "https://github.com/tamird/gvisor/actions/runs/47182622241"
+          "nodeVerify": "https://github.com/tamird/gvisor/actions/runs/47183767446",
+          "integratedTests": "https://github.com/tamird/gvisor/actions/runs/47183768429",
+          "format": "https://github.com/tamird/gvisor/actions/runs/47184461262"
         }
       },
       "refinement": {
@@ -102115,7 +102120,7 @@
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
       "updatedAt": "2026-12-03T18:56:24.451081+00:00",
-      "summary": "Code review only. The current-master fix passed functional qualification. Publication is held because all ten same-source benchmark cases exceeded the stability threshold.",
+      "summary": "Tamir approved dd9655f7a and DCO. Native/systrap syscall tests, the syscall unit suite and NoGo are running. Ten same-source poll workload medians varied by 2.30% to 43.37%; the current measurement cannot support a candidate comparison.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -102183,15 +102188,40 @@
           "outcome": "posted",
           "at": "2026-12-03T16:16:30.610514+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/17295#issuecomment-7384529514"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Review poll waiter ownership",
+          "summary": "Code review only. The current-master fix passed functional qualification. Publication is held because all ten same-source benchmark cases exceeded the stability threshold.",
+          "body": "poll now releases the acquired file reference on failure and transfers it only after a successful waiter registration. A zero-timeout poll reads readiness and releases the reference without touching a waiter slot.\n\nThe native and systrap poll, ppoll, select and pselect suites passed, including all eight zero-timeout cases. The Linux syscall unit suite and NoGo passed.\n\nOn two runs of the same source, median times differed by 2.30% to 43.37% across the ten poll workloads. The stability limit was 0.5%. The 64-descriptor all-events case changed from 10.92 µs ±7% to 15.65 µs ±5% (+43.37%, p=0.000, n=16). A candidate comparison needs a more stable worker or measurement setup.",
+          "baseHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
+          "head": "0ab3b292a91964eab2bd9b4377781d14c789f55b",
+          "url": "https://github.com/tamird/gvisor/commit/0ab3b292a91964eab2bd9b4377781d14c789f55b",
+          "requestedAt": "2026-12-03T18:56:24.451081+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-03T19:24:31.750145+00:00",
+          "note": "The deferred cleanup now uses pkg/cleanup on the revised source."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "outcome": "approved",
+          "at": "2026-12-03T19:24:31.750145+00:00",
+          "head": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66",
+          "baseHead": "0ab3b292a91964eab2bd9b4377781d14c789f55b",
+          "url": "https://github.com/tamird/gvisor/commit/dd9655f7aeb2e91b81d91eb08df6ba5861adaf66",
+          "title": "Use pkg/cleanup for acquired poll file references",
+          "summary": "Tamir approved this exact revision and DCO. Publication remains held on the existing performance qualification."
         }
       ],
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
-        "owner": "root",
-        "nextAction": "Tamir can review the source. The benchmark owner retains the performance hold until a more stable measurement is available.",
+        "owner": "fd_review",
+        "nextAction": "Complete tests and independent review on dd9655f7a. Publication awaits a stable same-source baseline.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T18:56:24.451081+00:00",
-        "recheckCondition": "Tamir reviews the revised source or the source changes.",
+        "recheckCondition": "Functional qualification completes or a materially different performance setup is available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102207,7 +102237,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47175157376",
           "https://github.com/tamird/gvisor/actions/runs/47175162345",
           "https://github.com/tamird/gvisor/actions/runs/47177283576/artifacts/15761782162",
-          "https://github.com/tamird/gvisor/actions/runs/47178394682/artifacts/15762610956"
+          "https://github.com/tamird/gvisor/actions/runs/47178394682/artifacts/15762610956",
+          "https://github.com/tamird/gvisor/actions/runs/47184317499",
+          "https://github.com/tamird/gvisor/actions/runs/47184322391"
         ],
         "attentionDispositions": [
           {
@@ -102232,9 +102264,9 @@
             }
           }
         ],
-        "disposition": "Code review only. The current-master fix passed functional qualification. Publication is held because all ten same-source benchmark cases exceeded the stability threshold.",
-        "curatedAt": "2026-12-03T18:56:24.451081+00:00",
-        "candidateHead": "0ab3b292a91964eab2bd9b4377781d14c789f55b"
+        "disposition": "Tamir approved dd9655f7a and DCO. Native/systrap syscall tests, the syscall unit suite and NoGo are running. Ten same-source poll workload medians varied by 2.30% to 43.37%; the current measurement cannot support a candidate comparison.",
+        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
+        "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66"
       },
       "dcoAmendment": {
         "oldHead": "70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102259,23 +102291,12 @@
         "priorOwner": null
       },
       "recheckCondition": "Recheck on qualification and review results.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Review poll waiter ownership",
-        "summary": "Code review only. The current-master fix passed functional qualification. Publication is held because all ten same-source benchmark cases exceeded the stability threshold.",
-        "body": "poll now releases the acquired file reference on failure and transfers it only after a successful waiter registration. A zero-timeout poll reads readiness and releases the reference without touching a waiter slot.\n\nThe native and systrap poll, ppoll, select and pselect suites passed, including all eight zero-timeout cases. The Linux syscall unit suite and NoGo passed.\n\nOn two runs of the same source, median times differed by 2.30% to 43.37% across the ten poll workloads. The stability limit was 0.5%. The 64-descriptor all-events case changed from 10.92 µs ±7% to 15.65 µs ±5% (+43.37%, p=0.000, n=16). A candidate comparison needs a more stable worker or measurement setup.",
-        "baseHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
-        "head": "0ab3b292a91964eab2bd9b4377781d14c789f55b",
-        "url": "https://github.com/tamird/gvisor/commit/0ab3b292a91964eab2bd9b4377781d14c789f55b",
-        "requestedAt": "2026-12-03T18:56:24.451081+00:00"
-      },
       "refinement": {
         "before": {
           "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4"
         },
         "after": {
-          "head": "0ab3b292a91964eab2bd9b4377781d14c789f55b"
+          "head": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66"
         }
       }
     },
@@ -120319,14 +120340,14 @@
       "id": "branch:hostnet-test-rootfs-fd",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/shared-loader-test-args-20261203",
-      "head": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
+      "ref": "fix/shared-loader-test-args",
+      "head": "96752498764a0413d09d0c526560ba3a5c5860d0",
       "title": "Share loader argument defaults across boot tests",
-      "url": "https://github.com/tamird/gvisor/commit/0ba4d3e69833eae9e9bb119afc9bf694057602c9",
+      "url": "https://github.com/gvisor/gvisor/pull/18172",
       "group": "tests",
-      "status": "Awaiting contributor review",
-      "summary": "Both boot test constructors now use the same defaults for optional descriptors. The full boot suite passed on AMD64 and ARM64, including the host-network capability check and both host-filesystem access modes.",
-      "updatedAt": "2026-12-03T18:56:24.451081+00:00",
+      "status": "Published as #18172",
+      "summary": "Shared loader argument defaults are published in #18172.",
+      "updatedAt": "2026-12-03T19:24:31.750145+00:00",
       "evidence": [
         {
           "label": "AMD64 boot suite",
@@ -120343,11 +120364,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
-        "observedAt": "2026-12-03T18:56:24.451081+00:00",
-        "curatedAt": "2026-12-03T18:56:24.451081+00:00",
-        "disposition": "Both boot test constructors now use the same defaults for optional descriptors. The full boot suite passed on AMD64 and ARM64, including the host-network capability check and both host-filesystem access modes.",
-        "nextAction": "Tamir reviews the revised fixture for a standalone PR.",
+        "sourceHead": "96752498764a0413d09d0c526560ba3a5c5860d0",
+        "observedAt": "2026-12-03T19:24:31.750145+00:00",
+        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
+        "disposition": "Shared loader argument defaults are published in #18172.",
+        "nextAction": "Follow #18172 for review and CI.",
         "recheckCondition": "Tamir reviews the revised source or the source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/47144382202",
@@ -120355,8 +120376,7 @@
           "https://github.com/gvisor/gvisor/commit/a730d6cf72",
           "https://github.com/tamird/gvisor/actions/runs/47177987412",
           "https://github.com/tamird/gvisor/actions/runs/47177983511"
-        ],
-        "candidateHead": "0ba4d3e69833eae9e9bb119afc9bf694057602c9"
+        ]
       },
       "settledReviews": [
         {
@@ -120371,19 +120391,23 @@
           "requestedAt": "2026-12-03T16:18:19.632624+00:00",
           "at": "2026-12-03T18:48:02.009Z",
           "outcome": "approved with requested shared loader arguments"
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "title": "Open a PR sharing loader argument defaults across boot tests",
+          "summary": "Both boot test constructors now use the same defaults for optional descriptors. The full boot suite passed on AMD64 and ARM64, including the host-network capability check and both host-filesystem access modes.",
+          "body": "The host-network capability test omitted the optional rootfs tar descriptor. Its zero value transferred stdin to the loader, whose finalizer could close it before subsequent tests. Use one argument constructor that gives both loader fixtures the absent-descriptor defaults.",
+          "baseHead": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+          "head": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
+          "url": "https://github.com/tamird/gvisor/commit/0ba4d3e69833eae9e9bb119afc9bf694057602c9",
+          "requestedAt": "2026-12-03T18:56:24.451081+00:00",
+          "outcome": "approved",
+          "at": "2026-12-03T19:24:31.750145+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18172",
+          "note": "Published with the requested wrapped commit message, introducing commit a730d6cf7 and DCO. The tested tree is unchanged."
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "title": "Open a PR sharing loader argument defaults across boot tests",
-        "summary": "Both boot test constructors now use the same defaults for optional descriptors. The full boot suite passed on AMD64 and ARM64, including the host-network capability check and both host-filesystem access modes.",
-        "body": "The host-network capability test omitted the optional rootfs tar descriptor. Its zero value transferred stdin to the loader, whose finalizer could close it before subsequent tests. Use one argument constructor that gives both loader fixtures the absent-descriptor defaults.",
-        "baseHead": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
-        "head": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
-        "url": "https://github.com/tamird/gvisor/commit/0ba4d3e69833eae9e9bb119afc9bf694057602c9",
-        "requestedAt": "2026-12-03T18:56:24.451081+00:00"
-      },
       "refinement": {
         "before": {
           "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a"
@@ -120391,6 +120415,42 @@
         "after": {
           "head": "0ba4d3e69833eae9e9bb119afc9bf694057602c9"
         }
+      }
+    },
+    {
+      "id": "pr:18172",
+      "repo": "google/gvisor",
+      "type": "pr",
+      "number": 18172,
+      "title": "Share loader argument defaults across boot tests",
+      "head": "96752498764a0413d09d0c526560ba3a5c5860d0",
+      "ref": "fix/shared-loader-test-args",
+      "url": "https://github.com/google/gvisor/pull/18172",
+      "status": "open",
+      "group": "tests",
+      "updatedAt": "2026-12-03T19:24:31.750145+00:00",
+      "summary": "Opened with shared descriptor defaults for both boot fixtures. DCO passed and GitHub reports the head mergeable.",
+      "evidence": [
+        {
+          "label": "AMD64 boot suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47177987412"
+        },
+        {
+          "label": "ARM64 boot suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47177983511"
+        },
+        {
+          "label": "Commit introducing the rootfs tar descriptor",
+          "url": "https://github.com/gvisor/gvisor/commit/a730d6cf72"
+        }
+      ],
+      "followup": {
+        "owner": "fd_review",
+        "sourceHead": "96752498764a0413d09d0c526560ba3a5c5860d0",
+        "observedAt": "2026-12-03T19:24:31.750145+00:00",
+        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
+        "nextAction": "Follow current-head CI and review feedback.",
+        "recheckCondition": "A check completes, a reviewer responds or the PR head changes."
       }
     }
   ],
