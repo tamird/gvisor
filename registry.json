@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+    "updatedAt": "2026-12-03T21:01:55.105391+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3216,13 +3216,13 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
-      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested.",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. The DCO check passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested.",
+        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. The DCO check passed.",
         "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
@@ -3238,8 +3238,12 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "An exact-head check completes or either reviewer responds.",
-        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
-        "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4"
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4",
+        "currentPublishedChecks": {
+          "head": "3a3b58292ea539521982d081322112a431df334e",
+          "DCO": "SUCCESS"
+        }
       },
       "head": "3a3b58292ea539521982d081322112a431df334e",
       "evidence": [
@@ -7360,12 +7364,12 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested.",
+      "summary": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested. First Pass 3816 passed.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-03T20:14:10.228299+00:00",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
       "followup": {
-        "disposition": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested.",
+        "disposition": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested. First Pass 3816 passed.",
         "owner": "root",
         "nextAction": "Follow public CI and the three requested reviews. Refresh the stack when a prerequisite changes or lands.",
         "evidence": [
@@ -7404,7 +7408,7 @@
         "mergeable": true,
         "observedAt": "2026-12-01T19:07:12.049399+00:00",
         "recheckCondition": "A check, review or prerequisite head changes.",
-        "curatedAt": "2026-12-03T20:14:10.228299+00:00",
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
         "candidate": {
           "head": "bfb081f010c4af63728319e0487ef666f898dc71",
           "base": "351abb289b324e919afe067bd93565b0b5781171",
@@ -7712,12 +7716,10 @@
           "mechanism": "Register explicit prerequisite edges/rebase obligation in existing canonical tracker queue; no extra scheduler or watcher."
         },
         "latestNativeCI": {
-          "source": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
-          "FirstPass": 3424,
-          "url": "https://buildkite.com/gvisor/first-pass/builds/3424",
-          "classification": "Verified pre-agent exit80; author1535036 reached rolling30-day360000 compute-minute quota. No source failure/retry.",
-          "stack_error_detail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
-          "owner": "root current-head lifecycle; no duplicate observer."
+          "source": "bfb081f010c4af63728319e0487ef666f898dc71",
+          "FirstPass": 3816,
+          "state": "passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3816"
         }
       },
       "head": "bfb081f010c4af63728319e0487ef666f898dc71",
@@ -7753,6 +7755,10 @@
         {
           "label": "ARM64 integration",
           "url": "https://github.com/tamird/gvisor/actions/runs/47190756814"
+        },
+        {
+          "label": "Passing First Pass on bfb081f010",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3816"
         }
       ],
       "outreachReviewClock": {
@@ -12759,13 +12765,13 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
-      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested.",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. The DCO check passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested.",
+        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. The DCO check passed.",
         "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
@@ -12796,7 +12802,7 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "An exact-head check completes or a reviewer responds.",
-        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -12835,12 +12841,8 @@
           }
         },
         "currentPublishedChecks": {
-          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
-          "checkedAt": "2026-12-03T19:04:34.335921+00:00",
-          "state": "PENDING",
-          "DCO": "SUCCESS",
-          "firstPass": "PENDING",
-          "reviewDecision": "REVIEW_REQUIRED"
+          "head": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
+          "DCO": "SUCCESS"
         },
         "callerCompletion": {
           "state": "Reviewed seven-file caller completion plus zone-policy regression; original PR head unchanged. Egress48 named cases and both-architecture Nogo PASS; remaining scoped owner results recorded separately.",
@@ -119495,24 +119497,23 @@
       "url": "https://github.com/google/gvisor/pull/18048",
       "head": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
       "status": "open",
-      "summary": "New native approval from rexren-gif is recorded on exact be6c26bd80. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "summary": "Both required maintainers have approved be6c26bd8. Main build 56088 failed on a missing Node image.",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
       "followup": {
-        "owner": "root",
+        "owner": "stack_review",
         "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
         "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "disposition": "New native approval from rexren-gif is recorded on exact be6c26bd80. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow existing native review requests and actual quota admission through the current owner. Preserve passing source qualification; no code-test failure or unchanged rerun follows from this pre-agent refusal.",
-        "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
+        "disposition": "Both required maintainers have approved be6c26bd8. Main build 56088 failed on a missing Node image.",
+        "nextAction": "stack_review follows the missing Node image separately from source qualification.",
+        "recheckCondition": "The missing image becomes available, the failed main job is recovered, or the head changes.",
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
         "admission": {
-          "build": 3085,
           "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
-          "stage": "pipeline-upload before agent/tests",
-          "exitCode": 80,
-          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
-          "evidence": "https://buildkite.com/gvisor/first-pass/builds/3085"
+          "maintainerApprovals": 2,
+          "required": 2,
+          "main": 56088,
+          "mainResult": "failed"
         },
         "nativeReviewAudit": {
           "at": "2026-12-01T01:18:30.132586+00:00",
@@ -119557,8 +119558,13 @@
         {
           "label": "First Pass 3085",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3085"
+        },
+        {
+          "label": "Main build and missing Node image",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56088"
         }
-      ]
+      ],
+      "recheckCondition": "The missing image becomes available, the failed main job is recovered, or the head changes."
     },
     {
       "id": "pr:18049",
@@ -119570,24 +119576,38 @@
       "url": "https://github.com/google/gvisor/pull/18049",
       "head": "ecf50964e86f5c565bee988acdebc00f973a98df",
       "status": "open",
-      "summary": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
-      "updatedAt": "2026-11-28T16:23:54.393271+00:00",
+      "summary": "First Pass 3428 and main 56189 passed on ecf50964e. Shayon and Etienne approved; only Etienne counts toward the two-maintainer gate. Ayush and Lucas already have review requests.",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
         "approvedSource": "77c39a2438d0701304016f8a2845eb8614c838a3",
-        "disposition": "Approved 77c39a243 is published as #18049 at ecf50964e with the identical source tree. DCO passed; native review remains required. First Pass 3086 refused upload with exit 80 before tests: author 1535036 reached the rolling 30-day 360,000 compute-minute quota. Full cmd_test passed on AMD64 and ARM64 with graph/wire TestStatefile cases. Existing coretags/KVM skips remain; no extra process-inventory assertion.",
-        "nextAction": "Follow existing native review requests and actual quota admission through the current owner. Preserve passing source qualification; no code-test failure or unchanged rerun follows from this pre-agent refusal.",
-        "recheckCondition": "Substantive review, source/lifecycle or actual CI-admission evidence.",
-        "curatedAt": "2026-11-28T16:23:54.393271+00:00",
+        "disposition": "First Pass 3428 and main 56189 passed on ecf50964e. Shayon and Etienne approved; only Etienne counts toward the two-maintainer gate. Ayush and Lucas already have review requests.",
+        "nextAction": "Await a second maintainer approval from the existing requests.",
+        "recheckCondition": "A requested maintainer submits a review or the PR changes.",
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
         "admission": {
-          "build": 3086,
           "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
-          "stage": "pipeline-upload before agent/tests",
-          "exitCode": 80,
-          "stackErrorDetail": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes",
-          "evidence": "https://buildkite.com/gvisor/first-pass/builds/3086"
+          "firstPass": 3428,
+          "main": 56189,
+          "result": "passed",
+          "maintainerApprovals": 1,
+          "required": 2
+        },
+        "retrySample": {
+          "unitRetrySeconds": {
+            "3806": 756.1,
+            "3810": 618.9
+          },
+          "retryFinishAfterLastSiblingSeconds": {
+            "3806": 516.8,
+            "3810": 661.7
+          },
+          "totalUnitRetrySeconds": 1375,
+          "failure": "TestStatefile/wire checkpoint wait returned ECHILD",
+          "comparison": "Build 3808 had no unit retry; nvproxy_driver_parity_test was the longest executed target at 343.8 seconds.",
+          "scope": "Observed job runtime and critical-path extension; billed minutes unknown."
         }
       },
       "evidence": [
@@ -119598,8 +119618,29 @@
         {
           "label": "First Pass 3086",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3086"
+        },
+        {
+          "label": "Passing First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3428"
+        },
+        {
+          "label": "Passing main pipeline",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56189"
+        },
+        {
+          "label": "First Pass retry sample 3806",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3806"
+        },
+        {
+          "label": "First Pass retry sample 3808",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3808"
+        },
+        {
+          "label": "First Pass retry sample 3810",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3810"
         }
-      ]
+      ],
+      "recheckCondition": "A requested maintainer submits a review or the PR changes."
     },
     {
       "id": "pr:18050",
@@ -146566,9 +146607,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T20:02:48.402Z",
+      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
       "group": "analysis",
-      "summary": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
+      "summary": "The 36-commit x/tools series resolves the 84 findings shared by the initial amd64 and arm64 corpora. Thirty fixes are in the earlier enabling commits. The final layout commit reorders 49 eligible structs and preserves three allocator cache-line partitions and Landlock specialization in two configurations. Sanity tests are unchanged.",
       "findings": [
         {
           "text": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
@@ -146965,7 +147006,7 @@
           ]
         }
       ],
-      "nextStep": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
+      "nextStep": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
@@ -147442,6 +147483,18 @@
         {
           "label": "Abseil dirty FUSE full matched cohort",
           "url": "https://github.com/tamird/gvisor/actions/runs/45853685673"
+        },
+        {
+          "label": "Complete analyzer series on #17884",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39"
+        },
+        {
+          "label": "AMD64 final NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47202049886"
+        },
+        {
+          "label": "ARM64 final NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47202049997"
         }
       ],
       "reviewWatch": {
@@ -147464,13 +147517,13 @@
           }
         ]
       },
-      "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes.",
+      "recheckCondition": "Either final architecture corpus finishes or an independent gate changes.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
-        "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes."
+        "nextAction": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
+        "recheckCondition": "Either final architecture corpus finishes or an independent gate changes."
       },
-      "head": "6d5748788262b88d5044be7bb272f7856a69822a",
+      "head": "daffa78f27e99c07c7f77d955ce85dc476110e39",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -147700,14 +147753,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
-        "nextAction": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
-        "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes.",
-        "sourceHead": "6d5748788262b88d5044be7bb272f7856a69822a",
+        "disposition": "The 36-commit x/tools series resolves the 84 findings shared by the initial amd64 and arm64 corpora. Thirty fixes are in the earlier enabling commits. The final layout commit reorders 49 eligible structs and preserves three allocator cache-line partitions and Landlock specialization in two configurations. Sanity tests are unchanged.",
+        "nextAction": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
+        "recheckCondition": "Either final architecture corpus finishes or an independent gate changes.",
+        "sourceHead": "daffa78f27e99c07c7f77d955ce85dc476110e39",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-03T20:02:48.402Z",
+        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -148390,11 +148443,11 @@
           }
         },
         "currentSeries": {
-          "head": "6d5748788262b88d5044be7bb272f7856a69822a",
+          "head": "daffa78f27e99c07c7f77d955ce85dc476110e39",
           "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a",
-          "corpus": "AMD64 896 targets on initial transplant: 487 passed, 409 failed; 84 unique source findings. Revised source awaits qualification.",
+          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39",
+          "corpus": "Both initial reports had 84 distinct findings; full revised-source results pending.",
           "publicationReady": false
         },
         "terminalSourceLandings": {
@@ -148422,71 +148475,35 @@
           ],
           "rows": [
             [
-              "70cfb6609 → 6d5748788; 36 commits",
-              "All analyzers register first. Each later commit enables its analyzer and migrates callers."
+              "70cfb6609 → daffa78f2; 36 commits",
+              "The first commit registers the analyzers; later commits enable checks alongside their source migrations."
             ],
             [
-              "AMD64 corpus",
-              "896 targets; 84 distinct findings on the first transplant."
+              "Original corpora",
+              "Both architectures reported the same 84 distinct findings."
             ],
             [
-              "Current source",
-              "30 non-layout findings addressed; 54 layout findings pending."
+              "Revised series",
+              "30 non-layout findings addressed; 49 layouts reordered. The allocator and Landlock exceptions remain documented."
             ],
             [
-              "Independent gates",
-              "FUSE mmap and controlled performance qualification remain open."
+              "Qualification",
+              "Full amd64 and arm64 NoGo runs pending; controlled performance and FUSE mmap remain open."
             ]
           ],
-          "note": "The initial four NoGo wrappers failed a stale position expectation; corrected gates passed. Final native 0edf has the same tree as qualified 91102396b8; qualification does not clear the remaining performance or baseline behavioral gates.",
+          "note": "graph_validation owns both architecture results.",
           "evidence": [
             {
-              "label": "Current 36-commit analyzer series",
-              "url": "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78"
+              "label": "Complete analyzer series on #17884",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39"
             },
             {
-              "label": "Current native source 0edf29aac",
-              "url": "https://github.com/tamird/gvisor/commit/0edf29aac22811b7ef84d6da461c54edb5af8d78"
+              "label": "AMD64 final NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47202049886"
             },
             {
-              "label": "First endpoint AMD64: 47 functional cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666474583"
-            },
-            {
-              "label": "First endpoint ARM64: 47 functional cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666479508"
-            },
-            {
-              "label": "Corrected first AMD64: four NoGo cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45669418875"
-            },
-            {
-              "label": "Corrected first ARM64: four NoGo cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45669423282"
-            },
-            {
-              "label": "Final AMD64: eight targets, 52 cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666489287"
-            },
-            {
-              "label": "Final ARM64: eight targets, 52 cases",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666493305"
-            },
-            {
-              "label": "First endpoint source checks",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666901323"
-            },
-            {
-              "label": "Final endpoint source checks",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45666906105"
-            },
-            {
-              "label": "Reused unchanged-input AMD64 891-target corpus",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45456834454"
-            },
-            {
-              "label": "Reused unchanged-input ARM64 891-target corpus",
-              "url": "https://github.com/tamird/gvisor/actions/runs/45456849968"
+              "label": "ARM64 final NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47202049997"
             }
           ]
         },
