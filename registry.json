@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T16:22:52.632651+00:00",
+    "updatedAt": "2026-12-03T18:09:36.827613+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83649,19 +83649,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "rules-img-mariadb-upstream",
-      "head": "c6e997dc3e578eaf9bec750def34dacf6c3d3f60",
+      "head": "09181f0f2730d240253508a28289e7c1b7b03cde",
       "title": "Pin the existing MariaDB fixture image",
       "url": "https://github.com/google/gvisor/pull/17092",
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "The rebased MariaDB fixture is mergeable and retains its ready-to-pull label. Open export #17124 points to the earlier 9352e7ae4, as recorded in its source footer. The ten-archive comparison exercised both revised image PRs.",
+      "summary": "Published the same patch at 09181f0f2 and posted the rebase notice. Main 56230 had failed the obsolete fork-branch lookup. First Pass 3791 and main 56364 passed on the rebase. Auto-merge remained enabled after the rebase.",
       "followup": {
         "owner": "root",
-        "sourceHead": "c6e997dc3e578eaf9bec750def34dacf6c3d3f60",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "CI #17092 at c6e997dc3e578eaf9bec750def34dacf6c3d3f60: Retained failed head has been superseded. Live replacement head is pending qualification and no current failed context was observed in this audit.",
-        "nextAction": "Follow the existing replacement-head CI once; retain old failure provenance and do not retry or fix the superseded head. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source c6e997dc3e578eaf9bec750def34dacf6c3d3f60; observed 2026-11-17T19:29:29.454062+00:00): build 1533 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "sourceHead": "09181f0f2730d240253508a28289e7c1b7b03cde",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "disposition": "Published the same patch at 09181f0f2 and posted the rebase notice. Main 56230 had failed the obsolete fork-branch lookup. First Pass 3791 and main 56364 passed on the rebase. Auto-merge remained enabled after the rebase.",
+        "nextAction": "Follow the upstream landing decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6840a53eaae2a153d23843c2e28023143a03bf00",
           "https://github.com/tamird/gvisor/compare/781d64d84443b4bfffaa5cbdcf75e748d4d826d7...6840a53eaae2a153d23843c2e28023143a03bf00",
@@ -83709,10 +83709,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/1533#01a1ead9-df40-4c0e-b785-9c3d06a0d3a9",
           "https://buildkite.com/gvisor/first-pass/builds/1533#01a1ead9-df41-4221-9fea-4d94001fae66",
           "https://buildkite.com/gvisor/first-pass/builds/1533#01a1ead9-df41-4d28-b1ea-61218d95f2b6",
-          "https://buildkite.com/gvisor/first-pass/builds/1533#01a1ead9-df41-4c33-a46e-a67f449e6b2e"
+          "https://buildkite.com/gvisor/first-pass/builds/1533#01a1ead9-df41-4c33-a46e-a67f449e6b2e",
+          "https://buildkite.com/gvisor/first-pass/builds/3791",
+          "https://buildkite.com/gvisor/pipeline/builds/56364",
+          "https://github.com/gvisor/gvisor/pull/17092#issuecomment-7384791176"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Replacement-head CI completes or emits a fresh actionable error. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "The PR lands or required checks or reviews change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -83762,7 +83765,8 @@
               ]
             }
           }
-        ]
+        ],
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00"
       },
       "evidence": [
         {
@@ -84585,10 +84589,10 @@
       "title": "Build Go source generators and Nogo without cgo",
       "url": "https://github.com/google/gvisor/pull/17104",
       "group": "bazel",
-      "head": "ef6f0e2f8c9cd1ca1b2b277261f68ef5509d225e",
+      "head": "84322782d6273188e01e4c4156e42366e17d8288",
       "status": "open",
       "updatedAt": "2026-11-24T06:27:10.701611+00:00",
-      "summary": "Delivered unchanged-patch rebase ef6f0e2f8 and saved notice are verified in the current API sample. FirstPass2578 and all reported native GitHub contexts are SUCCESS; no current-head main-pipeline context is reported. Provider binds the retained approval to the rebased head with its original submission time; this is not a newly submitted review. Provider remains REVIEW_REQUIRED. Old main upload failures were before-tests obsolete-hook errors; parent5004 contains the hook correction by content, without a literal909 ancestry claim.",
+      "summary": "Published the same patch at 84322782d and posted the notice. Main 56190 had canceled the temporary clone fetch. First Pass 3792 and main 56363 passed on the rebase. The maintainer-approval check remains pending.",
       "evidence": [
         {
           "label": "Standalone five-line change",
@@ -84645,12 +84649,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "ef6f0e2f8c9cd1ca1b2b277261f68ef5509d225e",
+        "sourceHead": "84322782d6273188e01e4c4156e42366e17d8288",
         "owner": "root / approved_rebase_queue",
-        "nextAction": "Root follows existing maintainer/import review and actual new-head CI events through the canonical collector. The bounded CI watch is retired; delivered rebase, notice and affected qualification retain their recorded source scope.",
+        "nextAction": "Follow the maintainer approval check and upstream integration.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-24T01:32:50.502686+00:00",
-        "recheckCondition": "Actual new-head main result, substantive review/import event or source/base change.",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "recheckCondition": "The approval check finishes or maintainer feedback arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17104",
           "https://github.com/tamird/gvisor/commit/37dca4d683f695539ff6c47ea8f661882e588f61",
@@ -84665,7 +84669,10 @@
           "https://buildkite.com/gvisor/first-pass/builds/2578",
           "https://github.com/tamird/gvisor/actions/runs/45298681991",
           "https://github.com/tamird/gvisor/actions/runs/45298685029",
-          "https://github.com/tamird/gvisor/actions/runs/45298160101"
+          "https://github.com/tamird/gvisor/actions/runs/45298160101",
+          "https://buildkite.com/gvisor/first-pass/builds/3792",
+          "https://buildkite.com/gvisor/pipeline/builds/56363",
+          "https://github.com/gvisor/gvisor/pull/17104#issuecomment-7384897285"
         ],
         "attentionDispositions": [
           {
@@ -84691,8 +84698,8 @@
             }
           }
         ],
-        "disposition": "Delivered unchanged-patch rebase ef6f0e2f8 and saved notice are verified in the current API sample. FirstPass2578 and all reported native GitHub contexts are SUCCESS; no current-head main-pipeline context is reported. Provider binds the retained approval to the rebased head with its original submission time; this is not a newly submitted review. Provider remains REVIEW_REQUIRED. Old main upload failures were before-tests obsolete-hook errors; parent5004 contains the hook correction by content, without a literal909 ancestry claim.",
-        "providerHead": "ef6f0e2f8c9cd1ca1b2b277261f68ef5509d225e",
+        "disposition": "Published the same patch at 84322782d and posted the notice. Main 56190 had canceled the temporary clone fetch. First Pass 3792 and main 56363 passed on the rebase. The maintainer-approval check remains pending.",
+        "providerHead": "84322782d6273188e01e4c4156e42366e17d8288",
         "currentSourceCI": {
           "head": "ef6f0e2f8c9cd1ca1b2b277261f68ef5509d225e",
           "state": "FirstPass2578 and all reported native contexts SUCCESS; no main context reported.",
@@ -84706,7 +84713,8 @@
             "https://github.com/tamird/gvisor/actions/runs/45298685029",
             "https://github.com/tamird/gvisor/actions/runs/45298160101"
           ]
-        }
+        },
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00"
       },
       "dcoAmendment": {
         "oldHead": "37dca4d683f695539ff6c47ea8f661882e588f61",
@@ -84743,7 +84751,7 @@
       "head": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "Published the patch-equivalent rebase b6c76ee7d and notified reviewers. Main pipeline 56205 failed on the previous head while the pre-command hook looked up an obsolete branch.",
+      "summary": "First Pass 3783 and main 56360 passed on b6c76ee7d. GitHub lists an outstanding review request for zkoopmans.",
       "evidence": [
         {
           "label": "One-file Makefile change on master",
@@ -84791,10 +84799,10 @@
       "followup": {
         "sourceHead": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
         "owner": "root",
-        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
+        "nextAction": "Follow the requested review and respond to feedback.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "recheckCondition": "The reviewer responds or the PR head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17105",
           "https://github.com/tamird/gvisor/commit/7e2c0ff44c64f2c4261c876abb687cbbf5f80ed2",
@@ -84802,7 +84810,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1536",
           "https://buildkite.com/gvisor/first-pass/builds/1536#01a1ead5-7bb7-4dfe-942d-24b1b7cd6aa1",
           "https://github.com/gvisor/gvisor/pull/17105#issuecomment-7383666733",
-          "https://buildkite.com/gvisor/pipeline/builds/56205"
+          "https://buildkite.com/gvisor/pipeline/builds/56205",
+          "https://buildkite.com/gvisor/first-pass/builds/3783",
+          "https://buildkite.com/gvisor/pipeline/builds/56360"
         ],
         "attentionDispositions": [
           {
@@ -84827,8 +84837,8 @@
             }
           }
         ],
-        "disposition": "Published the patch-equivalent rebase b6c76ee7d and notified reviewers. Main pipeline 56205 failed on the previous head while the pre-command hook looked up an obsolete branch.",
-        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
+        "disposition": "First Pass 3783 and main 56360 passed on b6c76ee7d. GitHub lists an outstanding review request for zkoopmans.",
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00"
       },
       "dcoAmendment": {
         "oldHead": "7e2c0ff44c64f2c4261c876abb687cbbf5f80ed2",
@@ -100452,7 +100462,7 @@
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
       "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "Published the patch-equivalent rebase 3899dbfd2 and notified reviewers. Main pipeline 56201 failed on the previous head while the pre-command hook looked up an obsolete branch.",
+      "summary": "A reviewer identified colon and comma handling in TEST_TMPDIR passed to the overlay flag, and noted that #18006 changes the original EBUSY rationale.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100493,9 +100503,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "Published the patch-equivalent rebase 3899dbfd2 and notified reviewers. Main pipeline 56201 failed on the previous head while the pre-command hook looked up an obsolete branch.",
-        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "disposition": "A reviewer identified colon and comma handling in TEST_TMPDIR passed to the overlay flag, and noted that #18006 changes the original EBUSY rationale.",
+        "nextAction": "Assess the reviewer’s examples and #18006 before deciding whether a source change or closure is appropriate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100505,10 +100515,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/1573",
           "https://buildkite.com/gvisor/first-pass/builds/1573#01a1eae0-9400-4fbf-89e3-2c387b6e72ec",
           "https://github.com/gvisor/gvisor/pull/17279#issuecomment-7383667785",
-          "https://buildkite.com/gvisor/pipeline/builds/56201"
+          "https://buildkite.com/gvisor/pipeline/builds/56201",
+          "https://buildkite.com/gvisor/first-pass/builds/3784",
+          "https://buildkite.com/gvisor/pipeline/builds/56361",
+          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4787938968"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "recheckCondition": "The assessment establishes a concrete change or closure proposal.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100532,7 +100545,8 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
+        "technicalOwner": "graph_validation"
       },
       "dcoAmendment": {
         "oldHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
@@ -103980,10 +103994,10 @@
       "group": "bazel",
       "title": "Update Go to 1.27.4",
       "url": "https://github.com/google/gvisor/pull/17378",
-      "head": "8cab980c14e1011e7855955944adc66b1b2554c4",
+      "head": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
       "status": "open",
       "updatedAt": "2026-11-21T08:24:54.472503+00:00",
-      "summary": "Retained source-bound qualification accounts for368 passing owners per architecture after ARM lint44884366660 passed11 tests. One sandbox owner remains: hosted CI fb02099173da25e138094491c9116d7e96cd75ed reports90XML=87PASS/3FAIL/0SKIP on AMD and ARM. The exact three network cases independently match master baseline44661918915/artifact14595922735 with identical network.go/network_test.go blobs. No new Go SDK regression is established, and the full suite is not green. Earlier projection, worker-recovery and known-skip scopes remain intact. Main integration, syscall and broad workload/performance obligations stay separate and open.",
+      "summary": "Published the patch-equivalent Go 1.27.4 rebase e26c2171e with the upstream Go-branch checkout fix and notified reviewers. Main 56202 had canceled the temporary clone fetch. First Pass 3795 and main 56367 were running at collection.",
       "evidence": [
         {
           "label": "Go release notes",
@@ -104016,10 +104030,10 @@
       ],
       "followup": {
         "owner": "approved_rebase_queue / root",
-        "sourceHead": "8cab980c14e1011e7855955944adc66b1b2554c4",
-        "observedAt": "2026-11-21T08:11:49.734766+00:00",
-        "disposition": "Retained source-bound qualification accounts for368 passing owners per architecture after ARM lint44884366660 passed11 tests. One sandbox owner remains: hosted CI fb02099173da25e138094491c9116d7e96cd75ed reports90XML=87PASS/3FAIL/0SKIP on AMD and ARM. The exact three network cases independently match master baseline44661918915/artifact14595922735 with identical network.go/network_test.go blobs. No new Go SDK regression is established, and the full suite is not green. Earlier projection, worker-recovery and known-skip scopes remain intact. Main integration, syscall and broad workload/performance obligations stay separate and open.",
-        "nextAction": "Close the worker/lint recovery bookkeeping using the retained per-architecture proofs. Carry the three proven baseline failures as a separate owned obligation rather than silently changing Go or calling369 owners green. Root follows actual main/provider/review and workload/performance gates; the e33 helper publication decision remains separate.",
+        "sourceHead": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "disposition": "Published the patch-equivalent Go 1.27.4 rebase e26c2171e with the upstream Go-branch checkout fix and notified reviewers. Main 56202 had canceled the temporary clone fetch. First Pass 3795 and main 56367 were running at collection.",
+        "nextAction": "Follow the rebased CI and remaining workload and performance gates. Retain the three known baseline failures and track the helper separately.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17378",
           "https://github.com/tamird/gvisor/commit/3349d4ca3",
@@ -104043,10 +104057,13 @@
           "https://github.com/tamird/gvisor/actions/runs/44883708766",
           "https://github.com/tamird/gvisor/actions/runs/44883710577",
           "https://github.com/tamird/gvisor/actions/runs/44884366660",
-          "https://github.com/tamird/gvisor/actions/runs/44661918915/artifacts/14595922735"
+          "https://github.com/tamird/gvisor/actions/runs/44661918915/artifacts/14595922735",
+          "https://buildkite.com/gvisor/first-pass/builds/3795",
+          "https://buildkite.com/gvisor/pipeline/builds/56367",
+          "https://github.com/gvisor/gvisor/pull/17378#issuecomment-7386716528"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual baseline-failure disposition, current-head main/provider evidence, valid required workload results or reply to the helper proposal.",
+        "recheckCondition": "CI finishes, reviewers respond or workload evidence changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -104070,8 +104087,8 @@
             }
           }
         ],
-        "curatedAt": "2026-11-21T08:24:54.472503+00:00",
-        "providerHead": "8cab980c14e1011e7855955944adc66b1b2554c4"
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
+        "providerHead": "e26c2171e98c787dcc86c13af80c2a074e43bcc3"
       },
       "refinement": {
         "before": {
@@ -119026,23 +119043,26 @@
       "ref": "review/first-pass-smoke-budgets-20261127",
       "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
       "status": "open",
-      "summary": "Published the approved timeout schema fix 05d3d5368 and posted the amendment notice. The previously failing pipeline test passed in fork qualification.",
+      "summary": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
       "updatedAt": "2026-11-28T12:30:29.204554+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Published the approved timeout schema fix 05d3d5368 and posted the amendment notice. The previously failing pipeline test passed in fork qualification.",
-        "nextAction": "Check fresh upstream CI on 05d3d5368 and respond to feedback.",
-        "recheckCondition": "Upstream CI finishes or a maintainer responds.",
-        "curatedAt": "2026-12-03T16:16:30.610514+00:00",
+        "disposition": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
+        "nextAction": "Follow upstream review and check for a natural recurrence of the Node timeout.",
+        "recheckCondition": "New Node timeout evidence or maintainer feedback.",
+        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
         "sourceHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "approvedSource": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
-        "observedAt": "2026-12-03T16:16:30.610514+00:00",
+        "observedAt": "2026-12-03T18:09:36.827613+00:00",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/3119",
           "https://buildkite.com/gvisor/pipeline/builds/56075",
           "https://github.com/tamird/gvisor/actions/runs/47144412799",
-          "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7384538818"
+          "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7384538818",
+          "https://buildkite.com/gvisor/pipeline/builds/56366",
+          "https://buildkite.com/gvisor/first-pass/builds/3794",
+          "https://buildkite.com/gvisor/pipeline/builds/56366#01a23cf4-d4c9-47a2-a1c9-686b9001f252"
         ]
       },
       "settledReviews": [
