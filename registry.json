@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:36:54.756516+00:00",
+    "updatedAt": "2026-12-03T20:46:57.570695+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114056,7 +114056,7 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm.",
+      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
@@ -114554,7 +114554,7 @@
           "at": "2026-12-01T01:20:49.383201+00:00"
         }
       },
-      "updatedAt": "2026-12-03T20:36:54.756516+00:00",
+      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -114807,6 +114807,14 @@
         {
           "label": "Cold RBE NoGo events, profile and wall time",
           "url": "https://github.com/tamird/gvisor/actions/runs/46175362119/artifacts/15276980382"
+        },
+        {
+          "label": "First Pass finish-order sample, builds 3803–3812 (start)",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3803"
+        },
+        {
+          "label": "First Pass finish-order sample, build 3812 (end)",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3812"
         }
       ],
       "additionalReviews": []
@@ -120392,19 +120400,33 @@
       "group": "runtime",
       "status": "open",
       "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
-      "summary": "Open at 4ee0c3653 in #15189’s qualified, published stack. The upstream review remains independent.",
+      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
+      "summary": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
       "followup": {
-        "owner": "root lifecycle only",
+        "owner": "Tamir",
         "sourceHead": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-        "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
-        "disposition": "Open at 4ee0c3653 in #15189’s qualified, published stack. The upstream review remains independent.",
-        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
+        "observedAt": "2026-12-03T20:43:22.191734+00:00",
+        "curatedAt": "2026-12-03T20:46:57.570695+00:00",
+        "disposition": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
+        "nextAction": "Review the proposed APPROVE review on 4ee0c3653.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
         ]
+      },
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "title": "Approve #17930",
+        "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
+        "url": "https://github.com/google/gvisor/pull/17930",
+        "requestedAt": "2026-12-03T20:43:22.191734+00:00",
+        "summary": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
+        "body": "The mmap reader now yields after one ring traversal, and flushing GRO releases the old NIC reference. I’m satisfied that the stack finishes detach before restarting the reader. LGTM.\n\nPosted by Codex on behalf of @tamird.",
+        "nativeAction": {
+          "event": "APPROVE",
+          "commit_id": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55"
+        }
       }
     },
     {
@@ -120417,19 +120439,41 @@
       "group": "runtime",
       "status": "open",
       "head": "351abb289b324e919afe067bd93565b0b5781171",
-      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
-      "summary": "Open at 351abb289 in #15189’s qualified, published stack. The upstream review remains independent.",
+      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
+      "summary": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
       "followup": {
-        "owner": "root lifecycle only",
+        "owner": "Tamir",
         "sourceHead": "351abb289b324e919afe067bd93565b0b5781171",
-        "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
-        "disposition": "Open at 351abb289 in #15189’s qualified, published stack. The upstream review remains independent.",
-        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
+        "observedAt": "2026-12-03T20:43:22.191734+00:00",
+        "curatedAt": "2026-12-03T20:46:57.570695+00:00",
+        "disposition": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
+        "nextAction": "Review the proposed REQUEST_CHANGES review on 351abb289.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17931",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
         ]
+      },
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "title": "Request changes on #17931",
+        "head": "351abb289b324e919afe067bd93565b0b5781171",
+        "url": "https://github.com/google/gvisor/pull/17931",
+        "requestedAt": "2026-12-03T20:43:22.191734+00:00",
+        "summary": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
+        "body": "The marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
+        "nativeAction": {
+          "event": "REQUEST_CHANGES",
+          "commit_id": "351abb289b324e919afe067bd93565b0b5781171",
+          "comments": [
+            {
+              "path": "pkg/tcpip/link/xdp/endpoint_test.go",
+              "line": 218,
+              "side": "RIGHT",
+              "body": "If `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?"
+            }
+          ]
+        }
       }
     },
     {
@@ -163219,5 +163263,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T20:36:54.756516+00:00"
+  "updatedAt": "2026-12-03T20:46:57.570695+00:00"
 }
