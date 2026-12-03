@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T16:16:30.610514+00:00",
+    "updatedAt": "2026-12-03T16:18:19.632624+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -120093,6 +120093,58 @@
           "https://github.com/google/gvisor/pull/17931",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
         ]
+      }
+    },
+    {
+      "id": "branch:hostnet-test-rootfs-fd",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/hostnet-test-rootfs-fd-20261203",
+      "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+      "title": "Keep stdin open in the host-network capability test",
+      "url": "https://github.com/tamird/gvisor/commit/4ebea783241749256bac76c04d9cd4c5fae12e2a",
+      "group": "tests",
+      "status": "Contributor review requested",
+      "summary": "TestHostnetWithRawSockets leaves RootfsUpperTarFD at zero. The loader takes ownership before checking CAP_NET_RAW, so the FD finalizer can close the test process’s stdin. A later boot test then imported a directory as guest stdin. Pass -1 for the absent tar descriptor.",
+      "updatedAt": "2026-12-03T16:18:19.632624+00:00",
+      "evidence": [
+        {
+          "label": "AMD64 boot suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47144382202"
+        },
+        {
+          "label": "ARM64 qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47145354041"
+        },
+        {
+          "label": "Commit introducing the descriptor",
+          "url": "https://github.com/gvisor/gvisor/commit/a730d6cf72"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+        "observedAt": "2026-12-03T16:18:19.632624+00:00",
+        "curatedAt": "2026-12-03T16:18:19.632624+00:00",
+        "disposition": "Open a standalone PR for this fixture fix? The AMD64 boot suite and 13 ARM64 targets, including boot_test, passed with identical fixture and affected loader code on the migration branch. Independent review is complete.",
+        "nextAction": "Open the standalone PR if Tamir approves.",
+        "recheckCondition": "Tamir decides on publication or the candidate changes.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/47144382202",
+          "https://github.com/tamird/gvisor/actions/runs/47145354041",
+          "https://github.com/gvisor/gvisor/commit/a730d6cf72"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+        "baseHead": "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2",
+        "url": "https://github.com/tamird/gvisor/commit/4ebea783241749256bac76c04d9cd4c5fae12e2a",
+        "title": "Keep stdin open in the host-network capability test",
+        "body": "TestHostnetWithRawSockets leaves RootfsUpperTarFD at zero. The loader takes ownership before checking CAP_NET_RAW, so the FD finalizer can close the test process’s stdin. A later boot test then imported a directory as guest stdin. Pass -1 for the absent tar descriptor.",
+        "summary": "Open a standalone PR for this fixture fix? The AMD64 boot suite and 13 ARM64 targets, including boot_test, passed with identical fixture and affected loader code on the migration branch. Independent review is complete.",
+        "requestedAt": "2026-12-03T16:18:19.632624+00:00"
       }
     }
   ],
