@@ -86,6 +86,14 @@ func (v *globalsVisitor) visitType(ge ast.Expr) {
 			v.unexpected(e.X.Pos())
 		}
 
+	case *ast.IndexExpr:
+		v.visitType(e.X)
+		v.visitType(e.Index)
+	case *ast.IndexListExpr:
+		v.visitType(e.X)
+		for _, arg := range e.Indices {
+			v.visitType(arg)
+		}
 	case *ast.StarExpr:
 		v.visitType(e.X)
 	case *ast.ParenExpr:
