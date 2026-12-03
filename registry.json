@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T21:08:51.883826+00:00",
+    "updatedAt": "2026-12-03T21:28:39.124323+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -82766,8 +82766,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-26T02:19:45.141533+00:00",
-      "summary": "Public a3ca22afe remains dirty against actual master 86ea830659. Existing prepared resolution 5026ce5162 replays clean; no duplicate preparation is needed. Tamir explicitly says this waits on #16522, which remains open with changes requested. #17446’s exact landing prerequisite is satisfied; internal adapter, source review and performance conditions remain.",
+      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
+      "summary": "GitHub reports a3ca22afe conflicting with master at e74889c01. Resolution 5026ce516 is retained. #16522 remains open with changes requested at c125b0e27; #17446 has landed.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -82918,8 +82918,8 @@
         "owner": "root / approved_rebase_queue",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
         "observedAt": "2026-11-24T20:55:31.712040+00:00",
-        "disposition": "Public a3ca22afe remains dirty against actual master 86ea830659. Existing prepared resolution 5026ce5162 replays clean; no duplicate preparation is needed. Tamir explicitly says this waits on #16522, which remains open with changes requested. #17446’s exact landing prerequisite is satisfied; internal adapter, source review and performance conditions remain.",
-        "nextAction": "Follow #16522 and its required export, then reassess the retained prepared resolution under the existing internal/source/performance boundaries. Do not prepare another replacement or transfer historical qualification to a new base.",
+        "disposition": "GitHub reports a3ca22afe conflicting with master at e74889c01. Resolution 5026ce516 is retained. #16522 remains open with changes requested at c125b0e27; #17446 has landed.",
+        "nextAction": "Reassess the prepared resolution 5026ce516 when #16522 or its export advances. Internal adapter review and performance qualification remain open.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -82960,10 +82960,10 @@
           "https://github.com/google/gvisor/pull/17067#issuecomment-7139245011",
           "https://github.com/google/gvisor/commit/e597012bfea79de2a377822696c3c22a3cc7dbeb"
         ],
-        "recheckCondition": "Substantive #16522/export event, source change or root disposition.",
+        "recheckCondition": "#16522 or its export advances, or the public source or conflict changes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
-        "curatedAt": "2026-11-26T02:19:45.141533+00:00",
+        "curatedAt": "2026-12-03T21:28:39.124323+00:00",
         "actionableComment": {
           "kind": "review",
           "commentId": "PRR_kwDOB9IlXs8AAAABZMfcOw",
@@ -83007,7 +83007,15 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "root / existing Systrap native stub workstream"
       },
-      "recheckCondition": "Substantive #16522/export event, source change or root disposition."
+      "recheckCondition": "#16522 or its export advances, or the public source or conflict changes.",
+      "sourceConflict": {
+        "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
+        "owner": "root",
+        "nextAction": "Reassess the prepared resolution 5026ce516 when #16522 or its export advances. Internal adapter review and performance qualification remain open.",
+        "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+        "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
+        "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
+      }
     },
     {
       "id": "pr:bazel-contrib/buildtools:1527",
@@ -87213,8 +87221,8 @@
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-25T22:03:16.345652+00:00",
-      "summary": "Public #17131 remains at 32fd9c26; private 99628869e is functionally qualified but its matched A/B observed a 4.51% four-FD/two-processor attach-cycle slowdown. Foreign #17930 moves all three workers into Attach.prepare and overlaps the core pre-attach lifetime fix; its reattach/shutdown semantics differ. Performance is not accepted, and the duplicate production rewrite is deferred.",
+      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
+      "summary": "GitHub reports 32fd9c26a conflicting with master at e74889c01. Resolution 99628869e passed functional tests, but the attach-cycle slowdown remains unresolved. #17929 and #17930 are open at ca5a8d73b and 4ee0c3653; their worker-lifetime changes overlap this PR.",
       "evidence": [
         {
           "label": "Uncached owner tests and both architecture analyzers",
@@ -87360,8 +87368,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
         "observedAt": "2026-11-23T21:36:15.021685+00:00",
-        "disposition": "Public #17131 remains at 32fd9c26; private 99628869e is functionally qualified but its matched A/B observed a 4.51% four-FD/two-processor attach-cycle slowdown. Foreign #17930 moves all three workers into Attach.prepare and overlaps the core pre-attach lifetime fix; its reattach/shutdown semantics differ. Performance is not accepted, and the duplicate production rewrite is deferred.",
-        "nextAction": "Root and approved_rebase_queue follow actual #17929/#17930 source or landing, then assess only a small residual/test follow-up. Preserve the private candidate and measured slowdown; no duplicate production rewrite, foreign approval transfer, retry, outreach or publication.",
+        "disposition": "GitHub reports 32fd9c26a conflicting with master at e74889c01. Resolution 99628869e passed functional tests, but the attach-cycle slowdown remains unresolved. #17929 and #17930 are open at ca5a8d73b and 4ee0c3653; their worker-lifetime changes overlap this PR.",
+        "nextAction": "Reassess the residual change when #17929 or #17930 changes or lands. Retain 99628869e and the measured 4.51% four-FD/two-processor attach-cycle slowdown.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -87376,8 +87384,8 @@
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Actual #17929/#17930 revision/landing and a bounded residual-scope assessment.",
-        "curatedAt": "2026-11-25T23:15:02.675448+00:00",
+        "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes.",
+        "curatedAt": "2026-12-03T21:28:39.124323+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -87443,7 +87451,15 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Actual #17929/#17930 revision/landing and a bounded residual-scope assessment."
+      "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes.",
+      "sourceConflict": {
+        "sourceHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
+        "owner": "root",
+        "nextAction": "Reassess the residual change when #17929 or #17930 changes or lands. Retain 99628869e and the measured 4.51% four-FD/two-processor attach-cycle slowdown.",
+        "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+        "preparedHead": "99628869e942d4c4320fc6c96d6bdf88ff10e740",
+        "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes."
+      }
     },
     {
       "id": "pr:17118",
@@ -119501,16 +119517,16 @@
       "url": "https://github.com/google/gvisor/pull/18048",
       "head": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
       "status": "open",
-      "summary": "Both required maintainers have approved be6c26bd8. Main build 56088 failed on a missing Node image.",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "summary": "Both required maintainers approved be6c26bd8. Main 56088 failed on the missing Node image. Fork proposal 984fa963d removes the source rebuild path. The legacy Docker cache cannot share the first Ubuntu layer.",
+      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
       "followup": {
         "owner": "stack_review",
         "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
         "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "disposition": "Both required maintainers have approved be6c26bd8. Main build 56088 failed on a missing Node image.",
-        "nextAction": "stack_review follows the missing Node image separately from source qualification.",
-        "recheckCondition": "The missing image becomes available, the failed main job is recovered, or the head changes.",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "disposition": "Both required maintainers approved be6c26bd8. Main 56088 failed on the missing Node image. Fork proposal 984fa963d removes the source rebuild path. The legacy Docker cache cannot share the first Ubuntu layer.",
+        "nextAction": "Keep the source recipe on the public PR. stack_review reassesses image recovery when a compatible image becomes available, #17971 changes, or new CI evidence arrives.",
+        "recheckCondition": "A compatible image becomes available, #17971 changes, or a new CI result changes the diagnosis.",
+        "curatedAt": "2026-12-03T21:28:39.124323+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
         "admission": {
           "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
@@ -119568,7 +119584,7 @@
           "url": "https://buildkite.com/gvisor/pipeline/builds/56088"
         }
       ],
-      "recheckCondition": "The missing image becomes available, the failed main job is recovered, or the head changes."
+      "recheckCondition": "A compatible image becomes available, #17971 changes, or a new CI result changes the diagnosis."
     },
     {
       "id": "pr:18049",

@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-03T21:13:40.679977+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-03T21:08:51.883826+00:00",
+  "registryDate": "2026-12-03T21:28:39.124323+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -498681,13 +498681,13 @@
       "checkedAt": "2026-12-03T21:12:44.224348+00:00",
       "mergeabilityCheckedAt": "2026-12-03T21:11:40.909067+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root / approved_rebase_queue",
-      "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
+      "owner": "root",
+      "action": "Reassess the prepared resolution 5026ce516 when #16522 or its export advances. Internal adapter review and performance qualification remain open.",
       "recordedFollowup": {
         "owner": "root / approved_rebase_queue",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "disposition": "Public a3ca22afe remains dirty against actual master 86ea830659. Existing prepared resolution 5026ce5162 replays clean; no duplicate preparation is needed. Tamir explicitly says this waits on #16522, which remains open with changes requested. #17446’s exact landing prerequisite is satisfied; internal adapter, source review and performance conditions remain.",
-        "nextAction": "Follow #16522 and its required export, then reassess the retained prepared resolution under the existing internal/source/performance boundaries. Do not prepare another replacement or transfer historical qualification to a new base."
+        "disposition": "GitHub reports a3ca22afe conflicting with master at e74889c01. Resolution 5026ce516 is retained. #16522 remains open with changes requested at c125b0e27; #17446 has landed.",
+        "nextAction": "Reassess the prepared resolution 5026ce516 when #16522 or its export advances. Internal adapter review and performance qualification remain open."
       },
       "conflictObservedSince": "2026-11-17T19:11:47.868378+00:00"
     },
@@ -498848,13 +498848,13 @@
       "checkedAt": "2026-12-03T21:12:44.224348+00:00",
       "mergeabilityCheckedAt": "2026-12-03T21:11:44.530421+00:00",
       "sourceBranchMismatch": false,
-      "owner": "approved_rebase_queue",
-      "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
+      "owner": "root",
+      "action": "Reassess the residual change when #17929 or #17930 changes or lands. Retain 99628869e and the measured 4.51% four-FD/two-processor attach-cycle slowdown.",
       "recordedFollowup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
-        "disposition": "Public #17131 remains at 32fd9c26; private 99628869e is functionally qualified but its matched A/B observed a 4.51% four-FD/two-processor attach-cycle slowdown. Foreign #17930 moves all three workers into Attach.prepare and overlaps the core pre-attach lifetime fix; its reattach/shutdown semantics differ. Performance is not accepted, and the duplicate production rewrite is deferred.",
-        "nextAction": "Root and approved_rebase_queue follow actual #17929/#17930 source or landing, then assess only a small residual/test follow-up. Preserve the private candidate and measured slowdown; no duplicate production rewrite, foreign approval transfer, retry, outreach or publication."
+        "disposition": "GitHub reports 32fd9c26a conflicting with master at e74889c01. Resolution 99628869e passed functional tests, but the attach-cycle slowdown remains unresolved. #17929 and #17930 are open at ca5a8d73b and 4ee0c3653; their worker-lifetime changes overlap this PR.",
+        "nextAction": "Reassess the residual change when #17929 or #17930 changes or lands. Retain 99628869e and the measured 4.51% four-FD/two-processor attach-cycle slowdown."
       },
       "conflictObservedSince": "2026-11-23T21:26:12.901588+00:00"
     },
@@ -515071,7 +515071,7 @@
         "since": "2026-12-03T20:46:57.570695+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "pr:17931": {
@@ -515087,7 +515087,7 @@
         "since": "2026-12-03T20:54:44.547592+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "pr:17962": {
@@ -515921,7 +515921,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -515930,7 +515930,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -515939,7 +515939,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -515948,7 +515948,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -515957,7 +515957,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -515966,7 +515966,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -515975,7 +515975,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -515984,7 +515984,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T21:08:51.883826+00:00"
+        "observedAt": "2026-12-03T21:28:39.124323+00:00"
       }
     }
   },
