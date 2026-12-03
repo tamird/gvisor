@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:16:13.392079+00:00",
+    "updatedAt": "2026-12-03T15:26:13.488147+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -47277,7 +47277,7 @@
       "number": 16587,
       "group": "release",
       "ref": "review/debian-changelog-release-date",
-      "head": "4ffc7923f64734cacfb01319dda3965432413f5a",
+      "head": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
       "title": "Date the Debian changelog from the release version",
       "url": "https://github.com/google/gvisor/pull/16587",
       "evidence": [
@@ -47336,7 +47336,7 @@
       ],
       "updatedAt": "2026-12-03T11:58:20.309Z",
       "status": "open",
-      "summary": "The PR still conflicts. Fork candidate 0b5c76cc5 preserves master’s release layout and the approved changelog generator and test.",
+      "summary": "Published the rebase at 0b5c76cc5. The AMD64 changelog build and test passed, GitHub reports the PR mergeable, and reviewers received the rebase notice.",
       "refinement": {
         "before": {
           "head": "dbb2424c475adc4c2b2915f4f26f07f251f13eb6"
@@ -47348,10 +47348,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "4ffc7923f64734cacfb01319dda3965432413f5a",
-        "observedAt": "2026-11-25T13:17:35.233413+00:00",
-        "disposition": "The PR still conflicts. Fork candidate 0b5c76cc5 preserves master’s release layout and the approved changelog generator and test.",
-        "nextAction": "Dispatch //debian:changelog and //debian:changelog_test through the existing fork qualification workflow when authenticated workflow dispatch is available.",
+        "sourceHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
+        "observedAt": "2026-12-03T15:26:13.488147+00:00",
+        "disposition": "Published the rebase at 0b5c76cc5. The AMD64 changelog build and test passed, GitHub reports the PR mergeable, and reviewers received the rebase notice.",
+        "nextAction": "Follow upstream checks and respond to review feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42209485090/artifacts/13498582036",
           "https://github.com/google/gvisor/pull/16587",
@@ -47365,11 +47365,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/2469#01a209b1-5905-4d35-9da1-389ec578b8b1",
           "https://github.com/gvisor/gvisor/pull/16587",
           "https://buildkite.com/gvisor/first-pass/builds/2817#01a212d1-12b7-4578-99c7-2823544af1eb",
-          "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7163355915"
+          "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7163355915",
+          "https://github.com/tamird/gvisor/actions/runs/47137053307",
+          "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7383017661"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Workflow dispatch recovers or the release layout changes.",
-        "curatedAt": "2026-12-03T11:58:20.309Z",
+        "recheckCondition": "A check finishes or a reviewer responds.",
+        "curatedAt": "2026-12-03T15:26:13.488147+00:00",
         "priorImportNextAction": "Follow the checks, maintainer review and import for the published revision. DCO import coordination: Root coordinates #17678 at 8569dbe2475f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17678,
@@ -47548,7 +47550,7 @@
             "cause": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
           }
         },
-        "providerHead": "4ffc7923f64734cacfb01319dda3965432413f5a",
+        "providerHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
         "supersededExecutionBlocker": {
           "disposition": "The mechanical rebase 4ffc7923 is qualified and root-accepted; all three final files exactly match approved b31. Public b31ec1084 remains conflicting because publication awaits normal transport recovery. This is not a new source decision.",
           "nextAction": "Root publishes the qualified rebase using the existing approved-rebase grant and expected b31 lease once normal transport recovers, then follows exact-head CI/review. Preserve prior quota history, existing reviewer requests and review boundaries; no unchanged CI retry, new approval ask or merge.",
@@ -47578,7 +47580,7 @@
             }
           }
         ],
-        "stage": "Fork candidate awaiting qualification"
+        "stage": "Published; upstream review"
       },
       "dcoCoordination": {
         "owner": "root",
@@ -100662,7 +100664,7 @@
       "status": "open",
       "head": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
       "updatedAt": "2026-12-03T15:07:48.586022+00:00",
-      "summary": "Published the patch-equivalent rebase f8678a79f on 01ba9b382. On the preceding head, First Pass 2118 hit quota before agent allocation. The causes of First Pass 3448 and main pipeline 56209 are unverified. Reviewers received the rebase notice. First Pass 3776 and main pipeline 56355 are pending.",
+      "summary": "Published the rebase f8678a79f and notified reviewers. First Pass 3447–3449 on the old head failed before agent allocation because the author reached the 360,000 compute-minute rolling quota. The cause of the old main pipeline failure 56209 remains unverified. First Pass 3776 and main pipeline 56355 are running on the rebase.",
       "evidence": [
         {
           "label": "Signed single-commit amendment 7622671f0",
@@ -100722,7 +100724,7 @@
         "owner": "root",
         "sourceHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
         "observedAt": "2026-12-03T15:16:13.392079+00:00",
-        "disposition": "Published the patch-equivalent rebase f8678a79f on 01ba9b382. On the preceding head, First Pass 2118 hit quota before agent allocation. The causes of First Pass 3448 and main pipeline 56209 are unverified. Reviewers received the rebase notice. First Pass 3776 and main pipeline 56355 are pending.",
+        "disposition": "Published the rebase f8678a79f and notified reviewers. First Pass 3447–3449 on the old head failed before agent allocation because the author reached the 360,000 compute-minute rolling quota. The cause of the old main pipeline failure 56209 remains unverified. First Pass 3776 and main pipeline 56355 are running on the rebase.",
         "nextAction": "Inspect checks on the rebased head and diagnose any failures from the job logs.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42809893341/artifacts/13760489108",
@@ -101933,7 +101935,7 @@
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
       "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Etienne requested the regression test. Fork candidate e39e7d78e differs from the public b7edb78d4 only by the 88-line test and eight BUILD lines.",
+      "summary": "Etienne requested the regression test. Fork candidate 01693ae06 restores it and has the same tree as the passing e39e7d78e. Tamir’s scope decision is pending.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -101973,16 +101975,18 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Qualify the requested test and its BUILD target, then advance the tested amendment for review.",
+        "nextAction": "Publish the amendment and notify Etienne if Tamir approves, or retain the test on the fork.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T14:59:19.496581+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-03T15:26:13.488147+00:00",
+        "recheckCondition": "Tamir answers the scope question or the reviewer changes the request.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
           "https://github.com/tamird/gvisor/commit/b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
           "https://buildkite.com/gvisor/first-pass/builds/1570",
-          "https://buildkite.com/gvisor/first-pass/builds/1570#01a1eae0-936d-457c-b4d1-6b47eaab70e1"
+          "https://buildkite.com/gvisor/first-pass/builds/1570#01a1eae0-936d-457c-b4d1-6b47eaab70e1",
+          "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
+          "https://github.com/tamird/gvisor/actions/runs/42533442136"
         ],
         "attentionDispositions": [
           {
@@ -102007,8 +102011,9 @@
             }
           }
         ],
-        "disposition": "Etienne requested the regression test. Fork candidate e39e7d78e differs from the public b7edb78d4 only by the 88-line test and eight BUILD lines.",
-        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
+        "disposition": "Etienne requested the regression test. Fork candidate 01693ae06 restores it and has the same tree as the passing e39e7d78e. Tamir’s scope decision is pending.",
+        "curatedAt": "2026-12-03T15:26:13.488147+00:00",
+        "candidateHead": "01693ae06356d6f6f5caa2992f27fa6473b6c106"
       },
       "dcoAmendment": {
         "oldHead": "70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102031,6 +102036,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "url": "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
+        "title": "Publish the requested regression test on #17295?",
+        "summary": "Publish amendment 01693ae06 and notify Etienne, or keep the test on the fork?",
+        "body": "Restoring the test adds 88 test lines and eight BUILD lines. Candidate 01693ae06 has the same tree as e39e7d78e, which passed fork qualification.",
+        "head": "01693ae06356d6f6f5caa2992f27fa6473b6c106",
+        "baseHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4"
       }
     },
     {
