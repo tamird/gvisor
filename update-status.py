@@ -1303,7 +1303,9 @@ def mergeability_handoff(report: dict, previous: dict) -> list[dict]:
         if (not observation["sourceBranchMismatch"] and observation.get("owner") in {None, "Agent"}
                 and followup.get("sourceHead") == observation["sourceHead"]
                 and followup.get("owner") and followup.get("nextAction")):
-            owner, action = followup["owner"], followup["nextAction"]
+            owner = followup["owner"]
+            if "action" not in observation:
+                action = followup["nextAction"]
         identity = f"pr:{observation['source']}" if observation["repo"] == REPO else f"pr:{observation['repo']}:{observation['source']}"
         conflict = previous.get("workStates", {}).get(identity, {}).get("conflicts", {})
         records.append({key: observation[key] for key in (

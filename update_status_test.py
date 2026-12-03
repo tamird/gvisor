@@ -2263,10 +2263,14 @@ class CheckReportTest(unittest.TestCase):
         with mock.patch.object(updater, "REGISTRY", {"nodes": [node]}):
             ours, export = rows()
             self.assertEqual((ours["owner"], export["owner"]), ("Maintainer", "Maintainer"))
-            self.assertEqual(ours["action"], followup["nextAction"])
+            repair = updater.check_report([source], {})["mergeabilityIssues"][0]["action"]
+            self.assertIn("prepare the rebase", repair)
+            self.assertEqual(ours["action"], repair)
             self.assertEqual(ours["recordedFollowup"], followup)
             followup.update(owner="root", nextAction="Keep sensitive work held.")
-            self.assertEqual((rows()[0]["owner"], rows()[0]["action"]), ("root", followup["nextAction"]))
+            ours, _ = rows()
+            self.assertEqual((ours["owner"], ours["action"]), ("root", repair))
+            self.assertEqual(ours["recordedFollowup"], followup)
             self.assertEqual(rows()[0]["mergeable"], "CONFLICTING")
             followup["sourceHead"] = "b" * 40
             self.assertEqual(rows()[0]["owner"], "Agent")
@@ -2295,7 +2299,7 @@ class CheckReportTest(unittest.TestCase):
                     original = followup[field]
                     followup[field] = stale
                     self.assertEqual((rows()[0]["owner"], rows()[0]["action"]),
-                                     ("root", followup["nextAction"]))
+                                     ("root", repair))
                     followup[field] = original
             followup["owner"] = "Maintainer"
             node["sourceConflict"] = {"owner": "image-owner", "sourceHead": source["head"],
@@ -2306,7 +2310,7 @@ class CheckReportTest(unittest.TestCase):
             self.assertEqual(export["owner"], "Maintainer")
             node["sourceConflict"]["sourceHead"] = "b" * 40
             self.assertEqual((rows()[0]["owner"], rows()[0]["action"]),
-                             ("Maintainer", followup["nextAction"]))
+                             ("Maintainer", repair))
             source.update(authorLogin="upstream", headOwner="upstream")
             self.assertEqual((rows()[0]["owner"], rows()[0]["action"]),
                              ("Maintainer", followup["nextAction"]))
