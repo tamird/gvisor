@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:59:59.706835+00:00",
+    "updatedAt": "2026-12-03T16:02:26.295582+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -119027,9 +119027,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Public d23912938 fails //:buildkite_pipelines_test on duplicate YAML timeout keys at lines 31 and 38. Fork revision 05d3d5368 passed that target on RBE. Expanding all eight job configurations showed changes only to their 25- and 40-minute timeouts.",
-        "nextAction": "Complete final review of the correction, then present the amendment for publication.",
-        "recheckCondition": "Final review finishes or the public head changes.",
-        "curatedAt": "2026-12-03T15:59:35.413723+00:00",
+        "nextAction": "Publish the amendment if Tamir approves.",
+        "recheckCondition": "Tamir decides on the amendment or the public head changes.",
+        "curatedAt": "2026-12-03T16:02:26.295582+00:00",
         "sourceHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
         "approvedSource": "0f6dd3a38ff3a2a8f29b79e1b950057953a690bc",
         "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
@@ -119069,7 +119069,18 @@
           "label": "First Pass 3077 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3077"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
+        "baseHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
+        "url": "https://github.com/tamird/gvisor/commit/05d3d53682df956516e5052b25d63fbb8c836e68",
+        "title": "Amend #18043 to remove duplicate timeout keys?",
+        "summary": "The corrected YAML passed //:buildkite_pipelines_test on RBE.",
+        "body": "The published head fails pipeline validation on duplicate timeout keys. Expanding all eight corrected job configurations showed only the intended 25- and 40-minute timeout changes. Two independent reviewers cleared this revision.",
+        "reviewCommand": "git range-diff d239129380^! 05d3d53682^!"
+      }
     },
     {
       "id": "branch:first-pass-syscall-timeout",
