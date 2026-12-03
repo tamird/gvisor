@@ -901,7 +901,7 @@ const machinePoolSize = 16
 
 // machinePool is enumerated from the seccompMmapHandler signal handler
 var (
-	machinePool          [machinePoolSize]machineAtomicPtr
+	machinePool          [machinePoolSize]atomic.Pointer[machine]
 	machinePoolLen       atomicbitops.Uint32
 	machinePoolMu        sync.Mutex
 	seccompMmapRulesOnce gosync.Once
