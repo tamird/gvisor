@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T22:59:01.299718+00:00",
+    "updatedAt": "2026-12-03T23:17:27.578377+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -28303,18 +28303,18 @@
       "repo": "google/gvisor",
       "number": 16076,
       "ref": "docker-compose-host-network",
-      "head": "63bcfa2ad44882db0ecd5afab16df8c5e285e485",
+      "head": "568ed245fe1f6af9db2b116bb8377a3385a5f6cd",
       "title": "Pin Docker 29.9.3 for Compose host networking",
       "url": "https://github.com/google/gvisor/pull/16076",
       "group": "rbe",
       "status": "open",
-      "summary": "New native approval from EtiennePerot is recorded on exact 63bcfa2ad4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "summary": "Equivalent bootstrap-recovery rebase 568ed245fe and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope.",
       "followup": {
-        "owner": "root",
-        "sourceHead": "63bcfa2ad44882db0ecd5afab16df8c5e285e485",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "New native approval from EtiennePerot is recorded on exact 63bcfa2ad4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow #16076 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 63bcfa2ad44882db0ecd5afab16df8c5e285e485; observed 2026-11-17T19:29:29.454062+00:00): build 1461 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "568ed245fe1f6af9db2b116bb8377a3385a5f6cd",
+        "observedAt": "2026-12-03T23:10:08.613908+00:00",
+        "disposition": "Equivalent bootstrap-recovery rebase 568ed245fe and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope.",
+        "nextAction": "Follow current-head CI/review through the ordinary collector. Withhold further source updates/retries while the confirmed native quota refusal persists; preserve other import/source holds.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16076",
           "https://github.com/tamird/gvisor/commit/8bc1587d9",
@@ -28348,8 +28348,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1461#01a1ead5-3c3e-453b-b902-6ee3772cf072",
           "https://buildkite.com/gvisor/first-pass/builds/1461#01a1ead5-3c3f-43f5-931a-d2653facd1a7"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "mergeable": "UNKNOWN",
+        "recheckCondition": "Verified native quota/admission recovery, current-head CI or substantive reviewer/source lifecycle event.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -28429,10 +28429,43 @@
           "nextAction": "Follow #16076 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 63bcfa2ad44882db0ecd5afab16df8c5e285e485; observed 2026-11-17T19:29:29.454062+00:00): build 1461 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
           "sourceHead": "63bcfa2ad44882db0ecd5afab16df8c5e285e485"
         },
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
+        "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
+        "technicalOwner": "approved_rebase_queue",
+        "currentRebase": {
+          "head": "568ed245fe1f6af9db2b116bb8377a3385a5f6cd",
+          "oldHead": "63bcfa2ad44882db0ecd5afab16df8c5e285e485",
+          "base": "34432714b42dc08f83e2aae44a834176671f42c0",
+          "rangeDiff": "1:  63bcfa2ad4 = 1:  568ed245fe Pin Docker 29.9.3 for Compose host networking\n",
+          "patchId": "e6a2e1ed071df2ad656ea13cd9545322d0aa524b",
+          "sameChangedLines": true,
+          "samePatchId": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/16076#issuecomment-7395195048",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Historical approvals, not a new exact-head human approval.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3847"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56401"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47224690509"
+            }
+          ],
+          "pendingReviewers": [],
+          "qualificationReuse": "Existing qualification remains historical and source/workload scoped; automatic replay of identical approved added/removed lines, no new full-current-base/performance claim."
+        }
       },
-      "updatedAt": "2026-11-17T19:04:43.853615+00:00",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
       "evidence": [
         {
           "label": "Compose change that grants host networking to Bake",
@@ -28501,6 +28534,10 @@
         {
           "label": "Reply on the original review",
           "url": "https://github.com/google/gvisor/pull/16076#issuecomment-6706644889"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16076#issuecomment-7395195048"
         }
       ],
       "refinement": {
@@ -37826,7 +37863,7 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "809b1f00a03f00ff3f34b67177d7cf5b833070eb",
         "disposition": "Equivalent rebase 809b1f00a0 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
-        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
+        "nextAction": "Await existing maintainer review/merge through the ordinary collector; no additional outreach or author recovery remains.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16391",
           "https://github.com/tamird/gvisor/commit/056d21cee8bc662737520aca579c2bc5d5936e85",
@@ -37841,7 +37878,7 @@
         ],
         "observedAt": "2026-12-03T22:38:14.026870+00:00",
         "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
-        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
         "priorImportNextAction": "Monitor the existing source PR and any subsequent import through the ordinary status collector. DCO import coordination: Root coordinates #17673 at 46e2ed0d98f8. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17673,
@@ -37931,7 +37968,19 @@
             }
           ],
           "receipt": "16391-hook-rebase-publication-20261203.json",
-          "imports": "16966 and17673 verified CLOSED/unmerged; historical importing-maintainer disposition preserved."
+          "imports": "16966 and17673 verified CLOSED/unmerged; historical importing-maintainer disposition preserved.",
+          "terminalCI": {
+            "firstPass": {
+              "build": 3833,
+              "result": "PASS"
+            },
+            "main": {
+              "build": 56389,
+              "result": "PASS"
+            },
+            "quorum": "2/2",
+            "source": "Root exact-head milestone, no new poll"
+          }
         }
       },
       "evidence": [
@@ -67196,9 +67245,9 @@
       "head": "c53942792678277f0195068aa41ad17620dd9dd1",
       "title": "hostinet: skip the TCP linger wait on task exit",
       "url": "https://github.com/tamird/gvisor/commit/c53942792",
-      "status": "Corrected A/A dispatch blocked by automatic approval review",
-      "updatedAt": "2026-12-03T22:12:38.040362+00:00",
-      "summary": "Candidate fc6993573 passed functional admission. The first A/A run stopped before collecting samples because the paired recorder dependency was missing. The corrected control at 343b0cbf7 is ready for its execution override.",
+      "status": "Candidate admitted; matched control blocked",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
+      "summary": "Prepared nativefc6993573 on landed84708bc9 has both baseline and candidate default-linger functional admission. Candidate47211282317 executed the real IPv4 hostnet-systrap FD1/FD64 workload,128iterations each,0fail/skip; timings were discarded. First A/A admission47213275807 failed at analysis before tests because x/perf was missing. Corrected fork343b0cbf78 reuses exact existing dependency pins; its substantive A/A dispatch was rejected by automatic execution review. No control samples or paired performance clearance exists.",
       "evidence": [
         {
           "label": "Original Linux, hostinet and netstack XML: 12 passed, zero skips",
@@ -67247,6 +67296,14 @@
         {
           "label": "Original control analysis failed before any test ran",
           "url": "https://github.com/tamird/gvisor/actions/runs/47213275807"
+        },
+        {
+          "label": "Candidate default-linger functional admission, timings discarded",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211282317"
+        },
+        {
+          "label": "Dependency-corrected existing recorder projection",
+          "url": "https://github.com/tamird/gvisor/commit/343b0cbf78c24159a6e448b3e52d78df6e1896f6"
         }
       ],
       "settledReviews": [
@@ -67267,8 +67324,8 @@
         "owner": "root",
         "sourceHead": "fc6993573a8fa1d47100d11e333dff8475637592",
         "observedAt": "2026-11-27T09:16:26.001122+00:00",
-        "disposition": "Candidate fc6993573 passed functional admission. The first A/A run stopped before collecting samples because the paired recorder dependency was missing. The corrected control at 343b0cbf7 is ready for its execution override.",
-        "nextAction": "Await the exact operation override, then dispatch the corrected same-source control once.",
+        "disposition": "Prepared nativefc6993573 on landed84708bc9 has both baseline and candidate default-linger functional admission. Candidate47211282317 executed the real IPv4 hostnet-systrap FD1/FD64 workload,128iterations each,0fail/skip; timings were discarded. First A/A admission47213275807 failed at analysis before tests because x/perf was missing. Corrected fork343b0cbf78 reuses exact existing dependency pins; its substantive A/A dispatch was rejected by automatic execution review. No control samples or paired performance clearance exists.",
+        "nextAction": "Root resolves the one exact substantive dispatch execution rejection for343b0cbf78, then the owner runs the retained same-worker24pair A/A and assesses precision/order/drift before any candidate comparison. Standing general qualification authorization already exists. Preserve broad workload and final-source-review requirements.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16787",
           "https://github.com/tamird/gvisor/actions/runs/45999464492"
@@ -67285,7 +67342,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Tamir decides the exact dispatch override or the proposed control source changes.",
+        "recheckCondition": "Exact execution-override resolution or materially changed authorized facility; no unchanged dispatch/timing retry.",
         "landedParentAssessment": {
           "source": "c53942792678277f0195068aa41ad17620dd9dd1",
           "liveRef": "refs/heads/proposal/hostinet-exit-linger",
@@ -67299,7 +67356,7 @@
           "nextAction": "Prepare this landed-parent replay, replace historical non-ABI Linux implementation citations in source/record with retained black-box evidence, add authorized DCO, qualify the current process-exit/abortive tests in native/hostinet/netstack and affectedNoGo/source inputs, and perform final proportional source review before applying the existing openinggrant. No newquestion solelytoaskwhether16787landed.",
           "qualificationReuse": "Retain four IPv4/IPv6 positive/abortivecases each on Linux/hostinet/netstack and old AMDhostinetNoGo as historical source-bound evidence; preserve applicable performance/review requirements, no fresh clearance inferred."
         },
-        "curatedAt": "2026-12-03T22:12:38.040362+00:00",
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
         "landedParentCandidate": {
           "head": "fc6993573a8fa1d47100d11e333dff8475637592",
           "parent": "84708bc9b0a3ceeee1357c3621ae25f9d9ba3c5f",
@@ -67322,6 +67379,35 @@
           "iterationsEach": 128,
           "timings": "Discarded; functional admission only",
           "pairedClearanceClaim": false
+        },
+        "candidateDefaultLingerAdmission": {
+          "native": "fc6993573a8fa1d47100d11e333dff8475637592",
+          "CI": "4c612a1574bc66796dfb453e477bbf795bc0e7fe",
+          "run": 47211282317,
+          "case": "AllInetTests/TcpSocketTest.DefaultLingerExitBenchmark/0",
+          "metrics": [
+            "HostinetExit/FDs=1",
+            "HostinetExit/FDs=64"
+          ],
+          "iterationsEach": 128,
+          "failures": 0,
+          "skips": 0,
+          "strategy": "remote",
+          "timings": "Discarded; functional only",
+          "receipt": "hostinet-exit-candidate-admission-receipt.json"
+        },
+        "controlExecutionBlocker": {
+          "source": "343b0cbf78c24159a6e448b3e52d78df6e1896f6",
+          "failedAdmission": 47213275807,
+          "samples": 0,
+          "workflow": "tamird/gvisor qualification.yml at refmaster",
+          "architecture": "amd64",
+          "target": "//test/syscalls:tcp_socket_test_runsc_systrap_hostnet",
+          "scope": "Existing paired recorder, warmup+24pairs,FD1/FD64,128iterations/row,remoteTestRunner900s,no A/B",
+          "exactPayload": "hostinet-exit-aa-deps-dispatch.json",
+          "rejection": "Although fork qualification is generally authorized, the latest root instruction explicitly says not to dispatch a workflow for this control, so this POST would exceed the current authorization despite its bounded scope.",
+          "rootClarification": "No dispatch for testing this meant API-response probes; root subsequently instructed no retry/reroute on clarification alone. Exact execution override remains root-owned.",
+          "receipt": "hostinet-exit-aa-blocked-receipt.json"
         }
       },
       "contributorReview": {
@@ -81891,12 +81977,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/boot-failed-exec-stdio",
-      "head": "b62bcef3f46b72f004795eff5bfd5503a860c94c",
+      "head": "e366cb14a8759c56d49375b9a9c23f164fdcd2cc",
       "url": "https://github.com/google/gvisor/pull/17048",
       "title": "Release the sandbox file table when starting a process fails",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "New native approval from EtiennePerot is recorded on exact b62bcef3f4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
+      "summary": "Equivalent bootstrap-recovery rebase e366cb14a8 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope.",
       "evidence": [
         {
           "label": "Earlier approval on 8f08865cd",
@@ -81929,6 +82015,10 @@
         {
           "label": "Three existing boot tests on fd64b1636: original AMD64 log and XML",
           "url": "https://github.com/tamird/gvisor/actions/runs/42566666794/artifacts/13651804088"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17048#issuecomment-7395195722"
         }
       ],
       "settledReviews": [
@@ -81966,11 +82056,11 @@
         }
       ],
       "followup": {
-        "owner": "root",
-        "sourceHead": "b62bcef3f46b72f004795eff5bfd5503a860c94c",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "New native approval from EtiennePerot is recorded on exact b62bcef3f4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Wait for an active gVisor maintainer to review fd64b1636. The first-review reminder becomes eligible after five business days without human activity. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source b62bcef3f46b72f004795eff5bfd5503a860c94c; observed 2026-11-17T19:29:29.454062+00:00): build 1530 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "e366cb14a8759c56d49375b9a9c23f164fdcd2cc",
+        "observedAt": "2026-12-03T23:10:10.142215+00:00",
+        "disposition": "Equivalent bootstrap-recovery rebase e366cb14a8 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope.",
+        "nextAction": "Follow current-head CI/review through the ordinary collector. Withhold further source updates/retries while the confirmed native quota refusal persists; preserve other import/source holds.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17048",
           "https://github.com/tamird/gvisor/commit/fd64b1636",
@@ -82010,8 +82100,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1530#01a1ead7-2147-48db-8d30-e15ad0514023",
           "https://buildkite.com/gvisor/first-pass/builds/1530#01a1ead7-2148-49f6-b3cd-41a0fd7dc9e2"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "mergeable": "UNKNOWN",
+        "recheckCondition": "Verified native quota/admission recovery, current-head CI or substantive reviewer/source lifecycle event.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -82095,8 +82185,45 @@
           "nextAction": "Wait for an active gVisor maintainer to review fd64b1636. The first-review reminder becomes eligible after five business days without human activity. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source b62bcef3f46b72f004795eff5bfd5503a860c94c; observed 2026-11-17T19:29:29.454062+00:00): build 1530 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
           "sourceHead": "b62bcef3f46b72f004795eff5bfd5503a860c94c"
         },
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
+        "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
+        "technicalOwner": "approved_rebase_queue",
+        "currentRebase": {
+          "head": "e366cb14a8759c56d49375b9a9c23f164fdcd2cc",
+          "oldHead": "b62bcef3f46b72f004795eff5bfd5503a860c94c",
+          "base": "34432714b42dc08f83e2aae44a834176671f42c0",
+          "rangeDiff": "1:  b62bcef3f4 ! 1:  e366cb14a8 Release the sandbox file table when starting a process fails\n    @@ runsc/boot/loader.go: func (l *Loader) createContainerProcess(info *containerInf\n     -\tinfo.procArgs.FDTable.DecRef(ctx)\n      \n      \t// Install seccomp filters with the new task if there are any.\n    - \tprogram, err := buildOCISeccompProgram(info.conf, info.spec)\n    + \tfilter, err := buildOCISeccompFilter(info.conf, info.spec)\n",
+          "patchId": "9abcae2e72dc133fc5f54f1ab08a915b083ca8fd",
+          "sameChangedLines": true,
+          "samePatchId": false,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17048#issuecomment-7395195722",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Historical approvals, not a new exact-head human approval.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3846"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56402"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47224690509"
+            }
+          ],
+          "pendingReviewers": [
+            "manninglucas",
+            "riverafernando"
+          ],
+          "qualificationReuse": "Existing qualification remains historical and source/workload scoped; automatic replay of identical approved added/removed lines, no new full-current-base/performance claim.",
+          "contextAssessment": "Only unchanged surrounding context differs: upstream renamed buildOCISeccompProgram/program to buildOCISeccompFilter/filter after the existing post-CreateProcess reference release. ImportFDs/owned local fdTable and CreateProcess ownership sites unchanged; automatic replay retains exact approved defer and removes exact prior success-only release."
+        }
       },
       "refinement": {
         "before": {
@@ -86219,13 +86346,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/packet-ring-unmap",
-      "head": "6f4000d8646a9e7b5d7f11d22856d445184c3da4",
+      "head": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
       "title": "Unmap the host packet ring when its endpoint closes",
       "url": "https://github.com/google/gvisor/pull/17111",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "PR #17111 releases the packet-ring mapping when its endpoint closes. Closing the PacketMMap endpoint left 2,101,248 bytes mapped on a native AMD64 host with 4 KiB pages, even after the caller closed the socket. On the tested fix the mapping remained accessible after detach and was gone after the first and second Close. An 88-byte UDP packet delivered before close still held its original payload. Restore copied zero ring bytes and closing the restored dispatcher left the live owner’s mapping intact.\n\nThe original Linux results cover 1a8b1b84c. The final change keeps the slice if Munmap fails so a later Close can retry. The page-size alignment and worker-lifetime changes are independent.",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
+      "summary": "Equivalent bootstrap-recovery rebase cd0184e0c9 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope. FirstPass3845 was rejected before agent assignment by the explicit36000compute-minute daily quota; no source test failure is established and no retry is authorized by this record.",
       "evidence": [
         {
           "label": "Native AF_PACKET mapping, retained UDP packet and checkpoint control",
@@ -86234,6 +86361,10 @@
         {
           "label": "Only change after the native tests: keep the mapping on unmap failure",
           "url": "https://github.com/tamird/gvisor/compare/1a8b1b84c...2ab3d2035"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17111#issuecomment-7395196432"
         }
       ],
       "number": 17111,
@@ -86254,12 +86385,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "6f4000d8646a9e7b5d7f11d22856d445184c3da4",
-        "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 6f4000d8646a9e7b5d7f11d22856d445184c3da4; observed 2026-11-17T19:29:29.454062+00:00): build 1537 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "sourceHead": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
+        "owner": "approved_rebase_queue",
+        "nextAction": "Follow current-head CI/review through the ordinary collector. Withhold further source updates/retries while the confirmed native quota refusal persists; preserve other import/source holds.",
+        "mergeable": "UNKNOWN",
+        "observedAt": "2026-12-03T23:10:11.684052+00:00",
+        "recheckCondition": "Verified native quota/admission recovery, current-head CI or substantive reviewer/source lifecycle event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17111",
           "https://github.com/tamird/gvisor/commit/2ab3d20352bb6bd468cbd6d4d1d9d7b7b955bdc9",
@@ -86291,7 +86422,50 @@
               ]
             }
           }
-        ]
+        ],
+        "technicalOwner": "approved_rebase_queue",
+        "disposition": "Equivalent bootstrap-recovery rebase cd0184e0c9 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope. FirstPass3845 was rejected before agent assignment by the explicit36000compute-minute daily quota; no source test failure is established and no retry is authorized by this record.",
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
+        "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
+        "currentRebase": {
+          "head": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
+          "oldHead": "6f4000d8646a9e7b5d7f11d22856d445184c3da4",
+          "base": "34432714b42dc08f83e2aae44a834176671f42c0",
+          "rangeDiff": "1:  6f4000d864 = 1:  cd0184e0c9 Unmap the host packet ring when its endpoint closes\n",
+          "patchId": "4dcd7a014bb5e59d8badae632b256f5248714251",
+          "sameChangedLines": true,
+          "samePatchId": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17111#issuecomment-7395196432",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Historical approvals, not a new exact-head human approval.",
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "FAILURE",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3845"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56400"
+            }
+          ],
+          "pendingReviewers": [
+            "nybidari"
+          ],
+          "qualificationReuse": "Existing qualification remains historical and source/workload scoped; automatic replay of identical approved added/removed lines, no new full-current-base/performance claim.",
+          "admission": {
+            "pipeline": "first-pass",
+            "build": 3845,
+            "source": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
+            "exit": 80,
+            "jobs": 27,
+            "agentAssigned": false,
+            "cause": "Author with GitHub ID 1535036 has reached 1 day quota of 36000 compute-minutes",
+            "action": "No retries; further PR/source publications held pending verified admission recovery."
+          }
+        }
       },
       "dcoAmendment": {
         "oldHead": "2ab3d20352bb6bd468cbd6d4d1d9d7b7b955bdc9",
@@ -107906,11 +108080,11 @@
       "head": "0d238e8e50e69b2ec385015342720075435dd9d3",
       "title": "Link to the loopback ioctl PR without reviving it",
       "group": "ci-flakes",
-      "summary": "Equivalent rebase 0d238e8e50 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
+      "summary": "Maintainer relkochta merged delivered0d238e8e50 at2026-12-03T22:59:33Z. The bootstrap recovery and notice obligations are fulfilled; no author merge or auto-merge action occurred.",
       "ref": "proposal/issue-reviver-loopback-reference",
-      "status": "open",
+      "status": "merged",
       "url": "https://github.com/google/gvisor/pull/17481",
-      "updatedAt": "2026-12-03T22:42:11.866646+00:00",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
       "evidence": [
         {
           "label": "Published gVisor correction",
@@ -107953,8 +108127,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "0d238e8e50e69b2ec385015342720075435dd9d3",
         "observedAt": "2026-12-03T22:41:24.697371+00:00",
-        "disposition": "Equivalent rebase 0d238e8e50 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
-        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
+        "disposition": "Maintainer relkochta merged delivered0d238e8e50 at2026-12-03T22:59:33Z. The bootstrap recovery and notice obligations are fulfilled; no author merge or auto-merge action occurred.",
+        "nextAction": "No remaining author recovery action. Preserve historical source/qualification; native merge will be reconciled by the next ordinary snapshot.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17481",
           "https://github.com/tamird/gvisor/actions/runs/43047036820/artifacts/13867317414",
@@ -107965,7 +108139,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1594",
           "https://buildkite.com/gvisor/first-pass/builds/1594#01a1eae2-d83e-4ea3-b1d6-9b9049532db1"
         ],
-        "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
+        "recheckCondition": "Only a genuine dependent or post-merge lifecycle event.",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
@@ -108081,7 +108255,7 @@
           "nextAction": "Follow maintainer review and import of the unchanged one-line correction. Retain the existing owning qualification and advisory First Pass result. No acknowledgement, source amendment or repeated qualification is requested by this review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 71f5edc4e03898ac8d55bbf385c06f98d217fc71; observed 2026-11-17T19:29:29.454062+00:00): build 1594 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
           "sourceHead": "71f5edc4e03898ac8d55bbf385c06f98d217fc71"
         },
-        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
         "stage": "Equivalent bootstrap-recovery rebase delivered; current CI/review follow-up.",
         "technicalOwner": "approved_rebase_queue",
         "currentRebase": {
@@ -108110,6 +108284,12 @@
           ],
           "receipt": "17481-hook-rebase-publication-20261203.json",
           "autoMerge": "Existing maintainer-enabled setting preserved; no enable/disable/merge action performed."
+        },
+        "nativeMergeReceipt": {
+          "head": "0d238e8e50e69b2ec385015342720075435dd9d3",
+          "at": "2026-12-03T22:59:33Z",
+          "by": "relkochta",
+          "source": "Root exact native readback; merge commit not asserted."
         }
       },
       "dcoAmendment": {
@@ -108444,7 +108624,7 @@
       "followup": {
         "sourceHead": "5d6acbaf75044c3e75f1ce10c3b4643fc6c347b7",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
+        "nextAction": "Await existing maintainer review/merge through the ordinary collector; no additional outreach or author recovery remains.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T22:32:22.496878+00:00",
         "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
@@ -108457,7 +108637,7 @@
           "https://github.com/gvisor/gvisor/pull/17490#pullrequestreview-6118947258",
           "https://github.com/gvisor/gvisor/pull/17490#discussion_r4744266598"
         ],
-        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
+        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
         "disposition": "Equivalent rebase 5d6acbaf75 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
         "currentAssessment": {
           "file": "proctor17490-readiness-assessment.json",
@@ -108572,6 +108752,18 @@
             "job": "01a23e09-3d2a-4e94-ba42-a258be9ff2cd",
             "exit": 0,
             "downstreamJobsStarted": true
+          },
+          "terminalCI": {
+            "firstPass": {
+              "build": 3832,
+              "result": "PASS"
+            },
+            "main": {
+              "build": 56388,
+              "result": "PASS"
+            },
+            "quorum": "1/2; parth already requested",
+            "source": "Root exact-head milestone, no new poll"
           }
         }
       },
@@ -121192,6 +121384,50 @@
           "https://buildkite.com/gvisor/first-pass/builds/3821"
         ]
       }
+    },
+    {
+      "id": "branch:first-pass-source-runtime-bzip2-only",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "ci/source-runtime-bzip2-only-20261203",
+      "head": "2b6647d61990c525e62f432095e733667d1f5d56",
+      "title": "Build only the archive installed by source CI",
+      "url": "https://github.com/tamird/gvisor/commit/2b6647d61990c525e62f432095e733667d1f5d56",
+      "group": "bazel",
+      "status": "Prepared proposal",
+      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
+      "summary": "The source installer selects only the optimized bzip2 release it installs. The actual clean AMD64 Docker-backed caller built, copied and installed the archive, verified the installed runtime identity, and staged no zstd archive. Independent source review is complete. Wall-time and quota savings are not established; source/publication approval remains pending.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "2b6647d61990c525e62f432095e733667d1f5d56",
+        "url": "https://github.com/tamird/gvisor/commit/2b6647d61990c525e62f432095e733667d1f5d56",
+        "title": "Build only the archive installed by source CI",
+        "summary": "Open a one-commit PR for 2b6647d619? The Buildkite source installer builds only its optimized bzip2 archive. On a clean AMD64 worker, the actual hook commands built and copied the archive, extracted it into /usr/local/bin, and the installed runsc reported 2b6647d61990. No zstd archive was staged.",
+        "body": "Open a one-commit PR for 2b6647d619? The Buildkite source installer builds only its optimized bzip2 archive. On a clean AMD64 worker, the actual hook commands built and copied the archive, extracted it into /usr/local/bin, and the installed runsc reported 2b6647d61990. No zstd archive was staged.",
+        "reviewCommand": "git show 2b6647d61990c525e62f432095e733667d1f5d56",
+        "recordedAt": "2026-12-03T23:17:27.578377+00:00"
+      },
+      "followup": {
+        "owner": "fd_review",
+        "sourceHead": "2b6647d61990c525e62f432095e733667d1f5d56",
+        "disposition": "Qualified exact fork source; pending contributor source/publication decision. No upstream submission.",
+        "nextAction": "Root presents the existing exact source/publication question after tracker readback. Apply approved DCO only after the user approves this source; no duplicate qualification.",
+        "recheckCondition": "Contributor source/publication decision or genuine new source/qualification finding.",
+        "qualificationRun": 47223386899,
+        "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
+        "observedAt": "2026-12-03T23:17:27.578377+00:00"
+      },
+      "evidence": [
+        {
+          "label": "Exact one-commit proposal",
+          "url": "https://github.com/tamird/gvisor/commit/2b6647d61990c525e62f432095e733667d1f5d56"
+        },
+        {
+          "label": "Actual clean Docker-backed source installer qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47223386899"
+        }
+      ]
     }
   ],
   "edges": [
@@ -163994,5 +164230,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T22:59:01.299718+00:00"
+  "updatedAt": "2026-12-03T23:17:27.578377+00:00"
 }
