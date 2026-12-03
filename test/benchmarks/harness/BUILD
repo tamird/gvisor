@@ -31,6 +31,7 @@ sh_binary(
     data = [
         "//:release",
         "//images:benchmark_alpine_load",
+        "//tools/benchmark/paired",
     ],
     tags = ["manual"],
     visibility = ["//:sandbox"],

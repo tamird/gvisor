@@ -132,5 +132,9 @@ if test "$#" -eq 0; then
     echo "HOST_DOCKER_RUNTIME_PASS=$selected"
   done
 else
-  "$@" --config_path="$config"
+  echo "29b996500bcff306d8780a92405b0d92705d4d33ec11d6b43dcfc7f3fb277a8f  $work/release/runsc" | sha256sum --check
+  test "$(docker image inspect "$image" --format '{{.Id}}')" = sha256:b92841763c5c2140a20eeb2a44e94ebb0e80fd51d9d6b5895ea72fa999525d68
+  paired=("$runfiles"/tools/benchmark/paired/*/paired)
+  test "${#paired[@]}" = 1 && test -x "${paired[0]}"
+  "${paired[0]}" -cases '{"//test/benchmarks/base:startup_test":["StartupEmpty-4"]}' -- "$@" --config_path="$config"
 fi
