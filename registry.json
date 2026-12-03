@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T19:24:31.750145+00:00",
+    "updatedAt": "2026-12-03T19:35:01.970376+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -26825,9 +26825,9 @@
       "title": "Audit declared npm artifact licenses",
       "url": "https://github.com/tamird/gvisor/commit/33d097747a749b580ea5f11f7a0f206b85bd2523",
       "group": "release",
-      "status": "Validating the Node consumer and reviewing the revised npm checker",
-      "updatedAt": "2026-12-03T19:16:32.198787+00:00",
-      "summary": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive. Verify passed all 779 dependencies with both classifier prerequisites integrated.",
+      "status": "Qualified with the Node 26.12.0 consumer; waiting for classifiers",
+      "updatedAt": "2026-12-03T19:35:01.970376+00:00",
+      "summary": "33d097747a passed source lint, owning tests and independent review. With both classifier prerequisites integrated, Verify passed all 779 catalog entries, including 317 documentation and 235 ESLint packages from the pinned Node locks.",
       "evidence": [
         {
           "label": "Owning checks and lint PASS",
@@ -26836,10 +26836,10 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "disposition": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive. Verify passed all 779 dependencies with both classifier prerequisites integrated.",
+        "disposition": "33d097747a passed source lint, owning tests and independent review. With both classifier prerequisites integrated, Verify passed all 779 catalog entries, including 317 documentation and 235 ESLint packages from the pinned Node locks.",
         "sourceHead": "33d097747a749b580ea5f11f7a0f206b85bd2523",
         "observedAt": "2026-11-24T00:28:40.976210+00:00",
-        "nextAction": "Complete source lint on 33d097747a and keep delivery paired with its approved Node consumer. The two classifier prerequisites remain outstanding.",
+        "nextAction": "After #15146 and the Python/BSD notice classifier land, bring the checker and its approved Node 26.12.0 consumer forward together for publication review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8facdc0012a7714662f8c40a9cc5db1030ee2864",
           "https://github.com/gvisor/gvisor/commit/0cf6f98cb89bf2d9fbc6886bc11085a895b4eb23",
@@ -26869,13 +26869,13 @@
           "observedAt": "2026-12-03T19:16:32.198787+00:00",
           "state": "present",
           "canonicalPRs": [],
-          "nextAction": "Inspect the integrated Verify result for all 552 npm records and eight policy exceptions, then complete independent source review. Deliver the checker with its Node consumer after the classifier prerequisite.",
-          "recheckCondition": "Integrated Verify completes or a source reviewer reports a finding.",
+          "nextAction": "After #15146 and the Python/BSD notice classifier land, bring the checker and its approved Node 26.12.0 consumer forward together for publication review.",
+          "recheckCondition": "A classifier prerequisite lands or the Node consumer changes.",
           "owner": "root"
         },
         "technicalOwner": "approved_delivery_batch",
-        "recheckCondition": "Source lint completes or a classifier prerequisite lands.",
-        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
+        "recheckCondition": "A classifier prerequisite lands or the Node consumer changes.",
+        "curatedAt": "2026-12-03T19:35:01.970376+00:00",
         "qualification": {
           "source": "33d097747a749b580ea5f11f7a0f206b85bd2523",
           "test": "https://github.com/tamird/gvisor/actions/runs/47182626529",
@@ -26912,7 +26912,8 @@
           "at": "2026-12-03T19:16:32.198787+00:00",
           "note": "Revised the checker to read only the two commit-pinned npm locks and consolidated the manual artifact-audit tests."
         }
-      ]
+      ],
+      "recheckCondition": "A classifier prerequisite lands or the Node consumer changes."
     },
     {
       "id": "branch:fix/license-python-bsd-notices",
@@ -102119,8 +102120,8 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-03T18:56:24.451081+00:00",
-      "summary": "Tamir approved dd9655f7a and DCO. Native/systrap syscall tests, the syscall unit suite and NoGo are running. Ten same-source poll workload medians varied by 2.30% to 43.37%; the current measurement cannot support a candidate comparison.",
+      "updatedAt": "2026-12-03T19:35:01.970376+00:00",
+      "summary": "Tamir approved dd9655f7a and DCO. All eight native and systrap poll, ppoll, select and pselect suites passed. The Linux syscall unit test passed and NoGo reused a passing result. Independent review confirmed that only successful registration transfers file ownership.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -102218,10 +102219,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "fd_review",
-        "nextAction": "Complete tests and independent review on dd9655f7a. Publication awaits a stable same-source baseline.",
+        "nextAction": "Hold publication until a stable same-source benchmark can support a candidate comparison. All ten previous workload medians varied by 2.30% to 43.37%. The paired Go runner cannot consume the C++ poll results.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T18:56:24.451081+00:00",
-        "recheckCondition": "Functional qualification completes or a materially different performance setup is available.",
+        "recheckCondition": "A worker and launcher can alternate optimized systrap runs and report all ten poll cases.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102264,8 +102265,8 @@
             }
           }
         ],
-        "disposition": "Tamir approved dd9655f7a and DCO. Native/systrap syscall tests, the syscall unit suite and NoGo are running. Ten same-source poll workload medians varied by 2.30% to 43.37%; the current measurement cannot support a candidate comparison.",
-        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
+        "disposition": "Tamir approved dd9655f7a and DCO. All eight native and systrap poll, ppoll, select and pselect suites passed. The Linux syscall unit test passed and NoGo reused a passing result. Independent review confirmed that only successful registration transfers file ownership.",
+        "curatedAt": "2026-12-03T19:35:01.970376+00:00",
         "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66"
       },
       "dcoAmendment": {
@@ -102290,7 +102291,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Recheck on qualification and review results.",
+      "recheckCondition": "A worker and launcher can alternate optimized systrap runs and report all ten poll cases.",
       "refinement": {
         "before": {
           "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4"
@@ -114002,13 +114003,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
+      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed, but cold local failed ARM toolchain admission, leaving no successful cold comparison. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
-        "nextAction": "Root assesses the scoped measurement evidence and cold-local toolchain prerequisite before any new RBE proposal. Preserve the withdrawn issue edit and separate #18050 review/admission lifecycle; no additional runs or outreach are implied.",
-        "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
+        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
+        "nextAction": "Root owns the completion wait for cold-local run 47186423234. Inspect actual target coverage, execution and wall time when it completes; account for the eight-job local configuration when interpreting the result.",
+        "recheckCondition": "Cold-local run 47186423234 reaches a terminal result.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -114038,7 +114039,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-11-29T10:04:25.553682+00:00",
+        "curatedAt": "2026-12-03T19:35:01.970376+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -114411,7 +114412,15 @@
             "localResult": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B",
             "localDiagnosis": "The local command kept --config=buildbuddy's AMD64/ARM64 execution platforms and rbe_native_c; clearing --remote_executor and selecting local spawns left an ARM64 Go tool selected on AMD64 and the required cross compiler absent.",
             "evidence": "https://github.com/tamird/gvisor/actions/runs/46175344500/artifacts/15276706734",
-            "preflight": "Before a cold run of all 894 targets, verify cache-only execution platforms, SDK architecture and cross compiler in the action graph. The canonical default_x86_64:5d12c16f9c4ad806 image (sha256:2e57d91fbce58ed6f9653aa4f976b78ea388305da7cdfb41d1eea1a594e81606) declares crossbuild-essential-arm64 and Bazel 9.3.1."
+            "preflight": "Before a cold run of all 894 targets, verify cache-only execution platforms, SDK architecture and cross compiler in the action graph. The canonical default_x86_64:5d12c16f9c4ad806 image (sha256:2e57d91fbce58ed6f9653aa4f976b78ea388305da7cdfb41d1eea1a594e81606) declares crossbuild-essential-arm64 and Bazel 9.3.1.",
+            "preflightResult": "Native Go SDK execution and ARM64 GCC selection passed in the pinned builder.",
+            "preflightRun": "https://github.com/tamird/gvisor/actions/runs/47185837832",
+            "coldLocalMeasurement": {
+              "url": "https://github.com/tamird/gvisor/actions/runs/47186423234",
+              "jobs": 8,
+              "owner": "root",
+              "scope": "Fresh container and output; remote cache traffic disabled; image pull excluded from elapsed time."
+            }
           },
           "limits": [
             "One full-job observation per final condition, retained RBE50 reused; local50 control was later, not contemporaneous. No confidence interval or statistical-significance claim.",
@@ -114476,8 +114485,8 @@
           "at": "2026-12-01T01:20:49.383201+00:00"
         }
       },
-      "updatedAt": "2026-11-29T10:04:25.553682+00:00",
-      "recheckCondition": "A concrete decision based on the scoped measurements, or substantive #18050 review/admission change.",
+      "updatedAt": "2026-12-03T19:35:01.970376+00:00",
+      "recheckCondition": "Cold-local run 47186423234 reaches a terminal result.",
       "reviewWatch": {
         "inspected": [
           {
