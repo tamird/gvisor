@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T21:28:39.124323+00:00",
+    "updatedAt": "2026-12-03T21:43:41.181231+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3216,13 +3216,13 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
-      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. The DCO check passed.",
+      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
+      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. DCO and First Pass 3820 passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. The DCO check passed.",
+        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. DCO and First Pass 3820 passed.",
         "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
@@ -3238,11 +3238,13 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "An exact-head check completes or either reviewer responds.",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "curatedAt": "2026-12-03T21:43:41.181231+00:00",
         "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4",
         "currentPublishedChecks": {
           "head": "3a3b58292ea539521982d081322112a431df334e",
-          "DCO": "SUCCESS"
+          "DCO": "SUCCESS",
+          "firstPass": "SUCCESS",
+          "firstPassURL": "https://buildkite.com/gvisor/first-pass/builds/3820"
         }
       },
       "head": "3a3b58292ea539521982d081322112a431df334e",
@@ -3318,6 +3320,10 @@
         {
           "label": "ARM64 tmpfs tests and test NoGo",
           "url": "https://github.com/tamird/gvisor/actions/runs/47187322986"
+        },
+        {
+          "label": "Passing First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3820"
         }
       ],
       "refinement": {
@@ -12765,13 +12771,13 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
-      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. The DCO check passed.",
+      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
+      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. DCO and First Pass 3821 passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. The DCO check passed.",
+        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. DCO and First Pass 3821 passed.",
         "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
@@ -12802,7 +12808,7 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "An exact-head check completes or a reviewer responds.",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "curatedAt": "2026-12-03T21:43:41.181231+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -12842,7 +12848,9 @@
         },
         "currentPublishedChecks": {
           "head": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
-          "DCO": "SUCCESS"
+          "DCO": "SUCCESS",
+          "firstPass": "SUCCESS",
+          "firstPassURL": "https://buildkite.com/gvisor/first-pass/builds/3821"
         },
         "callerCompletion": {
           "state": "Reviewed seven-file caller completion plus zone-policy regression; original PR head unchanged. Egress48 named cases and both-architecture Nogo PASS; remaining scoped owner results recorded separately.",
@@ -13274,6 +13282,10 @@
         {
           "label": "Checkpoint wait ownership fix",
           "url": "https://github.com/gvisor/gvisor/pull/18049"
+        },
+        {
+          "label": "Passing First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3821"
         }
       ],
       "number": 15730,
@@ -119596,16 +119608,16 @@
       "url": "https://github.com/google/gvisor/pull/18049",
       "head": "ecf50964e86f5c565bee988acdebc00f973a98df",
       "status": "merged",
-      "summary": "Etienne merged the statefile wait fix at 70da515f5 after Ryan approved. Main build 56383 is the first natural run on the merged commit.",
-      "updatedAt": "2026-12-03T21:08:51.883826+00:00",
+      "summary": "Merged at 70da515f5. On the merge, main 56383 passed the uncached cmd suite on amd64 cgroupv2 (12.0s), amd64 cgroupv1 (13.2s) and arm64 (8.2s).",
+      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
         "approvedSource": "77c39a2438d0701304016f8a2845eb8614c838a3",
-        "disposition": "Etienne merged the statefile wait fix at 70da515f5 after Ryan approved. Main build 56383 is the first natural run on the merged commit.",
-        "nextAction": "Use subsequent ordinary CI observations to check for recurrence of the checkpoint wait failure.",
+        "disposition": "Merged at 70da515f5. On the merge, main 56383 passed the uncached cmd suite on amd64 cgroupv2 (12.0s), amd64 cgroupv1 (13.2s) and arm64 (8.2s).",
+        "nextAction": "Handle any later TestStatefile/wire ECHILD recurrence as new evidence.",
         "recheckCondition": "The ordinary CI feed records a post-merge TestStatefile/wire failure.",
-        "curatedAt": "2026-12-03T21:08:51.883826+00:00",
+        "curatedAt": "2026-12-03T21:43:41.181231+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
         "admission": {
           "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
@@ -120711,6 +120723,10 @@
         {
           "label": "First Pass #3812",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3812"
+        },
+        {
+          "label": "First Pass 3821 rejected a directory at the loader’s stdin descriptor 253 in both TestRunRecordsHostFS variants",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3821"
         }
       ],
       "followup": {
@@ -120723,6 +120739,53 @@
         "disposition": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji."
       },
       "recheckCondition": "A reviewer responds or the PR head changes."
+    },
+    {
+      "id": "branch:state-map-fixture-inventory",
+      "type": "branch",
+      "group": "tests",
+      "repo": "tamird/gvisor",
+      "ref": "review/state-map-test-inventory-20261203",
+      "head": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+      "status": "Awaiting contributor review",
+      "url": "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+      "title": "Exercise each generated state map type once",
+      "summary": "One line removes 2,912 identical map subtests. Fourteen interface fixtures have the same [1]any type, and both map constructors discard their contents.",
+      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "title": "Exercise each generated state map type once",
+        "head": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+        "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+        "url": "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+        "requestedAt": "2026-12-03T21:43:41.181231+00:00",
+        "summary": "Open a standalone PR for the state-test timeout fix?",
+        "body": "First Pass 3821 hit the suite’s 60-second deadline and passed in 56.6 seconds on retry. The fork checked every old empty and populated map against the retained fixture of the same type and value. All 6,496 retained map subtests, the full suite and its NoGo check passed."
+      },
+      "evidence": [
+        {
+          "label": "Fixture inventory, full state suite and NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213"
+        },
+        {
+          "label": "First Pass timeout and successful retry",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3821"
+        }
+      ],
+      "followup": {
+        "owner": "fd_review",
+        "sourceHead": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+        "curatedAt": "2026-12-03T21:43:41.181231+00:00",
+        "disposition": "One line removes 2,912 identical map subtests. Fourteen interface fixtures have the same [1]any type, and both map constructors discard their contents.",
+        "nextAction": "Tamir reviews the standalone PR proposal, then fd_review delivers the approved source.",
+        "recheckCondition": "Tamir decides or the proposed source changes.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+          "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213",
+          "https://buildkite.com/gvisor/first-pass/builds/3821"
+        ]
+      }
     }
   ],
   "edges": [
