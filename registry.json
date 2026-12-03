@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T18:43:24.226Z",
+    "updatedAt": "2026-12-03T18:48:02.009Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3216,14 +3216,14 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-11-17T19:05:02.369627+00:00",
-      "summary": "The November 4 rebase onto master 183a39d1b is published at e438da4be. GitHub reports the head is mergeable. All four Nogo targets passed on AMD64 and ARM64. On native AMD64, 171 TMPFS and 40 VFS cases passed, including both new SIGBUS cases. No cases were skipped. The earlier changes-requested review remains on the PR.\n\nOn October 25 the 12:53 provider snapshot reported e1e9c4ea0 mergeable. That source preserved the device-file credential callback with the landed Filesystem identity accessors. Its reconciliation did not include a runtime replay or fresh approval.\n\nHistorical source-specific record:\n\nThe requested post-#16046 rebase is published at 40f478e8cb1f on master 077ee528716d, which contains 82aa7f55a. Independent review verified patch equivalence. Earlier validation, approvals and reviewer requests retain their original source identities; this rebase does not claim fresh approval or passing current-head CI.\n\nPreserved earlier source record:\n\nThe published mechanical rebase is at dc2687aa226e on master 3f35bca89c44. Independent review confirms the topic additions and removals, author and commit message are unchanged. Current-head public checks and maintainer review are reported in the live snapshot; older approvals remain historical. No prior approving reviewer was recorded; none was invented for outreach.\n\nEarlier source-specific record:\n\nThe contributor-approved Init explanation is published at ebebea2d3997 after the source-preserving rebase. It explains why field guards keep exclusive initialization writes checked. The existing discussion received a reply and was resolved. Maintainer follow-up is pending; the native review re-request returned HTTP 404, so no successful new request is claimed.\n\nAyush’s resolved longer-term analyzer suggestion preceded his formal approval of c84ba7677. The proposed change to work around that suggestion was withdrawn.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "summary": "Rebased onto 4bf63f17c, preserving upstream checkWritable. VFS and tmpfs tests and NoGo passed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "fe7a0f8e0b2e9201849722166041682662e0d21e",
-        "observedAt": "2026-11-17T19:05:02.369627+00:00",
-        "disposition": "Retired the proposed amendment and reply. Ayush’s long-term suggestion is in a resolved thread, and he approved the existing PR head.",
-        "nextAction": "Follow the existing c84ba7677 PR head for upstream disposition. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "sourceHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
+        "observedAt": "2026-12-03T18:48:02.009Z",
+        "disposition": "Rebased onto 4bf63f17c, preserving upstream checkWritable. VFS and tmpfs tests and NoGo passed.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
           "https://github.com/google/gvisor/pull/14343#pullrequestreview-5818560303",
@@ -3233,9 +3233,10 @@
           "https://github.com/tamird/gvisor/commit/fe7a0f8e0b2e9201849722166041682662e0d21e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "A check completes or a reviewer responds on a0ac75a53.",
+        "curatedAt": "2026-12-03T18:48:02.009Z"
       },
-      "head": "fe7a0f8e0b2e9201849722166041682662e0d21e",
+      "head": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
       "evidence": [
         {
           "label": "TMPFS guard and unguarded control on AMD64 and ARM64",
@@ -3288,6 +3289,14 @@
         {
           "label": "Etienne’s lock-comment request",
           "url": "https://github.com/google/gvisor/pull/14343#discussion_r4260325076"
+        },
+        {
+          "label": "Published rebase and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7388621408"
+        },
+        {
+          "label": "Affected targets on the rebased source",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47176150072"
         }
       ],
       "refinement": {
@@ -12729,14 +12738,14 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T18:25:23.706900+00:00",
-      "summary": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "summary": "Tamir approved source 604ca4fb58. The current-parent TCP performance gate remains open.",
       "followup": {
         "owner": "root",
         "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
         "observedAt": "2026-12-03T18:25:23.706900+00:00",
-        "disposition": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
-        "nextAction": "Tamir can review the source now. The qualification owner needs a stable current-parent TCP download baseline before measuring the candidate.",
+        "disposition": "Tamir approved source 604ca4fb58. The current-parent TCP performance gate remains open.",
+        "nextAction": "Establish stable same-source TCP download measurements before comparing the candidate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12761,8 +12770,8 @@
           "https://github.com/tamird/gvisor/actions/runs/47172534458"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement.",
-        "curatedAt": "2026-12-03T18:25:23.706900+00:00",
+        "recheckCondition": "Stable baseline or new evidence about the measurement limitation.",
+        "curatedAt": "2026-12-03T18:48:02.009Z",
         "priorImportNextAction": "Importing maintainer must read the original failed internal job and provide the first actionable error or correct the internal change. Root follows the exact source/import without guessing a source fix. DCO import coordination: Root coordinates #17626 at 0e17e2f614e9. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17626,
@@ -13318,6 +13327,19 @@
           "at": "2026-11-12T20:48:33+00:00",
           "note": "Published as 6eb3e7f3e with the same tested tree. The commit message and PR show the four archived TCP throughput benchstat rows for the earlier measured revision.",
           "postedURL": "https://github.com/google/gvisor/pull/15730"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Review the netip rebase source",
+          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+          "baseHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
+          "url": "https://github.com/tamird/gvisor/commit/604ca4fb58c0a35af9242c64b308235bca89bf8c",
+          "summary": "Optional code review of 604ca4fb5. Publication remains held on the current TCP throughput comparison.",
+          "body": "The rebase preserves PrefixFrom for callers added on master and removes redundant address conversions in the egress filter. AMD64 and ARM64 exercised the changed code. The ARM64 netgofer test timed out once and passed with a diagnostic deadline on both the candidate and its parent.\n\nAcross 12 same-source iperf pairs, upload ranged from 1.151 to 1.260 GB/s and download from 0.713 to 2.276 GB/s. The median absolute within-pair differences were 1.7% and 36.1%, respectively. A candidate comparison needs a more stable download baseline.",
+          "requestedAt": "2026-12-03T18:25:23.706900+00:00",
+          "at": "2026-12-03T18:48:02.009Z",
+          "outcome": "approved"
         }
       ],
       "reapproval": {
@@ -13347,18 +13369,7 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Review the netip rebase source",
-        "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
-        "baseHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "url": "https://github.com/tamird/gvisor/commit/604ca4fb58c0a35af9242c64b308235bca89bf8c",
-        "summary": "Optional code review of 604ca4fb5. Publication remains held on the current TCP throughput comparison.",
-        "body": "The rebase preserves PrefixFrom for callers added on master and removes redundant address conversions in the egress filter. AMD64 and ARM64 exercised the changed code. The ARM64 netgofer test timed out once and passed with a diagnostic deadline on both the candidate and its parent.\n\nAcross 12 same-source iperf pairs, upload ranged from 1.151 to 1.260 GB/s and download from 0.713 to 2.276 GB/s. The median absolute within-pair differences were 1.7% and 36.1%, respectively. A candidate comparison needs a more stable download baseline.",
-        "requestedAt": "2026-12-03T18:25:23.706900+00:00"
-      }
+      "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement."
     },
     {
       "id": "pr:15413",
@@ -55737,12 +55748,12 @@
       "number": 16710,
       "group": "bazel",
       "ref": "review/stateify-output-path",
-      "head": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
+      "head": "38eb9386433eac80bc029d06c1077832fd8f327a",
       "title": "Generate checkpoint methods without a host shell",
       "url": "https://github.com/google/gvisor/pull/16710",
       "status": "open",
-      "summary": "New native approval from manninglucas is recorded on exact ddc89a6409. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-      "updatedAt": "2026-11-26T03:11:52.515605+00:00",
+      "summary": "Rebased onto 4bf63f17c with both stateify sources and upstream pure-Go mode. Checkpoint tests and stateify NoGo passed.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
       "evidence": [
         {
           "label": "Seven identical production outputs and scratch qualification",
@@ -55891,6 +55902,14 @@
         {
           "label": "Exact-head pre-agent quota receipt",
           "url": "https://buildkite.com/gvisor/first-pass/builds/2985#01a215cd-906d-4abd-b65a-7549b4ceab5b"
+        },
+        {
+          "label": "Published rebase and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16710#issuecomment-7388572518"
+        },
+        {
+          "label": "Affected targets on the rebased source",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47176149077"
         }
       ],
       "settledReviews": [
@@ -55940,11 +55959,11 @@
         }
       ],
       "followup": {
-        "owner": "root / approved_rebase_queue",
-        "sourceHead": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
-        "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "disposition": "New native approval from manninglucas is recorded on exact ddc89a6409. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Existing owner follows native CI/review events and quota availability. Conflict preparation/source delivery is complete; no unchanged retry, old-head failure transfer, duplicate review request or merge operation. Preserve independent import, performance and substantive review conditions.",
+        "owner": "root",
+        "sourceHead": "38eb9386433eac80bc029d06c1077832fd8f327a",
+        "observedAt": "2026-12-03T18:48:02.009Z",
+        "disposition": "Rebased onto 4bf63f17c with both stateify sources and upstream pure-Go mode. Checkpoint tests and stateify NoGo passed.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16710",
           "https://github.com/tamird/gvisor/commit/b5a8cd681",
@@ -55962,7 +55981,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/2985#01a215cd-906d-4abd-b65a-7549b4ceab5b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual source-bound CI/reviewer response, quota availability or prerequisite/lifecycle change.",
+        "recheckCondition": "A check completes or a reviewer responds on 38eb93864.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -55986,7 +56005,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
+        "curatedAt": "2026-12-03T18:48:02.009Z",
         "candidate": {
           "head": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
           "base": "3e9bbb3cc75e4dd3d074541d5e43b5adbc4dfcfc",
@@ -100565,11 +100584,11 @@
       "url": "https://github.com/google/gvisor/pull/17279",
       "status": "open",
       "ref": "research/syscall-overlay-test-scratch",
-      "head": "3899dbfd26ff1c0e5979da892f1331643f286b24",
+      "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
-      "updatedAt": "2026-12-03T18:32:39.899Z",
-      "summary": "Stock master reproduced EBUSY. The ARM64 bridge test passed with ordinary scratch and a path containing both overlay delimiters.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "summary": "Published the approved overlay scratch fix. ARM64 bridge passed with ordinary scratch and with both delimiters in its path. Replied to Ayush and re-requested his review.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100590,6 +100609,14 @@
         {
           "label": "Approved change published as #17279",
           "url": "https://github.com/google/gvisor/pull/17279"
+        },
+        {
+          "label": "Published rebase and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17279#discussion_r4789698506"
+        },
+        {
+          "label": "Affected targets on the rebased source",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47174241919"
         }
       ],
       "settledReviews": [
@@ -100605,14 +100632,28 @@
           "at": "2026-11-09T16:23:10+00:00",
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17279"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Review the overlay scratch-path amendment",
+          "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
+          "baseHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
+          "url": "https://github.com/tamird/gvisor/commit/1616a727c758fb29e57684bf054a0a613a9af0fa",
+          "summary": "Stock master reproduced EBUSY. The ARM64 bridge test passed with ordinary scratch and a path containing both overlay delimiters.",
+          "body": "Use a temporary symlink when the scratch path contains a colon or comma. The backing files stay on the scratch filesystem.\n\nValidation: https://github.com/tamird/gvisor/actions/runs/47174241919\n\ngit range-diff 3899dbfd26^! 1616a727c7^!",
+          "requestedAt": "2026-12-03T18:32:39.899Z",
+          "at": "2026-12-03T18:48:02.009Z",
+          "outcome": "approved",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17279#discussion_r4789698506"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
-        "observedAt": "2026-12-03T18:32:39.899Z",
-        "disposition": "Stock master reproduced EBUSY. The ARM64 bridge test passed with ordinary scratch and a path containing both overlay delimiters.",
-        "nextAction": "Tamir to review the validated scratch-path amendment.",
+        "sourceHead": "1616a727c758fb29e57684bf054a0a613a9af0fa",
+        "observedAt": "2026-12-03T18:48:02.009Z",
+        "disposition": "Published the approved overlay scratch fix. ARM64 bridge passed with ordinary scratch and with both delimiters in its path. Replied to Ayush and re-requested his review.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100631,7 +100672,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47174241919"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Recheck on Tamir’s review or new upstream feedback.",
+        "recheckCondition": "A check completes or a reviewer responds on 1616a727c.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100655,9 +100696,8 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T18:32:39.899Z",
-        "technicalOwner": "graph_validation",
-        "candidateHead": "1616a727c758fb29e57684bf054a0a613a9af0fa"
+        "curatedAt": "2026-12-03T18:48:02.009Z",
+        "technicalOwner": "graph_validation"
       },
       "dcoAmendment": {
         "oldHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
@@ -100681,18 +100721,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Recheck on Tamir’s review or new upstream feedback.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Review the overlay scratch-path amendment",
-        "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
-        "baseHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
-        "url": "https://github.com/tamird/gvisor/commit/1616a727c758fb29e57684bf054a0a613a9af0fa",
-        "summary": "Stock master reproduced EBUSY. The ARM64 bridge test passed with ordinary scratch and a path containing both overlay delimiters.",
-        "body": "Use a temporary symlink when the scratch path contains a colon or comma. The backing files stay on the scratch filesystem.\n\nValidation: https://github.com/tamird/gvisor/actions/runs/47174241919\n\ngit range-diff 3899dbfd26^! 1616a727c7^!",
-        "requestedAt": "2026-12-03T18:32:39.899Z"
-      }
+      "recheckCondition": "A check completes or a reviewer responds on 1616a727c."
     },
     {
       "id": "pr:17280",
@@ -102087,8 +102116,8 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-03T18:32:39.899Z",
-      "summary": "The current-master revision uses local ownership for deferred DecRef, including zero-timeout polls with nil state.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "summary": "Current-master 0ab3b292a9 passed native and systrap poll/ppoll/select/pselect and Linux syscall unit and NoGo checks. Independent source review cleared reference ownership.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -102109,6 +102138,14 @@
         {
           "label": "Fork-only regression: stock called cleanup once, the fix zero times",
           "url": "https://github.com/tamird/gvisor/actions/runs/42533442136/artifacts/13638503356"
+        },
+        {
+          "label": "Native and systrap poll family",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47175157376"
+        },
+        {
+          "label": "Linux syscall unit and NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47175162345"
         }
       ],
       "settledReviews": [
@@ -102153,10 +102190,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Validate zero-timeout and blocking poll paths, then finish performance and independent review.",
+        "nextAction": "stack_review owns the remaining performance gate.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T18:32:39.899Z",
-        "recheckCondition": "Recheck on qualification and review results.",
+        "recheckCondition": "Performance gate yields usable measurements or a specific limitation.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102193,8 +102230,8 @@
             }
           }
         ],
-        "disposition": "The current-master revision uses local ownership for deferred DecRef, including zero-timeout polls with nil state.",
-        "curatedAt": "2026-12-03T18:32:39.899Z",
+        "disposition": "Current-master 0ab3b292a9 passed native and systrap poll/ppoll/select/pselect and Linux syscall unit and NoGo checks. Independent source review cleared reference ownership.",
+        "curatedAt": "2026-12-03T18:48:02.009Z",
         "candidateHead": "0ab3b292a91964eab2bd9b4377781d14c789f55b"
       },
       "dcoAmendment": {
@@ -108397,9 +108434,9 @@
       "number": 16871,
       "group": "bazel",
       "status": "open",
-      "head": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
-      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Published e1deabd4f; GitHub reports it mergeable. Eight GitHub workflows and First Pass 3773 passed. Reviewers received the rebase notice.",
+      "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "summary": "Rebased onto 4bf63f17c with the MariaDB and Ollama entries. All three helper image contexts and the MariaDB context built.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -108412,11 +108449,11 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
-        "observedAt": "2026-12-03T14:59:19.496581+00:00",
+        "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+        "observedAt": "2026-12-03T18:48:02.009Z",
         "mergeable": "MERGEABLE",
-        "disposition": "Published e1deabd4f; GitHub reports it mergeable. Eight GitHub workflows and First Pass 3773 passed. Reviewers received the rebase notice.",
-        "nextAction": "Follow remaining CI and maintainer feedback.",
+        "disposition": "Rebased onto 4bf63f17c with the MariaDB and Ollama entries. All three helper image contexts and the MariaDB context built.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
@@ -108425,7 +108462,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/2650",
           "https://buildkite.com/gvisor/first-pass/builds/2650#01a20d8e-11f1-4c9f-a90e-7666c0c6704c"
         ],
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "recheckCondition": "A check completes or a reviewer responds on cfa7b6982.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -108459,8 +108496,7 @@
             }
           }
         ],
-        "candidateHead": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
-        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
+        "curatedAt": "2026-12-03T18:48:02.009Z"
       },
       "evidence": [
         {
@@ -108470,6 +108506,14 @@
         {
           "label": "All ten image archives from the exact rebased sources",
           "url": "https://github.com/tamird/gvisor/actions/runs/43133311587/job/130902467001"
+        },
+        {
+          "label": "Published rebase and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16871#issuecomment-7388572189"
+        },
+        {
+          "label": "Affected targets on the rebased source",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47176144068"
         }
       ],
       "dcoAmendment": {
@@ -120251,14 +120295,14 @@
       "id": "branch:hostnet-test-rootfs-fd",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/hostnet-test-rootfs-fd-20261203",
-      "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+      "ref": "review/shared-loader-test-args-20261203",
+      "head": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
       "title": "Keep stdin open in the host-network capability test",
-      "url": "https://github.com/tamird/gvisor/commit/4ebea783241749256bac76c04d9cd4c5fae12e2a",
+      "url": "https://github.com/tamird/gvisor/commit/0ba4d3e69833eae9e9bb119afc9bf694057602c9",
       "group": "tests",
-      "status": "Contributor review requested",
-      "summary": "TestHostnetWithRawSockets leaves RootfsUpperTarFD at zero. The loader takes ownership before checking CAP_NET_RAW, so the FD finalizer can close the test process’s stdin. A later boot test then imported a directory as guest stdin. Pass -1 for the absent tar descriptor.",
-      "updatedAt": "2026-12-03T16:18:19.632624+00:00",
+      "status": "Qualification in progress",
+      "summary": "Tamir approved 4ebea7832 with shared loader arguments. Revision 0ba4d3e69 uses testLoaderArgs for both constructors.",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
       "evidence": [
         {
           "label": "AMD64 boot suite",
@@ -120275,29 +120319,34 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+        "sourceHead": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
         "observedAt": "2026-12-03T16:18:19.632624+00:00",
-        "curatedAt": "2026-12-03T16:18:19.632624+00:00",
-        "disposition": "Open a standalone PR for this fixture fix? The AMD64 boot suite and 13 ARM64 targets, including boot_test, passed with identical fixture and affected loader code on the migration branch. Independent review is complete.",
-        "nextAction": "Open the standalone PR if Tamir approves.",
-        "recheckCondition": "Tamir decides on publication or the candidate changes.",
+        "curatedAt": "2026-12-03T18:48:02.009Z",
+        "disposition": "Tamir approved 4ebea7832 with shared loader arguments. Revision 0ba4d3e69 uses testLoaderArgs for both constructors.",
+        "nextAction": "Root owns qualification of the revised constructors.",
+        "recheckCondition": "The revised boot qualification completes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/47144382202",
           "https://github.com/tamird/gvisor/actions/runs/47145354041",
           "https://github.com/gvisor/gvisor/commit/a730d6cf72"
-        ]
+        ],
+        "candidateHead": "0ba4d3e69833eae9e9bb119afc9bf694057602c9"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
-        "baseHead": "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2",
-        "url": "https://github.com/tamird/gvisor/commit/4ebea783241749256bac76c04d9cd4c5fae12e2a",
-        "title": "Keep stdin open in the host-network capability test",
-        "body": "TestHostnetWithRawSockets leaves RootfsUpperTarFD at zero. The loader takes ownership before checking CAP_NET_RAW, so the FD finalizer can close the test process’s stdin. A later boot test then imported a directory as guest stdin. Pass -1 for the absent tar descriptor.",
-        "summary": "Open a standalone PR for this fixture fix? The AMD64 boot suite and 13 ARM64 targets, including boot_test, passed with identical fixture and affected loader code on the migration branch. Independent review is complete.",
-        "requestedAt": "2026-12-03T16:18:19.632624+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
+          "baseHead": "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2",
+          "url": "https://github.com/tamird/gvisor/commit/4ebea783241749256bac76c04d9cd4c5fae12e2a",
+          "title": "Keep stdin open in the host-network capability test",
+          "body": "TestHostnetWithRawSockets leaves RootfsUpperTarFD at zero. The loader takes ownership before checking CAP_NET_RAW, so the FD finalizer can close the test process’s stdin. A later boot test then imported a directory as guest stdin. Pass -1 for the absent tar descriptor.",
+          "summary": "Open a standalone PR for this fixture fix? The AMD64 boot suite and 13 ARM64 targets, including boot_test, passed with identical fixture and affected loader code on the migration branch. Independent review is complete.",
+          "requestedAt": "2026-12-03T16:18:19.632624+00:00",
+          "at": "2026-12-03T18:48:02.009Z",
+          "outcome": "approved with requested shared loader arguments"
+        }
+      ]
     }
   ],
   "edges": [
@@ -146238,9 +146287,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-27T17:03:29.842766+00:00",
+      "updatedAt": "2026-12-03T18:48:02.009Z",
       "group": "analysis",
-      "summary": "Current 36-commit series: 0c7e69e35...0edf29aac. Source/endpoint/prefix audits and the verified 891-target corpus reuse remain accepted; publication gates stay open. The supported paginated live reader now works in a marker-only preflight. The remaining long-gRPC blocker is hosted executor lease loss: the original f828/e29 study ended with zero rows, BUILT only/no TestResult, status 13/no ActionResult. No comparison or new full study is inferred. #17884, FUSE mmap and precision gates remain separate.",
+      "summary": "Current 36-commit series: 0c7e69e35...0edf29aac. Source/endpoint/prefix audits and the verified 891-target corpus reuse remain accepted; publication gates stay open. The supported paginated live reader now works in a marker-only preflight. The remaining long-gRPC blocker is hosted executor lease loss: the original f828/e29 study ended with zero rows, BUILT only/no TestResult, status 13/no ActionResult. No comparison or new full study is inferred. #17884, FUSE mmap and precision gates remain separate. The transplant onto #17884 at 70cfb6609 has 29 conflicting paths; root owns the source integration.",
       "findings": [
         {
           "text": "Current series: 36 commits from 0c7e69e35 to 0edf29aac. First/final endpoint checks, the 36-prefix/1,044-anchor audit and two reviews are accepted. The original 891-target corpus is reused only at its verified source scope. The earlier 54-commit series is historical; publication gates remain open.",
@@ -146629,7 +146678,7 @@
           ]
         }
       ],
-      "nextStep": "Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
+      "nextStep": "Root owns integration with #17884 at 70cfb6609. The source transplant has 29 conflicting paths. Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
@@ -147123,7 +147172,7 @@
       "recheckCondition": "Material executor lease/retention evidence or an actual source/prerequisite event; no unchanged long retry.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
+        "nextAction": "Root owns integration with #17884 at 70cfb6609. The source transplant has 29 conflicting paths. Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
         "recheckCondition": "Material executor lease/retention evidence or an actual source/prerequisite event; no unchanged long retry."
       },
       "head": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
@@ -162968,5 +163017,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T18:43:24.226Z"
+  "updatedAt": "2026-12-03T18:48:02.009Z"
 }
