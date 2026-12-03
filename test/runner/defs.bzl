@@ -20,6 +20,10 @@ def _runner_test_impl(ctx):
     runner_content = "\n".join([
         "#!/bin/bash",
         "set -euf -x -o pipefail",
+        "if [[ ${TEST_RUN_NUMBER:-1} == 2 ]]; then",
+        "  export TEST_TMPDIR=\"$TEST_TMPDIR/ci-16:24,part\"",
+        "  mkdir -p \"$TEST_TMPDIR\"",
+        "fi",
         "if [[ -n \"${TEST_UNDECLARED_OUTPUTS_DIR}\" ]]; then",
         "  mkdir -p \"${TEST_UNDECLARED_OUTPUTS_DIR}\"",
         "  chmod a+rwx \"${TEST_UNDECLARED_OUTPUTS_DIR}\"",
