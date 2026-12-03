@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T21:43:41.181231+00:00",
+    "updatedAt": "2026-12-03T22:12:38.040362+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -67142,9 +67142,9 @@
       "head": "c53942792678277f0195068aa41ad17620dd9dd1",
       "title": "hostinet: skip the TCP linger wait on task exit",
       "url": "https://github.com/tamird/gvisor/commit/c53942792",
-      "status": "Landed-parent tests passed; performance and review pending",
-      "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "Landed-parent candidate fc6993573 is prepared on merged84708bc9. Separate baseline-only default-linger admission45999464492 passed one fresh remote case with FD1/FD64 rows and128 iterations each; its timings were discarded. This is baseline functional admission only, not candidate execution or paired performance. Original source/conditional opening authority and historical qualification scopes remain distinct from current-source review/performance acceptance.",
+      "status": "Corrected A/A dispatch blocked by automatic approval review",
+      "updatedAt": "2026-12-03T22:12:38.040362+00:00",
+      "summary": "Candidate fc6993573 passed functional admission. The first A/A run stopped before collecting samples because the paired recorder dependency was missing. The corrected control at 343b0cbf7 is ready for its execution override.",
       "evidence": [
         {
           "label": "Original Linux, hostinet and netstack XML: 12 passed, zero skips",
@@ -67185,6 +67185,14 @@
         {
           "label": "Default-linger functional admission, timings discarded",
           "url": "https://github.com/tamird/gvisor/actions/runs/45999464492"
+        },
+        {
+          "label": "Candidate functional admission passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211282317"
+        },
+        {
+          "label": "Original control analysis failed before any test ran",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47213275807"
         }
       ],
       "settledReviews": [
@@ -67205,8 +67213,8 @@
         "owner": "root",
         "sourceHead": "fc6993573a8fa1d47100d11e333dff8475637592",
         "observedAt": "2026-11-27T09:16:26.001122+00:00",
-        "disposition": "Landed-parent candidate fc6993573 is prepared on merged84708bc9. Separate baseline-only default-linger admission45999464492 passed one fresh remote case with FD1/FD64 rows and128 iterations each; its timings were discarded. This is baseline functional admission only, not candidate execution or paired performance. Original source/conditional opening authority and historical qualification scopes remain distinct from current-source review/performance acceptance.",
-        "nextAction": "Root consumes the assigned owner’s current-source qualification/performance disposition and final source review under the retained conditional opening grant. Parent landing and preparation are complete; do not repeat them, infer paired statistical clearance or rerun the admitted smoke case.",
+        "disposition": "Candidate fc6993573 passed functional admission. The first A/A run stopped before collecting samples because the paired recorder dependency was missing. The corrected control at 343b0cbf7 is ready for its execution override.",
+        "nextAction": "Await the exact operation override, then dispatch the corrected same-source control once.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16787",
           "https://github.com/tamird/gvisor/actions/runs/45999464492"
@@ -67223,7 +67231,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Actual current-source qualification/review/performance owner receipt or source/publication event.",
+        "recheckCondition": "Tamir decides the exact dispatch override or the proposed control source changes.",
         "landedParentAssessment": {
           "source": "c53942792678277f0195068aa41ad17620dd9dd1",
           "liveRef": "refs/heads/proposal/hostinet-exit-linger",
@@ -67237,7 +67245,7 @@
           "nextAction": "Prepare this landed-parent replay, replace historical non-ABI Linux implementation citations in source/record with retained black-box evidence, add authorized DCO, qualify the current process-exit/abortive tests in native/hostinet/netstack and affectedNoGo/source inputs, and perform final proportional source review before applying the existing openinggrant. No newquestion solelytoaskwhether16787landed.",
           "qualificationReuse": "Retain four IPv4/IPv6 positive/abortivecases each on Linux/hostinet/netstack and old AMDhostinetNoGo as historical source-bound evidence; preserve applicable performance/review requirements, no fresh clearance inferred."
         },
-        "curatedAt": "2026-11-27T14:54:23.907715+00:00",
+        "curatedAt": "2026-12-03T22:12:38.040362+00:00",
         "landedParentCandidate": {
           "head": "fc6993573a8fa1d47100d11e333dff8475637592",
           "parent": "84708bc9b0a3ceeee1357c3621ae25f9d9ba3c5f",
@@ -67260,6 +67268,32 @@
           "iterationsEach": 128,
           "timings": "Discarded; functional admission only",
           "pairedClearanceClaim": false
+        }
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Allow the blocked host-network exit benchmark control",
+        "url": "https://github.com/tamird/gvisor/commit/343b0cbf78c24159a6e448b3e52d78df6e1896f6",
+        "requestedAt": "2026-12-03T22:12:38.040362+00:00",
+        "summary": "Automatic approval review rejected the corrected workflow dispatch. It interpreted the instruction to skip API probes as also prohibiting the benchmark.",
+        "body": "Allow one POST to /repos/tamird/gvisor/actions/workflows/qualification.yml/dispatches using API version 2026-03-10 and this payload?\n\nThis runs a same-source control on the fork for 1 and 64 file descriptors. The candidate passed functional admission. The previous control stopped during Bazel analysis before collecting any samples.\n\nAutomatic approval review rejected the corrected workflow dispatch. It interpreted the instruction to skip API probes as also prohibiting the benchmark. The standing fork qualification grant still applies.\n\n```json\n{\n  \"ref\": \"master\",\n  \"inputs\": {\n    \"source\": \"343b0cbf78c24159a6e448b3e52d78df6e1896f6\",\n    \"architecture\": \"amd64\",\n    \"targets\": \"//test/syscalls:tcp_socket_test_runsc_systrap_hostnet\",\n    \"command\": \"test\",\n    \"bazel_options\": \"[\\\"--nostamp\\\", \\\"--strategy=TestRunner=remote\\\", \\\"--test_sharding_strategy=disabled\\\", \\\"--nocache_test_results\\\", \\\"--test_output=all\\\", \\\"--remote_download_outputs=all\\\", \\\"--test_env=GTEST_FILTER=AllInetTests/TcpSocketTest.DefaultLingerExitBenchmark/0\\\", \\\"--test_timeout=900\\\", \\\"--run_under=//tools/benchmark/paired:paired -cases='{\\\\\\\"//test/syscalls:tcp_socket_test_runsc_systrap_hostnet\\\\\\\":[\\\\\\\"HostinetExit/FDs=1\\\\\\\",\\\\\\\"HostinetExit/FDs=64\\\\\\\"]}' -pin-cpu=-1\\\"]\",\n    \"race\": \"false\"\n  }\n}\n```",
+        "nativeAction": {
+          "method": "POST",
+          "endpoint": "repos/tamird/gvisor/actions/workflows/qualification.yml/dispatches",
+          "apiVersion": "2026-03-10",
+          "payload": {
+            "ref": "master",
+            "inputs": {
+              "source": "343b0cbf78c24159a6e448b3e52d78df6e1896f6",
+              "architecture": "amd64",
+              "targets": "//test/syscalls:tcp_socket_test_runsc_systrap_hostnet",
+              "command": "test",
+              "bazel_options": "[\"--nostamp\", \"--strategy=TestRunner=remote\", \"--test_sharding_strategy=disabled\", \"--nocache_test_results\", \"--test_output=all\", \"--remote_download_outputs=all\", \"--test_env=GTEST_FILTER=AllInetTests/TcpSocketTest.DefaultLingerExitBenchmark/0\", \"--test_timeout=900\", \"--run_under=//tools/benchmark/paired:paired -cases='{\\\"//test/syscalls:tcp_socket_test_runsc_systrap_hostnet\\\":[\\\"HostinetExit/FDs=1\\\",\\\"HostinetExit/FDs=64\\\"]}' -pin-cpu=-1\"]",
+              "race": "false"
+            }
+          },
+          "reason": "Although fork qualification is generally authorized, the latest root instruction explicitly says not to dispatch a workflow for this control, so this POST would exceed the current authorization despite its bounded scope."
         }
       }
     },
