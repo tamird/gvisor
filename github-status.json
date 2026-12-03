@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-03T17:53:37.112076+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-03T18:18:27.940494+00:00",
+  "registryDate": "2026-12-03T18:25:23.706900+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -495127,8 +495127,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "disposition": "The requested rebase 3fea58323 is on the fork for qualification. The exact-base diff check passed.",
-        "nextAction": "Run the affected Bazel checks before updating the PR."
+        "disposition": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
+        "nextAction": "Tamir can review the source now. The qualification owner needs a stable current-parent TCP download baseline before measuring the candidate."
       },
       "conflictObservedSince": "2026-11-20T08:57:11.101594+00:00"
     },
@@ -504910,6 +504910,13 @@
         "basis": "observed",
         "qualifier": "Maintainer approvals: 1, needs 2.",
         "observedAt": "2026-12-03T17:53:30.715111+00:00"
+      },
+      "contributor-review": {
+        "scope": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+        "since": "2026-12-03T18:25:23.706900+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "pr:15738": {
@@ -511025,7 +511032,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -511034,7 +511041,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -511043,7 +511050,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -511052,7 +511059,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -511061,7 +511068,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -511070,7 +511077,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -511079,7 +511086,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -511088,7 +511095,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -511097,7 +511104,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     },
     "branch:hostnet-test-rootfs-fd": {
@@ -511106,7 +511113,7 @@
         "since": "2026-12-03T16:18:19.632624+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:18:27.940494+00:00"
+        "observedAt": "2026-12-03T18:25:23.706900+00:00"
       }
     }
   },

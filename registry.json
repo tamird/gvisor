@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T18:18:27.940494+00:00",
+    "updatedAt": "2026-12-03T18:25:23.706900+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12729,14 +12729,14 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "The requested rebase 3fea58323 is on the fork for qualification. The exact-base diff check passed.",
+      "updatedAt": "2026-12-03T18:25:23.706900+00:00",
+      "summary": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
       "followup": {
         "owner": "root",
         "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "observedAt": "2026-12-03T15:16:13.392079+00:00",
-        "disposition": "The requested rebase 3fea58323 is on the fork for qualification. The exact-base diff check passed.",
-        "nextAction": "Run the affected Bazel checks before updating the PR.",
+        "observedAt": "2026-12-03T18:25:23.706900+00:00",
+        "disposition": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
+        "nextAction": "Tamir can review the source now. The qualification owner needs a stable current-parent TCP download baseline before measuring the candidate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12749,11 +12749,20 @@
           "https://github.com/google/gvisor/pull/17626",
           "https://buildkite.com/gvisor/internal/builds/36754",
           "https://github.com/gvisor/gvisor/pull/17626",
-          "https://github.com/tamird/gvisor/commit/3fea58323d36a6d292b78dc00e34fdb721e703d9"
+          "https://github.com/tamird/gvisor/commit/3fea58323d36a6d292b78dc00e34fdb721e703d9",
+          "https://github.com/tamird/gvisor/commit/604ca4fb58c0a35af9242c64b308235bca89bf8c",
+          "https://github.com/tamird/gvisor/actions/runs/47141934232",
+          "https://github.com/tamird/gvisor/actions/runs/47146142350",
+          "https://github.com/tamird/gvisor/actions/runs/47145354041",
+          "https://github.com/tamird/gvisor/actions/runs/47147658097",
+          "https://github.com/tamird/gvisor/actions/runs/47148542947",
+          "https://github.com/tamird/gvisor/actions/runs/47148537246",
+          "https://github.com/tamird/gvisor/actions/runs/47170612743/artifacts/15758327632",
+          "https://github.com/tamird/gvisor/actions/runs/47172534458"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Qualification results, importer feedback or a change to the rebase.",
-        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
+        "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement.",
+        "curatedAt": "2026-12-03T18:25:23.706900+00:00",
         "priorImportNextAction": "Importing maintainer must read the original failed internal job and provide the first actionable error or correct the internal change. Root follows the exact source/import without guessing a source fix. DCO import coordination: Root coordinates #17626 at 0e17e2f614e9. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17626,
@@ -12977,7 +12986,7 @@
           "forkSource": "ad9845338",
           "disposition": "Open upstream PR and fork have different empty-message semantics. Neither establishes the cause of #15730 teardown or clears its private-import hold."
         },
-        "candidateHead": "3fea58323d36a6d292b78dc00e34fdb721e703d9"
+        "candidateHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c"
       },
       "evidence": [
         {
@@ -13248,11 +13257,10 @@
       "number": 15730,
       "refinement": {
         "before": {
-          "head": "2772112da4a3490a200f320486b96a8e7a608364"
+          "head": "58fb6b08096d65974497d16c020b3f8a0cd955a8"
         },
         "after": {
-          "head": "6eb3e7f3e5469c441b523c2da93feb5189cc827f",
-          "base": "2a653cea7b2054a2dc9c6419337d3de8031275d6"
+          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c"
         }
       },
       "settledReviews": [
@@ -13339,7 +13347,18 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "EOF prerequisite delivery, missing architecture/performance evidence or substantive importer/source feedback."
+      "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "title": "Review the netip rebase source",
+        "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+        "baseHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
+        "url": "https://github.com/tamird/gvisor/commit/604ca4fb58c0a35af9242c64b308235bca89bf8c",
+        "summary": "Optional code review of 604ca4fb5. Publication remains held on the current TCP throughput comparison.",
+        "body": "The rebase preserves PrefixFrom for callers added on master and removes redundant address conversions in the egress filter. AMD64 and ARM64 exercised the changed code. The ARM64 netgofer test timed out once and passed with a diagnostic deadline on both the candidate and its parent.\n\nAcross 12 same-source iperf pairs, upload ranged from 1.151 to 1.260 GB/s and download from 0.713 to 2.276 GB/s. The median absolute within-pair differences were 1.7% and 36.1%, respectively. A candidate comparison needs a more stable download baseline.",
+        "requestedAt": "2026-12-03T18:25:23.706900+00:00"
+      }
     },
     {
       "id": "pr:15413",
@@ -100545,8 +100564,8 @@
       "head": "3899dbfd26ff1c0e5979da892f1331643f286b24",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "A reviewer identified colon and comma handling in TEST_TMPDIR passed to the overlay flag, and noted that #18006 changes the original EBUSY rationale.",
+      "updatedAt": "2026-12-03T18:25:23.706900+00:00",
+      "summary": "Stock master 0304150ce2 reproduced EBUSY. A revision is on the fork to handle scratch paths containing overlay option delimiters.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100587,9 +100606,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
-        "observedAt": "2026-12-03T18:09:36.827613+00:00",
-        "disposition": "A reviewer identified colon and comma handling in TEST_TMPDIR passed to the overlay flag, and noted that #18006 changes the original EBUSY rationale.",
-        "nextAction": "Assess the reviewer’s examples and #18006 before deciding whether a source change or closure is appropriate.",
+        "observedAt": "2026-12-03T18:25:23.706900+00:00",
+        "disposition": "Stock master 0304150ce2 reproduced EBUSY. A revision is on the fork to handle scratch paths containing overlay option delimiters.",
+        "nextAction": "graph_validation is validating normal and punctuated scratch paths against the revision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100602,10 +100621,12 @@
           "https://buildkite.com/gvisor/pipeline/builds/56201",
           "https://buildkite.com/gvisor/first-pass/builds/3784",
           "https://buildkite.com/gvisor/pipeline/builds/56361",
-          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4787938968"
+          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4787938968",
+          "https://github.com/tamird/gvisor/commit/1616a727c758fb29e57684bf054a0a613a9af0fa",
+          "https://github.com/tamird/gvisor/actions/runs/47171408942/artifacts/15758164503"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The assessment establishes a concrete change or closure proposal.",
+        "recheckCondition": "Recheck when the two scratch-path tests finish.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100629,8 +100650,9 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
-        "technicalOwner": "graph_validation"
+        "curatedAt": "2026-12-03T18:25:23.706900+00:00",
+        "technicalOwner": "graph_validation",
+        "candidateHead": "1616a727c758fb29e57684bf054a0a613a9af0fa"
       },
       "dcoAmendment": {
         "oldHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
@@ -102047,8 +102069,8 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "The requested amendment c7ba821ae is on the fork. Functional qualification is running on RBE.",
+      "updatedAt": "2026-12-03T18:25:23.706900+00:00",
+      "summary": "The revised amendment f2d0e1556 supersedes c7ba821ae. Root owns current-source validation and the performance check.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -102113,10 +102135,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Evaluate the functional qualification and finish review of the candidate.",
+        "nextAction": "Finish qualification and performance review before presenting the amendment.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T16:16:30.610514+00:00",
-        "recheckCondition": "Qualification completes or the source changes.",
+        "observedAt": "2026-12-03T18:25:23.706900+00:00",
+        "recheckCondition": "Recheck on qualification or performance results.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102126,7 +102148,9 @@
           "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
           "https://github.com/tamird/gvisor/actions/runs/42533442136",
           "https://github.com/gvisor/gvisor/pull/17295#issuecomment-7384529514",
-          "https://github.com/tamird/gvisor/commit/c7ba821aeef3449aa879405018735bba4a6c63d4"
+          "https://github.com/tamird/gvisor/commit/c7ba821aeef3449aa879405018735bba4a6c63d4",
+          "https://github.com/tamird/gvisor/commit/f2d0e1556b5a38dffd1b4eb9dd23d1c85c885c5e",
+          "https://github.com/tamird/gvisor/actions/runs/47173113061"
         ],
         "attentionDispositions": [
           {
@@ -102151,9 +102175,9 @@
             }
           }
         ],
-        "disposition": "The requested amendment c7ba821ae is on the fork. Functional qualification is running on RBE.",
-        "curatedAt": "2026-12-03T18:18:27.940494+00:00",
-        "candidateHead": "c7ba821aeef3449aa879405018735bba4a6c63d4"
+        "disposition": "The revised amendment f2d0e1556 supersedes c7ba821ae. Root owns current-source validation and the performance check.",
+        "curatedAt": "2026-12-03T18:25:23.706900+00:00",
+        "candidateHead": "f2d0e1556b5a38dffd1b4eb9dd23d1c85c885c5e"
       },
       "dcoAmendment": {
         "oldHead": "70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
