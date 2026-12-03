@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:02:48.402Z",
+    "updatedAt": "2026-12-03T20:14:10.228299+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7355,14 +7355,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Candidate bfb081f010 stacks directly on #17931 at 351abb289b, which includes #17930 and #17929. The substantive patch replays unchanged.",
+      "summary": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-03T20:00:44.724136+00:00",
+      "updatedAt": "2026-12-03T20:14:10.228299+00:00",
       "followup": {
-        "disposition": "Candidate bfb081f010 stacks directly on #17931 at 351abb289b, which includes #17930 and #17929. The substantive patch replays unchanged.",
+        "disposition": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested.",
         "owner": "root",
-        "nextAction": "Root verifies the integration gates and handles the stacked PR update.",
+        "nextAction": "Follow public CI and the three requested reviews. Refresh the stack when a prerequisite changes or lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7395,16 +7395,15 @@
           "https://github.com/tamird/gvisor/actions/runs/47190745484",
           "https://github.com/tamird/gvisor/actions/runs/47190756814"
         ],
-        "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
-        "mergeable": "MERGEABLE",
+        "sourceHead": "bfb081f010c4af63728319e0487ef666f898dc71",
+        "mergeable": true,
         "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "recheckCondition": "The integration result or a prerequisite head changes.",
-        "curatedAt": "2026-12-03T20:00:44.724136+00:00",
+        "recheckCondition": "A check, review or prerequisite head changes.",
+        "curatedAt": "2026-12-03T20:14:10.228299+00:00",
         "candidate": {
-          "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-          "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
-          "base": "bd985598c2fbd6f26f92bbe28685d63095f970c2",
-          "publication": "Delivered at 40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe"
+          "head": "bfb081f010c4af63728319e0487ef666f898dc71",
+          "base": "351abb289b324e919afe067bd93565b0b5781171",
+          "publication": "Delivered on #15189"
         },
         "deliveryHistory": [
           {
@@ -7450,6 +7449,7 @@
         ],
         "providerHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "nativeReviewRequests": [
+          "ayushr2",
           "nybidari",
           "trantoji"
         ],
@@ -7471,7 +7471,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race.",
+        "stage": "Published; awaiting checks and maintainer reviews.",
         "postSnapshotFeedback": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "author": "tamird",
@@ -7634,27 +7634,21 @@
           "qualificationTransferred": false
         },
         "integrationPreview": {
-          "head": "05e3ff50486fbfa17ecd5a3348d39d474f557e04",
-          "url": "https://github.com/tamird/gvisor/commit/05e3ff50486fbfa17ecd5a3348d39d474f557e04",
-          "parent": "abfa804850d475b7bde97b87348b7d96c365c7c2",
-          "owner": "root",
-          "owningRuns": [
-            46558388102,
-            46558387024
-          ],
-          "state": "Seven owning targets per architecture PASS; independent source review CLEAR; fork-only source-review ready.",
-          "upstreamAmended": false,
-          "perArchitectureTargetsPassed": 7,
-          "runs": {
-            "amd64": 46558388102,
-            "arm64": 46558387024
-          },
+          "head": "bfb081f010c4af63728319e0487ef666f898dc71",
+          "parent": "351abb289b324e919afe067bd93565b0b5781171",
           "prerequisitePRs": [
             17929,
             17930,
             17931
           ],
-          "publication": "Waits for actual prerequisite integrations; no duplicate PR."
+          "publication": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7390892131",
+          "upstreamAmended": true,
+          "perArchitectureTargetsPassed": 12,
+          "runs": [
+            "https://github.com/tamird/gvisor/actions/runs/47190745484",
+            "https://github.com/tamird/gvisor/actions/runs/47190756814"
+          ],
+          "url": "https://github.com/tamird/gvisor/compare/351abb289...bfb081f01"
         },
         "reviewerReply": {
           "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
@@ -7674,64 +7668,37 @@
           "deliveryReceipt": "15189-stack-publication.json"
         },
         "temporaryStackDelivery": {
-          "owner": "root for canonical PR lifecycle; analysis_delivery publication complete",
-          "pr": 15189,
-          "source": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
-          "qualifiedSource": "05e3ff50486fbfa17ecd5a3348d39d474f557e04",
-          "oldHead": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
-          "target": "master",
-          "commits": 4,
-          "mergeable": true,
-          "tree": "239a34c4599b0330a269c3395046039249b87aec",
-          "qualificationReuse": "Complete Git tree byte-identical to qualified05e; own-tip DCO metadata only, no source tests rerun.",
-          "ownAuthor": "Tamir Duberstein <tamird@gmail.com>",
-          "prerequisiteAuthor": "Alexander Cueva <alexcueva@google.com>",
+          "source": "bfb081f010c4af63728319e0487ef666f898dc71",
+          "oldHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+          "parent": "351abb289b324e919afe067bd93565b0b5781171",
           "prerequisites": [
             {
               "pr": 17929,
-              "head": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
-              "parent": "d6f0d476218c6875919817aa35bc5ce09613a84b",
-              "state": "open"
+              "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f"
             },
             {
               "pr": 17930,
-              "head": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
-              "parent": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
-              "state": "open"
+              "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55"
             },
             {
               "pr": 17931,
-              "head": "abfa804850d475b7bde97b87348b7d96c365c7c2",
-              "parent": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
-              "state": "open"
+              "head": "351abb289b324e919afe067bd93565b0b5781171"
             }
           ],
-          "preservation": "Exact prerequisite commits, authors and parent chain preserved. Authorized DCO added only to own tip; normal signing succeeded.",
-          "body": "/private/tmp/gvisor-owner-20261117.knEPWo/15189-stack-pr-body.txt",
-          "comparison": "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
-          "comparisonReadback": "GitHub ahead1/behind0, one own commit,6files206+/13−",
-          "notice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7315565065",
-          "replies": [
-            "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756289917",
-            "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756290397"
-          ],
+          "notice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7390892131",
+          "comparison": "https://github.com/tamird/gvisor/compare/351abb289...bfb081f01",
           "requestedReviewers": [
             "ayushr2",
             "nybidari",
             "trantoji"
           ],
-          "reviewRequest": "ayushr2 native request posted/read back after replies; existing nybidari/trantoji requests preserved",
+          "mergeable": true,
           "recheck": {
             "owner": "root canonical PR lifecycle",
             "trigger": "First existing native notification/current tracker collection observing any #17929/#17930/#17931 merge or head change",
             "action": "Reconcile landed patches against master, drop merged prerequisites and rebase own commit onto master plus remaining prerequisites. After all three integrate, PR returns to own commit only. Verify range-diff/source, revalidate changed integration as needed and notify reviewers after publication.",
             "mechanism": "Register explicit prerequisite edges/rebase obligation in existing canonical tracker queue; no extra scheduler or watcher."
-          },
-          "disposition": "Delivered and awaiting review/CI/integration; no pending source approval or publication step.",
-          "safety": "No upstream merge, auto-merge, prerequisite branch rewrite or target retarget; existing master target retained.",
-          "checkout": "Released/restored review/first-pass-refund-feedback-20261130@bbd0adfffeaeb747209c385e462d607b1e32b680, only original pycache.",
-          "bothThreadsResolved": true,
-          "receipt": "15189-stack-publication.json"
+          }
         },
         "rebaseObligation": {
           "owner": "root canonical PR lifecycle",
@@ -7748,7 +7715,7 @@
           "owner": "root current-head lifecycle; no duplicate observer."
         }
       },
-      "head": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
+      "head": "bfb081f010c4af63728319e0487ef666f898dc71",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -7765,6 +7732,22 @@
         {
           "label": "Verified rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7198495521"
+        },
+        {
+          "label": "Published stack and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7390892131"
+        },
+        {
+          "label": "Standalone substantive change",
+          "url": "https://github.com/tamird/gvisor/compare/351abb289...bfb081f01"
+        },
+        {
+          "label": "AMD64 integration",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47190745484"
+        },
+        {
+          "label": "ARM64 integration",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47190756814"
         }
       ],
       "outreachReviewClock": {
@@ -7802,7 +7785,7 @@
         },
         "historicalOutreachClockHead": "4677b6d5ab8676013afe8e5074ca776e9aabaafd"
       },
-      "recheckCondition": "The integration result or a prerequisite head changes.",
+      "recheckCondition": "A check, review or prerequisite head changes.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -7834,8 +7817,8 @@
       ],
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Follow the bridge correction in #17929, then update and validate the dependent stack. Drop prerequisites as they land.",
-        "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
+        "nextAction": "Follow public CI and the three requested reviews. Refresh the stack when a prerequisite changes or lands.",
+        "recheckCondition": "A check, review or prerequisite head changes.",
         "mechanism": "Existing canonical lifecycle; no new watcher or age timer."
       }
     },
@@ -71528,8 +71511,8 @@
       "title": "Measure waiter allocation on ordinary TCP and UDP close",
       "url": "https://github.com/tamird/gvisor/commit/fd2a30841",
       "status": "validated",
-      "updatedAt": "2026-11-27T01:14:12.353830+00:00",
-      "summary": "Parent #16787 merged; this distinct child remains unpublished. Unconditional waiter registration still occurs before endpointClose; child restricts allocation/registration to the positive non-exiting TCP linger path while retaining post-registration state check. Historical evidence retains its original source scope.",
+      "updatedAt": "2026-12-03T20:14:10.228299+00:00",
+      "summary": "Fork candidate 6ab292bc4a replays the previous patch on 4bf63f17c. Netstack tests and NoGo passed. Native and systrap each passed 132 TCP, 12 UDP and two exit checks. Both packetimpact targets passed across seven TCP states.",
       "evidence": [
         {
           "label": "Sixteen paired socket-close measurements and 28 selected Linux and gVisor linger tests",
@@ -71557,8 +71540,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Prepare/evaluate the clean landed-parent optimization and current owninglinger correctness; retain old16paired socket-close result only at original parent/source scope. Use maintained worker/control/performance requirements prospectively before candidate claims, then present exact standalone source/publication decision if notalreadygranted. No timings/job or sourceedit authorized bythisassessment.",
-        "recheckCondition": "Root allocation for current landed-parent qualification or actual source/publication decision.",
+        "nextAction": "Root selects a suitable worker for same-source stability, followed by a candidate comparison if stable. Current-source timing remains open.",
+        "recheckCondition": "A suitable performance worker is available or the source changes.",
         "observedAt": "2026-11-17T19:58:27.788317+00:00",
         "sourceHead": "fd2a308413e5fa06af407e08799d88351087dbc2",
         "landedParentAssessment": {
@@ -71574,9 +71557,17 @@
           "authority": "Author agrees separate follow-up after merge; branch has no recorded standalone user publication grant. External author agreement is not active-user approval; root should reconcile any retained actual grant before opening.",
           "nextAction": "Prepare/evaluate the clean landed-parent optimization and current owninglinger correctness; retain old16paired socket-close result only at original parent/source scope. Use maintained worker/control/performance requirements prospectively before candidate claims, then present exact standalone source/publication decision if notalreadygranted. No timings/job or sourceedit authorized bythisassessment."
         },
-        "disposition": "Parent #16787 merged; this distinct child remains unpublished. Unconditional waiter registration still occurs before endpointClose; child restricts allocation/registration to the positive non-exiting TCP linger path while retaining post-registration state check. Historical evidence retains its original source scope.",
-        "curatedAt": "2026-11-27T01:14:12.353830+00:00"
-      }
+        "disposition": "Fork candidate 6ab292bc4a replays the previous patch on 4bf63f17c. Netstack tests and NoGo passed. Native and systrap each passed 132 TCP, 12 UDP and two exit checks. Both packetimpact targets passed across seven TCP states.",
+        "curatedAt": "2026-12-03T20:14:10.228299+00:00",
+        "candidateHead": "6ab292bc4a7b19157e373265ae0dfb8c003373f4",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/47189631733",
+          "https://github.com/tamird/gvisor/actions/runs/47190447357",
+          "https://github.com/tamird/gvisor/actions/runs/47189628203",
+          "https://github.com/tamird/gvisor/actions/runs/47190454524"
+        ]
+      },
+      "recheckCondition": "A suitable performance worker is available or the source changes."
     },
     {
       "id": "branch:state-direct-value-storage",
