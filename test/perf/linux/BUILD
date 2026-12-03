@@ -269,6 +269,7 @@ cc_binary(
     srcs = [
         "poll_benchmark.cc",
     ],
+    data = ["poll_visit.py"],
     deps = select_gtest() + [
         gbenchmark,
         "//test/util:eventfd_util",
