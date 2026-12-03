@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+    "updatedAt": "2026-12-03T21:08:51.883826+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -119373,7 +119373,7 @@
       "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
       "status": "open",
       "summary": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
+      "updatedAt": "2026-12-03T21:08:51.883826+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
@@ -119436,6 +119436,10 @@
         {
           "label": "First Pass 3077 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3077"
+        },
+        {
+          "label": "Node reduced the V8 stack size and moved test-error-serdes to the sequential suite",
+          "url": "https://github.com/nodejs/node/commit/37834997f"
         }
       ]
     },
@@ -119575,24 +119579,24 @@
       "title": "Let statefile tests own their sandbox wait",
       "url": "https://github.com/google/gvisor/pull/18049",
       "head": "ecf50964e86f5c565bee988acdebc00f973a98df",
-      "status": "open",
-      "summary": "First Pass 3428 and main 56189 passed on ecf50964e. Shayon and Etienne approved; only Etienne counts toward the two-maintainer gate. Ayush and Lucas already have review requests.",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "status": "merged",
+      "summary": "Etienne merged the statefile wait fix at 70da515f5 after Ryan approved. Main build 56383 is the first natural run on the merged commit.",
+      "updatedAt": "2026-12-03T21:08:51.883826+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
         "approvedSource": "77c39a2438d0701304016f8a2845eb8614c838a3",
-        "disposition": "First Pass 3428 and main 56189 passed on ecf50964e. Shayon and Etienne approved; only Etienne counts toward the two-maintainer gate. Ayush and Lucas already have review requests.",
-        "nextAction": "Await a second maintainer approval from the existing requests.",
-        "recheckCondition": "A requested maintainer submits a review or the PR changes.",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "disposition": "Etienne merged the statefile wait fix at 70da515f5 after Ryan approved. Main build 56383 is the first natural run on the merged commit.",
+        "nextAction": "Use subsequent ordinary CI observations to check for recurrence of the checkpoint wait failure.",
+        "recheckCondition": "The ordinary CI feed records a post-merge TestStatefile/wire failure.",
+        "curatedAt": "2026-12-03T21:08:51.883826+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/statefile-reaper-qualification-receipt.json",
         "admission": {
           "sourceHead": "ecf50964e86f5c565bee988acdebc00f973a98df",
           "firstPass": 3428,
           "main": 56189,
           "result": "passed",
-          "maintainerApprovals": 1,
+          "maintainerApprovals": 2,
           "required": 2
         },
         "retrySample": {
@@ -119608,7 +119612,10 @@
           "failure": "TestStatefile/wire checkpoint wait returned ECHILD",
           "comparison": "Build 3808 had no unit retry; nvproxy_driver_parity_test was the longest executed target at 343.8 seconds.",
           "scope": "Observed job runtime and critical-path extension; billed minutes unknown."
-        }
+        },
+        "stage": "merged",
+        "mergeCommit": "70da515f57edd65d775f7c6e1f1b00ef97048a4a",
+        "mergedAt": "2026-12-03T21:05:45Z"
       },
       "evidence": [
         {
@@ -119638,9 +119645,21 @@
         {
           "label": "First Pass retry sample 3810",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3810"
+        },
+        {
+          "label": "Merged commit",
+          "url": "https://github.com/gvisor/gvisor/commit/70da515f57edd65d775f7c6e1f1b00ef97048a4a"
+        },
+        {
+          "label": "Ryan’s approval",
+          "url": "https://github.com/gvisor/gvisor/pull/18049#pullrequestreview-6178485984"
+        },
+        {
+          "label": "First natural main build after merge",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56383"
         }
       ],
-      "recheckCondition": "A requested maintainer submits a review or the PR changes."
+      "recheckCondition": "The ordinary CI feed records a post-merge TestStatefile/wire failure."
     },
     {
       "id": "pr:18050",
