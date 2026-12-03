@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T19:06:03.181582+00:00",
+    "updatedAt": "2026-12-03T19:16:32.198787+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -26709,13 +26709,13 @@
           "head": "4679222fbe470d0f75f1382d71206d8a927b6bbc"
         }
       },
-      "summary": "The approved Node 26.12.0 proposal adds 552 npm records. Thirty-eight use an explicit automatic notice; eight different entries retain manually audited standard terms. Wait for the checker and classifier prerequisites, including #16051.",
+      "summary": "The approved Node upgrade has 552 npm catalog entries. It needs the npm checker and the Python/BSD notice classifier. Both #16051 and the procfs prerequisite #16057 have landed.",
       "followup": {
         "owner": "root",
         "disposition": "Contributor approved; licensing prerequisites pending",
         "sourceHead": "4679222fbe470d0f75f1382d71206d8a927b6bbc",
         "observedAt": "2026-10-29T21:10:41.864614+00:00",
-        "nextAction": "After the npm checker, classifier and other recorded prerequisites land, rebase and deliver the approved Node change. The separate combined-notice proposal is not a prerequisite.",
+        "nextAction": "Once the classifier's #15146 prerequisite lands and the npm checker is reviewed with this consumer, rebase and qualify the approved Node upgrade.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4624725855c2650587f81828d182ed66fdcd5f7e",
           "https://github.com/tamird/gvisor/actions/runs/39388037075",
@@ -26820,14 +26820,14 @@
       "id": "branch:fix/license-npm-artifacts",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "fix/license-npm-artifacts",
-      "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
+      "ref": "review/npm-lockfiles-20261203",
+      "head": "33d097747a749b580ea5f11f7a0f206b85bd2523",
       "title": "Audit declared npm artifact licenses",
-      "url": "https://github.com/tamird/gvisor/commit/9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
+      "url": "https://github.com/tamird/gvisor/commit/33d097747a749b580ea5f11f7a0f206b85bd2523",
       "group": "release",
-      "status": "LicenseRef integration publication review requested",
-      "updatedAt": "2026-11-23T23:03:59.853434+00:00",
-      "summary": "The signalfd header fix landed at 01ba9b382 in #17920. The npm LicenseRef candidate's previous owning tests passed on both architectures. Its ARM64 C++ lint result predates the fix.",
+      "status": "Validating the Node consumer and reviewing the revised npm checker",
+      "updatedAt": "2026-12-03T19:16:32.198787+00:00",
+      "summary": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive.",
       "evidence": [
         {
           "label": "Owning checks and lint PASS",
@@ -26836,10 +26836,10 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "disposition": "The signalfd header fix landed at 01ba9b382 in #17920. The npm LicenseRef candidate's previous owning tests passed on both architectures. Its ARM64 C++ lint result predates the fix.",
-        "sourceHead": "cd2a571a0cf37555bb4aae309d0369e5b598d63f",
+        "disposition": "The Node 26.12.0 consumer pins a source commit. Its two npm locks contain 317 documentation and 235 ESLint entries. The revised checker reads 301,771 bytes of lockfiles instead of the full Node archive.",
+        "sourceHead": "33d097747a749b580ea5f11f7a0f206b85bd2523",
         "observedAt": "2026-11-24T00:28:40.976210+00:00",
-        "nextAction": "Check the owning license test (47181137837) and official ARM64 C++ lint (47181143427) on cd2a571a0c, then assess the npm test scope.",
+        "nextAction": "Inspect the integrated Verify result for all 552 npm records and eight policy exceptions, then complete independent source review. Deliver the checker with its Node consumer after the classifier prerequisite.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8facdc0012a7714662f8c40a9cc5db1030ee2864",
           "https://github.com/gvisor/gvisor/commit/0cf6f98cb89bf2d9fbc6886bc11085a895b4eb23",
@@ -26855,40 +26855,59 @@
           "https://github.com/tamird/gvisor/actions/runs/45289807217",
           "https://github.com/tamird/gvisor/tree/fix/license-npm-artifacts",
           "https://github.com/tamird/gvisor/actions/runs/47181137837",
-          "https://github.com/tamird/gvisor/actions/runs/47181143427"
+          "https://github.com/tamird/gvisor/actions/runs/47181143427",
+          "https://github.com/tamird/gvisor/actions/runs/47182626529",
+          "https://github.com/tamird/gvisor/actions/runs/47182622241"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "fix/license-npm-artifacts",
-          "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
-          "observedAt": "2026-11-24T00:28:40.976210+00:00",
+          "ref": "review/npm-lockfiles-20261203",
+          "head": "33d097747a749b580ea5f11f7a0f206b85bd2523",
+          "observedAt": "2026-12-03T19:16:32.198787+00:00",
           "state": "present",
           "canonicalPRs": [],
-          "nextAction": "Follow the existing unanswered upstream-opening decision; verified fork preparation is complete.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
+          "nextAction": "Inspect the integrated Verify result for all 552 npm records and eight policy exceptions, then complete independent source review. Deliver the checker with its Node consumer after the classifier prerequisite.",
+          "recheckCondition": "Integrated Verify completes or a source reviewer reports a finding.",
           "owner": "root"
         },
         "technicalOwner": "approved_delivery_batch",
-        "recheckCondition": "Revised source and owning validation on the fixed master."
+        "recheckCondition": "Integrated Verify completes or a source reviewer reports a finding.",
+        "curatedAt": "2026-12-03T19:16:32.198787+00:00",
+        "qualification": {
+          "source": "33d097747a749b580ea5f11f7a0f206b85bd2523",
+          "test": "https://github.com/tamird/gvisor/actions/runs/47182626529",
+          "owningTest": "Passed",
+          "officialARMLint": {
+            "sources": 373,
+            "result": "Passed on cd2a571a0c; revised source changes Go code and tests only.",
+            "url": "https://github.com/tamird/gvisor/actions/runs/47181143427"
+          },
+          "nodeVerify": "https://github.com/tamird/gvisor/actions/runs/47182622241"
+        }
       },
       "refinement": {
         "before": {
-          "head": "8facdc0012a7714662f8c40a9cc5db1030ee2864"
+          "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9"
         },
         "after": {
-          "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9"
+          "head": "33d097747a749b580ea5f11f7a0f206b85bd2523"
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
-        "baseHead": "1325ee6d79bd838f43a08c437ef220fdc81de811",
-        "url": "https://github.com/tamird/gvisor/commit/9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
-        "title": "Audit npm archives from declared Node sources",
-        "summary": "The signalfd header prerequisite landed in #17920. An owner is qualifying the npm source on the fixed base.",
-        "body": "The dependency audit covered Bazel and Go inputs, while declared Node runtime sources also install packages from upstream documentation and ESLint locks. Enumerate those canonical locks from the pinned Node source archive, verify each npm archive against its SHA512 integrity pin, and record its SHA256 and package notices. Identify bundled packages within their containing archive.\n\nRetain reviewed LicenseRef artifact terms only while the source and locked integrity match, and reject combining LicenseRef with an explicit license_source. Explicit notice sources remain a separate fetch path. Images without a source checksum declaration keep their existing audit inputs.\n\nPosted by Codex on behalf of @tamird.\n"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
+          "baseHead": "1325ee6d79bd838f43a08c437ef220fdc81de811",
+          "url": "https://github.com/tamird/gvisor/commit/9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
+          "title": "Audit npm archives from declared Node sources",
+          "summary": "The signalfd header prerequisite landed in #17920. An owner is qualifying the npm source on the fixed base.",
+          "body": "The dependency audit covered Bazel and Go inputs, while declared Node runtime sources also install packages from upstream documentation and ESLint locks. Enumerate those canonical locks from the pinned Node source archive, verify each npm archive against its SHA512 integrity pin, and record its SHA256 and package notices. Identify bundled packages within their containing archive.\n\nRetain reviewed LicenseRef artifact terms only while the source and locked integrity match, and reject combining LicenseRef with an explicit license_source. Explicit notice sources remain a separate fetch path. Images without a source checksum declaration keep their existing audit inputs.\n\nPosted by Codex on behalf of @tamird.\n",
+          "outcome": "superseded",
+          "at": "2026-12-03T19:16:32.198787+00:00",
+          "note": "Revised the checker to read only the two commit-pinned npm locks and consolidated the manual artifact-audit tests."
+        }
+      ]
     },
     {
       "id": "branch:fix/license-python-bsd-notices",
@@ -48527,7 +48546,7 @@
         "sourceHead": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
         "disposition": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
-        "nextAction": "Importing owner refreshes the existing internal/export integration onto the #17556 fix, then qualifies the affected integration partition. Root awaits the single proposed comment on #16842 covering all three imports; do not duplicate #16854’s existing generic reimport request. Preserve exact source/DCO-import coordination; no mount/eventfd/inotify patch, unchanged-head retry or export-branch push.",
+        "nextAction": "Importing owner refreshes #16647 onto the #17556 fix and qualifies the affected integration partition.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16594",
           "https://github.com/tamird/gvisor/commit/8d9ce8738115e23dec693545967f2c21124df6df",
@@ -48544,10 +48563,11 @@
           "https://buildkite.com/gvisor/pipeline/builds/54284",
           "https://github.com/gvisor/gvisor/pull/17412",
           "https://github.com/gvisor/gvisor/pull/17556",
-          "https://github.com/gvisor/gvisor/pull/16647"
+          "https://github.com/gvisor/gvisor/pull/16647",
+          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
-        "recheckCondition": "Actual importing-owner/source/base change and owning integration evidence; the submitted one-comment outreach decision remains separate.",
-        "curatedAt": "2026-11-26T07:41:31.491746+00:00",
+        "recheckCondition": "New head or integration partition result on #16647.",
+        "curatedAt": "2026-12-03T19:16:32.198787+00:00",
         "projectFeedback": {
           "source": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
           "state": "Optional early-return and regression-coverage suggestions implemented; remaining importing-maintainer/TestSudo integration wait is independent.",
@@ -65345,11 +65365,12 @@
           "https://buildkite.com/gvisor/pipeline/builds/54288",
           "https://github.com/gvisor/gvisor/pull/17412",
           "https://github.com/gvisor/gvisor/pull/17556",
-          "https://github.com/gvisor/gvisor/pull/17006"
+          "https://github.com/gvisor/gvisor/pull/17006",
+          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
         "disposition": "Exact export #17006 at ed094e6272 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
-        "nextAction": "Importing owner refreshes the existing internal/export integration onto the #17556 fix, then qualifies the affected integration partition. Root awaits the single proposed comment on #16842 covering all three imports; do not duplicate #16854’s existing generic reimport request. Preserve exact source/DCO-import coordination; no mount/eventfd/inotify patch, unchanged-head retry or export-branch push.",
-        "recheckCondition": "Actual importing-owner/source/base change and owning integration evidence; the submitted one-comment outreach decision remains separate.",
+        "nextAction": "Importing owner refreshes #17006 onto the #17556 fix and qualifies the affected integration partition.",
+        "recheckCondition": "New head or integration partition result on #17006.",
         "owner": "root",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
         "sourceHead": "f0e414b08b89f9486132955578fcb8d55346d33c",
@@ -65376,7 +65397,7 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:41:31.491746+00:00",
+        "curatedAt": "2026-12-03T19:16:32.198787+00:00",
         "publicTestSudoReconciliation": {
           "export": 17006,
           "head": "ed094e62728b2ff4b167e121fbc29ec61cd05383",
@@ -121986,13 +122007,13 @@
       "from": "branch:proc-directory-creation",
       "to": "branch:upgrade/nodejs-26.12.0",
       "type": "depends_on",
-      "reason": "The approved Node upgrade waits for the separately qualified procfs creation behavior to land."
+      "reason": "Satisfied by #16057 at 5357d4a46: procfs creation now preserves lookup ordering."
     },
     {
       "from": "pr:16051",
       "to": "branch:upgrade/nodejs-26.12.0",
       "type": "depends_on",
-      "reason": "Eight of the 552 Node npm entries explicitly retain reviewed standard licenses; none of those entries pins a notice URL. The 38 pinned notices on other entries use the automatic upstream path.",
+      "reason": "Satisfied by #16051 at 0cf6f98cb: license_source and manual artifact-audit support are upstream.",
       "evidence": [
         "https://github.com/tamird/gvisor/commit/4679222fb",
         "https://github.com/tamird/gvisor/commit/8facdc001",
