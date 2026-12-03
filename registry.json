@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:46:03.204916+00:00",
+    "updatedAt": "2026-12-03T15:49:37.252732+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -42474,7 +42474,7 @@
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Root assesses the observed control limitation before any further measurement: syscall A/A drift stopped candidate comparison, and report/startup comparisons remain held at their demonstrated resolution. No unchanged retry, extra samples or future-worker stability transfer. Preserve completed input/runtime/report/KCOV/static proof, inherited ARM header dependency #17920, current-base review and source-publication boundaries.",
+        "nextAction": "Assess a materially different measurement environment for syscall A/A drift and the report/startup resolution limits. Retain completed functional and static qualification, current-base review and source-publication gates.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -42912,7 +42912,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-11-26T13:43:57.355117+00:00",
+        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -43784,7 +43784,7 @@
               "compileDBEntries": 377,
               "state": "One inherited finding",
               "finding": "signalfd.cc:506 missing direct header for ssize_t; file identical in native baseline c3efd and candidate e210",
-              "existingResolution": "#17920 ea66bb33d already addresses the header; no duplicate patch or unchanged retry."
+              "existingResolution": "The ARM header fix landed in #17920 at 01ba9b382."
             }
           },
           "sameHostFunctionalAdmission": {
@@ -47336,7 +47336,7 @@
       ],
       "updatedAt": "2026-12-03T11:58:20.309Z",
       "status": "open",
-      "summary": "Published the rebase at 0b5c76cc5. The AMD64 changelog build and test passed, GitHub reports the PR mergeable, and reviewers received the rebase notice.",
+      "summary": "Mergeable at 0b5c76cc5. First Pass 3777 passed and all reported checks passed or skipped. Relkochta is requested and Etienne was re-requested.",
       "refinement": {
         "before": {
           "head": "dbb2424c475adc4c2b2915f4f26f07f251f13eb6"
@@ -47349,9 +47349,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
-        "observedAt": "2026-12-03T15:26:13.488147+00:00",
-        "disposition": "Published the rebase at 0b5c76cc5. The AMD64 changelog build and test passed, GitHub reports the PR mergeable, and reviewers received the rebase notice.",
-        "nextAction": "Follow upstream checks and respond to review feedback.",
+        "observedAt": "2026-12-03T15:49:37.252732+00:00",
+        "disposition": "Mergeable at 0b5c76cc5. First Pass 3777 passed and all reported checks passed or skipped. Relkochta is requested and Etienne was re-requested.",
+        "nextAction": "Await maintainer review and respond to feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42209485090/artifacts/13498582036",
           "https://github.com/google/gvisor/pull/16587",
@@ -47370,8 +47370,8 @@
           "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7383017661"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check finishes or a reviewer responds.",
-        "curatedAt": "2026-12-03T15:26:13.488147+00:00",
+        "recheckCondition": "Reviewer feedback or a change to the PR head.",
+        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "priorImportNextAction": "Follow the checks, maintainer review and import for the published revision. DCO import coordination: Root coordinates #17678 at 8569dbe2475f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17678,
@@ -47580,7 +47580,7 @@
             }
           }
         ],
-        "stage": "Published; upstream review"
+        "stage": "Awaiting maintainer review"
       },
       "dcoCoordination": {
         "owner": "root",
@@ -76518,7 +76518,7 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
+      "summary": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from Etienne.",
       "evidence": [
         {
           "label": "Both target configurations with empty system binary directories",
@@ -76566,9 +76566,9 @@
       "followup": {
         "sourceHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
         "owner": "root",
-        "nextAction": "Follow remaining CI and maintainer feedback.",
+        "nextAction": "Follow remaining checks and respond to maintainer feedback.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-21T05:00:23.960289+00:00",
+        "observedAt": "2026-12-03T15:49:37.252732+00:00",
         "recheckCondition": "A check finishes or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16834",
@@ -76578,8 +76578,8 @@
           "https://github.com/gvisor/gvisor/pull/16834#issuecomment-7057566026",
           "https://buildkite.com/gvisor/first-pass/builds/2224#01a1fc74-b1f4-453a-9c05-d1e441bd386e"
         ],
-        "disposition": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
-        "curatedAt": "2026-12-03T11:58:20.309Z",
+        "disposition": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from Etienne.",
+        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -76603,7 +76603,7 @@
             }
           }
         ],
-        "stage": "Rebase published; reviewer notice pending",
+        "stage": "Rebase published; review re-requested",
         "providerHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3"
       },
       "dcoAmendment": {
@@ -103703,7 +103703,7 @@
       "head": "daa5f1d55031c774e593bbe281330b44de8d73b4",
       "status": "open",
       "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
+      "summary": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from zkoopmans.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -103741,9 +103741,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "daa5f1d55031c774e593bbe281330b44de8d73b4",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
-        "nextAction": "Follow remaining CI and maintainer feedback.",
+        "observedAt": "2026-12-03T15:49:37.252732+00:00",
+        "disposition": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from zkoopmans.",
+        "nextAction": "Follow remaining checks and respond to maintainer feedback.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -103786,7 +103786,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T11:58:20.309Z",
+        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "candidate": {
           "head": "b57013d8abd255b013ab99c924139853eb3b3e7a",
           "base": "e28474f026f4f6d6cfa46710e34f01786d54477e",
@@ -103836,7 +103836,7 @@
           "mainObserved": false,
           "scope": "Saved source-bound checkpoint, not a new global API sample"
         },
-        "stage": "Rebase published; reviewer notice pending"
+        "stage": "Rebase published; review re-requested"
       },
       "dcoAmendment": {
         "oldHead": "fa3d2799126d2db7d489319ddaa6abd84adf19cf",
@@ -116281,9 +116281,9 @@
       "title": "Run ARM64 C++ lint on premerge workers",
       "url": "https://github.com/tamird/gvisor/commit/6d9a3fa8ee4f33cc89afeaeaeeab0b1a7410d742",
       "group": "analysis",
-      "status": "Published as #17920",
-      "updatedAt": "2026-11-25T20:13:29.584037+00:00",
-      "summary": "Approved source delivered as #17920; this proposal is complete. Follow the canonical PR for current review and CI.",
+      "status": "Merged as #17920",
+      "updatedAt": "2026-12-03T15:49:37.252732+00:00",
+      "summary": "The ARM64 premerge lint change landed in #17920 at 01ba9b382.",
       "owner": "root",
       "evidence": [
         {
@@ -116298,15 +116298,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6d9a3fa8ee4f33cc89afeaeaeeab0b1a7410d742",
-        "observedAt": "2026-11-24T18:07:30.803456+00:00",
-        "disposition": "Approved source delivered as #17920; this proposal is complete. Follow the canonical PR for current review and CI.",
-        "nextAction": "Follow the current PR lifecycle at #17920; no opening decision remains.",
-        "recheckCondition": "Actual canonical PR lifecycle change.",
+        "observedAt": "2026-12-03T15:49:37.252732+00:00",
+        "disposition": "The ARM64 premerge lint change landed in #17920 at 01ba9b382.",
+        "nextAction": "Delivery complete.",
+        "recheckCondition": "New downstream feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6d9a3fa8ee4f33cc89afeaeaeeab0b1a7410d742",
           "https://github.com/gvisor/gvisor/pull/17920"
         ],
-        "curatedAt": "2026-11-25T20:13:29.584037+00:00",
+        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "qualificationHistory": [
           {
             "owner": "root",
@@ -116339,7 +116339,7 @@
         }
       ],
       "inactive": true,
-      "recheckCondition": "Actual canonical PR lifecycle change."
+      "recheckCondition": "New downstream feedback."
     },
     {
       "id": "branch:clang-tidy-process-failures",
@@ -124127,15 +124127,6 @@
         "https://github.com/gvisor/gvisor/pull/17884",
         "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78",
         "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...26090b334cf9c5f4657ec33aef64efc6fa86ef82"
-      ]
-    },
-    {
-      "from": "pr:17920",
-      "to": "branch:arm-premerge-cpp-lint",
-      "type": "depends_on",
-      "reason": "The ARM lint proposal is based on the standalone signalfd header correction in #17920.",
-      "evidence": [
-        "https://github.com/gvisor/gvisor/pull/17920"
       ]
     },
     {
