@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+    "updatedAt": "2026-12-03T20:36:54.756516+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114056,13 +114056,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed 894 targets in 2,042.3s with 19,296 remote actions. Among 7,050 positive-duration remote execution spans, 35 overlapped at peak and at least 16 overlapped for 892.1s. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
+      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed 894 targets in 2,042.3s with 19,296 remote actions. Among 7,050 positive-duration remote execution spans, 35 overlapped at peak and at least 16 overlapped for 892.1s. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
-        "nextAction": "Root owns the completion wait for cold-local run 47186423234. Inspect actual target coverage, execution and wall time when it completes; account for the eight-job local configuration when interpreting the result.",
-        "recheckCondition": "Cold-local run 47186423234 reaches a terminal result.",
+        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm.",
+        "nextAction": "Use these results for the measured NoGo workload. Keep the issue edit withdrawn. Revisit the full syscall comparison when a qualified KVM worker is available.",
+        "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -114092,7 +114092,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "curatedAt": "2026-12-03T20:36:54.756516+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -114460,11 +114460,10 @@
           "cold": {
             "rbeRun": 46175362119,
             "rbeWallSeconds": 2042.28496235,
-            "result": "PASS with genuine compile misses; peak 35 recorded process spans, not a unique-worker count.",
-            "localRun": 46175344500,
-            "localResult": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B",
-            "localDiagnosis": "The local command kept --config=buildbuddy's AMD64/ARM64 execution platforms and rbe_native_c; clearing --remote_executor and selecting local spawns left an ARM64 Go tool selected on AMD64 and the required cross compiler absent.",
-            "evidence": "https://github.com/tamird/gvisor/actions/runs/46175344500/artifacts/15276706734",
+            "result": "One successful cold visit per route. Local used the pinned builder with eight jobs; RBE used 50 jobs and a fresh cache namespace.",
+            "localRun": 47186423234,
+            "localResult": "894/894 passed; all 894 executed locally.",
+            "evidence": "https://github.com/tamird/gvisor/actions/runs/47186423234/artifacts/15770992720",
             "preflight": "Before a cold run of all 894 targets, verify cache-only execution platforms, SDK architecture and cross compiler in the action graph. The canonical default_x86_64:5d12c16f9c4ad806 image (sha256:2e57d91fbce58ed6f9653aa4f976b78ea388305da7cdfb41d1eea1a594e81606) declares crossbuild-essential-arm64 and Bazel 9.3.1.",
             "preflightResult": "Native Go SDK execution and ARM64 GCC selection passed in the pinned builder.",
             "preflightRun": "https://github.com/tamird/gvisor/actions/runs/47185837832",
@@ -114472,7 +114471,10 @@
               "url": "https://github.com/tamird/gvisor/actions/runs/47186423234",
               "jobs": 8,
               "owner": "root",
-              "scope": "Fresh container and output; remote cache traffic disabled; image pull excluded from elapsed time."
+              "scope": "Fresh container and output; remote cache traffic disabled; image pull excluded from elapsed time.",
+              "wallSeconds": 3477.412,
+              "targetsPassed": 894,
+              "artifact": "https://github.com/tamird/gvisor/actions/runs/47186423234/artifacts/15770992720"
             },
             "rbeTargetsPassed": 894,
             "rbeJobs": 50,
@@ -114481,7 +114483,13 @@
             "peakOverlappingExecuteSpans": 35,
             "secondsAt16OrMoreSimultaneousExecuteSpans": 892.1,
             "labelListSHA256": "70fea3b437881264481bc9b2ab5784737eda4288c208eb966b55318e4ecfd2e5",
-            "profileEvidence": "https://github.com/tamird/gvisor/actions/runs/46175362119/artifacts/15276980382"
+            "profileEvidence": "https://github.com/tamird/gvisor/actions/runs/46175362119/artifacts/15276980382",
+            "failedLocalAdmission": {
+              "run": 46175344500,
+              "result": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B",
+              "diagnosis": "The local command kept --config=buildbuddy's AMD64/ARM64 execution platforms and rbe_native_c; clearing --remote_executor and selecting local spawns left an ARM64 Go tool selected on AMD64 and the required cross compiler absent.",
+              "artifact": "https://github.com/tamird/gvisor/actions/runs/46175344500/artifacts/15276706734"
+            }
           },
           "limits": [
             "One full-job observation per final condition, retained RBE50 reused; local50 control was later, not contemporaneous. No confidence interval or statistical-significance claim.",
@@ -114491,12 +114499,12 @@
             "Worker profile spans are recorded execution metadata, with 50ms omission and dedup/time-clamping limits, not an exact unique-worker count.",
             "BEP test start is captured client-side before execution but duration is SpawnResult process wall time; do not combine them to infer physical execution overlap.",
             "Bazel total runner count and component counters use differing accounting (including XML generation); preserve verbatim instead of summing them as unique actions.",
-            "No GCS/GitHub archive-cache A/B, no cold successful local compile comparison, and no full First Pass/syscall performance extrapolation."
+            "The comparison covers NoGo only. GCS versus GitHub archive caching and full First Pass wall time remain unmeasured."
           ],
           "interpretation": [
             "Normal warm source/config/cache matched job executes no new actions on either route; elapsed variation cannot demonstrate an RBE execution benefit.",
             "894 freshly executed NoGo filter tests take longer on RBE in the measured visit despite distributed execution; no general performance or statistical equivalence claim.",
-            "Cold RBE completes with genuine compile misses and overlapping worker metadata spans; cold local fails and cannot be compared as successful equivalent work."
+            "The cold RBE visit was 41% shorter. Different concurrency, toolchain configuration and workers limit attribution; one pair does not estimate run-to-run variability."
           ],
           "observedAt": "2026-11-28T20:05:53.211857+00:00"
         },
@@ -114546,8 +114554,8 @@
           "at": "2026-12-01T01:20:49.383201+00:00"
         }
       },
-      "updatedAt": "2026-12-03T19:35:01.970376+00:00",
-      "recheckCondition": "Cold-local run 47186423234 reaches a terminal result.",
+      "updatedAt": "2026-12-03T20:36:54.756516+00:00",
+      "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
           {
@@ -114791,6 +114799,14 @@
         {
           "label": "Supported systrap subgroup comparison",
           "url": "https://github.com/tamird/gvisor/actions/runs/46186335879"
+        },
+        {
+          "label": "Cold local NoGo events, profile and wall time",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47186423234/artifacts/15770992720"
+        },
+        {
+          "label": "Cold RBE NoGo events, profile and wall time",
+          "url": "https://github.com/tamird/gvisor/actions/runs/46175362119/artifacts/15276980382"
         }
       ],
       "additionalReviews": []
@@ -120341,19 +120357,29 @@
       "group": "runtime",
       "status": "open",
       "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "updatedAt": "2026-12-03T20:36:54.756516+00:00",
       "summary": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
       "followup": {
         "owner": "root lifecycle only",
         "sourceHead": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
         "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
+        "curatedAt": "2026-12-03T20:36:54.756516+00:00",
         "disposition": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
-        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
+        "nextAction": "Tamir reviews the proposed APPROVE review on ca5a8d73b. Recheck if the author revises the source.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17929",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
         ]
+      },
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "requestedAt": "2026-12-03T20:36:54.756516+00:00",
+        "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
+        "url": "https://github.com/google/gvisor/pull/17929",
+        "title": "Approve the revised bridge teardown on #17929",
+        "summary": "The latest revision addresses the port-scan request. Affected tests passed on both architectures in the dependent stack. First Pass 3629 remains red on netgofer and checkpoint tests.",
+        "body": "The CoordinatorNIC guard addresses the port scan. I agree with keeping teardown sequential here. Both qDisc.Close() and Attach(nil) can wait for workers, so two passes would only reorder the waits. LGTM.\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
@@ -163193,5 +163219,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T20:02:48.402Z"
+  "updatedAt": "2026-12-03T20:36:54.756516+00:00"
 }
