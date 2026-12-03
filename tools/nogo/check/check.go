@@ -619,6 +619,22 @@ func (i *importer) checkPackage(path string, srcs []string, module *analysis.Mod
 				TypesInfo: typesInfo,
 				ResultOf:  results, // All results.
 				Report: func(d analysis.Diagnostic) {
+					if a.Name == "fieldalignment" && len(d.SuggestedFixes) == 1 && len(d.SuggestedFixes[0].TextEdits) == 1 {
+						if expr, err := parser.ParseExpr(string(d.SuggestedFixes[0].TextEdits[0].NewText)); err == nil {
+							if st, ok := expr.(*ast.StructType); ok {
+								var names []string
+								for _, field := range st.Fields.List {
+									if len(field.Names) == 0 {
+										names = append(names, types.ExprString(field.Type))
+									}
+									for _, name := range field.Names {
+										names = append(names, name.Name)
+									}
+								}
+								d.Message += " FIELD_ORDER=" + strings.Join(names, ",")
+							}
+						}
+					}
 					localFindings = append(localFindings, Finding{
 						Category: a.Name,
 						Position: i.fset.Position(d.Pos),
