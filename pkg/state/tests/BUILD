@@ -36,6 +36,7 @@ go_test(
         "float_test.go",
         "graph_test.go",
         "integer_test.go",
+        "inventory_test.go",
         "isomorphism_test.go",
         "load_test.go",
         "map_test.go",
