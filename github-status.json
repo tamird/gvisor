@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-03T18:40:13.271622+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-03T18:48:02.009Z",
+  "registryDate": "2026-12-03T18:56:24.451081+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -493438,9 +493438,9 @@
       "number": 17279,
       "head": "3899dbfd26ff1c0e5979da892f1331643f286b24",
       "sourceNumber": 17279,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
+      "owner": "Agent",
+      "claimed": false,
+      "overdue": true,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABHWImmA",
       "createdAt": "2026-12-03T16:33:52Z",
@@ -494497,7 +494497,7 @@
       "number": 16710,
       "head": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
       "sourceNumber": 16710,
-      "owner": "root / approved_rebase_queue",
+      "owner": "root",
       "kind": "comment",
       "id": "IC_kwDOB9IlXs8AAAABlh09CQ",
       "needsTriage": false,
@@ -494516,7 +494516,7 @@
       "number": 16710,
       "head": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
       "sourceNumber": 16710,
-      "owner": "root / approved_rebase_queue",
+      "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOB9IlXs8AAAABXo90IA",
       "needsTriage": false,
@@ -495088,15 +495088,15 @@
       "checkedAt": "2026-12-03T18:39:23.927157+00:00",
       "mergeabilityCheckedAt": "2026-12-03T18:36:49.663022+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "fe7a0f8e0b2e9201849722166041682662e0d21e",
-        "disposition": "Retired the proposed amendment and reply. Ayush’s long-term suggestion is in a resolved thread, and he approved the existing PR head.",
-        "nextAction": "Follow the existing c84ba7677 PR head for upstream disposition. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks."
+        "sourceHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
+        "disposition": "Rebased onto 4bf63f17c, preserving upstream checkWritable. VFS and tmpfs tests and NoGo passed.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-03T18:39:23.927157+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -495165,8 +495165,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "disposition": "The rebase preserves PrefixFrom, migrates new callers to netip, and uses native mapped and zoned address normalization in the egress filter. Publication is held while TCP download measurements are unstable.",
-        "nextAction": "Tamir can review the source now. The qualification owner needs a stable current-parent TCP download baseline before measuring the candidate."
+        "disposition": "Tamir approved source 604ca4fb58. The current-parent TCP performance gate remains open.",
+        "nextAction": "Establish stable same-source TCP download measurements before comparing the candidate."
       },
       "conflictObservedSince": "2026-11-20T08:57:11.101594+00:00"
     },
@@ -495256,15 +495256,15 @@
       "checkedAt": "2026-12-03T18:39:23.927157+00:00",
       "mergeabilityCheckedAt": "2026-12-03T18:37:22.750767+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root / approved_rebase_queue",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
-        "owner": "root / approved_rebase_queue",
-        "sourceHead": "ddc89a6409fde68c70efbd19d8130806db9cafa4",
-        "disposition": "New native approval from manninglucas is recorded on exact ddc89a6409. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Existing owner follows native CI/review events and quota availability. Conflict preparation/source delivery is complete; no unchanged retry, old-head failure transfer, duplicate review request or merge operation. Preserve independent import, performance and substantive review conditions."
+        "owner": "root",
+        "sourceHead": "38eb9386433eac80bc029d06c1077832fd8f327a",
+        "disposition": "Rebased onto 4bf63f17c with both stateify sources and upstream pure-Go mode. Checkpoint tests and stateify NoGo passed.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head."
       },
-      "conflictObservedSince": null
+      "conflictObservedSince": "2026-12-03T18:39:23.927157+00:00"
     },
     {
       "repo": "google/gvisor",
@@ -495328,13 +495328,13 @@
       "checkedAt": "2026-12-03T18:39:23.927157+00:00",
       "mergeabilityCheckedAt": "2026-12-03T18:37:51.001695+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
-        "disposition": "Published e1deabd4f; GitHub reports it mergeable. Eight GitHub workflows and First Pass 3773 passed. Reviewers received the rebase notice.",
-        "nextAction": "Follow remaining CI and maintainer feedback."
+        "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+        "disposition": "Rebased onto 4bf63f17c with the MariaDB and Ollama entries. All three helper image contexts and the MariaDB context built.",
+        "nextAction": "Follow upstream checks and reviewer feedback on the published head."
       },
       "conflictObservedSince": "2026-12-03T17:53:32.918371+00:00"
     },
@@ -504979,13 +504979,6 @@
         "basis": "observed",
         "qualifier": "Maintainer approvals: 1, needs 2.",
         "observedAt": "2026-12-03T18:39:23.927157+00:00"
-      },
-      "contributor-review": {
-        "scope": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
-        "since": "2026-12-03T18:25:23.706900+00:00",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
       }
     },
     "pr:15738": {
@@ -509278,13 +509271,6 @@
         "basis": "observed",
         "qualifier": "No effective approval for the current head",
         "observedAt": "2026-12-03T18:39:23.927157+00:00"
-      },
-      "contributor-review": {
-        "scope": "1616a727c758fb29e57684bf054a0a613a9af0fa",
-        "since": "2026-12-03T18:32:39.899Z",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
       }
     },
     "pr:17280": {
@@ -509463,6 +509449,13 @@
         "basis": "observed",
         "qualifier": null,
         "observedAt": "2026-12-03T18:39:23.927157+00:00"
+      },
+      "contributor-review": {
+        "scope": "0ab3b292a91964eab2bd9b4377781d14c789f55b",
+        "since": "2026-12-03T18:56:24.451081+00:00",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "pr:17296": {
@@ -511108,7 +511101,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -511117,7 +511110,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -511126,7 +511119,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -511135,7 +511128,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:fix/license-npm-artifacts": {
@@ -511144,7 +511137,7 @@
         "since": "2026-11-23T23:03:59.853434+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -511153,7 +511146,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -511162,7 +511155,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -511171,7 +511164,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -511180,16 +511173,16 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     },
     "branch:hostnet-test-rootfs-fd": {
       "contributor-review": {
-        "scope": "4ebea783241749256bac76c04d9cd4c5fae12e2a",
-        "since": "2026-12-03T16:18:19.632624+00:00",
+        "scope": "0ba4d3e69833eae9e9bb119afc9bf694057602c9",
+        "since": "2026-12-03T18:56:24.451081+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-03T18:32:39.899Z"
+        "observedAt": "2026-12-03T18:56:24.451081+00:00"
       }
     }
   },
