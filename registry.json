@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:36:17.775403+00:00",
+    "updatedAt": "2026-12-03T15:46:03.204916+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -68050,7 +68050,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-03T15:07:48.586022+00:00",
-      "summary": "The fork qualification ref contains bc6b6695c on 01ba9b382, including the zero-target capacity guard.",
+      "summary": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held.",
       "evidence": [
         {
           "label": "16 paired checkpoint encodes, 288 small-graph observations, and native restore",
@@ -68069,19 +68069,20 @@
       "followup": {
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
         "owner": "root",
-        "nextAction": "Qualify the encoder and zero-target behavior before updating the PR.",
+        "nextAction": "Identify a different measurement environment and establish same-source stability before comparing revisions.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T15:16:13.392079+00:00",
-        "recheckCondition": "Qualification results or a change to the candidate or its base.",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "recheckCondition": "A different measurement environment becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16853",
           "https://github.com/tamird/gvisor/commit/d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
           "https://github.com/tamird/gvisor/commit/c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
-          "https://github.com/tamird/gvisor/commit/bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d"
+          "https://github.com/tamird/gvisor/commit/bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
+          "https://github.com/tamird/gvisor/actions/runs/47140875695"
         ],
         "candidateHead": "bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
-        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
-        "disposition": "The fork qualification ref contains bc6b6695c on 01ba9b382, including the zero-target capacity guard."
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00",
+        "disposition": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held."
       },
       "dcoAmendment": {
         "oldHead": "d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
@@ -72971,13 +72972,13 @@
       "repo": "google/gvisor",
       "number": 16804,
       "ref": "proposal/kernel-header-root-policy-standalone",
-      "head": "c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed",
+      "head": "d7c04a518eafd22abb3bd44fc47596a01caaae76",
       "title": "Keep the Linux header default in the root module",
       "url": "https://github.com/google/gvisor/pull/16804",
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-11-20T15:52:49.020424+00:00",
-      "summary": "New native approval from relkochta is recorded on exact c4ba49a4cc. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "summary": "Published the patch-equivalent rebase d7c04a518 and notified reviewers. Main pipeline 56109 failed on the previous head while the pre-command hook looked up an obsolete branch. Auto-merge remains enabled.",
       "evidence": [
         {
           "label": "Downstream C controls isolate the vDSO and ARM platform package imports",
@@ -73063,10 +73064,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed",
-        "observedAt": "2026-11-20T15:52:49.020424+00:00",
-        "disposition": "New native approval from relkochta is recorded on exact c4ba49a4cc. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow Ryan’s existing requested review and import of exact c4ba49a4, with 1492 admission/CI tracked separately. Replace the stale df7f next-action binding; no duplicate notification or new contributor decision.",
+        "sourceHead": "d7c04a518eafd22abb3bd44fc47596a01caaae76",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "disposition": "Published the patch-equivalent rebase d7c04a518 and notified reviewers. Main pipeline 56109 failed on the previous head while the pre-command hook looked up an obsolete branch. Auto-merge remains enabled.",
+        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/df7f8f67a",
           "https://github.com/google/gvisor/pull/16804",
@@ -73076,11 +73077,13 @@
           "https://github.com/tamird/gvisor/commit/c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed",
           "https://buildkite.com/gvisor/first-pass/builds/1492",
           "https://buildkite.com/gvisor/first-pass/builds/1492#01a1ead5-b99d-495e-a0f6-9b7422c33e4f",
-          "https://buildkite.com/gvisor/first-pass/builds/1492#01a1ead5-b9a2-4491-9972-11c2b21474d1"
+          "https://buildkite.com/gvisor/first-pass/builds/1492#01a1ead5-b9a2-4491-9972-11c2b21474d1",
+          "https://github.com/gvisor/gvisor/pull/16804#issuecomment-7383668873",
+          "https://buildkite.com/gvisor/pipeline/builds/56109"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive requested-review/import response or exact-head CI/admission change.",
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
+        "recheckCondition": "A check finishes or a reviewer responds.",
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00",
         "nativeReviewAudit": {
           "at": "2026-12-01T01:18:39.815768+00:00",
           "head": "c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed",
@@ -73114,7 +73117,7 @@
           "nextAction": "Follow Ryan’s existing requested review and import of exact c4ba49a4, with 1492 admission/CI tracked separately. Replace the stale df7f next-action binding; no duplicate notification or new contributor decision.",
           "sourceHead": "c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed"
         },
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "stage": "Rebased; upstream checks and review"
       },
       "links": [
         {
@@ -79298,12 +79301,12 @@
       "repo": "google/gvisor",
       "ref": "proposal/image-check-dispatch",
       "group": "bazel",
-      "head": "1ce76f5ffc1f32e82846bd90cce2eac141bf6c55",
+      "head": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Buildkite’s four CPU and GPU image jobs use 12 shards. On the two x86_64 GPU shards containing only Dockerfiles, Make now checks three and two manifests without starting a Bazel builder. Images with Bazel contexts still use make copy.",
+      "summary": "Published the patch-equivalent rebase d39380bf0 and notified reviewers. Main pipeline 56203 failed on the previous head while the pre-command hook looked up an obsolete branch. Upstream removed the lookup in 909c3dce2. The old First Pass 3442 failed quota admission.",
       "evidence": [
         {
           "label": "Proposed Make change (b79cad511)",
@@ -79357,11 +79360,11 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "1ce76f5ffc1f32e82846bd90cce2eac141bf6c55",
-        "providerHead": "1ce76f5ffc1f32e82846bd90cce2eac141bf6c55",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "CI #16951 at 1ce76f5ffc1f32e82846bd90cce2eac141bf6c55: Retained failed head has been superseded. Live replacement head is pending qualification and no current failed context was observed in this audit.",
-        "nextAction": "Follow the existing replacement-head CI once; retain old failure provenance and do not retry or fix the superseded head. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 1ce76f5ffc1f32e82846bd90cce2eac141bf6c55; observed 2026-11-17T19:29:29.454062+00:00): build 1519 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "sourceHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+        "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "disposition": "Published the patch-equivalent rebase d39380bf0 and notified reviewers. Main pipeline 56203 failed on the previous head while the pre-command hook looked up an obsolete branch. Upstream removed the lookup in 909c3dce2. The old First Pass 3442 failed quota admission.",
+        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -79396,9 +79399,11 @@
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-4b08-8856-6e2685fe34eb",
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-4efa-be52-d3cee9a44e52",
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-49e4-a055-9d413358e386",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-840a-491d-8e36-6a988b4756c9"
+          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-840a-491d-8e36-6a988b4756c9",
+          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
+          "https://buildkite.com/gvisor/pipeline/builds/56203"
         ],
-        "recheckCondition": "Replacement-head CI completes or emits a fresh actionable error. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -79449,7 +79454,8 @@
               ]
             }
           }
-        ]
+        ],
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
       },
       "dcoAmendment": {
         "oldHead": "b79cad51119968aff3e0027237e3d646d00b6a4c",
@@ -84734,10 +84740,10 @@
       "title": "Run syscall tests with the runtime declared by Bazel",
       "url": "https://github.com/google/gvisor/pull/17105",
       "group": "bazel",
-      "head": "31cd82bc4c2163ef7b914c8848208cdf9472f432",
+      "head": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "The old Make target copied runsc and the Sentry to the client. On the remote AMD64 Firecracker worker, the runner found runsc in its Bazel runfiles but looked for the Sentry in the client directory. The guest never started. With the Makefile change, the same systrap eventfd test passed six cases on partition 1 and the other five on partition 2. Explicitly selecting the client installation paths still staged the release and reproduced the missing-Sentry error on the remote worker.",
+      "summary": "Published the patch-equivalent rebase b6c76ee7d and notified reviewers. Main pipeline 56205 failed on the previous head while the pre-command hook looked up an obsolete branch.",
       "evidence": [
         {
           "label": "One-file Makefile change on master",
@@ -84783,18 +84789,20 @@
         }
       ],
       "followup": {
-        "sourceHead": "31cd82bc4c2163ef7b914c8848208cdf9472f432",
+        "sourceHead": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 31cd82bc4c2163ef7b914c8848208cdf9472f432; observed 2026-11-17T19:29:29.454062+00:00): build 1536 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17105",
           "https://github.com/tamird/gvisor/commit/7e2c0ff44c64f2c4261c876abb687cbbf5f80ed2",
           "https://github.com/tamird/gvisor/commit/31cd82bc4c2163ef7b914c8848208cdf9472f432",
           "https://buildkite.com/gvisor/first-pass/builds/1536",
-          "https://buildkite.com/gvisor/first-pass/builds/1536#01a1ead5-7bb7-4dfe-942d-24b1b7cd6aa1"
+          "https://buildkite.com/gvisor/first-pass/builds/1536#01a1ead5-7bb7-4dfe-942d-24b1b7cd6aa1",
+          "https://github.com/gvisor/gvisor/pull/17105#issuecomment-7383666733",
+          "https://buildkite.com/gvisor/pipeline/builds/56205"
         ],
         "attentionDispositions": [
           {
@@ -84818,7 +84826,9 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "Published the patch-equivalent rebase b6c76ee7d and notified reviewers. Main pipeline 56205 failed on the previous head while the pre-command hook looked up an obsolete branch.",
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
       },
       "dcoAmendment": {
         "oldHead": "7e2c0ff44c64f2c4261c876abb687cbbf5f80ed2",
@@ -100438,11 +100448,11 @@
       "url": "https://github.com/google/gvisor/pull/17279",
       "status": "open",
       "ref": "research/syscall-overlay-test-scratch",
-      "head": "81cb24649b2eea459d219bd0a21d3c5a4d94ccfd",
+      "head": "3899dbfd26ff1c0e5979da892f1331643f286b24",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
       "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "The syscall test runner hardcodes /tmp for writable overlay backing files. On the ARM64 worker, /tmp shares the root mount and the filesystem gofer failed to remount the root read-only. Use testutil.TmpDir(), as the runner does for its bundle and runtime root. The container shared-volume tests already use test scratch for overlay storage (#15333).",
+      "summary": "Published the patch-equivalent rebase 3899dbfd2 and notified reviewers. Main pipeline 56201 failed on the previous head while the pre-command hook looked up an obsolete branch.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100482,10 +100492,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "81cb24649b2eea459d219bd0a21d3c5a4d94ccfd",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Published the reviewed revision as #17279.",
-        "nextAction": "Follow #17279 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 81cb24649b2eea459d219bd0a21d3c5a4d94ccfd; observed 2026-11-17T19:29:29.454062+00:00): build 1573 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "sourceHead": "3899dbfd26ff1c0e5979da892f1331643f286b24",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "disposition": "Published the patch-equivalent rebase 3899dbfd2 and notified reviewers. Main pipeline 56201 failed on the previous head while the pre-command hook looked up an obsolete branch.",
+        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100493,10 +100503,12 @@
           "https://github.com/tamird/gvisor/commit/3ff1e708095db91e220a653d170a8c1f46a4ea82",
           "https://github.com/tamird/gvisor/commit/81cb24649b2eea459d219bd0a21d3c5a4d94ccfd",
           "https://buildkite.com/gvisor/first-pass/builds/1573",
-          "https://buildkite.com/gvisor/first-pass/builds/1573#01a1eae0-9400-4fbf-89e3-2c387b6e72ec"
+          "https://buildkite.com/gvisor/first-pass/builds/1573#01a1eae0-9400-4fbf-89e3-2c387b6e72ec",
+          "https://github.com/gvisor/gvisor/pull/17279#issuecomment-7383667785",
+          "https://buildkite.com/gvisor/pipeline/builds/56201"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100519,7 +100531,8 @@
               ]
             }
           }
-        ]
+        ],
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
       },
       "dcoAmendment": {
         "oldHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
@@ -100664,7 +100677,7 @@
       "status": "open",
       "head": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
       "updatedAt": "2026-12-03T15:07:48.586022+00:00",
-      "summary": "Published the rebase f8678a79f and notified reviewers. First Pass 3447–3449 on the old head failed before agent allocation because the author reached the 360,000 compute-minute rolling quota. The cause of the old main pipeline failure 56209 remains unverified. First Pass 3776 and main pipeline 56355 are running on the rebase.",
+      "summary": "First Pass 3776 and main pipeline 56355 passed on f8678a79f. The affected cgroup v1/v2, lockdep AMD64 and ARM64 unit jobs passed. GitHub reports the PR approved.",
       "evidence": [
         {
           "label": "Signed single-commit amendment 7622671f0",
@@ -100723,9 +100736,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-        "observedAt": "2026-12-03T15:16:13.392079+00:00",
-        "disposition": "Published the rebase f8678a79f and notified reviewers. First Pass 3447–3449 on the old head failed before agent allocation because the author reached the 360,000 compute-minute rolling quota. The cause of the old main pipeline failure 56209 remains unverified. First Pass 3776 and main pipeline 56355 are running on the rebase.",
-        "nextAction": "Inspect checks on the rebased head and diagnose any failures from the job logs.",
+        "observedAt": "2026-12-03T15:46:03.204916+00:00",
+        "disposition": "First Pass 3776 and main pipeline 56355 passed on f8678a79f. The affected cgroup v1/v2, lockdep AMD64 and ARM64 unit jobs passed. GitHub reports the PR approved.",
+        "nextAction": "Follow the upstream landing decision and respond to new feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42809893341/artifacts/13760489108",
           "https://github.com/google/gvisor/pull/17281",
@@ -100739,11 +100752,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/2118",
           "https://buildkite.com/gvisor/first-pass/builds/3448",
           "https://buildkite.com/gvisor/pipeline/builds/56209",
-          "https://github.com/tamird/gvisor/commit/f8678a79fe8b009165f4aa61c9b286ea42ba847b"
+          "https://github.com/tamird/gvisor/commit/f8678a79fe8b009165f4aa61c9b286ea42ba847b",
+          "https://buildkite.com/gvisor/first-pass/builds/3776",
+          "https://buildkite.com/gvisor/pipeline/builds/56355"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check finishes or reviewers respond on f8678a79f.",
-        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
+        "recheckCondition": "The PR lands, a reviewer responds or required checks change.",
+        "curatedAt": "2026-12-03T15:46:03.204916+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
