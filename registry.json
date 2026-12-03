@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+    "updatedAt": "2026-12-03T20:00:44.724136+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7355,14 +7355,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "The #17931 head 351abb289b now directly stacks the current #17930 and #17929 changes. The #15189 change replays with the same zero-context patch ID.",
+      "summary": "Candidate bfb081f010 stacks directly on #17931 at 351abb289b, which includes #17930 and #17929. The substantive patch replays unchanged.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "updatedAt": "2026-12-03T20:00:44.724136+00:00",
       "followup": {
-        "disposition": "The #17931 head 351abb289b now directly stacks the current #17930 and #17929 changes. The #15189 change replays with the same zero-context patch ID.",
+        "disposition": "Candidate bfb081f010 stacks directly on #17931 at 351abb289b, which includes #17930 and #17929. The substantive patch replays unchanged.",
         "owner": "root",
-        "nextAction": "Root verifies the integration and handles the stacked PR update.",
+        "nextAction": "Root verifies the integration gates and handles the stacked PR update.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7391,13 +7391,15 @@
           "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939135",
           "https://github.com/gvisor/gvisor/pull/15189#discussion_r4734939139",
           "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6106842060",
-          "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756831568"
+          "https://github.com/gvisor/gvisor/pull/15189#discussion_r4756831568",
+          "https://github.com/tamird/gvisor/actions/runs/47190745484",
+          "https://github.com/tamird/gvisor/actions/runs/47190756814"
         ],
         "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-01T19:07:12.049399+00:00",
         "recheckCondition": "The integration result or a prerequisite head changes.",
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "curatedAt": "2026-12-03T20:00:44.724136+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -12769,14 +12771,14 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
-      "summary": "First Pass #3805 cannot compile the reservation test added by b0a3b9e2d3. Candidate dd0b161370 migrates both specified and ephemeral port requests to AddrPort on current master.",
+      "updatedAt": "2026-12-03T20:00:44.724136+00:00",
+      "summary": "First Pass #3805 exposed a missed port reservation test migration. The revised test, port NoGo and IP suite each executed and passed on amd64 and arm64. Independent review confirmed both reservation modes retain their address and device.",
       "followup": {
         "owner": "fd_review",
         "sourceHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
         "observedAt": "2026-12-03T19:04:34.335921+00:00",
-        "disposition": "First Pass #3805 cannot compile the reservation test added by b0a3b9e2d3. Candidate dd0b161370 migrates both specified and ephemeral port requests to AddrPort on current master.",
-        "nextAction": "fd_review follows the port tests, port NoGo and IP tests on both architectures and prepares the amendment for review.",
+        "disposition": "First Pass #3805 exposed a missed port reservation test migration. The revised test, port NoGo and IP suite each executed and passed on amd64 and arm64. Independent review confirmed both reservation modes retain their address and device.",
+        "nextAction": "Tamir reviews the test migration. On approval publish the amended commit and notify the reviewers.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12804,8 +12806,8 @@
           "https://github.com/tamird/gvisor/actions/runs/47190150126"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The two qualification runs finish or a public check changes.",
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "recheckCondition": "Tamir reviews the test migration or the public head changes.",
+        "curatedAt": "2026-12-03T20:00:44.724136+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -13269,15 +13271,27 @@
         {
           "label": "Published rebase and reviewer notice",
           "url": "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7388949887"
+        },
+        {
+          "label": "AMD64 ports, NoGo and IP suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47190149869"
+        },
+        {
+          "label": "ARM64 ports, NoGo and IP suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47190150126"
+        },
+        {
+          "label": "Checkpoint wait ownership fix",
+          "url": "https://github.com/gvisor/gvisor/pull/18049"
         }
       ],
       "number": 15730,
       "refinement": {
         "before": {
-          "head": "58fb6b08096d65974497d16c020b3f8a0cd955a8"
+          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c"
         },
         "after": {
-          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c"
+          "head": "dd0b161370e595f8a28bd045f7d0b8380e382207"
         }
       },
       "settledReviews": [
@@ -13379,7 +13393,19 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "The two qualification runs finish or a public check changes."
+      "recheckCondition": "Tamir reviews the test migration or the public head changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "dd0b161370e595f8a28bd045f7d0b8380e382207",
+        "baseHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+        "title": "Fix the port reservation test on the netip branch",
+        "url": "https://github.com/tamird/gvisor/commit/dd0b161370e595f8a28bd045f7d0b8380e382207",
+        "requestedAt": "2026-12-03T20:00:44.724136+00:00",
+        "summary": "Amend #15730 to fix First Pass? The missed test reserves the specified port, then requests an ephemeral port on the same address.",
+        "body": "Use netip.AddrPort for both requests in the test added by b0a3b9e2d. The port suite, its NoGo target and the IP suite ran and passed on both architectures. The separate checkpoint wait failure is covered by #18049.",
+        "reviewCommand": "git range-diff 604ca4fb5^! dd0b16137^!"
+      }
     },
     {
       "id": "pr:15413",
