@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:26:13.488147+00:00",
+    "updatedAt": "2026-12-03T15:36:17.775403+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -104136,6 +104136,15 @@
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-12-03T14:59:19.496581+00:00"
+      },
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "head": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
+        "url": "https://github.com/google/gvisor/pull/17394",
+        "title": "Post the header comparison review on #17394?",
+        "summary": "The assertion reports identical lengths when header bytes differ.",
+        "body": "These checks compare header contents, but print only lengths. If one byte changes, the failure says `20 bytes, want 20`. Could you print the actual and expected bytes with `%x` for both headers?\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
@@ -111553,14 +111562,14 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-11-25T13:17:35.233413+00:00",
-      "summary": "The accepted three-commit mechanical rebase 4ef1c7dd6 is published and its factual notice is posted. The approved readiness overlap was dropped after #17546 landed; existing parth-opensrc and kerumeto requests are preserved. New FirstPass 2818 is its own verified pre-agent rolling 30-day quota failure, not source validation.",
+      "summary": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
       "followup": {
         "owner": "root",
         "sourceHead": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
-        "observedAt": "2026-11-25T13:17:35.233413+00:00",
-        "disposition": "The accepted three-commit mechanical rebase 4ef1c7dd6 is published and its factual notice is posted. The approved readiness overlap was dropped after #17546 landed; existing parth-opensrc and kerumeto requests are preserved. New FirstPass 2818 is its own verified pre-agent rolling 30-day quota failure, not source validation.",
-        "nextAction": "Root follows current-head maintainer review and actual provider quota/admission or check changes through the existing lifecycle. Publication and routine notice are complete; locked SSH is not a blocker. No duplicate source question, unchanged retry, quota outreach, reviewer request or merge.",
-        "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait.",
+        "observedAt": "2026-12-03T15:36:17.775403+00:00",
+        "disposition": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
+        "nextAction": "Follow checks and respond to maintainer feedback.",
+        "recheckCondition": "A reviewer responds or a check changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -112200,7 +112209,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-11-19T08:32:44.165346+00:00",
+        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -115679,13 +115688,13 @@
       "type": "pr",
       "number": 17884,
       "repo": "google/gvisor",
-      "head": "c2b66b50427c0f427996f1871744148ecf252d8c",
+      "head": "70cfb66098574623bbc005a5aa56a185baa9c897",
       "title": "Include fields and methods in linkname signatures",
       "url": "https://github.com/google/gvisor/pull/17884",
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "Approved amendment is public at c2b66b50427c0f427996f1871744148ecf252d8c. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
+      "summary": "Published the patch-equivalent rebase 70cfb6609 and notified reviewers. GitHub reports the PR mergeable. First Pass 3780 and main pipeline 56358 ran on the new head.",
       "evidence": [
         {
           "label": "Published source",
@@ -115698,20 +115707,23 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c2b66b50427c0f427996f1871744148ecf252d8c",
-        "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "disposition": "Approved amendment is public at c2b66b50427c0f427996f1871744148ecf252d8c. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
-        "nextAction": "Follow exact-head upstream checks and requested maintainer review; preserve other workstream holds.",
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
+        "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
+        "observedAt": "2026-12-03T15:36:17.775403+00:00",
+        "disposition": "Published the patch-equivalent rebase 70cfb6609 and notified reviewers. GitHub reports the PR mergeable. First Pass 3780 and main pipeline 56358 ran on the new head.",
+        "nextAction": "Check the outcomes of both pipelines and respond to review feedback.",
+        "recheckCondition": "A pipeline finishes or the reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17884",
           "https://buildkite.com/gvisor/first-pass/builds/2458",
           "https://buildkite.com/gvisor/first-pass/builds/2458#01a20969-0f79-46fd-84d3-74439eaf30cf",
           "https://buildkite.com/gvisor/pipeline/builds/56035#01a21d29-be31-4a02-8add-b10793beeaec",
           "https://github.com/gvisor/gvisor/pull/17884#pullrequestreview-6118652953",
-          "https://github.com/gvisor/gvisor/pull/17884#discussion_r4744054564"
+          "https://github.com/gvisor/gvisor/pull/17884#discussion_r4744054564",
+          "https://github.com/gvisor/gvisor/pull/17884#issuecomment-7383251476",
+          "https://buildkite.com/gvisor/first-pass/builds/3780",
+          "https://buildkite.com/gvisor/pipeline/builds/56358"
         ],
-        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
+        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -161571,14 +161583,14 @@
       "status": "active",
       "owner": "root",
       "updatedAt": "2026-11-27T13:46:22.675005+00:00",
-      "summary": "Current utility-placement source de5d7ebfb is local-only and reviewer-confirmed after the make-inventory correction:4AMD64/2ARM64 inventory shards are unique. It depends on open #17780@4ef1c7dd6 plus the replay of open #16871@24959d472; #16871 First Pass2650 is quota-blocked. Earlier finite caller/build/NoGo evidence retains its original unchanged-input scope. Upstream Hey#348 accounting is independent, not a prerequisite or adopted source.",
-      "nextStep": "Root waits for actual #17780/#16871 integration, then replays onto integrated source and assesses changed inputs before publication review. No generic ready-for-publication claim, remote link or new run for local de5d.",
+      "summary": "The local utility-image candidate de5d7ebfb depends on two open PRs. #17780 is at 4ef1c7dd6. #16871 is at e1deabd4f and its rebased checks passed. The candidate still contains the earlier #16871 patch.",
+      "nextStep": "Replay the utility-image change when both prerequisites land, then validate the affected callers.",
       "followup": {
         "owner": "root",
-        "disposition": "Current utility-placement source de5d7ebfb is local-only and reviewer-confirmed after the make-inventory correction:4AMD64/2ARM64 inventory shards are unique. It depends on open #17780@4ef1c7dd6 plus the replay of open #16871@24959d472; #16871 First Pass2650 is quota-blocked. Earlier finite caller/build/NoGo evidence retains its original unchanged-input scope. Upstream Hey#348 accounting is independent, not a prerequisite or adopted source.",
-        "nextAction": "Root waits for actual #17780/#16871 integration, then replays onto integrated source and assesses changed inputs before publication review. No generic ready-for-publication claim, remote link or new run for local de5d.",
-        "recheckCondition": "Actual parent source/integration event or root source-review outcome; no age-only rebase, speculative retry or duplicate monitoring.",
-        "curatedAt": "2026-11-27T13:46:22.675005+00:00",
+        "disposition": "The local utility-image candidate de5d7ebfb depends on two open PRs. #17780 is at 4ef1c7dd6. #16871 is at e1deabd4f and its rebased checks passed. The candidate still contains the earlier #16871 patch.",
+        "nextAction": "Replay the utility-image change when both prerequisites land, then validate the affected callers.",
+        "recheckCondition": "A prerequisite lands or its patch changes.",
+        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
         "evidence": [
           "https://github.com/rakyll/hey/pull/348",
           "https://github.com/tamird/gvisor/actions/runs/45999324087",
@@ -161650,12 +161662,13 @@
           },
           {
             "number": 16871,
-            "head": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
+            "head": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
             "replayed": "d4f093dfec493b75a24e4bc61e88fe1b15f159ac",
             "state": "OPEN/unmerged",
             "role": "Pinned pure/static Hey binary and packaging route",
-            "firstPass": 2650,
-            "admission": "Existing source-bound quota block"
+            "firstPass": 3773,
+            "admission": "Passed",
+            "replayedFrom": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76"
           }
         ],
         "independentSupplier": {
