@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:59:35.413723+00:00",
+    "updatedAt": "2026-12-03T15:59:59.706835+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102003,10 +102003,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Continue the reviewer discussion about the missing coverage on the public revision.",
+        "nextAction": "Post the proposed reply to Etienne if Tamir approves.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T15:59:35.413723+00:00",
-        "recheckCondition": "Etienne responds or a compact deterministic regression test is identified.",
+        "recheckCondition": "Tamir answers the reply question or Etienne updates his request.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102040,7 +102040,7 @@
           }
         ],
         "disposition": "Tamir declined the 88-line mock test. Etienne’s request for regression coverage remains open. A compact deterministic test using existing syscall coverage has yet to be identified.",
-        "curatedAt": "2026-12-03T15:59:35.413723+00:00",
+        "curatedAt": "2026-12-03T15:59:59.706835+00:00",
         "candidateHead": "01693ae06356d6f6f5caa2992f27fa6473b6c106"
       },
       "dcoAmendment": {
@@ -102064,6 +102064,15 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "reply",
+        "status": "pending",
+        "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
+        "url": "https://github.com/google/gvisor/pull/17295",
+        "title": "Reply to Etienne about poll regression coverage?",
+        "summary": "Explain why the attempted test needs a fake file and a full task setup.",
+        "body": "Both versions return the registration error to `poll`. The regression test I tried needed a fake file and a full task setup just to count an internal unregister call. I’d prefer to keep the four-line fix without that fixture. Would that work for you?\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
