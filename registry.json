@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T22:23:55.756006+00:00",
+    "updatedAt": "2026-12-03T22:42:11.866646+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -37769,7 +37769,7 @@
         "owner": "work_map_current",
         "sourceHead": "056d21cee8bc662737520aca579c2bc5d5936e85",
         "disposition": "Contributor-approved exact source delivered as #16391",
-        "nextAction": "Follow exact-head CI, matching imports and maintainer review through the existing intake. Preserve the controlled original failure and corrected success; no repeated contributor decision or broader systemd coverage claim.",
+        "nextAction": "Follow canonical PR #16391 at its equivalent rebased head; original approved proposal and validation remain historical.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16391",
           "https://github.com/tamird/gvisor/commit/056d21cee8bc662737520aca579c2bc5d5936e85",
@@ -37778,7 +37778,9 @@
           "https://buildkite.com/gvisor/pipeline/builds/52341#01a17492-9cc8-4ed6-8f60-ef24b99b87ec",
           "https://buildkite.com/gvisor/pipeline/builds/52341#01a1749c-730b-4a0b-a7c2-fcfb0ed0a8f7"
         ],
-        "observedAt": "2026-10-25T20:42:47.994980+00:00"
+        "observedAt": "2026-10-25T20:42:47.994980+00:00",
+        "currentPublishedHead": "809b1f00a03f00ff3f34b67177d7cf5b833070eb",
+        "curatedAt": "2026-12-03T22:42:11.866646+00:00"
       },
       "evidence": [
         {
@@ -37814,17 +37816,17 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/systemd-daemon-journal-readiness",
-      "head": "e833a4cc951871ebcd3a4edee3f801851db7b0c3",
+      "head": "809b1f00a03f00ff3f34b67177d7cf5b833070eb",
       "title": "Wait for the systemd test daemon's journal entry",
       "url": "https://github.com/google/gvisor/pull/16391",
       "group": "tests",
       "status": "open",
-      "summary": "The open #16391 waits for the daemon’s greeting in each service’s own systemd journal. On master 4ca0cfcb1, ARM64 build #54606 observed the service running with PID 99, but the first journal query contained only systemd’s own messages. The test subsequently observed restart PIDs 110 and 140. All five targets ran on the same-head ARM64 retry, and the owning integration target passed in 9.8 seconds. The failed log does not distinguish a delayed first write from a delayed journal entry.\n\nThe public Buildkite 52341 cgroup-v2 attempt missed the greeting and its retry passed. That log does not establish whether the process had written the record or journald had processed it. Private validation held the system service's write until its first real journal query returned: the original assertion failed and the correction passed. The ungated packaged user-service case passed in both. Each run used one uncached remote AMD64 test action and the same source-built systemd image, with no skips or missing cases. The original native exit 3 and FAIL verdict are retained; the corrected native exit 0 and PASS verdict are separate. The corrected result contains three positive XML records: the two named cases and their Go parent. No whole-systemd-suite or other-CPU coverage is claimed.\n\nOriginal execution finished at 20:29:23.885 UTC, with its FAIL verdict after 0.54 seconds and local verification after 4.60 seconds. Corrected execution finished at 20:29:03.961 UTC, with its PASS verdict after 0.42 seconds and local verification after 6.41 seconds. Neither run needed manual recovery. The artificial write gate exists only in private validation; the proposed public change is confined to test readiness.\n\nOn master 16ae0d214, the same system-service test failed in 11.83 s in the AMD64 cgroup-v2 integration partition of #54671. At the first query, the service was active with PID 92 and its journal contained only systemd’s own entries. The test later observed restart PIDs 102 and 134. The same-head retry executed all five targets and the owning integration test passed in 11.1 s. The failure does not establish whether the shell had written its greeting by the first query. The existing #16391 polls each service’s own journal for that greeting.\n\nA native control kept the existing test daemon alive with stdout blocked through the full journal wait. The unchanged helper made 159 real journalctl reads in 59.910 seconds. Its expected failure named the missing greeting and printed the unit’s actual Started entry. The service restart checks still ran and observed a new PID after the kill. The earlier matched delayed-write control passed on the same helper.",
+      "summary": "Equivalent rebase 809b1f00a0 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
       "followup": {
-        "owner": "root",
-        "sourceHead": "e833a4cc951871ebcd3a4edee3f801851db7b0c3",
-        "disposition": "Footer-only DCO metadata is published and green; technical source/import obligations remain. Preserve the importing-maintainer/source-approval disposition and exact historical evidence; no private status inferred.",
-        "nextAction": "Root follows new-head CI to terminal. Preserve the importing-maintainer/source-approval disposition and exact historical evidence; no private status inferred. No repeated approval or outreach for the completed metadata update.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "809b1f00a03f00ff3f34b67177d7cf5b833070eb",
+        "disposition": "Equivalent rebase 809b1f00a0 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16391",
           "https://github.com/tamird/gvisor/commit/056d21cee8bc662737520aca579c2bc5d5936e85",
@@ -37837,9 +37839,9 @@
           "https://github.com/google/gvisor/pull/16966",
           "https://github.com/gvisor/gvisor/pull/17673"
         ],
-        "observedAt": "2026-11-12T04:36:35+00:00",
-        "recheckCondition": "Current-head CI terminal/change, substantive technical feedback, source/import lifecycle change or an already-pending source-review decision; root remains accountable.",
-        "curatedAt": "2026-11-19T08:08:23.633439+00:00",
+        "observedAt": "2026-12-03T22:38:14.026870+00:00",
+        "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
+        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
         "priorImportNextAction": "Monitor the existing source PR and any subsequent import through the ordinary status collector. DCO import coordination: Root coordinates #17673 at 46e2ed0d98f8. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17673,
@@ -37898,6 +37900,38 @@
           "reviewDecision": "REVIEW_REQUIRED",
           "scope": "Actual current-head checks; historical approvals retain their original review identity/timestamp. No new human review or import completion inferred.",
           "nextAction": "Current-head checks are green. Root follows genuine review/import disposition; historical approvals retain their own revisions and timestamps."
+        },
+        "technicalOwner": "approved_rebase_queue",
+        "mergeable": "MERGEABLE",
+        "stage": "Equivalent bootstrap-recovery rebase delivered; current CI/review follow-up.",
+        "currentRebase": {
+          "head": "809b1f00a03f00ff3f34b67177d7cf5b833070eb",
+          "oldHead": "e833a4cc951871ebcd3a4edee3f801851db7b0c3",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "45e772f1cbd63264c2726e8cf9597d34c39cc005",
+          "rangeDiff": "1:  e833a4cc95 = 1:  809b1f00a0 Wait for the systemd test daemon's journal entry",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/16391#issuecomment-7394474257",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Existing historical approvals; no new exact-head human review inferred.",
+          "pendingReviewers": [
+            "carzh"
+          ],
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3833"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56389"
+            }
+          ],
+          "receipt": "16391-hook-rebase-publication-20261203.json",
+          "imports": "16966 and17673 verified CLOSED/unmerged; historical importing-maintainer disposition preserved."
         }
       },
       "evidence": [
@@ -37948,9 +37982,13 @@
         {
           "label": "Real silent-service control, 159 journal reads, final diagnostic and native TestSystemdSimpleDaemon XML",
           "url": "https://github.com/tamird/gvisor/actions/runs/43254402928/artifacts/13960883531"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16391#issuecomment-7394474257"
         }
       ],
-      "updatedAt": "2026-11-19T08:08:23.633439+00:00",
+      "updatedAt": "2026-12-03T22:42:11.866646+00:00",
       "number": 16391,
       "dcoCoordination": {
         "owner": "root",
@@ -107634,14 +107672,14 @@
       "repo": "google/gvisor",
       "number": 17481,
       "type": "pr",
-      "head": "71f5edc4e03898ac8d55bbf385c06f98d217fc71",
+      "head": "0d238e8e50e69b2ec385015342720075435dd9d3",
       "title": "Link to the loopback ioctl PR without reviving it",
       "group": "ci-flakes",
-      "summary": "New native approval from EtiennePerot, relkochta is recorded on exact 71f5edc4e0. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "summary": "Equivalent rebase 0d238e8e50 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
       "ref": "proposal/issue-reviver-loopback-reference",
       "status": "open",
       "url": "https://github.com/google/gvisor/pull/17481",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "updatedAt": "2026-12-03T22:42:11.866646+00:00",
       "evidence": [
         {
           "label": "Published gVisor correction",
@@ -107674,14 +107712,18 @@
         {
           "label": "#15559 · open pull request",
           "url": "https://github.com/google/gvisor/pull/15559"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17481#issuecomment-7394549009"
         }
       ],
       "followup": {
-        "owner": "root",
-        "sourceHead": "71f5edc4e03898ac8d55bbf385c06f98d217fc71",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "New native approval from EtiennePerot, relkochta is recorded on exact 71f5edc4e0. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow maintainer review and import of the unchanged one-line correction. Retain the existing owning qualification and advisory First Pass result. No acknowledgement, source amendment or repeated qualification is requested by this review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 71f5edc4e03898ac8d55bbf385c06f98d217fc71; observed 2026-11-17T19:29:29.454062+00:00): build 1594 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "owner": "approved_rebase_queue",
+        "sourceHead": "0d238e8e50e69b2ec385015342720075435dd9d3",
+        "observedAt": "2026-12-03T22:41:24.697371+00:00",
+        "disposition": "Equivalent rebase 0d238e8e50 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17481",
           "https://github.com/tamird/gvisor/actions/runs/43047036820/artifacts/13867317414",
@@ -107692,7 +107734,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1594",
           "https://buildkite.com/gvisor/first-pass/builds/1594#01a1eae2-d83e-4ea3-b1d6-9b9049532db1"
         ],
-        "recheckCondition": "New substantive feedback, source head change, or import creation/status change. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
@@ -107808,8 +107850,36 @@
           "nextAction": "Follow maintainer review and import of the unchanged one-line correction. Retain the existing owning qualification and advisory First Pass result. No acknowledgement, source amendment or repeated qualification is requested by this review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 71f5edc4e03898ac8d55bbf385c06f98d217fc71; observed 2026-11-17T19:29:29.454062+00:00): build 1594 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
           "sourceHead": "71f5edc4e03898ac8d55bbf385c06f98d217fc71"
         },
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
+        "stage": "Equivalent bootstrap-recovery rebase delivered; current CI/review follow-up.",
+        "technicalOwner": "approved_rebase_queue",
+        "currentRebase": {
+          "head": "0d238e8e50e69b2ec385015342720075435dd9d3",
+          "oldHead": "71f5edc4e03898ac8d55bbf385c06f98d217fc71",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "fef79d2b51652c61477e687a3e7c18964d29e858",
+          "rangeDiff": "1:  71f5edc4e0 ! 1:  0d238e8e50 Link to the loopback ioctl PR without reviving it\n    @@ Commit message\n         Signed-off-by: Tamir Duberstein <tamird@gmail.com>\n     \n      ## runsc/boot/loader.go ##\n    -@@ runsc/boot/loader.go: var _ inet.RestoreNetworkStackCreator = (*sandboxNetstackCreator)(nil)\n    +@@ runsc/boot/loader.go: func newSandboxNetstackCreator(conf *config.Config, clock tcpip.Clock, uid uniqu\n      // Linux kernel does. The initial network namespace is configured separately in\n      // Network.CreateLinksAndRoutes and keeps its addresses and UP state.\n      //\n",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17481#issuecomment-7394549009",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Existing historical approvals; no new exact-head human review inferred.",
+          "pendingReviewers": [],
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3835"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56390"
+            }
+          ],
+          "receipt": "17481-hook-rebase-publication-20261203.json",
+          "autoMerge": "Existing maintainer-enabled setting preserved; no enable/disable/merge action performed."
+        }
       },
       "dcoAmendment": {
         "oldHead": "cd3363d74d2c5c1d46baa8856459bb7cdcd71a25",
@@ -108119,13 +108189,13 @@
       "repo": "google/gvisor",
       "number": 17490,
       "ref": "review/go-select-disk-test-subtests",
-      "head": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
+      "head": "5d6acbaf75044c3e75f1ce10c3b4643fc6c347b7",
       "title": "Run the selected Go testdir subtests",
       "url": "https://github.com/google/gvisor/pull/17490",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-19T11:00:16.411290+00:00",
-      "summary": "Approved amendment is public at 25be88e14a2a1af1667ee97f13401aa078b6b64f. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
+      "updatedAt": "2026-12-03T22:42:11.866646+00:00",
+      "summary": "Equivalent rebase 5d6acbaf75 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
       "evidence": [
         {
           "label": "All 51 original systrap batch logs and complete case inventory",
@@ -108134,15 +108204,19 @@
         {
           "label": "Native and systrap positive and negative controls",
           "url": "https://github.com/tamird/gvisor/actions/runs/43070682429/artifacts/13880355745"
+        },
+        {
+          "label": "Equivalent bootstrap-recovery rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17490#issuecomment-7394338207"
         }
       ],
       "followup": {
-        "sourceHead": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
-        "owner": "root",
-        "nextAction": "Follow exact-head upstream checks and requested maintainer review; preserve other workstream holds.",
+        "sourceHead": "5d6acbaf75044c3e75f1ce10c3b4643fc6c347b7",
+        "owner": "approved_rebase_queue",
+        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat qualified inputs, rebase for age, duplicate pending review requests or infer merge authority.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-01T01:20:49.383201+00:00",
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
+        "observedAt": "2026-12-03T22:32:22.496878+00:00",
+        "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17490",
           "https://github.com/tamird/gvisor/commit/9f3e63e134254bd8cd2a2e0ad49790d6dfe784ce",
@@ -108152,8 +108226,8 @@
           "https://github.com/gvisor/gvisor/pull/17490#pullrequestreview-6118947258",
           "https://github.com/gvisor/gvisor/pull/17490#discussion_r4744266598"
         ],
-        "curatedAt": "2026-12-01T12:08:03.497370+00:00",
-        "disposition": "Approved amendment is public at 25be88e14a2a1af1667ee97f13401aa078b6b64f. The attributed review reply is delivered and relkochta is natively requested; prior independent validation remains source-bound. Follow exact-head CI and maintainer review; no personal source decision remains.",
+        "curatedAt": "2026-12-03T22:42:11.866646+00:00",
+        "disposition": "Equivalent rebase 5d6acbaf75 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
         "currentAssessment": {
           "file": "proctor17490-readiness-assessment.json",
           "sha256": "fdb2da8ee997bc83495a2cfea995ab22bbb32ac1f34b8fad6ff93c27109d34ad"
@@ -108216,7 +108290,7 @@
           "nextAction": "Prepare missing-only latest-tip owner validation when provider capacity actually recovers or source/base changes require it. The fresh17808 build demonstrates a30-day compute quota rejection; do not rewrite source or blindly trigger the known rejected shared check.",
           "sourceHead": "3adf654e7e15881c2c526487e333ea7ace6cf776"
         },
-        "stage": "Amendment and reply delivered; CI/review follow-up.",
+        "stage": "Equivalent bootstrap-recovery rebase delivered; current CI/review follow-up.",
         "actionableComment": {
           "kind": "review",
           "head": "3adf654e7e15881c2c526487e333ea7ace6cf776",
@@ -108230,10 +108304,45 @@
           "owner": "analysis_delivery",
           "qualification": "Required affected gates terminal PASS; intentional baseline-negative failures demonstrate regression coverage for #17884. Actual repeated-execution integration PASS for #17490. Root cleared final source.",
           "qualifiedForSourceReview": true,
-          "upstreamAmended": false,
-          "personalQuestion": "Actual accepted async amendment/reply question, unanswered."
+          "upstreamAmended": true,
+          "personalQuestion": "Original approved amendment and reply delivered; mechanical rebase adds no contributor decision."
         },
-        "publishedReply": "https://github.com/gvisor/gvisor/pull/17490#discussion_r4753811841"
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/17490#discussion_r4753811841",
+        "technicalOwner": "approved_rebase_queue",
+        "currentRebase": {
+          "head": "5d6acbaf75044c3e75f1ce10c3b4643fc6c347b7",
+          "oldHead": "25be88e14a2a1af1667ee97f13401aa078b6b64f",
+          "base": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "patchId": "78435466979621c55c6fcffe4e2eae46bcdecc22",
+          "rangeDiff": "1:  25be88e14a = 1:  5d6acbaf75 Run the selected Go testdir subtests",
+          "sourceEquivalent": true,
+          "noticeURL": "https://github.com/gvisor/gvisor/pull/17490#issuecomment-7394338207",
+          "DCO": "SUCCESS",
+          "nativeReviewDecision": "APPROVED",
+          "approvalScope": "Existing historical approvals; no new exact-head human review inferred.",
+          "pendingReviewers": [
+            "parth-opensrc"
+          ],
+          "checks": [
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3832"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56388"
+            }
+          ],
+          "receipt": "17490-hook-rebase-publication-20261203.json",
+          "mainUpload": {
+            "build": 56388,
+            "job": "01a23e09-3d2a-4e94-ba42-a258be9ff2cd",
+            "exit": 0,
+            "downstreamJobsStarted": true
+          }
+        }
       },
       "dcoAmendment": {
         "oldHead": "9f3e63e134254bd8cd2a2e0ad49790d6dfe784ce",
@@ -163586,5 +163695,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T22:23:55.756006+00:00"
+  "updatedAt": "2026-12-03T22:42:11.866646+00:00"
 }
