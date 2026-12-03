@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:14:10.228299+00:00",
+    "updatedAt": "2026-12-03T20:16:11.864864+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -70196,13 +70196,13 @@
       "repo": "google/gvisor",
       "number": 16793,
       "ref": "hostinet-shutdown-rd-recv",
-      "head": "c32c37e2619b54263e15f2d8b74878b6afb60bd9",
+      "head": "3b5903907d8eb468df3c13845e1c3b212690438b",
       "title": "Review hostinet read shutdown across TCP reconnect",
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "Tamir’s TCP reconnect and AF_PACKET thread is answered and resolved on exact 856ba0e2a, with attributed reply 4753895621. Independently Shayon’s read/readv, stream flag assignment, ABI wording and compatibility-tag findings remain author-owned; no whole-PR approval or source adoption.",
-      "updatedAt": "2026-11-18T13:38:30.011543+00:00",
+      "summary": "The author addressed Shayon’s read/readv and compatibility comments on 3b5903907. Tamir’s earlier review thread is resolved.",
+      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
       "evidence": [
         {
           "label": "Reply about packet socket reads after shutdown fails",
@@ -70278,10 +70278,10 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "mergeable": "MERGEABLE",
-        "sourceHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
+        "sourceHead": "3b5903907d8eb468df3c13845e1c3b212690438b",
         "observedAt": "2026-12-01T12:12:55.380159+00:00",
-        "disposition": "Tamir’s TCP reconnect and AF_PACKET thread is answered and resolved on exact 856ba0e2a, with attributed reply 4753895621. Independently Shayon’s read/readv, stream flag assignment, ABI wording and compatibility-tag findings remain author-owned; no whole-PR approval or source adoption.",
-        "nextAction": "adios-404 owns the separate Shayon read/readv, stream flag assignment, ABI wording and compatibility-tag findings. Recheck actual author revision or response; Tamir’s addressed thread needs no further reply or decision.",
+        "disposition": "The author addressed Shayon’s read/readv and compatibility comments on 3b5903907. Tamir’s earlier review thread is resolved.",
+        "nextAction": "The native reviewers assess the remaining discussions and author responses.",
         "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16793",
@@ -70292,7 +70292,7 @@
           "https://github.com/google/gvisor/pull/16793#discussion_r4462404944"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-01T12:13:13.245522+00:00",
+        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
         "ownAuthorDCOLineage": {
           "observedAt": "2026-11-18T11:43:42.194827+00:00",
           "pr": 16793,
@@ -120340,16 +120340,16 @@
       "url": "https://github.com/google/gvisor/pull/17929",
       "group": "runtime",
       "status": "open",
-      "head": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
-      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
-      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at 2bc38caf62849fa5e18b7aed087c5113bc3ddf40. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
+      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "summary": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
       "followup": {
         "owner": "root lifecycle only",
-        "sourceHead": "2bc38caf62849fa5e18b7aed087c5113bc3ddf40",
+        "sourceHead": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
         "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
-        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
-        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
+        "disposition": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
+        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17929",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
@@ -120365,16 +120365,16 @@
       "url": "https://github.com/google/gvisor/pull/17930",
       "group": "runtime",
       "status": "open",
-      "head": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
-      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
-      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at 2a033a51f30f0f71a2d54d57eadb22313f50ca8e. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
+      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "summary": "Open at 4ee0c3653 in #15189’s qualified, published stack. The upstream review remains independent.",
       "followup": {
         "owner": "root lifecycle only",
-        "sourceHead": "2a033a51f30f0f71a2d54d57eadb22313f50ca8e",
+        "sourceHead": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
         "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
-        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
-        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
+        "disposition": "Open at 4ee0c3653 in #15189’s qualified, published stack. The upstream review remains independent.",
+        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
@@ -120390,16 +120390,16 @@
       "url": "https://github.com/google/gvisor/pull/17931",
       "group": "runtime",
       "status": "open",
-      "head": "abfa804850d475b7bde97b87348b7d96c365c7c2",
-      "updatedAt": "2026-12-01T15:18:02.194393+00:00",
-      "summary": "Open prerequisite preserved unchanged in #15189’s tested linear stack at abfa804850d475b7bde97b87348b7d96c365c7c2. Root observes merge/head changes to reconcile the dependent; no outreach or merge action.",
+      "head": "351abb289b324e919afe067bd93565b0b5781171",
+      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "summary": "Open at 351abb289 in #15189’s qualified, published stack. The upstream review remains independent.",
       "followup": {
         "owner": "root lifecycle only",
-        "sourceHead": "abfa804850d475b7bde97b87348b7d96c365c7c2",
+        "sourceHead": "351abb289b324e919afe067bd93565b0b5781171",
         "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-01T15:18:02.194393+00:00",
-        "disposition": "Open prerequisite preserved unchanged in the tested stack.",
-        "nextAction": "On actual merge/head change, reconcile #15189 against master and remaining prerequisites; no new watcher or outreach.",
+        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
+        "disposition": "Open at 351abb289 in #15189’s qualified, published stack. The upstream review remains independent.",
+        "nextAction": "Reconcile #15189 when this prerequisite changes or lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17931",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
@@ -145549,9 +145549,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T18:43:24.226Z",
-      "lastReviewedAt": "2026-12-01T05:51:28.426771+00:00",
-      "summary": "#18022 closed December 1. Current contributor decisions are listed on their individual tracker cards.",
+      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "lastReviewedAt": "2026-12-03T20:09:50.814042+00:00",
+      "summary": "Reviewed 49 changed PR URLs (one duplicate repository alias) and 14 branch leads at the 20:09:50Z collection. There were zero incoming review requests. #14343 and #15730 have amendment decisions; #15189’s revised stack is public.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -146086,45 +146086,24 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-03T18:43:24.226Z",
-        "curatedAt": "2026-12-03T18:43:24.226Z",
-        "disposition": "#18022 closed December 1. Current contributor decisions are listed on their individual tracker cards.",
+        "observedAt": "2026-12-03T20:09:50.814042+00:00",
+        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
+        "disposition": "Reviewed 49 changed PR URLs (one duplicate repository alias) and 14 branch leads at the 20:09:50Z collection. There were zero incoming review requests. #14343 and #15730 have amendment decisions; #15189’s revised stack is public.",
         "nextAction": "Reconcile changed discussions with their PR cards at the next daily pass.",
         "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
         "lastAudit": {
-          "completedAt": "2026-12-01T10:14:18.425966+00:00",
-          "sourceObservationAt": "2026-12-01T05:51:28.426771+00:00",
-          "reviewedSince": "2026-11-30T04:09:37.521098+00:00",
-          "collectorRun": 46585654119,
-          "collectorJob": 142430794651,
-          "collectorResult": "SUCCESS",
-          "changedWorkLeads": 8,
-          "externalFeedbackRowsSinceDaily": 52,
-          "genuineNewFeedbackSincePriorHandoff": [
-            {
-              "pr": 18022,
-              "event": "Milan supersession review; root source verification and actual closure-only question recorded."
-            },
-            {
-              "pr": 18014,
-              "event": "New approval and merge recorded."
-            }
-          ],
-          "normalizationOnlyRows": [
-            15189,
-            15647,
-            16743,
-            17963
-          ],
-          "issueFeedback": "No genuinely new or edited external issue comment since the prior handoff.",
-          "sourceInventoriesComplete": true,
-          "reviewWatch": "All four current rows are claimed by existing root owners; no new reply obligation.",
-          "mergeabilityHandoff": "No unclaimed triage entries.",
-          "reusedPriorReviewAudit": "Thirty authored-PR review/status records, six qualified source decisions and source-specific handoffs already reconciled; no unchanged thread reread.",
-          "timingEvidence": "Existing immutable #15647 runs only; no new local timing receipt, benchmark, collection or qualification.",
-          "limits": "Daily feedback review through the scheduled 05:51Z snapshot; targeted native reads only for the changed #18022 lead and merged alternative. Existing execution rejections, all source questions and independent holds preserved; no outreach or external mutation.",
-          "receipt": "dec1-daily-feedback-inspection.json",
-          "sha256": "0afa7ad4715178c355be6870dfa61df9c6b0c763ef0062d889f0ffd6aa741096"
+          "completedAt": "2026-12-03T20:16:11.864864+00:00",
+          "sourceObservationAt": "2026-12-03T20:09:50.814042+00:00",
+          "collectorRun": "https://github.com/tamird/gvisor/actions/runs/47192223714",
+          "changedWorkLeads": 63,
+          "incomingReviewRequests": 0,
+          "findings": [
+            "#17279’s scratch-path suggestion was withdrawn.",
+            "#16793’s remaining discussions belong to its native reviewers.",
+            "#17641 merged; its rebase request is obsolete.",
+            "rules_go #4774 has automated-only feedback.",
+            "The hostnet fixture is published as #18172; the npm source verifier is waiting for the license classifiers."
+          ]
         },
         "postSnapshotReview": {
           "inspectedAt": "2026-11-30T12:09:44.083024+00:00",
