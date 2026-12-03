@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T18:32:39.899Z",
+    "updatedAt": "2026-12-03T18:43:24.226Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84662,9 +84662,9 @@
       "url": "https://github.com/google/gvisor/pull/17104",
       "group": "bazel",
       "head": "84322782d6273188e01e4c4156e42366e17d8288",
-      "status": "open",
-      "updatedAt": "2026-11-24T06:27:10.701611+00:00",
-      "summary": "Published the same patch at 84322782d and posted the notice. Main 56190 had canceled the temporary clone fetch. First Pass 3792 and main 56363 passed on the rebase. The maintainer-approval check remains pending.",
+      "status": "merged",
+      "updatedAt": "2026-12-03T18:43:24.226Z",
+      "summary": "Merged at 94030c2ee after Lucas approved the generator change.",
       "evidence": [
         {
           "label": "Standalone five-line change",
@@ -84723,10 +84723,10 @@
       "followup": {
         "sourceHead": "84322782d6273188e01e4c4156e42366e17d8288",
         "owner": "root / approved_rebase_queue",
-        "nextAction": "Follow the maintainer approval check and upstream integration.",
+        "nextAction": "Source work complete.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T18:09:36.827613+00:00",
-        "recheckCondition": "The approval check finishes or maintainer feedback arrives.",
+        "observedAt": "2026-12-03T18:43:24.226Z",
+        "recheckCondition": "Recheck on a reported regression.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17104",
           "https://github.com/tamird/gvisor/commit/37dca4d683f695539ff6c47ea8f661882e588f61",
@@ -84770,7 +84770,7 @@
             }
           }
         ],
-        "disposition": "Published the same patch at 84322782d and posted the notice. Main 56190 had canceled the temporary clone fetch. First Pass 3792 and main 56363 passed on the rebase. The maintainer-approval check remains pending.",
+        "disposition": "Merged at 94030c2ee after Lucas approved the generator change.",
         "providerHead": "84322782d6273188e01e4c4156e42366e17d8288",
         "currentSourceCI": {
           "head": "ef6f0e2f8c9cd1ca1b2b277261f68ef5509d225e",
@@ -84786,7 +84786,7 @@
             "https://github.com/tamird/gvisor/actions/runs/45298160101"
           ]
         },
-        "curatedAt": "2026-12-03T18:09:36.827613+00:00"
+        "curatedAt": "2026-12-03T18:43:24.226Z"
       },
       "dcoAmendment": {
         "oldHead": "37dca4d683f695539ff6c47ea8f661882e588f61",
@@ -84809,7 +84809,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "recheckCondition": "Recheck on a reported regression."
     },
     {
       "id": "pr:17105",
@@ -104123,8 +104124,8 @@
       "url": "https://github.com/google/gvisor/pull/17378",
       "head": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
       "status": "open",
-      "updatedAt": "2026-11-21T08:24:54.472503+00:00",
-      "summary": "Published the patch-equivalent Go 1.27.4 rebase e26c2171e with the upstream Go-branch checkout fix and notified reviewers. Main 56202 had canceled the temporary clone fetch. First Pass 3795 and main 56367 were running at collection.",
+      "updatedAt": "2026-12-03T18:43:24.226Z",
+      "summary": "First Pass 3795 and main pipeline 56367 passed on the Go 1.27.4 rebase e26c2171e.",
       "evidence": [
         {
           "label": "Go release notes",
@@ -104158,9 +104159,9 @@
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
-        "observedAt": "2026-12-03T18:09:36.827613+00:00",
-        "disposition": "Published the patch-equivalent Go 1.27.4 rebase e26c2171e with the upstream Go-branch checkout fix and notified reviewers. Main 56202 had canceled the temporary clone fetch. First Pass 3795 and main 56367 were running at collection.",
-        "nextAction": "Follow the rebased CI and remaining workload and performance gates. Retain the three known baseline failures and track the helper separately.",
+        "observedAt": "2026-12-03T18:43:24.226Z",
+        "disposition": "First Pass 3795 and main pipeline 56367 passed on the Go 1.27.4 rebase e26c2171e.",
+        "nextAction": "Follow the remaining workload and performance gates. Retain the three baseline failures and track the helper separately.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17378",
           "https://github.com/tamird/gvisor/commit/3349d4ca3",
@@ -104190,7 +104191,7 @@
           "https://github.com/gvisor/gvisor/pull/17378#issuecomment-7386716528"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI finishes, reviewers respond or workload evidence changes.",
+        "recheckCondition": "Recheck on workload or performance evidence, or new feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -104214,7 +104215,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
+        "curatedAt": "2026-12-03T18:43:24.226Z",
         "providerHead": "e26c2171e98c787dcc86c13af80c2a074e43bcc3"
       },
       "refinement": {
@@ -104263,7 +104264,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Actual baseline-failure disposition, current-head main/provider evidence, valid required workload results or reply to the helper proposal."
+      "recheckCondition": "Recheck on workload or performance evidence, or new feedback."
     },
     {
       "id": "pr:17394",
@@ -143835,9 +143836,9 @@
       "status": "active",
       "owner": "root",
       "group": "runtime",
-      "updatedAt": "2026-11-18T09:21:28.062516+00:00",
-      "summary": "Track the independent TCP recovery, pressure and application-latency obligations. #16887 is closed after its author withdrew the performance claim; its obsolete broad-results ask is retired. #16660’s scope reply remains on its own actual pending decision.",
-      "nextStep": "For #10343 retain the affected-proxy recovery capture obligation and separate M003 Reno control. For #15253 retain Kubernetes-interface capture/GSO evidence. Follow #15019’s author-owned successor and the existing #16660 pending reply; do not revive #16887 measurements or a stale sensitive-availability wait.",
+      "updatedAt": "2026-12-03T18:43:24.226Z",
+      "summary": "#16660’s approved thread resolution is complete. #16887 closed after the author withdrew the performance claim.",
+      "nextStep": "For #10343, retain the affected-proxy recovery capture and separate Reno control. For #15253, retain the Kubernetes-interface capture and GSO evidence. Follow #15019’s author-owned successor.",
       "findings": [
         {
           "text": "Reusing the receive buffers in #17187 reduced whole-Sentry allocations per GiB received by 63.16% on the single-worker TCP download (p < 0.001). Skipping flow parsing in #17188 alone yielded 55.48k allocations/GiB against 55.36k on stock (p = 0.378). The earlier two-build comparison had measured a 63.18% reduction with both changes applied.",
@@ -145258,11 +145259,11 @@
         }
       ],
       "technicalOwner": "Netstack",
-      "recheckCondition": "Substantive author/source/capture evidence or an actual pending-reply answer.",
+      "recheckCondition": "New author feedback, source changes, or workload capture evidence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
-        "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+        "nextAction": "For #10343, retain the affected-proxy recovery capture and separate Reno control. For #15253, retain the Kubernetes-interface capture and GSO evidence. Follow #15019’s author-owned successor.",
+        "recheckCondition": "New author feedback, source changes, or workload capture evidence."
       },
       "broadCategoryOutcomeScreen": {
         "owner": "tcp_conflict",
@@ -145301,15 +145302,16 @@
         "approvalReason": "Automatic approval review requires exact trusted user authorization to expose this reviewed support payload on the public fork; forbids alternate execution. User question pending."
       },
       "followup": {
-        "disposition": "Track the independent TCP recovery, pressure and application-latency obligations. #16887 is closed after its author withdrew the performance claim; its obsolete broad-results ask is retired. #16660’s scope reply remains on its own actual pending decision.",
-        "nextAction": "For #10343 retain the affected-proxy recovery capture obligation and separate M003 Reno control. For #15253 retain Kubernetes-interface capture/GSO evidence. Follow #15019’s author-owned successor and the existing #16660 pending reply; do not revive #16887 measurements or a stale sensitive-availability wait.",
-        "recheckCondition": "Substantive author/source/capture evidence or an actual pending-reply answer.",
-        "curatedAt": "2026-11-26T00:05:51.079754+00:00",
+        "disposition": "#16660’s approved thread resolution is complete. #16887 closed after the author withdrew the performance claim.",
+        "nextAction": "For #10343, retain the affected-proxy recovery capture and separate Reno control. For #15253, retain the Kubernetes-interface capture and GSO evidence. Follow #15019’s author-owned successor.",
+        "recheckCondition": "New author feedback, source changes, or workload capture evidence.",
+        "curatedAt": "2026-12-03T18:43:24.226Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16887",
           "https://github.com/gvisor/gvisor/pull/16660",
           "https://github.com/gvisor/gvisor/pull/17844"
-        ]
+        ],
+        "observedAt": "2026-12-03T18:43:24.226Z"
       }
     },
     {
@@ -145317,9 +145319,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-01T10:14:18.425966+00:00",
+      "updatedAt": "2026-12-03T18:43:24.226Z",
       "lastReviewedAt": "2026-12-01T05:51:28.426771+00:00",
-      "summary": "Completed the December 1 daily pass through the scheduled 05:51Z snapshot: eight changed-work leads and 52 external feedback entries, reusing the already-completed thirty-PR audit. The new #18022 supersession review is handled by root’s verified replacement scope and actual closure-only question; #18014’s merge is recorded. Six source amendment questions and their execution rejections remain unchanged. Existing #15647 timing/benchstat and per-stage source-selection corrections are folded in without new runs.",
+      "summary": "#18022 closed December 1. Current contributor decisions are listed on their individual tracker cards.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -145825,7 +145827,7 @@
           ]
         }
       ],
-      "nextStep": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
+      "nextStep": "Reconcile changed discussions with their PR cards at the next daily pass.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -145846,19 +145848,19 @@
       ],
       "group": "tests",
       "technicalOwner": "Codex",
-      "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
+      "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
-        "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition."
+        "nextAction": "Reconcile changed discussions with their PR cards at the next daily pass.",
+        "recheckCondition": "New human feedback, a changed source head, or the next daily review."
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-01T05:51:28.426771+00:00",
-        "curatedAt": "2026-12-01T10:14:18.425966+00:00",
-        "disposition": "Completed the December 1 daily pass through the scheduled 05:51Z snapshot: eight changed-work leads and 52 external feedback entries, reusing the already-completed thirty-PR audit. The new #18022 supersession review is handled by root’s verified replacement scope and actual closure-only question; #18014’s merge is recorded. Six source amendment questions and their execution rejections remain unchanged. Existing #15647 timing/benchstat and per-stage source-selection corrections are folded in without new runs.",
-        "nextAction": "Root handles the existing #18022 closure-only decision and the six unchanged source amendment questions. Continue only existing source/CI/import/performance owners on genuine events; preserve all holds and exact execution rejections. The next daily pass uses genuinely new source-bound feedback, not repeated acknowledgements.",
-        "recheckCondition": "New human feedback or source/landing evidence, changed project guidance or the next actual daily review condition.",
+        "observedAt": "2026-12-03T18:43:24.226Z",
+        "curatedAt": "2026-12-03T18:43:24.226Z",
+        "disposition": "#18022 closed December 1. Current contributor decisions are listed on their individual tracker cards.",
+        "nextAction": "Reconcile changed discussions with their PR cards at the next daily pass.",
+        "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
         "lastAudit": {
           "completedAt": "2026-12-01T10:14:18.425966+00:00",
           "sourceObservationAt": "2026-12-01T05:51:28.426771+00:00",
@@ -162966,5 +162968,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T18:32:39.899Z"
+  "updatedAt": "2026-12-03T18:43:24.226Z"
 }
