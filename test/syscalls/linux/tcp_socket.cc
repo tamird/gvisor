@@ -686,6 +686,7 @@ TEST_P(TcpSocketTest, DefaultLingerExitBenchmark) {
   listener_.reset();
   connected_.reset();
   accepted_.reset();
+  printf("goos: linux\ngoarch: amd64\n");
   constexpr int kIterations = 128;
   for (int count : {1, 64}) {
     absl::Duration elapsed = absl::ZeroDuration();
