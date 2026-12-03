@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:46:57.570695+00:00",
+    "updatedAt": "2026-12-03T20:54:44.547592+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3216,14 +3216,14 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
-      "summary": "The published head fails checklocks in the tar test on amd64 and arm64. The proposed amendment annotates the single call after TryLock succeeds. The production lock requirement remains checked.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested.",
       "followup": {
-        "owner": "fd_review",
-        "sourceHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
-        "observedAt": "2026-12-03T18:48:02.009Z",
-        "disposition": "The published head fails checklocks in the tar test on amd64 and arm64. The proposed amendment annotates the single call after TryLock succeeds. The production lock requirement remains checked.",
-        "nextAction": "Tamir reviews the one-line test amendment and reply. After approval, publish the revision, reply in Ayush’s thread and re-request review.",
+        "owner": "root",
+        "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested.",
+        "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
           "https://github.com/google/gvisor/pull/14343#pullrequestreview-5818560303",
@@ -3233,14 +3233,15 @@
           "https://github.com/tamird/gvisor/commit/fe7a0f8e0b2e9201849722166041682662e0d21e",
           "https://github.com/gvisor/gvisor/pull/14343#discussion_r4790247705",
           "https://github.com/tamird/gvisor/actions/runs/47187292139",
-          "https://github.com/tamird/gvisor/actions/runs/47187322986"
+          "https://github.com/tamird/gvisor/actions/runs/47187322986",
+          "https://github.com/gvisor/gvisor/pull/14343#discussion_r4791331975"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir reviews the candidate or the PR head changes.",
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "recheckCondition": "An exact-head check completes or either reviewer responds.",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
         "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4"
       },
-      "head": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
+      "head": "3a3b58292ea539521982d081322112a431df334e",
       "evidence": [
         {
           "label": "TMPFS guard and unguarded control on AMD64 and ARM64",
@@ -3349,6 +3350,22 @@
           "outcome": "changes-requested",
           "at": "2026-11-09T17:16:09+00:00",
           "note": "Retired the proposed amendment and reply. Ayush’s long-term suggestion is in a resolved thread, and he approved the existing PR head."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Document the tar test's lock proof and reply to Ayush",
+          "head": "4a706937209f838a423deb56ba312fbd92ad43e4",
+          "baseHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
+          "url": "https://github.com/tamird/gvisor/commit/4a706937209f838a423deb56ba312fbd92ad43e4",
+          "requestedAt": "2026-12-03T19:54:59.719998+00:00",
+          "summary": "Amend #14343 and reply? The exact failing NoGo target and the owning tmpfs tests passed in both AMD64 and ARM64 qualification.",
+          "body": "The callback can resize the file only after the inner mutex’s TryLock succeeds. Checklocks cannot connect that lock to its wrapper, so the test documents the proof at the guarded call.\n\nProposed reply\n\nDocumented the successful TryLock with a call-level +checklocksforce. The production guard stays in place.\n\nPosted by Codex on behalf of @tamird.",
+          "reviewCommand": "git range-diff a0ac75a53^! 4a7069372^!",
+          "outcome": "approved-and-delivered",
+          "at": "2026-12-03T20:54:44.547592+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/14343#discussion_r4791331975",
+          "note": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested."
         }
       ],
       "dcoAmendment": {
@@ -3373,19 +3390,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Tamir reviews the candidate or the PR head changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Document the tar test's lock proof and reply to Ayush",
-        "head": "4a706937209f838a423deb56ba312fbd92ad43e4",
-        "baseHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
-        "url": "https://github.com/tamird/gvisor/commit/4a706937209f838a423deb56ba312fbd92ad43e4",
-        "requestedAt": "2026-12-03T19:54:59.719998+00:00",
-        "summary": "Amend #14343 and reply? The exact failing NoGo target and the owning tmpfs tests passed in both AMD64 and ARM64 qualification.",
-        "body": "The callback can resize the file only after the inner mutex’s TryLock succeeds. Checklocks cannot connect that lock to its wrapper, so the test documents the proof at the guarded call.\n\nProposed reply\n\nDocumented the successful TryLock with a call-level +checklocksforce. The production guard stays in place.\n\nPosted by Codex on behalf of @tamird.",
-        "reviewCommand": "git range-diff a0ac75a53^! 4a7069372^!"
-      }
+      "recheckCondition": "An exact-head check completes or either reviewer responds."
     },
     {
       "id": "pr:14338",
@@ -12749,19 +12754,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "tcpip-netip-core",
-      "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+      "head": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
       "title": "Use netip types throughout the network stack",
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T20:00:44.724136+00:00",
-      "summary": "First Pass #3805 exposed a missed port reservation test migration. The revised test, port NoGo and IP suite each executed and passed on amd64 and arm64. Independent review confirmed both reservation modes retain their address and device.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested.",
       "followup": {
-        "owner": "fd_review",
-        "sourceHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
-        "observedAt": "2026-12-03T19:04:34.335921+00:00",
-        "disposition": "First Pass #3805 exposed a missed port reservation test migration. The revised test, port NoGo and IP suite each executed and passed on amd64 and arm64. Independent review confirmed both reservation modes retain their address and device.",
-        "nextAction": "Tamir reviews the test migration. On approval publish the amended commit and notify the reviewers.",
+        "owner": "root",
+        "sourceHead": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested.",
+        "nextAction": "Follow published-head CI and upstream review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12786,11 +12791,12 @@
           "https://github.com/tamird/gvisor/actions/runs/47172534458",
           "https://buildkite.com/gvisor/first-pass/builds/3805",
           "https://github.com/tamird/gvisor/actions/runs/47190149869",
-          "https://github.com/tamird/gvisor/actions/runs/47190150126"
+          "https://github.com/tamird/gvisor/actions/runs/47190150126",
+          "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7391943339"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir reviews the test migration or the public head changes.",
-        "curatedAt": "2026-12-03T20:00:44.724136+00:00",
+        "recheckCondition": "An exact-head check completes or a reviewer responds.",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -13347,6 +13353,22 @@
           "outcome": "approved",
           "postedURL": "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7388949887",
           "note": "Tamir requested publication. The approved revision is now the public PR head."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "dd0b161370e595f8a28bd045f7d0b8380e382207",
+          "baseHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+          "title": "Fix the port reservation test on the netip branch",
+          "url": "https://github.com/tamird/gvisor/commit/dd0b161370e595f8a28bd045f7d0b8380e382207",
+          "requestedAt": "2026-12-03T20:00:44.724136+00:00",
+          "summary": "Amend #15730 to fix First Pass? The missed test reserves the specified port, then requests an ephemeral port on the same address.",
+          "body": "Use netip.AddrPort for both requests in the test added by b0a3b9e2d. The port suite, its NoGo target and the IP suite ran and passed on both architectures. The separate checkpoint wait failure is covered by #18049.",
+          "reviewCommand": "git range-diff 604ca4fb5^! dd0b16137^!",
+          "outcome": "approved-and-delivered",
+          "at": "2026-12-03T20:54:44.547592+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7391943339",
+          "note": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested."
         }
       ],
       "reapproval": {
@@ -13376,19 +13398,7 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "Tamir reviews the test migration or the public head changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "dd0b161370e595f8a28bd045f7d0b8380e382207",
-        "baseHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
-        "title": "Fix the port reservation test on the netip branch",
-        "url": "https://github.com/tamird/gvisor/commit/dd0b161370e595f8a28bd045f7d0b8380e382207",
-        "requestedAt": "2026-12-03T20:00:44.724136+00:00",
-        "summary": "Amend #15730 to fix First Pass? The missed test reserves the specified port, then requests an ephemeral port on the same address.",
-        "body": "Use netip.AddrPort for both requests in the test added by b0a3b9e2d. The port suite, its NoGo target and the IP suite ran and passed on both architectures. The separate checkpoint wait failure is covered by #18049.",
-        "reviewCommand": "git range-diff 604ca4fb5^! dd0b16137^!"
-      }
+      "recheckCondition": "An exact-head check completes or a reviewer responds."
     },
     {
       "id": "pr:15413",
@@ -100643,8 +100653,8 @@
       "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
-      "summary": "Ayush withdrew the /tmp suggestion after reproducing EBUSY on the root mount and confirmed 1616a727c7 resolves the scratch-path concern.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Ayush confirmed the root-mount EBUSY fix in his latest reply. His native review request is still pending.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100707,9 +100717,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1616a727c758fb29e57684bf054a0a613a9af0fa",
-        "observedAt": "2026-12-03T18:48:02.009Z",
-        "disposition": "Ayush withdrew the /tmp suggestion after reproducing EBUSY on the root mount and confirmed 1616a727c7 resolves the scratch-path concern.",
-        "nextAction": "Follow outstanding review and public CI.",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "disposition": "Ayush confirmed the root-mount EBUSY fix in his latest reply. His native review request is still pending.",
+        "nextAction": "Follow Ayush’s requested review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100729,7 +100739,7 @@
           "https://github.com/gvisor/gvisor/pull/17279#discussion_r4790264366"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A new review, check result or PR head.",
+        "recheckCondition": "Ayush submits a review or the PR revision changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100753,7 +100763,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
         "technicalOwner": "graph_validation"
       },
       "dcoAmendment": {
@@ -100778,7 +100788,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A new review, check result or PR head."
+      "recheckCondition": "Ayush submits a review or the PR revision changes."
     },
     {
       "id": "pr:17280",
@@ -102173,8 +102183,8 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-03T19:35:01.970376+00:00",
-      "summary": "Tamir approved dd9655f7a and DCO. All eight native and systrap poll, ppoll, select and pselect suites passed. The Linux syscall unit test passed and NoGo reused a passing result. Independent review confirmed that only successful registration transfers file ownership.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -102272,10 +102282,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "fd_review",
-        "nextAction": "Hold publication until a stable same-source benchmark can support a candidate comparison. All ten previous workload medians varied by 2.30% to 43.37%. The paired Go runner cannot consume the C++ poll results.",
+        "nextAction": "Hold publication and candidate comparison until a quieter worker demonstrates stable same-source timings.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T18:56:24.451081+00:00",
-        "recheckCondition": "A worker and launcher can alternate optimized systrap runs and report all ten poll cases.",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "recheckCondition": "A materially quieter benchmark environment is available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102293,7 +102303,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47177283576/artifacts/15761782162",
           "https://github.com/tamird/gvisor/actions/runs/47178394682/artifacts/15762610956",
           "https://github.com/tamird/gvisor/actions/runs/47184317499",
-          "https://github.com/tamird/gvisor/actions/runs/47184322391"
+          "https://github.com/tamird/gvisor/actions/runs/47184322391",
+          "https://github.com/tamird/gvisor/actions/runs/47197949899/artifacts/15773185449",
+          "https://github.com/tamird/gvisor/actions/runs/47200240467/artifacts/15772940865"
         ],
         "attentionDispositions": [
           {
@@ -102318,8 +102330,8 @@
             }
           }
         ],
-        "disposition": "Tamir approved dd9655f7a and DCO. All eight native and systrap poll, ppoll, select and pselect suites passed. The Linux syscall unit test passed and NoGo reused a passing result. Independent review confirmed that only successful registration transfers file ownership.",
-        "curatedAt": "2026-12-03T19:35:01.970376+00:00",
+        "disposition": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
         "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66"
       },
       "dcoAmendment": {
@@ -102344,7 +102356,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "A worker and launcher can alternate optimized systrap runs and report all ten poll cases.",
+      "recheckCondition": "A materially quieter benchmark environment is available.",
       "refinement": {
         "before": {
           "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4"
@@ -120365,30 +120377,39 @@
       "group": "runtime",
       "status": "open",
       "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-      "updatedAt": "2026-12-03T20:36:54.756516+00:00",
-      "summary": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite.",
       "followup": {
-        "owner": "root lifecycle only",
+        "owner": "root",
         "sourceHead": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-        "observedAt": "2026-12-01T15:18:02.194393+00:00",
-        "curatedAt": "2026-12-03T20:36:54.756516+00:00",
-        "disposition": "Open at ca5a8d73b in #15189’s qualified, published stack. The upstream review remains independent.",
-        "nextAction": "Tamir reviews the proposed APPROVE review on ca5a8d73b. Recheck if the author revises the source.",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
+        "disposition": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite.",
+        "nextAction": "Reconcile #15189 on prerequisite changes.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17929",
-          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
-        ]
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
+          "https://github.com/gvisor/gvisor/pull/17929#pullrequestreview-6178319785"
+        ],
+        "recheckCondition": "The prerequisite lands or its head changes."
       },
-      "contributorReview": {
-        "kind": "review",
-        "status": "pending",
-        "requestedAt": "2026-12-03T20:36:54.756516+00:00",
-        "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-        "url": "https://github.com/google/gvisor/pull/17929",
-        "title": "Approve the revised bridge teardown on #17929",
-        "summary": "The latest revision addresses the port-scan request. Affected tests passed on both architectures in the dependent stack. First Pass 3629 remains red on netgofer and checkpoint tests.",
-        "body": "The CoordinatorNIC guard addresses the port scan. I agree with keeping teardown sequential here. Both qDisc.Close() and Attach(nil) can wait for workers, so two passes would only reorder the waits. LGTM.\n\nPosted by Codex on behalf of @tamird."
-      }
+      "settledReviews": [
+        {
+          "kind": "review",
+          "status": "settled",
+          "requestedAt": "2026-12-03T20:36:54.756516+00:00",
+          "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
+          "url": "https://github.com/google/gvisor/pull/17929",
+          "title": "Approve the revised bridge teardown on #17929",
+          "summary": "The latest revision addresses the port-scan request. Affected tests passed on both architectures in the dependent stack. First Pass 3629 remains red on netgofer and checkpoint tests.",
+          "body": "The CoordinatorNIC guard addresses the port scan. I agree with keeping teardown sequential here. Both qDisc.Close() and Attach(nil) can wait for workers, so two passes would only reorder the waits. LGTM.\n\nPosted by Codex on behalf of @tamird.",
+          "outcome": "approved-and-delivered",
+          "at": "2026-12-03T20:54:44.547592+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17929#pullrequestreview-6178319785",
+          "note": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite."
+        }
+      ],
+      "recheckCondition": "The prerequisite lands or its head changes."
     },
     {
       "id": "pr:17930",
@@ -120439,29 +120460,56 @@
       "group": "runtime",
       "status": "open",
       "head": "351abb289b324e919afe067bd93565b0b5781171",
-      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
-      "summary": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
+      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "summary": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
       "followup": {
-        "owner": "Tamir",
+        "owner": "root",
         "sourceHead": "351abb289b324e919afe067bd93565b0b5781171",
-        "observedAt": "2026-12-03T20:43:22.191734+00:00",
-        "curatedAt": "2026-12-03T20:46:57.570695+00:00",
-        "disposition": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
-        "nextAction": "Review the proposed REQUEST_CHANGES review on 351abb289.",
+        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
+        "disposition": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
+        "nextAction": "Hold the exact review operation until execution is authorized.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17931",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
-        ]
+        ],
+        "recheckCondition": "The execution override is granted or the reviewed head changes."
       },
+      "settledReviews": [
+        {
+          "kind": "review",
+          "status": "settled",
+          "title": "Request changes on #17931",
+          "head": "351abb289b324e919afe067bd93565b0b5781171",
+          "url": "https://github.com/google/gvisor/pull/17931",
+          "requestedAt": "2026-12-03T20:43:22.191734+00:00",
+          "summary": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
+          "body": "The marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
+          "nativeAction": {
+            "event": "REQUEST_CHANGES",
+            "commit_id": "351abb289b324e919afe067bd93565b0b5781171",
+            "comments": [
+              {
+                "path": "pkg/tcpip/link/xdp/endpoint_test.go",
+                "line": 218,
+                "side": "RIGHT",
+                "body": "If `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?"
+              }
+            ]
+          },
+          "outcome": "draft-approved",
+          "at": "2026-12-03T20:54:44.547592+00:00",
+          "note": "Tamir approved the exact draft. The formal submission was rejected by automatic approval review."
+        }
+      ],
       "contributorReview": {
-        "kind": "review",
+        "kind": "information",
         "status": "pending",
-        "title": "Request changes on #17931",
-        "head": "351abb289b324e919afe067bd93565b0b5781171",
         "url": "https://github.com/google/gvisor/pull/17931",
-        "requestedAt": "2026-12-03T20:43:22.191734+00:00",
-        "summary": "The timeout can hang in cleanup if the original recursive lock returns. No in-tree XDP consumer requires the new detach callback. The dependent stack passed on both architectures. Unprivileged builds do not establish that the AF_XDP test ran.",
-        "body": "The marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
+        "requestedAt": "2026-12-03T20:54:44.547592+00:00",
+        "title": "Allow the blocked REQUEST_CHANGES submission on #17931",
+        "summary": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
+        "body": "Allow the execution override for POST /repos/gvisor/gvisor/pulls/17931/reviews with event REQUEST_CHANGES on 351abb289b324e919afe067bd93565b0b5781171, including the inline comment on pkg/tcpip/link/xdp/endpoint_test.go:218? The review text is already approved.\n\nThe marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
         "nativeAction": {
           "event": "REQUEST_CHANGES",
           "commit_id": "351abb289b324e919afe067bd93565b0b5781171",
@@ -120474,7 +120522,8 @@
             }
           ]
         }
-      }
+      },
+      "recheckCondition": "The execution override is granted or the reviewed head changes."
     },
     {
       "id": "branch:hostnet-test-rootfs-fd",
@@ -163263,5 +163312,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T20:46:57.570695+00:00"
+  "updatedAt": "2026-12-03T20:54:44.547592+00:00"
 }
