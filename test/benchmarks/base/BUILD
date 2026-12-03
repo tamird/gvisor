@@ -42,7 +42,10 @@ package(
                 "--pgo-benchmarks=false",
                 "--runtime=benchmark-" + runtime,
             ]))
-            for arm, runtime in [("a", "baseline"), ("b", "candidate")]
+            for arm, runtime in [
+                ("a", "baseline"),
+                ("b", "candidate"),
+            ]
         ],
         data = [
             ":sysbench_test",
@@ -56,7 +59,11 @@ package(
         target_compatible_with = ["@platforms//cpu:x86_64"],
     )
     for name, iterations, extra in [
-        ("cpu_paired_preflight_test", 1, ["-preflight"]),
+        (
+            "cpu_paired_preflight_test",
+            1,
+            ["-preflight"],
+        ),
         ("cpu_paired_test", 1000, []),
     ]
 ]
