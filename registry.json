@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T11:58:20.309Z",
+    "updatedAt": "2026-12-03T15:16:13.392079+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12727,14 +12727,14 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-26T11:41:06.718254+00:00",
-      "summary": "Caller-completion egress/Nogo, state and three network owners passed; netgofer TCP-limit teardown failed while a matched parent passed once. An independently reproduced reader EOF bug now has a tested fix; linkage to that teardown and remaining ARM compiler/performance gates stay open.",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
+      "summary": "The requested rebase 3fea58323 is on the fork for qualification. The exact-base diff check passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "observedAt": "2026-11-17T19:01:06.487079+00:00",
-        "disposition": "Footer-only DCO metadata is published and green; technical source/import obligations remain. Preserve nybidari internal dependency and landing coordination.",
-        "nextAction": "Root follows overlapping upstream #17762 by carzh at bd37284f1 and related #17761 before considering another standalone EOF publication. Compare its empty-message contract with fork ad9845338; preserve separate architecture/performance and private-import obligations. No teardown cause, public Netip qualification or importing clearance follows from either source.",
+        "observedAt": "2026-12-03T15:16:13.392079+00:00",
+        "disposition": "The requested rebase 3fea58323 is on the fork for qualification. The exact-base diff check passed.",
+        "nextAction": "Run the affected Bazel checks before updating the PR.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12746,11 +12746,12 @@
           "https://github.com/tamird/gvisor/actions/runs/43305013086/artifacts/13983222922",
           "https://github.com/google/gvisor/pull/17626",
           "https://buildkite.com/gvisor/internal/builds/36754",
-          "https://github.com/gvisor/gvisor/pull/17626"
+          "https://github.com/gvisor/gvisor/pull/17626",
+          "https://github.com/tamird/gvisor/commit/3fea58323d36a6d292b78dc00e34fdb721e703d9"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Substantive #17762/#17761 source or review evidence, exact architecture/performance qualification, or importer feedback; no competing publication or outreach inferred.",
-        "curatedAt": "2026-11-26T11:41:06.718254+00:00",
+        "recheckCondition": "Qualification results, importer feedback or a change to the rebase.",
+        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
         "priorImportNextAction": "Importing maintainer must read the original failed internal job and provide the first actionable error or correct the internal change. Root follows the exact source/import without guessing a source fix. DCO import coordination: Root coordinates #17626 at 0e17e2f614e9. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
           "export": 17626,
@@ -12973,7 +12974,8 @@
           "url": "https://github.com/gvisor/gvisor/pull/17762",
           "forkSource": "ad9845338",
           "disposition": "Open upstream PR and fork have different empty-message semantics. Neither establishes the cause of #15730 teardown or clears its private-import hold."
-        }
+        },
+        "candidateHead": "3fea58323d36a6d292b78dc00e34fdb721e703d9"
       },
       "evidence": [
         {
@@ -68045,8 +68047,8 @@
       "url": "https://github.com/google/gvisor/pull/16853",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Two consecutive segment boundaries identify an encoded object’s bytes and outgoing references. Keeping the segment index removes a byte-offset search and 10 net lines from the encoder.",
+      "updatedAt": "2026-12-03T15:07:48.586022+00:00",
+      "summary": "The fork qualification ref contains bc6b6695c on 01ba9b382, including the zero-target capacity guard.",
       "evidence": [
         {
           "label": "16 paired checkpoint encodes, 288 small-graph observations, and native restore",
@@ -68065,15 +68067,19 @@
       "followup": {
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Qualify the encoder and zero-target behavior before updating the PR.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
+        "observedAt": "2026-12-03T15:16:13.392079+00:00",
+        "recheckCondition": "Qualification results or a change to the candidate or its base.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16853",
           "https://github.com/tamird/gvisor/commit/d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
-          "https://github.com/tamird/gvisor/commit/c4934d7dd521ebfbff70dd9aae69df69ac2c9a01"
-        ]
+          "https://github.com/tamird/gvisor/commit/c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
+          "https://github.com/tamird/gvisor/commit/bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d"
+        ],
+        "candidateHead": "bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
+        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
+        "disposition": "The fork qualification ref contains bc6b6695c on 01ba9b382, including the zero-target capacity guard."
       },
       "dcoAmendment": {
         "oldHead": "d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
@@ -68096,7 +68102,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "recheckCondition": "Qualification results or a change to the candidate or target base."
     },
     {
       "id": "pr:16856",
@@ -76506,7 +76513,7 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+      "summary": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
       "evidence": [
         {
           "label": "Both target configurations with empty system binary directories",
@@ -76554,10 +76561,10 @@
       "followup": {
         "sourceHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
         "owner": "root",
-        "nextAction": "Once upstream commenting is available, check for an existing notice and post the rebase confirmation. Follow remaining CI and maintainer feedback.",
+        "nextAction": "Follow remaining CI and maintainer feedback.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-21T05:00:23.960289+00:00",
-        "recheckCondition": "Authenticated upstream commenting recovers, or a new CI or review event arrives.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16834",
           "https://github.com/tamird/gvisor/commit/3f09760978f08d3dfba28a63885c0533f2b03a02",
@@ -76566,7 +76573,7 @@
           "https://github.com/gvisor/gvisor/pull/16834#issuecomment-7057566026",
           "https://buildkite.com/gvisor/first-pass/builds/2224#01a1fc74-b1f4-453a-9c05-d1e441bd386e"
         ],
-        "disposition": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+        "disposition": "Rebased on master at 9a381a96e. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
         "curatedAt": "2026-12-03T11:58:20.309Z",
         "attentionDispositions": [
           {
@@ -100653,9 +100660,9 @@
       "url": "https://github.com/google/gvisor/pull/17281",
       "group": "bazel",
       "status": "open",
-      "head": "e0cc4964a9b942dc28902ff08ed041b2608a8760",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "Published 7622671f0 as one commit. The rebased unit-test profile includes //test/runner/..., which master added to Make. Master and the amendment selected the same 3,259 configured targets, including 1,095 tests. Both --nobuild invocations ended with BUILD_FAILURE after analysis. Every completion event reported NO_BUILD.",
+      "head": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
+      "updatedAt": "2026-12-03T15:07:48.586022+00:00",
+      "summary": "Published the patch-equivalent rebase f8678a79f on 01ba9b382. On the preceding head, First Pass 2118 hit quota before agent allocation. The causes of First Pass 3448 and main pipeline 56209 are unverified. Reviewers received the rebase notice. First Pass 3776 and main pipeline 56355 are pending.",
       "evidence": [
         {
           "label": "Signed single-commit amendment 7622671f0",
@@ -100713,10 +100720,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e0cc4964a9b942dc28902ff08ed041b2608a8760",
-        "observedAt": "2026-11-20T18:31:31.140104+00:00",
-        "disposition": "Delivered e0cc4964a9b942dc28902ff08ed041b2608a8760 remains OPEN/MERGEABLE. All public GitHub checks and DCO now pass, including Go generation44786163947 (9m46). First Pass2118 remains independently verified pre-agent rolling30-day360,000-compute-minute quota; no project test ran in that admission failure. Paired2,540-row selection proof remains analysis-only, not runtime qualification.",
-        "nextAction": "Root follows existing maintainer review/import and evidenced provider quota recovery; no source churn, automatic retry or duplicate CI outreach.",
+        "sourceHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
+        "observedAt": "2026-12-03T15:16:13.392079+00:00",
+        "disposition": "Published the patch-equivalent rebase f8678a79f on 01ba9b382. On the preceding head, First Pass 2118 hit quota before agent allocation. The causes of First Pass 3448 and main pipeline 56209 are unverified. Reviewers received the rebase notice. First Pass 3776 and main pipeline 56355 are pending.",
+        "nextAction": "Inspect checks on the rebased head and diagnose any failures from the job logs.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42809893341/artifacts/13760489108",
           "https://github.com/google/gvisor/pull/17281",
@@ -100726,11 +100733,15 @@
           "https://buildkite.com/gvisor/first-pass/builds/1574",
           "https://buildkite.com/gvisor/first-pass/builds/1574#01a1eae0-9442-4441-8e6e-ee485f76fe39",
           "https://github.com/gvisor/gvisor/pull/17281#issuecomment-7046533307",
-          "https://buildkite.com/gvisor/first-pass/builds/2118#01a1fa0f-39d3-427a-8ca8-d3e98564016c"
+          "https://buildkite.com/gvisor/first-pass/builds/2118#01a1fa0f-39d3-427a-8ca8-d3e98564016c",
+          "https://buildkite.com/gvisor/first-pass/builds/2118",
+          "https://buildkite.com/gvisor/first-pass/builds/3448",
+          "https://buildkite.com/gvisor/pipeline/builds/56209",
+          "https://github.com/tamird/gvisor/commit/f8678a79fe8b009165f4aa61c9b286ea42ba847b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A genuine review/import/check event or provider quota-clearance evidence.",
-        "curatedAt": "2026-11-20T18:31:31.140104+00:00",
+        "recheckCondition": "A check finishes or reviewers respond on f8678a79f.",
+        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100753,7 +100764,8 @@
               ]
             }
           }
-        ]
+        ],
+        "candidateHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b"
       },
       "number": 17281,
       "refinement": {
@@ -100786,7 +100798,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "recheckCondition": "New job diagnostics or working Git transport."
     },
     {
       "id": "pr:17282",
@@ -101919,8 +101932,8 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "On master, poll called EventUnregister once after the file rejected the waiter with EIO. The proposed change returned EIO, made zero unregister calls and left the file’s reference count unchanged. The permanent regression runs pollBlock in the gVisor Linux syscall package.",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
+      "summary": "Etienne requested the regression test. Fork candidate e39e7d78e differs from the public b7edb78d4 only by the 88-line test and eight BUILD lines.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -101960,9 +101973,9 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4; observed 2026-11-17T19:29:29.454062+00:00): build 1570 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Qualify the requested test and its BUILD target, then advance the tested amendment for review.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
+        "observedAt": "2026-12-03T14:59:19.496581+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
@@ -101993,7 +102006,9 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "Etienne requested the regression test. Fork candidate e39e7d78e differs from the public b7edb78d4 only by the 88-line test and eight BUILD lines.",
+        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
       },
       "dcoAmendment": {
         "oldHead": "70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -103658,7 +103673,7 @@
       "head": "daa5f1d55031c774e593bbe281330b44de8d73b4",
       "status": "open",
       "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+      "summary": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -103697,8 +103712,8 @@
         "owner": "root",
         "sourceHead": "daa5f1d55031c774e593bbe281330b44de8d73b4",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
-        "nextAction": "Once upstream commenting is available, check for an existing notice and post the rebase confirmation. Follow remaining CI and maintainer feedback.",
+        "disposition": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
+        "nextAction": "Follow remaining CI and maintainer feedback.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -103717,7 +103732,7 @@
           "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
           "https://buildkite.com/gvisor/first-pass/builds/2928"
         ],
-        "recheckCondition": "Authenticated upstream commenting recovers, or a new CI or review event arrives.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -104071,8 +104086,8 @@
       "url": "https://github.com/google/gvisor/pull/17394",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-10T20:23:22+00:00",
-      "summary": "Pratham Handa’s regression test keeps the source header view alive across forwarding and checks the forwarded packet’s headers with and without a transport header. The two production lines match the independently tested fix from #16742. The author reports that the stack, IPv4 and IPv6 Bazel tests passed. Lucas Manning and Zach Koopmans are the requested reviewers.",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
+      "summary": "Zach requested two changes to the assertions. Pratham owns the revision. Tamir has a pending draft comment about showing the differing bytes.",
       "evidence": [
         {
           "label": "PR and author’s test results",
@@ -104092,19 +104107,20 @@
         }
       ],
       "followup": {
-        "owner": "root",
+        "owner": "Pratham Handa",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
         "mergeable": "MERGEABLE",
         "sourceHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
-        "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "Root owns lifecycle reconciliation of this existing tracked item. Current provider head/state/mergeability are verified in the collector; retained summary evidence remains scoped to its historical revisions.",
-        "nextAction": "Verify the current forwarding source and regression test against the retained independent #16742 fix; follow the existing Lucas/Zach requests without duplicate notifications.",
+        "observedAt": "2026-12-03T14:59:19.496581+00:00",
+        "disposition": "Zach requested two changes to the assertions. Pratham owns the revision. Tamir has a pending draft comment about showing the differing bytes.",
+        "nextAction": "Follow Pratham’s assertion changes and reconcile Tamir’s draft against the updated tests.",
         "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17394"
         ],
-        "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
+        "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
+        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
       }
     },
     {
@@ -108173,9 +108189,9 @@
       "number": 16871,
       "group": "bazel",
       "status": "open",
-      "head": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
-      "updatedAt": "2026-11-24T12:39:14.280154+00:00",
-      "summary": "Delivered source 24959d472 is natively MERGEABLE/REVIEW_REQUIRED; GitHub validation and DCO pass. Exact-head FirstPass2650 failed before agent assignment/start: structured upload metadata explicitly reports author 1535036 rolling 30-day quota of 360000 compute-minutes. Exit 80 and empty logs establish no source build/test result; no source regression or FirstPass success is inferred. Source delivery and notices are complete; prior packaging/runtime/performance evidence retains its original scope.",
+      "head": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
+      "summary": "Published e1deabd4f; GitHub reports it mergeable. Eight GitHub workflows and First Pass 3773 passed. Reviewers received the rebase notice.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -108188,11 +108204,11 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
-        "observedAt": "2026-11-24T13:45:26.628504+00:00",
+        "sourceHead": "e1deabd4f31c1d3ff8d29c4f4c87aa15379e6f07",
+        "observedAt": "2026-12-03T14:59:19.496581+00:00",
         "mergeable": "MERGEABLE",
-        "disposition": "Delivered source 24959d472 is natively MERGEABLE/REVIEW_REQUIRED; GitHub validation and DCO pass. Exact-head FirstPass2650 failed before agent assignment/start: structured upload metadata explicitly reports author 1535036 rolling 30-day quota of 360000 compute-minutes. Exit 80 and empty logs establish no source build/test result; no source regression or FirstPass success is inferred. Source delivery and notices are complete; prior packaging/runtime/performance evidence retains its original scope.",
-        "nextAction": "Root follows actual quota/admission recovery, a newly admitted current-head run, maintainer review or import. Canonical diagnosis is complete; no unchanged retry, duplicate diagnosis, quota outreach, source amendment or merge is authorized.",
+        "disposition": "Published e1deabd4f; GitHub reports it mergeable. Eight GitHub workflows and First Pass 3773 passed. Reviewers received the rebase notice.",
+        "nextAction": "Follow remaining CI and maintainer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
@@ -108201,7 +108217,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/2650",
           "https://buildkite.com/gvisor/first-pass/builds/2650#01a20d8e-11f1-4c9f-a90e-7666c0c6704c"
         ],
-        "recheckCondition": "Actual admitted build/check change, quota recovery or substantive maintainer/head/import event.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -108235,7 +108251,8 @@
             }
           }
         ],
-        "candidateHead": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76"
+        "candidateHead": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
+        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
       },
       "evidence": [
         {
@@ -110678,13 +110695,13 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4774,
       "ref": "fix/stdlib-sdk-sources",
-      "head": "10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3",
+      "head": "346925e825b7992d2d5839765e8afd9c2c94d30d",
       "title": "Build the standard library from declared sources",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4774",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "The rebase projects declared SDK sources and selected FIPS snapshot files into a private GOROOT. The package-list tests and upstream FIPS builds for latest and v1.0.0 passed. Independent review cleared the revised cleanup.",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
+      "summary": "Published the approved FIPS revision 346925e82. Fork qualification passed for latest, v1.0.0 and the standard library suite.",
       "evidence": [
         {
           "label": "Published issue: Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
@@ -110725,36 +110742,39 @@
           "title": "Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
           "body": "An ordinary gVisor `//:release` build on Linux ARM64 used cached standard library archives containing `crypto/internal/sysrand/internal/seccomp`. The Go analyzer rejected that package because it was absent from the declared SDK sources. Four of the six cached `GoStdlib` outputs contained the same eight extra packages. Forcing fresh sandboxed stdlib actions let the release and its guest smoke test pass. The cache records do not identify how the original producers ran. [1]\n\nOn Linux AMD64, three fresh builds declared the same 5,931 SDK source paths. They used rules_go v0.63.0, Bazel 8.8.1 and Go 1.27.3, with race and cgo enabled. [2]\n\n```\n                               Archive packages   Listed packages\nSandboxed                                   370               370\nUnsandboxed                                 378               384\nUnsandboxed, declared sources only          370               370\n```\n\nBoth builders recursively copy the physical SDK's `src` directory into a temporary GOROOT. That makes files excluded by the SDK rule, including `net/internal/socktest`, visible to `go install` and `go list` outside a filesystem sandbox. The archive tree and JSON list cover different sets of packages. Comparing each against its own sandboxed inventory gave an exact match after the change. [3]\n\nWould you accept passing `GoSDK.srcs` to both builders and copying those files into the same relative paths under GOROOT? The proposal applies the tested production change to current master at f9689452c. Its package-list test leaves `net/internal/socktest` physically present in the SDK while omitting it from the source arguments. With rules_go as the root module, the original directory copy reported that package and the proposed builder omitted it. Both export modes passed on the proposal. [4] [5] [6]\n\n[1]: https://github.com/tamird/gvisor/actions/runs/41384780443/artifacts/13115172336\n[2]: https://github.com/tamird/gvisor/actions/runs/41387753944/artifacts/13116705064\n[3]: https://github.com/tamird/gvisor/blob/ffd865724/test/rbe/stdlib-sdk-receipt.json\n[4]: https://github.com/tamird/rules_go/commit/10f9a0f0d\n[5]: https://github.com/tamird/rules_go/actions/runs/41389254683/artifacts/13116369389\n[6]: https://github.com/tamird/rules_go/actions/runs/41389594631/artifacts/13116459720\n\nPosted by Codex on behalf of @tamird.",
           "postedURL": "https://github.com/bazel-contrib/rules_go/issues/4773"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "346925e825b7992d2d5839765e8afd9c2c94d30d",
+          "baseHead": "10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3",
+          "url": "https://github.com/tamird/rules_go/commit/346925e825b7992d2d5839765e8afd9c2c94d30d",
+          "title": "Update the declared SDK source projection for FIPS snapshots",
+          "summary": "The rebase projects declared SDK sources and selected FIPS snapshot files into a private GOROOT. The package-list tests and upstream FIPS builds for latest and v1.0.0 passed. Independent review cleared the revised cleanup.",
+          "body": "Update #4774 to include declared FIPS snapshot inputs and keep the temporary GOROOT inside the builder’s work directory for sibling SDK paths.",
+          "reviewCommand": "git range-diff 10f9a0f0d^! 346925e82^!",
+          "outcome": "approved",
+          "at": "2026-12-03T14:59:19.496581+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4774"
         }
       ],
       "followup": {
         "owner": "root",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
-        "providerHead": "10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3",
+        "providerHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
         "mergeable": "MERGEABLE",
-        "sourceHead": "10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3",
-        "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "The rebase projects declared SDK sources and selected FIPS snapshot files into a private GOROOT. The package-list tests and upstream FIPS builds for latest and v1.0.0 passed. Independent review cleared the revised cleanup.",
-        "nextAction": "Publish the amendment after Tamir reviews 346925e82, then confirm the PR head and notify the reviewer.",
-        "recheckCondition": "Tamir decides on the pending amendment or the upstream head changes.",
+        "sourceHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
+        "observedAt": "2026-12-03T15:16:13.392079+00:00",
+        "disposition": "Published the approved FIPS revision 346925e82. Fork qualification passed for latest, v1.0.0 and the standard library suite.",
+        "nextAction": "Follow upstream CI and respond to review feedback.",
+        "recheckCondition": "A check finishes or a reviewer responds on 346925e82.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/bazel-contrib/rules_go/blob/10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3/go/tools/builders/stdliblist_test.go"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-03T11:58:20.309Z",
-        "stage": "Awaiting contributor review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "346925e825b7992d2d5839765e8afd9c2c94d30d",
-        "baseHead": "10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3",
-        "url": "https://github.com/tamird/rules_go/commit/346925e825b7992d2d5839765e8afd9c2c94d30d",
-        "title": "Update the declared SDK source projection for FIPS snapshots",
-        "summary": "The rebase projects declared SDK sources and selected FIPS snapshot files into a private GOROOT. The package-list tests and upstream FIPS builds for latest and v1.0.0 passed. Independent review cleared the revised cleanup.",
-        "body": "Update #4774 to include declared FIPS snapshot inputs and keep the temporary GOROOT inside the builder’s work directory for sibling SDK paths.",
-        "reviewCommand": "git range-diff 10f9a0f0d^! 346925e82^!"
+        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
+        "stage": "Published; upstream review"
       }
     },
     {
@@ -114604,13 +114624,13 @@
       "url": "https://github.com/google/gvisor/pull/17336",
       "group": "tests",
       "status": "open",
-      "summary": "Rebased on master at c386015d2. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+      "summary": "Rebased on master at c386015d2. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
       "followup": {
         "owner": "root",
         "sourceHead": "c386015d27a9aef2494a408b8d1d348b12c7d150",
-        "disposition": "Rebased on master at c386015d2. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
-        "nextAction": "Once upstream commenting is available, check for an existing notice and post the rebase confirmation. Follow remaining CI and maintainer feedback.",
-        "recheckCondition": "Authenticated upstream commenting recovers, or a new CI or review event arrives.",
+        "disposition": "Rebased on master at c386015d2. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice.",
+        "nextAction": "Follow remaining CI and maintainer feedback.",
+        "recheckCondition": "A check finishes or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
           "https://buildkite.com/gvisor/first-pass/builds/2080#01a1f98c-c6cc-41dd-bd48-7162d05981e0",
@@ -116004,8 +116024,8 @@
       "title": "Run ARM64 C++ lint in premerge CI",
       "url": "https://github.com/google/gvisor/pull/17920",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-03T11:58:20.309Z",
+      "status": "merged",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
       "evidence": [
         {
           "label": "Published source proposal",
@@ -116024,13 +116044,13 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/3763"
         }
       ],
-      "summary": "Rebased on master at 3421740f5. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+      "summary": "Merged upstream at 01ba9b382 after First Pass and main CI passed. The pre-merge rebase notice was undelivered.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-25T20:11:49.549391+00:00",
-        "disposition": "Rebased on master at 3421740f5. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
-        "nextAction": "Once upstream commenting is available, check for an existing notice and post the rebase confirmation. Follow remaining CI and maintainer feedback.",
-        "recheckCondition": "Authenticated upstream commenting recovers, or a new CI or review event arrives.",
+        "observedAt": "2026-12-03T14:59:19.496581+00:00",
+        "disposition": "Merged upstream at 01ba9b382 after First Pass and main CI passed. The pre-merge rebase notice was undelivered.",
+        "nextAction": "Delivery complete. Recheck on new downstream feedback.",
+        "recheckCondition": "New downstream feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17920",
           "https://buildkite.com/gvisor/first-pass/builds/2684",
@@ -116039,7 +116059,7 @@
         ],
         "sourceHead": "3421740f52f26bf3172f63af8ec699063349d303",
         "providerHead": "3421740f52f26bf3172f63af8ec699063349d303",
-        "curatedAt": "2026-12-03T11:58:20.309Z",
+        "curatedAt": "2026-12-03T14:59:19.496581+00:00",
         "mergeable": "MERGEABLE",
         "currentPublishedLifecycle": {
           "head": "ea66bb33d6f8130664a38035fdccb1e878a8a5f6",
@@ -116114,7 +116134,7 @@
           "nextAction": "Root follows the actual current-head CI and maintainer review. Recheck on quota reset or a new CI event; no source repair is indicated by the admission failure.",
           "sourceHead": "ea66bb33d6f8130664a38035fdccb1e878a8a5f6"
         },
-        "stage": "Rebase published; reviewer notice pending"
+        "stage": "Merged"
       },
       "qualificationHistory": [
         {
@@ -116136,7 +116156,7 @@
         }
       ],
       "ref": "fix/signalfd-ssize-header-20261123",
-      "recheckCondition": "Quota reset, new CI/review event, actual head change or merge."
+      "recheckCondition": "New downstream feedback."
     },
     {
       "id": "pr:17921",
@@ -116147,8 +116167,8 @@
       "title": "Retain successful runtime batch output",
       "url": "https://github.com/google/gvisor/pull/17921",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-03T11:58:20.309Z",
+      "status": "merged",
+      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
       "evidence": [
         {
           "label": "Published source proposal",
@@ -116159,13 +116179,13 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/3762"
         }
       ],
-      "summary": "Rebased on master at 23e80d68f. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
+      "summary": "Merged upstream at 97c2a6f32 after First Pass and main CI passed. The pre-merge rebase notice was undelivered.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-24T18:50:04.549616+00:00",
-        "disposition": "Rebased on master at 23e80d68f. GitHub reports the PR mergeable and First Pass passed. The rebase notice is pending.",
-        "nextAction": "Once upstream commenting is available, check for an existing notice and post the rebase confirmation. Follow remaining CI and maintainer feedback.",
-        "recheckCondition": "Authenticated upstream commenting recovers, or a new CI or review event arrives.",
+        "observedAt": "2026-12-03T14:59:19.496581+00:00",
+        "disposition": "Merged upstream at 97c2a6f32 after First Pass and main CI passed. The pre-merge rebase notice was undelivered.",
+        "nextAction": "Delivery complete. Recheck on new downstream feedback.",
+        "recheckCondition": "New downstream feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17921",
           "https://buildkite.com/gvisor/first-pass/builds/2685"
@@ -116205,9 +116225,10 @@
           "nextAction": "Root follows actual maintainer review and provider admission/check events through the normal canonical sweep. No duplicate request, quota outreach, unchanged retry or merge is authorized.",
           "sourceHead": "f05f486dc0182b1a9c3e55b33fb3ccde3f0a75b0"
         },
-        "curatedAt": "2026-12-03T11:58:20.309Z",
-        "stage": "Rebase published; reviewer notice pending"
-      }
+        "curatedAt": "2026-12-03T14:59:19.496581+00:00",
+        "stage": "Merged"
+      },
+      "recheckCondition": "New downstream feedback."
     },
     {
       "id": "branch:arm-premerge-cpp-lint",
@@ -162676,5 +162697,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T11:58:20.309Z"
+  "updatedAt": "2026-12-03T15:07:48.586022+00:00"
 }
