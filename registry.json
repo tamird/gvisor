@@ -119485,13 +119485,13 @@
       "ref": "review/first-pass-timeout-refunds-20261128",
       "head": "c7b2387071599738a8d2e7ce62bdc3263531b755",
       "status": "open",
-      "summary": "Approved source amendment is public at c7b2387071599738a8d2e7ce62bdc3263531b755, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain.",
-      "updatedAt": "2026-11-28T18:30:28.797644+00:00",
+      "summary": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
+      "updatedAt": "2026-12-03T11:00:00Z",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "disposition": "Approved source amendment is public at c7b2387071599738a8d2e7ce62bdc3263531b755, with attributed replies and relkochta re-request delivered. DCO passed and native mergeability is MERGEABLE; maintainer changes-requested status and exact-head CI follow-up remain.",
-        "nextAction": "Follow exact-head upstream CI and maintainer review; preserve independent holds. No source/publication or DCO execution question remains.",
+        "disposition": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
+        "nextAction": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
         "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
         "stage": "Approved amendment and reply delivered; upstream follow-up.",
         "curatedAt": "2026-12-01T12:11:05.963045+00:00",
@@ -119674,9 +119674,9 @@
             "tools/rules_go_proto_exec.patch"
           ],
           "nativeURL": "https://github.com/tamird/gvisor/commit/c7b2387071599738a8d2e7ce62bdc3263531b755",
-          "state": "QUALIFIED_AND_INDEPENDENTLY_REVIEWED_FORK_ONLY",
+          "state": "PUBLISHED",
           "qualificationOnlyFixture": "18051-feedback-CI-test.go",
-          "publicSourceUnchanged": true,
+          "publicSourceUnchanged": false,
           "supersededNative": "bbd0adfffeaeb747209c385e462d607b1e32b680",
           "supersededCI": "f1555ad59520ef22481f0eb093249547b7f0d524",
           "supersededRuns": {
@@ -119696,16 +119696,16 @@
             "shippedTestFiles": 0,
             "shippedBUILDChanges": 0
           },
-          "publicHeadVerified": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
-          "publicState": "OPEN/MERGEABLE; relkochta changes requested, existing manninglucas/xinzhong requests preserved",
+          "publicHeadVerified": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "publicState": "Open and mergeable. Relkochta approved. Manninglucas and xinzhong are requested.",
           "reviews": {
             "correctnessAccounting": "CLEAR exact c7b2387071599738a8d2e7ce62bdc3263531b755; original ambiguous-persistence P2 fixed",
             "maintainerStyleCatchAllFreeRange": "CLEAR exact c7b2387071599738a8d2e7ce62bdc3263531b755; no additional perspective required for coordinator-only infrastructure"
           },
-          "remaining": "Root final source/publication decision; no upstream amendment/replies requested or performed",
+          "remaining": "Follow upstream review and CI.",
           "cleanup": "No live watch or own temporary index; canonical checkout released directly to analysis_delivery, later released clean by that owner; final changes object-only on distinct refs.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/18051-feedback-final-receipt.json",
-          "personalQuestion": "Actual accepted async amendment/replies question, unanswered."
+          "personalQuestion": "Tamir approved the amendment and replies. All four replies were posted December 1."
         },
         "reviewFixCandidateHistory": [
           {
@@ -119762,6 +119762,10 @@
         {
           "label": "First Pass admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3089"
+        },
+        {
+          "label": "Relkochta approved the published amendment",
+          "url": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6136361878"
         }
       ],
       "settledReviews": [
@@ -162277,18 +162281,22 @@
         {
           "label": "Smaller timer-owned quota proposal",
           "url": "https://github.com/tamird/gvisor/commit/de4adac93"
+        },
+        {
+          "label": "Relkochta approved the published amendment",
+          "url": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6136361878"
         }
       ],
-      "summary": "Final fork c7b2387071 addresses all four requests and the independent ambiguous-expiry failure finding. Binary, two functional cases, production/fixture NoGo and source checks pass; both final reviewers cleared exact c7. The actual amendment/replies question is pending. Public f5c911bd and deployment/realized-refund limits are unchanged.",
-      "nextStep": "Await Tamir’s existing c7 amendment/four-thread-replies decision. Do not ask again, amend upstream source, resolve threads or send replies in this tracker update.",
-      "updatedAt": "2026-12-01T01:20:49.383201+00:00",
+      "summary": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
+      "nextStep": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
+      "updatedAt": "2026-12-03T11:00:00Z",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "Final fork c7b2387071 addresses all four requests and the independent ambiguous-expiry failure finding. Binary, two functional cases, production/fixture NoGo and source checks pass; both final reviewers cleared exact c7. The actual amendment/replies question is pending. Public f5c911bd and deployment/realized-refund limits are unchanged.",
-        "nextAction": "Await Tamir’s existing c7 amendment/four-thread-replies decision. Do not ask again, amend upstream source, resolve threads or send replies in this tracker update.",
+        "disposition": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
+        "nextAction": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
         "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
         "curatedAt": "2026-12-01T02:08:34.011997+00:00",
-        "sourceHead": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
+        "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
         "stage": "Published #18051; native review/CI lifecycle.",
         "qualification": {
           "source": "de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
@@ -162529,9 +162537,9 @@
             "tools/rules_go_proto_exec.patch"
           ],
           "nativeURL": "https://github.com/tamird/gvisor/commit/c7b2387071599738a8d2e7ce62bdc3263531b755",
-          "state": "QUALIFIED_AND_INDEPENDENTLY_REVIEWED_FORK_ONLY",
+          "state": "PUBLISHED",
           "qualificationOnlyFixture": "18051-feedback-CI-test.go",
-          "publicSourceUnchanged": true,
+          "publicSourceUnchanged": false,
           "supersededNative": "bbd0adfffeaeb747209c385e462d607b1e32b680",
           "supersededCI": "f1555ad59520ef22481f0eb093249547b7f0d524",
           "supersededRuns": {
@@ -162551,16 +162559,16 @@
             "shippedTestFiles": 0,
             "shippedBUILDChanges": 0
           },
-          "publicHeadVerified": "f5c911bd0025c9ded273fbfe8f8a1f527a0b92b3",
-          "publicState": "OPEN/MERGEABLE; relkochta changes requested, existing manninglucas/xinzhong requests preserved",
+          "publicHeadVerified": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "publicState": "Open and mergeable. Relkochta approved. Manninglucas and xinzhong are requested.",
           "reviews": {
             "correctnessAccounting": "CLEAR exact c7b2387071599738a8d2e7ce62bdc3263531b755; original ambiguous-persistence P2 fixed",
             "maintainerStyleCatchAllFreeRange": "CLEAR exact c7b2387071599738a8d2e7ce62bdc3263531b755; no additional perspective required for coordinator-only infrastructure"
           },
-          "remaining": "Root final source/publication decision; no upstream amendment/replies requested or performed",
+          "remaining": "Follow upstream review and CI.",
           "cleanup": "No live watch or own temporary index; canonical checkout released directly to analysis_delivery, later released clean by that owner; final changes object-only on distinct refs.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/18051-feedback-final-receipt.json",
-          "personalQuestion": "Actual accepted async amendment/replies question, unanswered."
+          "personalQuestion": "Tamir approved the amendment and replies. All four replies were posted December 1."
         },
         "latestAdmissionEvidence": {
           "builds": [
