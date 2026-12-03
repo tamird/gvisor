@@ -81,15 +81,6 @@ exceptions:
       test containers and is not linked into released gVisor binaries.
       Its source archive and GPLv2 license are retained with the build inputs,
       and the test image includes the license text.
-  - dependency: plugin_dpdk
-    license:
-      - BSD-3-Clause
-      - GPL-2.0-only
-    exception_rationale: >-
-      The existing plugin links DPDK's BSD-3-Clause user-space libraries
-      and drivers. GPL-2.0-only applies to buildtools/pmdinfogen, which
-      generates device metadata during the build and is not linked into
-      the plugin archive or gVisor executables. Kernel modules are disabled.
   - dependency: npm/nodejs26.12.0/doc/node_modules/@orama/core
     license: AGPL-3.0
     exception_rationale: >-
@@ -140,6 +131,15 @@ exceptions:
       as a declared input to gVisor release artifacts.
       The full notice includes the BSD views and conclusions clause;
       the package manifest uses the shorter BSD-2-Clause identifier.
+  - dependency: plugin_dpdk
+    license:
+      - BSD-3-Clause
+      - GPL-2.0-only
+    exception_rationale: >-
+      The existing plugin links DPDK's BSD-3-Clause user-space libraries
+      and drivers. GPL-2.0-only applies to buildtools/pmdinfogen, which
+      generates device metadata during the build and is not linked into
+      the plugin archive or gVisor executables. Kernel modules are disabled.
   - dependency: qemu_user_prebuilt_linux_amd64_aarch64
     license: GPL-2.0-only
     exception_rationale: >-
