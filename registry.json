@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T15:49:37.252732+00:00",
+    "updatedAt": "2026-12-03T15:59:35.413723+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -101950,7 +101950,7 @@
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
       "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Etienne requested the regression test. Fork candidate 01693ae06 restores it and has the same tree as the passing e39e7d78e. Tamir’s scope decision is pending.",
+      "summary": "Tamir declined the 88-line mock test. Etienne’s request for regression coverage remains open. A compact deterministic test using existing syscall coverage has yet to be identified.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -101985,15 +101985,28 @@
           "requestedAt": "2026-11-08T23:18:04+00:00",
           "outcome": "approved",
           "at": "2026-11-09T18:52:37+00:00"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "url": "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
+          "title": "Publish the requested regression test on #17295?",
+          "summary": "Publish amendment 01693ae06 and notify Etienne, or keep the test on the fork?",
+          "body": "Restoring the test adds 88 test lines and eight BUILD lines. Candidate 01693ae06 has the same tree as e39e7d78e, which passed fork qualification.",
+          "head": "01693ae06356d6f6f5caa2992f27fa6473b6c106",
+          "baseHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
+          "at": "2026-12-03T15:59:35.413723+00:00",
+          "outcome": "declined",
+          "note": "Tamir declined the 88-line mock test. The amendment stayed on the fork."
         }
       ],
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Publish the amendment and notify Etienne if Tamir approves, or retain the test on the fork.",
+        "nextAction": "Continue the reviewer discussion about the missing coverage on the public revision.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T15:26:13.488147+00:00",
-        "recheckCondition": "Tamir answers the scope question or the reviewer changes the request.",
+        "observedAt": "2026-12-03T15:59:35.413723+00:00",
+        "recheckCondition": "Etienne responds or a compact deterministic regression test is identified.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102026,8 +102039,8 @@
             }
           }
         ],
-        "disposition": "Etienne requested the regression test. Fork candidate 01693ae06 restores it and has the same tree as the passing e39e7d78e. Tamir’s scope decision is pending.",
-        "curatedAt": "2026-12-03T15:26:13.488147+00:00",
+        "disposition": "Tamir declined the 88-line mock test. Etienne’s request for regression coverage remains open. A compact deterministic test using existing syscall coverage has yet to be identified.",
+        "curatedAt": "2026-12-03T15:59:35.413723+00:00",
         "candidateHead": "01693ae06356d6f6f5caa2992f27fa6473b6c106"
       },
       "dcoAmendment": {
@@ -102051,16 +102064,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "url": "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
-        "title": "Publish the requested regression test on #17295?",
-        "summary": "Publish amendment 01693ae06 and notify Etienne, or keep the test on the fork?",
-        "body": "Restoring the test adds 88 test lines and eight BUILD lines. Candidate 01693ae06 has the same tree as e39e7d78e, which passed fork qualification.",
-        "head": "01693ae06356d6f6f5caa2992f27fa6473b6c106",
-        "baseHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4"
       }
     },
     {
@@ -104117,7 +104120,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Zach requested two changes to the assertions. Pratham owns the revision. Tamir has a pending draft comment about showing the differing bytes.",
+      "summary": "Tamir’s review asks for the differing header bytes in failure output. Zach also requested two assertion changes. Pratham owns the revision.",
       "evidence": [
         {
           "label": "PR and author’s test results",
@@ -104142,25 +104145,31 @@
         "providerHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
         "mergeable": "MERGEABLE",
         "sourceHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
-        "observedAt": "2026-12-03T14:59:19.496581+00:00",
-        "disposition": "Zach requested two changes to the assertions. Pratham owns the revision. Tamir has a pending draft comment about showing the differing bytes.",
-        "nextAction": "Follow Pratham’s assertion changes and reconcile Tamir’s draft against the updated tests.",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "observedAt": "2026-12-03T15:59:35.413723+00:00",
+        "disposition": "Tamir’s review asks for the differing header bytes in failure output. Zach also requested two assertion changes. Pratham owns the revision.",
+        "nextAction": "Pratham addresses the assertion feedback. Root checks the revised tests when posted.",
+        "recheckCondition": "The author replies or publishes a revision.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17394"
+          "https://github.com/google/gvisor/pull/17394",
+          "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-03T14:59:19.496581+00:00"
+        "curatedAt": "2026-12-03T15:59:35.413723+00:00"
       },
-      "contributorReview": {
-        "kind": "review",
-        "status": "pending",
-        "head": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
-        "url": "https://github.com/google/gvisor/pull/17394",
-        "title": "Post the header comparison review on #17394?",
-        "summary": "The assertion reports identical lengths when header bytes differ.",
-        "body": "These checks compare header contents, but print only lengths. If one byte changes, the failure says `20 bytes, want 20`. Could you print the actual and expected bytes with `%x` for both headers?\n\nPosted by Codex on behalf of @tamird."
-      }
+      "settledReviews": [
+        {
+          "kind": "review",
+          "status": "settled",
+          "head": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
+          "url": "https://github.com/google/gvisor/pull/17394",
+          "title": "Post the header comparison review on #17394?",
+          "summary": "The assertion reports identical lengths when header bytes differ.",
+          "body": "These checks compare header contents, but print only lengths. If one byte changes, the failure says `20 bytes, want 20`. Could you print the actual and expected bytes with `%x` for both headers?\n\nPosted by Codex on behalf of @tamird.",
+          "at": "2026-12-03T15:59:35.413723+00:00",
+          "outcome": "posted",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
+        }
+      ]
     },
     {
       "id": "branch:netgofer-wait-for-idle-slot",
@@ -119004,38 +119013,22 @@
       "ref": "review/first-pass-smoke-budgets-20261127",
       "head": "d239129380b0544f13f13cb11b8b46f54cc671f6",
       "status": "open",
-      "summary": "Approved 0f6dd3a38 smoke budgets are published at equivalent signed/DCO d23912938. DCO passed. First Pass 3077: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
+      "summary": "Public d23912938 fails //:buildkite_pipelines_test on duplicate YAML timeout keys at lines 31 and 38. Fork revision 05d3d5368 passed that target on RBE. Expanding all eight job configurations showed changes only to their 25- and 40-minute timeouts.",
       "updatedAt": "2026-11-28T12:30:29.204554+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Approved 0f6dd3a38 smoke budgets are published at equivalent signed/DCO d23912938. DCO passed. First Pass 3077: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-        "nextAction": "Follow maintainer review and actual quota admission through the existing owner; preserve passing source qualification and do not retry unchanged jobs.",
-        "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
-        "curatedAt": "2026-11-28T12:30:29.204554+00:00",
+        "disposition": "Public d23912938 fails //:buildkite_pipelines_test on duplicate YAML timeout keys at lines 31 and 38. Fork revision 05d3d5368 passed that target on RBE. Expanding all eight job configurations showed changes only to their 25- and 40-minute timeouts.",
+        "nextAction": "Complete final review of the correction, then present the amendment for publication.",
+        "recheckCondition": "Final review finishes or the public head changes.",
+        "curatedAt": "2026-12-03T15:59:35.413723+00:00",
         "sourceHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
         "approvedSource": "0f6dd3a38ff3a2a8f29b79e1b950057953a690bc",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 3077: pre-agent quota refusal",
-            "nextAction": "Await actual admission/provider change through the existing CI owner; no unchanged retry or source churn.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/3077"
-            ],
-            "binding": {
-              "sourceHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAAN_ojdrA",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/3077",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
+        "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
+        "observedAt": "2026-12-03T15:59:35.413723+00:00",
+        "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/3119",
+          "https://buildkite.com/gvisor/pipeline/builds/56075",
+          "https://github.com/tamird/gvisor/actions/runs/47144412799"
         ]
       },
       "settledReviews": [
