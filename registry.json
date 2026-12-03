@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T20:00:44.724136+00:00",
+    "updatedAt": "2026-12-03T20:02:48.402Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -146477,20 +146477,28 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T18:48:02.009Z",
+      "updatedAt": "2026-12-03T20:02:48.402Z",
       "group": "analysis",
-      "summary": "Current 36-commit series: 0c7e69e35...0edf29aac. Source/endpoint/prefix audits and the verified 891-target corpus reuse remain accepted; publication gates stay open. The supported paginated live reader now works in a marker-only preflight. The remaining long-gRPC blocker is hosted executor lease loss: the original f828/e29 study ended with zero rows, BUILT only/no TestResult, status 13/no ActionResult. No comparison or new full study is inferred. #17884, FUSE mmap and precision gates remain separate. The transplant onto #17884 at 70cfb6609 has 29 conflicting paths; root owns the source integration.",
+      "summary": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
       "findings": [
         {
-          "text": "Current series: 36 commits from 0c7e69e35 to 0edf29aac. First/final endpoint checks, the 36-prefix/1,044-anchor audit and two reviews are accepted. The original 891-target corpus is reused only at its verified source scope. The earlier 54-commit series is historical; publication gates remain open.",
+          "text": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
           "evidence": [
             {
-              "label": "Current 36-commit compare — review this series",
-              "url": "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78"
+              "label": "Current 36-commit analyzer series",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a"
             },
             {
-              "label": "Current native0edf source",
-              "url": "https://github.com/tamird/gvisor/commit/0edf29aac22811b7ef84d6da461c54edb5af8d78"
+              "label": "Current fork source 6d5748788",
+              "url": "https://github.com/tamird/gvisor/commit/6d5748788262b88d5044be7bb272f7856a69822a"
+            },
+            {
+              "label": "AMD64 corpus with 84 distinct findings",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47179355702"
+            },
+            {
+              "label": "ARM64 corpus and field ordering",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47191007444"
             }
           ]
         },
@@ -146868,15 +146876,23 @@
           ]
         }
       ],
-      "nextStep": "Root owns integration with #17884 at 70cfb6609. The source transplant has 29 conflicting paths. Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
+      "nextStep": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
-          "url": "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78"
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a"
         },
         {
-          "label": "Current native source 0edf29aac",
-          "url": "https://github.com/tamird/gvisor/commit/0edf29aac22811b7ef84d6da461c54edb5af8d78"
+          "label": "Current fork source 6d5748788",
+          "url": "https://github.com/tamird/gvisor/commit/6d5748788262b88d5044be7bb272f7856a69822a"
+        },
+        {
+          "label": "AMD64 corpus with 84 distinct findings",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47179355702"
+        },
+        {
+          "label": "ARM64 corpus and field ordering",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47191007444"
         },
         {
           "label": "First endpoint AMD64: 47 functional cases",
@@ -147359,13 +147375,13 @@
           }
         ]
       },
-      "recheckCondition": "Material executor lease/retention evidence or an actual source/prerequisite event; no unchanged long retry.",
+      "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root owns integration with #17884 at 70cfb6609. The source transplant has 29 conflicting paths. Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
-        "recheckCondition": "Material executor lease/retention evidence or an actual source/prerequisite event; no unchanged long retry."
+        "nextAction": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
+        "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes."
       },
-      "head": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
+      "head": "6d5748788262b88d5044be7bb272f7856a69822a",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -147458,7 +147474,7 @@
       ],
       "additionalReviews": [],
       "followup": {
-        "observedAt": "2026-11-25T12:50:33.824992+00:00",
+        "observedAt": "2026-12-03T20:02:48.402Z",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0edf29aac22811b7ef84d6da461c54edb5af8d78",
           "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78",
@@ -147595,14 +147611,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "Current 36-commit series: 0c7e69e35...0edf29aac. Source/endpoint/prefix audits and the verified 891-target corpus reuse remain accepted; publication gates stay open. The supported paginated live reader now works in a marker-only preflight. The remaining long-gRPC blocker is hosted executor lease loss: the original f828/e29 study ended with zero rows, BUILT only/no TestResult, status 13/no ActionResult. No comparison or new full study is inferred. #17884, FUSE mmap and precision gates remain separate.",
-        "nextAction": "Root follows existing executor lease/retention evidence and related supplier issues before another long comparison. Reader pagination is resolved; do not repeat the long study, file duplicate issues or infer missing rows. Keep the full same-worker 24-pair A/A gate before conditional A/B.",
-        "recheckCondition": "Material executor lease/retention evidence or an actual source/prerequisite event; no unchanged long retry.",
-        "sourceHead": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
-        "technicalOwner": "analysis_pass_inventory (series and focused static qualification completed)",
-        "base": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
+        "disposition": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
+        "nextAction": "Apply the validated field orders, then qualify the revised source on both architectures. The FUSE mmap and controlled performance gates remain open separately.",
+        "recheckCondition": "ARM64 yields field ordering and architecture-specific diagnostics, or a registration gate completes.",
+        "sourceHead": "6d5748788262b88d5044be7bb272f7856a69822a",
+        "technicalOwner": "graph_validation",
+        "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
+        "curatedAt": "2026-12-03T20:02:48.402Z",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -148285,11 +148301,11 @@
           }
         },
         "currentSeries": {
-          "head": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
-          "base": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
+          "head": "6d5748788262b88d5044be7bb272f7856a69822a",
+          "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78",
-          "corpus": "Retained891-target per-architecture source-bound reuse; no fresh rerun",
+          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a",
+          "corpus": "AMD64 896 targets on initial transplant: 487 passed, 409 failed; 84 unique source findings. Revised source awaits qualification.",
           "publicationReady": false
         },
         "terminalSourceLandings": {
@@ -148309,28 +148325,28 @@
       },
       "comparisons": [
         {
-          "title": "Review the completed analyzer rewrite",
-          "description": "Current 36-commit source; independent of delivered clang-tidy #17963. Remaining delivery gates are listed above.",
+          "title": "Analyzer series on #17884",
+          "description": "Current-source qualification and remaining gates.",
           "columns": [
             "Scope",
             "Verified evidence"
           ],
           "rows": [
             [
-              "0c7e69e359 → 0edf29aac; 36 commits",
-              "All analyzers register first; later commits remove migration exclusions with source fixes. Three sanity files match the original base."
+              "70cfb6609 → 6d5748788; 36 commits",
+              "All analyzers register first. Each later commit enables its analyzer and migrates callers."
             ],
             [
-              "First and final endpoints, per architecture",
-              "First: 47 functional cases plus four corrected NoGo cases. Final: eight targets and 52 cases. Both endpoint source checks passed."
+              "AMD64 corpus",
+              "896 targets; 84 distinct findings on the first transplant."
             ],
             [
-              "36-prefix / 1044-anchor audit",
-              "Structural/exclusion and tracked-source audit passed; not every prefix was compiled or corpus-tested."
+              "Current source",
+              "30 non-layout findings addressed; 54 layout findings pending."
             ],
             [
-              "891-target corpus",
-              "Reused only for unchanged inputs; the changed sanity surface is qualified separately. Two independent reviews accepted."
+              "Independent gates",
+              "FUSE mmap and controlled performance qualification remain open."
             ]
           ],
           "note": "The initial four NoGo wrappers failed a stale position expectation; corrected gates passed. Final native 0edf has the same tree as qualified 91102396b8; qualification does not clear the remaining performance or baseline behavioral gates.",
@@ -163207,5 +163223,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T18:48:02.009Z"
+  "updatedAt": "2026-12-03T20:02:48.402Z"
 }
