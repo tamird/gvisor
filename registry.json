@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T19:35:01.970376+00:00",
+    "updatedAt": "2026-12-03T19:54:59.719998+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3216,25 +3216,29 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-03T18:48:02.009Z",
-      "summary": "Rebased onto 4bf63f17c, preserving upstream checkWritable. VFS and tmpfs tests and NoGo passed.",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "summary": "The published head fails checklocks in the tar test on amd64 and arm64. The proposed amendment annotates the single call after TryLock succeeds. The production lock requirement remains checked.",
       "followup": {
-        "owner": "root",
+        "owner": "fd_review",
         "sourceHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
         "observedAt": "2026-12-03T18:48:02.009Z",
-        "disposition": "Rebased onto 4bf63f17c, preserving upstream checkWritable. VFS and tmpfs tests and NoGo passed.",
-        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
+        "disposition": "The published head fails checklocks in the tar test on amd64 and arm64. The proposed amendment annotates the single call after TryLock succeeds. The production lock requirement remains checked.",
+        "nextAction": "Tamir reviews the one-line test amendment and reply. After approval, publish the revision, reply in Ayush’s thread and re-request review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
           "https://github.com/google/gvisor/pull/14343#pullrequestreview-5818560303",
           "https://github.com/google/gvisor/pull/14343#discussion_r4260325076",
           "https://github.com/gvisor/gvisor/pull/14343",
           "https://github.com/tamird/gvisor/commit/c84ba767743ce2c96109a89f234d234485b3a230",
-          "https://github.com/tamird/gvisor/commit/fe7a0f8e0b2e9201849722166041682662e0d21e"
+          "https://github.com/tamird/gvisor/commit/fe7a0f8e0b2e9201849722166041682662e0d21e",
+          "https://github.com/gvisor/gvisor/pull/14343#discussion_r4790247705",
+          "https://github.com/tamird/gvisor/actions/runs/47187292139",
+          "https://github.com/tamird/gvisor/actions/runs/47187322986"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check completes or a reviewer responds on a0ac75a53.",
-        "curatedAt": "2026-12-03T18:48:02.009Z"
+        "recheckCondition": "Tamir reviews the candidate or the PR head changes.",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4"
       },
       "head": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
       "evidence": [
@@ -3297,16 +3301,26 @@
         {
           "label": "Affected targets on the rebased source",
           "url": "https://github.com/tamird/gvisor/actions/runs/47176150072"
+        },
+        {
+          "label": "Ayush’s review and original NoGo failure",
+          "url": "https://github.com/gvisor/gvisor/pull/14343#discussion_r4790247705"
+        },
+        {
+          "label": "AMD64 tmpfs tests and test NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47187292139"
+        },
+        {
+          "label": "ARM64 tmpfs tests and test NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47187322986"
         }
       ],
       "refinement": {
         "before": {
-          "head": "c84ba767743ce2c96109a89f234d234485b3a230",
-          "base": "183a39d1b2aff9e8e2219171940001749a2b5db0"
+          "head": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c"
         },
         "after": {
-          "head": "cfdbe9edf497581ae3340e184806b5e3d39b7dbf",
-          "base": "183a39d1b2aff9e8e2219171940001749a2b5db0"
+          "head": "4a706937209f838a423deb56ba312fbd92ad43e4"
         }
       },
       "settledReviews": [
@@ -3358,6 +3372,19 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "recheckCondition": "Tamir reviews the candidate or the PR head changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "title": "Document the tar test's lock proof and reply to Ayush",
+        "head": "4a706937209f838a423deb56ba312fbd92ad43e4",
+        "baseHead": "a0ac75a53aa4ac33b06abf7a1089c3ef9b89ab6c",
+        "url": "https://github.com/tamird/gvisor/commit/4a706937209f838a423deb56ba312fbd92ad43e4",
+        "requestedAt": "2026-12-03T19:54:59.719998+00:00",
+        "summary": "Amend #14343 and reply? The exact failing NoGo target and the owning tmpfs tests passed in both AMD64 and ARM64 qualification.",
+        "body": "The callback can resize the file only after the inner mutex’s TryLock succeeds. Checklocks cannot connect that lock to its wrapper, so the test documents the proof at the guarded call.\n\nProposed reply\n\nDocumented the successful TryLock with a call-level +checklocksforce. The production guard stays in place.\n\nPosted by Codex on behalf of @tamird.",
+        "reviewCommand": "git range-diff a0ac75a53^! 4a7069372^!"
       }
     },
     {
@@ -3525,12 +3552,12 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-11-18T22:30:58.775869+00:00",
-      "summary": "Exact CI-only source02fc/plan30f1 run44409216041 passed source lint, fresh changed codegen owner and production compiler/oracle checks on both architecture outputs. The earlier exact CI publication rejection is superseded by the new CI grant and actual execution. Original PR171979 remains unchanged; no runtime performance or full C++ qualification is inferred.",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "summary": "Source review of 81b4b4a9b is complete. The final revision linked and passed four tests per architecture, six NoGo targets and formatting. On 24 matched same-binary pairs, median B/A was +3.39% for FDLookupAndDecRef and +5.70% for NewFDAt, exceeding the ±0.5% stability bound.",
       "followup": {
-        "disposition": "Exact CI-only source02fc/plan30f1 run44409216041 passed source lint, fresh changed codegen owner and production compiler/oracle checks on both architecture outputs. The earlier exact CI publication rejection is superseded by the new CI grant and actual execution. Original PR171979 remains unchanged; no runtime performance or full C++ qualification is inferred.",
-        "owner": "root",
-        "nextAction": "Root reviews the qualified current proposal and remaining runtime/performance scope through permanent Bazel targets and thin Actions. Reuse actual lint/functional/compiler receipts; no repeated contributor execution-approval question or per-item-driver retry.",
+        "disposition": "Source review of 81b4b4a9b is complete. The final revision linked and passed four tests per architecture, six NoGo targets and formatting. On 24 matched same-binary pairs, median B/A was +3.39% for FDLookupAndDecRef and +5.70% for NewFDAt, exceeding the ±0.5% stability bound.",
+        "owner": "stack_review",
+        "nextAction": "Hold candidate throughput comparisons until a materially different measurement setup meets same-source stability. The linked AMD64 KVM handler uses a direct load; the ARM64 link omitted that handler.",
         "evidence": [
           "https://github.com/google/gvisor/pull/12483#issuecomment-3751204872",
           "https://github.com/google/gvisor/pull/12483#issuecomment-4603409011",
@@ -3545,29 +3572,31 @@
           "https://github.com/tamird/gvisor/actions/runs/44335049809",
           "https://github.com/tamird/gvisor/actions/runs/44338516920",
           "https://github.com/tamird/gvisor/actions/runs/44348426609",
-          "https://github.com/tamird/gvisor/actions/runs/44349748867"
+          "https://github.com/tamird/gvisor/actions/runs/44349748867",
+          "https://github.com/tamird/gvisor/actions/runs/47182822529",
+          "https://github.com/tamird/gvisor/actions/runs/47183709561",
+          "https://github.com/tamird/gvisor/actions/runs/47185606159",
+          "https://github.com/tamird/gvisor/actions/runs/47185606098",
+          "https://github.com/tamird/gvisor/actions/runs/47185861656",
+          "https://github.com/tamird/gvisor/actions/runs/47186941447",
+          "https://github.com/tamird/gvisor/actions/runs/47187864469"
         ],
         "sourceHead": "17197905852cdebf53a1f60b9de9652ced640e7c",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-18T20:00:58.033079+00:00",
-        "recheckCondition": "Current source review, permanent owner/mechanism result, remaining runtime/performance evidence or original PR decision.",
-        "curatedAt": "2026-11-18T22:30:58.775869+00:00",
+        "recheckCondition": "A stable worker becomes available or a reviewer requests a source-only decision.",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "historicalEvidenceCorrection": {
           "curatedAt": "2026-11-18T12:19:41.750038+00:00",
           "correction": "The earlier later-generator-change rationale was incorrect:9e17 and171979 have identical atomicptr template/typeparams fixtures and the visitor differs only by one import blank line. Pre-DCO0e41 and171979 have identical trees. Historical Go1.27.2 codegen remains relevant to those exact inputs; current Go1.27.3/toolchain and upstream consumer inputs still require fresh source-bound proof.",
           "historicalQualificationScopePreserved": true
         },
         "preparedRevision": {
-          "head": "02fc62f697b2957e37d53be359ba820676c0e738",
-          "parent": "b35ded894d3e1f6982cdb6fe13a2ba3b76343188",
-          "publication": "CI-only source reachable through qualification plan; original public171979 unchanged",
-          "qualification": "Exact current changed-codegen owner/source lint and production compiler/oracle PASS in44409216041; unchanged threeGoowners and eightgoldens reused with bound receipts",
-          "currentSDK": "Go1.27.3",
-          "remaining": "Runtime/performance effects and full C++ not qualified by this compiler gate",
-          "receipt": {
-            "file": "atomicptr-goimports-44409216041-evidence.json",
-            "sha256": "89307df8549ffb7e3ab1574fbe69dd501966d1abe5ae65b708b85907318ca3f2"
-          }
+          "head": "81b4b4a9b5423f5ccb7705212c537e300c1d3ca5",
+          "parent": "4bf63f17cb018dc4ffe001a8470c0b9cbe004206",
+          "publication": "Held for performance qualification",
+          "qualification": "Final dual-ISA link, tests, six NoGo targets, Goimports and Buildifier passed. Prior matching hot-path objects show no pointer-wrapper calls; ARM64 FDTable.get uses three LDARs.",
+          "remaining": "Same-worker A/A exceeded stability bound for both workloads."
         },
         "qualificationHistory": [
           {
@@ -3786,7 +3815,8 @@
             "No runtime performance-effect, full C++ or general Sentry functional claim",
             "ARM mmap path explicit source/ELF-guarded N/A; no fabricated inline evidence"
           ]
-        }
+        },
+        "candidateHead": "81b4b4a9b5423f5ccb7705212c537e300c1d3ca5"
       },
       "head": "17197905852cdebf53a1f60b9de9652ced640e7c",
       "evidence": [
@@ -3858,7 +3888,8 @@
           "reviewDecision": "CHANGES_REQUESTED",
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
-      }
+      },
+      "recheckCondition": "A stable worker becomes available or a reviewer requests a source-only decision."
     },
     {
       "id": "pr:12470",
@@ -7324,14 +7355,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race. He requested the fix in prerequisite #17929, still at 2bc38caf6.",
+      "summary": "The #17931 head 351abb289b now directly stacks the current #17930 and #17929 changes. The #15189 change replays with the same zero-context patch ID.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
       "followup": {
-        "disposition": "Ayush confirmed the shutdown fix on 2dcd7b797 and reported a bridge membership race. He requested the fix in prerequisite #17929, still at 2bc38caf6.",
+        "disposition": "The #17931 head 351abb289b now directly stacks the current #17930 and #17929 changes. The #15189 change replays with the same zero-context patch ID.",
         "owner": "root",
-        "nextAction": "Follow the bridge correction in #17929, then update and validate the dependent stack. Drop prerequisites as they land.",
+        "nextAction": "Root verifies the integration and handles the stacked PR update.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7365,8 +7396,8 @@
         "sourceHead": "2dcd7b797f2ebc36ab31d7b0834b0000bc67ba51",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
-        "curatedAt": "2026-12-01T19:07:12.049399+00:00",
+        "recheckCondition": "The integration result or a prerequisite head changes.",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "candidate": {
           "head": "40d658b147fd3ab5d10a0d37c4a5fd56c121f3fe",
           "ci": "56707aeb8a01673b4ba3f17d85449d09038c05c1",
@@ -7769,7 +7800,7 @@
         },
         "historicalOutreachClockHead": "4677b6d5ab8676013afe8e5074ca776e9aabaafd"
       },
-      "recheckCondition": "A relevant prerequisite changes or lands, or Ayush responds.",
+      "recheckCondition": "The integration result or a prerequisite head changes.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -12738,14 +12769,14 @@
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T19:06:03.181582+00:00",
-      "summary": "Published 604ca4fb5. GitHub requests review from riverafernando and zkoopmans. Same-source TCP download throughput varied by 36.1%, so there is no fresh before/after estimate.",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "summary": "First Pass #3805 cannot compile the reservation test added by b0a3b9e2d3. Candidate dd0b161370 migrates both specified and ephemeral port requests to AddrPort on current master.",
       "followup": {
         "owner": "fd_review",
         "sourceHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
         "observedAt": "2026-12-03T19:04:34.335921+00:00",
-        "disposition": "Published 604ca4fb5. GitHub requests review from riverafernando and zkoopmans. Same-source TCP download throughput varied by 36.1%, so there is no fresh before/after estimate.",
-        "nextAction": "Follow First Pass #3805 and the requested source reviews. Investigate a failing check or address new reviewer feedback.",
+        "disposition": "First Pass #3805 cannot compile the reservation test added by b0a3b9e2d3. Candidate dd0b161370 migrates both specified and ephemeral port requests to AddrPort on current master.",
+        "nextAction": "fd_review follows the port tests, port NoGo and IP tests on both architectures and prepares the amendment for review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12767,11 +12798,14 @@
           "https://github.com/tamird/gvisor/actions/runs/47148542947",
           "https://github.com/tamird/gvisor/actions/runs/47148537246",
           "https://github.com/tamird/gvisor/actions/runs/47170612743/artifacts/15758327632",
-          "https://github.com/tamird/gvisor/actions/runs/47172534458"
+          "https://github.com/tamird/gvisor/actions/runs/47172534458",
+          "https://buildkite.com/gvisor/first-pass/builds/3805",
+          "https://github.com/tamird/gvisor/actions/runs/47190149869",
+          "https://github.com/tamird/gvisor/actions/runs/47190150126"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass completes, a reviewer responds, or the PR head changes.",
-        "curatedAt": "2026-12-03T19:06:03.181582+00:00",
+        "recheckCondition": "The two qualification runs finish or a public check changes.",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -12964,7 +12998,8 @@
           "url": "https://github.com/gvisor/gvisor/pull/17762",
           "forkSource": "ad9845338",
           "disposition": "Open upstream PR and fork have different empty-message semantics. Neither establishes the cause of #15730 teardown or clears its private-import hold."
-        }
+        },
+        "candidateHead": "dd0b161370e595f8a28bd045f7d0b8380e382207"
       },
       "evidence": [
         {
@@ -13344,7 +13379,7 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "First Pass completes, a reviewer responds, or the PR head changes."
+      "recheckCondition": "The two qualification runs finish or a public check changes."
     },
     {
       "id": "pr:15413",
@@ -100591,8 +100626,8 @@
       "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
-      "updatedAt": "2026-12-03T18:48:02.009Z",
-      "summary": "Published the approved overlay scratch fix. ARM64 bridge passed with ordinary scratch and with both delimiters in its path. Replied to Ayush and re-requested his review.",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "summary": "Ayush withdrew the /tmp suggestion after reproducing EBUSY on the root mount and confirmed 1616a727c7 resolves the scratch-path concern.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -100656,8 +100691,8 @@
         "owner": "root",
         "sourceHead": "1616a727c758fb29e57684bf054a0a613a9af0fa",
         "observedAt": "2026-12-03T18:48:02.009Z",
-        "disposition": "Published the approved overlay scratch fix. ARM64 bridge passed with ordinary scratch and with both delimiters in its path. Replied to Ayush and re-requested his review.",
-        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
+        "disposition": "Ayush withdrew the /tmp suggestion after reproducing EBUSY on the root mount and confirmed 1616a727c7 resolves the scratch-path concern.",
+        "nextAction": "Follow outstanding review and public CI.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080",
@@ -100673,10 +100708,11 @@
           "https://github.com/gvisor/gvisor/pull/17279#discussion_r4787938968",
           "https://github.com/tamird/gvisor/commit/1616a727c758fb29e57684bf054a0a613a9af0fa",
           "https://github.com/tamird/gvisor/actions/runs/47171408942/artifacts/15758164503",
-          "https://github.com/tamird/gvisor/actions/runs/47174241919"
+          "https://github.com/tamird/gvisor/actions/runs/47174241919",
+          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4790264366"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check completes or a reviewer responds on 1616a727c.",
+        "recheckCondition": "A new review, check result or PR head.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100700,7 +100736,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T18:48:02.009Z",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "technicalOwner": "graph_validation"
       },
       "dcoAmendment": {
@@ -100725,7 +100761,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A check completes or a reviewer responds on 1616a727c."
+      "recheckCondition": "A new review, check result or PR head."
     },
     {
       "id": "pr:17280",
@@ -114003,11 +114039,11 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
+      "summary": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed 894 targets in 2,042.3s with 19,296 remote actions. Among 7,050 positive-duration remote execution spans, 35 overlapped at peak and at least 16 overlapped for 892.1s. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
+        "disposition": "The terminal 894-target NoGo comparison does not establish an RBE speedup. With jobs=50 and a shared warm cache, local/RBE wall times were 137.5s/152.7s with 19,296 cache hits and zero execution on both routes. Forced execution of the 894 NoGo filter tests took 35.4s/89.6s; all passed. Cold RBE passed 894 targets in 2,042.3s with 19,296 remote actions. Among 7,050 positive-duration remote execution spans, 35 overlapped at peak and at least 16 overlapped for 892.1s. After the first local attempt failed toolchain admission, the pinned builder executed the native SDK and selected ARM64 GCC. The new eight-job cold-local run is pending. The issue edit remains withdrawn; no new proposal or upstream action is authorized. A separate supported systrap subgroup ran 13 actual test actions per arm with identical 47 pass/6 skip outcomes: local 69.52s, RBE 67.89s. One fixed-order pair was dominated by a 60-second case; the full syscall shard remains blocked by missing /dev/kvm on tested RBE workers. This is not full-shard qualification or a stable speedup.",
         "nextAction": "Root owns the completion wait for cold-local run 47186423234. Inspect actual target coverage, execution and wall time when it completes; account for the eight-job local configuration when interpreting the result.",
         "recheckCondition": "Cold-local run 47186423234 reaches a terminal result.",
         "evidence": [
@@ -114039,7 +114075,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-03T19:35:01.970376+00:00",
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -114420,7 +114456,15 @@
               "jobs": 8,
               "owner": "root",
               "scope": "Fresh container and output; remote cache traffic disabled; image pull excluded from elapsed time."
-            }
+            },
+            "rbeTargetsPassed": 894,
+            "rbeJobs": 50,
+            "rbeRemoteActions": 19296,
+            "positiveDurationExecuteSpans": 7050,
+            "peakOverlappingExecuteSpans": 35,
+            "secondsAt16OrMoreSimultaneousExecuteSpans": 892.1,
+            "labelListSHA256": "70fea3b437881264481bc9b2ab5784737eda4288c208eb966b55318e4ecfd2e5",
+            "profileEvidence": "https://github.com/tamird/gvisor/actions/runs/46175362119/artifacts/15276980382"
           },
           "limits": [
             "One full-job observation per final condition, retained RBE50 reused; local50 control was later, not contemporaneous. No confidence interval or statistical-significance claim.",
@@ -120437,8 +120481,8 @@
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-03T19:24:31.750145+00:00",
-      "summary": "Opened with shared descriptor defaults for both boot fixtures. DCO passed and GitHub reports the head mergeable.",
+      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji.",
       "evidence": [
         {
           "label": "AMD64 boot suite",
@@ -120451,16 +120495,22 @@
         {
           "label": "Commit introducing the rootfs tar descriptor",
           "url": "https://github.com/gvisor/gvisor/commit/a730d6cf72"
+        },
+        {
+          "label": "First Pass #3812",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3812"
         }
       ],
       "followup": {
         "owner": "fd_review",
         "sourceHead": "96752498764a0413d09d0c526560ba3a5c5860d0",
         "observedAt": "2026-12-03T19:24:31.750145+00:00",
-        "curatedAt": "2026-12-03T19:24:31.750145+00:00",
-        "nextAction": "Follow current-head CI and review feedback.",
-        "recheckCondition": "A check completes, a reviewer responds or the PR head changes."
-      }
+        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "nextAction": "Follow the outstanding maintainer reviews.",
+        "recheckCondition": "A reviewer responds or the PR head changes.",
+        "disposition": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji."
+      },
+      "recheckCondition": "A reviewer responds or the PR head changes."
     }
   ],
   "edges": [
