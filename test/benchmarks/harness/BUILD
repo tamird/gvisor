@@ -22,3 +22,19 @@ go_library(
         "@com_github_docker_docker//api/types/mount:go_default_library",
     ],
 )
+
+sh_binary(
+    name = "memory_comparison_host_docker",
+    srcs = ["host_docker.sh"],
+    data = [
+        "//:release",
+        "//images:benchmark_alpine_load",
+        "//images:benchmark_sysbench_load",
+        "//test/benchmarks/harness/reload_docker",
+        "//tools/benchmark/paired",
+        "@startup_baseline_release//:baseline-release.tar.bz2",
+    ],
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+    visibility = ["//:sandbox"],
+)

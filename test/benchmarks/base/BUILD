@@ -1,3 +1,5 @@
+load("@bazel_skylib//lib:shell.bzl", "shell")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//test/benchmarks:defs.bzl", "benchmark_test")
 load("//tools:defs.bzl", "go_library")
 
@@ -5,6 +7,59 @@ package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
 )
+
+[
+    sh_test(
+        name = name,
+        timeout = "eternal",
+        srcs = ["//tools/benchmark/paired:test.sh"],
+        args = [
+            "--memory",
+            "$(rootpath //test/benchmarks/harness:memory_comparison_host_docker)",
+            "$(rootpath //tools/benchmark/paired)",
+            "$(rootpath //tools/benchmark/paired:products.json)",
+            "-benchstat=$(rootpath @org_golang_x_perf//cmd/benchstat:benchstat)",
+            shell.quote("-cases=" + json.encode({
+                "//test/benchmarks/base:" + name: [
+                    "Sysbench/testname.CPU",
+                    "Sysbench/testname.CPU/threads.16",
+                ],
+            })),
+            "-visit-timeout=8m",
+            "-iterations=" + str(iterations),
+            "-metric-units=sec/op,cpu_events.events_per_second",
+            "-alpha=0.00008333333333333333",
+            "-confidence=0.95",
+        ] + extra + [
+            shell.quote("-" + arm + "=" + json.encode([
+                "$(rootpath :sysbench_test)",
+                "-test.run=^$$",
+                "-test.bench=^BenchmarkSysbench$$/^testname[.]CPU$$",
+                "-test.benchtime=" + str(iterations) + "x",
+                "-test.count=1",
+                "-test.v",
+                "--config_path=/etc/docker/daemon.json",
+                "--pgo-benchmarks=false",
+                "--runtime=benchmark-" + runtime,
+            ]))
+            for arm, runtime in [("a", "baseline"), ("b", "candidate")]
+        ],
+        data = [
+            ":sysbench_test",
+            "//test/benchmarks/harness:memory_comparison_host_docker",
+            "//tools/benchmark/paired",
+            "//tools/benchmark/paired:products.json",
+            "@org_golang_x_perf//cmd/benchstat",
+        ],
+        local = True,
+        tags = ["manual"],
+        target_compatible_with = ["@platforms//cpu:x86_64"],
+    )
+    for name, iterations, extra in [
+        ("cpu_paired_preflight_test", 1, ["-preflight"]),
+        ("cpu_paired_test", 1000, []),
+    ]
+]
 
 go_library(
     name = "base",

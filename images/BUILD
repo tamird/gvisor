@@ -95,4 +95,12 @@ image_outputs(
     name = "benchmark_alpine",
     image = ":alpine_base",
     image_name = "benchmarks/alpine",
+    visibility = ["//test/benchmarks/harness:__pkg__"],
+)
+
+image_outputs(
+    name = "benchmark_sysbench",
+    image = "@benchmark_sysbench_amd64",
+    image_name = "benchmarks/sysbench",
+    visibility = ["//test/benchmarks/harness:__pkg__"],
 )
