@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T16:02:26.295582+00:00",
+    "updatedAt": "2026-12-03T16:16:30.610514+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -101950,7 +101950,7 @@
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
       "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Tamir declined the 88-line mock test. Etienne’s request for regression coverage remains open. A compact deterministic test using existing syscall coverage has yet to be identified.",
+      "summary": "Tamir declined the 88-line fixture and replied to Etienne explaining its cost. The public four-line fix remains at b7edb78d4.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -101998,15 +101998,27 @@
           "at": "2026-12-03T15:59:35.413723+00:00",
           "outcome": "declined",
           "note": "Tamir declined the 88-line mock test. The amendment stayed on the fork."
+        },
+        {
+          "kind": "reply",
+          "status": "settled",
+          "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
+          "url": "https://github.com/google/gvisor/pull/17295",
+          "title": "Reply to Etienne about poll regression coverage?",
+          "summary": "Explain why the attempted test needs a fake file and a full task setup.",
+          "body": "Both versions return the registration error to `poll`. The regression test I tried needed a fake file and a full task setup just to count an internal unregister call. I’d prefer to keep the four-line fix without that fixture. Would that work for you?\n\nPosted by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-03T16:16:30.610514+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17295#issuecomment-7384529514"
         }
       ],
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "root",
-        "nextAction": "Post the proposed reply to Etienne if Tamir approves.",
+        "nextAction": "Await Etienne’s response about regression coverage.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T15:59:35.413723+00:00",
-        "recheckCondition": "Tamir answers the reply question or Etienne updates his request.",
+        "observedAt": "2026-12-03T16:16:30.610514+00:00",
+        "recheckCondition": "Etienne replies or the PR changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -102014,7 +102026,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1570",
           "https://buildkite.com/gvisor/first-pass/builds/1570#01a1eae0-936d-457c-b4d1-6b47eaab70e1",
           "https://github.com/tamird/gvisor/commit/01693ae06356d6f6f5caa2992f27fa6473b6c106",
-          "https://github.com/tamird/gvisor/actions/runs/42533442136"
+          "https://github.com/tamird/gvisor/actions/runs/42533442136",
+          "https://github.com/gvisor/gvisor/pull/17295#issuecomment-7384529514"
         ],
         "attentionDispositions": [
           {
@@ -102039,8 +102052,8 @@
             }
           }
         ],
-        "disposition": "Tamir declined the 88-line mock test. Etienne’s request for regression coverage remains open. A compact deterministic test using existing syscall coverage has yet to be identified.",
-        "curatedAt": "2026-12-03T15:59:59.706835+00:00",
+        "disposition": "Tamir declined the 88-line fixture and replied to Etienne explaining its cost. The public four-line fix remains at b7edb78d4.",
+        "curatedAt": "2026-12-03T16:16:30.610514+00:00",
         "candidateHead": "01693ae06356d6f6f5caa2992f27fa6473b6c106"
       },
       "dcoAmendment": {
@@ -102064,15 +102077,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      },
-      "contributorReview": {
-        "kind": "reply",
-        "status": "pending",
-        "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
-        "url": "https://github.com/google/gvisor/pull/17295",
-        "title": "Reply to Etienne about poll regression coverage?",
-        "summary": "Explain why the attempted test needs a fake file and a full task setup.",
-        "body": "Both versions return the registration error to `poll`. The regression test I tried needed a fake file and a full task setup just to count an internal unregister call. I’d prefer to keep the four-line fix without that fixture. Would that work for you?\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
@@ -119020,24 +119024,25 @@
       "title": "Budget smoke jobs for cold builds",
       "url": "https://github.com/google/gvisor/pull/18043",
       "ref": "review/first-pass-smoke-budgets-20261127",
-      "head": "d239129380b0544f13f13cb11b8b46f54cc671f6",
+      "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
       "status": "open",
-      "summary": "Public d23912938 fails //:buildkite_pipelines_test on duplicate YAML timeout keys at lines 31 and 38. Fork revision 05d3d5368 passed that target on RBE. Expanding all eight job configurations showed changes only to their 25- and 40-minute timeouts.",
+      "summary": "Published the approved timeout schema fix 05d3d5368 and posted the amendment notice. The previously failing pipeline test passed in fork qualification.",
       "updatedAt": "2026-11-28T12:30:29.204554+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Public d23912938 fails //:buildkite_pipelines_test on duplicate YAML timeout keys at lines 31 and 38. Fork revision 05d3d5368 passed that target on RBE. Expanding all eight job configurations showed changes only to their 25- and 40-minute timeouts.",
-        "nextAction": "Publish the amendment if Tamir approves.",
-        "recheckCondition": "Tamir decides on the amendment or the public head changes.",
-        "curatedAt": "2026-12-03T16:02:26.295582+00:00",
-        "sourceHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
-        "approvedSource": "0f6dd3a38ff3a2a8f29b79e1b950057953a690bc",
+        "disposition": "Published the approved timeout schema fix 05d3d5368 and posted the amendment notice. The previously failing pipeline test passed in fork qualification.",
+        "nextAction": "Check fresh upstream CI on 05d3d5368 and respond to feedback.",
+        "recheckCondition": "Upstream CI finishes or a maintainer responds.",
+        "curatedAt": "2026-12-03T16:16:30.610514+00:00",
+        "sourceHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
+        "approvedSource": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
-        "observedAt": "2026-12-03T15:59:35.413723+00:00",
+        "observedAt": "2026-12-03T16:16:30.610514+00:00",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/3119",
           "https://buildkite.com/gvisor/pipeline/builds/56075",
-          "https://github.com/tamird/gvisor/actions/runs/47144412799"
+          "https://github.com/tamird/gvisor/actions/runs/47144412799",
+          "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7384538818"
         ]
       },
       "settledReviews": [
@@ -119054,6 +119059,20 @@
           "postedURL": "https://github.com/google/gvisor/pull/18043",
           "note": "User approved local 0f6dd3a38; signed/DCO d23912938 preserves its exact tree and parent.",
           "approvalOutcome": "approved"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
+          "baseHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
+          "url": "https://github.com/tamird/gvisor/commit/05d3d53682df956516e5052b25d63fbb8c836e68",
+          "title": "Amend #18043 to remove duplicate timeout keys?",
+          "summary": "The corrected YAML passed //:buildkite_pipelines_test on RBE.",
+          "body": "The published head fails pipeline validation on duplicate timeout keys. Expanding all eight corrected job configurations showed only the intended 25- and 40-minute timeout changes. Two independent reviewers cleared this revision.",
+          "reviewCommand": "git range-diff d239129380^! 05d3d53682^!",
+          "outcome": "approved-and-delivered",
+          "at": "2026-12-03T16:16:30.610514+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7384538818"
         }
       ],
       "evidence": [
@@ -119069,18 +119088,7 @@
           "label": "First Pass 3077 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3077"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
-        "baseHead": "d239129380b0544f13f13cb11b8b46f54cc671f6",
-        "url": "https://github.com/tamird/gvisor/commit/05d3d53682df956516e5052b25d63fbb8c836e68",
-        "title": "Amend #18043 to remove duplicate timeout keys?",
-        "summary": "The corrected YAML passed //:buildkite_pipelines_test on RBE.",
-        "body": "The published head fails pipeline validation on duplicate timeout keys. Expanding all eight corrected job configurations showed only the intended 25- and 40-minute timeout changes. Two independent reviewers cleared this revision.",
-        "reviewCommand": "git range-diff d239129380^! 05d3d53682^!"
-      }
+      ]
     },
     {
       "id": "branch:first-pass-syscall-timeout",
