@@ -146705,28 +146705,36 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "updatedAt": "2026-12-03T21:56:47.946591+00:00",
       "group": "analysis",
-      "summary": "The 36-commit x/tools series resolves the 84 findings shared by the initial amd64 and arm64 corpora. Thirty fixes are in the earlier enabling commits. The final layout commit reorders 49 eligible structs and preserves three allocator cache-line partitions and Landlock specialization in two configurations. Sanity tests are unchanged.",
+      "summary": "The 36-commit analyzer series passes all 896 NoGo targets and the fsutil unit test on amd64 and arm64. It addresses the 84 findings shared by the initial corpora.",
       "findings": [
         {
-          "text": "All 36 analyzer commits now apply on #17884 at 70cfb6609. The AMD64 corpus reported 84 distinct findings across 896 targets. Revision 6d5748788 addresses all 30 non-layout findings in their enabling commits. The 54 layout findings remain under investigation.",
+          "text": "The first full qualification passed 895 of 896 targets per architecture. In pkg/sentry/fsutil/mmap_file_test.go:318, range uint64(numChunks) now preserves the original loop index type. Both full corpora and the owning unit tests pass at 1c9b5bc38.",
           "evidence": [
             {
-              "label": "Current 36-commit analyzer series",
-              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a"
+              "label": "36-commit analyzer series",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
             },
             {
-              "label": "Current fork source 6d5748788",
-              "url": "https://github.com/tamird/gvisor/commit/6d5748788262b88d5044be7bb272f7856a69822a"
+              "label": "Current analyzer source",
+              "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
             },
             {
-              "label": "AMD64 corpus with 84 distinct findings",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47179355702"
+              "label": "AMD64 full NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
             },
             {
-              "label": "ARM64 corpus and field ordering",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47191007444"
+              "label": "ARM64 full NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+            },
+            {
+              "label": "AMD64 fsutil unit test",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211137101"
+            },
+            {
+              "label": "ARM64 fsutil unit test",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211136800"
             }
           ]
         },
@@ -147104,15 +147112,31 @@
           ]
         }
       ],
-      "nextStep": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
+      "nextStep": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
       "evidence": [
         {
-          "label": "Current 36-commit analyzer series",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...6d5748788262b88d5044be7bb272f7856a69822a"
+          "label": "36-commit analyzer series",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
         },
         {
-          "label": "Current fork source 6d5748788",
-          "url": "https://github.com/tamird/gvisor/commit/6d5748788262b88d5044be7bb272f7856a69822a"
+          "label": "Current analyzer source",
+          "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+        },
+        {
+          "label": "AMD64 full NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
+        },
+        {
+          "label": "ARM64 full NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+        },
+        {
+          "label": "AMD64 fsutil unit test",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211137101"
+        },
+        {
+          "label": "ARM64 fsutil unit test",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47211136800"
         },
         {
           "label": "AMD64 corpus with 84 distinct findings",
@@ -147615,13 +147639,13 @@
           }
         ]
       },
-      "recheckCondition": "Either final architecture corpus finishes or an independent gate changes.",
+      "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
-        "recheckCondition": "Either final architecture corpus finishes or an independent gate changes."
+        "nextAction": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
+        "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes."
       },
-      "head": "daffa78f27e99c07c7f77d955ce85dc476110e39",
+      "head": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -147851,14 +147875,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "The 36-commit x/tools series resolves the 84 findings shared by the initial amd64 and arm64 corpora. Thirty fixes are in the earlier enabling commits. The final layout commit reorders 49 eligible structs and preserves three allocator cache-line partitions and Landlock specialization in two configurations. Sanity tests are unchanged.",
-        "nextAction": "graph_validation follows both final NoGo corpora on daffa78f2. Controlled performance, FUSE mmap and publication remain separate gates.",
-        "recheckCondition": "Either final architecture corpus finishes or an independent gate changes.",
-        "sourceHead": "daffa78f27e99c07c7f77d955ce85dc476110e39",
+        "disposition": "The 36-commit analyzer series passes all 896 NoGo targets and the fsutil unit test on amd64 and arm64. It addresses the 84 findings shared by the initial corpora.",
+        "nextAction": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
+        "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes.",
+        "sourceHead": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "curatedAt": "2026-12-03T21:56:47.946591+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -148541,11 +148565,11 @@
           }
         },
         "currentSeries": {
-          "head": "daffa78f27e99c07c7f77d955ce85dc476110e39",
+          "head": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
           "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39",
-          "corpus": "Both initial reports had 84 distinct findings; full revised-source results pending.",
+          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
+          "corpus": "896/896 NoGo targets pass on amd64 and arm64. Both fsutil unit tests pass.",
           "publicationReady": false
         },
         "terminalSourceLandings": {
@@ -148573,35 +148597,47 @@
           ],
           "rows": [
             [
-              "70cfb6609 → daffa78f2; 36 commits",
-              "The first commit registers the analyzers; later commits enable checks alongside their source migrations."
+              "36 commits on #17884 at 70cfb6609",
+              "Registration first, followed by one enabling commit per source migration."
             ],
             [
-              "Original corpora",
-              "Both architectures reported the same 84 distinct findings."
+              "Initial corpus findings",
+              "Both architectures reported the same 84 findings. Forty-nine source layouts changed. Three allocator cache-line partitions and the generated Landlock map retain their documented ordering."
             ],
             [
-              "Revised series",
-              "30 non-layout findings addressed; 49 layouts reordered. The allocator and Landlock exceptions remain documented."
+              "Full NoGo on 1c9b5bc38",
+              "Each architecture reused 895 remote test results and executed fsutil NoGo. All 896 passed. Both fsutil unit runs also passed."
             ],
             [
-              "Qualification",
-              "Full amd64 and arm64 NoGo runs pending; controlled performance and FUSE mmap remain open."
+              "Remaining gates",
+              "Changed-input functional and source review, controlled performance, FUSE mmap and publication."
             ]
           ],
-          "note": "graph_validation owns both architecture results.",
+          "note": "The fsutil correction changes one test line from the preceding qualification.",
           "evidence": [
             {
-              "label": "Complete analyzer series on #17884",
-              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39"
+              "label": "36-commit analyzer series",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
             },
             {
-              "label": "AMD64 final NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47202049886"
+              "label": "Current analyzer source",
+              "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
             },
             {
-              "label": "ARM64 final NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47202049997"
+              "label": "AMD64 full NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
+            },
+            {
+              "label": "ARM64 full NoGo",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+            },
+            {
+              "label": "AMD64 fsutil unit test",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211137101"
+            },
+            {
+              "label": "ARM64 fsutil unit test",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47211136800"
             }
           ]
         },
@@ -163427,5 +163463,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T20:54:44.547592+00:00"
+  "updatedAt": "2026-12-03T21:56:47.946591+00:00"
 }
