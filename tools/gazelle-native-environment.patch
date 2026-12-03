@@ -1,0 +1,38 @@
+Clear repository subprocess environments with Bazel instead of a host env
+executable. Bazel 8 supports removing inherited variables through
+repository_ctx.execute. Preserve Gazelle's Windows behavior and TMP/TMPDIR
+inheritance.
+
+Remove when Gazelle clears environments without invoking env:
+https://github.com/bazel-contrib/bazel-gazelle/issues/2499
+
+--- a/internal/common.bzl
++++ b/internal/common.bzl
+@@ -15,21 +15,17 @@
+ def env_execute(ctx, arguments, environment = {}, **kwargs):
+     """Executes a command in for a repository rule.
+-    It prepends "env -i" to "arguments" before calling "ctx.execute".
+     Variables that aren't explicitly mentioned in "environment"
+     are removed from the environment. This should be preferred to "ctx.execute"
+     in most situations.
+     """
+     if ctx.os.name.startswith("windows"):
+         return ctx.execute(arguments, environment = environment, **kwargs)
+-    env_args = ["env", "-i"]
+-    environment = dict(environment)
+-    for var in ["TMP", "TMPDIR"]:
+-        if var in ctx.os.environ and not var in environment:
+-            environment[var] = ctx.os.environ[var]
+-    for k, v in environment.items():
+-        env_args.append("%s=%s" % (k, v))
+-    arguments = env_args + arguments
+-    return ctx.execute(arguments, **kwargs)
++    overrides = {
++        name: value if name in ("TMP", "TMPDIR") else None
++        for name, value in ctx.os.environ.items()
++    }
++    overrides.update(environment)
++    return ctx.execute(arguments, environment = overrides, **kwargs)
+
+ def executable_extension(ctx):
+     extension = ""
