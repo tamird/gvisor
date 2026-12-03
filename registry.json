@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T18:09:36.827613+00:00",
+    "updatedAt": "2026-12-03T18:13:02.530901+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -106258,13 +106258,13 @@
       "group": "ci-flakes",
       "status": "open",
       "updatedAt": "2026-11-17T19:01:06.487079+00:00",
-      "summary": "Node’s tick-processor retry now forwards --preprocess after a first miss. Tamir signed and submitted the tested one-line fix. The original CI logs did not record why the first match failed. One Linux check failed to resolve the Ubuntu APT mirror while installing clang. Its test step was skipped.",
+      "summary": "The PR is open and mergeable at a9d228c85. All four November 11 failures occurred during LLVM APT installation because the workers could not resolve the package hosts. Tests never started. Test Linux remains on attempt 1. GitHub lists no reviews or review requests.",
       "followup": {
         "owner": "root",
         "sourceHead": "a9d228c85448735f5b3ee91b3c1eda4b75ebb8e0",
-        "observedAt": "2026-11-17T19:01:06.487079+00:00",
-        "disposition": "CI #67411 at a9d228c85448735f5b3ee91b3c1eda4b75ebb8e0: All four failed original jobs abort LLVM APT installation with temporary DNS resolution failure for ports.ubuntu.com or azure.archive.ubuntu.com; tests did not execute.",
-        "nextAction": "Use an authorized CI rerun after DNS recovery; preserve the one-line tick-processor source and do not claim runtime tests passed.",
+        "observedAt": "2026-12-03T18:13:02.530901+00:00",
+        "disposition": "The PR is open and mergeable at a9d228c85. All four November 11 failures occurred during LLVM APT installation because the workers could not resolve the package hosts. Tests never started. Test Linux remains on attempt 1. GitHub lists no reviews or review requests.",
+        "nextAction": "Follow the next upstream-authorized run. Automatic approval review rejected `gh run rerun 43033382074 -R nodejs/node --failed` because running external project CI requires exact authorization. The authenticated account has read access only.",
         "evidence": [
           "https://github.com/nodejs/node/pull/67411",
           "https://github.com/nodejs/node/actions/runs/43033381807/job/130565849482",
@@ -106272,7 +106272,9 @@
           "https://github.com/nodejs/node/actions/runs/43033382074/job/130565850236",
           "https://github.com/nodejs/node/actions/runs/43033381974/job/130569217129"
         ],
-        "recheckCondition": "Same-head jobs complete dependency install and run tests."
+        "recheckCondition": "An upstream-authorized run starts or the PR head changes.",
+        "stage": "Awaiting upstream CI",
+        "curatedAt": "2026-12-03T18:13:02.530901+00:00"
       },
       "evidence": [
         {
