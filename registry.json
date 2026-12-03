@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T18:56:24.451081+00:00",
+    "updatedAt": "2026-12-03T19:06:03.181582+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -4871,7 +4871,7 @@
         "requestedAt": "2026-11-11T00:17:51+00:00",
         "title": "Run clang-tidy through Bazel compile actions",
         "body": "A source file can compile with different flags and headers in different\ntargets. Running clang-tidy once per source in a local execution root\nmisses those differences and keeps Bazel from scheduling lint remotely.\n\nRun the LLVM toolchain's clang-tidy for each configured compilation of\nrepository sources. Pass the compile action's arguments, declared\ninputs and clang-tidy's matching builtin headers. Share header\ndiscovery with the editor's compilation database and include transitive\ngenerated sources in that database. Keep generated and third-party\nsources outside the lint selection.\n\nDeclare a serialized Clang frontend diagnostics file for each action.\nClang writes it even on a clean run, so Bazel can invoke clang-tidy\ndirectly without a shell. Read clang-tidy findings in the Bazel action\nlog. With warnings treated as errors, clang-tidy's exit status replaces\nthe Python diagnostic parser and thread pool.",
-        "summary": "Open this clang-tidy change after the compiler migration and the standalone C correction in #17446 land? Both architecture selections passed. Across each full and focused invocation, the verified diagnostics cover all 380 AMD64 and 379 ARM64 C/C++ units. The aggregate reporter expected four cached stub actions to repeat.\n\ngit -C ~/code/gvisor range-diff 49c4a3a92^! 89a85fa8f^!"
+        "summary": "Open this clang-tidy change after the compiler migration lands? The C correction in #17446 has landed. Both architecture selections passed. Across each full and focused invocation, the verified diagnostics cover all 380 AMD64 and 379 ARM64 C/C++ units. The aggregate reporter expected four cached stub actions to repeat.\n\ngit -C ~/code/gvisor range-diff 49c4a3a92^! 89a85fa8f^!"
       }
     },
     {
@@ -12733,19 +12733,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "tcpip-netip-core",
-      "head": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
+      "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
       "title": "Use netip types throughout the network stack",
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T18:48:02.009Z",
-      "summary": "Tamir approved source 604ca4fb58. The current-parent TCP performance gate remains open.",
+      "updatedAt": "2026-12-03T19:06:03.181582+00:00",
+      "summary": "Published 604ca4fb5. GitHub requests review from riverafernando and zkoopmans. Same-source TCP download throughput varied by 36.1%, so there is no fresh before/after estimate.",
       "followup": {
-        "owner": "root",
-        "sourceHead": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-        "observedAt": "2026-12-03T18:25:23.706900+00:00",
-        "disposition": "Tamir approved source 604ca4fb58. The current-parent TCP performance gate remains open.",
-        "nextAction": "Establish stable same-source TCP download measurements before comparing the candidate.",
+        "owner": "fd_review",
+        "sourceHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+        "observedAt": "2026-12-03T19:04:34.335921+00:00",
+        "disposition": "Published 604ca4fb5. GitHub requests review from riverafernando and zkoopmans. Same-source TCP download throughput varied by 36.1%, so there is no fresh before/after estimate.",
+        "nextAction": "Follow First Pass #3805 and the requested source reviews. Investigate a failing check or address new reviewer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15730",
           "https://github.com/tamird/gvisor/commit/3aaa8098b",
@@ -12769,10 +12769,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47170612743/artifacts/15758327632",
           "https://github.com/tamird/gvisor/actions/runs/47172534458"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "Stable baseline or new evidence about the measurement limitation.",
-        "curatedAt": "2026-12-03T18:48:02.009Z",
-        "priorImportNextAction": "Importing maintainer must read the original failed internal job and provide the first actionable error or correct the internal change. Root follows the exact source/import without guessing a source fix. DCO import coordination: Root coordinates #17626 at 0e17e2f614e9. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "First Pass completes, a reviewer responds, or the PR head changes.",
+        "curatedAt": "2026-12-03T19:06:03.181582+00:00",
         "closedExportReconciliation": {
           "export": 17626,
           "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
@@ -12810,42 +12809,13 @@
             "sha256": "b892396fb65988e455a29ec56ded488a351ad8a7d005f3285d340d9db7cd95f0"
           }
         },
-        "currentDCOPublication": {
-          "head": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-          "previous": "6eb3e7f3e5469c441b523c2da93feb5189cc827f",
-          "state": "DELIVERED: exact source ref and PR head verified; DCO SUCCESS; remaining current-head CI PENDING",
-          "sameTreeParentAuthor": true,
-          "scope": "Footer-only metadata under standing all-PR DCO authorization. Existing source-code, new-test and technical import dispositions remain separate; no new human review event, source-code change, prose, outreach or import completion claimed.",
-          "observedAt": "2026-11-19T06:07:57.963076+00:00",
-          "receipt": {
-            "file": "closed-export-dco-publication-20261119.json",
-            "sha256": "cb0cc3c51b5315e87f0cbb3f3aaca7b2a248965c63d6bac7942693e34147f7f8"
-          }
-        },
         "currentPublishedChecks": {
-          "head": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-          "state": "FAILURE",
-          "checkedAt": "2026-11-19T07:56:07.955460+00:00",
+          "head": "604ca4fb58c0a35af9242c64b308235bca89bf8c",
+          "checkedAt": "2026-12-03T19:04:34.335921+00:00",
+          "state": "PENDING",
           "DCO": "SUCCESS",
-          "reviewDecision": "REVIEW_REQUIRED",
-          "scope": "Actual current-head checks; historical approvals retain their original review identity/timestamp. No new human review or import completion inferred."
-        },
-        "activePublicCIBlock": {
-          "build": 1865,
-          "state": "FAILURE; underlying First Pass1865 terminal failed",
-          "source": "58fb6b08096d65974497d16c020b3f8a0cd955a8",
-          "diagnosis": "Both Nogo attempts report 76 distinct SA1019 locations across seven remaining deprecated tcpip.Address/constructor consumer files. Unit tests(cgroupv2) also timed out: TestTruncatedStreams/wire active at whole-Go-test60s deadline; state codec/tests are changed by the topic, so baseline or source cause is unestablished.",
-          "owner": "root",
-          "technicalOwner": "coverage_security_review",
-          "receipt": {
-            "file": "current-nine-ci-failure-diagnosis-0730.json",
-            "sha256": "905020182a69d39e3404e66611f1823220ffa72833436febb0296835a8ba9e97"
-          },
-          "callerCompletionPlan": {
-            "file": "netip15730-caller-completion-plan.json",
-            "sha256": "81bee9063a9af4963287e4dcbb0e7ccf67a69c9f585b1072ef357da671cbd28c",
-            "state": "Read-only seven-file plan complete; preserve checked slice/family/mapped/zone behavior. No source changes or qualification yet."
-          }
+          "firstPass": "PENDING",
+          "reviewDecision": "REVIEW_REQUIRED"
         },
         "callerCompletion": {
           "state": "Reviewed seven-file caller completion plus zone-policy regression; original PR head unchanged. Egress48 named cases and both-architecture Nogo PASS; remaining scoped owner results recorded separately.",
@@ -12985,7 +12955,7 @@
           },
           "limit": "Supported ARM correctness complete; full controlled performance and public Netip/import qualification remain open."
         },
-        "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
+        "base": "4bf63f17cb018dc4ffe001a8470c0b9cbe004206",
         "overlappingEOFPublication": {
           "pr": 17762,
           "issue": 17761,
@@ -12994,8 +12964,7 @@
           "url": "https://github.com/gvisor/gvisor/pull/17762",
           "forkSource": "ad9845338",
           "disposition": "Open upstream PR and fork have different empty-message semantics. Neither establishes the cause of #15730 teardown or clears its private-import hold."
-        },
-        "candidateHead": "604ca4fb58c0a35af9242c64b308235bca89bf8c"
+        }
       },
       "evidence": [
         {
@@ -13261,6 +13230,10 @@
         {
           "label": "Address microbenchmarks on the published rebase and its parent, 12 paired samples",
           "url": "https://github.com/tamird/gvisor/actions/runs/43305013086/artifacts/13983222922"
+        },
+        {
+          "label": "Published rebase and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7388949887"
         }
       ],
       "number": 15730,
@@ -13339,7 +13312,9 @@
           "body": "The rebase preserves PrefixFrom for callers added on master and removes redundant address conversions in the egress filter. AMD64 and ARM64 exercised the changed code. The ARM64 netgofer test timed out once and passed with a diagnostic deadline on both the candidate and its parent.\n\nAcross 12 same-source iperf pairs, upload ranged from 1.151 to 1.260 GB/s and download from 0.713 to 2.276 GB/s. The median absolute within-pair differences were 1.7% and 36.1%, respectively. A candidate comparison needs a more stable download baseline.",
           "requestedAt": "2026-12-03T18:25:23.706900+00:00",
           "at": "2026-12-03T18:48:02.009Z",
-          "outcome": "approved"
+          "outcome": "approved",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7388949887",
+          "note": "Tamir requested publication. The approved revision is now the public PR head."
         }
       ],
       "reapproval": {
@@ -13369,7 +13344,7 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "Recheck on source feedback or a demonstrated improvement to the same-source measurement."
+      "recheckCondition": "First Pass completes, a reviewer responds, or the PR head changes."
     },
     {
       "id": "pr:15413",
@@ -26852,7 +26827,7 @@
       "group": "release",
       "status": "LicenseRef integration publication review requested",
       "updatedAt": "2026-11-23T23:03:59.853434+00:00",
-      "summary": "LicenseRef integration 9c retains 76 owning cases per architecture, default source lint 45278912706 and catalog Verify of 225 dependencies passing; two final reviews are clear. Default lint excludes mandatory clang-tidy. Separate full AMD strict C++ run 45289804407 passed 374 sources, while ARM 45289807217 failed on the pre-existing signalfd.cc missing direct sys/types.h include for ssize_t. Native npm 9c/CI32b ARM strict is not green. Independent header fix ac0439 is qualified and awaiting its own publication review; it is not bundled into npm. Declaration-only Node preflight enumerated 552 entries (317 documentation/235 ESLint), with expected missing-catalog exit1; no live Fetch, classification or policy acceptance is established.",
+      "summary": "The signalfd header fix landed at 01ba9b382 in #17920. The npm LicenseRef candidate's previous owning tests passed on both architectures. Its ARM64 C++ lint result predates the fix.",
       "evidence": [
         {
           "label": "Owning checks and lint PASS",
@@ -26860,11 +26835,11 @@
         }
       ],
       "followup": {
-        "owner": "root",
-        "disposition": "LicenseRef integration 9c retains 76 owning cases per architecture, default source lint 45278912706 and catalog Verify of 225 dependencies passing; two final reviews are clear. Default lint excludes mandatory clang-tidy. Separate full AMD strict C++ run 45289804407 passed 374 sources, while ARM 45289807217 failed on the pre-existing signalfd.cc missing direct sys/types.h include for ssize_t. Native npm 9c/CI32b ARM strict is not green. Independent header fix ac0439 is qualified and awaiting its own publication review; it is not bundled into npm. Declaration-only Node preflight enumerated 552 entries (317 documentation/235 ESLint), with expected missing-catalog exit1; no live Fetch, classification or policy acceptance is established.",
-        "sourceHead": "9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
+        "owner": "fd_review",
+        "disposition": "The signalfd header fix landed at 01ba9b382 in #17920. The npm LicenseRef candidate's previous owning tests passed on both architectures. Its ARM64 C++ lint result predates the fix.",
+        "sourceHead": "cd2a571a0cf37555bb4aae309d0369e5b598d63f",
         "observedAt": "2026-11-24T00:28:40.976210+00:00",
-        "nextAction": "Root awaits the unanswered npm LicenseRef opening decision and separate header decision. Durable fork ref fix/license-npm-artifacts is now verified at9c after normal SSH timeout and authorized HTTPS exact-lease update. No upstream PR was opened or source approval inferred. Preserve original ARM strict failure until an independent remedy is adopted and qualified; no blind retry, duplicate tests or new permission question.",
+        "nextAction": "Check the owning license test (47181137837) and official ARM64 C++ lint (47181143427) on cd2a571a0c, then assess the npm test scope.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8facdc0012a7714662f8c40a9cc5db1030ee2864",
           "https://github.com/gvisor/gvisor/commit/0cf6f98cb89bf2d9fbc6886bc11085a895b4eb23",
@@ -26878,7 +26853,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45281690189",
           "https://github.com/tamird/gvisor/actions/runs/45289804407",
           "https://github.com/tamird/gvisor/actions/runs/45289807217",
-          "https://github.com/tamird/gvisor/tree/fix/license-npm-artifacts"
+          "https://github.com/tamird/gvisor/tree/fix/license-npm-artifacts",
+          "https://github.com/tamird/gvisor/actions/runs/47181137837",
+          "https://github.com/tamird/gvisor/actions/runs/47181143427"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -26892,7 +26869,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_delivery_batch",
-        "recheckCondition": "Actual source-publication answer, adoption/integration of the independent header remedy, or changed source/check evidence."
+        "recheckCondition": "Revised source and owning validation on the fixed master."
       },
       "refinement": {
         "before": {
@@ -26909,7 +26886,7 @@
         "baseHead": "1325ee6d79bd838f43a08c437ef220fdc81de811",
         "url": "https://github.com/tamird/gvisor/commit/9c63274cbc2a17dfabac062d229c3ac45ed8a4e9",
         "title": "Audit npm archives from declared Node sources",
-        "summary": "Awaiting review of the LicenseRef integration. Owning tests, default source lint and catalog Verify pass; full AMD strict C++ passes, but original ARM strict fails on a separately qualified baseline header defect. Two reviews are clear. Declaration-only enumeration is not live Fetch or policy acceptance.",
+        "summary": "The signalfd header prerequisite landed in #17920. An owner is qualifying the npm source on the fixed base.",
         "body": "The dependency audit covered Bazel and Go inputs, while declared Node runtime sources also install packages from upstream documentation and ESLint locks. Enumerate those canonical locks from the pinned Node source archive, verify each npm archive against its SHA512 integrity pin, and record its SHA256 and package notices. Identify bundled packages within their containing archive.\n\nRetain reviewed LicenseRef artifact terms only while the source and locked integrity match, and reject combining LicenseRef with an explicit license_source. Explicit notice sources remain a separate fetch path. Images without a source checksum declaration keep their existing audit inputs.\n\nPosted by Codex on behalf of @tamird.\n"
       }
     },
@@ -60347,7 +60324,7 @@
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
         "observedAt": "2026-11-08T22:36:47+00:00",
         "disposition": "Corrected renderer dcba62994 is qualified and both review owners confirmed it. Its tree matches 5f04427522; only message wrapping changed. Declared-date/cache/reproduction and final 46027875407 inspection/render contracts passed. The opening question is pending, conditional on the separate HTML fix 1be6 landing. #18012 fallback roots remain independent; later packaging integration is separate.",
-        "nextAction": "Root awaits the actual conditional renderer-opening decision and the separate HTML1be6 decision/landing. Preserve independent #18012 approval; when either source lands, reconcile only website/BUILD normal :files packaging to omit the old Google certificate and verify the combined archive. No deployment or broader source authority is inferred.",
+        "nextAction": "Await the renderer opening decision and #18044 landing. When the renderer and #18012 fallback-root change meet, verify the combined :files archive omits the old Google certificate.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -60688,7 +60665,7 @@
         "baseHead": "1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
         "url": "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
         "title": "Declare the website renderer toolchain",
-        "summary": "Actual opening question submitted and unanswered, conditional on HTML 1be6 landing. The precursor decision and #18012 fallback amendment remain separate.",
+        "summary": "Open the renderer PR once the approved HTML fix in #18044 lands?",
         "body": "Replace the website renderer’s locally built Jekyll image with declared Ruby and Node tools from maintained Bazel integrations. Keep the current content producers and the existing serving-image archive and Make build, preview, push, and deploy callers.\n\nUse the HTMLProofer 3.19.3/Nokogiri 1.19.7 checker without Nokogumbo. The Ruby 3.4 runtime also needs the compatible Jekyll and Liquid patch releases and explicit bundled-library dependencies; the other plugin versions remain pinned. The Go server already serves SVG files, so remove the unused WEBrick hook.\n\nSidebar links retain category, subcategory, selection, expansion, and weight ordering. Equal-weight links can reorder: Contributing precedes Releases, CNI precedes the GKE and gVisor Docker tutorials, and Linux/amd64 precedes Linux/arm64. Content, links, anchors, CSS, and static assets remain the same.\n\nMake supplies the publication timestamp; direct Bazel rendering uses `--repo_env=WEBSITE_PUBLICATION_TIME=<ISO8601 timestamp>`. Fetches and queries need no timestamp. Normalize archive metadata and gzip headers for reproducible output.\n\nThe [fork cache qualification](https://github.com/tamird/gvisor/actions/runs/46026356866) shows a same-time rebuild executing no spawns and a changed timestamp rerunning only `:site` and `:files`.\n\nPosted by Codex on behalf of @tamird.\n",
         "reviewCommand": "git diff 1be6fd5097fe1b433d5b5db0df2891fb291d6d26 dcba6299493f61c86d04b413abdda955d425e44f",
         "sourceSha256": "9c8ecab3d168056bbd3c4625b041a7317b8939a70bc4c66e204c558a62599123"
@@ -114389,7 +114366,10 @@
             "rbeWallSeconds": 2042.28496235,
             "result": "PASS with genuine compile misses; peak 35 recorded process spans, not a unique-worker count.",
             "localRun": 46175344500,
-            "localResult": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B"
+            "localResult": "ARM64 exec SDK Go binary Exec format error and /usr/bin/aarch64-linux-gnu-gcc absent on AMD64 GitHub host; 0/894 tests execute, no valid successful cold A/B",
+            "localDiagnosis": "The local command kept --config=buildbuddy's AMD64/ARM64 execution platforms and rbe_native_c; clearing --remote_executor and selecting local spawns left an ARM64 Go tool selected on AMD64 and the required cross compiler absent.",
+            "evidence": "https://github.com/tamird/gvisor/actions/runs/46175344500/artifacts/15276706734",
+            "preflight": "Before a cold run of all 894 targets, verify cache-only execution platforms, SDK architecture and cross compiler in the action graph. The canonical default_x86_64:5d12c16f9c4ad806 image (sha256:2e57d91fbce58ed6f9653aa4f976b78ea388305da7cdfb41d1eea1a594e81606) declares crossbuild-essential-arm64 and Bazel 9.3.1."
           },
           "limits": [
             "One full-job observation per final condition, retained RBE50 reused; local50 control was later, not contemporaneous. No confidence interval or statistical-significance claim.",
