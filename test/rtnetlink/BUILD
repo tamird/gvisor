@@ -19,6 +19,12 @@ syscall_test(
     container = True,
     overlay = True,
     save = False,
+    exec_properties = {
+        "test.Arch": "arm64",
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/rtnetlink/linux:bridge_test",
     use_tmpfs = True,
 )
