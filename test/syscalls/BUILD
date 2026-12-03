@@ -961,6 +961,12 @@ syscall_test(
     size = "large",
     add_hostinet = True,
     shard_count = most_shards,
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:socket_ip_tcp_generic_loopback_test",
 )
 
@@ -999,6 +1005,12 @@ syscall_test(
     size = "large",
     add_hostinet = True,
     shard_count = most_shards,
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:socket_ip_udp_loopback_test",
 )
 
@@ -1286,6 +1298,12 @@ syscall_test(
     # Takes too long to run with S/R.
     save = False,
     shard_count = more_shards,
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:tcp_socket_test",
 )
 

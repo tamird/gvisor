@@ -466,6 +466,12 @@ validate_all_tests()
 
 [packetimpact_go_test(
     name = t.name,
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    } if t.name == "tcp_linger" else {},
     timeout = t.timeout if hasattr(t, "timeout") else "moderate",
     expect_netstack_failure = hasattr(t, "expect_netstack_failure"),
     num_duts = t.num_duts if hasattr(t, "num_duts") else 1,
