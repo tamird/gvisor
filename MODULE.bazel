@@ -1116,3 +1116,11 @@ go_deps.gazelle_override(
     ],
     path = "k8s.io/apimachinery",
 )
+
+img_pull(
+    name = "benchmark_rubydev_amd64",
+    digest = "sha256:908f36fb814f54d2a710d10f7f1c80eb8642b1f64468b8291223951c0cc15909",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/benchmarks/rubydev_x86_64",
+)
