@@ -42,7 +42,10 @@ facts and unresolved causes in every relationship.
   for the underlying upstream changes and messages.
 - Add a `contributorReview` to the target PR, branch, or issue when asking
   for a decision, including outgoing reviews on someone else's PR. Record the
-  exact proposed text or commit. Use `kind: issue` on the source work item with
+  exact proposed text or commit. Publish the question and verify it appears in
+  [Needs your attention](?view=table&reason=queue-user) before sending a chat
+  notification. The tracker is where the contributor finds pending decisions.
+  Use `kind: issue` on the source work item with
   the destination repository's `/issues/new` URL and the form's `title` and
   `body`; `kind: reply` refers to an existing thread. Use `additionalReviews`
   for other independent pending questions on that same item. An existing
