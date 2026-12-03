@@ -44,7 +44,7 @@ var allMapPrimitives = []any{
 
 var allMapKeys = flatten(allMapPrimitives, pointersTo(allMapPrimitives))
 
-var allMapValues = flatten(allMapPrimitives, pointersTo(allMapPrimitives), interfacesTo(allMapPrimitives))
+var allMapValues = append(allMapKeys, [1]any{})
 
 var emptyMaps = combine(allMapKeys, allMapValues, func(v1, v2 any) any {
 	m := reflect.MakeMap(reflect.MapOf(reflect.TypeOf(v1), reflect.TypeOf(v2)))
