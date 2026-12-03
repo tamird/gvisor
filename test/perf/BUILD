@@ -28,6 +28,11 @@ syscall_test(
 
 syscall_test(
     perf = True,
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/perf/linux:poll_benchmark",
 )
 
