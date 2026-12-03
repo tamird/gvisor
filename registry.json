@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T22:50:12.396659+00:00",
+    "updatedAt": "2026-12-03T22:50:41.877877+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -146989,7 +146989,7 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T22:23:55.756006+00:00",
+      "updatedAt": "2026-12-03T22:50:41.877877+00:00",
       "group": "analysis",
       "summary": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
       "findings": [
@@ -147392,7 +147392,7 @@
           ]
         }
       ],
-      "nextStep": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
+      "nextStep": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
@@ -147925,6 +147925,38 @@
         {
           "label": "Complete analyzer series on #17884",
           "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39"
+        },
+        {
+          "label": "AMD64 bwrap argv cases",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47218471580"
+        },
+        {
+          "label": "ARM64 bwrap argv cases",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47219097722"
+        },
+        {
+          "label": "AMD64 root cgroup posture",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47219097772"
+        },
+        {
+          "label": "ARM64 root cgroup posture",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47219097697"
+        },
+        {
+          "label": "AMD64 container cases, including KVM",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47219098581"
+        },
+        {
+          "label": "ARM64 container cases and KVM admission",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47219097311"
+        },
+        {
+          "label": "AMD64 mapped-UID public release",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47220513129"
+        },
+        {
+          "label": "ARM64 mapped-UID public release",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47220890629"
         }
       ],
       "reviewWatch": {
@@ -147947,11 +147979,11 @@
           }
         ]
       },
-      "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
+      "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
-        "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes."
+        "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
+        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes."
       },
       "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
       "settledReviews": [
@@ -148184,13 +148216,13 @@
         ],
         "owner": "root",
         "disposition": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
-        "nextAction": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
-        "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
+        "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
+        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
         "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-03T22:23:55.756006+00:00",
+        "curatedAt": "2026-12-03T22:50:41.877877+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -148922,8 +148954,12 @@
               "5/6 passed on each ISA. The three failing route cases reproduce on #17884 with identical FDBasedLinks and default gateway assertions."
             ],
             [
+              "Manual admission",
+              "Both bwrap argv variants and TestSandboxPostureDo passed on each architecture. All six selected container test families passed on amd64, including KVM. The mapped-UID BindAtCleanup case passed on both architectures using a publicly traversable release copy."
+            ],
+            [
               "Remaining coverage",
-              "Manual bwrap and host-root tests, KVM container integration, controlled performance, FUSE mmap and final review."
+              "The hosted arm64 runner has no /dev/kvm. TestIDMappedMountFlags/kvm and /kvm-overlay require an arm64 KVM worker. Controlled performance, FUSE mmap and final review remain separate."
             ]
           ],
           "note": "The current source differs from an automatic transplant in 65 previously reviewed paths plus the calibrated-clock comment.",
@@ -148979,6 +149015,38 @@
             {
               "label": "ARM64 #17884 route control",
               "url": "https://github.com/tamird/gvisor/actions/runs/47214145327"
+            },
+            {
+              "label": "AMD64 bwrap argv cases",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47218471580"
+            },
+            {
+              "label": "ARM64 bwrap argv cases",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47219097722"
+            },
+            {
+              "label": "AMD64 root cgroup posture",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47219097772"
+            },
+            {
+              "label": "ARM64 root cgroup posture",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47219097697"
+            },
+            {
+              "label": "AMD64 container cases, including KVM",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47219098581"
+            },
+            {
+              "label": "ARM64 container cases and KVM admission",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47219097311"
+            },
+            {
+              "label": "AMD64 mapped-UID public release",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47220513129"
+            },
+            {
+              "label": "ARM64 mapped-UID public release",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47220890629"
             }
           ]
         },
@@ -163804,5 +163872,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T22:50:12.396659+00:00"
+  "updatedAt": "2026-12-03T22:50:41.877877+00:00"
 }
