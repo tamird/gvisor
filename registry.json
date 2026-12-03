@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T16:18:19.632624+00:00",
+    "updatedAt": "2026-12-03T16:22:52.632651+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -110762,7 +110762,7 @@
       "group": "rbe",
       "status": "open",
       "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Published the approved FIPS revision 346925e82. Fork qualification passed for latest, v1.0.0 and the standard library suite.",
+      "summary": "Upstream Buildkite 9402 passed on 346925e82. GitHub reports the PR mergeable, with no human reviews or outstanding review requests.",
       "evidence": [
         {
           "label": "Published issue: Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
@@ -110825,16 +110825,16 @@
         "providerHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
         "mergeable": "MERGEABLE",
         "sourceHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
-        "observedAt": "2026-12-03T15:16:13.392079+00:00",
-        "disposition": "Published the approved FIPS revision 346925e82. Fork qualification passed for latest, v1.0.0 and the standard library suite.",
-        "nextAction": "Follow upstream CI and respond to review feedback.",
-        "recheckCondition": "A check finishes or a reviewer responds on 346925e82.",
+        "observedAt": "2026-12-03T16:22:52.632651+00:00",
+        "disposition": "Upstream Buildkite 9402 passed on 346925e82. GitHub reports the PR mergeable, with no human reviews or outstanding review requests.",
+        "nextAction": "Follow upstream review and respond to feedback.",
+        "recheckCondition": "The PR receives a review or its head changes.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/bazel-contrib/rules_go/blob/10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3/go/tools/builders/stdliblist_test.go"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-03T15:16:13.392079+00:00",
+        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
         "stage": "Published; upstream review"
       }
     },
@@ -115731,7 +115731,7 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "Published the patch-equivalent rebase 70cfb6609 and notified reviewers. GitHub reports the PR mergeable. First Pass 3780 and main pipeline 56358 ran on the new head.",
+      "summary": "First Pass 3780 and main pipeline 56358 passed on 70cfb6609, including all six previously failing cross-OS/Go jobs.",
       "evidence": [
         {
           "label": "Published source",
@@ -115745,10 +115745,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
-        "observedAt": "2026-12-03T15:36:17.775403+00:00",
-        "disposition": "Published the patch-equivalent rebase 70cfb6609 and notified reviewers. GitHub reports the PR mergeable. First Pass 3780 and main pipeline 56358 ran on the new head.",
-        "nextAction": "Check the outcomes of both pipelines and respond to review feedback.",
-        "recheckCondition": "A pipeline finishes or the reviewer responds.",
+        "observedAt": "2026-12-03T16:22:52.632651+00:00",
+        "disposition": "First Pass 3780 and main pipeline 56358 passed on 70cfb6609, including all six previously failing cross-OS/Go jobs.",
+        "nextAction": "Await maintainer review and address feedback.",
+        "recheckCondition": "A reviewer responds or the PR head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17884",
           "https://buildkite.com/gvisor/first-pass/builds/2458",
@@ -115760,7 +115760,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3780",
           "https://buildkite.com/gvisor/pipeline/builds/56358"
         ],
-        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
+        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -115831,7 +115831,7 @@
           "nextAction": "Root follows existing ci-flake-dind-bridge integration/evidence conditions and real PR lifecycle events. Do not retry blindly, transfer quota causes to56035 or edit checklinkname source from this failure.",
           "sourceHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4"
         },
-        "stage": "Amendment and reply delivered; CI/review follow-up.",
+        "stage": "Awaiting maintainer review",
         "actionableComment": {
           "kind": "review",
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -149888,8 +149888,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-27T13:46:22.675005+00:00",
-      "summary": "First Pass1910 has the existing checkpoint-inspector signature: actual shard3 systrap/wire_to_graph_to_wire hop0 dump exited128 with error printing state: unreachable after22.27 minutes; automatic retry passed. Existing #17208 covers this signature, with retained2/8 stock failures versus8/8 corrected dumps. Current PR is mergeable/review-required with two requested reviewers; its own First Pass1554 hit a one-day quota, distinct from this executed1910 failure.",
+      "updatedAt": "2026-12-03T16:22:52.632651+00:00",
+      "summary": "First Pass 3780 had one failed checkpoint dump and 3781 had two. All three failed on container shard 2, systrap/wire_to_graph_to_wire, hop 0 with exit 128 and “error printing state: unreachable”. Subsequent attempts passed. #17208 covers the same signature: two of eight stock dumps failed and all eight corrected dumps passed. Its two review requests are outstanding with no open threads.",
       "findings": [
         {
           "text": "The chained cross-engine checkpoint dump at hop 0 in build 54697 printed “error printing state: overflow”. Earlier incidents printed “unreachable”. This build did not include #17208. The original log artifact is 01a1d0e9-f9a2-4a6d-94e0-2b02ed74b004.",
@@ -150091,7 +150091,7 @@
           ]
         }
       ],
-      "nextStep": "Follow existing #17208 review/import and real CI/admission events. Preserve its independent qualification/cleanup limits; no fixed-series rerun or duplicate outreach.",
+      "nextStep": "Follow the two existing review requests on #17208 and its independent qualification and restoration hold.",
       "evidence": [
         {
           "label": "Repeated systrap hop-0 failure on #17475",
@@ -150136,10 +150136,18 @@
         {
           "label": "Executed First Pass1910 checkpoint dump failure",
           "url": "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8"
+        },
+        {
+          "label": "First Pass 3780 checkpoint dump attempts",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3780"
+        },
+        {
+          "label": "First Pass 3781 checkpoint dump attempts",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3781"
         }
       ],
       "technicalOwner": "CI flake triage",
-      "recheckCondition": "Substantive #17208 reviewer/source/import/CI event or natural signature recurrence.",
+      "recheckCondition": "Reviewer feedback, a new source revision or a materially different dump failure.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Follow existing #17208 review/import and real CI/admission events. Preserve its independent qualification/cleanup limits; no fixed-series rerun or duplicate outreach.",
@@ -150147,10 +150155,10 @@
       },
       "followup": {
         "owner": "root",
-        "disposition": "First Pass1910 has the existing checkpoint-inspector signature: actual shard3 systrap/wire_to_graph_to_wire hop0 dump exited128 with error printing state: unreachable after22.27 minutes; automatic retry passed. Existing #17208 covers this signature, with retained2/8 stock failures versus8/8 corrected dumps. Current PR is mergeable/review-required with two requested reviewers; its own First Pass1554 hit a one-day quota, distinct from this executed1910 failure.",
-        "nextAction": "Follow existing #17208 review/import and real CI/admission events. Preserve its independent qualification/cleanup limits; no fixed-series rerun or duplicate outreach.",
-        "recheckCondition": "Substantive #17208 reviewer/source/import/CI event or natural signature recurrence.",
-        "curatedAt": "2026-11-27T13:46:22.675005+00:00",
+        "disposition": "First Pass 3780 had one failed checkpoint dump and 3781 had two. All three failed on container shard 2, systrap/wire_to_graph_to_wire, hop 0 with exit 128 and “error printing state: unreachable”. Subsequent attempts passed. #17208 covers the same signature: two of eight stock dumps failed and all eight corrected dumps passed. Its two review requests are outstanding with no open threads.",
+        "nextAction": "Follow the two existing review requests on #17208 and its independent qualification and restoration hold.",
+        "recheckCondition": "Reviewer feedback, a new source revision or a materially different dump failure.",
+        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
         "firstPass1910": {
           "job": "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8",
           "attemptMinutes": 22.27,
@@ -150164,8 +150172,11 @@
           "scope": "No current-source rerun/whole-series qualification transfer; existing independent limits preserved."
         },
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8"
-        ]
+          "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8",
+          "https://buildkite.com/gvisor/first-pass/builds/3780",
+          "https://buildkite.com/gvisor/first-pass/builds/3781"
+        ],
+        "observedAt": "2026-12-03T16:22:52.632651+00:00"
       }
     },
     {
