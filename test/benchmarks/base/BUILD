@@ -21,20 +21,20 @@ package(
             "-benchstat=$(rootpath @org_golang_x_perf//cmd/benchstat:benchstat)",
             shell.quote("-cases=" + json.encode({
                 "//test/benchmarks/base:" + name: [
-                    "Sysbench/testname.CPU",
-                    "Sysbench/testname.CPU/threads.16",
+                    "Sysbench/testname." + group,
+                    "Sysbench/testname." + group + "/threads.16",
                 ],
             })),
             "-visit-timeout=8m",
             "-iterations=" + str(iterations),
-            "-metric-units=sec/op,cpu_events.events_per_second",
+            "-metric-units=sec/op," + metric,
             "-alpha=0.00008333333333333333",
             "-confidence=0.95",
         ] + extra + [
             shell.quote("-" + arm + "=" + json.encode([
                 "$(rootpath :sysbench_test)",
                 "-test.run=^$$",
-                "-test.bench=^BenchmarkSysbench$$/^testname[.]CPU$$",
+                "-test.bench=^BenchmarkSysbench$$/^testname[.]" + group + "$$",
                 "-test.benchtime=" + str(iterations) + "x",
                 "-test.count=1",
                 "-test.v",
@@ -58,13 +58,16 @@ package(
         tags = ["manual"],
         target_compatible_with = ["@platforms//cpu:x86_64"],
     )
-    for name, iterations, extra in [
+    for name, group, iterations, metric, extra in [
         (
             "cpu_paired_preflight_test",
+            "CPU",
             1,
+            "cpu_events.events_per_second",
             ["-preflight"],
         ),
-        ("cpu_paired_test", 1000, []),
+        ("cpu_paired_test", "CPU", 1000, "cpu_events.events_per_second", []),
+        ("memory_paired_test", "Memory", 4, "memory_operations.ops_per_second", []),
     ]
 ]
 
