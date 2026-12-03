@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T22:12:38.040362+00:00",
+    "updatedAt": "2026-12-03T22:23:55.756006+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -18115,11 +18115,15 @@
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
-      "updatedAt": "2026-11-26T17:20:00.247741+00:00",
-      "summary": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains.",
+      "updatedAt": "2026-12-03T22:23:55.756006+00:00",
+      "summary": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains. The 24-pair broad A/A control had +2.90% median drift (CI −5.67% to +8.34%). Candidate comparison remains blocked on quieter placement.",
       "number": 15647,
       "reviewDecision": null,
       "evidence": [
+        {
+          "label": "Broad identical-source A/A, 24 balanced pairs",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47213032237/artifacts/15779760554"
+        },
         {
           "label": "All four clock and restore results",
           "url": "https://github.com/tamird/gvisor/actions/runs/41207688872/artifacts/13045676583"
@@ -18147,7 +18151,7 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains.",
+        "disposition": "Approved revision 6e9b367388 is public on #15647. All three Ayush findings have substantive replies on the verified live source and their threads are resolved; Ayush is natively re-requested, with prior reviewers preserved. Exact scoped source/systrap functional and clock-mode cost evidence is retained. Default-regression/broad-workload and KVM mapped-root prerequisites remain qualification/merge gaps; no source update or reply decision remains. The 24-pair broad A/A control had +2.90% median drift (CI −5.67% to +8.34%). Candidate comparison remains blocked on quieter placement.",
         "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
         "nextAction": "Root follows exact-head native CI and requested reviews; First Pass3423 is quota-blocked before agent/test execution, wait for admission without retry/ping. Continue only separately authorized default/broad performance and KVM prerequisite work as qualification/merge gaps; no source update or reply decision remains.",
@@ -18193,7 +18197,7 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "User-directed next scope, genuine missing prerequisite resolution or substantive new source/performance evidence.",
-        "curatedAt": "2026-12-01T15:12:17.989775+00:00",
+        "curatedAt": "2026-12-03T22:23:55.756006+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -18688,6 +18692,18 @@
           "FirstPassURL": "https://buildkite.com/gvisor/first-pass/builds/3423",
           "FirstPassVerifiedBy": "Root canonical native readback",
           "FirstPassError": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+        },
+        "defaultPerformanceControl": {
+          "run": 47213032237,
+          "artifact": "https://github.com/tamird/gvisor/actions/runs/47213032237/artifacts/15779760554",
+          "pairs": 24,
+          "medianPercent": 2.9,
+          "ciPercent": [
+            -5.67,
+            8.34
+          ],
+          "candidateComparison": false,
+          "nextAction": "Identify quieter placement. The fork has zero registered self-hosted GitHub runners. KVM still requires mapped-root admission."
         }
       },
       "dcoAmendment": {
@@ -120739,8 +120755,8 @@
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
-      "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji.",
+      "updatedAt": "2026-12-03T22:23:55.756006+00:00",
+      "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
       "evidence": [
         {
           "label": "AMD64 boot suite",
@@ -120761,16 +120777,32 @@
         {
           "label": "First Pass 3821 rejected a directory at the loader’s stdin descriptor 253 in both TestRunRecordsHostFS variants",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3821"
+        },
+        {
+          "label": "AMD64 ordinary suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47212772802"
+        },
+        {
+          "label": "ARM64 ordinary suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47212773644"
+        },
+        {
+          "label": "AMD64 boot with #18172",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019650"
+        },
+        {
+          "label": "ARM64 boot with #18172",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019558"
         }
       ],
       "followup": {
         "owner": "fd_review",
         "sourceHead": "96752498764a0413d09d0c526560ba3a5c5860d0",
         "observedAt": "2026-12-03T19:24:31.750145+00:00",
-        "curatedAt": "2026-12-03T19:54:59.719998+00:00",
+        "curatedAt": "2026-12-03T22:23:55.756006+00:00",
         "nextAction": "Follow the outstanding maintainer reviews.",
         "recheckCondition": "A reviewer responds or the PR head changes.",
-        "disposition": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji."
+        "disposition": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both."
       },
       "recheckCondition": "A reviewer responds or the PR head changes."
     },
@@ -146739,36 +146771,32 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T21:56:47.946591+00:00",
+      "updatedAt": "2026-12-03T22:23:55.756006+00:00",
       "group": "analysis",
-      "summary": "The 36-commit analyzer series passes all 896 NoGo targets and the fsutil unit test on amd64 and arm64. It addresses the 84 findings shared by the initial corpora.",
+      "summary": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
       "findings": [
         {
-          "text": "The first full qualification passed 895 of 896 targets per architecture. In pkg/sentry/fsutil/mmap_file_test.go:318, range uint64(numChunks) now preserves the original loop index type. Both full corpora and the owning unit tests pass at 1c9b5bc38.",
+          "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
           "evidence": [
             {
-              "label": "36-commit analyzer series",
-              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+              "label": "Current 36-commit analyzer series",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
             },
             {
-              "label": "Current analyzer source",
-              "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+              "label": "Qualified source before comment corrections",
+              "url": "https://github.com/tamird/gvisor/commit/59fb4150af8e02b4333f6ae8f6161c28480c4631"
             },
             {
               "label": "AMD64 full NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019714"
             },
             {
               "label": "ARM64 full NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019565"
             },
             {
-              "label": "AMD64 fsutil unit test",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211137101"
-            },
-            {
-              "label": "ARM64 fsutil unit test",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211136800"
+              "label": "Goimports, Buildifier and spelling",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019708"
             }
           ]
         },
@@ -147146,23 +147174,59 @@
           ]
         }
       ],
-      "nextStep": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
+      "nextStep": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
       "evidence": [
         {
-          "label": "36-commit analyzer series",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+          "label": "Current 36-commit analyzer series",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
         },
         {
-          "label": "Current analyzer source",
-          "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+          "label": "Qualified source before comment corrections",
+          "url": "https://github.com/tamird/gvisor/commit/59fb4150af8e02b4333f6ae8f6161c28480c4631"
         },
         {
           "label": "AMD64 full NoGo",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019714"
         },
         {
           "label": "ARM64 full NoGo",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019565"
+        },
+        {
+          "label": "Goimports, Buildifier and spelling",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019708"
+        },
+        {
+          "label": "AMD64 ordinary suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47212772802"
+        },
+        {
+          "label": "ARM64 ordinary suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47212773644"
+        },
+        {
+          "label": "AMD64 capability suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47213210100"
+        },
+        {
+          "label": "ARM64 capability suites",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47213210176"
+        },
+        {
+          "label": "AMD64 boot with #18172",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019650"
+        },
+        {
+          "label": "ARM64 boot with #18172",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019558"
+        },
+        {
+          "label": "AMD64 #17884 route control",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214145431"
+        },
+        {
+          "label": "ARM64 #17884 route control",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214145327"
         },
         {
           "label": "AMD64 fsutil unit test",
@@ -147643,14 +147707,6 @@
         {
           "label": "Complete analyzer series on #17884",
           "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...daffa78f27e99c07c7f77d955ce85dc476110e39"
-        },
-        {
-          "label": "AMD64 final NoGo",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47202049886"
-        },
-        {
-          "label": "ARM64 final NoGo",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47202049997"
         }
       ],
       "reviewWatch": {
@@ -147673,13 +147729,13 @@
           }
         ]
       },
-      "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes.",
+      "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
-        "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes."
+        "nextAction": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
+        "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes."
       },
-      "head": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
+      "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -147909,14 +147965,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "The 36-commit analyzer series passes all 896 NoGo targets and the fsutil unit test on amd64 and arm64. It addresses the 84 findings shared by the initial corpora.",
-        "nextAction": "graph_validation is matching existing functional, lint and source-review evidence to the revised series. Root owns controlled performance, FUSE mmap and publication.",
-        "recheckCondition": "The changed-input functional and review scope is verified, a controlled performance or FUSE mmap result arrives, the #17884 prerequisite changes, or the publication decision changes.",
-        "sourceHead": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
+        "disposition": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
+        "nextAction": "Root owns final source review and the controlled performance and FUSE mmap gates. Direct host-root, bwrap and KVM container integration coverage remains open.",
+        "recheckCondition": "Independent final review completes, a required worker is admitted, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
+        "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-03T21:56:47.946591+00:00",
+        "curatedAt": "2026-12-03T22:23:55.756006+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -148599,12 +148655,13 @@
           }
         },
         "currentSeries": {
-          "head": "1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
+          "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
           "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f",
-          "corpus": "896/896 NoGo targets pass on amd64 and arm64. Both fsutil unit tests pass.",
-          "publicationReady": false
+          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675",
+          "corpus": "896/896 each architecture. Each final invocation reused all 896 remote results.",
+          "publicationReady": false,
+          "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631"
         },
         "terminalSourceLandings": {
           "18013": {
@@ -148631,47 +148688,79 @@
           ],
           "rows": [
             [
-              "36 commits on #17884 at 70cfb6609",
-              "Registration first, followed by one enabling commit per source migration."
+              "36 commits on #17884",
+              "The first commit registers all diagnostic passes. Each of the next 35 commits enables a check and migrates its callers."
             ],
             [
-              "Initial corpus findings",
-              "Both architectures reported the same 84 findings. Forty-nine source layouts changed. Three allocator cache-line partitions and the generated Landlock map retain their documented ordering."
+              "NoGo and lint",
+              "896/896 targets passed on each architecture at 59fb4150a. Goimports, Buildifier and spelling passed. The final edit changes only comments."
             ],
             [
-              "Full NoGo on 1c9b5bc38",
-              "Each architecture reused 895 remote test results and executed fsutil NoGo. All 896 passed. Both fsutil unit runs also passed."
+              "Ordinary suites",
+              "31/32 passed on each ISA before import formatting. The boot suite failed both TestRunRecordsHostFS cases when stdin was a directory. Both complete boot suites passed with #18172 applied."
             ],
             [
-              "Remaining gates",
-              "Changed-input functional and source review, controlled performance, FUSE mmap and publication."
+              "Capability suites",
+              "5/6 passed on each ISA. The three failing route cases reproduce on #17884 with identical FDBasedLinks and default gateway assertions."
+            ],
+            [
+              "Remaining coverage",
+              "Manual bwrap and host-root tests, KVM container integration, controlled performance, FUSE mmap and final review."
             ]
           ],
-          "note": "The fsutil correction changes one test line from the preceding qualification.",
+          "note": "The current source differs from an automatic transplant in 65 previously reviewed paths plus the calibrated-clock comment.",
           "evidence": [
             {
-              "label": "36-commit analyzer series",
-              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+              "label": "Current 36-commit analyzer series",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
             },
             {
-              "label": "Current analyzer source",
-              "url": "https://github.com/tamird/gvisor/commit/1c9b5bc38fbb3a414bbd66398f76b476681dd10f"
+              "label": "Qualified source before comment corrections",
+              "url": "https://github.com/tamird/gvisor/commit/59fb4150af8e02b4333f6ae8f6161c28480c4631"
             },
             {
               "label": "AMD64 full NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211136889"
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019714"
             },
             {
               "label": "ARM64 full NoGo",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211138228"
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019565"
             },
             {
-              "label": "AMD64 fsutil unit test",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211137101"
+              "label": "Goimports, Buildifier and spelling",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019708"
             },
             {
-              "label": "ARM64 fsutil unit test",
-              "url": "https://github.com/tamird/gvisor/actions/runs/47211136800"
+              "label": "AMD64 ordinary suites",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47212772802"
+            },
+            {
+              "label": "ARM64 ordinary suites",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47212773644"
+            },
+            {
+              "label": "AMD64 capability suites",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47213210100"
+            },
+            {
+              "label": "ARM64 capability suites",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47213210176"
+            },
+            {
+              "label": "AMD64 boot with #18172",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019650"
+            },
+            {
+              "label": "ARM64 boot with #18172",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214019558"
+            },
+            {
+              "label": "AMD64 #17884 route control",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214145431"
+            },
+            {
+              "label": "ARM64 #17884 route control",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47214145327"
             }
           ]
         },
@@ -163497,5 +163586,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T21:56:47.946591+00:00"
+  "updatedAt": "2026-12-03T22:23:55.756006+00:00"
 }
