@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T21:27:49.700217+00:00",
+    "updatedAt": "2026-12-04T21:33:06.709330+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12715,19 +12715,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+      "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+      "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
       "group": "rbe",
       "status": "Exact six-commit single-PR source review pending",
-      "updatedAt": "2026-12-04T21:27:49.700217+00:00",
-      "summary": "Exact six-commit 2d31ea16e0 updates to landed WithPerf base and adds only two HTTPS notice edits to the mechanical commit. Checker/reporting source is unchanged. Native Make passed all three checks, actual header 0.2s. Prior 3,386-file/1.2s remote timing remains historical. Independent narrow review is clear; exact opening decision remains pending.",
+      "updatedAt": "2026-12-04T21:33:06.709330+00:00",
+      "summary": "Exact 2c9daf94e3 preserves the first five commits and uses plain license constants, slices.ContainsFunc and named per-file notice diffs in the final checker commit. Independent review is clear; native Make all three passed. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with per-file XML; both governance checks passed cached. Genuine malformed Apache/BSD trials produced named diffs and were restored exactly. Prior 2d31 decision retired; no upstream opening authorized.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact six-commit 2d31ea16e0 on current base and decides whether to open one PR. No source publication grant, duplicate qualification or CI watch.",
-        "recheckCondition": "Exact opening decision or substantive feedback.",
+        "nextAction": "Tamir reviews exact six-commit 2c9daf94e3 and decides whether to open one PR. Source change requests do not authorize upstream publication; no duplicate qualification.",
+        "recheckCondition": "Exact opening decision or substantive source feedback.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+        "sourceHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -13227,6 +13227,102 @@
               ]
             },
             "reason": "Current upstream testutil additions require two mechanical HTTPS edits"
+          },
+          {
+            "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+            "qualification": {
+              "nativeMake": {
+                "result": "All three checks PASS",
+                "negativeControl": "Deliberate bad separator identified TestLicenseHeaders/pkg/abi/linux/arch_amd64.go; reverted byte-exact before final source."
+              },
+              "remote": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47427328999",
+                "reportingSourcePrefix": "003d",
+                "overlayPrefix": "340d",
+                "sourcePreservation": "Root verified exact final tree versus tested reporting source",
+                "actualHeaderTest": {
+                  "result": "PASS",
+                  "seconds": 1.2,
+                  "workerSeconds": 1.183,
+                  "actionSeconds": 4.54,
+                  "fileSubtests": 3386,
+                  "parentTests": 1,
+                  "failures": 0,
+                  "bytesReadMiB": 32.5
+                },
+                "scope": "Historical per-file XML timing on unchanged checker/reporting source before current upstream WithPerf addition; no claim that 3,386 is the new native corpus count."
+              },
+              "lint": "Clean per root handoff",
+              "independentReview": {
+                "result": "CLEAR, severity none",
+                "mechanicalFirst": "Exact original e3 retained",
+                "fourCorpusFixCommits": [
+                  "Malformed notices",
+                  "Missing notices",
+                  "URL indentation",
+                  "ABI comment separators"
+                ],
+                "finalCommit": "Strict Go checker and maintained Make/CI integration",
+                "corpusDeltaFrom926b": {
+                  "files": 96,
+                  "scope": "All changed hunks in first 20 header lines and comment-only; no runtime statement changes"
+                },
+                "preservedNotices": "BSD-scoped trees unchanged and MIT file byte-identical; canonical Apache line/hash/block, scoped BSD and exact MIT prefixes preserved.",
+                "generatedPolicy": "No generated-marker exemption; tracked generated notices corrected.",
+                "provenance": "Independent complete reduced delta, prefix-policy and commit-chain review; no duplicate tests.",
+                "reportingDelta": {
+                  "oldHead": "2f2d19d6a643c298ede5e8fbf8262b213035ca55",
+                  "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+                  "result": "CLEAR, severity none",
+                  "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
+                }
+              },
+              "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun.",
+              "currentBaseNativeMake": {
+                "result": "All three PASS; actual header 0.2s",
+                "sourceHead": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+                "base": "6d172662110f89073a3d8c21308e85c537183896",
+                "provenance": "Root exact native Make handoff"
+              }
+            },
+            "commitSeries": {
+              "base": "6d172662110f89073a3d8c21308e85c537183896",
+              "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+              "count": 6,
+              "commits": [
+                {
+                  "head": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+                  "title": "Use HTTPS in Apache license headers",
+                  "url": "https://github.com/tamird/gvisor/commit/16839a837b9a8691b58cb3ab92b9141b4555e66b"
+                },
+                {
+                  "head": "b45ff1113a93978977086e4604114385e0b477bf",
+                  "title": "Fix malformed Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/b45ff1113a93978977086e4604114385e0b477bf"
+                },
+                {
+                  "head": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+                  "title": "Add missing Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/c0642d189e03c33f8cc017bbf98c257ecbbf8404"
+                },
+                {
+                  "head": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+                  "title": "Use consistent indentation in license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/5aaf91ef0924d45eed69e078c1bf1fafb23687fb"
+                },
+                {
+                  "head": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+                  "title": "Use comment separators in ABI license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/68f76c03b16ac60579603f9efb9ef0d83022ee1d"
+                },
+                {
+                  "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+                  "title": "Check all source license headers with Bazel",
+                  "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5"
+                }
+              ]
+            },
+            "reason": "Plain notice constants and useful per-file mismatch diffs requested"
           }
         ],
         "historicalBranchRefObservations": [
@@ -13242,9 +13338,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
-        "disposition": "Exact six-commit 2d31ea16e0 updates to landed WithPerf base and adds only two HTTPS notice edits to the mechanical commit. Checker/reporting source is unchanged. Native Make passed all three checks, actual header 0.2s. Prior 3,386-file/1.2s remote timing remains historical. Independent narrow review is clear; exact opening decision remains pending.",
-        "stage": "Current-base six-commit source qualified/reviewed; exact opening decision pending.",
+        "curatedAt": "2026-12-04T21:33:06.709330+00:00",
+        "disposition": "Exact 2c9daf94e3 preserves the first five commits and uses plain license constants, slices.ContainsFunc and named per-file notice diffs in the final checker commit. Independent review is clear; native Make all three passed. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with per-file XML; both governance checks passed cached. Genuine malformed Apache/BSD trials produced named diffs and were restored exactly. Prior 2d31 decision retired; no upstream opening authorized.",
+        "stage": "Plain constants and useful mismatch diff revision qualified/reviewed; exact six-commit opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -13269,34 +13365,30 @@
           "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch.",
           "ApacheURLs": "All project Apache header URLs normalized to HTTPS; checker no longer folds HTTP/HTTPS. Verbatim LICENSE and patch removal context remain unchanged.",
           "commitStructure": "Six commits in one proposed PR: mechanical HTTPS, four corpus-fix commits, strict checker/integration.",
-          "headerPolicy": "Exact standard prefix after optional shebang; full-file read, no readHeader/magic 40 limit, whitespace folding or generated-marker exemption."
+          "headerPolicy": "Exact standard prefix after optional shebang; plain notice constants rendered in supported comment forms, slices.ContainsFunc for scoped BSD directories, named per-file cmp mismatch diffs; no readHeader/magic40 or generated-marker exemption."
         },
         "qualification": {
           "nativeMake": {
-            "result": "All three checks PASS",
-            "negativeControl": "Deliberate bad separator identified TestLicenseHeaders/pkg/abi/linux/arch_amd64.go; reverted byte-exact before final source."
+            "result": "All three PASS",
+            "negativeControl": "Malformed real Apache and BSD notices yielded named per-file cmp diffs; original bytes restored exactly."
           },
           "remote": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47427328999",
-            "reportingSourcePrefix": "003d",
-            "overlayPrefix": "340d",
-            "sourcePreservation": "Root verified exact final tree versus tested reporting source",
+            "run": "https://github.com/tamird/gvisor/actions/runs/47429186038",
+            "sourcePreservation": "6d243 tested tree identical to final 2c9daf94e3; timing-only final message",
             "actualHeaderTest": {
               "result": "PASS",
-              "seconds": 1.2,
-              "workerSeconds": 1.183,
-              "actionSeconds": 4.54,
-              "fileSubtests": 3386,
-              "parentTests": 1,
-              "failures": 0,
-              "bytesReadMiB": 32.5
+              "seconds": 0.2,
+              "trackedInputs": 3388,
+              "bytesReadMiB": 32.5,
+              "perFileXML": true
             },
-            "scope": "Historical per-file XML timing on unchanged checker/reporting source before current upstream WithPerf addition; no claim that 3,386 is the new native corpus count."
+            "governance": "Both PASS from cache",
+            "scope": "Actual revised header checker execution and cached governance checks, not a full generator or repository correctness suite."
           },
           "lint": "Clean per root handoff",
           "independentReview": {
             "result": "CLEAR, severity none",
-            "mechanicalFirst": "Exact original e3 retained",
+            "mechanicalFirst": "Replayed on 6d1726621 with exactly two additional http-to-https edits in newly landed WithPerf notices",
             "fourCorpusFixCommits": [
               "Malformed notices",
               "Missing notices",
@@ -13316,22 +13408,27 @@
               "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
               "result": "CLEAR, severity none",
               "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
+            },
+            "currentBaseDelta": {
+              "result": "CLEAR, severity none",
+              "scope": "Only upstream testutil BUILD/perf sources enter final tree; the two new notices change http to https byte-only against current base. Checker/reporting source unchanged."
+            },
+            "plainNoticeDelta": {
+              "testedHead": "6d243557c8981c7074a1305368d4b82028818f7c",
+              "finalHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+              "treeIdentity": "Exact, final change is measured commit text only",
+              "result": "CLEAR, severity none",
+              "scope": "Reconstructed Apache/hash/block/BSD/MIT prefixes preserve policy; copyright newline aligns with rendered notices; four BSD prefixes preserved; named cmp diff bounded to expected notice extent; existing go-cmp dependency declared only on owner test."
             }
           },
-          "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun.",
-          "currentBaseNativeMake": {
-            "result": "All three PASS; actual header 0.2s",
-            "sourceHead": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
-            "base": "6d172662110f89073a3d8c21308e85c537183896",
-            "provenance": "Root exact native Make handoff"
-          }
+          "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun."
         },
         "requestedRevision": {
           "selection": "Always check all files",
           "caching": "Let Bazel cache",
           "addedFileSemantics": false,
           "owner": "root",
-          "status": "Completed in current-base 2d31ea16e0; exact six-commit opening decision pending",
+          "status": "Plain constants, slices.ContainsFunc and useful diff requested changes completed in 2c9daf94e3; exact opening review pending",
           "provenance": "Direct user instruction relayed by root; no new approval inferred."
         },
         "historicalRefinements": [
@@ -13346,7 +13443,7 @@
         ],
         "commitSeries": {
           "base": "6d172662110f89073a3d8c21308e85c537183896",
-          "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+          "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
           "count": 6,
           "commits": [
             {
@@ -13375,9 +13472,9 @@
               "url": "https://github.com/tamird/gvisor/commit/68f76c03b16ac60579603f9efb9ef0d83022ee1d"
             },
             {
-              "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+              "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
               "title": "Check all source license headers with Bazel",
-              "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5"
+              "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
             }
           ]
         },
@@ -13407,6 +13504,13 @@
           "currentBaseDelta": {
             "result": "CLEAR, severity none",
             "scope": "Only upstream testutil BUILD/perf sources enter final tree; the two new notices change http to https byte-only against current base. Checker/reporting source unchanged."
+          },
+          "plainNoticeDelta": {
+            "testedHead": "6d243557c8981c7074a1305368d4b82028818f7c",
+            "finalHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+            "treeIdentity": "Exact, final change is measured commit text only",
+            "result": "CLEAR, severity none",
+            "scope": "Reconstructed Apache/hash/block/BSD/MIT prefixes preserve policy; copyright newline aligns with rendered notices; four BSD prefixes preserved; named cmp diff bounded to expected notice extent; existing go-cmp dependency declared only on owner test."
           }
         },
         "historicalAllFilesProgress": [
@@ -13499,6 +13603,14 @@
         {
           "label": "Actual 3,386-file XML qualification",
           "url": "https://github.com/tamird/gvisor/actions/runs/47427328999"
+        },
+        {
+          "label": "Exact plain-notice checker source",
+          "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
+        },
+        {
+          "label": "Actual revised checker RBE qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47429186038"
         }
       ],
       "settledReviews": [
@@ -13636,19 +13748,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T21:27:49.700217+00:00",
           "note": "Current upstream WithPerf adds two HTTP notices; superseded by six-commit 2d31 normalization on that base."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+          "baseHead": "6d172662110f89073a3d8c21308e85c537183896",
+          "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one PR containing these six commits?",
+          "body": "Open one PR for the six-commit series ending 2d31ea16e0? It includes the two new WithPerf notices in mechanical HTTPS normalization, followed by four separate corpus fixes and the strict Go checker with per-file XML reporting. Native Make passed all three checks (header 0.2s). The unchanged reporting source previously passed 3,386 file subtests and parent in 1.2s; that timing is historical. Independent narrow review is clear.",
+          "requestedAt": "2026-12-04T21:27:49.700217+00:00",
+          "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T21:33:06.709330+00:00",
+          "note": "Superseded by requested plain license constants, slices.ContainsFunc and useful named notice diffs in 2c9daf94e3."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+        "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
         "baseHead": "6d172662110f89073a3d8c21308e85c537183896",
-        "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+        "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
         "title": "Check all source license headers with Bazel",
         "summary": "Open one PR containing these six commits?",
-        "body": "Open one PR for the six-commit series ending 2d31ea16e0? It includes the two new WithPerf notices in mechanical HTTPS normalization, followed by four separate corpus fixes and the strict Go checker with per-file XML reporting. Native Make passed all three checks (header 0.2s). The unchanged reporting source previously passed 3,386 file subtests and parent in 1.2s; that timing is historical. Independent narrow review is clear.",
-        "requestedAt": "2026-12-04T21:27:49.700217+00:00",
-        "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5"
+        "body": "Open one PR for the six-commit series ending 2c9daf94e3? It contains mechanical HTTPS normalization, four separate corpus fixes and the strict Go checker with plain notice constants, slices.ContainsFunc and useful per-file mismatch diffs.\n\nNative Make passed all three checks. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with XML reporting; both governance checks passed cached. Malformed real Apache/BSD trials produced named diffs and were restored exactly. Independent review is clear.",
+        "requestedAt": "2026-12-04T21:33:06.709330+00:00",
+        "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
       }
     },
     {
@@ -178020,5 +178147,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T21:27:49.700217+00:00"
+  "updatedAt": "2026-12-04T21:33:06.709330+00:00"
 }
