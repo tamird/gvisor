@@ -15,7 +15,7 @@ func TestQualificationMapInventory(t *testing.T) {
 		if len(current) != len(maps) || len(maps) != 812 {
 			t.Fatalf("got %d distinct types in %d fixtures, want 812", len(current), len(maps))
 		}
-		for _, key := range allMapKeys {
+		for _, key := range flatten(allMapPrimitives, pointersTo(allMapPrimitives)) {
 			for _, value := range oldValues {
 				typ := reflect.MapOf(reflect.TypeOf(key), reflect.TypeOf(value))
 				old := reflect.MakeMap(typ)
