@@ -120,3 +120,16 @@ py_test(
         "//:.clang-format",
     ],
 )
+
+py_test(
+    name = "license_headers_test",
+    size = "small",
+    srcs = ["check_license_headers.py"],
+    args = ["$(rootpath @license_header_sources//:manifest)"],
+    data = [
+        "@license_header_sources//:files",
+        "@license_header_sources//:manifest",
+    ],
+    main = "check_license_headers.py",
+    tags = ["manual"],
+)
