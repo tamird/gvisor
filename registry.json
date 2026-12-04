@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T19:36:00.882524+00:00",
+    "updatedAt": "2026-12-04T19:51:33.755092+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12714,20 +12714,20 @@
       "id": "branch:rbe-license-headers",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "recovery/license-header-all-files-20261204",
-      "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+      "ref": "recovery/license-header-go-20261204",
+      "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+      "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c",
       "group": "rbe",
-      "status": "Exact all-files source review pending",
-      "updatedAt": "2026-12-04T19:08:14.919706+00:00",
-      "summary": "Exact 799ae6b798 replaces diff/full-history selection and the shell path with a Bazel check declaring all tracked policy files. Native checked 3,384 files and the unchanged follow-up was cached; fresh Linux RBE checked 3,386 including two overlay helpers with exact checker bytes. Independent review is clear. The source normalizes 13 Apache boilerplates and adds two history-supported headers, preserving 30 existing BSD and one MIT notice with scoped alternate formats. One standalone opening decision is pending.",
+      "status": "Exact Go source review pending",
+      "updatedAt": "2026-12-04T19:51:33.755092+00:00",
+      "summary": "Exact 07ea1f910 is ready for standalone opening review. It uses a Go license-header test, native Git pathspec filtering of all tracked policy files and one shared Bazel invocation for governance/headers. All three checks passed locally and remotely; the unchanged native repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint/Buildifier and independent full-source review passed. Prior 799 opening ask is superseded, and only this exact new source is pending.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact 799ae6b798 and decides whether to open one standalone PR. Root owns delivery after approval. No range comparison or new qualification is needed for this decision.",
-        "recheckCondition": "Tamir answers the exact-source opening decision or substantive source feedback requires revision.",
+        "nextAction": "Tamir reviews exact 07ea1f910 and decides whether to open one standalone PR. Root owns delivery after approval; no range-diff or duplicate qualification is needed.",
+        "recheckCondition": "Tamir answers this exact-source opening decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+        "sourceHead": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -12851,6 +12851,39 @@
             },
             "retiredAt": "2026-12-04T19:08:14.919706+00:00",
             "reason": "Replaced by always-all-files standalone candidate."
+          },
+          {
+            "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+            "scope": {
+              "selection": "All tracked policy files declared; no added-file/diff/full-history selection",
+              "shell": "Old shell checker and launcher removed",
+              "cache": "Bazel normal action cache",
+              "notices": {
+                "ApacheBoilerplateNormalizations": 13,
+                "headersAddedWithHistory": 2,
+                "existingBSDPreserved": 30,
+                "existingMITPreserved": 1,
+                "alternateFormats": "Scoped accepted alternate formats"
+              }
+            },
+            "qualification": {
+              "native": {
+                "checked": 3384,
+                "result": "PASS",
+                "unchangedFollowup": "Actual cache hit"
+              },
+              "LinuxRBE": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47404094164",
+                "checked": 3386,
+                "inputs": "3,384 native files plus two overlay helpers",
+                "execution": "Fresh remote",
+                "checkerBytes": "Exact candidate checker"
+              },
+              "independentReview": "CLEAR",
+              "provenance": "Root terminal source/qualification/review handoff; no duplicate run or watcher."
+            },
+            "retiredAt": "2026-12-04T19:51:33.755092+00:00",
+            "reason": "Replaced by user-requested Go/native-pathspec/shared-invocation revision."
           }
         ],
         "historicalBranchRefObservations": [
@@ -12866,9 +12899,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T19:08:14.919706+00:00",
-        "disposition": "Exact 799ae6b798 replaces diff/full-history selection and the shell path with a Bazel check declaring all tracked policy files. Native checked 3,384 files and the unchanged follow-up was cached; fresh Linux RBE checked 3,386 including two overlay helpers with exact checker bytes. Independent review is clear. The source normalizes 13 Apache boilerplates and adds two history-supported headers, preserving 30 existing BSD and one MIT notice with scoped alternate formats. One standalone opening decision is pending.",
-        "stage": "All-files replacement qualified/reviewed; exact standalone opening decision pending.",
+        "curatedAt": "2026-12-04T19:51:33.755092+00:00",
+        "disposition": "Exact 07ea1f910 is ready for standalone opening review. It uses a Go license-header test, native Git pathspec filtering of all tracked policy files and one shared Bazel invocation for governance/headers. All three checks passed locally and remotely; the unchanged native repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint/Buildifier and independent full-source review passed. Prior 799 opening ask is superseded, and only this exact new source is pending.",
+        "stage": "Go revision qualified/reviewed; one exact standalone opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12887,32 +12920,58 @@
           }
         ],
         "scope": {
-          "selection": "All tracked policy files declared; no added-file/diff/full-history selection",
-          "shell": "Old shell checker and launcher removed",
-          "cache": "Bazel normal action cache",
-          "notices": {
-            "ApacheBoilerplateNormalizations": 13,
-            "headersAddedWithHistory": 2,
-            "existingBSDPreserved": 30,
-            "existingMITPreserved": 1,
-            "alternateFormats": "Scoped accepted alternate formats"
-          }
+          "checker": "Go",
+          "selection": "Native Git pathspec filtering of all tracked policy files",
+          "workflow": "One shared Bazel invocation for governance and license headers, retaining required fileheader status",
+          "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch."
         },
         "qualification": {
+          "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+          "toolingChild": "4bdc222a9e",
+          "preservation": "Root verified exact checker/rule/governance workflow unchanged in tooling composition",
+          "state": "Terminal PASS; root substantive audit complete",
+          "soleWatcher": "root",
+          "supersededRun": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47411578542",
+            "stage": "Stopped before checks; older source lacked credential helper",
+            "result": "No source-check failure established"
+          },
+          "independentSourceReview": {
+            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+            "result": "CLEAR",
+            "reviewer": "approved_rebase_queue",
+            "scopes": [
+              "correctness",
+              "style",
+              "simplification",
+              "maintainer"
+            ],
+            "limits": "No duplicate Bazel runs; qualification remains pending."
+          },
+          "remote": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+            "targets": 3,
+            "passed": 3,
+            "headerTestSeconds": 0.3,
+            "governanceTestSeconds": [
+              0.1,
+              0.1
+            ],
+            "remoteActions": 16,
+            "remoteCacheHits": 6,
+            "invocations": 1,
+            "scope": "Exact checker/rule/governance workflow preserved in proven tooling child; no full-pipeline claim."
+          },
           "native": {
-            "checked": 3384,
-            "result": "PASS",
-            "unchangedFollowup": "Actual cache hit"
+            "targets": 3,
+            "passed": 3,
+            "unchangedExactRepeatExecutedActions": 0,
+            "GitPathspecParityFiles": 3384
           },
-          "LinuxRBE": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47404094164",
-            "checked": 3386,
-            "inputs": "3,384 native files plus two overlay helpers",
-            "execution": "Fresh remote",
-            "checkerBytes": "Exact candidate checker"
-          },
-          "independentReview": "CLEAR",
-          "provenance": "Root terminal source/qualification/review handoff; no duplicate run or watcher."
+          "sourceChecks": {
+            "actionlint": "PASS",
+            "Buildifier": "PASS"
+          }
         },
         "requestedRevision": {
           "selection": "Always check all files",
@@ -12976,6 +13035,14 @@
         {
           "label": "Fresh remote all-files checker qualification",
           "url": "https://github.com/tamird/gvisor/actions/runs/47404094164"
+        },
+        {
+          "label": "Exact Go all-files candidate",
+          "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c"
+        },
+        {
+          "label": "Three owning checks in one remote invocation",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47411900531"
         }
       ],
       "settledReviews": [
@@ -13008,19 +13075,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T18:54:09.189542+00:00",
           "note": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening ask is retired. Root owns the revision; no new approval question until replacement is qualified/reviewable."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one standalone PR for the reviewed all-files Bazel license check?",
+          "body": "Open one standalone PR for 799ae6b798, “Check all source license headers with Bazel”? It removes diff/full-history selection and the shell checker/launcher, and declares all tracked policy files for a Bazel check.\n\nNative checked 3,384 files successfully, then reused the cache unchanged. Fresh Linux RBE checked 3,386 files, including two overlay helpers, with the exact checker; independent review is clear.\n\nThe source normalizes 13 Apache boilerplates and adds two history-supported headers. It preserves 30 existing BSD and one MIT notice, with alternate accepted formats scoped to those policies.",
+          "requestedAt": "2026-12-04T19:08:14.919706+00:00",
+          "reviewCommand": "git show 799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T19:51:33.755092+00:00",
+          "note": "Tamir requested Go, native Git pathspec filtering, one shared existing Bazel invocation and rationale for persist-credentials. The799 opening decision is superseded; no approval inferred for new source."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+        "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
         "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+        "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c",
         "title": "Check all source license headers with Bazel",
-        "summary": "Open one standalone PR for the reviewed all-files Bazel license check?",
-        "body": "Open one standalone PR for 799ae6b798, “Check all source license headers with Bazel”? It removes diff/full-history selection and the shell checker/launcher, and declares all tracked policy files for a Bazel check.\n\nNative checked 3,384 files successfully, then reused the cache unchanged. Fresh Linux RBE checked 3,386 files, including two overlay helpers, with the exact checker; independent review is clear.\n\nThe source normalizes 13 Apache boilerplates and adds two history-supported headers. It preserves 30 existing BSD and one MIT notice, with alternate accepted formats scoped to those policies.",
-        "requestedAt": "2026-12-04T19:08:14.919706+00:00",
-        "reviewCommand": "git show 799ae6b7980ec3cc405ccbc4b57252e24ecaa722"
+        "summary": "Open one standalone PR for the reviewed Go license-header check?",
+        "body": "Open one standalone PR for 07ea1f910, “Check all source license headers with Bazel”? It checks all tracked policy files with Go, filters paths through Git and runs headers/governance in one Bazel invocation.\n\nAll three checks passed locally and on Linux RBE; the unchanged local repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint, Buildifier and independent full-source review passed. Existing BSD/MIT notices are retained, with 13 Apache boilerplate normalizations and two history-supported headers.",
+        "requestedAt": "2026-12-04T19:51:33.755092+00:00",
+        "reviewCommand": "git show 07ea1f910eb42822d27887dbdfb4a5f988515a1c"
       }
     },
     {
@@ -123569,7 +123651,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T19:36:00.882524+00:00",
+        "curatedAt": "2026-12-04T19:51:33.755092+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125491,9 +125573,45 @@
             "recordedAt": "2026-12-04T19:15:17.383290+00:00",
             "retiredAt": "2026-12-04T19:22:47.907141+00:00"
           }
-        ]
+        ],
+        "stackCompileStudy": {
+          "source": "68c6e62ae2a93ed1f2c508bff8f325851975b4a9",
+          "target": "//pkg/tcpip/stack:stack",
+          "architecture": "AMD64",
+          "jobs": 50,
+          "actionCache": "Remote action hits/uploads disabled for this compile study only",
+          "aqueryPreflight": {
+            "GoCompilePkg": 334,
+            "CppCompileOrLink": 0
+          },
+          "localControls": [
+            {
+              "seconds": 143.0,
+              "run": "https://github.com/tamird/gvisor/actions/runs/47409728487"
+            },
+            {
+              "seconds": 145.0,
+              "run": "https://github.com/tamird/gvisor/actions/runs/47409733067"
+            }
+          ],
+          "managedObservations": [
+            {
+              "seconds": 312.9,
+              "remoteActions": 438,
+              "run": "https://github.com/tamird/gvisor/actions/runs/47411004337"
+            },
+            {
+              "seconds": 301.5,
+              "remoteActions": 438,
+              "run": "https://github.com/tamird/gvisor/actions/runs/47411009474"
+            }
+          ],
+          "limits": "Managed jobs overlapped, so possible in-flight deduplication prevents an independent managed A/A precision claim. Actual compile observations only; no full-suite projection, observed speedup or issue edit. No correctness tests rerun.",
+          "provenance": "Root/sole measurement-owner terminal handoff; no duplicate run, collection or watcher.",
+          "recordedAt": "2026-12-04T19:51:33.755092+00:00"
+        }
       },
-      "updatedAt": "2026-12-04T19:36:00.882524+00:00",
+      "updatedAt": "2026-12-04T19:51:33.755092+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -177127,5 +177245,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T19:36:00.882524+00:00"
+  "updatedAt": "2026-12-04T19:51:33.755092+00:00"
 }
