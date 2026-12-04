@@ -5,9 +5,46 @@ actions:
     timeout: 20m
     steps:
       - run: |
+          set -euo pipefail
+          events=$(mktemp)
+          trap 'rm -f "$events"' EXIT
           bazel test --config=buildbuddy --config=x86_64 --keep_going \
             --strategy=TestRunner=remote --nocache_test_results --test_output=all \
+            --test_env=GO_TEST_WRAP_TESTV=1 --build_event_json_file="$events" \
             //test/rbe:kvm_boot_test //test/rbe:cuda_vector_add_test
+          python3 - "$events" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          expected = {
+              "//test/rbe:kvm_boot_test": "TestKVMBoot",
+              "//test/rbe:cuda_vector_add_test": "TestCUDAVectorAdd",
+          }
+          with open(sys.argv[1]) as stream:
+              for line in stream:
+                  event = json.loads(line)
+                  label = event["id"].get("testResult", {}).get("label")
+                  if not label:
+                      continue
+                  case = expected.pop(label, None)
+                  result = event["testResult"]
+                  execution = result.get("executionInfo", {})
+                  if (case is None or result["status"] != "PASSED"
+                          or result.get("cachedLocally") or execution.get("cachedRemotely")
+                          or execution.get("strategy") != "remote"):
+                      raise SystemExit(f"Unexpected test result for {label}")
+                  logdir = Path("bazel-testlogs/test/rbe", label.split(":")[1])
+                  cases = ElementTree.parse(logdir / "test.xml").findall(".//testcase")
+                  if len(cases) != 1 or cases[0].get("name") != case:
+                      raise SystemExit(f"Expected exactly one {case} result")
+                  if any(cases[0].find(tag) is not None for tag in ("skipped", "failure", "error")):
+                      raise SystemExit(f"{case} did not pass")
+                  print(f"{label}: fresh remote pass ({execution.get('hostname', 'host unreported')})")
+          if expected:
+              raise SystemExit(f"Missing device test results: {', '.join(expected)}")
+          PYTHON
 
   - name: Bazel matrix
     timeout: 2h
