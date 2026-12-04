@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T15:03:02.817502+00:00",
+    "updatedAt": "2026-12-04T15:04:03.295311+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129814,8 +129814,8 @@
       "status": "Awaiting contributor review",
       "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
       "title": "Exercise each generated state map type once",
-      "summary": "Set-based revision89f55da1d8 preserves 812 distinct map types, removes 2,912 duplicate subtests and sorts fixtures deterministically. Full tests, formatting, NoGo and original-inventory parity passed; independent review clear. Opening a one-commit PR awaits Tamir’s source/publication decision.",
-      "updatedAt": "2026-12-04T14:56:17.388867+00:00",
+      "summary": "89f55da1d8 opening question withdrawn after Tamir requested restoring original allMapPrimitives and a simpler revision. Root owns the replacement. Retained tests/reviews describe89f only; no upstream publication is authorized.",
+      "updatedAt": "2026-12-04T15:04:03.295311+00:00",
       "evidence": [
         {
           "label": "Fixture inventory, full state suite and NoGo",
@@ -129827,12 +129827,12 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "curatedAt": "2026-12-04T14:56:17.388867+00:00",
-        "disposition": "Set-based revision89f55da1d8 preserves 812 distinct map types, removes 2,912 duplicate subtests and sorts fixtures deterministically. Full tests, formatting, NoGo and original-inventory parity passed; independent review clear. Opening a one-commit PR awaits Tamir’s source/publication decision.",
-        "nextAction": "Tamir reviews exact89f55da1d8 and decides whether to open one upstream PR. Do not publish before that decision.",
-        "recheckCondition": "Exact-source CI/review/landing event or the independently recorded blocker changes.",
+        "curatedAt": "2026-12-04T15:04:03.295311+00:00",
+        "disposition": "89f55da1d8 opening question withdrawn after Tamir requested restoring original allMapPrimitives and a simpler revision. Root owns the replacement. Retained tests/reviews describe89f only; no upstream publication is authorized.",
+        "nextAction": "Root prepares the requested simpler replacement and obtains exact-source validation/review before re-presenting. No pending89f publication question or upstream action.",
+        "recheckCondition": "Root supplies a reviewed replacement matching the requested revision.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
           "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213",
@@ -129863,21 +129863,24 @@
           "outcome": "withdrawn",
           "settledAt": "2026-12-04T14:56:17.388867+00:00",
           "disposition": "49ef9deec source withdrawn/revision requested; superseded by reviewed set-based89f55da1d8. Original qualification retained as history."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+          "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+          "title": "Generate state map fixtures from sets of types",
+          "summary": "Open a one-commit PR for the reviewed set-based state map fixture revision?",
+          "body": "Open a one-commit PR for 89f55da1d8? It generates empty and populated fixtures from distinct key/value type sets, retaining 812 map types while removing 2,912 duplicate subtests. Full tests, formatting, NoGo and original-inventory parity passed; independent review is clear.\n\ngit range-diff 49ef9deec^! 89f55da1d8^!",
+          "requestedAt": "2026-12-04T14:56:17.388867+00:00",
+          "reviewCommand": "git range-diff 49ef9deec^! 89f55da1d8^!",
+          "outcome": "revision-requested",
+          "settledAt": "2026-12-04T15:04:03.295311+00:00",
+          "disposition": "Tamir requested restoring original allMapPrimitives and simplifying the set-based revision. Root owns the replacement;89f is not approved for publication."
         }
       ],
       "recheckCondition": "Exact-source CI/review/landing event or the independently recorded blocker changes.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
-        "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "title": "Generate state map fixtures from sets of types",
-        "summary": "Open a one-commit PR for the reviewed set-based state map fixture revision?",
-        "body": "Open a one-commit PR for 89f55da1d8? It generates empty and populated fixtures from distinct key/value type sets, retaining 812 map types while removing 2,912 duplicate subtests. Full tests, formatting, NoGo and original-inventory parity passed; independent review is clear.\n\ngit range-diff 49ef9deec^! 89f55da1d8^!",
-        "requestedAt": "2026-12-04T14:56:17.388867+00:00",
-        "reviewCommand": "git range-diff 49ef9deec^! 89f55da1d8^!"
-      },
       "refinement": {
         "before": {
           "head": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086"
@@ -129885,6 +129888,12 @@
         "after": {
           "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe"
         }
+      },
+      "contributorChangesRequested": {
+        "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+        "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+        "summary": "Restore original allMapPrimitives and simplify the fixture generation.",
+        "requestedAt": "2026-12-04T15:04:03.295311+00:00"
       }
     },
     {
@@ -173220,5 +173229,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T15:03:02.817502+00:00"
+  "updatedAt": "2026-12-04T15:04:03.295311+00:00"
 }
