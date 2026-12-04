@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T02:11:25.040730+00:00",
+    "updatedAt": "2026-12-04T02:21:00.877799+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -52343,9 +52343,9 @@
       "url": "https://github.com/tamird/gvisor/commit/ad1733f2d",
       "head": "ad1733f2db32e45107eff7390c13df112d248f4b",
       "group": "analysis",
-      "updatedAt": "2026-11-21T12:00:06.633567+00:00",
-      "status": "Approved predecessor; consolidated source review pending",
-      "summary": "The shell-free Linux worker checked all 486 C and C++ files. It rejected a malformed file in a new directory, then rejected it again after the directory was deleted and recreated. The client repair applied the directory's style, and the worker accepted all 487 files. The macOS client also applied the fix from a subdirectory with a Linux build target selected.",
+      "updatedAt": "2026-12-04T02:21:00.877799+00:00",
+      "status": "Held; controlled by declared-input investigation",
+      "summary": "The ad1733f2d predecessor approval and historical formatter qualification remain recorded. The d039 source review is settled; its host-Git/index concern and the explicit formatter hold are controlled by investigation:cc-format-declared-inputs at 060bf2194. No unanswered d039 question, publication, restart or new ask is pending on this branch.",
       "evidence": [
         {
           "label": "All six clang-format controls on the shell-free worker and writable client",
@@ -52405,8 +52405,8 @@
         "owner": "root",
         "sourceHead": "ad1733f2db32e45107eff7390c13df112d248f4b",
         "observedAt": "2026-11-13T04:09:52+00:00",
-        "disposition": "Approval of exact ad173 remains preserved as predecessor-source authority. Root has now asked a distinct question proposing one d039 PR with its C/C++ inventory included; that consolidated source has no approval yet. No separate ad173 publication or source-equivalence assumption is inferred.",
-        "nextAction": "Root awaits the existing consolidated d039 question on investigation:cc-format-declared-inputs. Preserve the old approval and branch/history; do not create another question or publish the new source from predecessor approval.",
+        "disposition": "The ad1733f2d predecessor approval and historical formatter qualification remain recorded. The d039 source review is settled; its host-Git/index concern and the explicit formatter hold are controlled by investigation:cc-format-declared-inputs at 060bf2194. No unanswered d039 question, publication, restart or new ask is pending on this branch.",
+        "nextAction": "Follow investigation:cc-format-declared-inputs and retain its explicit user hold. Reconsider only on actual resumption plus a compatible supplier release and reviewed integration. Preserve its native/ARM/license/pinned-API limits; do not reopen d039, create a ref, restart source work or add another ask.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ad1733f2d",
           "https://github.com/tamird/gvisor/actions/runs/43362610809/artifacts/14008489594",
@@ -52424,9 +52424,24 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "curatedAt": "2026-11-21T14:00:19.559771+00:00"
-      }
+        "recheckCondition": "Actual resumption plus compatible release/reviewed source evidence; no pending execution exception.",
+        "curatedAt": "2026-12-04T02:21:00.877799+00:00",
+        "supersededQuestionDisposition": {
+          "disposition": "Approval of exact ad173 remains preserved as predecessor-source authority. Root has now asked a distinct question proposing one d039 PR with its C/C++ inventory included; that consolidated source has no approval yet. No separate ad173 publication or source-equivalence assumption is inferred.",
+          "nextAction": "Root awaits the existing consolidated d039 question on investigation:cc-format-declared-inputs. Preserve the old approval and branch/history; do not create another question or publish the new source from predecessor approval.",
+          "meaning": "Obsolete pending-question text; d039 approval is settled in the controlling investigation and does not lift its explicit user hold."
+        },
+        "controllingInvestigation": {
+          "id": "investigation:cc-format-declared-inputs",
+          "head": "060bf21948760589331fc213c783da4a8ec3b671",
+          "status": "active",
+          "explicitUserHold": true,
+          "d039ReviewSettled": true,
+          "pendingD039Question": false,
+          "holdAndExistingSettledReviewsUnchanged": true
+        }
+      },
+      "recheckCondition": "Actual resumption plus compatible release/reviewed source evidence; no pending execution exception."
     },
     {
       "id": "branch:declared-codespell",
@@ -65492,9 +65507,9 @@
       "title": "Review the revised Gazelle commit message",
       "url": "https://github.com/tamird/gvisor/commit/49d0bc55a",
       "group": "analysis",
-      "summary": "Gazelle runs as a declared Bazel build action so presubmit can execute it remotely and reuse an earlier result. The Actions step shows how to apply reported diffs with bazel run //:gazelle_fix, matching #17223.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "status": "Contributor approved; awaiting prerequisites",
+      "summary": "Approved 49d0bc55a extends tools/lint_sources.bzl and tools/lint/BUILD on private parent 3c2172c059. Current Cpplint-only #16663 at 651437132 has neither path and cannot provide its @lint_inputs inventory. Keep the source approval, but hold delivery until a supported declared inventory exists and integration is revalidated; #16663 landing is not the release condition.",
+      "updatedAt": "2026-12-04T02:21:00.877799+00:00",
+      "status": "Source approved; awaiting supported declared inventory",
       "evidence": [
         {
           "label": "Earlier proposal to current revision (step name and commit message)",
@@ -65550,8 +65565,8 @@
         "owner": "root",
         "sourceHead": "49d0bc55abb2e09059cb18d87eebf60f72caa12a",
         "observedAt": "2026-11-11T19:07:18+00:00",
-        "disposition": "Approved for publication after the shared source inventory in #16663 lands.",
-        "nextAction": "Open this reviewed change after the shared source inventory in #16663 lands.",
+        "disposition": "Approved 49d0bc55a extends tools/lint_sources.bzl and tools/lint/BUILD on private parent 3c2172c059. Current Cpplint-only #16663 at 651437132 has neither path and cannot provide its @lint_inputs inventory. Keep the source approval, but hold delivery until a supported declared inventory exists and integration is revalidated; #16663 landing is not the release condition.",
+        "nextAction": "Retain exact 49d0bc55a source approval. Wait for a supported declared-input inventory and revalidate its real integration before delivery. Do not publish merely because Cpplint-only #16663 lands, add a duplicate source ask, or start a new inventory framework.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/49d0bc55a",
           "https://github.com/google/gvisor/pull/16663"
@@ -65568,8 +65583,38 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "Concrete supported inventory/provider and qualified integration evidence, or a genuine source/hold change.",
+        "supersededDependencyProse": {
+          "disposition": "Approved for publication after the shared source inventory in #16663 lands.",
+          "nextAction": "Open this reviewed change after the shared source inventory in #16663 lands.",
+          "meaning": "Historical approval context referenced the earlier broader inventory proposal; current #16663 is Cpplint-only and is not that provider."
+        },
+        "curatedAt": "2026-12-04T02:21:00.877799+00:00",
+        "inventoryRequirement": {
+          "approvedHead": "49d0bc55abb2e09059cb18d87eebf60f72caa12a",
+          "privateParentReference": "3c2172c059",
+          "requiredPaths": [
+            "tools/lint_sources.bzl",
+            "tools/lint/BUILD"
+          ],
+          "inventory": "@lint_inputs",
+          "current16663": {
+            "head": "651437132bf0054f1742ab2dce694f28a9ee0dc4",
+            "requiredPathsPresent": false,
+            "inventoryProvider": false
+          },
+          "supportedProviderEstablished": false,
+          "integrationRevalidationRequired": true,
+          "provenance": "Root verified exact approved patch/private-parent inputs and current Cpplint-only source scope; no source read/change or CI by metadata writer."
+        },
+        "retiredFalsePrerequisiteEdge": {
+          "from": "pr:16663",
+          "to": "branch:native-gazelle-check",
+          "reason": "Uses the shared repository source inventory proposed in #16663.",
+          "currentDisposition": "Removed: current PR cannot provide required inventory. No unverified replacement provider edge is created."
+        }
+      },
+      "recheckCondition": "Concrete supported inventory/provider and qualified integration evidence, or a genuine source/hold change."
     },
     {
       "id": "branch:fdnotifier-startup",
@@ -113515,7 +113560,7 @@
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2513",
       "group": "bazel",
       "status": "merged",
-      "summary": "Gazelle merged #2513 as 45c5eebc1. Its go_deps default builds the Go metrics types shipped by containerd/cgroups/v3 and retains both proto_library targets. All ten published stable v3 releases run the acronym postprocessor and use the uppercase CPU field. gVisor currently pins Gazelle 0.51.3. The latest stable BCR version (0.54.0) and the latest prerelease (2.0.0-beta.2) both precede the fix.",
+      "summary": "Gazelle #2513 merged as 45c5eebc1, but its separate BCR adoption gate remains. Stable v0.54.0 is 53 commits behind the fix and v2.0.0-beta.2 is 18 behind; neither contains it. gVisor declares Gazelle 0.51.3. Existing integration qualification retains its exact unreleased source scope; no compatible released adoption is established.",
       "evidence": [
         {
           "label": "Approval on published revision bda585587",
@@ -113550,21 +113595,40 @@
           "url": "https://bcr.bazel.build/modules/gazelle/metadata.json"
         }
       ],
-      "updatedAt": "2026-11-12T16:23:52+00:00",
+      "updatedAt": "2026-12-04T02:21:00.877799+00:00",
       "number": 2513,
       "followup": {
         "owner": "Agent",
         "sourceHead": "8912f160eaaea6f434f6b63a6b835a7196d20783",
         "observedAt": "2026-11-12T16:23:52+00:00",
-        "disposition": "Upstream merged the change on November 11. The integration using the unreleased merge built all nine Linux ARM64 files, and its runsc and Sentry passed the 4 KiB systrap guest test.",
-        "nextAction": "Watch for a Gazelle BCR release containing 45c5eebc1, then raise gVisor’s minimum Gazelle version from 0.51.3 and verify the downstream build.",
+        "disposition": "Gazelle #2513 merged as 45c5eebc1, but its separate BCR adoption gate remains. Stable v0.54.0 is 53 commits behind the fix and v2.0.0-beta.2 is 18 behind; neither contains it. gVisor declares Gazelle 0.51.3. Existing integration qualification retains its exact unreleased source scope; no compatible released adoption is established.",
+        "nextAction": "Watch for a supported Gazelle BCR release containing 45c5eebc1, then review the minimum-version update from 0.51.3 and validate its downstream integration. This release gate is separate from the declared-inventory and formatter holds.",
         "evidence": [
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2513",
           "https://github.com/bazel-contrib/bazel-gazelle/commit/45c5eebc1",
           "https://bcr.bazel.build/modules/gazelle/metadata.json",
           "https://github.com/tamird/gvisor/actions/runs/43255315077/artifacts/13959994561"
-        ]
-      }
+        ],
+        "curatedAt": "2026-12-04T02:21:00.877799+00:00",
+        "recheckCondition": "Actual supported BCR release containing the merge and reviewed downstream adoption; no source or CI work is initiated here.",
+        "releaseGate": {
+          "fixReference": "45c5eebc1",
+          "stable": {
+            "version": "v0.54.0",
+            "commitsBehindFix": 53,
+            "containsFix": false
+          },
+          "prerelease": {
+            "version": "v2.0.0-beta.2",
+            "commitsBehindFix": 18,
+            "containsFix": false
+          },
+          "gvisorDeclaredVersion": "0.51.3",
+          "separateFromDeclaredInventory": true,
+          "provenance": "Root verified BCR release ancestry and gVisor declaration; no new upstream read/outreach or CI by metadata writer."
+        }
+      },
+      "recheckCondition": "Actual supported BCR release containing the merge and reviewed downstream adoption; no source or CI work is initiated here."
     },
     {
       "id": "pr:nodejs/node:67411",
@@ -130893,10 +130957,10 @@
       "type": "depends_on",
       "from": "branch:rbe-declared-lint-tools",
       "to": "branch:package-clang-format",
-      "reason": "The clang-format action requires the broader declared repository C/C++ source inventory. The pending651 Cpplint executable-only amendment does not provide that inventory; this dependency remains with the existing declared-input migration owner.",
+      "reason": "The historical formatter consumes the broader declared C/C++ inventory, not Cpplint-only #16663. A supported inventory/reviewed integration is not established by that PR; current formatter delivery remains controlled by the explicit hold in investigation:cc-format-declared-inputs.",
       "evidence": [
-        "https://github.com/google/gvisor/pull/16663",
-        "https://github.com/tamird/gvisor/commit/ad1733f2d"
+        "https://github.com/tamird/gvisor/commit/ad1733f2d",
+        "https://github.com/tamird/gvisor/commit/060bf21948760589331fc213c783da4a8ec3b671"
       ]
     },
     {
@@ -131182,15 +131246,6 @@
       "reason": "Recovery uses the transmitted-packet boundaries and queue credit introduced in #15634.",
       "evidence": [
         "https://github.com/tamird/gvisor/compare/f96afe457...3d868e9c6"
-      ]
-    },
-    {
-      "from": "pr:16663",
-      "to": "branch:native-gazelle-check",
-      "type": "depends_on",
-      "reason": "Uses the shared repository source inventory proposed in #16663.",
-      "evidence": [
-        "https://github.com/tamird/gvisor/commit/1d96ea04c"
       ]
     },
     {
@@ -171344,5 +171399,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T02:11:25.040730+00:00"
+  "updatedAt": "2026-12-04T02:21:00.877799+00:00"
 }
