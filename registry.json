@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:42:52.764951+00:00",
+    "updatedAt": "2026-12-04T23:55:28.105989+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -125055,13 +125055,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Native BuildBuddy ExecuteWorkflow dispatched exact 3e9a Device pilot after the no-run missing-action preflight. Two private Spot workers are RUNNING in us-central1-a, GPU/KVM ready at 23:37:40/23:37:55Z. Invocation fe3356a7 is PARTIAL under root’s sole watch/handle 44976 and bounded teardown. No user timing/browser/spending/capability decision remains. Full matrix held until actual fresh placement, skips/pass and cleanup are verified.",
+      "summary": "Native Device pilot fe3356a7 completed FAILED: both device targets FAILED TO BUILD and zero tests executed. Exact child 796d6601 rejected undeclared GCC13 stddef/stdint headers in //vdso:vdso.so compile, while preserving 2538 remote-cache hits / 30 remote actions. Root destroyed both Spot VMs, NAT/router and verified three inventories empty. Worker-free exact vDSO LLVM preflight 47449037270 passed (671 actions/557 remote). Central correction db6d1d9989 is pushed; both-target worker-free build 47450304307 is live under root’s sole watch. No new VMs before terminal proof; no device-success or user timing/access/spend decision.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Native BuildBuddy ExecuteWorkflow dispatched exact 3e9a Device pilot after the no-run missing-action preflight. Two private Spot workers are RUNNING in us-central1-a, GPU/KVM ready at 23:37:40/23:37:55Z. Invocation fe3356a7 is PARTIAL under root’s sole watch/handle 44976 and bounded teardown. No user timing/browser/spending/capability decision remains. Full matrix held until actual fresh placement, skips/pass and cleanup are verified.",
-        "nextAction": "Root alone consumes native invocation fe3356a7 via existing handle 44976, verifies actual fresh device-action placement, skips/pass and performs bounded Spot/NAT/router teardown. Preserve $10 ceiling and hold full matrix; no user question or duplicate watcher.",
-        "recheckCondition": "Root reports actual pilot placement/result and terminal teardown.",
+        "disposition": "Native Device pilot fe3356a7 completed FAILED: both device targets FAILED TO BUILD and zero tests executed. Exact child 796d6601 rejected undeclared GCC13 stddef/stdint headers in //vdso:vdso.so compile, while preserving 2538 remote-cache hits / 30 remote actions. Root destroyed both Spot VMs, NAT/router and verified three inventories empty. Worker-free exact vDSO LLVM preflight 47449037270 passed (671 actions/557 remote). Central correction db6d1d9989 is pushed; both-target worker-free build 47450304307 is live under root’s sole watch. No new VMs before terminal proof; no device-success or user timing/access/spend decision.",
+        "nextAction": "Root alone consumes exact both-device-binary worker-free build 47450304307 via handle 47735; the vDSO LLVM preflight passed and correction db6d1d9989 is pushed. Do not start a new VM before terminal build proof. Preserve unrelated cached products; do not retry opaque device builds, open extra watchers or run the held matrix. No user decision remains.",
+        "recheckCondition": "Root reports both-device build 47450304307 terminal, then actual fresh device proof and cleanup in a later authorized window.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125090,9 +125090,12 @@
           "https://github.com/tamird/gvisor/actions/runs/45768612458/artifacts/15092842201",
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c",
-          "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5"
+          "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+          "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+          "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
+          "https://github.com/tamird/gvisor/actions/runs/47449037270"
         ],
-        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
+        "curatedAt": "2026-12-04T23:55:28.105989+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125592,7 +125595,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
-            "manualDevicePilot": "Exactly Device pilot dispatched through native API; one fresh KVM and one CUDA test still require actual placement/skip/pass verification.",
+            "manualDevicePilot": "One authorized native Device pilot failed at a build prerequisite; no device tests executed. Teardown completed; full matrix remains held.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
             "newPR": false,
             "issueEdit": false
@@ -125653,7 +125656,7 @@
               "Compute Engine",
               "Secret Manager"
             ],
-            "VMCount": 2,
+            "VMCount": 0,
             "secretContainers": [
               {
                 "name": "gvisor-rbe-executor-kvm",
@@ -125673,17 +125676,17 @@
               "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
             },
             "diskCount": 0,
-            "routerCount": 1,
+            "routerCount": 0,
             "secretVersionState": "Enabled KVM v1 and GPU v2 verified by metadata only",
             "enabledExecutorSecretVersions": {
               "KVM": 1,
               "GPU": 2
             },
             "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded",
-            "NATCount": 1,
-            "inventoryScope": "Current root-owned live Spot window; previous empty inventory is historical and teardown remains pending"
+            "NATCount": 0,
+            "inventoryScope": "Root terminal teardown and three subsequent empty native inventory checks; no child provider read"
           },
-          "nextRequirements": "Root consumes the actual native pilot outcome, verifies fresh action placement, skips/pass and teardown, before any full matrix. No user timing, browser, spending or capability decision remains.",
+          "nextRequirements": "The vDSO LLVM preflight passed; root verifies both device binaries build without VMs before any further controlled worker window. Future real device placement, skips/pass and teardown remain required; no user timing/access/spending question.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -125820,7 +125823,7 @@
           "currentWorkerApply": {
             "owner": "root",
             "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
-            "state": "Exactly two private Spot workers RUNNING",
+            "state": "Terminal teardown verified",
             "zone": "us-central1-a",
             "actualPlanCreates": {
               "count": 4,
@@ -125834,12 +125837,27 @@
               "gvisor-gpu": "2026-12-04T23:37:40Z",
               "gvisor-kvm": "2026-12-04T23:37:55Z"
             },
-            "actualDeviceWorkload": "Device pilot native invocation PARTIAL at root observation; no placement/pass claim yet",
-            "placement": "Pending actual fresh test action evidence",
-            "teardown": "Root sole owner always performs bounded teardown and verifies final inventory; not complete",
-            "scope": "Existing $10 Spot-only ceiling; Device pilot only, full matrix held",
+            "actualDeviceWorkload": "Both device targets failed to build; zero tests executed",
+            "placement": "Not established because build prerequisite failed",
+            "teardown": {
+              "TerraformDestroyed": 4,
+              "resources": [
+                "Both Spot VMs",
+                "NAT",
+                "Cloud Router"
+              ],
+              "subsequentInventories": {
+                "instances": 0,
+                "disks": 0,
+                "routers": 0
+              },
+              "owner": "root",
+              "provenance": "Root terminal apply and three subsequent empty native inventories"
+            },
+            "scope": "No matrix permission exercised; no device functionality claim; retained $10 Spot-only scope",
             "recordedAt": "2026-12-04T23:42:52.764951+00:00",
-            "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch"
+            "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch",
+            "inventory": "Confirmed empty instances/disks/routers after terminal 4-resource teardown"
           },
           "bootstrapReadiness": {
             "rootMarkersObserved": true,
@@ -125852,11 +125870,62 @@
             "action": "Device pilot",
             "API": "Native ExecuteWorkflow",
             "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
-            "state": "PARTIAL at root observation",
+            "state": "COMPLETE/FAILED",
             "owner": "root",
             "soleHandle": 44976,
             "fullMatrixRun": false,
-            "resultBoundary": "No actual fresh placement, skips/pass or successful teardown claim yet"
+            "resultBoundary": "No actual fresh placement, skips/pass or successful teardown claim yet",
+            "child": "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
+            "deviceTargets": {
+              "KVM": "FAILED TO BUILD",
+              "CUDA": "FAILED TO BUILD"
+            },
+            "testsExecuted": 0,
+            "actualDevicePlacementVerified": false,
+            "terminalProvenance": "Root sole-owner terminal BuildBuddy observation",
+            "buildFailure": {
+              "target": "//vdso:vdso.so",
+              "action": "C++ compile",
+              "reason": "Absolute undeclared GCC13 headers",
+              "headers": [
+                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h"
+              ],
+              "scope": "Build failed before device tests; no KVM/CUDA runtime qualification"
+            },
+            "preservedReuse": {
+              "remoteCacheHits": 2538,
+              "remoteActions": 30,
+              "scope": "Child observed reuse; unrelated cached work preserved, no speedup/full-matrix claim"
+            }
+          },
+          "nextWorkerFreePreflight": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47449037270",
+            "scope": "Exact vDSO hermetic LLVM build preflight, no dedicated workers",
+            "state": "SUCCESS",
+            "reportedActions": 671,
+            "remoteActions": 557,
+            "buildBuddy": "https://app.buildbuddy.io/invocation/c57ee9b7-b4fa-4263-a484-32b3d9d4d047",
+            "owner": "root",
+            "gate": "Exact vDSO LLVM correction passed; not device-test proof"
+          },
+          "compilerCorrection": {
+            "head": "db6d1d9989356c9144737f0394033f530017cbda",
+            "url": "https://github.com/tamird/gvisor/commit/db6d1d9989356c9144737f0394033f530017cbda",
+            "ref": "qualification/rbe-device-pilot-llvm-20261204",
+            "location": "Pushed on tamird/gvisor; root verified",
+            "path": ".bazelrc",
+            "scope": "Central buildbuddy config declares LLVM; worker-free vDSO pass retained",
+            "signing": "Normal signer failed on SSH agent; operation-scoped unsigned and HTTPS authorized fallback succeeded"
+          },
+          "nextBothTargetPrebuild": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47450304307",
+            "source": "db6d1d9989356c9144737f0394033f530017cbda",
+            "scope": "Both exact device binaries, build only with no VMs",
+            "state": "Live at root handoff",
+            "owner": "root",
+            "soleHandle": 47735,
+            "gate": "No new VM until terminal build proof"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -127135,12 +127204,12 @@
         ],
         "dispatchAccess": {
           "route": "Official native BuildBuddy ExecuteWorkflow API",
-          "state": "Actual authorized dispatch succeeded",
+          "state": "Native dispatch succeeded; workload later failed at build, access resolved",
           "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
           "ref": "qualification/rbe-device-pilot-20261204",
           "preflight": "Existing authorized key reached linked repository; nonexistent action returned NotFound after resolution. Root verified action filtering precedes dispatch: zero preflight runs/spend.",
           "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
-          "stateObserved": "PARTIAL",
+          "stateObserved": "COMPLETE/FAILED, zero tests",
           "decisionRemaining": false,
           "owner": "root",
           "noCredentialValuesRecorded": true
@@ -127181,7 +127250,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
+      "updatedAt": "2026-12-04T23:55:28.105989+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -179425,5 +179494,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:42:52.764951+00:00"
+  "updatedAt": "2026-12-04T23:55:28.105989+00:00"
 }
