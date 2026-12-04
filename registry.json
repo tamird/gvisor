@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T00:18:32.134002+00:00",
+    "updatedAt": "2026-12-04T00:51:34.641943+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65641,7 +65641,7 @@
       "title": "Release the eventfd file after a failed host import",
       "url": "https://github.com/google/gvisor/pull/16854",
       "group": "runtime",
-      "summary": "Equivalent source recovery cd36f7aeb7 is delivered with DCO and the factual rebase notice. Exact-head First Pass3852 upload passed and an actual downstream job was assigned/accepted/running. Main56406 and remaining checks/reviews remain pending; this is admission evidence, not a test success or general quota clearance.",
+      "summary": "Equivalent recovery cd36f7aeb7 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Published the production-only rebase and replied on the review thread",
@@ -65689,7 +65689,7 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-04T00:06:55.246147+00:00",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
       "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
       "settledReviews": [
         {
@@ -65730,9 +65730,9 @@
           "https://github.com/gvisor/gvisor/pull/17006",
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
-        "disposition": "Equivalent source recovery cd36f7aeb7 is delivered with DCO and the factual rebase notice. Exact-head First Pass3852 upload passed and an actual downstream job was assigned/accepted/running. Main56406 and remaining checks/reviews remain pending; this is admission evidence, not a test success or general quota clearance.",
-        "nextAction": "Follow exact-head First Pass3852/main56406 and native checks/reviews at the next terminal event; no retry or duplicate reviewer request. Existing source-specific qualification/performance limits remain.",
-        "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic.",
+        "disposition": "Equivalent recovery cd36f7aeb7 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "owner": "approved_rebase_queue",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
         "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
@@ -65761,7 +65761,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-04T00:06:55.246147+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "publicTestSudoReconciliation": {
           "export": 17006,
           "head": "ed094e62728b2ff4b167e121fbc29ec61cd05383",
@@ -66574,6 +66574,116 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
+          ],
+          "historicalPublicationRead": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846469/job/144704153957",
+              "id": "CR_kwDOB9IlXs8AAAAhsQopZQ"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155638",
+              "id": "CR_kwDOB9IlXs8AAAAhsQov9g"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846444/job/144704154678",
+              "id": "CR_kwDOB9IlXs8AAAAhsQosNg"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704153399",
+              "id": "CR_kwDOB9IlXs8AAAAhsQonNw"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846397/job/144704154016",
+              "id": "CR_kwDOB9IlXs8AAAAhsQopoA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846261/job/144704153056",
+              "id": "CR_kwDOB9IlXs8AAAAhsQol4A"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846490/job/144704153713",
+              "id": "CR_kwDOB9IlXs8AAAAhsQoocQ"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846172/job/144704152518",
+              "id": "CR_kwDOB9IlXs8AAAAhsQojxg"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232843701/job/144704146423",
+              "id": "CR_kwDOB9IlXs8AAAAhsQoL9w"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155032",
+              "id": "CR_kwDOB9IlXs8AAAAhsQotmA"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156287",
+              "id": "CR_kwDOB9IlXs8AAAAhsQoyfw"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156060",
+              "id": "CR_kwDOB9IlXs8AAAAhsQoxnA"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47232871029",
+              "id": "SC_kwDOB9IlXs8AAAAOHQoGxA"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsQmX1w"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3852",
+              "id": "SC_kwDOB9IlXs8AAAAOHRzY0Q"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56406",
+              "id": "SC_kwDOB9IlXs8AAAAOHRywOg"
+            }
           ]
         }
       },
@@ -66595,7 +66705,8 @@
         "holdsPreserved": {},
         "disposition": "Owned source recovery and authorized DCO delivered. Originalf0 source/footer retained; foreign export17006 unchanged."
       },
-      "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "branch:checkpoint-page-read-error",
@@ -88208,8 +88319,8 @@
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
-      "summary": "Equivalent hook recovery f45f021a24 is public with preserved DCO, description and pending reviewer requests. First Pass3859 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery f45f021a24 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Original and corrected TestUnregister results",
@@ -88252,10 +88363,10 @@
       "followup": {
         "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c232321bfa6eddbc2e657d5dc4172fa4d959f",
@@ -88340,7 +88451,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17127,
           "old": "52ff87dadb907e5facdee03b9ec746f1806a19e2",
@@ -88373,7 +88484,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3859; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "Equivalent hook recovery f45f021a24 is public with preserved DCO, description and pending reviewer requests. First Pass3859 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+        "disposition": "Equivalent recovery f45f021a24 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
         "providerHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "nativeReviewRequests": [
           {
@@ -88546,7 +88657,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17127,
@@ -88975,6 +89087,109 @@
           "url": "https://github.com/gvisor/gvisor/pull/17127#issuecomment-7396571940",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "f45f021a24979646e2f72b7d447cecb858444f83",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631528/job/144710358078",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjUPg"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631413/job/144710357309",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjRPQ"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631773/job/144710358585",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjWOQ"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631685/job/144710358577",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjWMQ"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631678/job/144710358301",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjVHQ"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631652/job/144710357874",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjTcg"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631658/job/144710358759",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjW5w"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631483/job/144710357282",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjRIg"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234626525/job/144710339927",
+              "id": "CR_kwDOB9IlXs8AAAAhsWiNVw"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631413/job/144710357747",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjS8w"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631685/job/144710360472",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjdmA"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234631685/job/144710360920",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjfWA"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56412",
+              "id": "SC_kwDOB9IlXs8AAAAOHRYZeQ"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsWhigQ"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3859",
+              "id": "SC_kwDOB9IlXs8AAAAOHSbbXw"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -88999,7 +89214,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:17128",
@@ -90131,8 +90347,8 @@
       "head": "1c1b277e87d7d744f51155716dfe12e6965a7102",
       "title": "Remove unused mapping and data trees from FUSE file descriptions",
       "group": "runtime",
-      "summary": "Equivalent hook recovery 1c1b277e87 is public with preserved DCO, description and pending reviewer requests. First Pass3855 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
+      "summary": "Equivalent recovery 1c1b277e87 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
       "evidence": [
         {
           "label": "Benchstat, both checkpoint formats and original FUSE test results",
@@ -90187,10 +90403,10 @@
       "followup": {
         "sourceHead": "1c1b277e87d7d744f51155716dfe12e6965a7102",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17167",
           "https://github.com/tamird/gvisor/commit/d55b078cc22a1c9e62987a068e504c67c3aa0060",
@@ -90275,7 +90491,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17167,
           "old": "db1540f20d049d2ce83350a8b11e1d134fcc7571",
@@ -90308,7 +90524,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3855; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "Equivalent hook recovery 1c1b277e87 is public with preserved DCO, description and pending reviewer requests. First Pass3855 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+        "disposition": "Equivalent recovery 1c1b277e87 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
         "providerHead": "1c1b277e87d7d744f51155716dfe12e6965a7102",
         "nativeReviewRequests": [
           {
@@ -90488,7 +90704,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17167,
@@ -90917,6 +91134,115 @@
           "url": "https://github.com/gvisor/gvisor/pull/17167#issuecomment-7396527432",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "1c1b277e87d7d744f51155716dfe12e6965a7102",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238924/job/144708981285",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPSJQ"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238873/job/144708981543",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPTJw"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238792/job/144708981620",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPTdA"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238804/job/144708981220",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPR5A"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238808/job/144708981060",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPRRA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238701/job/144708981133",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPRjQ"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238649/job/144708980814",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPQTg"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238659/job/144708980272",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPOMA"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234235509/job/144708969005",
+              "id": "CR_kwDOB9IlXs8AAAAhsVOiLQ"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238873/job/144708981964",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPUzA"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238804/job/144708983530",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPa6g"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238804/job/144708984042",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPc6g"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56410",
+              "id": "SC_kwDOB9IlXs8AAAAOHRMxww"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234266994",
+              "id": "SC_kwDOB9IlXs8AAAAOHRRg-w"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsVNmWA"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3855",
+              "id": "SC_kwDOB9IlXs8AAAAOHSCmkQ"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -90941,7 +91267,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "title": "Support reading PACKET_RESERVE on packet sockets",
@@ -94143,8 +94470,8 @@
       "url": "https://github.com/google/gvisor/pull/17202",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
-      "summary": "Equivalent hook recovery 61729f0687 is public with preserved DCO, description and pending reviewer requests. First Pass3860 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery 61729f0687 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Standalone proposal and permanent description",
@@ -94198,8 +94525,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "61729f068744a66191e31cd70af02cb5e3a54e23",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent hook recovery 61729f0687 is public with preserved DCO, description and pending reviewer requests. First Pass3860 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "disposition": "Equivalent recovery 61729f0687 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17202",
           "https://github.com/tamird/gvisor/commit/a6536561c",
@@ -94239,7 +94566,7 @@
           "https://github.com/tamird/gvisor/actions/runs/42404341264/artifacts/13587295944",
           "https://buildkite.com/gvisor/pipeline/builds/53875#01a1b5e1-9523-4ef0-87fe-73daab24e86f"
         ],
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
@@ -94335,7 +94662,7 @@
           }
         ],
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17202,
           "old": "37a6d15f5e290a3db8e7228bbc2335a5bbe19c43",
@@ -94532,7 +94859,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17202,
@@ -94961,6 +95289,109 @@
           "url": "https://github.com/gvisor/gvisor/pull/17202#issuecomment-7396572485",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "61729f068744a66191e31cd70af02cb5e3a54e23",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633640/job/144710365397",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjw1Q"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633718/job/144710365514",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjxSg"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633719/job/144710365728",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjyIA"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633759/job/144710366159",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjzzw"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633763/job/144710365612",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjxrA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234634029/job/144710366278",
+              "id": "CR_kwDOB9IlXs8AAAAhsWj0Rg"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633843/job/144710366299",
+              "id": "CR_kwDOB9IlXs8AAAAhsWj0Ww"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633954/job/144710365803",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjyaw"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234627800/job/144710344687",
+              "id": "CR_kwDOB9IlXs8AAAAhsWif7w"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633718/job/144710365897",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjyyQ"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633759/job/144710368112",
+              "id": "CR_kwDOB9IlXs8AAAAhsWj7cA"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234633759/job/144710370300",
+              "id": "CR_kwDOB9IlXs8AAAAhsWkD_A"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56411",
+              "id": "SC_kwDOB9IlXs8AAAAOHRYafg"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsWhs8Q"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3860",
+              "id": "SC_kwDOB9IlXs8AAAAOHSwd1g"
+            }
+          ]
         }
       },
       "number": 17202,
@@ -95023,7 +95454,8 @@
           }
         ]
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "branch:build-test-default-outputs",
@@ -99500,8 +99932,8 @@
       "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
       "title": "Check locking for TCP zero-window probes",
       "group": "analysis",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
-      "summary": "Equivalent hook recovery e6050f62cb is public with preserved DCO, description and pending reviewer requests. First Pass3858 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery e6050f62cb is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Runtime test and three guard findings on both architectures",
@@ -99543,8 +99975,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent hook recovery e6050f62cb is public with preserved DCO, description and pending reviewer requests. First Pass3858 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "disposition": "Equivalent recovery e6050f62cb is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17228",
           "https://github.com/tamird/gvisor/commit/e7991239d",
@@ -99582,7 +100014,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1556#01a1ead9-6b9a-4acc-955a-90b6d444df62"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -99633,7 +100065,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17228,
           "old": "f3d4a108ec7db1187082e2f19ed78e69cccac968",
@@ -99838,7 +100270,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17228,
@@ -100267,6 +100700,109 @@
           "url": "https://github.com/gvisor/gvisor/pull/17228#issuecomment-7396572886",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630889/job/144710355835",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjLew"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630890/job/144710356171",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjMyw"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630949/job/144710356402",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjNsg"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630905/job/144710355948",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjL7A"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630956/job/144710355367",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjJpw"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630936/job/144710355886",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjLrg"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630891/job/144710355783",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjLRw"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630947/job/144710355663",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjKzw"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234626704/job/144710341465",
+              "id": "CR_kwDOB9IlXs8AAAAhsWiTWQ"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630890/job/144710355923",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjL0w"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630905/job/144710357541",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjSJQ"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234630905/job/144710359020",
+              "id": "CR_kwDOB9IlXs8AAAAhsWjX7A"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56413",
+              "id": "SC_kwDOB9IlXs8AAAAOHRYmew"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsWhcOQ"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3858",
+              "id": "SC_kwDOB9IlXs8AAAAOHSV7eA"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -100291,7 +100827,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:17229",
@@ -100981,8 +101518,8 @@
       "head": "886bd0438458f472bd11b3d208176a1e2543d074",
       "title": "Reserve graph prefixes for inexact values",
       "group": "runtime",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
-      "summary": "Equivalent hook recovery 886bd04384 is public with preserved DCO, description and pending reviewer requests. First Pass3857 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery 886bd04384 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Combined checkpoint comparison of #17231, #17232 and #17233 on 50,000 files",
@@ -101028,8 +101565,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent hook recovery 886bd04384 is public with preserved DCO, description and pending reviewer requests. First Pass3857 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "disposition": "Equivalent recovery 886bd04384 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17233",
           "https://github.com/tamird/gvisor/commit/576430c42e0bb216b2611274a20d08463741c8a9",
@@ -101068,7 +101605,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8af-4fa4-bd7a-85cbcbc39514"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -101120,7 +101657,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17233,
           "old": "62fcd9150dab868889a3ca19af1144b62a75b688",
@@ -101332,7 +101869,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17233,
@@ -101761,6 +102299,115 @@
           "url": "https://github.com/gvisor/gvisor/pull/17233#issuecomment-7396527844",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "886bd0438458f472bd11b3d208176a1e2543d074",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239273/job/144708983592",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPbKA"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238980/job/144708983132",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPZXA"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239027/job/144708981749",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPT9Q"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239028/job/144708981886",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPUfg"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239002/job/144708981385",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPSiQ"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238967/job/144708981561",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPTOQ"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239047/job/144708981975",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPU1w"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239020/job/144708981901",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPUjQ"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234236315/job/144708972506",
+              "id": "CR_kwDOB9IlXs8AAAAhsVOv2g"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234238980/job/144708982522",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPW-g"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239028/job/144708984087",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPdFw"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239028/job/144708984215",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPdlw"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56409",
+              "id": "SC_kwDOB9IlXs8AAAAOHRMwWQ"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234266994",
+              "id": "SC_kwDOB9IlXs8AAAAOHRRZ6A"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsVNtCg"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3857",
+              "id": "SC_kwDOB9IlXs8AAAAOHSntwg"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -101785,7 +102432,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:17234",
@@ -102653,8 +103301,8 @@
       "url": "https://github.com/google/gvisor/pull/17240",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:18:32.134002+00:00",
-      "summary": "Equivalent hook recovery e6b0bba472 is public with preserved DCO, description and pending reviewer requests. First Pass3856 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery e6b0bba472 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Signed single-commit fork proposal",
@@ -102700,8 +103348,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "e6b0bba472e1d361d1322302bddfe4a6882a0ecb",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent hook recovery e6b0bba472 is public with preserved DCO, description and pending reviewer requests. First Pass3856 upload passed and real downstream jobs were admitted on this exact head. Remaining main/native/governance results are pending; no current-base performance or full-suite success is inferred.",
-        "nextAction": "Follow exact-head First Pass/main and native checks/reviews at terminal events. Preserve historical source-bound evidence and all independent performance/merge limits; no unchanged retry or duplicate notification.",
+        "disposition": "Equivalent recovery e6b0bba472 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/26a561422",
           "https://github.com/google/gvisor/pull/17240",
@@ -102713,7 +103361,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1563#01a1eae1-48c3-4eed-8e1b-7559d1aa4e1b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head terminal check/review or substantive source/quota event.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -102737,7 +103385,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:18:32.134002+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17240,
           "old": "b2bd2fd55badd184c83835883d14e26e38af499c",
@@ -102949,7 +103597,8 @@
               "status": "COMPLETED",
               "workflowName": ""
             }
-          ]
+          ],
+          "historicalPublicationRead": true
         },
         "firstPassAdmission": {
           "pr": 17240,
@@ -103378,6 +104027,115 @@
           "url": "https://github.com/gvisor/gvisor/pull/17240#issuecomment-7396528282",
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
           "bodyAndAttributionReadback": true
+        },
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "e6b0bba472e1d361d1322302bddfe4a6882a0ecb",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239697/job/144708985764",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPjpA"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239818/job/144708985542",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPixg"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239933/job/144708985681",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPjUQ"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239735/job/144708984808",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPf6A"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239719/job/144708985372",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPiHA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239777/job/144708984564",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPe9A"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239858/job/144708985455",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPibw"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239689/job/144708984884",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPgNA"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234235124/job/144708968144",
+              "id": "CR_kwDOB9IlXs8AAAAhsVOe0A"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239818/job/144708986062",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPkzg"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239735/job/144708987065",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPouQ"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234239735/job/144708987784",
+              "id": "CR_kwDOB9IlXs8AAAAhsVPriA"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47234266994",
+              "id": "SC_kwDOB9IlXs8AAAAOHRRSdw"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsVNkKQ"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3856",
+              "id": "SC_kwDOB9IlXs8AAAAOHS65Dw"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56408",
+              "id": "SC_kwDOB9IlXs8AAAAOHSdxVA"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -103402,7 +104160,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head terminal check/review or substantive source/quota event."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:bazel-contrib/bazel-gazelle:2510",
@@ -108687,8 +109446,8 @@
       "url": "https://github.com/google/gvisor/pull/17325",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:17:06.546009+00:00",
-      "summary": "Equivalent source recovery 57b6416d38 with DCO and rebase notice is public. Exact-head First Pass3853 upload passed and three real downstream jobs were admitted at the bounded read; main56407 and remaining native checks/reviews are still pending. Foreign export17437 and original source/footer identity are preserved. No full-current-base performance/test clearance is inferred.",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery 57b6416d38 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -108740,8 +109499,8 @@
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
-        "nextAction": "Follow exact-head First Pass3853/main56407 and native reviews at terminal events; preserve existing qualification/performance limits, no retry or duplicate reviewer request.",
-        "recheckCondition": "Exact-head terminal CI/review event or new quota diagnostic.",
+        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
+        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17437"
         ],
@@ -108770,7 +109529,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-04T00:17:06.546009+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "preparedHookRecovery": {
           "pr": 17325,
           "old": "e6bba3d9b6b7c2792d2e9b1b2f640f64fc9e6fc0",
@@ -108821,7 +109580,7 @@
           "decision": "No current importing-maintainer preserve-ref instruction or impending landing found in the bounded complete native feedback. Prepare only owned fork source; do not modify the foreign export, add unrelated export changes, or open a duplicate proposal.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json"
         },
-        "disposition": "Equivalent source recovery 57b6416d38 with DCO and rebase notice is public. Exact-head First Pass3853 upload passed and three real downstream jobs were admitted at the bounded read; main56407 and remaining native checks/reviews are still pending. Foreign export17437 and original source/footer identity are preserved. No full-current-base performance/test clearance is inferred.",
+        "disposition": "Equivalent recovery 57b6416d38 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
         "providerHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
         "firstPassAdmission": {
           "readAt": "2026-12-04T00:10:43.572746+00:00",
@@ -109236,6 +109995,121 @@
           "url": "https://github.com/gvisor/gvisor/pull/17325#issuecomment-7396466727",
           "id": 7396466727,
           "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n"
+        },
+        "nativeReviewRequests": [
+          {
+            "__typename": "User",
+            "login": "fvoznika"
+          }
+        ],
+        "canonicalCheckReview": {
+          "snapshotCommit": "de435b76c78176efc859fdedf54e1bdaca602bae",
+          "snapshotAt": "2026-12-04T00:46:28.393799+00:00",
+          "checkedAt": "2026-12-04T00:45:40.068346+00:00",
+          "head": "57b6416d38658f1c317be2223b8ab7ab5286239a",
+          "mergeable": "MERGEABLE",
+          "rawGithubReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "REVIEW_REQUIRED",
+          "approvedHead": null,
+          "checksComplete": true,
+          "contexts": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893038/job/144707797917",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHDnQ"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233892749/job/144707796431",
+              "id": "CR_kwDOB9IlXs8AAAAhsUG9zw"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893062/job/144707797643",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHCiw"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893099/job/144707797556",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHCNA"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893091/job/144707798278",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHFBg"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233892834/job/144707796505",
+              "id": "CR_kwDOB9IlXs8AAAAhsUG-GQ"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233892911/job/144707797034",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHAKg"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233892875/job/144707796834",
+              "id": "CR_kwDOB9IlXs8AAAAhsUG_Yg"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233887631/job/144707779486",
+              "id": "CR_kwDOB9IlXs8AAAAhsUF7ng"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233892749/job/144707796026",
+              "id": "CR_kwDOB9IlXs8AAAAhsUG8Og"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893099/job/144707799737",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHKuQ"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233893099/job/144707800235",
+              "id": "CR_kwDOB9IlXs8AAAAhsUHMqw"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47233917447",
+              "id": "SC_kwDOB9IlXs8AAAAOHRGsGQ"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhsUFOEA"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3853",
+              "id": "SC_kwDOB9IlXs8AAAAOHR8BEg"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56407",
+              "id": "SC_kwDOB9IlXs8AAAAOHSkh8Q"
+            }
+          ]
         }
       },
       "dcoCoordination": {
@@ -109256,7 +110130,8 @@
         "holdsPreserved": {},
         "disposition": "Owned equivalent source and DCO delivered; foreign export17437 unchanged."
       },
-      "recheckCondition": "Exact-head terminal CI/review event or new quota diagnostic."
+      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:bazelbuild/bazel:32541",
@@ -152742,9 +153617,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T23:47:26.875204+00:00",
+      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
       "group": "analysis",
-      "summary": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
+      "summary": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. RubyNoOp remains blocked by the original-permission FUSE fixture; the diagnostic narrows the source-level boundary without proving the rejecting mechanism. Separate zero-workload true probes and restoration passed, but do not explain or clear the original cleanup failure.",
       "findings": [
         {
           "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
@@ -153145,7 +154020,7 @@
           ]
         }
       ],
-      "nextStep": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
+      "nextStep": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm. RubyNoOp waits for compatible unchanged-permission fixture or identified original cleanup cause; no workload/timing or privilege expansion.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
@@ -153718,6 +154593,18 @@
         {
           "label": "Current-source original workload paired evidence",
           "url": "https://github.com/tamird/gvisor/actions/runs/47226994595/artifacts/15785451472"
+        },
+        {
+          "label": "Original RubyNoOp functional admission",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47232332826/artifacts/15787955000"
+        },
+        {
+          "label": "Bounded original-permission FUSE diagnostics",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47235350303/artifacts/15789166863"
+        },
+        {
+          "label": "Successful no-workload true/restoration only",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47237358893/artifacts/15788384650"
         }
       ],
       "reviewWatch": {
@@ -153976,14 +154863,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields.",
-        "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
-        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
+        "disposition": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. RubyNoOp remains blocked by the original-permission FUSE fixture; the diagnostic narrows the source-level boundary without proving the rejecting mechanism. Separate zero-workload true probes and restoration passed, but do not explain or clear the original cleanup failure.",
+        "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm. RubyNoOp waits for compatible unchanged-permission fixture or identified original cleanup cause; no workload/timing or privilege expansion.",
+        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. RubyNoOp requires compatible unchanged-permission fixture evidence or a concrete original cleanup diagnosis.",
         "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-03T22:50:41.877877+00:00",
+        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -154040,9 +154927,82 @@
           ],
           "productBinding": "All18 product identities and cleanup verified for completed syscall/CPU/Memory;no fine-equivalence claim",
           "rubyNoOp": {
-            "run": 45722340702,
-            "state": "AA and admitted AB complete",
-            "scope": "All eight original leaves;100 children/800rows;40contrasts perphase unflagged. Primary95%CIs AA1–6%/AB1–5%;ancillary11%/10%;medians−3.01%to+1.98%;no equivalence claim."
+            "source": "4d86c240c58d034d83530ba3ebe7d62253402e0e",
+            "run": 47232332826,
+            "state": "BLOCKED: fixture compatibility on this worker, original permissions preserved",
+            "target": "//test/benchmarks/fs:rubynoop_paired_preflight_test",
+            "scope": "Original eight clean/dirty bindfs/fusefs/rootfs/tmpfs leaves at N=1. Preserve original pinned image; the NoOp program is byte-identical to current source. Fastlane image changes are unrelated and this does not qualify RubySpec.",
+            "fixture": "Reuse the qualified bdc0d03ba1 FUSE device mapping only in the qualification projection; same root/cache-reset helper and unchanged recorder.",
+            "artifact": 15787955000,
+            "baselineFailedLeaves": [
+              "page_cache.clean/filesystem.fusefs",
+              "page_cache.dirty/filesystem.fusefs"
+            ],
+            "candidateState": "No workload child reached candidate; preflight stopped after baseline warmup failure.",
+            "all18ProductsVerified": true,
+            "distinctFrom": "The retained GRPC ENOSYS ConfigureMMap hold; this failure occurs during FUSE server creation.",
+            "nextAction": "No Ruby timing or privilege request. Recheck if a compatible unchanged-permission fixture becomes available. Failure-path restoration remains unexplained; separate no-workload restoration passes.",
+            "diagnostic": {
+              "source": "2edbd412e462d12494f9c5f09bdc22fe4b350a28",
+              "run": 47235350303,
+              "state": "TERMINAL FAILURE; no statistical sampling",
+              "scope": "One baseline clean FUSE leaf; existing strace filtered to open/openat/stat/newfstatat/mount and three named restoration guards. Original container and exec privileges unchanged. No statistical samples.",
+              "artifact": 15789166863,
+              "terminalCompletionHandle": 96814,
+              "rawArchiveSha256": "9721e475c10853132027c0e5b11b9c46cf1dbf05e5e9cfc8300579255619b4ca",
+              "observed": [
+                "Baseline clean-FUSE only, warmup pair -1 arm A; exited 1 before any candidate workload.",
+                "/dev/fuse openat(O_RDWR) succeeded, fd 8.",
+                "newfstatat(/data) succeeded immediately before NewServer EPERM.",
+                "No mount entry/exit appears in filtered trace; OCI seccomp was applied."
+              ],
+              "inference": "Pinned go-fuse v2.3.0 mountDirect has only open, stat and mount raw-error returns. With open/stat proven successful, mount is the source-level failing boundary; the trace does not prove whether OCI seccomp or a capability check rejected it.",
+              "cleanup": "None of the three final runtimes/containers/experimental mismatch markers appeared. ret=1 was already set by an earlier cleanup operation; existing logs do not identify that operation. Restoration is not proven.",
+              "privileges": "Unchanged; no CAP_SYS_ADMIN addition, no container-privileged or seccomp override."
+            },
+            "originalPrivilegeContract": "Qualified0452 created containers with CapAdd=nil, Privileged=false and SecurityOpts=nil; only FUSE ExecOpts.Privileged=true. No explicit original container SYS_ADMIN grant established, so no added capability is authorized.",
+            "restorationOnly": {
+              "source": "faa42bdfc45855dc4b9da58469fae49d4407a03d",
+              "run": 47237358893,
+              "artifact": 15788384650,
+              "result": "PASS",
+              "all18ProductHashesVerified": true,
+              "runtimeProbes": [
+                "runc",
+                "benchmark-baseline",
+                "benchmark-candidate"
+              ],
+              "workloadInvocations": 0,
+              "commandExit": 0,
+              "cleanupExit": 0,
+              "permissions": "Unchanged",
+              "limits": "Verifies successful no-workload restoration on this worker. Does not explain or clear prior failure-path cleanup ret=1, and does not admit FUSE RubyNoOp or statistical samples.",
+              "nextAction": "RubyNoOp remains fixture compatibility blocked under original permissions; retain prior cleanup failure separately. No repeated workload or access expansion.",
+              "artifactSha256": "0d63c174dde89bfa66289251e10ad128e73c4ade64084a641d4ac14897298ae8",
+              "assertions": "Original runtime registrations, empty containers, experimental state, configuration contents/metadata, owned runtime/config removal and original image tags restored; pinned Ruby/Alpine IDs unchanged.",
+              "priorSetupFailure": {
+                "run": 47236848083,
+                "artifact": 15787634367,
+                "scope": "Optional relative-manifest check failed before Docker setup; corrected through existing workflow run_arguments with unchanged source."
+              }
+            },
+            "baselineCompletedLeaves": [
+              "BenchmarkRubyNoOpTest/page_cache.clean/filesystem.bindfs-4",
+              "BenchmarkRubyNoOpTest/page_cache.dirty/filesystem.bindfs-4",
+              "BenchmarkRubyNoOpTest/page_cache.clean/filesystem.tmpfs-4",
+              "BenchmarkRubyNoOpTest/page_cache.dirty/filesystem.tmpfs-4",
+              "BenchmarkRubyNoOpTest/page_cache.clean/filesystem.rootfs-4",
+              "BenchmarkRubyNoOpTest/page_cache.dirty/filesystem.rootfs-4"
+            ],
+            "functionalOnly": "Six baseline non-FUSE N1 leaves completed. Smoke times are discarded; both original FUSE leaves failed at NewServer before any candidate workload/statistical sample.",
+            "originalFailure": {
+              "error": "fuse.NewServer: operation not permitted",
+              "cleanup": "HOST_DOCKER_CLEANUP_BLOCKED: daemon restoration failed. The aggregated check does not identify which restoration assertion failed; no cleanup0 claim.",
+              "unresolved": true
+            },
+            "receipt": "/private/tmp/gvisor-layout-rebase-20261203/performance/current-performance-receipt.json:rubyNoOp",
+            "owner": "analysis_delivery",
+            "recheckCondition": "A compatible fixture under unchanged original permissions becomes available or the existing failure-path cleanup cause is identified. No repeated workload, timing, privilege request or expansion."
           },
           "rubySpec": {
             "state": "Three functional assertion failures during incomplete candidate/candidate AA; no benchstat or AB",
@@ -169734,5 +170694,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T00:18:32.134002+00:00"
+  "updatedAt": "2026-12-04T00:51:34.641943+00:00"
 }
