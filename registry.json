@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T18:45:56.019005+00:00",
+    "updatedAt": "2026-12-04T18:54:09.189542+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12719,13 +12719,13 @@
       "title": "Run the added-file license check with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
       "group": "rbe",
-      "status": "Exact replacement source review pending",
-      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
-      "summary": "Replacement c093f0d44 deletes the old shell checker and launcher; the sole workflow invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy. Native checks passed two added known files, excluded the exact excluded-to-in-scope R100 rename, and correctly rejected missing copyright. Buildifier and independent review passed. RBE passed the same two inputs on the pre-rename-fix overlay with unchanged checker/BUILD and selected bytes; that result does not qualify final rename selection remotely.",
+      "status": "All-files revision requested; publication held",
+      "updatedAt": "2026-12-04T18:54:09.189542+00:00",
+      "summary": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening decision is retired. Root owns the replacement revision; retained added-file qualification is historical and does not qualify the new all-files scope.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact c093f0d44 and decides whether to open one standalone PR. Root owns publication after approval; withdrawn b176 remains historical.",
-        "recheckCondition": "Tamir answers the replacement exact-source decision or substantive source feedback requires revision.",
+        "nextAction": "Root replaces added-file selection with an always-all-files Bazel check, relying on normal action caching. Qualify and review the replacement before any new exact-source opening question; do not publish c093f0d44.",
+        "recheckCondition": "Root reports a qualified/reviewable all-files replacement or the user changes scope.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
         "historicalExtractionScopes": [
@@ -12787,6 +12787,38 @@
               "observedAt": "2026-12-04T16:37:40.035973+00:00",
               "method": "Exact git ls-remote ref and immutable GitHub commit readback"
             }
+          },
+          {
+            "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+            "scope": {
+              "entryPoint": "Sole workflow directly invokes Bazel Python test",
+              "oldShellChecker": "deleted",
+              "oldLauncher": "deleted",
+              "renamePolicy": "Whole-tree rename detection before file policy"
+            },
+            "qualification": {
+              "nativeAddedKnownFiles": {
+                "checked": 2,
+                "result": "PASS"
+              },
+              "nativeR100ExcludedToInScopeRename": {
+                "checked": 0,
+                "result": "PASS"
+              },
+              "nativeMissingCopyright": {
+                "result": "Expected failure confirmed"
+              },
+              "Buildifier": "PASS",
+              "independentReview": "CLEAR",
+              "RBE": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47393091628",
+                "result": "PASS; actual remote test for two same inputs",
+                "scope": "Pre-rename-fix overlay; checker/BUILD and selected file bytes unchanged. Final rename selection is qualified by native evidence, not this remote run."
+              },
+              "provenance": "Root exact-source qualification/review handoff; no new run or watcher."
+            },
+            "retiredAt": "2026-12-04T18:54:09.189542+00:00",
+            "reason": "Direct user requested all-files semantics instead."
           }
         ],
         "historicalBranchRefObservations": [
@@ -12802,9 +12834,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
-        "disposition": "Replacement c093f0d44 deletes the old shell checker and launcher; the sole workflow invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy. Native checks passed two added known files, excluded the exact excluded-to-in-scope R100 rename, and correctly rejected missing copyright. Buildifier and independent review passed. RBE passed the same two inputs on the pre-rename-fix overlay with unchanged checker/BUILD and selected bytes; that result does not qualify final rename selection remotely.",
-        "stage": "Replacement reviewed; exact standalone opening decision pending.",
+        "curatedAt": "2026-12-04T18:54:09.189542+00:00",
+        "disposition": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening decision is retired. Root owns the replacement revision; retained added-file qualification is historical and does not qualify the new all-files scope.",
+        "stage": "All-files revision active; no publication decision.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12848,6 +12880,14 @@
             "scope": "Pre-rename-fix overlay; checker/BUILD and selected file bytes unchanged. Final rename selection is qualified by native evidence, not this remote run."
           },
           "provenance": "Root exact-source qualification/review handoff; no new run or watcher."
+        },
+        "requestedRevision": {
+          "selection": "Always check all files",
+          "caching": "Let Bazel cache",
+          "addedFileSemantics": false,
+          "owner": "root",
+          "status": "Active source revision",
+          "provenance": "Direct user instruction relayed by root; no new approval inferred."
         }
       },
       "evidence": [
@@ -12887,6 +12927,21 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T17:53:19.298523+00:00",
           "note": "Tamir rejected this additive extraction and requested replacing the existing path, considering removal of the shell entry point. Publication request withdrawn; replacement must be qualified before a new decision."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+          "title": "Run the added-file license check with Bazel",
+          "summary": "Open one standalone PR for the reviewed replacement of the existing shell path?",
+          "body": "Open one standalone PR for c093f0d44, “Run the added-file license check with Bazel”? It deletes the old shell checker and launcher; the sole workflow now invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy.\n\nNative checks passed two added known files, checked zero files for the excluded-to-in-scope R100 rename, and correctly rejected a file missing copyright. Buildifier and independent review passed. The actual remote test passed the same two inputs on the pre-rename-fix overlay; checker/BUILD and selected bytes were unchanged, so remote evidence is limited to those inputs.",
+          "requestedAt": "2026-12-04T18:07:24.066265+00:00",
+          "reviewCommand": "git show c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T18:54:09.189542+00:00",
+          "note": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening ask is retired. Root owns the revision; no new approval question until replacement is qualified/reviewable."
         }
       ],
       "refinement": {
@@ -12896,18 +12951,6 @@
         "after": {
           "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6"
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
-        "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
-        "title": "Run the added-file license check with Bazel",
-        "summary": "Open one standalone PR for the reviewed replacement of the existing shell path?",
-        "body": "Open one standalone PR for c093f0d44, “Run the added-file license check with Bazel”? It deletes the old shell checker and launcher; the sole workflow now invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy.\n\nNative checks passed two added known files, checked zero files for the excluded-to-in-scope R100 rename, and correctly rejected a file missing copyright. Buildifier and independent review passed. The actual remote test passed the same two inputs on the pre-rename-fix overlay; checker/BUILD and selected bytes were unchanged, so remote evidence is limited to those inputs.",
-        "requestedAt": "2026-12-04T18:07:24.066265+00:00",
-        "reviewCommand": "git show c093f0d44ca059ea737ccfeb0155f4ca777800f6"
       }
     },
     {
@@ -176432,5 +176475,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:45:56.019005+00:00"
+  "updatedAt": "2026-12-04T18:54:09.189542+00:00"
 }
