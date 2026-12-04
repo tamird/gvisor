@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T20:02:05.812668+00:00",
+    "updatedAt": "2026-12-04T20:10:57.660488+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12715,19 +12715,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+      "head": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+      "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99",
       "group": "rbe",
-      "status": "Exact maintained-Make source review pending",
-      "updatedAt": "2026-12-04T20:02:05.812668+00:00",
-      "summary": "Exact 55bb485e2c keeps the maintained Make governance-check entry alive: it owns both license/governance Bazel labels, and CI calls make DOCKER_BUILD=false governance-check. The required fileheader status remains and top-level read-only permissions replace redundant job permissions. Exact new GNU Make entry passed all three checks locally; actionlint and narrow source review are clear. Prior RBE checks retain unchanged checker/build scope and did not exercise the new Make entry. One exact standalone opening decision is pending.",
+      "status": "Exact HTTPS-only source review pending",
+      "updatedAt": "2026-12-04T20:10:57.660488+00:00",
+      "summary": "Exact 26d2728885 is ready for a standalone opening decision: all project Apache header URLs use HTTPS, and the Go checker no longer folds HTTP/HTTPS. Independent review verified 3,320 files/3,321 line pairs as exact URL changes plus one checker simplification; LICENSE and .patch context remain unchanged. Native Make passed; actual remote header and existing Go-generics tests passed, while both governance checks passed from cache. Prior 55bb decision is superseded; no upstream PR is authorized by the source request alone.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact 55bb485e2c and decides whether to open one standalone PR. Root owns publication after approval; no range-diff or duplicate qualification.",
-        "recheckCondition": "Tamir answers exact-source opening decision or substantive source feedback requires revision.",
+        "nextAction": "Tamir reviews exact 26d2728885 and decides whether to open one standalone PR. Root owns delivery after approval. No range-diff, duplicate qualification or automatic upstream opening.",
+        "recheckCondition": "Tamir answers this exact-source opening decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+        "sourceHead": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -12937,6 +12937,49 @@
             },
             "reason": "Narrow maintained Make-entry follow-up",
             "recordedAt": "2026-12-04T20:02:05.812668+00:00"
+          },
+          {
+            "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+            "qualification": {
+              "nativeMakeEntry": {
+                "source": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+                "command": "make DOCKER_BUILD=false governance-check",
+                "make": "GNU Make",
+                "targets": 3,
+                "passed": 3,
+                "result": "PASS"
+              },
+              "actionlint": "PASS",
+              "narrowIndependentReview": {
+                "before": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+                "after": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+                "result": "CLEAR, severity none",
+                "scope": "Only Makefile and governance workflow; complete prior source review retained."
+              },
+              "retainedRBE": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+                "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+                "targets": 3,
+                "passed": 3,
+                "scope": "Unchanged Go checker/rule and build inputs. Remote did not exercise the new Make entry; exact new Make entry is qualified locally. The changed Makefile test-data input is not represented as a new remote run."
+              },
+              "GitPathspecParityFiles": 3384,
+              "headerProfile": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+                "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+                "TestRunnerActionSeconds": 3.827,
+                "remoteProcessSeconds": 0.307,
+                "uploadMissingInputsSeconds": 1.333,
+                "MerkleConstructionSecondsIncludedInUpload": 1.174,
+                "remoteQueueSeconds": 1.107,
+                "workerFetchSeconds": 0.616,
+                "repositoryEnumerationMaterializationSeconds": 3.193,
+                "scope": "Recorded cold Linux profile supports keeping one owning test; splitting still pays repository work and adds scheduler actions. No new timing or universal cost claim."
+              },
+              "provenance": "Root exact new-entry local result plus previous immutable RBE and narrow full-diff review; no duplicate tests."
+            },
+            "reason": "Requested project-wide HTTPS-only header normalization",
+            "recordedAt": "2026-12-04T20:10:57.660488+00:00"
           }
         ],
         "historicalBranchRefObservations": [
@@ -12952,9 +12995,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T20:02:05.812668+00:00",
-        "disposition": "Exact 55bb485e2c keeps the maintained Make governance-check entry alive: it owns both license/governance Bazel labels, and CI calls make DOCKER_BUILD=false governance-check. The required fileheader status remains and top-level read-only permissions replace redundant job permissions. Exact new GNU Make entry passed all three checks locally; actionlint and narrow source review are clear. Prior RBE checks retain unchanged checker/build scope and did not exercise the new Make entry. One exact standalone opening decision is pending.",
-        "stage": "Maintained Make-entry follow-up reviewed/qualified; exact opening decision pending.",
+        "curatedAt": "2026-12-04T20:10:57.660488+00:00",
+        "disposition": "Exact 26d2728885 is ready for a standalone opening decision: all project Apache header URLs use HTTPS, and the Go checker no longer folds HTTP/HTTPS. Independent review verified 3,320 files/3,321 line pairs as exact URL changes plus one checker simplification; LICENSE and .patch context remain unchanged. Native Make passed; actual remote header and existing Go-generics tests passed, while both governance checks passed from cache. Prior 55bb decision is superseded; no upstream PR is authorized by the source request alone.",
+        "stage": "HTTPS-only source qualified/reviewed; one exact standalone opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12976,45 +13019,44 @@
           "checker": "Go",
           "selection": "Native Git pathspec filtering of all tracked policy files",
           "workflow": "make governance-check owns both Bazel checks; CI calls make DOCKER_BUILD=false governance-check. Required fileheader status retained; redundant job permissions removed, top-level contents:read inherited.",
-          "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch."
+          "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch.",
+          "ApacheURLs": "All project Apache header URLs normalized to HTTPS; checker no longer folds HTTP/HTTPS. Verbatim LICENSE and patch removal context remain unchanged."
         },
         "qualification": {
           "nativeMakeEntry": {
-            "source": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+            "source": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
             "command": "make DOCKER_BUILD=false governance-check",
-            "make": "GNU Make",
-            "targets": 3,
-            "passed": 3,
-            "result": "PASS"
+            "result": "PASS; root verified"
           },
-          "actionlint": "PASS",
-          "narrowIndependentReview": {
-            "before": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
-            "after": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+          "remote": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47415176736",
+            "toolingChild": "7e6b5df303",
+            "sourceGuard": "Exact checkout/source preservation PASS",
+            "actualHeaderTest": {
+              "result": "PASS",
+              "seconds": 0.4
+            },
+            "actualExistingGoGenericsTest": {
+              "result": "PASS",
+              "seconds": 0.1
+            },
+            "governanceChecks": "Both PASS from cache",
+            "remoteActions": 17,
+            "remoteCacheHits": 19,
+            "elapsedSeconds": 50.768,
+            "scope": "Owning headers/governance and existing Go-generics test, not a full generator suite or full pipeline."
+          },
+          "independentReview": {
+            "source": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+            "deltaFrom": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
             "result": "CLEAR, severity none",
-            "scope": "Only Makefile and governance workflow; complete prior source review retained."
-          },
-          "retainedRBE": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
-            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
-            "targets": 3,
-            "passed": 3,
-            "scope": "Unchanged Go checker/rule and build inputs. Remote did not exercise the new Make entry; exact new Make entry is qualified locally. The changed Makefile test-data input is not represented as a new remote run."
-          },
-          "GitPathspecParityFiles": 3384,
-          "headerProfile": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
-            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
-            "TestRunnerActionSeconds": 3.827,
-            "remoteProcessSeconds": 0.307,
-            "uploadMissingInputsSeconds": 1.333,
-            "MerkleConstructionSecondsIncludedInUpload": 1.174,
-            "remoteQueueSeconds": 1.107,
-            "workerFetchSeconds": 0.616,
-            "repositoryEnumerationMaterializationSeconds": 3.193,
-            "scope": "Recorded cold Linux profile supports keeping one owning test; splitting still pays repository work and adds scheduler actions. No new timing or universal cost claim."
-          },
-          "provenance": "Root exact new-entry local result plus previous immutable RBE and narrow full-diff review; no duplicate tests."
+            "verifiedFiles": 3320,
+            "verifiedChangedLinePairs": 3321,
+            "onlyNonURLChange": "readHeader writes normalized line directly; HTTP/HTTPS replacement removed",
+            "preserved": "No LICENSE or .patch files changed; no literal HTTP Apache URL remains outside those exceptions",
+            "generators": "Generator/input/golden headers migrate together; no generator logic change or line-structure change.",
+            "provenance": "Independent full-delta machine verification and scoped generator source read; no duplicate Bazel run."
+          }
         },
         "requestedRevision": {
           "selection": "Always check all files",
@@ -13090,6 +13132,14 @@
         {
           "label": "Exact maintained-Make standalone candidate",
           "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38"
+        },
+        {
+          "label": "Exact HTTPS-only all-source candidate",
+          "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99"
+        },
+        {
+          "label": "Actual header/generics and cached governance qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47415176736"
         }
       ],
       "settledReviews": [
@@ -13152,19 +13202,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T20:02:05.812668+00:00",
           "note": "User asked whether the maintained make governance-check entry was dead. Superseded by 55bb, which owns both checks in Make and uses that native entry in CI. No code/DCO approval inferred for the replacement."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one standalone PR for the all-source license check through the maintained Make entry?",
+          "body": "Open one standalone PR for 55bb485e2c, “Check all source license headers with Bazel”? It checks tracked policy files with Go and Git pathspecs. The existing make governance-check target owns both checks; CI calls that target natively and retains fileheader.\n\nThe exact new GNU Make entry passed all three checks locally; actionlint and source review are clear. Earlier Linux RBE checks cover the unchanged checker/build inputs, not execution of the new Make entry. Existing BSD/MIT notices and the reviewed header normalizations remain.",
+          "requestedAt": "2026-12-04T20:02:05.812668+00:00",
+          "reviewCommand": "git show 55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T20:10:57.660488+00:00",
+          "note": "Tamir requested normalization of all project Apache header URLs to HTTPS and removal of HTTP/HTTPS folding. Superseded by exact 26d2728885; no publication authority inferred from the source request."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+        "head": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
         "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+        "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99",
         "title": "Check all source license headers with Bazel",
-        "summary": "Open one standalone PR for the all-source license check through the maintained Make entry?",
-        "body": "Open one standalone PR for 55bb485e2c, “Check all source license headers with Bazel”? It checks tracked policy files with Go and Git pathspecs. The existing make governance-check target owns both checks; CI calls that target natively and retains fileheader.\n\nThe exact new GNU Make entry passed all three checks locally; actionlint and source review are clear. Earlier Linux RBE checks cover the unchanged checker/build inputs, not execution of the new Make entry. Existing BSD/MIT notices and the reviewed header normalizations remain.",
-        "requestedAt": "2026-12-04T20:02:05.812668+00:00",
-        "reviewCommand": "git show 55bb485e2cbefdb70fda53f99f8d47188fa19f38"
+        "summary": "Open one standalone PR for the reviewed HTTPS-only all-source license check?",
+        "body": "Open one standalone PR for 26d2728885, “Check all source license headers with Bazel”? The Go check uses Git-selected tracked inputs and the maintained Make governance entry. Project Apache header URLs are normalized to HTTPS, so the checker no longer maps between HTTP and HTTPS. LICENSE and patch removal context remain unchanged.\n\nNative Make passed. The header and existing Go-generics tests actually passed remotely; both governance checks passed from cache. Independent source review is clear.",
+        "requestedAt": "2026-12-04T20:10:57.660488+00:00",
+        "reviewCommand": "git show 26d27288852b9bd23b4c5b53ea3766936f6a5b99"
       }
     },
     {
@@ -177351,5 +177416,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T20:02:05.812668+00:00"
+  "updatedAt": "2026-12-04T20:10:57.660488+00:00"
 }
