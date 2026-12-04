@@ -59,7 +59,18 @@ elif pool == "gvisor-gpu":
         check=True,
         timeout=30,
     )
-    oci = {"cdi_devices": ["nvidia.com/gpu=all"]}
+    sample = Path("/opt/gvisor-rbe/vectorAdd")
+    if not sample.is_file() or not os.access(sample, os.X_OK):
+        raise SystemExit("The pinned GPU VM image must provide vectorAdd")
+    oci = {
+        "cdi_devices": ["nvidia.com/gpu=all"],
+        "mounts": [{
+            "type": "bind",
+            "source": str(sample),
+            "destination": str(sample),
+            "options": ["bind", "ro", "nosuid", "nodev"],
+        }],
+    }
 else:
     raise SystemExit(f"Unknown executor pool {pool!r}")
 
