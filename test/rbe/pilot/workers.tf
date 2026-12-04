@@ -12,11 +12,18 @@ variable "project" {
   description = "GCP project approved for the isolated pilot."
 }
 
+variable "subnet" {
+  description = "Existing private subnet shared by both pilot workers."
+  type = object({
+    name   = string
+    region = string
+  })
+}
+
 variable "workers" {
   description = "At most one worker per device profile. An empty map creates no workers."
   type = map(object({
     zone                 = string
-    subnetwork           = string
     boot_image           = string
     service_account      = string
     executor_key_version = string
@@ -42,6 +49,37 @@ variable "workers" {
   }
 }
 
+data "google_compute_subnetwork" "pilot" {
+  count   = length(var.workers) == 0 ? 0 : 1
+  project = var.project
+  name    = var.subnet.name
+  region  = var.subnet.region
+}
+
+resource "google_compute_router" "pilot" {
+  count   = length(data.google_compute_subnetwork.pilot)
+  project = var.project
+  name    = "gvisor-rbe-pilot"
+  region  = var.subnet.region
+  network = data.google_compute_subnetwork.pilot[0].network
+}
+
+resource "google_compute_router_nat" "pilot" {
+  count   = length(google_compute_router.pilot)
+  project = var.project
+  name    = "gvisor-rbe-pilot"
+  region  = var.subnet.region
+  router  = google_compute_router.pilot[0].name
+
+  nat_ip_allocate_option             = "AUTO_ONLY"
+  source_subnetwork_ip_ranges_to_nat = "LIST_OF_SUBNETWORKS"
+
+  subnetwork {
+    name                    = data.google_compute_subnetwork.pilot[0].self_link
+    source_ip_ranges_to_nat = ["PRIMARY_IP_RANGE"]
+  }
+}
+
 resource "google_compute_instance" "worker" {
   for_each     = var.workers
   project      = var.project
@@ -56,9 +94,11 @@ resource "google_compute_instance" "worker" {
     }
   }
 
-  # Use an existing private subnet with outbound access to BuildBuddy.
+  # Register with BuildBuddy through NAT without a public VM address.
+  depends_on = [google_compute_router_nat.pilot]
+
   network_interface {
-    subnetwork = each.value.subnetwork
+    subnetwork = data.google_compute_subnetwork.pilot[0].self_link
   }
 
   service_account {
