@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:15:07.089069+00:00",
+    "updatedAt": "2026-12-04T16:16:43.423386+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45655,8 +45655,8 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-04T16:15:07.089069+00:00",
-      "summary": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open.",
+      "updatedAt": "2026-12-04T16:16:43.423386+00:00",
+      "summary": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open. Native DCO passed; both architecture Do checks are running and First Pass is pending.",
       "evidence": [
         {
           "label": "Latest exact-head review",
@@ -45907,7 +45907,7 @@
         "observedAt": "2026-11-24T20:51:36.949756+00:00",
         "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
-        "disposition": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open.",
+        "disposition": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open. Native DCO passed; both architecture Do checks are running and First Pass is pending.",
         "nextAction": "Follow Etienne’s already-pending review, private freestanding adapter integration and actual exact-head native CI. Do not duplicate the notice/review request, rerun passed qualification, or infer the private gate is resolved.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
@@ -45937,7 +45937,7 @@
           "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
         ],
         "recheckCondition": "Actual private-adapter/maintainer response, exact-head native CI or substantive integration/source event.",
-        "curatedAt": "2026-12-04T16:15:07.089069+00:00",
+        "curatedAt": "2026-12-04T16:16:43.423386+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
         "qualificationOwner": "approved_rebase_queue",
         "currentBaseQualification": {
@@ -46182,7 +46182,18 @@
             "reviewDecision": "CHANGES_REQUESTED",
             "verifiedPendingReviewer": "EtiennePerot",
             "requestInventoryComplete": false,
-            "autoMergeRequest": null
+            "autoMergeRequest": null,
+            "checks": {
+              "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+              "recordedAt": "2026-12-04T16:16:43.423386+00:00",
+              "DCO": "SUCCESS",
+              "do-tests (amd64)": "IN_PROGRESS",
+              "do-tests (arm64)": "IN_PROGRESS",
+              "buildkite/first-pass/pr": "PENDING",
+              "verifiedPendingReviewer": "EtiennePerot",
+              "provenance": "Root actual post-push native readback; reused without duplicate provider reads.",
+              "limits": "Native checks are incomplete; private adapter and changes-requested gate remain open."
+            }
           },
           "equivalence": {
             "sevenNonREADMEsPatchesExact": true,
@@ -46806,7 +46817,18 @@
               }
             }
           }
-        ]
+        ],
+        "deliveredNativeChecks": {
+          "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "recordedAt": "2026-12-04T16:16:43.423386+00:00",
+          "DCO": "SUCCESS",
+          "do-tests (amd64)": "IN_PROGRESS",
+          "do-tests (arm64)": "IN_PROGRESS",
+          "buildkite/first-pass/pr": "PENDING",
+          "verifiedPendingReviewer": "EtiennePerot",
+          "provenance": "Root actual post-push native readback; reused without duplicate provider reads.",
+          "limits": "Native checks are incomplete; private adapter and changes-requested gate remain open."
+        }
       },
       "dcoAmendment": {
         "oldHead": "4e034130e26ee192130ec828c5ea135612536f26",
@@ -174669,5 +174691,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:15:07.089069+00:00"
+  "updatedAt": "2026-12-04T16:16:43.423386+00:00"
 }
