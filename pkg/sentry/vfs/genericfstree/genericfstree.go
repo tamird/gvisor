@@ -81,7 +81,7 @@ func SetParentAndName(fs *Filesystem, d, newParent *Dentry, newName string) {
 	fs.ancestryMu.Lock()
 	defer fs.ancestryMu.Unlock()
 	d.parent.Store(newParent)
-	d.name = newName // +checklocksignore: fs.ancestryMu is locked; caller holds filesystem rename lock.
+	d.name = newName
 }
 
 // IsAncestorDentry returns true if d is an ancestor of d2; that is, d is
@@ -132,7 +132,7 @@ func PrependPath(fs *Filesystem, vfsroot vfs.VirtualDentry, mnt *vfs.Mount, d *D
 		if parent == nil {
 			return vfs.PrependPathAtNonMountRootError{}
 		}
-		b.PrependComponent(d.name) // +checklocksignore: fs.ancestryMu is read-locked.
+		b.PrependComponent(d.name)
 		d = parent
 	}
 }
