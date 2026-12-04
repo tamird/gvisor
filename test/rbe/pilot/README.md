@@ -11,9 +11,9 @@ The Terraform module starts at zero workers. For an approved project and subnet,
 enable one profile at a time to check registration before starting both.
 Startup installs the checksum-pinned BuildBuddy executor and crun. Use images
 with Python 3.11 or newer, a default route, and iptables with host NAT support.
-The GPU image supplies an L4-compatible driver, NVIDIA CDI tools, and the
-compiled NVIDIA CUDA sample at `/opt/gvisor-rbe/vectorAdd`. Give each worker
-service account access to its own numbered executor-key secret version.
+The GPU VM provides an L4-compatible driver and the NVIDIA CDI tools. A managed
+Bazel action compiles vectorAdd from a pinned CUDA test image. Give each
+worker service account access to its own numbered executor-key secret version.
 
 Dispatch **Device pilot** first. Match the two TestRunner executions in
 BuildBuddy to the registered `gvisor-kvm` and `gvisor-gpu` workers. Check the

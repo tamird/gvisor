@@ -31,15 +31,18 @@ import (
 	"gvisor.dev/gvisor/pkg/test/testutil"
 )
 
-const vectorAdd = "/opt/gvisor-rbe/vectorAdd"
-
 func TestCUDAVectorAdd(t *testing.T) {
 	runsc, err := testutil.FindRunsc()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(vectorAdd); err != nil {
-		t.Fatalf("find CUDA sample in worker image: %v", err)
+	vectorAdd, err := testutil.FindFile("test/rbe/vectorAdd")
+	if err != nil {
+		t.Fatal(err)
+	}
+	vectorAdd, err = filepath.Abs(vectorAdd)
+	if err != nil {
+		t.Fatal(err)
 	}
 
 	bundle := t.TempDir()
