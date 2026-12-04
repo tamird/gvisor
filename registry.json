@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T15:41:48.078517+00:00",
+    "updatedAt": "2026-12-04T16:04:18.856931+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45655,8 +45655,8 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-11-24T20:51:36.949756+00:00",
-      "summary": "The approved c125 source and reply are delivered. Manning review6045601923 is an explicitly experimental automated COMMENTED recommendation reporting external local checks, not a formal approval or our qualification. Native checks and DCO pass; FirstPass2658 retains its verified pre-agent rolling 30-day quota. Etienne’s CHANGES_REQUESTED and internal freestanding adapter integration remain open.",
+      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
+      "summary": "Current-base fork candidate 0487b60f71 has verified AMD64 public-toolchain build/export evidence: all three *_binary targets passed, and the earlier run completed //:go_export plus five assembler cases despite its separate bad-label failure. Public source remains c125b0e272. Etienne’s CHANGES_REQUESTED and private freestanding adapter integration remain open; these builds do not settle them.",
       "evidence": [
         {
           "label": "Latest exact-head review",
@@ -45797,6 +45797,18 @@
         {
           "label": "Published revision",
           "url": "https://github.com/tamird/gvisor/commit/4e034130e"
+        },
+        {
+          "label": "Corrected three sidecar binary targets",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47370396877"
+        },
+        {
+          "label": "Existing archive and assembler partial successes",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47368755242"
+        },
+        {
+          "label": "Exact current-base native candidate",
+          "url": "https://github.com/tamird/gvisor/commit/0487b60f71ac65b47f3b1a1e3ffa313e1766c242"
         }
       ],
       "number": 16522,
@@ -45889,8 +45901,8 @@
         "observedAt": "2026-11-24T20:51:36.949756+00:00",
         "sourceHead": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
         "mergeable": "MERGEABLE",
-        "disposition": "The approved c125 source and reply are delivered. Manning review6045601923 is an explicitly experimental automated COMMENTED recommendation reporting external local checks, not a formal approval or our qualification. Native checks and DCO pass; FirstPass2658 retains its verified pre-agent rolling 30-day quota. Etienne’s CHANGES_REQUESTED and internal freestanding adapter integration remain open.",
-        "nextAction": "Root follows requested current-head maintainer re-review and internal adapter/landing conditions. Preserve existing source, private-cleaner and workload limits; no source/reply repeat, unchanged CI retry or duplicate outreach.",
+        "disposition": "Current-base fork candidate 0487b60f71 has verified AMD64 public-toolchain build/export evidence: all three *_binary targets passed, and the earlier run completed //:go_export plus five assembler cases despite its separate bad-label failure. Public source remains c125b0e272. Etienne’s CHANGES_REQUESTED and private freestanding adapter integration remain open; these builds do not settle them.",
+        "nextAction": "Root follows the existing private freestanding adapter and Etienne review conditions and evaluates any separate source-delivery step under existing authority. Do not repeat the passed assembler unit, infer private acceptance, retry unchanged qualification or send duplicate outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -45918,8 +45930,8 @@
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682382293",
           "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
         ],
-        "recheckCondition": "Actual maintainer review, admitted CI, integration or source change.",
-        "curatedAt": "2026-11-20T23:27:51.953187+00:00",
+        "recheckCondition": "Actual private-adapter/maintainer acceptance or a substantive source finding changes the existing gate.",
+        "curatedAt": "2026-12-04T16:04:18.856931+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
         "attentionDispositions": [
           {
@@ -46529,7 +46541,202 @@
               }
             }
           }
-        ]
+        ],
+        "qualificationOwner": "approved_rebase_queue",
+        "currentBaseQualification": {
+          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+          "nativeTouchedFileByteIdentity": {
+            "runsc/fdparking/BUILD": true,
+            "runsc/prewarmer/BUILD": true,
+            "runsc/prewarmer/prewarmer_single_page_test.go": true,
+            "runsc/procumounter/BUILD": true,
+            "runsc/sidecar.bzl": true,
+            "tools/bazeldefs/cc.bzl": false,
+            "tools/defs.bzl": true,
+            "tools/go_export/main.go": true
+          },
+          "documentedOverlayException": {
+            "path": "tools/bazeldefs/cc.bzl",
+            "change": "Only cc_toolchain current_cc_toolchain→toolchain_type, established RBE support. Reversing exactly this line makes file byte-identical to native; new freestanding transition/wrapper logic remains unchanged."
+          },
+          "oldRun": {
+            "run": 47368755242,
+            "artifact": 15858877035,
+            "overallConclusion": "failure caused by three incorrect sidecar labels; partial successes retained",
+            "exporterUnitCases": [
+              {
+                "file": "16522-qualification-47368755242/bazel-amd64-47368755242-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/go_export/assemble_test/test.xml",
+                "caseCount": 5,
+                "skips": 0,
+                "failures": 0
+              }
+            ],
+            "goExport": {
+              "label": "//:go_export",
+              "configuration": {
+                "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+              },
+              "success": true,
+              "outputs": [
+                {
+                  "files": [
+                    {
+                      "name": "go_export.zip",
+                      "uri": "bytestream://remote.buildbuddy.io/blobs/056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081/6366414",
+                      "pathPrefix": [
+                        "bazel-out",
+                        "k8-fastbuild",
+                        "bin"
+                      ],
+                      "digest": "056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081",
+                      "length": "6366414"
+                    }
+                  ]
+                }
+              ]
+            },
+            "actionEvidence": {
+              "run": 47368755242,
+              "source": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+              "span": {
+                "cat": "action processing",
+                "name": "GoExport go_export.zip",
+                "ph": "X",
+                "ts": 432210772,
+                "dur": 2190545,
+                "pid": 1,
+                "args": {
+                  "mnemonic": "GoExport"
+                },
+                "tid": 2133
+              },
+              "nestedRelevantEvents": [
+                {
+                  "name": "execute remotely",
+                  "cat": "remote action execution",
+                  "ts": 432780853,
+                  "dur": 1139664
+                },
+                {
+                  "name": "execute",
+                  "cat": "Remote execution process wall time",
+                  "ts": 433188529,
+                  "dur": 309000
+                },
+                {
+                  "name": "download outputs",
+                  "cat": "remote output download",
+                  "ts": 433920552,
+                  "dur": 476356
+                },
+                {
+                  "name": "GoExport go_export.zip",
+                  "cat": "action processing",
+                  "ts": 432210772,
+                  "dur": 2190545
+                }
+              ]
+            }
+          },
+          "correctedRun": {
+            "run": 47370396877,
+            "artifact": 15857009778,
+            "conclusion": "success",
+            "targets": [
+              {
+                "label": "//runsc/procumounter:procumounter_binary",
+                "configuration": {
+                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                },
+                "success": true,
+                "outputs": [
+                  {
+                    "files": [
+                      {
+                        "name": "runsc/procumounter/gvisor-proc-umounter",
+                        "uri": "bytestream://remote.buildbuddy.io/blobs/3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731/1680",
+                        "pathPrefix": [
+                          "bazel-out",
+                          "k8-fastbuild",
+                          "bin"
+                        ],
+                        "digest": "3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731",
+                        "length": "1680"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "//runsc/prewarmer:prewarmer_binary",
+                "configuration": {
+                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                },
+                "success": true,
+                "outputs": [
+                  {
+                    "files": [
+                      {
+                        "name": "runsc/prewarmer/gvisor-sentry-prewarmer",
+                        "uri": "bytestream://remote.buildbuddy.io/blobs/98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233/2144",
+                        "pathPrefix": [
+                          "bazel-out",
+                          "k8-fastbuild",
+                          "bin"
+                        ],
+                        "digest": "98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233",
+                        "length": "2144"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "//runsc/fdparking:fdparking_binary",
+                "configuration": {
+                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                },
+                "success": true,
+                "outputs": [
+                  {
+                    "files": [
+                      {
+                        "name": "runsc/fdparking/runsc-fd-parking",
+                        "uri": "bytestream://remote.buildbuddy.io/blobs/055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66/1744",
+                        "pathPrefix": [
+                          "bazel-out",
+                          "k8-fastbuild",
+                          "bin"
+                        ],
+                        "digest": "055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66",
+                        "length": "1744"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sourcePreservation": "Exact797 CI checkout, final unstaged/staged source and credential-file absence checks passed."
+          },
+          "limits": [
+            "AMD64 public-toolchain build/export evidence only; underlying *_binary targets in corrected run.",
+            "No private/internal adapter acceptance, new runtime sidecar test, ARM64 build, new benchmark or public source update.",
+            "Etienne changes-requested and private freestanding adapter integration remain open; prior automated COMMENTED report is not approval."
+          ]
+        },
+        "currentBaseCandidate": {
+          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+          "url": "https://github.com/tamird/gvisor/commit/0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "rangeCommand": "git range-diff c125b0e272^! 0487b60f71^!",
+          "rangeScope": "README correction moves to the landed tools/go_export/main.go generator; other range changes are upstream context.",
+          "publicSourceUnchanged": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
+          "privateAdapterAcceptance": false,
+          "changesRequestedGateRetained": true
+        }
       },
       "dcoAmendment": {
         "oldHead": "4e034130e26ee192130ec828c5ea135612536f26",
@@ -77070,8 +77277,8 @@
       "url": "https://github.com/google/gvisor/pull/16818",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T15:24:11.600227+00:00",
-      "summary": "Equivalent FUSE conflict recovery 6120840dd6 delivered and MERGEABLE; exact two approved tests now use current shared helpers. Both native Linux and systrap executed both cases: 4 cases, 0 skips/failures. Dual-ISA owning NoGo and source checks passed. Formal CHANGES_REQUESTED and three existing reviewer requests remain; foreign17387 unchanged.",
+      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
+      "summary": "Equivalent FUSE recovery 6120840dd6 and its notice are delivered. AMD64 native/systrap executed all four selected cases without skips or failures; dual-ISA owning NoGo/source checks passed. First Pass 3940 passed after automatic checkpoint retry; existing reviewer and other native-check conditions remain.",
       "evidence": [
         {
           "label": "Public CI stopped fetching rules_m4 with HTTP 500; the archive now matches BCR’s checksum",
@@ -77136,6 +77343,10 @@
         {
           "label": "Native and systrap actual FUSE cases, zero skips",
           "url": "https://github.com/tamird/gvisor/actions/runs/47362600148"
+        },
+        {
+          "label": "First Pass terminal passed after automatic checkpoint retry",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3940"
         }
       ],
       "settledReviews": [
@@ -77173,8 +77384,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent FUSE conflict recovery 6120840dd6 delivered and MERGEABLE; exact two approved tests now use current shared helpers. Both native Linux and systrap executed both cases: 4 cases, 0 skips/failures. Dual-ISA owning NoGo and source checks passed. Formal CHANGES_REQUESTED and three existing reviewer requests remain; foreign17387 unchanged.",
-        "nextAction": "Follow First Pass3940, both required do-tests and actual reviewer/main events on 6120840dd6. Keep formal reviewer state and existing Manning/Xinzhong/Kerumeto requests; no duplicate request, export change or new performance claim.",
+        "disposition": "Equivalent FUSE recovery 6120840dd6 and its notice are delivered. AMD64 native/systrap executed all four selected cases without skips or failures; dual-ISA owning NoGo/source checks passed. First Pass 3940 passed after automatic checkpoint retry; existing reviewer and other native-check conditions remain.",
+        "nextAction": "Follow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16818",
           "https://github.com/google/gvisor/pull/16818#discussion_r4532722608",
@@ -77223,9 +77434,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
         ],
-        "recheckCondition": "Exact-source terminal native CI/review/landing event.",
+        "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-04T15:24:11.600227+00:00",
+        "curatedAt": "2026-12-04T16:04:18.856931+00:00",
         "currentConflictAssessment": {
           "head": "a3aadfeb432f66fc5984778bba84c8f5ce7edb99",
           "upstreamHead": "736381004b35065838d2c620fa2c0dc97773fe6c",
@@ -77704,6 +77915,16 @@
               "agent_assigned_at": "2026-12-04T15:21:59.095Z"
             }
           ]
+        },
+        "firstPassTerminal": {
+          "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
+          "build": 3940,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3940",
+          "state": "passed",
+          "automaticCheckpointRetry": true,
+          "recordedAt": "2026-12-04T16:04:18.856931+00:00",
+          "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
+          "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
         }
       },
       "dcoAmendment": {
@@ -77727,7 +77948,7 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Reviewer response/source event or independently resolved import/integration ancestry."
+      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes."
     },
     {
       "id": "pr:16823",
@@ -123719,13 +123940,13 @@
       "url": "https://github.com/google/gvisor/pull/17336",
       "group": "tests",
       "status": "open",
-      "summary": "Reviewed equivalent conflict recovery f74dd224bc and factual rebase notice delivered. Twenty selected lifecycle/helper cases passed on each ISA with no skips or failures. Native DCO passed; fresh CI and existing reviewer requests remain, broader/platform evidence stays scoped.",
+      "summary": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
-        "disposition": "Reviewed equivalent conflict recovery f74dd224bc and factual rebase notice delivered. Twenty selected lifecycle/helper cases passed on each ISA with no skips or failures. Native DCO passed; fresh CI and existing reviewer requests remain, broader/platform evidence stays scoped.",
-        "nextAction": "Follow exact-head First Pass/native checks and existing reviewer requests. Preserve source-specific import/private compiler/platform/performance limits; no duplicate source update, reviewer request, merge or auto-merge action.",
-        "recheckCondition": "Exact-head terminal native CI/review/landing event or the independent source-specific blocker changes.",
+        "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
+        "nextAction": "Follow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
+        "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
           "https://buildkite.com/gvisor/first-pass/builds/2080#01a1f98c-c6cc-41dd-bd48-7162d05981e0",
@@ -123736,7 +123957,7 @@
         ],
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "curatedAt": "2026-12-04T15:24:11.600227+00:00",
+        "curatedAt": "2026-12-04T16:04:18.856931+00:00",
         "candidate": {
           "head": "68390a19836c84dd13b153e313a4a4508875efa2",
           "base": "3e9bbb3cc75e4dd3d074541d5e43b5adbc4dfcfc",
@@ -123995,9 +124216,19 @@
               ]
             }
           }
-        ]
+        ],
+        "firstPassTerminal": {
+          "head": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+          "build": 3939,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3939",
+          "state": "passed",
+          "automaticCheckpointRetry": true,
+          "recordedAt": "2026-12-04T16:04:18.856931+00:00",
+          "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
+          "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
+        }
       },
-      "updatedAt": "2026-12-04T15:24:11.600227+00:00",
+      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
@@ -124018,8 +124249,13 @@
         {
           "label": "Verified equivalent rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7415677357"
+        },
+        {
+          "label": "First Pass terminal passed after automatic checkpoint retry",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3939"
         }
-      ]
+      ],
+      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes."
     },
     {
       "id": "pr:17853",
@@ -174296,5 +174532,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T15:41:48.078517+00:00"
+  "updatedAt": "2026-12-04T16:04:18.856931+00:00"
 }
