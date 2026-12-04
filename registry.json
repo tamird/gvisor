@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T15:24:11.600227+00:00",
+    "updatedAt": "2026-12-04T15:41:48.078517+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1432,16 +1432,16 @@
       "title": "Build the Go branch source archive with Bazel",
       "url": "https://github.com/google/gvisor/pull/15106",
       "group": "release",
-      "status": "open",
+      "status": "merged",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
-      "summary": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
+      "summary": "#15106 merged as b695d7e43b at 15:27:24 UTC on December 4 from delivered d0b6895de5. Its source, review, DCO, required-workflow and rebase-notice recovery is complete. Historical qualification and closed-export records remain bound to their recorded sources.",
       "followup": {
         "owner": "analysis_pass_inventory",
         "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
         "observedAt": "2026-11-23T23:03:59.853434+00:00",
-        "disposition": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
-        "nextAction": "Follow native CI and existing reviewers/independent blockers; no duplicate notice or source update.",
+        "disposition": "#15106 merged as b695d7e43b at 15:27:24 UTC on December 4 from delivered d0b6895de5. Its source, review, DCO, required-workflow and rebase-notice recovery is complete. Historical qualification and closed-export records remain bound to their recorded sources.",
+        "nextAction": "No source rebase, review request, DCO/import repair or CI retry remains on the merged PR. Existing dependents can use the landed Go export target while retaining their independent compiler/integration gates.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42849078055/artifacts/13780790760",
           "https://github.com/tamird/gvisor/compare/4ecb0b121...45137f922",
@@ -1478,8 +1478,8 @@
           "https://github.com/cncf/dco2/pull/127",
           "https://github.com/cncf/dco2/blob/2b9ce5f/src/dco/event/mod.rs"
         ],
-        "recheckCondition": "A genuine new source-head event or actually updated source-bound DCO/check/import result.",
-        "curatedAt": "2026-12-04T15:16:16.025935+00:00",
+        "recheckCondition": "A substantive post-landing regression or an existing dependent prerequisite changes.",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "priorImportNextAction": "Follow the importing maintainer correction of #17664 assemble_test. Verify the corrected export head no longer embeds a go_binary, then inspect its owning analysis/tests and current required CI. Preserve the already-valid source and do not push the Copybara branch.",
         "closedExportReconciliation": {
           "export": 17664,
@@ -2097,7 +2097,17 @@
           "arm64": "SUCCESS",
           "actualCaller": "make do-tests",
           "provenance": "analysis_pass_inventory terminal exact-head source-bound receipt; no mirrored watcher."
-        }
+        },
+        "landing": {
+          "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "mergedAt": "2026-12-04T15:27:24Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/15106",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+        },
+        "stage": "Merged; source delivery complete."
       },
       "head": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
       "evidence": [
@@ -2184,6 +2194,10 @@
         {
           "label": "Authorized rebase notice, delivered after exact override",
           "url": "https://github.com/gvisor/gvisor/pull/15106#issuecomment-7415571739"
+        },
+        {
+          "label": "Landed Go export source",
+          "url": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
         }
       ],
       "ciRecovery": {
@@ -2325,7 +2339,9 @@
         "nextAction": "Footer-only DCO metadata delivery is complete. Follow remaining current-head CI and the existing technical importing-maintainer disposition; do not request permission for the completed metadata operation.",
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
-      }
+      },
+      "inactive": true,
+      "recheckCondition": "A substantive post-landing regression or an existing dependent prerequisite changes."
     },
     {
       "id": "pr:15084",
@@ -27103,18 +27119,18 @@
       "head": "d7dcfd359c1eaaece9f4ab39434e58bd50e61dff",
       "url": "https://github.com/google/gvisor/pull/15106",
       "group": "release",
-      "status": "Historical delivery through #15106",
-      "updatedAt": "2026-11-26T07:41:31.491746+00:00",
-      "summary": "Historical d7dcfd359 sidecar source belongs to delivered Go source-archive work in #15106. The live canonical PR is tamird:go-export-archive at afb619886; its assembler imports gvisor.dev/gvisor/pkg/zip and BUILD declares //pkg/zip, so the old task to prepare a ZIP-proxy amendment is complete. Current DCO/import/maintainer lifecycle belongs to #15106. Distinct f850 promisor-source work remains a separate actual proposal under #17832.",
+      "status": "Merged as #15106",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
+      "summary": "Historical Go export work is delivered through merged #15106 at b695d7e43b. Its original fork source and qualification remain historical; no further proposal or source action remains on this alias.",
       "followup": {
         "sourceHead": "d7dcfd359c1eaaece9f4ab39434e58bd50e61dff",
         "observedAt": "2026-10-20T12:59:34.372581+00:00",
-        "disposition": "Historical d7dcfd359 sidecar source belongs to delivered Go source-archive work in #15106. The live canonical PR is tamird:go-export-archive at afb619886; its assembler imports gvisor.dev/gvisor/pkg/zip and BUILD declares //pkg/zip, so the old task to prepare a ZIP-proxy amendment is complete. Current DCO/import/maintainer lifecycle belongs to #15106. Distinct f850 promisor-source work remains a separate actual proposal under #17832.",
+        "disposition": "Historical Go export work is delivered through merged #15106 at b695d7e43b. Its original fork source and qualification remain historical; no further proposal or source action remains on this alias.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15106",
           "https://github.com/google/gvisor/commit/760b80785"
         ],
-        "curatedAt": "2026-11-26T07:41:31.491746+00:00",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "canonicalDelivery": {
           "pr": 15106,
           "ref": "go-export-archive",
@@ -27122,7 +27138,19 @@
           "zipCorrection": "tools/go_export/main.go imports gvisor.dev/gvisor/pkg/zip; owning BUILD declares //pkg/zip",
           "scope": "Retires historical ZIP implementation task, not PR lifecycle or f850 proposal",
           "evidence": "https://github.com/tamird/gvisor/blob/afb6198869d091f721f559dc0e2eceb0c6bb5455/tools/go_export/main.go"
-        }
+        },
+        "historicalSummary": "Historical d7dcfd359 sidecar source belongs to delivered Go source-archive work in #15106. The live canonical PR is tamird:go-export-archive at afb619886; its assembler imports gvisor.dev/gvisor/pkg/zip and BUILD declares //pkg/zip, so the old task to prepare a ZIP-proxy amendment is complete. Current DCO/import/maintainer lifecycle belongs to #15106. Distinct f850 promisor-source work remains a separate actual proposal under #17832.",
+        "landing": {
+          "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "mergedAt": "2026-12-04T15:27:24Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/15106",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+        },
+        "nextAction": "Delivery complete. Follow the merged #15106 lifecycle only for substantive downstream regressions; preserve distinct #17832 proposals and their independent holds.",
+        "recheckCondition": "A substantive post-landing downstream regression."
       },
       "evidence": [
         {
@@ -52593,7 +52621,7 @@
       "title": "Build the Go branch archive directly with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d",
       "group": "release",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
       "summary": "On native AMD64 Linux, integration 6a237fe9f combined the declared compiler (8178e3fe5) and #15106 (45137f922). The Go branch script built //:go_export in one GoExport action and merged the result into a local copy of the real Go branch. All 2,566 archive members matched their Git blobs and mode 100644. The AMD64 and ARM64 vDSOs, systrap stubs and offset files matched their Bazel outputs. The netgofer command and library and all three C sidecars matched their sources.",
       "evidence": [
         {
@@ -52614,8 +52642,8 @@
         "owner": "root",
         "observedAt": "2026-11-11T03:12:16+00:00",
         "sourceHead": "2c1a3542a047545bc949168447c710c686ae361d",
-        "disposition": "Contributor approval remains in place. Integration 6a237fe9f verified the direct //:go_export caller with #15106’s assembler and the declared compiler.",
-        "nextAction": "Open after the declared compiler lands. If #15106 has landed, use its verified //:go_export target in the script.",
+        "disposition": "The #15106 Go export target prerequisite is now landed as b695d7e43b. Existing contributor approval and historical integration evidence remain; the previously recorded declared-compiler condition is not re-evaluated by this metadata-only update.",
+        "nextAction": "Preserve existing approval and check the recorded declared-compiler condition separately before delivery. Use the landed //:go_export target in the exact integration; this landing alone does not authorize publication or transfer historical qualification.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42949524247/artifacts/13825136656",
           "https://github.com/tamird/gvisor/commit/6a237fe9fc",
@@ -52633,7 +52661,17 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "The declared compiler prerequisite lands or substantive current-source evidence changes.",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
+        "landedGoExportPrerequisite": {
+          "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "mergedAt": "2026-12-04T15:27:24Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/15106",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+        }
       }
     },
     {
@@ -62356,9 +62394,9 @@
       "title": "Run the Go export assembler directly",
       "url": "https://github.com/tamird/gvisor/commit/bfc0d1dfb",
       "head": "bfc0d1dfb6edad51ac12b4d9bbdb55a1a59ec00d",
-      "status": "Published in #15106",
-      "updatedAt": "2026-11-10T15:51:32+00:00",
-      "summary": "The approved direct assembler invocation is included in #15106 at 45137f922. The Go branch exporter in #15106 starts Bash to invoke its ZIP assembler. The approved action runs the assembler directly. The original and direct actions produced identical 2,526-entry ZIPs. With the current compiler integration, the direct action ran uncached on the shell-free AMD64 worker. All 2,546 exported files matched their inputs, including generated Go sources and C sidecars. The existing assembler linked without an ELF interpreter.",
+      "status": "Merged as #15106",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
+      "summary": "Historical Go export work is delivered through merged #15106 at b695d7e43b. Its original fork source and qualification remain historical; no further proposal or source action remains on this alias.",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -62371,12 +62409,24 @@
         "owner": "Upstream review",
         "sourceHead": "bfc0d1dfb6edad51ac12b4d9bbdb55a1a59ec00d",
         "observedAt": "2026-11-10T15:51:32+00:00",
-        "disposition": "Folded the approved direct assembler invocation into #15106.",
-        "nextAction": "Follow the combined change on #15106.",
+        "disposition": "Historical Go export work is delivered through merged #15106 at b695d7e43b. Its original fork source and qualification remain historical; no further proposal or source action remains on this alias.",
+        "nextAction": "Delivery complete. Follow the merged #15106 lifecycle only for substantive downstream regressions; preserve distinct #17832 proposals and their independent holds.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4ecb0b121...45137f922",
           "https://github.com/google/gvisor/pull/15106"
-        ]
+        ],
+        "historicalSummary": "The approved direct assembler invocation is included in #15106 at 45137f922. The Go branch exporter in #15106 starts Bash to invoke its ZIP assembler. The approved action runs the assembler directly. The original and direct actions produced identical 2,526-entry ZIPs. With the current compiler integration, the direct action ran uncached on the shell-free AMD64 worker. All 2,546 exported files matched their inputs, including generated Go sources and C sidecars. The existing assembler linked without an ELF interpreter.",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
+        "landing": {
+          "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "mergedAt": "2026-12-04T15:27:24Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/15106",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+        },
+        "recheckCondition": "A substantive post-landing downstream regression."
       },
       "evidence": [
         {
@@ -129951,17 +130001,17 @@
       "url": "https://github.com/google/gvisor/pull/18051",
       "ref": "review/first-pass-timeout-refunds-20261128",
       "head": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-      "status": "open",
-      "summary": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
-      "updatedAt": "2026-12-03T11:00:00Z",
+      "status": "merged",
+      "summary": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "disposition": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
-        "nextAction": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "stage": "Approved amendment and reply delivered; upstream follow-up.",
-        "curatedAt": "2026-12-01T12:11:05.963045+00:00",
+        "disposition": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
+        "nextAction": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
+        "recheckCondition": "Actual deployed coordinator version is verified, then source-bound admitted VM lifetime and credit evidence becomes available.",
+        "stage": "Source merged; deployment and realized-refund follow-through remain.",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "publicationReceipt": "18051-15114-approved-publication-receipt.json",
         "admission": {
           "build": 3089,
@@ -130211,7 +130261,22 @@
             "personalDecisionRequested": false
           }
         ],
-        "publishedReply": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6130954265"
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6130954265",
+        "landing": {
+          "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "mergeCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
+          "mergedAt": "2026-12-04T10:11:11Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T10:49:10.613243+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/18051",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/c872f43d235bd46711bfe60a11b57f7ba148cf51"
+        },
+        "deploymentVerification": {
+          "verified": false,
+          "requiredCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
+          "realizedRefundsVerified": false,
+          "nextEvidence": "Running coordinator version, followed by admitted VM allocation lifetimes and corresponding credit records."
+        }
       },
       "evidence": [
         {
@@ -130233,6 +130298,10 @@
         {
           "label": "Relkochta approved the published amendment",
           "url": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6136361878"
+        },
+        {
+          "label": "Merged refund source",
+          "url": "https://github.com/gvisor/gvisor/commit/c872f43d235bd46711bfe60a11b57f7ba148cf51"
         }
       ],
       "settledReviews": [
@@ -130274,7 +130343,9 @@
           "at": "2026-12-01T12:11:05.963045+00:00",
           "note": "User approved exact amendment/reply and DCO execution; final published head verified by owner."
         }
-      ]
+      ],
+      "inactive": true,
+      "recheckCondition": "Actual deployed coordinator version is verified, then source-bound admitted VM lifetime and credit evidence becomes available."
     },
     {
       "id": "branch:licensecheck-collections",
@@ -132462,9 +132533,17 @@
       "from": "branch:review/go-export-sidecars",
       "to": "pr:15106",
       "type": "includes",
-      "role": "proposed_update",
-      "reason": "Source-qualified proposal is pending contributor authorization; public source remains unchanged.",
-      "evidence": "https://github.com/tamird/gvisor/commit/7709f36fdf22e4116ce8c06c7e97d7d5ac784111"
+      "reason": "Historical sidecar/export work was delivered through #15106, now merged. No contributor-authorization proposal remains on this alias.",
+      "evidence": "https://github.com/tamird/gvisor/commit/7709f36fdf22e4116ce8c06c7e97d7d5ac784111",
+      "landing": {
+        "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+        "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+        "mergedAt": "2026-12-04T15:27:24Z",
+        "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+        "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+        "url": "https://github.com/gvisor/gvisor/pull/15106",
+        "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+      }
     },
     {
       "from": "branch:review/kcov-state-restore-test",
@@ -133964,10 +134043,20 @@
       "type": "depends_on",
       "from": "pr:15106",
       "to": "branch:go-export-direct",
-      "reason": "The Go export target and ZIP assembler are introduced by #15106.",
+      "reason": "Historical prerequisite satisfied: #15106 introduced the Go export target/ZIP assembler and merged as b695d7e43b.",
       "evidence": [
         "https://github.com/google/gvisor/pull/15106"
-      ]
+      ],
+      "satisfied": true,
+      "landing": {
+        "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+        "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+        "mergedAt": "2026-12-04T15:27:24Z",
+        "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+        "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
+        "url": "https://github.com/gvisor/gvisor/pull/15106",
+        "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+      }
     },
     {
       "type": "depends_on",
@@ -173736,6 +173825,19 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3012"
             }
           ]
+        },
+        {
+          "text": "#18051 merged as c872f43d235bd46711bfe60a11b57f7ba148cf51 at 10:11:11 UTC on December 4. Deployment and realized refunds are not established by this landing. Verify the running coordinator revision before assessing admitted VM lifetime and unused-time credit; Buildkite job durations remain a different quantity.",
+          "evidence": [
+            {
+              "label": "Merged quota source",
+              "url": "https://github.com/gvisor/gvisor/commit/c872f43d235bd46711bfe60a11b57f7ba148cf51"
+            },
+            {
+              "label": "Quota PR landing",
+              "url": "https://github.com/gvisor/gvisor/pull/18051"
+            }
+          ]
         }
       ],
       "evidence": [
@@ -173826,19 +173928,27 @@
         {
           "label": "Relkochta approved the published amendment",
           "url": "https://github.com/gvisor/gvisor/pull/18051#pullrequestreview-6136361878"
+        },
+        {
+          "label": "Merged refund source",
+          "url": "https://github.com/gvisor/gvisor/commit/c872f43d235bd46711bfe60a11b57f7ba148cf51"
+        },
+        {
+          "label": "Landed quota PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18051"
         }
       ],
-      "summary": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
-      "nextStep": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
-      "updatedAt": "2026-12-03T11:00:00Z",
+      "summary": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
+      "nextStep": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
+      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "The four review replies and amended commit c7b238707 are public. Relkochta approved the revision on December 1. Manninglucas and xinzhong still have review requests.",
-        "nextAction": "Follow the remaining maintainer reviews and exact-head CI on #18051. After deployment, check quota refunds against VM lifetime.",
-        "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
-        "curatedAt": "2026-12-01T02:08:34.011997+00:00",
+        "disposition": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
+        "nextAction": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
+        "recheckCondition": "Actual deployed coordinator version is verified, then source-bound admitted VM lifetime and credit evidence becomes available.",
+        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "stage": "Published #18051; native review/CI lifecycle.",
+        "stage": "Merged #18051; actual deployment/refunds unverified.",
         "qualification": {
           "source": "de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
           "ci": "1c02851b82e5e05f87872de41c6674413e0ff62f",
@@ -174126,6 +174236,21 @@
             "1483832d9cc5c54de5bfe0ba08567348af12e8e6",
             "ce7e5c9bdb465fe0eb04b993412e17cc82a74277"
           ]
+        },
+        "landing": {
+          "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
+          "mergeCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
+          "mergedAt": "2026-12-04T10:11:11Z",
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "rowCheckedAt": "2026-12-04T10:49:10.613243+00:00",
+          "url": "https://github.com/gvisor/gvisor/pull/18051",
+          "commitURL": "https://github.com/gvisor/gvisor/commit/c872f43d235bd46711bfe60a11b57f7ba148cf51"
+        },
+        "deploymentVerification": {
+          "verified": false,
+          "requiredCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
+          "realizedRefundsVerified": false,
+          "nextEvidence": "Running coordinator version, followed by admitted VM allocation lifetimes and corresponding credit records."
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -174171,5 +174296,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T15:24:11.600227+00:00"
+  "updatedAt": "2026-12-04T15:41:48.078517+00:00"
 }
