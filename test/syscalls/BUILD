@@ -311,6 +311,10 @@ syscall_test(
 
 syscall_test(
     add_fusefs = True,
+    exec_properties = {
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     test = "//test/syscalls/linux:fuse_test",
 )
 
