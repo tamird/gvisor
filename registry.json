@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T02:21:00.877799+00:00",
+    "updatedAt": "2026-12-04T10:09:53.834423+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -18115,10 +18115,10 @@
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
-      "updatedAt": "2026-12-03T23:47:26.875204+00:00",
-      "summary": "Public 6e9b367388 has source/systrap and now actual AMD64 KVM calibrated/reference correctness evidence. All three addressed review replies remain delivered. Default-regression/broad workload performance remains held: prior 24-pair A/A drift +2.90% (CI −5.67% to +8.34%); no candidate performance clearance.",
+      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
+      "summary": "Ayush approved exact 6e9b367388 in review 6186889865. The source remains open; fvoznika and konstantin-s-bogom are already requested. Fresh First Pass 3916, main 56454 and maintainer approval are pending. Source/systrap/KVM evidence remains scoped; the recorded default/broad performance stability hold and all independent decisions remain.",
       "number": 15647,
-      "reviewDecision": null,
+      "reviewDecision": "APPROVED",
       "evidence": [
         {
           "label": "Broad identical-source A/A, 24 balanced pairs",
@@ -18155,14 +18155,18 @@
         {
           "label": "Actual KVM clock-mode case/skip results",
           "url": "https://github.com/tamird/gvisor/actions/runs/47228515420/artifacts/15784179082"
+        },
+        {
+          "label": "Exact-head ayushr2 approval",
+          "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6186889865"
         }
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Public 6e9b367388 has source/systrap and now actual AMD64 KVM calibrated/reference correctness evidence. All three addressed review replies remain delivered. Default-regression/broad workload performance remains held: prior 24-pair A/A drift +2.90% (CI −5.67% to +8.34%); no candidate performance clearance.",
+        "disposition": "Ayush approved exact 6e9b367388 in review 6186889865. The source remains open; fvoznika and konstantin-s-bogom are already requested. Fresh First Pass 3916, main 56454 and maintainer approval are pending. Source/systrap/KVM evidence remains scoped; the recorded default/broad performance stability hold and all independent decisions remain.",
         "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
         "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Follow native reviews and separately authorized default/broad performance at a stable-control placement. KVM caller/correctness prerequisite is fulfilled; no source update or reply decision remains.",
+        "nextAction": "Follow the existing native checks/reviewer requests and separately authorized default/broad performance work. Ayush approval does not clear the independent control hold. No duplicate request, source/reply change or unchanged retry.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -18204,8 +18208,8 @@
           "https://github.com/tamird/gvisor/actions/runs/46565769665"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive review/native event or a justified stable performance route; no unchanged retry.",
-        "curatedAt": "2026-12-03T23:47:26.875204+00:00",
+        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
+        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -18246,10 +18250,6 @@
           {
             "__typename": "User",
             "login": "konstantin-s-bogom"
-          },
-          {
-            "__typename": "User",
-            "login": "ayushr2"
           }
         ],
         "firstPassAdmission": {
@@ -18745,6 +18745,134 @@
           "caller": "Test-declared runfiles staged with mapped-host-UID-owned private test/OCI/log roots; only declared outputs returned. Original shared-ancestor permissions unchanged.",
           "historicalDiagnostic": 46510807804,
           "owner": "graph_validation"
+        },
+        "morningExactHeadReview": {
+          "id": 6186889865,
+          "url": "https://github.com/gvisor/gvisor/pull/15647#pullrequestreview-6186889865",
+          "author": "ayushr2",
+          "state": "APPROVED",
+          "head": "6e9b36738876584499c7580c6920ccd5853844a0",
+          "submittedAt": "2026-12-04T09:53:18Z",
+          "body": "",
+          "inlineCommentCount": 0,
+          "nativeReadStartedAt": "2026-12-04T10:02:58.625206+00:00",
+          "nativeReadCompletedAt": "2026-12-04T10:03:00.416868+00:00",
+          "snapshotAt": "2026-12-04T10:05:29.397820+00:00",
+          "snapshotPRCheckedAt": "2026-12-04T10:04:31.196119+00:00",
+          "nativeState": "open",
+          "rawReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "pendingNativeRequests": [
+            {
+              "__typename": "User",
+              "login": "fvoznika"
+            },
+            {
+              "__typename": "User",
+              "login": "konstantin-s-bogom"
+            }
+          ],
+          "checksComplete": true,
+          "checks": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675799779/job/142743181477",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgYpQ"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800002/job/142743183364",
+              "id": "CR_kwDOB9IlXs8AAAAhPCggBA"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675799783/job/142743181306",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgX-g"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743184108",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgi7A"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675799722/job/142743181590",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgZFg"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675799837/job/142743182105",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgbGQ"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800016/job/142743182669",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgdTQ"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47310726519/job/144965082748",
+              "id": "CR_kwDOB9IlXs8AAAAhwJeefA"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675794958/job/142743171476",
+              "id": "CR_kwDOB9IlXs8AAAAhPCfxlA"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800002/job/142743182608",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgdEA"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743186912",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgt4A"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/46675800292/job/142743187965",
+              "id": "CR_kwDOB9IlXs8AAAAhPCgx_Q"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3916",
+              "id": "SC_kwDOB9IlXs8AAAAOHwk2ZA"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56454",
+              "id": "SC_kwDOB9IlXs8AAAAOHwcENA"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47310692702",
+              "id": "SC_kwDOB9IlXs8AAAAOHwf0Yw"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAhPCd3Rg"
+            }
+          ],
+          "scope": "Exact-source review approval only; no user decision, prior denial, independent blocker, source or public PR action changed."
         }
       },
       "dcoAmendment": {
@@ -18769,7 +18897,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "PR reviewers"
       },
-      "recheckCondition": "Actual CI, reviewer response or source/lifecycle change.",
+      "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -122427,20 +122555,20 @@
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
       "status": "open",
-      "updatedAt": "2026-11-21T12:00:06.633567+00:00",
-      "summary": "Published the exact user-approved e33 coverage-worker source with DCO-only metadata. Native head is mergeable and DCO passes; FirstPass failure is under its existing source owner’s diagnosis.",
+      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
+      "summary": "Milan approved exact 3e39c3a0c in review 6185059277. First Pass 3905 and DCO passed; main 56441 and maintainer approval remain pending. Xinzhong is already requested, and the PR remains open. Earlier First Pass refusal/diagnosis evidence is historical to its recorded run; no general quota-clearance or merge claim.",
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "3e39c3a0c85601525990460f46d124bb66c927f7",
         "mergeable": "MERGEABLE",
-        "disposition": "Published user-approved source remains mergeable. All GitHub-native execution checks and DCO pass in the canonical snapshot. FirstPass 2284 independently failed before agent assignment: exit 80, null agent_id/started_at, stack_errored, author 1535036 rolling 30-day quota of 360,000 compute minutes. No Bazel target ran; main admission and maintainer review remain distinct.",
-        "nextAction": "Existing source/provider owner rechecks evidenced admission recovery or an actual source/check event. No manual retry, quota-owner outreach, source change or additional polling is implied. approved_rebase_queue retains the review/import lifecycle.",
-        "recheckCondition": "Exact-head checks, substantive review or import/merge event.",
+        "disposition": "Milan approved exact 3e39c3a0c in review 6185059277. First Pass 3905 and DCO passed; main 56441 and maintainer approval remain pending. Xinzhong is already requested, and the PR remains open. Earlier First Pass refusal/diagnosis evidence is historical to its recorded run; no general quota-clearance or merge claim.",
+        "nextAction": "Follow main 56441, actual governance/mergeability and the existing xinzhong request. Preserve prior admission/qualification scope; no manual retry, extra polling, source change or duplicate reviewer outreach.",
+        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
           "https://buildkite.com/gvisor/first-pass/builds/2284#01a1fdf6-a447-4ae0-a11b-c92ed46f78bc"
         ],
-        "curatedAt": "2026-11-21T12:20:58.751348+00:00",
+        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -122463,8 +122591,129 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "providerHead": "3e39c3a0c85601525990460f46d124bb66c927f7",
+        "nativeReviewRequests": [
+          {
+            "__typename": "User",
+            "login": "xinzhong"
+          }
+        ],
+        "morningExactHeadReview": {
+          "id": 6185059277,
+          "url": "https://github.com/gvisor/gvisor/pull/17853#pullrequestreview-6185059277",
+          "author": "milantracy",
+          "state": "APPROVED",
+          "head": "3e39c3a0c85601525990460f46d124bb66c927f7",
+          "submittedAt": "2026-12-04T07:25:55Z",
+          "body": "",
+          "inlineCommentCount": 0,
+          "nativeReadStartedAt": "2026-12-04T10:02:58.625442+00:00",
+          "nativeReadCompletedAt": "2026-12-04T10:03:00.617087+00:00",
+          "snapshotAt": "2026-12-04T10:05:29.397820+00:00",
+          "snapshotPRCheckedAt": "2026-12-04T10:04:31.196119+00:00",
+          "nativeState": "open",
+          "rawReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "pendingNativeRequests": [
+            {
+              "__typename": "User",
+              "login": "xinzhong"
+            }
+          ],
+          "checksComplete": true,
+          "checks": [
+            {
+              "name": "assign",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425035/job/136837947690",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1hKg"
+            },
+            {
+              "name": "close",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425102/job/136837948249",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1jWQ"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425155/job/136837945568",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1Y4A"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425146/job/136837945168",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1XUA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425120/job/136837945188",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1XZA"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425308/job/136837946253",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1bjQ"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47289147456/job/144893031340",
+              "id": "CR_kwDOB9IlXs8AAAAhvEwzrA"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425146/job/136837946409",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1cKQ"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/44901425146/job/136837946756",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1dhA"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56441",
+              "id": "SC_kwDOB9IlXs8AAAAOHnhvWg"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47289165194",
+              "id": "SC_kwDOB9IlXs8AAAAOHnlmZg"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAf3C1LJQ"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3905",
+              "id": "SC_kwDOB9IlXs8AAAAOHpaN9A"
+            }
+          ],
+          "scope": "Exact-source review approval only; no user decision, prior denial, independent blocker, source or public PR action changed."
+        }
+      },
+      "reviewDecision": "APPROVED",
+      "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
+      "evidence": [
+        {
+          "label": "Exact-head milantracy approval",
+          "url": "https://github.com/gvisor/gvisor/pull/17853#pullrequestreview-6185059277"
+        }
+      ]
     },
     {
       "id": "pr:17854",
@@ -124737,6 +124986,10 @@
         {
           "label": "Current-head quota admission failure",
           "url": "https://buildkite.com/gvisor/first-pass/builds/2865"
+        },
+        {
+          "label": "Exact-head ayushr2 approval",
+          "url": "https://github.com/gvisor/gvisor/pull/17982#pullrequestreview-6183054637"
         }
       ],
       "head": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
@@ -124744,15 +124997,15 @@
       "title": "Extract systrap bytes and offsets from one ELF",
       "url": "https://github.com/google/gvisor/pull/17982",
       "status": "open",
-      "summary": "Ayush recommended konstantin-s-bogom in comment 7254675323. Native requests already include konstantin-s-bogom and xinzhong on exact e0b8562208, so this reviewer-routing feedback is handled. The source remains open with review required; prior DCO and First Pass 2865 quota evidence remain separate. No source change or duplicate request is needed.",
-      "recheckCondition": "Quota reset, new CI/review event, actual head change or merge.",
-      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
+      "summary": "Ayush approved exact e0b856220 in review 6183054637. All reported checks are green, including First Pass 3899, main 56436, DCO and maintainer approval. The PR remains open with xinzhong already requested; mergeability is kept at its actual observed value. Old reviewer-routing and quota records are historical, not new retry or request obligations.",
+      "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
+      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Ayush recommended konstantin-s-bogom in comment 7254675323. Native requests already include konstantin-s-bogom and xinzhong on exact e0b8562208, so this reviewer-routing feedback is handled. The source remains open with review required; prior DCO and First Pass 2865 quota evidence remain separate. No source change or duplicate request is needed.",
-        "nextAction": "Await the existing native reviewer requests and substantive source/check/admission events. The reviewer suggestion is already reflected on GitHub; do not send a duplicate request or reply.",
-        "recheckCondition": "Quota reset, new CI/review event, actual head change or merge.",
-        "curatedAt": "2026-11-29T19:31:11.640185+00:00",
+        "disposition": "Ayush approved exact e0b856220 in review 6183054637. All reported checks are green, including First Pass 3899, main 56436, DCO and maintainer approval. The PR remains open with xinzhong already requested; mergeability is kept at its actual observed value. Old reviewer-routing and quota records are historical, not new retry or request obligations.",
+        "nextAction": "Follow native landing or substantive review/source events, preserving the existing xinzhong request and qualification limits. No duplicate routing reply/request, source change, decision change, merge or auto-merge action.",
+        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
+        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
         "sourceHead": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
         "providerHead": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
         "observedAt": "2026-11-25T20:11:49.549967+00:00",
@@ -124851,8 +125104,133 @@
           ],
           "outcome": "Suggestion already fulfilled; no outreach needed.",
           "inspectedAt": "2026-11-29T19:31:11.640185+00:00"
+        },
+        "nativeReviewRequests": [
+          {
+            "__typename": "User",
+            "login": "xinzhong"
+          }
+        ],
+        "morningExactHeadReview": {
+          "id": 6183054637,
+          "url": "https://github.com/gvisor/gvisor/pull/17982#pullrequestreview-6183054637",
+          "author": "ayushr2",
+          "state": "APPROVED",
+          "head": "e0b856220893da40f3f6cb219463d3fcfb0bff97",
+          "submittedAt": "2026-12-04T04:09:30Z",
+          "body": "",
+          "inlineCommentCount": 0,
+          "nativeReadStartedAt": "2026-12-04T10:02:58.625522+00:00",
+          "nativeReadCompletedAt": "2026-12-04T10:03:00.334692+00:00",
+          "snapshotAt": "2026-12-04T10:05:29.397820+00:00",
+          "snapshotPRCheckedAt": "2026-12-04T10:04:31.196119+00:00",
+          "nativeState": "open",
+          "rawReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "pendingNativeRequests": [
+            {
+              "__typename": "User",
+              "login": "xinzhong"
+            }
+          ],
+          "checksComplete": true,
+          "checks": [
+            {
+              "name": "assign",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861344/job/139475624627",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUisw"
+            },
+            {
+              "name": "close",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861461/job/139475625080",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUkeA"
+            },
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861591/job/139475620600",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUS-A"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861596/job/139475620738",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUTgg"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861371/job/139475619888",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUQMA"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861452/job/139475619692",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUPbA"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861500/job/139475619478",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUOlg"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861577/job/139475620191",
+              "id": "CR_kwDOB9IlXs8AAAAgeWURXw"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47264471328/job/144811619269",
+              "id": "CR_kwDOB9IlXs8AAAAht3HzxQ"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861371/job/139475622555",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUamw"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45690861371/job/139475623193",
+              "id": "CR_kwDOB9IlXs8AAAAgeWUdGQ"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAgeWTkRQ"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3899",
+              "id": "SC_kwDOB9IlXs8AAAAOHd9T_A"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56436",
+              "id": "SC_kwDOB9IlXs8AAAAOHd4yMA"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47264488491",
+              "id": "SC_kwDOB9IlXs8AAAAOHd7d_A"
+            }
+          ],
+          "scope": "Exact-source review approval only; no user decision, prior denial, independent blocker, source or public PR action changed."
         }
-      }
+      },
+      "reviewDecision": "APPROVED"
     },
     {
       "id": "branch:network-default-route",
@@ -125242,14 +125620,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-26T17:23:22.513386+00:00",
-      "summary": "Approved amendment 4162e5c47a is delivered; native MERGEABLE, DCO passes, review lifecycle continues. Ayush reply is posted and native re-review request confirmed. ",
+      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
+      "summary": "Ayush approved exact 4162e5c47 in review 6182973983; Manning is already requested. First Pass 3894 and DCO passed, but main 56431 exhausted three Pipeline upload attempts: exact source checkout then obsolete pre-command fetch failed before tests. Existing #17735 supplies the correction. Necessary routine recovery is queued; no source work or unchanged retry in this sweep.",
       "followup": {
         "owner": "root / approved_rebase_queue",
         "sourceHead": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
-        "disposition": "Approved amendment 4162e5c47a is delivered; native MERGEABLE, DCO passes, review lifecycle continues. Ayush reply is posted and native re-review request confirmed. ",
-        "nextAction": "Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
-        "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+        "disposition": "Ayush approved exact 4162e5c47 in review 6182973983; Manning is already requested. First Pass 3894 and DCO passed, but main 56431 exhausted three Pipeline upload attempts: exact source checkout then obsolete pre-command fetch failed before tests. Existing #17735 supplies the correction. Necessary routine recovery is queued; no source work or unchanged retry in this sweep.",
+        "nextAction": "The existing approved_rebase_queue owner assesses the minimal bootstrap base refresh and proves source equivalence before any delivery in its next assigned source window, preserving approved tests, decisions and independent boundaries. Follow already-requested Manning/governance; do not retry unchanged 4162 or send another reply/request.",
+        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -125275,7 +125653,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-11-26T17:23:22.513386+00:00",
+        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -125331,6 +125709,148 @@
           "provenance": "Root inspected each build separately through canonical reader data/jobs structured records; empty logs are not the diagnosis.",
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
+        },
+        "nativeReviewRequests": [
+          {
+            "__typename": "User",
+            "login": "manninglucas"
+          }
+        ],
+        "morningExactHeadReview": {
+          "id": 6182973983,
+          "url": "https://github.com/gvisor/gvisor/pull/16874#pullrequestreview-6182973983",
+          "author": "ayushr2",
+          "state": "APPROVED",
+          "head": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
+          "submittedAt": "2026-12-04T04:00:37Z",
+          "body": "",
+          "inlineCommentCount": 0,
+          "nativeReadStartedAt": "2026-12-04T10:02:58.627418+00:00",
+          "nativeReadCompletedAt": "2026-12-04T10:03:00.213485+00:00",
+          "snapshotAt": "2026-12-04T10:05:29.397820+00:00",
+          "snapshotPRCheckedAt": "2026-12-04T10:04:31.196119+00:00",
+          "nativeState": "open",
+          "rawReviewDecision": "APPROVED",
+          "exactHeadReviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "pendingNativeRequests": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            }
+          ],
+          "checksComplete": true,
+          "checks": [
+            {
+              "name": "license-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313490/job/140069913625",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFEGQ"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313682/job/140069912939",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFBaw"
+            },
+            {
+              "name": "gazelle",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313452/job/140069911801",
+              "id": "CR_kwDOB9IlXs8AAAAgnNE8-Q"
+            },
+            {
+              "name": "generate",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313582/job/140069912711",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFAhw"
+            },
+            {
+              "name": "governance-check",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313543/job/140069912282",
+              "id": "CR_kwDOB9IlXs8AAAAgnNE-2g"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313699/job/140069913172",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFCVA"
+            },
+            {
+              "name": "lint",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313547/job/140069912023",
+              "id": "CR_kwDOB9IlXs8AAAAgnNE91w"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47263334835/job/144807909168",
+              "id": "CR_kwDOB9IlXs8AAAAhtzlXMA"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313682/job/140069912642",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFAQg"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313582/job/140069915228",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFKXA"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/45866313582/job/140069916222",
+              "id": "CR_kwDOB9IlXs8AAAAgnNFOPg"
+            },
+            {
+              "name": "buildkite/pipeline/pr",
+              "state": "FAILURE",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56431",
+              "id": "SC_kwDOB9IlXs8AAAAOHddLfw"
+            },
+            {
+              "name": "maintainer-approval/master",
+              "state": "PENDING",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47263354079",
+              "id": "SC_kwDOB9IlXs8AAAAOHdfuLw"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2",
+              "id": "CR_kwDOB9IlXs8AAAAgnNDi4w"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3894",
+              "id": "SC_kwDOB9IlXs8AAAAOHgcwuw"
+            }
+          ],
+          "scope": "Exact-source review approval only; no user decision, prior denial, independent blocker, source or public PR action changed."
+        },
+        "mainBootstrapRecovery": {
+          "sourceHead": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
+          "build": 56431,
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56431",
+          "uploadAttempts": 3,
+          "allObservedJobs": "Pipeline upload",
+          "terminalJob": "https://buildkite.com/gvisor/pipeline/builds/56431#01a23f36-6045-4197-b801-eb91365a7b9a",
+          "checkoutVerifiedExactHead": true,
+          "error": "fatal: couldn't find remote ref tamird",
+          "stage": ".buildkite/hooks/pre-command before test fan-out",
+          "classification": "Obsolete bootstrap integration failure; no source-test failure established",
+          "upstreamCorrection": "https://github.com/gvisor/gvisor/pull/17735",
+          "correctionCommit": "909c3dce2edc3a9ff9525168d9c71e17a91f7321",
+          "owner": "approved_rebase_queue",
+          "queueState": "Queued for normal necessary recovery; no source work this sweep",
+          "provenance": "Root canonical-reader diagnosis of all three attempts and exact-source terminal log; no duplicate provider-log read by metadata writer.",
+          "noUnchangedRetry": true
         }
       },
       "settledReviews": [
@@ -125355,8 +125875,18 @@
         {
           "label": "Verified delivered notice/reply",
           "url": "https://github.com/gvisor/gvisor/pull/16874#discussion_r4711592365"
+        },
+        {
+          "label": "Exact-head ayushr2 approval",
+          "url": "https://github.com/gvisor/gvisor/pull/16874#pullrequestreview-6182973983"
+        },
+        {
+          "label": "Exact-source obsolete bootstrap failure, before tests",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56431#01a23f36-6045-4197-b801-eb91365a7b9a"
         }
-      ]
+      ],
+      "reviewDecision": "APPROVED",
+      "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions."
     },
     {
       "id": "branch:absl-prefetch",
@@ -171399,5 +171929,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T02:21:00.877799+00:00"
+  "updatedAt": "2026-12-04T10:09:53.834423+00:00"
 }
