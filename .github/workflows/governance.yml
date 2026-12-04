@@ -1,6 +1,6 @@
 # Checks that CODEOWNERS and MAINTAINERS.md match the files that
 # //governance generates from governance data.
-name: Governance
+name: Governance and license headers
 
 "on":
   pull_request:
@@ -17,12 +17,14 @@ permissions:
   contents: read
 
 jobs:
-  governance-check:
+  fileheader:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
 
-    - run: make governance-check
+    - run: bazel test --keep_going --test_output=errors //:governance-check //tools/licensecheck/headers:headers_test
