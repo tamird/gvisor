@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T20:31:13.608349+00:00",
+    "updatedAt": "2026-12-04T20:48:40.935188+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -111277,13 +111277,13 @@
       "repo": "google/gvisor",
       "number": 17305,
       "ref": "delivery/futex-requeue-count",
-      "head": "b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
+      "head": "421cba014b4740cfe0e15813f30937913be8241f",
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
-      "summary": "Published 8da3e1807 as one commit and replied on both original review threads. The compiler open-codes Requeue’s three defers. The old head failed all four cooperative-save cases. The amendment passed all eight shared and private cases across native Linux, systrap, save and save/resume.",
+      "updatedAt": "2026-12-04T20:48:40.935188+00:00",
+      "summary": "Delivered 421cba014b preserves the approved futex patch and original DCO on current base 820638. Root verified native DCO SUCCESS/MERGEABLE and the posted rebase notice; Manning remains requested. Required Do AMD/ARM launched in 47420316681 and First Pass 3969 was pending at root readback. Root owns normal completion recheck; no retries, duplicate watcher or new source decision.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -111320,14 +111320,18 @@
         {
           "label": "Merged PI waiter prerequisite",
           "url": "https://github.com/google/gvisor/pull/16810"
+        },
+        {
+          "label": "Equivalent required-check recovery notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7423558228"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
+        "sourceHead": "421cba014b4740cfe0e15813f30937913be8241f",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Published 8da3e1807 as one commit and replied on both original review threads. The compiler open-codes Requeue’s three defers. The old head failed all four cooperative-save cases. The amendment passed all eight shared and private cases across native Linux, systrap, save and save/resume.",
-        "nextAction": "Follow checks and maintainer review on the published head. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source b0e88411895eb181c0a3cfd1e68a29fd24d2fda1; observed 2026-11-17T19:29:29.454062+00:00): build 1588 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "Equivalent 421cba014b is delivered on 820638 with original DCO and exact binary/full-index patch preserved. Required Do workflows now started and the factual notice is posted. Root owns normal native/First Pass completion recheck; no retries or duplicate CI watcher.",
+        "nextAction": "Root checks exact-source native Do/First Pass 3969 completion in the normal sweep and follows the existing Manning request. Preserve original qualification/performance scopes; no retry, duplicate CI watcher or new contributor decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
@@ -111340,7 +111344,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Normal exact-head native/First Pass completion or substantive Manning feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -111363,7 +111367,50 @@
               ]
             }
           }
-        ]
+        ],
+        "qualificationHistory": [
+          {
+            "sourceHead": "b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
+            "disposition": "Published 8da3e1807 as one commit and replied on both original review threads. The compiler open-codes Requeue’s three defers. The old head failed all four cooperative-save cases. The amendment passed all eight shared and private cases across native Linux, systrap, save and save/resume.",
+            "nextAction": "Follow checks and maintainer review on the published head. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source b0e88411895eb181c0a3cfd1e68a29fd24d2fda1; observed 2026-11-17T19:29:29.454062+00:00): build 1588 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+            "scope": "Historical source/old quota observation; source rebound by delivered equivalent recovery."
+          }
+        ],
+        "curatedAt": "2026-12-04T20:48:40.935188+00:00",
+        "deliveredRequiredCheckRecovery": {
+          "oldHead": "b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
+          "head": "421cba014b4740cfe0e15813f30937913be8241f",
+          "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "patchEquivalence": "Complete binary/full-index diff compared exactly equal",
+          "originalDCOPreserved": true,
+          "nativeDCO": "SUCCESS",
+          "nativeMergeable": "MERGEABLE",
+          "requestedReviewers": [
+            "manninglucas"
+          ],
+          "notice": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7423558228",
+          "requiredDo": {
+            "architectures": [
+              "AMD64",
+              "ARM64"
+            ],
+            "initialState": "RUNNING",
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47420316681"
+          },
+          "FirstPass": {
+            "build": 3969,
+            "initialState": "PENDING"
+          },
+          "CIRecheckOwner": "root; normal sweep only",
+          "provenance": "Root verified delivered native head/DCO/notice/initial check starts; no mirrored source provider read.",
+          "recordedAt": "2026-12-04T20:48:40.935188+00:00"
+        },
+        "snapshotSourceBinding": {
+          "snapshotHead": "421cba014b4740cfe0e15813f30937913be8241f",
+          "curatedHead": "421cba014b4740cfe0e15813f30937913be8241f",
+          "snapshotAt": "2026-12-04T20:39:23.466239+00:00",
+          "scope": "Preserve raw provider observations; native initial receipt is source-bound and not a claim all checks passed."
+        }
       },
       "refinement": {
         "before": {
@@ -131981,14 +132028,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
       "status": "open",
-      "summary": "Approved e3e8c97d2 is published at signed/DCO db29ac4be with the identical qualified tree. DCO passed. First Pass 3076: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
+      "summary": "Public db29ac4be remains unchanged. The partial 897-target audit timed out after 750 completed (607pass/143unused-only/no other diagnostics). Local f862 is provisional, retaining required architecture/generator lock behavior; remaining 147 original-checkout targets run under the sole existing owner before final source qualification. No contributor decision or source publication is ready.",
+      "updatedAt": "2026-12-04T20:48:40.935188+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Approved e3e8c97d2 is published at signed/DCO db29ac4be with the identical qualified tree. DCO passed. First Pass 3076: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-        "nextAction": "Follow maintainer review and actual quota admission through the existing owner; preserve passing source qualification and do not retry unchanged jobs.",
-        "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
-        "curatedAt": "2026-11-28T12:30:29.204554+00:00",
+        "disposition": "Public db29ac4be remains unchanged. The partial 897-target audit timed out after 750 completed (607pass/143unused-only/no other diagnostics). Local f862 is provisional, retaining required architecture/generator lock behavior; remaining 147 original-checkout targets run under the sole existing owner before final source qualification. No contributor decision or source publication is ready.",
+        "nextAction": "Keep the public db29 source unchanged while the existing audit owner completes 147 remaining original targets; root then combines evidence and qualifies the final revision. No new source decision, duplicate watcher or unchanged retry.",
+        "recheckCondition": "Sole owner reports remaining audit terminal, then revised-source owning qualification/review completes.",
+        "curatedAt": "2026-12-04T20:48:40.935188+00:00",
         "sourceHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -132013,7 +132060,40 @@
               ]
             }
           }
-        ]
+        ],
+        "currentCorpusAudit": {
+          "completedRun": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47405200412",
+            "state": "TIMEOUT at 90-minute limit",
+            "totalTargets": 897,
+            "completedRemote": 750,
+            "passed": 607,
+            "unusedOnly": 143,
+            "otherDiagnostics": 0,
+            "scope": "Partial audit, not full-corpus or provisional-source qualification."
+          },
+          "provisionalSource": {
+            "head": "f862c529cb3397d9061cc52246c1803f69dd8d3f",
+            "location": "Local only; not published or qualified",
+            "trackedSymmetricForceRemovals": 34,
+            "approvedTCPIgnoreRemoval": true,
+            "sourceVerification": "Removed tracked force lines verified comment-only",
+            "generatedInstancesExemptOnlyFromUnusedDiagnostics": 6,
+            "normalLockChecks": "Preserved",
+            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant"
+          },
+          "remainingOriginalCheckoutRun": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47421612453",
+            "targets": 147,
+            "state": "Owner-run pending at root handoff",
+            "soleWatcher": "approved_delivery_batch",
+            "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
+          },
+          "combinedPublicationDecision": null,
+          "owner": "root",
+          "recordedAt": "2026-12-04T20:48:40.935188+00:00",
+          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication."
+        }
       },
       "settledReviews": [
         {
@@ -176542,9 +176622,9 @@
       "head": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-04T19:00:32.512571+00:00",
-      "summary": "Qualification 47400596807 completed: five targets, two passed; analyzer fixtures pass. It reports 22 unused force positions and five unused ignores on both architectures, as candidates only. Generated overlay/tmpfs lines are not globally proven redundant. Root owns local combined 750c work, including approved TCP 28ca removal; no combined opening ask is ready.",
-      "nextStep": "Root verifies diagnostic/architecture validity and each proposed removal, then prepares reviewable combined source. Preserve exact TCP code/DCO approval but no standalone PR or new combined ask yet.",
+      "updatedAt": "2026-12-04T20:48:40.935188+00:00",
+      "summary": "Full-corpus audit 47405200412 reached its 90-minute limit after 750/897 remote completions: 607 passed and 143 reported unused-only diagnostics, with no other diagnostics. Local provisional f862 removes 34 symmetric tracked forces plus the approved TCP ignore; six generated instances are exempt only from unused reports, and one AMD-required PostFork directive is architecture-split. This source is not qualified/published. Approved_delivery_batch solely owns remaining 147-target original-checkout run 47421612453; combine results and qualify final source before any contributor decision.",
+      "nextStep": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
       "findings": [
         {
           "text": "The canonical corpus has 894 clean validator XML cases total across its target-architecture transitions: 891 fresh and 3 cached test results. This is not 894 fresh cases per architecture. Each native host driver has 22 clean cases plus one owning validator.",
@@ -176577,10 +176657,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Qualification 47400596807 completed: five targets, two passed; analyzer fixtures pass. It reports 22 unused force positions and five unused ignores on both architectures, as candidates only. Generated overlay/tmpfs lines are not globally proven redundant. Root owns local combined 750c work, including approved TCP 28ca removal; no combined opening ask is ready.",
-        "nextAction": "Root verifies diagnostic/architecture validity and each proposed removal, then prepares reviewable combined source. Preserve exact TCP code/DCO approval but no standalone PR or new combined ask yet.",
-        "recheckCondition": "Root reports validated candidate removals and reviewable combined source.",
-        "curatedAt": "2026-12-04T19:00:32.512571+00:00",
+        "disposition": "Full-corpus audit 47405200412 reached its 90-minute limit after 750/897 remote completions: 607 passed and 143 reported unused-only diagnostics, with no other diagnostics. Local provisional f862 removes 34 symmetric tracked forces plus the approved TCP ignore; six generated instances are exempt only from unused reports, and one AMD-required PostFork directive is architecture-split. This source is not qualified/published. Approved_delivery_batch solely owns remaining 147-target original-checkout run 47421612453; combine results and qualify final source before any contributor decision.",
+        "nextAction": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
+        "recheckCondition": "Sole owner reports remaining audit terminal, then revised-source owning qualification/review completes.",
+        "curatedAt": "2026-12-04T20:48:40.935188+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -176593,27 +176673,62 @@
           "PostFork": "Exact internal callee redundancy message only; real AMD64 errors preserved"
         },
         "currentAudit": {
-          "run": "https://github.com/tamird/gvisor/actions/runs/47400596807",
-          "state": "Terminal evidence assessed; candidates only",
-          "approvedTCPSource": "28ca9bfce38645c1389c772b0479f978ad24545f",
-          "approvedTCPCodeAndDCO": true,
-          "standaloneTCPPR": false,
-          "combinedPublicationDecision": null,
-          "provenance": "Audit owner/root terminal handoff; no duplicate artifact read or run.",
-          "targets": 5,
-          "passedTargets": 2,
-          "analyzerFixtures": "PASS",
-          "findings": {
-            "unusedForcePositions": 22,
-            "unusedIgnores": 5,
-            "architectures": [
-              "AMD64",
-              "ARM64"
-            ]
+          "completedRun": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47405200412",
+            "state": "TIMEOUT at 90-minute limit",
+            "totalTargets": 897,
+            "completedRemote": 750,
+            "passed": 607,
+            "unusedOnly": 143,
+            "otherDiagnostics": 0,
+            "scope": "Partial audit, not full-corpus or provisional-source qualification."
           },
-          "scope": "Generated overlay/tmpfs lines are not globally proven redundant; findings are candidates, not approved removals.",
-          "combinedWork": "750c local development; no reviewed combined publication source"
-        }
+          "provisionalSource": {
+            "head": "f862c529cb3397d9061cc52246c1803f69dd8d3f",
+            "location": "Local only; not published or qualified",
+            "trackedSymmetricForceRemovals": 34,
+            "approvedTCPIgnoreRemoval": true,
+            "sourceVerification": "Removed tracked force lines verified comment-only",
+            "generatedInstancesExemptOnlyFromUnusedDiagnostics": 6,
+            "normalLockChecks": "Preserved",
+            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant"
+          },
+          "remainingOriginalCheckoutRun": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47421612453",
+            "targets": 147,
+            "state": "Owner-run pending at root handoff",
+            "soleWatcher": "approved_delivery_batch",
+            "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
+          },
+          "combinedPublicationDecision": null,
+          "owner": "root",
+          "recordedAt": "2026-12-04T20:48:40.935188+00:00",
+          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication."
+        },
+        "historicalAudits": [
+          {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47400596807",
+            "state": "Terminal evidence assessed; candidates only",
+            "approvedTCPSource": "28ca9bfce38645c1389c772b0479f978ad24545f",
+            "approvedTCPCodeAndDCO": true,
+            "standaloneTCPPR": false,
+            "combinedPublicationDecision": null,
+            "provenance": "Audit owner/root terminal handoff; no duplicate artifact read or run.",
+            "targets": 5,
+            "passedTargets": 2,
+            "analyzerFixtures": "PASS",
+            "findings": {
+              "unusedForcePositions": 22,
+              "unusedIgnores": 5,
+              "architectures": [
+                "AMD64",
+                "ARM64"
+              ]
+            },
+            "scope": "Generated overlay/tmpfs lines are not globally proven redundant; findings are candidates, not approved removals.",
+            "combinedWork": "750c local development; no reviewed combined publication source"
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -176640,7 +176755,7 @@
           "recordedAt": "2026-11-28T12:30:29.204554+00:00"
         }
       ],
-      "recheckCondition": "Actual qualification/architecture findings or reviewed combined source."
+      "recheckCondition": "Sole owner reports remaining audit terminal, then revised-source owning qualification/review completes."
     },
     {
       "id": "investigation:fifo-open-generation",
@@ -177475,5 +177590,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T20:31:13.608349+00:00"
+  "updatedAt": "2026-12-04T20:48:40.935188+00:00"
 }
