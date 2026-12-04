@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import socket
 import stat
 import subprocess
 from tempfile import TemporaryDirectory
@@ -19,6 +20,7 @@ from urllib.request import Request, urlopen
 METADATA = "http://metadata.google.internal/computeMetadata/v1"
 EXECUTOR = Path("/usr/local/bin/buildbuddy-executor")
 CRUN = Path("/usr/local/bin/crun")
+BUILDBUDDY_HOST = "remote.buildbuddy.io"
 
 
 def read(url, headers):
@@ -106,6 +108,9 @@ install_binary(
 )
 oci.update({"runtime": str(CRUN), "default_network_mode": "off"})
 
+with socket.create_connection((BUILDBUDDY_HOST, 443), timeout=10):
+    print(f"{pool}: BuildBuddy TCP reachable", flush=True)
+
 token = json.loads(metadata("instance/service-accounts/default/token"))["access_token"]
 payload = json.loads(read(
     f"https://secretmanager.googleapis.com/v1/{secret}:access",
@@ -124,7 +129,7 @@ with os.fdopen(fd, "w") as output:
     json.dump({
         "executor": {
             "api_key": key,
-            "app_target": "grpcs://remote.buildbuddy.io",
+            "app_target": f"grpcs://{BUILDBUDDY_HOST}",
             "root_directory": str(work / "work"),
             "local_cache_directory": str(work / "cache"),
             "enable_oci": True,
@@ -142,9 +147,13 @@ subprocess.run(
 )
 
 deadline = time.monotonic() + 180
+readiness = Request(
+    "http://127.0.0.1:8080/readyz",
+    headers={"server-type": "prod-buildbuddy-executor"},
+)
 while time.monotonic() < deadline:
     try:
-        with urlopen("http://127.0.0.1:8080/readyz", timeout=5):
+        with urlopen(readiness, timeout=5):
             print(f"{pool}: executor ready", flush=True)
             break
     except URLError:
