@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T17:20:32.792102+00:00",
+    "updatedAt": "2026-12-04T17:53:19.298523+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12719,13 +12719,13 @@
       "title": "Run added-file license checks through Bazel",
       "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
       "group": "rbe",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-04T16:39:13.590862+00:00",
-      "summary": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
+      "status": "Revision requested; publication held",
+      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
+      "summary": "Tamir requested a smaller replacement of the existing license-check path, considering removal of the shell entry point. The b1764fcde4 publication request is withdrawn. Existing source-bound qualification is historical; no replacement is ready for approval.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact b1764fcde4 and decides whether to open one upstream PR. Root owns delivery after approval; no upstream publication or duplicate qualification before then.",
-        "recheckCondition": "Tamir answers the exact-source opening request or a substantive source issue requires revision.",
+        "nextAction": "Root revises the existing path in response to Tamir, considering removal of the shell entry point. Qualify and independently review the replacement before presenting a new exact-source decision; do not publish b1764fcde4.",
+        "recheckCondition": "A qualified replacement is ready or Tamir changes the requested scope.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
         "historicalExtractionScopes": [
@@ -12749,9 +12749,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T16:39:13.590862+00:00",
-        "disposition": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
-        "stage": "Reviewed extraction; one exact-source opening decision pending.",
+        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
+        "disposition": "Tamir requested a smaller replacement of the existing license-check path, considering removal of the shell entry point. The b1764fcde4 publication request is withdrawn. Existing source-bound qualification is historical; no replacement is ready for approval.",
+        "stage": "Revision requested; no active publication decision.",
         "scope": {
           "files": [
             "MODULE.bazel",
@@ -12820,18 +12820,6 @@
           }
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
-        "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
-        "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
-        "title": "Run added-file license checks through Bazel",
-        "summary": "Open a one-commit PR for the reviewed four-file extraction?",
-        "body": "Open a one-commit PR for b1764fcde4, “Run added-file license checks through Bazel”? It extracts the existing checker, preserves its shell entry point, and declares only policy-selected files before mirroring or validation.\n\nThe revised check passed on two real exporter files on BuildBuddy RBE with an excluded outside-checkout symlink present. The earlier native CLI proof remains scoped to its prior source. Independent review is clear after the path-parity correction; the final difference is Buildifier formatting only, and its check passed.\n\nCallers can supply base/head through repo_env; no multi-target caller is migrated.",
-        "requestedAt": "2026-12-04T16:37:40.035973+00:00",
-        "reviewCommand": "git show b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
-      },
       "evidence": [
         {
           "label": "Exact reviewed four-file extraction",
@@ -12844,6 +12832,23 @@
         {
           "label": "Earlier native shell entry-point proof",
           "url": "https://github.com/tamird/gvisor/actions/runs/47375279085"
+        }
+      ],
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+          "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+          "title": "Run added-file license checks through Bazel",
+          "summary": "Open a one-commit PR for the reviewed four-file extraction?",
+          "body": "Open a one-commit PR for b1764fcde4, “Run added-file license checks through Bazel”? It extracts the existing checker, preserves its shell entry point, and declares only policy-selected files before mirroring or validation.\n\nThe revised check passed on two real exporter files on BuildBuddy RBE with an excluded outside-checkout symlink present. The earlier native CLI proof remains scoped to its prior source. Independent review is clear after the path-parity correction; the final difference is Buildifier formatting only, and its check passed.\n\nCallers can supply base/head through repo_env; no multi-target caller is migrated.",
+          "requestedAt": "2026-12-04T16:37:40.035973+00:00",
+          "reviewCommand": "git show b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T17:53:19.298523+00:00",
+          "note": "Tamir rejected this additive extraction and requested replacing the existing path, considering removal of the shell entry point. Publication request withdrawn; replacement must be qualified before a new decision."
         }
       ]
     },
@@ -123259,13 +123264,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
+      "summary": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; project and authorized identity remain needed.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
-        "nextAction": "Retain measured NoGo evidence and the withdrawn issue-edit decision. Root needs the approved GCP project/spending ceiling and owners for the restricted BuildBuddy tenant/app link and separate executor key before provisioning can be considered. Validate permissions, hardware images, placement and cleanup before a full matrix; no hardware execution or full Buildkite parity is established.",
-        "recheckCondition": "User provides the project/budget/access ownership details or root supplies substantive device-admission evidence; no extra watcher or provisioning without authorization.",
+        "disposition": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; project and authorized identity remain needed.",
+        "nextAction": "Root needs only the designated billed GCP project and authorized identity/session for the initial $10 Spot-only pilot. Preserve UI-only workflow-visibility verification, isolated executor-key handling through Secret Manager, and all device/admission/teardown/full-matrix gates. No provision/apply. The observed main-pipeline baseline is descriptive; it supplies no DAG critical path or RBE speedup.",
+        "recheckCondition": "User supplies remaining project/identity information or root produces actual visibility/device-admission evidence; no automatic provisioning or duplicate question.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123295,7 +123300,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T17:04:18.961904+00:00",
+        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123789,11 +123794,11 @@
           "scope": "Provider documentation added to existing RBE execution/routing work; no new card, source proposal or issue edit."
         },
         "manualDevicePilot": {
-          "source": "c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+          "source": "7c0af2e815561aa9801102730b2d8ccf45e99d9a",
           "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
-          "commitURL": "https://github.com/tamird/gvisor/commit/c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+          "commitURL": "https://github.com/tamird/gvisor/commit/7c0af2e815561aa9801102730b2d8ccf45e99d9a",
           "owner": "root",
-          "recordedAt": "2026-12-04T17:04:18.961904+00:00",
+          "recordedAt": "2026-12-04T17:53:19.298523+00:00",
           "scope": {
             "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
@@ -123813,7 +123818,8 @@
             "network": "off",
             "isolation": "OCI",
             "repositoryCacheMissingLocalKeyDidNotBlockAnalysis": true,
-            "limits": "Analysis only; no remote hardware execution, worker entitlement or device isolation proof."
+            "limits": "Historical zero-action analysis for the recorded prior source; not new hardware execution or revalidation of the latest matrix.",
+            "sourceContext": "c66fd66b8811a6baa59570a8d9e969161e02b3d3"
           },
           "configurationChecks": {
             "TerraformCLI": "1.13.5",
@@ -123837,19 +123843,168 @@
             "limits": "These host probes do not establish BuildBuddy hardware execution; the new pilot uses BuildBuddy."
           },
           "cloudAndAccess": {
-            "activeGCPProject": "unset at root check",
+            "activeGCPProject": "unset in default config",
             "provisioningAuthorized": false,
             "approvedProject": null,
-            "approvedSpendingCeiling": null,
-            "restrictedBuildBuddyTenantAppLinkOwner": null,
-            "separateExecutorKeyCreationOwner": null,
-            "keyValuesRecorded": false
+            "approvedSpendingCeiling": "$10 initial pilot",
+            "keyValuesRecorded": false,
+            "activeSelectedAccount": null,
+            "SpotOnly": true,
+            "budgetProvenance": "Tamir explicitly confirmed initial $10 ceiling, Spot only, through the pilot side thread; relayed by root.",
+            "executorKeyHandling": "Isolated executor keys through Secret Manager setup; no key values in chat or tracker."
           },
-          "nextRequirements": "Identify approved project/spending ceiling and access owners; validate permissions, hardware images, placement and cleanup before any full matrix. No provisioning or credentials action performed by tracker owner.",
-          "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher."
-        }
+          "nextRequirements": "Obtain the designated billed GCP project and authorized identity/session. Root handles isolated executor keys through Secret Manager setup without sharing values. Keep UI visibility verification, device admission, permissions/images/placement/cleanup and teardown gates before any full matrix. No provision/apply.",
+          "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
+          "rootlessRunsc": {
+            "sourcePrefix": "bfe757",
+            "rootless": true,
+            "CAP_SYS_ADMIN_added": false
+          },
+          "smokeVerifier": {
+            "contract": "BEP must show one uncached remote PASSED action per label; JUnit must contain exactly one expected passing, unskipped case.",
+            "localFixtureResult": "Accepted positive fixture and rejected cached/skipped fixtures.",
+            "componentRevision": "9848e1bf8b3703a6b40f2c04151d62d4699d9ced",
+            "liveHardwareProof": false
+          },
+          "readmeTrustBoundary": {
+            "independentBuildBuddyOrgCacheKeyTrustBoundary": true,
+            "deviceAdmissionAndTeardownBeforeMatrix": true,
+            "documentationOnlyNotLiveEnforcementProof": true
+          },
+          "manualFullMatrixHeld": true,
+          "provisioningAuthorized": false,
+          "appSettingChanges": false,
+          "repositoryLink": {
+            "repository": "tamird/gvisor",
+            "personalBuildBuddyLink": "User confirmed it worked",
+            "forkWorkflowVisibilityIndependentlyVerified": false,
+            "nativeForkPilotSourceChecks": "Empty list at root observation",
+            "GitHubAppInstallEnumeration": "Current GitHub credential cannot enumerate installs",
+            "nextVisibilityStep": "UI-only smoke remains a verification task, not a user decision.",
+            "appSettingsChangedByTrackerOwner": false
+          }
+        },
+        "historicalDevicePilotMilestones": [
+          {
+            "source": "c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+            "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
+            "commitURL": "https://github.com/tamird/gvisor/commit/c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+            "owner": "root",
+            "recordedAt": "2026-12-04T17:04:18.961904+00:00",
+            "scope": {
+              "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
+              "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
+              "newPR": false,
+              "issueEdit": false
+            },
+            "analysis": {
+              "invocation": "06af07ce-ace6-4b4e-9c94-97d830200c7f",
+              "result": "SUCCESS",
+              "actions": 0,
+              "TestRunnerPools": {
+                "KVM": "gvisor-kvm",
+                "CUDA": "gvisor-gpu"
+              },
+              "deviceTestArchitecture": "AMD64",
+              "user": "root",
+              "network": "off",
+              "isolation": "OCI",
+              "repositoryCacheMissingLocalKeyDidNotBlockAnalysis": true,
+              "limits": "Analysis only; no remote hardware execution, worker entitlement or device isolation proof."
+            },
+            "configurationChecks": {
+              "TerraformCLI": "1.13.5",
+              "googleProvider": "7.21.0",
+              "terraformValidate": "PASS on original VM configuration before final metadata startup attachment",
+              "startupBashSyntax": "PASS",
+              "startupPythonSyntax": "PASS",
+              "finalStartupAttachmentAddedAfterTerraformValidation": true,
+              "startupExecutedOnProvisionedVM": false
+            },
+            "hostAdmissionEvidence": {
+              "AMD64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380077738",
+                "KVMAPIVersion": 12,
+                "rootOnly": true
+              },
+              "ARM64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380074864",
+                "KVMDevice": "absent"
+              },
+              "limits": "These host probes do not establish BuildBuddy hardware execution; the new pilot uses BuildBuddy."
+            },
+            "cloudAndAccess": {
+              "activeGCPProject": "unset at root check",
+              "provisioningAuthorized": false,
+              "approvedProject": null,
+              "approvedSpendingCeiling": null,
+              "restrictedBuildBuddyTenantAppLinkOwner": null,
+              "separateExecutorKeyCreationOwner": null,
+              "keyValuesRecorded": false
+            },
+            "nextRequirements": "Identify approved project/spending ceiling and access owners; validate permissions, hardware images, placement and cleanup before any full matrix. No provisioning or credentials action performed by tracker owner.",
+            "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher."
+          }
+        ],
+        "observedMainPipelineElapsedBaseline": {
+          "samples": [
+            {
+              "build": 56467,
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56467",
+              "firstStartedJobToCloseGateFinishSeconds": 1116,
+              "lastObservedJobBeforeGate": "Go runtime"
+            },
+            {
+              "build": 56468,
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56468",
+              "firstStartedJobToCloseGateFinishSeconds": 1445,
+              "lastObservedJobBeforeGate": "Go runtime"
+            },
+            {
+              "build": 56471,
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56471",
+              "firstStartedJobToCloseGateFinishSeconds": 1075,
+              "lastObservedJobBeforeGate": "Go runtime"
+            },
+            {
+              "build": 56472,
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56472",
+              "firstStartedJobToCloseGateFinishSeconds": 1764,
+              "lastObservedJobBeforeGate": "AMD64 Build runsc and pkg"
+            },
+            {
+              "build": 56474,
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56474",
+              "firstStartedJobToCloseGateFinishSeconds": 1283,
+              "lastObservedJobBeforeGate": "Go runtime"
+            }
+          ],
+          "sampleCount": 5,
+          "boundary": "First started public main-pipeline job to Close gate finish",
+          "minSeconds": 1075,
+          "maxSeconds": 1764,
+          "medianSeconds": 1283,
+          "formattedRange": "17m55s–29m24s",
+          "formattedMedian": "21m23s",
+          "terminalJobCounts": {
+            "Go runtime": 4,
+            "AMD64 Build runsc and pkg": 1
+          },
+          "publicRecordsExposeDAGEdges": false,
+          "causalCriticalPathEstablished": false,
+          "RBESpeedupClaim": false,
+          "matchedRBEComparison": false,
+          "provenance": "Root canonical public main-pipeline job-record audit; reused without a new collection, build or timing run.",
+          "recordedAt": "2026-12-04T17:53:19.298523+00:00"
+        },
+        "historicalDisplaySummaries": [
+          {
+            "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
+            "recordedBefore": "2026-12-04T17:53:19.298523+00:00"
+          }
+        ]
       },
-      "updatedAt": "2026-12-04T17:04:18.961904+00:00",
+      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -124134,17 +124289,58 @@
         {
           "label": "ARM64 GitHub-host device absence",
           "url": "https://github.com/tamird/gvisor/actions/runs/47380074864"
+        },
+        {
+          "label": "Latest fork-only device pilot",
+          "url": "https://github.com/tamird/gvisor/commit/7c0af2e815561aa9801102730b2d8ccf45e99d9a"
+        },
+        {
+          "label": "Observed main pipeline elapsed sample 56467",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56467"
+        },
+        {
+          "label": "Observed main pipeline elapsed sample 56468",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56468"
+        },
+        {
+          "label": "Observed main pipeline elapsed sample 56471",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56471"
+        },
+        {
+          "label": "Observed main pipeline elapsed sample 56472",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56472"
+        },
+        {
+          "label": "Observed main pipeline elapsed sample 56474",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56474"
         }
       ],
       "additionalReviews": [],
       "contributorReview": {
         "kind": "information",
         "status": "pending",
-        "title": "Identify RBE pilot project, budget and access owners",
+        "title": "Designate the billed GCP project and identity",
         "url": "https://github.com/gvisor/gvisor/issues/17832",
-        "summary": "Which approved project/spending ceiling and restricted BuildBuddy access owners should root use for the prepared fork-only pilot?",
-        "body": "Which approved GCP project and spending ceiling (currency and period) should the fork-only RBE device pilot use? Who owns the restricted BuildBuddy tenant/app link and creation of its separate executor key?\n\nThe prepared source is c66fd66b88. Only graph analysis and configuration/syntax checks are established; no BuildBuddy hardware execution or provisioning is authorized. Provide the project, ceiling and responsible owners only; do not put key values in this tracker.",
-        "requestedAt": "2026-12-04T17:04:18.961904+00:00"
+        "summary": "Which designated billed project and authorized identity/session should root use for the Spot-only initial $10 pilot?",
+        "body": "Which designated billed GCP project and authorized identity/session should root use for the initial $10, Spot-only pilot? The default gcloud config has no selected project and the active-account list is empty.\n\nTamir confirmed the personal BuildBuddy repository link worked. Fork workflow visibility remains a UI-only verification step, not another user decision. Root will report isolated executor-key setup through Secret Manager; do not send secret values in chat or this tracker.\n\nCurrent fork source is 7c0af2e815. Local verifier fixtures passed and cached/skipped cases were rejected, but no BuildBuddy device execution or provisioning is established. No provision/apply is authorized.",
+        "requestedAt": "2026-12-04T17:04:18.961904+00:00",
+        "priorContexts": [
+          {
+            "title": "Identify RBE pilot project, budget and access owners",
+            "body": "Which approved GCP project and spending ceiling (currency and period) should the fork-only RBE device pilot use? Who owns the restricted BuildBuddy tenant/app link and creation of its separate executor key?\n\nThe prepared source is c66fd66b88. Only graph analysis and configuration/syntax checks are established; no BuildBuddy hardware execution or provisioning is authorized. Provide the project, ceiling and responsible owners only; do not put key values in this tracker.",
+            "source": "c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+            "recordedAt": "2026-12-04T17:04:18.961904+00:00"
+          }
+        ],
+        "contextUpdatedAt": "2026-12-04T17:53:19.298523+00:00",
+        "answeredParts": {
+          "initialSpendCeiling": "$10, Spot only",
+          "personalBuildBuddyRepositoryLink": "Tamir confirmed it worked"
+        },
+        "remainingInformation": [
+          "Designated billed GCP project",
+          "Authorized identity/session"
+        ]
       }
     },
     {
@@ -131746,6 +131942,67 @@
         }
       },
       "recheckCondition": "Exact-head review/CI/landing event or substantive state-suite diagnosis."
+    },
+    {
+      "id": "branch:tcp-accept-unused-ignore",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "recovery/checklocks-drop-unused-ignores-20261204",
+      "head": "28ca9bfce38645c1389c772b0479f978ad24545f",
+      "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f",
+      "title": "Remove an unused checklocks ignore in TCP accept",
+      "group": "analysis",
+      "status": "Exact standalone source review pending",
+      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
+      "summary": "Standalone one-commit candidate 28ca9bfce3 removes one inline +checklocksignore from the TCP accept error return. Independent correctness/style/general review found no issues. The owning TCP NoGo passed for both architectures with unchanged TCP/checker inputs; the failed combined experiment’s Gofer/kernfs removals are restored in this candidate. Upstream opening awaits Tamir.",
+      "evidence": [
+        {
+          "label": "Exact standalone TCP candidate",
+          "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f"
+        },
+        {
+          "label": "Owning TCP NoGo passed within combined trial",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47386407834"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "28ca9bfce38645c1389c772b0479f978ad24545f",
+        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
+        "disposition": "One exact standalone source is ready for opening review; no range comparison or unrelated removal is proposed.",
+        "nextAction": "Tamir reviews exact 28ca9bfce3 and decides whether to open one standalone PR. Root owns delivery after approval; no upstream opening or duplicate qualification before that.",
+        "recheckCondition": "Tamir answers this exact-source opening question or a substantive source issue requires revision.",
+        "qualification": {
+          "run": "https://github.com/tamird/gvisor/actions/runs/47386407834",
+          "owningTarget": "tcp_nogo",
+          "architectures": [
+            "AMD64",
+            "ARM64"
+          ],
+          "owningResult": "PASS",
+          "combinedRunOverall": "Failed in Gofer/kernfs removal experiments; those changes are restored in final 28ca9bfce3.",
+          "TCPAndAnalyzerInputsUnchangedFromTestedSource": true,
+          "reviewScopes": [
+            "correctness",
+            "style",
+            "catch-all"
+          ],
+          "independentReview": "CLEAR",
+          "scope": "Analyzer-only inline suppression removal; no new runtime experiment or qualification rerun."
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "28ca9bfce38645c1389c772b0479f978ad24545f",
+        "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+        "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f",
+        "title": "Remove an unused checklocks ignore in TCP accept",
+        "summary": "Open one standalone PR for the reviewed single inline suppression removal?",
+        "body": "Open one standalone PR for 28ca9bfce3, “Remove an unused checklocks ignore in TCP accept”? It removes the inline +checklocksignore from the TCP accept error return.\n\nIndependent correctness, style and general review found no issues. tcp_nogo passed for both architectures, and this candidate preserves the tested TCP/checker inputs. The combined trial failed in Gofer/kernfs removal experiments; both changes are restored in this exact candidate.",
+        "requestedAt": "2026-12-04T17:53:19.298523+00:00",
+        "reviewCommand": "git show 28ca9bfce38645c1389c772b0479f978ad24545f"
+      }
     }
   ],
   "edges": [
@@ -175077,5 +175334,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T17:20:32.792102+00:00"
+  "updatedAt": "2026-12-04T17:53:19.298523+00:00"
 }
