@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:03:15.621299+00:00",
+    "updatedAt": "2026-12-04T22:11:40.270124+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11873,9 +11873,9 @@
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
       "status": "open",
-      "head": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
-      "updatedAt": "2026-11-17T19:04:43.853615+00:00",
-      "summary": "The PR runs the Go and C++ tests on native AMD64 and ARM64 workers. Nogo now analyzes the architecture-specific Go test sources. The original run passed 10,933 Go test records and three C++ cases on each native architecture and both Nogo targets.",
+      "head": "eff71339188e3043bca1d5146c62648806eabcb0",
+      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
+      "summary": "Equivalent rebase eff7133918 onto 6d172 delivered: dry-merged tree exact and all inserted/deleted lines identical. DCO SUCCESS, MERGEABLE, carzh/fvoznika still requested. Missing Do 47435495817 AMD64/ARM64 now QUEUED and First Pass 3978 PENDING. Prior qualification remains scoped; root owns normal follow-up.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -12085,10 +12085,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
+        "sourceHead": "eff71339188e3043bca1d5146c62648806eabcb0",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The pinned Buildifier inserted one blank line into the approved amendment. The complete tree passed the formatter before publication.",
-        "nextAction": "Review the native Go and C++ test rules and the Nogo analysis for architecture-specific Go tests. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3; observed 2026-11-17T19:29:29.454062+00:00): build 1450 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "Equivalent rebase eff7133918 onto 6d172 delivered: dry-merged tree exact and all inserted/deleted lines identical. DCO SUCCESS, MERGEABLE, carzh/fvoznika still requested. Missing Do 47435495817 AMD64/ARM64 now QUEUED and First Pass 3978 PENDING. Prior qualification remains scoped; root owns normal follow-up.",
+        "nextAction": "Root follows exact eff7133918 restored Do/First Pass checks and existing carzh/fvoznika requests; no duplicate CI, retry or source operation.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b3cf8596d",
           "https://github.com/tamird/gvisor/actions/runs/43095873400",
@@ -12131,7 +12131,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d40a-40f1-9b76-c302dda681a9"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Normal exact-head CI completion or substantive existing reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -12174,7 +12174,37 @@
               ]
             }
           }
-        ]
+        ],
+        "historicalRecoveryDispositions": [
+          {
+            "head": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
+            "summary": "The PR runs the Go and C++ tests on native AMD64 and ARM64 workers. Nogo now analyzes the architecture-specific Go test sources. The original run passed 10,933 Go test records and three C++ cases on each native architecture and both Nogo targets.",
+            "disposition": "The pinned Buildifier inserted one blank line into the approved amendment. The complete tree passed the formatter before publication.",
+            "nextAction": "Review the native Go and C++ test rules and the Nogo analysis for architecture-specific Go tests. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3; observed 2026-11-17T19:29:29.454062+00:00): build 1450 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+            "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
+          }
+        ],
+        "curatedAt": "2026-12-04T22:11:40.270124+00:00",
+        "latestRecovery": {
+          "head": "eff71339188e3043bca1d5146c62648806eabcb0",
+          "oldHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
+          "basePrefix": "6d1726621",
+          "equivalence": "Exact dry-merged tree and identical inserted/deleted lines",
+          "DCO": "SUCCESS",
+          "mergeable": "MERGEABLE",
+          "reviewRequests": "carzh/fvoznika retained",
+          "Do": {
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47435495817",
+            "AMD64": "QUEUED",
+            "ARM64": "QUEUED"
+          },
+          "FirstPass": {
+            "build": 3978,
+            "state": "PENDING"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7425599864",
+          "owner": "root"
+        }
       },
       "dcoAmendment": {
         "oldHead": "70c6454fef55f460afb8d0bcbe977cacbaeff07b",
@@ -90593,8 +90623,8 @@
       "url": "https://github.com/google/gvisor/pull/17122",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-04T22:03:15.621299+00:00",
-      "summary": "Exact 47ee6e7ab4 has ARM64 Do and DCO SUCCESS; AMD64 Do and First Pass 3975 were pending at 22:00 UTC. Equivalent rebase and notice delivered, existing Manning/Xinzhong requests retained. Follow current PR checks/review; obsolete 17627/17639 closed unmerged.",
+      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
+      "summary": "Exact 47ee6e7ab4 now has both required Do checks, DCO and First Pass 3975 SUCCESS; MERGEABLE, maintainer review pending. Existing Manning/Xinzhong requests retained; root follows normal review events.",
       "evidence": [
         {
           "label": "AMD64 and ARM64 vDSOs and three malformed ELF controls",
@@ -90682,8 +90712,8 @@
         "owner": "root",
         "sourceHead": "47ee6e7ab490032d1461012e44162b1f079db5ec",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact 47ee6e7ab4 has ARM64 Do and DCO SUCCESS; AMD64 Do and First Pass 3975 were pending at 22:00 UTC. Equivalent rebase and notice delivered, existing Manning/Xinzhong requests retained. Follow current PR checks/review; obsolete 17627/17639 closed unmerged.",
-        "nextAction": "Root follows exact 47ee6e7ab4 Do/First Pass completion and existing Manning/Xinzhong requests. Mainline C++-toolchain vDSO was restored by 2db682b3f9, and check_vdso still invokes undeclared readelf; do not wait for closed-unmerged 17627/17639 or retry historical quota failures.",
+        "disposition": "Exact 47ee6e7ab4 now has both required Do checks, DCO and First Pass 3975 SUCCESS; MERGEABLE, maintainer review pending. Existing Manning/Xinzhong requests retained; root follows normal review events.",
+        "nextAction": "Follow existing Manning/Xinzhong maintainer review requests; restored Do, DCO and First Pass 3975 succeeded. No duplicate outreach, retry or source change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43414236340/artifacts/14030702508",
           "https://github.com/google/gvisor/pull/17627",
@@ -90733,7 +90763,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T22:03:15.621299+00:00",
+        "curatedAt": "2026-12-04T22:11:40.270124+00:00",
         "latestRecovery": {
           "head": "47ee6e7ab490032d1461012e44162b1f079db5ec",
           "basePrefix": "6d1726621",
@@ -90742,11 +90772,11 @@
           "mergeable": "MERGEABLE",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47433000428",
-            "state": "ARM64 SUCCESS; AMD64 PENDING at 22:00 UTC"
+            "state": "SUCCESS, both architectures"
           },
           "FirstPass": {
             "build": 3975,
-            "state": "PENDING at 22:00 UTC"
+            "state": "SUCCESS"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17122#issuecomment-7425277456",
           "reviewers": "Existing Manning/Xinzhong requests retained",
@@ -90763,12 +90793,13 @@
         },
         "latestNativeCheckpoint": {
           "head": "47ee6e7ab490032d1461012e44162b1f079db5ec",
-          "observedAtApprox": "2026-12-04T22:00Z",
           "DoARM64": "SUCCESS",
+          "DoAMD64": "SUCCESS",
           "DCO": "SUCCESS",
-          "DoAMD64": "PENDING",
-          "FirstPass 3975": "PENDING",
-          "provenance": "Root normal native read; no duplicate watch"
+          "FirstPass 3975": "SUCCESS",
+          "mergeable": "MERGEABLE",
+          "review": "Maintainer review pending",
+          "provenance": "Root normal native recheck; no mirrored polling"
         }
       },
       "refinement": {
@@ -127471,20 +127502,20 @@
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
       "status": "open",
-      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
-      "summary": "Milan approved exact 3e39c3a0c in review 6185059277. First Pass 3905 and DCO passed; main 56441 and maintainer approval remain pending. Xinzhong is already requested, and the PR remains open. Earlier First Pass refusal/diagnosis evidence is historical to its recorded run; no general quota-clearance or merge claim.",
+      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
+      "summary": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach.",
       "followup": {
-        "owner": "approved_rebase_queue / root",
+        "owner": "root",
         "sourceHead": "3e39c3a0c85601525990460f46d124bb66c927f7",
         "mergeable": "MERGEABLE",
-        "disposition": "Milan approved exact 3e39c3a0c in review 6185059277. First Pass 3905 and DCO passed; main 56441 and maintainer approval remain pending. Xinzhong is already requested, and the PR remains open. Earlier First Pass refusal/diagnosis evidence is historical to its recorded run; no general quota-clearance or merge claim.",
-        "nextAction": "Follow main 56441, actual governance/mergeability and the existing xinzhong request. Preserve prior admission/qualification scope; no manual retry, extra polling, source change or duplicate reviewer outreach.",
-        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
+        "disposition": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach.",
+        "nextAction": "Root follows normal exact-head CI/reviewer events. Coverage jobs passed; six exit-1 causes remain unknown from public logs. No speculative source revision, manual retry or duplicate outreach.",
+        "recheckCondition": "Changed normal CI/review event or concrete diagnostic identifies a responsible mechanism.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
           "https://buildkite.com/gvisor/first-pass/builds/2284#01a1fdf6-a447-4ae0-a11b-c92ed46f78bc"
         ],
-        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
+        "curatedAt": "2026-12-04T22:11:40.270124+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -127620,6 +127651,40 @@
             }
           ],
           "scope": "Exact-source review approval only; no user decision, prior denial, independent blocker, source or public PR action changed."
+        },
+        "latestMainDiagnosis": {
+          "head": "3e39c3a0c85601525990460f46d124bb66c927f7",
+          "build": 56441,
+          "state": "FAILURE",
+          "affectedCoverageJobs": [
+            {
+              "architecture": "amd64",
+              "config": "default",
+              "state": "PASSED",
+              "remoteHits": 2543
+            },
+            {
+              "architecture": "arm64",
+              "config": "arm64",
+              "state": "PASSED",
+              "remoteHits": 2533
+            }
+          ],
+          "otherTerminalFailures": {
+            "count": 6,
+            "lanes": [
+              "Go branch",
+              "Mac",
+              "Windows",
+              "FreeBSD",
+              "OpenBSD",
+              "32-bit netstack"
+            ],
+            "exit": -1,
+            "publicLogCause": "No causal diagnostic"
+          },
+          "provenance": "Root canonical public job/log inspection; no new CI or duplicate provider read",
+          "scope": "Coverage execution passed; not full main success or an established cause for unrelated exits."
         }
       },
       "reviewDecision": "APPROVED",
@@ -178317,5 +178382,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:03:15.621299+00:00"
+  "updatedAt": "2026-12-04T22:11:40.270124+00:00"
 }
