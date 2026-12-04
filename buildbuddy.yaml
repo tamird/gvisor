@@ -1,0 +1,23 @@
+# Fork pilot. Dispatch manually from the BuildBuddy Workflows page for a
+# reviewed tamird/gvisor commit. No push or pull request triggers.
+actions:
+  - name: Device pilot
+    timeout: 20m
+    steps:
+      - run: |
+          bazel test --config=buildbuddy --config=x86_64 --keep_going \
+            --strategy=TestRunner=remote --nocache_test_results --test_output=all \
+            //test/rbe:kvm_boot_test //test/rbe:cuda_vector_add_test
+
+  - name: Bazel matrix
+    timeout: 2h
+    steps:
+      - run: |
+          status=0
+          bazel test --config=buildbuddy --config=x86_64 --keep_going \
+            --strategy=TestRunner=remote --test_output=errors \
+            //... //test/rbe:kvm_boot_test //test/rbe:cuda_vector_add_test || status=1
+          bazel test --config=buildbuddy --config=aarch64 --keep_going \
+            --strategy=TestRunner=remote --test_output=errors \
+            //... || status=1
+          exit "$status"
