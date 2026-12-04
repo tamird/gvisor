@@ -20,16 +20,13 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
-
-    - name: Fetch base branch
-      env:
-        BASE_REF: ${{ github.base_ref }}
-      run: |
-        git fetch --no-tags origin \
-          "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+        persist-credentials: false
 
     - name: Check license headers
       env:
-        BASE_REF: ${{ github.base_ref }}
-      run: |
-        tools/check_license_headers.sh "origin/${BASE_REF}"
+        GVISOR_HEADER_BASE: ${{ github.event.pull_request.base.sha }}
+        GVISOR_HEADER_HEAD: ${{ github.sha }}
+      run: >-
+        bazel test --test_output=errors
+        --repo_env=GVISOR_HEADER_BASE --repo_env=GVISOR_HEADER_HEAD
+        //tools:license_headers_test
