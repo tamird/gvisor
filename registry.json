@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+    "updatedAt": "2026-12-04T01:07:41.525877+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65641,7 +65641,7 @@
       "title": "Release the eventfd file after a failed host import",
       "url": "https://github.com/google/gvisor/pull/16854",
       "group": "runtime",
-      "summary": "Equivalent recovery cd36f7aeb7 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "summary": "Equivalent recovery cd36f7aeb7 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3852 and main 56406 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Published the production-only rebase and replied on the review thread",
@@ -65686,10 +65686,18 @@
         {
           "label": "Actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3852#01a23e5d-e587-45f7-bcdd-ad784d21a30d"
+        },
+        {
+          "label": "Exact-head First Pass success",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3852"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56406"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
       "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
       "settledReviews": [
         {
@@ -65730,9 +65738,9 @@
           "https://github.com/gvisor/gvisor/pull/17006",
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
-        "disposition": "Equivalent recovery cd36f7aeb7 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "disposition": "Equivalent recovery cd36f7aeb7 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3852 and main 56406 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "owner": "approved_rebase_queue",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
         "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
@@ -65761,7 +65769,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "publicTestSudoReconciliation": {
           "export": 17006,
           "head": "ed094e62728b2ff4b167e121fbc29ec61cd05383",
@@ -66684,7 +66692,25 @@
               "url": "https://buildkite.com/gvisor/pipeline/builds/56406",
               "id": "SC_kwDOB9IlXs8AAAAOHRywOg"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "firstPass": {
+            "number": 3852,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3852",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56406,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56406",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoCoordination": {
@@ -66705,7 +66731,7 @@
         "holdsPreserved": {},
         "disposition": "Owned source recovery and authorized DCO delivered. Originalf0 source/footer retained; foreign export17006 unchanged."
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -87467,8 +87493,8 @@
       "url": "https://github.com/google/gvisor/pull/17111",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T23:17:27.578377+00:00",
-      "summary": "Equivalent bootstrap-recovery rebase cd0184e0c9 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope. FirstPass3845 was rejected before agent assignment by the explicit36000compute-minute daily quota; no source test failure is established and no retry is authorized by this record.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Delivered equivalent recovery cd0184e0c9 now has fresh main 56415 SUCCESS. First Pass 3869 started on the same head with no terminal failure at root's latest read; its outcome remains open. Nybidari approved, and original maintainer rexren-gif is already re-requested with native readback verified. Historical 3845 daily-quota refusal is retained; no general quota-clearance claim.",
       "evidence": [
         {
           "label": "Native AF_PACKET mapping, retained UDP packet and checkpoint control",
@@ -87481,6 +87507,14 @@
         {
           "label": "Equivalent bootstrap-recovery rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17111#issuecomment-7395196432"
+        },
+        {
+          "label": "Fresh exact-head main passed",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56415"
+        },
+        {
+          "label": "Fresh exact-head First Pass, outcome open",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3869"
         }
       ],
       "number": 17111,
@@ -87503,10 +87537,10 @@
       "followup": {
         "sourceHead": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow current-head CI/review through the ordinary collector. Withhold further source updates/retries while the confirmed native quota refusal persists; preserve other import/source holds.",
+        "nextAction": "Follow existing First Pass 3869 to completion and the already-requested rexren-gif review; no parallel polling, retry or duplicate notification.",
         "mergeable": "UNKNOWN",
         "observedAt": "2026-12-03T23:10:11.684052+00:00",
-        "recheckCondition": "Verified native quota/admission recovery, current-head CI or substantive reviewer/source lifecycle event.",
+        "recheckCondition": "First Pass 3869 terminal or native maintainer review event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17111",
           "https://github.com/tamird/gvisor/commit/2ab3d20352bb6bd468cbd6d4d1d9d7b7b955bdc9",
@@ -87540,8 +87574,8 @@
           }
         ],
         "technicalOwner": "approved_rebase_queue",
-        "disposition": "Equivalent bootstrap-recovery rebase cd0184e0c9 and factual notice are published with original logical source and DCO. New-head CI launched; earlier qualification and reviews retain their source/workload scope. FirstPass3845 was rejected before agent assignment by the explicit36000compute-minute daily quota; no source test failure is established and no retry is authorized by this record.",
-        "curatedAt": "2026-12-03T23:17:27.578377+00:00",
+        "disposition": "Delivered equivalent recovery cd0184e0c9 now has fresh main 56415 SUCCESS. First Pass 3869 started on the same head with no terminal failure at root's latest read; its outcome remains open. Nybidari approved, and original maintainer rexren-gif is already re-requested with native readback verified. Historical 3845 daily-quota refusal is retained; no general quota-clearance claim.",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
         "currentRebase": {
           "head": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
@@ -87579,8 +87613,33 @@
             "jobs": 27,
             "agentAssigned": false,
             "cause": "Author with GitHub ID 1535036 has reached 1 day quota of 36000 compute-minutes",
-            "action": "No retries; further PR/source publications held pending verified admission recovery."
+            "action": "No retries; further PR/source publications held pending verified admission recovery.",
+            "historical": true,
+            "supersededActiveWait": "Root verified fresh same-head main 56415 passed and First Pass 3869 started; prior refusal remains confirmed."
           }
+        },
+        "latestNativeCheckpoint": {
+          "sourceHead": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
+          "main": {
+            "number": 56415,
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56415"
+          },
+          "firstPass": {
+            "number": 3869,
+            "state": "STARTED",
+            "terminal": false,
+            "terminalFailuresObserved": false,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3869"
+          },
+          "review": {
+            "approvedBy": "nybidari",
+            "requestedOriginalMaintainer": "rexren-gif",
+            "requestReadbackVerified": true,
+            "requestOwner": "root"
+          },
+          "provenance": "Root native checkpoint after 00:46 snapshot;3869 status explicitly clarified by root.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00"
         }
       },
       "dcoAmendment": {
@@ -87604,7 +87663,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "recheckCondition": "First Pass 3869 terminal or native maintainer review event."
     },
     {
       "id": "pr:16081",
@@ -88319,8 +88379,8 @@
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery f45f021a24 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery f45f021a24 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3859 and main 56412 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Original and corrected TestUnregister results",
@@ -88345,6 +88405,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3859"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56412"
         }
       ],
       "settledReviews": [
@@ -88363,10 +88427,10 @@
       "followup": {
         "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c232321bfa6eddbc2e657d5dc4172fa4d959f",
@@ -88451,7 +88515,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17127,
           "old": "52ff87dadb907e5facdee03b9ec746f1806a19e2",
@@ -88484,7 +88548,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3859; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "Equivalent recovery f45f021a24 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "disposition": "Equivalent recovery f45f021a24 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3859 and main 56412 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
         "providerHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "nativeReviewRequests": [
           {
@@ -89189,7 +89253,25 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3859",
               "id": "SC_kwDOB9IlXs8AAAAOHSbbXw"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
+          "firstPass": {
+            "number": 3859,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3859",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56412,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56412",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoAmendment": {
@@ -89214,7 +89296,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -90347,8 +90429,8 @@
       "head": "1c1b277e87d7d744f51155716dfe12e6965a7102",
       "title": "Remove unused mapping and data trees from FUSE file descriptions",
       "group": "runtime",
-      "summary": "Equivalent recovery 1c1b277e87 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "summary": "Equivalent recovery 1c1b277e87 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3855 and main 56410 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
       "evidence": [
         {
           "label": "Benchstat, both checkpoint formats and original FUSE test results",
@@ -90377,6 +90459,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3855"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56410"
         }
       ],
       "settledReviews": [
@@ -90403,10 +90489,10 @@
       "followup": {
         "sourceHead": "1c1b277e87d7d744f51155716dfe12e6965a7102",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17167",
           "https://github.com/tamird/gvisor/commit/d55b078cc22a1c9e62987a068e504c67c3aa0060",
@@ -90491,7 +90577,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17167,
           "old": "db1540f20d049d2ce83350a8b11e1d134fcc7571",
@@ -90524,7 +90610,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3855; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "Equivalent recovery 1c1b277e87 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "disposition": "Equivalent recovery 1c1b277e87 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3855 and main 56410 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
         "providerHead": "1c1b277e87d7d744f51155716dfe12e6965a7102",
         "nativeReviewRequests": [
           {
@@ -91242,7 +91328,25 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3855",
               "id": "SC_kwDOB9IlXs8AAAAOHSCmkQ"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "1c1b277e87d7d744f51155716dfe12e6965a7102",
+          "firstPass": {
+            "number": 3855,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3855",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56410,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56410",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoAmendment": {
@@ -91267,7 +91371,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -94470,8 +94574,8 @@
       "url": "https://github.com/google/gvisor/pull/17202",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery 61729f0687 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery 61729f0687 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3860 and main 56411 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Standalone proposal and permanent description",
@@ -94504,6 +94608,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3860"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56411"
         }
       ],
       "settledReviews": [
@@ -94525,8 +94633,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "61729f068744a66191e31cd70af02cb5e3a54e23",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery 61729f0687 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
+        "disposition": "Equivalent recovery 61729f0687 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3860 and main 56411 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17202",
           "https://github.com/tamird/gvisor/commit/a6536561c",
@@ -94566,7 +94674,7 @@
           "https://github.com/tamird/gvisor/actions/runs/42404341264/artifacts/13587295944",
           "https://buildkite.com/gvisor/pipeline/builds/53875#01a1b5e1-9523-4ef0-87fe-73daab24e86f"
         ],
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "attentionDispositions": [
           {
             "reason": "author-feedback",
@@ -94662,7 +94770,7 @@
           }
         ],
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17202,
           "old": "37a6d15f5e290a3db8e7228bbc2335a5bbe19c43",
@@ -95391,7 +95499,25 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3860",
               "id": "SC_kwDOB9IlXs8AAAAOHSwd1g"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "61729f068744a66191e31cd70af02cb5e3a54e23",
+          "firstPass": {
+            "number": 3860,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3860",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56411,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56411",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "number": 17202,
@@ -95454,7 +95580,7 @@
           }
         ]
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -99932,8 +100058,8 @@
       "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
       "title": "Check locking for TCP zero-window probes",
       "group": "analysis",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery e6050f62cb is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery e6050f62cb is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3858 and main 56413 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Runtime test and three guard findings on both architectures",
@@ -99954,6 +100080,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3858"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56413"
         }
       ],
       "settledReviews": [
@@ -99975,8 +100105,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery e6050f62cb is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
+        "disposition": "Equivalent recovery e6050f62cb is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3858 and main 56413 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17228",
           "https://github.com/tamird/gvisor/commit/e7991239d",
@@ -100014,7 +100144,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1556#01a1ead9-6b9a-4acc-955a-90b6d444df62"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100065,7 +100195,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17228,
           "old": "f3d4a108ec7db1187082e2f19ed78e69cccac968",
@@ -100802,7 +100932,25 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3858",
               "id": "SC_kwDOB9IlXs8AAAAOHSV7eA"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
+          "firstPass": {
+            "number": 3858,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3858",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56413,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56413",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoAmendment": {
@@ -100827,7 +100975,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -101518,8 +101666,8 @@
       "head": "886bd0438458f472bd11b3d208176a1e2543d074",
       "title": "Reserve graph prefixes for inexact values",
       "group": "runtime",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery 886bd04384 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery 886bd04384 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3857 and main 56409 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Combined checkpoint comparison of #17231, #17232 and #17233 on 50,000 files",
@@ -101544,6 +101692,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3857"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56409"
         }
       ],
       "settledReviews": [
@@ -101565,8 +101717,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery 886bd04384 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was PENDING. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-        "nextAction": "Follow the remaining native main result and requested maintainer reviews at genuine terminal events; do not retry or duplicate pending requests.",
+        "disposition": "Equivalent recovery 886bd04384 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3857 and main 56409 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17233",
           "https://github.com/tamird/gvisor/commit/576430c42e0bb216b2611274a20d08463741c8a9",
@@ -101605,7 +101757,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8af-4fa4-bd7a-85cbcbc39514"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -101657,7 +101809,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17233,
           "old": "62fcd9150dab868889a3ca19af1144b62a75b688",
@@ -102407,7 +102559,25 @@
               "url": "https://buildkite.com/gvisor/first-pass/builds/3857",
               "id": "SC_kwDOB9IlXs8AAAAOHSntwg"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
+          "firstPass": {
+            "number": 3857,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3857",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56409,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56409",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoAmendment": {
@@ -102432,7 +102602,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -103301,8 +103471,8 @@
       "url": "https://github.com/google/gvisor/pull/17240",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery e6b0bba472 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery e6b0bba472 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3856 and main 56408 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Signed single-commit fork proposal",
@@ -103327,6 +103497,10 @@
         {
           "label": "Exact-head actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3856"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56408"
         }
       ],
       "settledReviews": [
@@ -103348,8 +103522,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "e6b0bba472e1d361d1322302bddfe4a6882a0ecb",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery e6b0bba472 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
-        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
+        "disposition": "Equivalent recovery e6b0bba472 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3856 and main 56408 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/26a561422",
           "https://github.com/google/gvisor/pull/17240",
@@ -103361,7 +103535,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1563#01a1eae1-48c3-4eed-8e1b-7559d1aa4e1b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -103385,7 +103559,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17240,
           "old": "b2bd2fd55badd184c83835883d14e26e38af499c",
@@ -104135,7 +104309,25 @@
               "url": "https://buildkite.com/gvisor/pipeline/builds/56408",
               "id": "SC_kwDOB9IlXs8AAAAOHSdxVA"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "e6b0bba472e1d361d1322302bddfe4a6882a0ecb",
+          "firstPass": {
+            "number": 3856,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3856",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56408,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56408",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoAmendment": {
@@ -104160,7 +104352,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -109446,8 +109638,8 @@
       "url": "https://github.com/google/gvisor/pull/17325",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
-      "summary": "Equivalent recovery 57b6416d38 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Equivalent recovery 57b6416d38 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3853 and main 56407 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -109480,6 +109672,10 @@
         {
           "label": "Actual downstream admission",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3853"
+        },
+        {
+          "label": "Exact-head main success",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56407"
         }
       ],
       "settledReviews": [
@@ -109499,8 +109695,8 @@
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
-        "nextAction": "Follow requested maintainer/exact-head reapproval; First Pass and main are green. No duplicate request, merge or auto-merge action.",
-        "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
+        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17437"
         ],
@@ -109529,7 +109725,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
         "preparedHookRecovery": {
           "pr": 17325,
           "old": "e6bba3d9b6b7c2792d2e9b1b2f640f64fc9e6fc0",
@@ -109580,7 +109776,7 @@
           "decision": "No current importing-maintainer preserve-ref instruction or impending landing found in the bounded complete native feedback. Prepare only owned fork source; do not modify the foreign export, add unrelated export changes, or open a duplicate proposal.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json"
         },
-        "disposition": "Equivalent recovery 57b6416d38 is public with verified factual notice, DCO and preserved description/review requests. At canonical read 2026-12-04T00:45:40.068346+00:00, First Pass passed and main was SUCCESS. Exact-head approval remains REVIEW_REQUIRED despite raw GitHub APPROVED; old-source approvals remain historical/equivalent only. No new check failure was reported.",
+        "disposition": "Equivalent recovery 57b6416d38 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3853 and main 56407 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
         "providerHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
         "firstPassAdmission": {
           "readAt": "2026-12-04T00:10:43.572746+00:00",
@@ -110109,7 +110305,25 @@
               "url": "https://buildkite.com/gvisor/pipeline/builds/56407",
               "id": "SC_kwDOB9IlXs8AAAAOHSkh8Q"
             }
-          ]
+          ],
+          "currentCIGatesSupersededBy": "Root terminalNativeCI checkpoint; review-policy snapshot remains separately scoped."
+        },
+        "terminalNativeCI": {
+          "sourceHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
+          "firstPass": {
+            "number": 3853,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3853",
+            "state": "SUCCESS"
+          },
+          "main": {
+            "number": 56407,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56407",
+            "state": "SUCCESS"
+          },
+          "provenance": "Root final exact-native-head checkpoint after canonical snapshot 2026-12-04T00:46:28.393799+00:00; exact provider observation time not separately supplied.",
+          "recordedAt": "2026-12-04T01:07:41.525877+00:00",
+          "outstandingNativeReviewRequests": true,
+          "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
         }
       },
       "dcoCoordination": {
@@ -110130,7 +110344,7 @@
         "holdsPreserved": {},
         "disposition": "Owned equivalent source and DCO delivered; foreign export17437 unchanged."
       },
-      "recheckCondition": "Exact-head review or remaining main terminal event; substantive new feedback only.",
+      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
       "reviewDecision": "REVIEW_REQUIRED"
     },
     {
@@ -159138,8 +159352,8 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-12T00:48:14+00:00",
-      "summary": "Four Java 21 CI jobs timed out in com/sun/jdi/ThreadMemoryLeakTest.java. In each, the debugger fell behind the test target’s thread events and reported a Java heap error. All four same-head retries passed.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "summary": "Java JDI ThreadMemoryLeakTest recurred in main 56409: -Xmx7m, multiple Java heap OOMs, waitForVMDisconnect and 600-second timeout. The next retry got Hangup and the final retry passed. Failing-worker CPU/memory pressure counters were not present; underlying cause remains unresolved.",
       "findings": [
         {
           "text": "The test deliberately limits the debugger heap to 7 MB. Its source already includes the upstream increase from 6 MB.",
@@ -159222,6 +159436,15 @@
               "url": "https://buildkite.com/gvisor/pipeline/builds/54547#01a1cd1c-535e-40c4-b0ac-54e3995ec2e9"
             }
           ]
+        },
+        {
+          "text": "In now-green main 56409 Java shard8, attached jtreg identifies com/sun/jdi/ThreadMemoryLeakTest.java with -Xmx7m, heap OOMs, waitForVMDisconnect and 600-second timeout. A following retry got Hangup; final retry passed. No failing-worker CPU/memory pressure counters appear in the job log, so scheduling/pressure and source causality are unproved. This is recurrence evidence, not flake elimination.",
+          "evidence": [
+            {
+              "label": "Java shard8 recurrence, main 56409",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56409#01a23e65-32cb-46a7-96e7-b6027f248627"
+            }
+          ]
         }
       ],
       "evidence": [
@@ -159252,6 +159475,10 @@
         {
           "label": "Build 54547 direct retry, shard 4 passed and seven shards reused cached results",
           "url": "https://buildkite.com/gvisor/pipeline/builds/54547#01a1cd1c-535e-40c4-b0ac-54e3995ec2e9"
+        },
+        {
+          "label": "New same-head Java JDI recurrence, final retry passed",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56409#01a23e65-32cb-46a7-96e7-b6027f248627"
         }
       ],
       "nextStep": "Compare target and debugger scheduling under the original eight-CPU, approximately 31 GiB shard configuration. At a failing milestone, collect the worker's actual CPU and memory pressure alongside JDI progress.",
@@ -159261,6 +159488,22 @@
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+      },
+      "followup": {
+        "owner": "root",
+        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
+        "disposition": "Java JDI ThreadMemoryLeakTest recurred in main 56409: -Xmx7m, multiple Java heap OOMs, waitForVMDisconnect and 600-second timeout. The next retry got Hangup and the final retry passed. Failing-worker CPU/memory pressure counters were not present; underlying cause remains unresolved.",
+        "nextAction": "Compare target and debugger scheduling under the original eight-CPU, approximately 31 GiB shard configuration. At a failing milestone, collect the worker's actual CPU and memory pressure alongside JDI progress.",
+        "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
+        "latestRecurrence": {
+          "mainBuild": 56409,
+          "job": "01a23e65-32cb-46a7-96e7-b6027f248627",
+          "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
+          "finalProviderResult": "SUCCESS after retries",
+          "pressureCountersAvailable": false,
+          "cause": "unresolved",
+          "provenance": "Root inspected attached jtreg and retry outcomes; no new provider read/collector by writer."
+        }
       }
     },
     {
@@ -170138,7 +170381,21 @@
       "title": "Locate native superseded-build cancellation settings",
       "status": "active",
       "owner": "root",
-      "findings": [],
+      "findings": [
+        {
+          "text": "Same-head #17228 main 56414 explicitly skipped tests: “Already passed in build #56413; not re-running”. Only upload and close gate ran in 12 seconds. Existing main integration already prevents this duplicate; no provider outreach/settings or First Pass savings claim. Superseded-head cancellation remains a separate question.",
+          "evidence": [
+            {
+              "label": "Same-head gate-only review-webhook build",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56414"
+            },
+            {
+              "label": "Earlier passing same-head main",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56413"
+            }
+          ]
+        }
+      ],
       "evidence": [
         {
           "label": "Obsolete build and repository hook",
@@ -170165,11 +170422,11 @@
           "url": "https://buildkite.com/docs/pipelines/configure/skipping"
         }
       ],
-      "summary": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting.",
-      "updatedAt": "2026-11-29T20:49:00.692813+00:00",
+      "summary": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting. The separate #17228 main review-webhook lead is closed: build 56414 ran only a 12-second upload/close gate and explicitly reused passing same-head 56413; no duplicate tests or provider-settings action.",
+      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting.",
+        "disposition": "Native Buildkite supersession settings are pipeline-level options. No declaration of skip_queued_branch_builds or cancel_running_branch_builds was found in .buildkite, tools or .github. The first-pass pipeline API returned 401 here; BUILDKITE_API_TOKEN and the bk CLI are absent. Live setting values and their managing configuration remain unknown. The manual a751 hook proposal stays withdrawn; no pipeline setting has been changed. The public organization listing exposes only gvisor/gvisor and gvisor/.project; the .project tree also has no Buildkite configuration. Separately, all 12 gate-only builds in 3090–3124 cited an older passing build of the identical commit. That existing pass gate does not establish either superseded-revision setting. The separate #17228 main review-webhook lead is closed: build 56414 ran only a 12-second upload/close gate and explicitly reused passing same-head 56413; no duplicate tests or provider-settings action.",
         "nextAction": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
         "recheckCondition": "Identified owning pipeline configuration or actual settings visibility; no repeated unauthenticated API probe.",
         "curatedAt": "2026-11-29T20:49:00.692813+00:00",
@@ -170216,6 +170473,30 @@
           "reportedBy": "root; existing canonical First Pass audit",
           "observedAt": "2026-11-29T20:49:00.692813+00:00",
           "meaning": "Existing same-commit pass gate; distinct from superseded-revision cancellation settings. No reserved-job savings or attributable refund effect established."
+        },
+        "mainSameHeadReviewWebhook17228": {
+          "status": "resolved: duplicate test execution already prevented",
+          "sourcePR": 17228,
+          "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
+          "apiBuild": {
+            "number": 56413,
+            "trigger": "Carried review via #17837 API path",
+            "triggerURL": "https://github.com/gvisor/gvisor/actions/runs/47234626704/job/144710341465"
+          },
+          "reviewWebhookBuild": {
+            "number": 56414,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56414",
+            "source": "webhook",
+            "github_webhook_event": "pull_request_review",
+            "reviewID": 6181283764,
+            "reviewAt": "2026-12-04T00:47:14Z",
+            "buildAfterReviewSeconds": 3,
+            "steps": "Only upload and close gate",
+            "durationSeconds": 12,
+            "log": "Already passed in build #56413; not re-running"
+          },
+          "provenance": "fd_review retained trigger provenance; root verified final native same-head upload log and gate-only outcome.",
+          "limits": "No duplicate tests ran. This closes the17228 review-webhook cost lead without provider settings/outreach; it does not resolve distinct superseded-revision cancellation settings or quantify First Pass quota savings."
         }
       },
       "nextStep": "Recheck when the owning pipeline configuration is identified or current settings become visible. Preserve the manual-hook withdrawal; no operator-click request, new access flow or cancellation probe.",
@@ -170694,5 +170975,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T00:51:34.641943+00:00"
+  "updatedAt": "2026-12-04T01:07:41.525877+00:00"
 }
