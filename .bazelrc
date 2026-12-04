@@ -93,3 +93,6 @@ build:buildbuddy-cache --modify_execution_info=^(Cpp.*|CcStrip)$=+no-remote
 build:buildbuddy --//tools/bazeldefs:rbe_native_c=true
 build:buildbuddy --modify_execution_info=^(Cpp.*|CcStrip)$=-no-remote,^(Cpp.*|CcStrip)$=+no-local
 
+# Use the declared Clang toolchain and its headers for remote C/C++ builds.
+build:buildbuddy --extra_toolchains=@llvm//toolchain:all
+
