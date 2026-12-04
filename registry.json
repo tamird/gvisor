@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:34:16.581170+00:00",
+    "updatedAt": "2026-12-04T22:46:27.353735+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -80762,13 +80762,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+      "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T16:10:14.511261+00:00",
-      "summary": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains. A separate UDP annotation-removal experiment passed udp_x_test but NoGo rejected all 15 removed suppressions. It remains evidence of the tested checker boundary, with no publication decision; root owns technical follow-up.",
+      "updatedAt": "2026-12-04T22:46:27.353735+00:00",
+      "summary": "Patch-identical rebase 6d0179a589 on 8187341 is public and native MERGEABLE/DCO SUCCESS; original author/message/signoff preserved. Initial both Do checks launched, and First Pass 3983 upload passed exit 0 with 29 jobs and downstream execution. Old 3422 upload exit 80 cause remains unknown; no full-suite success claim. The authorized rebase notice was rejected before execution; one exact execution-only override is pending. nybidari remains requested; #14361 removal still depends on integration.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -80983,9 +80983,9 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains. A separate UDP annotation-removal experiment passed udp_x_test but NoGo rejected all 15 removed suppressions. It remains evidence of the tested checker boundary, with no publication decision; root owns technical follow-up.",
-        "nextAction": "Root follows current-head native CI, nybidari review and actual checker integration. #14361 annotation removal remains dependent on integration, not merely publication; unrelated Conn identity suppression stays separate.",
-        "sourceHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+        "disposition": "Patch-identical rebase 6d0179a589 on 8187341 is public and native MERGEABLE/DCO SUCCESS; original author/message/signoff preserved. Initial both Do checks launched, and First Pass 3983 upload passed exit 0 with 29 jobs and downstream execution. Old 3422 upload exit 80 cause remains unknown; no full-suite success claim. The authorized rebase notice was rejected before execution; one exact execution-only override is pending. nybidari remains requested; #14361 removal still depends on integration.",
+        "nextAction": "Tamir resolves only the exact rejected notice operation. Root follows normal new-head native CI and existing nybidari request; no retry/reroute, duplicate monitor or source approval question. Preserve #14361 integration dependency and unrelated Conn/UDP checker limits.",
+        "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
@@ -80995,12 +80995,14 @@
           "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
           "https://github.com/tamird/gvisor/actions/runs/46650208210/artifacts/15489128229",
           "https://github.com/tamird/gvisor/actions/runs/46650214102/artifacts/15489757813",
-          "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867"
+          "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867",
+          "https://buildkite.com/gvisor/first-pass/builds/3983",
+          "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
-        "stage": "Approved amendment and notice delivered.",
-        "curatedAt": "2026-12-04T16:10:14.511261+00:00",
+        "mergeable": "MERGEABLE at delivered-head native read",
+        "recheckCondition": "Exact notice execution override or normal new-head CI/reviewer/integration event.",
+        "stage": "Equivalent required-CI recovery delivered; notice execution-only blocker pending.",
+        "curatedAt": "2026-12-04T22:46:27.353735+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -81008,18 +81010,14 @@
           "correction": "Only standalone named-function analysis counts as complete; retain anonymous inline tracking. Existing fixture caller-before-helper verifies false acquire annotation."
         },
         "candidate": {
-          "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-          "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-          "old": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-          "structure": "One amended commit, original parent, DCO; development tip preserved backup/checklocks-helper-development-20261201",
-          "sourceDelta": "Versus public7c55bad5b:6checker/documentation/fixture files,403 additions/6 deletions; no runtime source changes in checker candidate.",
-          "ci": "2cb2de57e99caa6157bb5346a7d4cf740ef4cfb4",
-          "combined": 46650208210,
-          "source": 46650214102,
-          "negative": 46650219270,
-          "receipt": "16868-helper-qualification.json",
-          "independentReview": "Final acceptance CLEAR; source-order and loop/alias regression corrections qualified.",
-          "publicSource": "Approved e2b94ed8e delivered as one commit; no pending amendment question."
+          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "url": "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "old": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "structure": "One patch-identical rebased commit",
+          "patchId": "f32d91815368c0b78a9c68659b1d87f6e7c72eb3",
+          "fullBinaryPatch": "Byte-identical SHA256 15a1a51d6b62be3d2b0fad294d85600bde2b8837ff38d85b972456d335f41596",
+          "qualificationReuse": "Prior exact checker/fixture/consumer source review and behavior evidence retained within scope; no fresh full-corpus or new-base qualification claim. Native required checks run on new head."
         },
         "consumerProofs": [
           {
@@ -81041,19 +81039,19 @@
           "qualificationScope": "One configured full source graph covers both target GOARCHs; no broad corpus/rerun or new measurements."
         },
         "publication": {
-          "pr": "https://github.com/gvisor/gvisor/pull/16868",
-          "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "pr": "https://github.com/google/gvisor/pull/16868",
+          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
           "commits": 1,
           "mergeable": true,
-          "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
-          "noticeId": 7315402560,
+          "notice": null,
+          "noticeState": "Rejected before execution; exact override pending",
           "requestedReviewers": [
             "nybidari"
           ],
-          "reviewAction": "Existing nybidari request retained; no duplicate re-request",
-          "authority": "Root confirmed explicit user approval for exact amendment; existing DCO preserved",
-          "push": "Normal SSH, expected old-head lease7c55→e2",
-          "connectorNoticeWrite": "Integration403; existing authenticated gh posting succeeded/read back, no access change"
+          "reviewAction": "Existing request retained; no duplicate",
+          "authority": "Standing patch-equivalent broken-required-check rebase and exact-lease push grant",
+          "push": "Normal signed SSH exact-old-head lease",
+          "originalAuthorMessageDCO": "Exact preservation"
         },
         "consumerExperiments": {
           "UDP": {
@@ -81071,6 +81069,98 @@
             "technicalOwner": "root",
             "recheckCondition": "A sound checker capability covering these exact helper/callback contracts or an equivalent landed implementation."
           }
+        },
+        "historicalRecoveries": [
+          {
+            "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+            "summary": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains. A separate UDP annotation-removal experiment passed udp_x_test but NoGo rejected all 15 removed suppressions. It remains evidence of the tested checker boundary, with no publication decision; root owns technical follow-up.",
+            "publication": {
+              "pr": "https://github.com/gvisor/gvisor/pull/16868",
+              "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+              "commits": 1,
+              "mergeable": true,
+              "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
+              "noticeId": 7315402560,
+              "requestedReviewers": [
+                "nybidari"
+              ],
+              "reviewAction": "Existing nybidari request retained; no duplicate re-request",
+              "authority": "Root confirmed explicit user approval for exact amendment; existing DCO preserved",
+              "push": "Normal SSH, expected old-head lease7c55→e2",
+              "connectorNoticeWrite": "Integration403; existing authenticated gh posting succeeded/read back, no access change"
+            },
+            "candidate": {
+              "head": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+              "url": "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+              "old": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+              "structure": "One amended commit, original parent, DCO; development tip preserved backup/checklocks-helper-development-20261201",
+              "sourceDelta": "Versus public7c55bad5b:6checker/documentation/fixture files,403 additions/6 deletions; no runtime source changes in checker candidate.",
+              "ci": "2cb2de57e99caa6157bb5346a7d4cf740ef4cfb4",
+              "combined": 46650208210,
+              "source": 46650214102,
+              "negative": 46650219270,
+              "receipt": "16868-helper-qualification.json",
+              "independentReview": "Final acceptance CLEAR; source-order and loop/alias regression corrections qualified.",
+              "publicSource": "Approved e2b94ed8e delivered as one commit; no pending amendment question."
+            },
+            "stage": "Approved amendment and notice delivered."
+          }
+        ],
+        "currentRecovery": {
+          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "oldHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+          "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "normalSigning": "Normal signed commit",
+          "rangeDiff": "1:  e2b94ed8e4 = 1:  6d0179a589 checklocks: infer synchronous callback lock contracts\n",
+          "fullBinaryPatchIdentical": true,
+          "DCO": "SUCCESS",
+          "nativeMergeable": true,
+          "initialDo": {
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47440195829",
+            "AMD64": "IN_PROGRESS",
+            "ARM64": "IN_PROGRESS"
+          },
+          "initialFirstPass": {
+            "build": 3983,
+            "state": "PENDING",
+            "jobsPresent": 29,
+            "upload": {
+              "id": "01a24337-07e3-4c98-9c12-a62b74f2a24f",
+              "name": ":pipeline: Pipeline upload",
+              "state": "finished",
+              "exit_status": 0,
+              "started_at": "2026-12-04T22:40:40.101Z",
+              "finished_at": "2026-12-04T22:41:21.188Z",
+              "type": "script"
+            },
+            "downstreamActuallyRunning": true
+          },
+          "initialObservedAt": "2026-12-04T22:41:57.889576+00:00",
+          "historicalFailure": {
+            "build": 3422,
+            "state": "Upload exited80; public log empty, no project actions ran",
+            "cause": "Unknown; no attribution to 909c3dce2e"
+          },
+          "landedFirstPassChanges": [
+            "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa (#17733)",
+            "a9559b37d5bc6c6484cec98b57b39e469042bf8a (#17843)",
+            "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2 (#17920)"
+          ],
+          "scope": "Actual new-head upload exit 0,29 jobs and downstream execution verify admission recovery, not full suite success"
+        },
+        "noticeExecutionBlocker": {
+          "operation": "mcp__codex_apps__github_add_comment_to_issue",
+          "arguments": {
+            "repository_full_name": "gvisor/gvisor",
+            "issue_number": 16868,
+            "body": "Rebased onto current master, preserving the complete patch and signoff. This brings the PR onto the current First Pass configuration; the earlier upload exited before any tests ran.\n\nPosted by Codex on behalf of @tamird.\n"
+          },
+          "executed": false,
+          "reason": "Posting a public PR comment is an external outreach side effect, and the trusted instructions authorize the rebase/push but do not clearly authorize this specific reviewer notice; prepare it locally or obtain explicit approval first.",
+          "classification": "Execution-policy rejection only; no source/prose approval requested",
+          "standingNoticeAuthority": "Root confirms Tamir explicitly authorized public replies and specifically requested notices after completed rebases",
+          "retry": "STOPPED; no alternate route or repeated attempt",
+          "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9"
         }
       },
       "dcoAmendment": {
@@ -81094,6 +81184,19 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "url": "https://github.com/google/gvisor/pull/16868",
+        "requestedAt": "2026-12-04T22:46:27.353735+00:00",
+        "title": "Allow the rejected #16868 rebase notice",
+        "summary": "Execution-only override for one already-authorized rebase notice; source delivered and verified, no source/DCO/prose reapproval.",
+        "body": "Allow only the rejected GitHub add_comment_to_issue operation on gvisor/gvisor#16868, posting this retained rebase notice on delivered 6d0179a589?\n\nRebased onto current master, preserving the complete patch and signoff. This brings the PR onto the current First Pass configuration; the earlier upload exited before any tests ran.\n\nPosted by Codex on behalf of @tamird.\n\nTamir already authorized public replies and specifically requested notices after rebases. Automatic review nevertheless rejected this operation because it did not find clear trusted authorization for the specific reviewer notice. This is an execution-policy override only; no source push, new prose approval, review request or retry is bundled.",
+        "executionOperation": "mcp__codex_apps__github_add_comment_to_issue",
+        "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+        "retainedDraft": "/private/tmp/gvisor-owner-20261117.knEPWo/16868-rebase-notice-20261204.txt",
+        "executionRejection": "Posting a public PR comment is an external outreach side effect, and the trusted instructions authorize the rebase/push but do not clearly authorize this specific reviewer notice; prepare it locally or obtain explicit approval first."
       }
     },
     {
@@ -178521,5 +178624,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:34:16.581170+00:00"
+  "updatedAt": "2026-12-04T22:46:27.353735+00:00"
 }
