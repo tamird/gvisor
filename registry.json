@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T18:41:04.650902+00:00",
+    "updatedAt": "2026-12-04T18:45:56.019005+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -98121,8 +98121,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
-      "summary": "Published 440aba98a0 remains mergeable with two existing review requests. Equivalent current-base integration 36d1f02183 applies cleanly; owner-only run 47399747736 is checking correctness after base pgalloc/async cleanup changes. First Pass 3954 on unrelated cache PR 18050 repeats the same checkpoint-dump signature without exact causal proof. Independent performance/restoration limits and review hold remain.",
+      "updatedAt": "2026-12-04T18:45:56.019005+00:00",
+      "summary": "Current-base fork correctness 47399747736 passed all five owning targets: 96 XML, 95 passed, 1 expected root-DAC skip, no errors; all 13 layout subcases passed. Exact native 36d1f02183/overlay 68c6e62 preserve public 440aba98a0 unchanged. This resolves the scoped correctness check only; independent performance/restoration and existing review holds remain.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -98248,8 +98248,8 @@
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
         "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "Published 440aba98a0 remains mergeable with two existing review requests. Equivalent current-base integration 36d1f02183 applies cleanly; owner-only run 47399747736 is checking correctness after base pgalloc/async cleanup changes. First Pass 3954 on unrelated cache PR 18050 repeats the same checkpoint-dump signature without exact causal proof. Independent performance/restoration limits and review hold remain.",
-        "nextAction": "analysis_pass_inventory owns the current-base correctness run 47399747736. Root retains independent performance/restoration and review holds; no public amendment or duplicate watcher. Recheck actual terminal result or changed feedback/recurrence.",
+        "disposition": "Current-base fork correctness 47399747736 passed all five owning targets: 96 XML, 95 passed, 1 expected root-DAC skip, no errors; all 13 layout subcases passed. Exact native 36d1f02183/overlay 68c6e62 preserve public 440aba98a0 unchanged. This resolves the scoped correctness check only; independent performance/restoration and existing review holds remain.",
+        "nextAction": "Current-base owning correctness passed. Preserve unchanged public 440aba98a0 and independent performance/restoration and existing review holds; follow substantive feedback or natural recurrence without duplicate qualification.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -98302,7 +98302,7 @@
           "https://github.com/tamird/gvisor/actions/runs/44350079319"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Sole owner reports terminal correctness evidence, substantive review feedback or natural signature recurrence.",
+        "recheckCondition": "Substantive review feedback, independent performance/restoration evidence or natural recurrence.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -98952,7 +98952,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
+        "curatedAt": "2026-12-04T18:45:56.019005+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -98978,10 +98978,20 @@
           "correctness": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47399747736",
             "overlay": "68c6e62ae2a93ed1f2c508bff8f325851975b4a9",
-            "state": "Running at root handoff",
+            "state": "Terminal PASS, substantive artifacts verified",
             "soleWatcher": "analysis_pass_inventory",
             "reason": "Current pgalloc sparse-page and async wait/reference cleanup changed on base.",
-            "scope": "Correctness only; no public amendment or performance/restoration acceptance."
+            "scope": "Correctness only; no public amendment or performance/restoration acceptance.",
+            "owningTargets": 5,
+            "execution": "Fresh remote",
+            "XMLCases": 96,
+            "passed": 95,
+            "skipped": 1,
+            "skipScope": "Expected root-DAC skip",
+            "errors": 0,
+            "layoutSubcasesPassed": 13,
+            "artifact": "https://github.com/tamird/gvisor/actions/runs/47399747736/artifacts/15875843239",
+            "verifiedBy": "Sole owner/root terminal handoff; no duplicate artifact read"
           },
           "recordedAt": "2026-12-04T18:41:04.650902+00:00"
         },
@@ -123423,7 +123433,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T18:33:36.940791+00:00",
+        "curatedAt": "2026-12-04T18:45:56.019005+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -124736,31 +124746,61 @@
               "build": 56467,
               "url": "https://buildkite.com/gvisor/pipeline/builds/56467",
               "firstStartedJobToCloseGateFinishSeconds": 1116,
-              "lastObservedJobBeforeGate": "Go runtime"
+              "lastObservedJobBeforeGate": "Go runtime",
+              "lastRelevantJobDetail": {
+                "lane": "Go runtime",
+                "successfulAttempt": "first",
+                "queueSeconds": 160,
+                "runSeconds": 940
+              }
             },
             {
               "build": 56468,
               "url": "https://buildkite.com/gvisor/pipeline/builds/56468",
               "firstStartedJobToCloseGateFinishSeconds": 1445,
-              "lastObservedJobBeforeGate": "Go runtime"
+              "lastObservedJobBeforeGate": "Go runtime",
+              "lastRelevantJobDetail": {
+                "lane": "Go runtime",
+                "successfulAttempt": "retry",
+                "queueSeconds": 2,
+                "runSeconds": 485
+              }
             },
             {
               "build": 56471,
               "url": "https://buildkite.com/gvisor/pipeline/builds/56471",
               "firstStartedJobToCloseGateFinishSeconds": 1075,
-              "lastObservedJobBeforeGate": "Go runtime"
+              "lastObservedJobBeforeGate": "Go runtime",
+              "lastRelevantJobDetail": {
+                "lane": "Go runtime",
+                "successfulAttempt": "first",
+                "queueSeconds": 1,
+                "runSeconds": 1055
+              }
             },
             {
               "build": 56472,
               "url": "https://buildkite.com/gvisor/pipeline/builds/56472",
               "firstStartedJobToCloseGateFinishSeconds": 1764,
-              "lastObservedJobBeforeGate": "AMD64 Build runsc and pkg"
+              "lastObservedJobBeforeGate": "AMD64 Build runsc and pkg",
+              "lastRelevantJobDetail": {
+                "lane": "AMD64 Build runsc and pkg",
+                "successfulAttempt": "retry",
+                "queueSeconds": 1,
+                "runSeconds": 746
+              }
             },
             {
               "build": 56474,
               "url": "https://buildkite.com/gvisor/pipeline/builds/56474",
               "firstStartedJobToCloseGateFinishSeconds": 1283,
-              "lastObservedJobBeforeGate": "Go runtime"
+              "lastObservedJobBeforeGate": "Go runtime",
+              "lastRelevantJobDetail": {
+                "lane": "Go runtime",
+                "successfulAttempt": "retry",
+                "queueSeconds": 1,
+                "runSeconds": 239
+              }
             }
           ],
           "sampleCount": 5,
@@ -124779,7 +124819,18 @@
           "RBESpeedupClaim": false,
           "matchedRBEComparison": false,
           "provenance": "Root canonical public main-pipeline job-record audit; reused without a new collection, build or timing run.",
-          "recordedAt": "2026-12-04T17:53:19.298523+00:00"
+          "recordedAt": "2026-12-04T17:53:19.298523+00:00",
+          "lastRelevantLaneAssessment": {
+            "precedingFailedAttempts": 3,
+            "precedingFailedExitStatus": -1,
+            "GoFailedLogs": "Both showed Hangup",
+            "AMDFailedCause": "Unverified",
+            "partitioning": "Go runtime lane already ten-way Buildkite sharded",
+            "actualCaller": "Bazel runtime_test wrapper loads image and registers systrap through host Docker in Makefile; uses local_test_tags",
+            "scope": "Distinguishes agent disruptions, queue delay and actual job work. No observed speedup, causal critical path or RBE parity claim.",
+            "provenance": "Root canonical same-five-build job/log audit; no new build, collection or issue edit.",
+            "recordedAt": "2026-12-04T18:45:56.019005+00:00"
+          }
         },
         "historicalDisplaySummaries": [
           {
@@ -124788,7 +124839,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T18:33:36.940791+00:00",
+      "updatedAt": "2026-12-04T18:45:56.019005+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -132879,9 +132930,9 @@
       "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f",
       "title": "Remove an unused checklocks ignore in TCP accept",
       "group": "analysis",
-      "status": "Exact standalone source review pending",
-      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
-      "summary": "Standalone one-commit candidate 28ca9bfce3 removes one inline +checklocksignore from the TCP accept error return. Independent correctness/style/general review found no issues. The owning TCP NoGo passed for both architectures with unchanged TCP/checker inputs; the failed combined experiment’s Gofer/kernfs removals are restored in this candidate. Upstream opening awaits Tamir.",
+      "status": "Approved; fold into checklocks audit, no standalone PR",
+      "updatedAt": "2026-12-04T18:45:56.019005+00:00",
+      "summary": "Tamir approved exact 28ca9bfce code and DCO but requested folding the TCP removal into the unused-ignore/force-error change. The standalone opening decision is retired; root owns the combined checklocks audit, pending its actual qualification and architecture-validity assessment.",
       "evidence": [
         {
           "label": "Exact standalone TCP candidate",
@@ -132895,10 +132946,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "28ca9bfce38645c1389c772b0479f978ad24545f",
-        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
-        "disposition": "One exact standalone source is ready for opening review; no range comparison or unrelated removal is proposed.",
-        "nextAction": "Tamir reviews exact 28ca9bfce3 and decides whether to open one standalone PR. Root owns delivery after approval; no upstream opening or duplicate qualification before that.",
-        "recheckCondition": "Tamir answers this exact-source opening question or a substantive source issue requires revision.",
+        "curatedAt": "2026-12-04T18:45:56.019005+00:00",
+        "disposition": "Tamir approved exact 28ca9bfce code and DCO but requested folding the TCP removal into the unused-ignore/force-error change. The standalone opening decision is retired; root owns the combined checklocks audit, pending its actual qualification and architecture-validity assessment.",
+        "nextAction": "Root folds exact approved TCP removal into the unused-ignore/force-error change after checking actual qualification and architecture validity. No standalone PR or new approval question before combined source is reviewable.",
+        "recheckCondition": "Root reports a reviewed/qualified combined source or substantive audit result.",
         "qualification": {
           "run": "https://github.com/tamird/gvisor/actions/runs/47386407834",
           "owningTarget": "tcp_nogo",
@@ -132916,20 +132967,29 @@
           ],
           "independentReview": "CLEAR",
           "scope": "Analyzer-only inline suppression removal; no new runtime experiment or qualification rerun."
-        }
+        },
+        "approvedCodeAndDCO": true,
+        "standalonePublicationAuthorized": false,
+        "combinedWorkItem": "investigation:checklocks-unused-lines"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "28ca9bfce38645c1389c772b0479f978ad24545f",
-        "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
-        "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f",
-        "title": "Remove an unused checklocks ignore in TCP accept",
-        "summary": "Open one standalone PR for the reviewed single inline suppression removal?",
-        "body": "Open one standalone PR for 28ca9bfce3, “Remove an unused checklocks ignore in TCP accept”? It removes the inline +checklocksignore from the TCP accept error return.\n\nIndependent correctness, style and general review found no issues. tcp_nogo passed for both architectures, and this candidate preserves the tested TCP/checker inputs. The combined trial failed in Gofer/kernfs removal experiments; both changes are restored in this exact candidate.",
-        "requestedAt": "2026-12-04T17:53:19.298523+00:00",
-        "reviewCommand": "git show 28ca9bfce38645c1389c772b0479f978ad24545f"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "28ca9bfce38645c1389c772b0479f978ad24545f",
+          "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "url": "https://github.com/tamird/gvisor/commit/28ca9bfce38645c1389c772b0479f978ad24545f",
+          "title": "Remove an unused checklocks ignore in TCP accept",
+          "summary": "Open one standalone PR for the reviewed single inline suppression removal?",
+          "body": "Open one standalone PR for 28ca9bfce3, “Remove an unused checklocks ignore in TCP accept”? It removes the inline +checklocksignore from the TCP accept error return.\n\nIndependent correctness, style and general review found no issues. tcp_nogo passed for both architectures, and this candidate preserves the tested TCP/checker inputs. The combined trial failed in Gofer/kernfs removal experiments; both changes are restored in this exact candidate.",
+          "requestedAt": "2026-12-04T17:53:19.298523+00:00",
+          "reviewCommand": "git show 28ca9bfce38645c1389c772b0479f978ad24545f",
+          "outcome": "approved-fold-into-existing-change",
+          "at": "2026-12-04T18:45:56.019005+00:00",
+          "note": "Tamir approved code and DCO, but directed folding this removal into the unused-ignore/force-error change. No standalone PR. Combined source requires actual qualification/architecture review before a new decision."
+        }
+      ],
+      "active": false
     },
     {
       "id": "pr:16963",
@@ -163201,8 +163261,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
-      "summary": "First Pass 3954 on exact cache PR 18050 head ccad3a1d05 failed cgroupv2 container shard 2 in systrap and KVM at wire_to_graph_to_wire hop 0, exit 128 “error printing state: unreachable”. This matches the existing #17208 signature but does not establish the cause of these files. Exact checkpoint zip is unavailable under the Buildkite upload allowlist. A current-base correctness run is owner-watched; independent restoration/performance and review holds remain.",
+      "updatedAt": "2026-12-04T18:45:56.019005+00:00",
+      "summary": "First Pass 3954 repeats the existing systrap/KVM hop 0 “error printing state: unreachable” signature; failed checkpoint files remain unavailable under the upload allowlist. Current-base #17208 owning correctness passed five targets with 95 passes and 1 expected root-DAC skip, including 13 layout subcases. This does not establish exact cause for the failed files or clear independent performance/restoration/review holds.",
       "findings": [
         {
           "text": "The chained cross-engine checkpoint dump at hop 0 in build 54697 printed “error printing state: overflow”. Earlier incidents printed “unreachable”. This build did not include #17208. The original log artifact is 01a1d0e9-f9a2-4a6d-94e0-2b02ed74b004.",
@@ -163404,7 +163464,7 @@
           ]
         }
       ],
-      "nextStep": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
+      "nextStep": "Follow existing #17208 reviews, independent performance/restoration evidence and natural recurrence. No manual retry or cache-code revision.",
       "evidence": [
         {
           "label": "Repeated systrap hop-0 failure on #17475",
@@ -163463,15 +163523,15 @@
       "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
+        "nextAction": "Follow existing #17208 reviews, independent performance/restoration evidence and natural recurrence. No manual retry or cache-code revision.",
         "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence."
       },
       "followup": {
         "owner": "root",
-        "disposition": "First Pass 3954 on exact cache PR 18050 head ccad3a1d05 failed cgroupv2 container shard 2 in systrap and KVM at wire_to_graph_to_wire hop 0, exit 128 “error printing state: unreachable”. This matches the existing #17208 signature but does not establish the cause of these files. Exact checkpoint zip is unavailable under the Buildkite upload allowlist. A current-base correctness run is owner-watched; independent restoration/performance and review holds remain.",
-        "nextAction": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
+        "disposition": "First Pass 3954 repeats the existing systrap/KVM hop 0 “error printing state: unreachable” signature; failed checkpoint files remain unavailable under the upload allowlist. Current-base #17208 owning correctness passed five targets with 95 passes and 1 expected root-DAC skip, including 13 layout subcases. This does not establish exact cause for the failed files or clear independent performance/restoration/review holds.",
+        "nextAction": "Follow existing #17208 reviews, independent performance/restoration evidence and natural recurrence. No manual retry or cache-code revision.",
         "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence.",
-        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
+        "curatedAt": "2026-12-04T18:45:56.019005+00:00",
         "firstPass1910": {
           "job": "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8",
           "attemptMinutes": 22.27,
@@ -163518,10 +163578,20 @@
         "currentCorrectnessRun": {
           "run": "https://github.com/tamird/gvisor/actions/runs/47399747736",
           "overlay": "68c6e62ae2a93ed1f2c508bff8f325851975b4a9",
-          "state": "Running at root handoff",
+          "state": "Terminal PASS, substantive artifacts verified",
           "soleWatcher": "analysis_pass_inventory",
           "reason": "Current pgalloc sparse-page and async wait/reference cleanup changed on base.",
-          "scope": "Correctness only; no public amendment or performance/restoration acceptance."
+          "scope": "Correctness only; no public amendment or performance/restoration acceptance.",
+          "owningTargets": 5,
+          "execution": "Fresh remote",
+          "XMLCases": 96,
+          "passed": 95,
+          "skipped": 1,
+          "skipScope": "Expected root-DAC skip",
+          "errors": 0,
+          "layoutSubcasesPassed": 13,
+          "artifact": "https://github.com/tamird/gvisor/actions/runs/47399747736/artifacts/15875843239",
+          "verifiedBy": "Sole owner/root terminal handoff; no duplicate artifact read"
         }
       }
     },
@@ -175440,11 +175510,11 @@
       "group": "analysis",
       "title": "Reject unused line-level checklocks annotations",
       "head": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-      "status": "concluded",
+      "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
-      "summary": "Approved e3e8c97d2 was published as #18042 at signed/DCO db29ac4be with the identical qualified tree. The 894-validator corpus and both native driver suites remain valid.",
-      "nextStep": "Follow the published checker PR; the separate broader caller-enforcement experiment is not included.",
+      "updatedAt": "2026-12-04T18:45:56.019005+00:00",
+      "summary": "Root is auditing the unused-ignore/force-error change with fork qualification 47400596807. Tamir approved exact TCP removal 28ca9bfce and its DCO, directing that it be folded into this work rather than opened standalone. Check actual results and architecture validity before presenting a combined source; no new approval decision exists yet.",
+      "nextStep": "Root consumes qualification 47400596807, checks architecture validity and composes the approved TCP removal with diagnostics only once sound. Present a new source decision only when actual combined source is reviewable.",
       "findings": [
         {
           "text": "The canonical corpus has 894 clean validator XML cases total across its target-architecture transitions: 891 fresh and 3 cached test results. This is not 894 fresh cases per architecture. Each native host driver has 22 clean cases plus one owning validator.",
@@ -175477,10 +175547,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Approved e3e8c97d2 was published as #18042 at signed/DCO db29ac4be with the identical qualified tree. The 894-validator corpus and both native driver suites remain valid.",
-        "nextAction": "No separate investigation action; current review and CI live on pr:18042.",
-        "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
-        "curatedAt": "2026-11-28T12:30:29.204554+00:00",
+        "disposition": "Root is auditing the unused-ignore/force-error change with fork qualification 47400596807. Tamir approved exact TCP removal 28ca9bfce and its DCO, directing that it be folded into this work rather than opened standalone. Check actual results and architecture validity before presenting a combined source; no new approval decision exists yet.",
+        "nextAction": "Root consumes qualification 47400596807, checks architecture validity and composes the approved TCP removal with diagnostics only once sound. Present a new source decision only when actual combined source is reviewable.",
+        "recheckCondition": "Actual qualification/architecture findings or reviewed combined source.",
+        "curatedAt": "2026-12-04T18:45:56.019005+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -175491,6 +175561,15 @@
           "sourceStatements": "Unchanged;16 direct redundant annotation removals",
           "generatedRedundancy": "Advisory only; actual lock checks remain",
           "PostFork": "Exact internal callee redundancy message only; real AMD64 errors preserved"
+        },
+        "currentAudit": {
+          "run": "https://github.com/tamird/gvisor/actions/runs/47400596807",
+          "state": "Live at root handoff; results to be assessed by owner",
+          "approvedTCPSource": "28ca9bfce38645c1389c772b0479f978ad24545f",
+          "approvedTCPCodeAndDCO": true,
+          "standaloneTCPPR": false,
+          "combinedPublicationDecision": null,
+          "provenance": "Direct user fold-in instruction relayed by root; no duplicate run or watcher."
         }
       },
       "settledReviews": [
@@ -175510,7 +175589,15 @@
           "note": "User approved e3e8c97d2; signed/DCO db29ac4be preserves its exact source tree.",
           "approvalOutcome": "approved"
         }
-      ]
+      ],
+      "historicalDispositions": [
+        {
+          "summary": "Approved e3e8c97d2 was published as #18042 at signed/DCO db29ac4be with the identical qualified tree. The 894-validator corpus and both native driver suites remain valid.",
+          "status": "concluded",
+          "recordedAt": "2026-11-28T12:30:29.204554+00:00"
+        }
+      ],
+      "recheckCondition": "Actual qualification/architecture findings or reviewed combined source."
     },
     {
       "id": "investigation:fifo-open-generation",
@@ -176345,5 +176432,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:41:04.650902+00:00"
+  "updatedAt": "2026-12-04T18:45:56.019005+00:00"
 }
