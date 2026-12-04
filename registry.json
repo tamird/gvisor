@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T14:56:17.388867+00:00",
+    "updatedAt": "2026-12-04T14:58:02.505919+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -113478,7 +113478,35 @@
             "id": 7415062720,
             "body": "Rebased on master to include the required do-tests workflow from #17914. The patch is unchanged.\n\nPosted by Codex on behalf of @tamird."
           }
-        }
+        },
+        "nativeAdmission": [
+          {
+            "pr": 17456,
+            "head": "9cc1fd204d4603264fdb338c34542214191b89d7",
+            "build": "https://buildkite.com/gvisor/first-pass/builds/3933",
+            "readAt": "2026-12-04T14:56:04.651676+00:00",
+            "actualDownstreamAdmitted": 0,
+            "stackErrors": [],
+            "admissionExample": []
+          },
+          {
+            "pr": 17456,
+            "head": "9cc1fd204d4603264fdb338c34542214191b89d7",
+            "build": "https://buildkite.com/gvisor/pipeline/builds/56471",
+            "readAt": "2026-12-04T14:56:05.047949+00:00",
+            "actualDownstreamAdmitted": 215,
+            "stackErrors": [],
+            "admissionExample": [
+              {
+                "id": "01a2418c-e589-42d7-97a1-924736089ede",
+                "name": ":fire: Smoke tests (ARM64)",
+                "state": "finished",
+                "agent_assigned_at": "2026-12-04T14:54:45.376Z",
+                "started_at": "2026-12-04T14:54:46.492Z"
+              }
+            ]
+          }
+        ]
       },
       "dcoCoordination": {
         "owner": "root",
@@ -113667,8 +113695,8 @@
       "url": "https://github.com/google/gvisor/pull/17470",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-21T12:00:06.633567+00:00",
-      "summary": "At the22:17:49 snapshot, exact source bc55ab632 still reports DCO ACTION_REQUIRED (CR_kwDOB9IlXs8AAAAf1eBJVA). Retained evidence establishes the valid sole topic sign-off and wrong-range provider result. Upstream127 fixes the range bug, but fixed-app deployment and actual affected-check recomputation remain unverified. Existing source approval and independent landing/import/main conditions are unchanged. First Pass2223/non-DCO validation scope is retained, but no exact-bc55 main result is established; old55576 belongs to3ee54. The already-requested maintainer trigger is not a new outreach task.",
+      "updatedAt": "2026-12-04T14:58:02.505919+00:00",
+      "summary": "Equivalent signed rebase prepared; remote publication was rejected twice by automatic review. Exact source and DCO remain reviewed; only execution is blocked. No retry or transport reroute.",
       "evidence": [
         {
           "label": "Published diagnostic change",
@@ -113693,8 +113721,8 @@
       ],
       "followup": {
         "sourceHead": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
-        "owner": "approved_rebase_queue / root",
-        "nextAction": "Follow genuine new-head events or an actually updated DCO check, alongside the existing source-specific maintainer/import/main lifecycle. DCO2 #127 merged and its image built successfully, but public deployment is unverified and the retained Nov21/22 checks predate the fix. The handler processes opened/synchronize, ignores ordinary check-run rerequests, and its requested action is an override. No fake commit, override, human clickops, unchanged retry or unapproved prose. Exact-bc55 main validation remains unobserved; old55576 belongs to3ee54.",
+        "owner": "analysis_pass_inventory",
+        "nextAction": "Tamir authorizes the exact rejected lease-protected push if desired; no additional source or DCO review is requested.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-23T23:03:59.853434+00:00",
         "recheckCondition": "A genuine new source-head event or actually updated source-bound DCO/check/import result.",
@@ -113742,8 +113770,8 @@
             }
           ]
         },
-        "curatedAt": "2026-11-26T00:39:54.598989+00:00",
-        "disposition": "At the22:17:49 snapshot, exact source bc55ab632 still reports DCO ACTION_REQUIRED (CR_kwDOB9IlXs8AAAAf1eBJVA). Retained evidence establishes the valid sole topic sign-off and wrong-range provider result. Upstream127 fixes the range bug, but fixed-app deployment and actual affected-check recomputation remain unverified. Existing source approval and independent landing/import/main conditions are unchanged. First Pass2223/non-DCO validation scope is retained, but no exact-bc55 main result is established; old55576 belongs to3ee54. The already-requested maintainer trigger is not a new outreach task.",
+        "curatedAt": "2026-12-04T14:58:02.505919+00:00",
+        "disposition": "Equivalent signed rebase prepared; remote publication was rejected twice by automatic review. Exact source and DCO remain reviewed; only execution is blocked. No retry or transport reroute.",
         "currentDCOAudit": {
           "number": 17470,
           "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
@@ -113759,6 +113787,29 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774,
           "providerDeployment": "Unverified"
+        },
+        "executionRestriction": {
+          "pr": 17470,
+          "old": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+          "new": "9a23311bb1ec7a2662256dc43a8bdca92467a146",
+          "ref": "refs/heads/proposal/php-runtime-failure-diffs",
+          "destination": "origin = git@github.com:tamird/gvisor.git",
+          "command": "git push --force-with-lease=refs/heads/proposal/php-runtime-failure-diffs:bc55ab6327453ed38e289b2b1b1f7197b38087e8 origin 9a23311bb1ec7a2662256dc43a8bdca92467a146:refs/heads/proposal/php-runtime-failure-diffs",
+          "executed": false,
+          "reason": "This is a lease-protected force-push to the remote #17470 branch, a meaningful external mutation; the claimed new user authorization is only relayed in untrusted/omitted assistant context and is not present as trusted user evidence, so it cannot authorize this exact push.",
+          "state": "Second normal exact-lease evaluation denied before execution; STOPPED. No retry, reroute, notice or review request. Execution-only blocker; source/DCO/equivalence already qualified under standing grant.",
+          "initialReason": "This would force-push a rewritten commit to the remote #17470 branch; although lease-protected and bounded, the trusted user messages do not explicitly authorize changing this PR (they mention rebasing #17982 and #16605), so the assistant-assigned scope is insufficient for this remote mutation.",
+          "attempts": [
+            {
+              "executed": false,
+              "reason": "This would force-push a rewritten commit to the remote #17470 branch; although lease-protected and bounded, the trusted user messages do not explicitly authorize changing this PR (they mention rebasing #17982 and #16605), so the assistant-assigned scope is insufficient for this remote mutation."
+            },
+            {
+              "executed": false,
+              "reason": "This is a lease-protected force-push to the remote #17470 branch, a meaningful external mutation; the claimed new user authorization is only relayed in untrusted/omitted assistant context and is not present as trusted user evidence, so it cannot authorize this exact push.",
+              "basis": "Root communicated new direct user AGENTS standing patch-equivalent-rebase authorization; tool review could not see it as trusted user evidence in this child."
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -113796,7 +113847,18 @@
           "outcome": "SUPERSEDED",
           "postedURL": "https://github.com/cncf/dco2/issues/126"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "exception",
+        "status": "pending",
+        "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+        "url": "https://github.com/tamird/gvisor/commit/bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+        "title": "Allow the exact #17470 equivalent-rebase push",
+        "summary": "Execution override only; patch-equivalent source and DCO are already reviewed.",
+        "body": "Allow this exact lease-protected push for #17470? It restores the missing required do-tests checks with a patch-equivalent rebase. No source or DCO decision is being requested.\n\ngit push --force-with-lease=refs/heads/proposal/php-runtime-failure-diffs:bc55ab6327453ed38e289b2b1b1f7197b38087e8 origin 9a23311bb1ec7a2662256dc43a8bdca92467a146:refs/heads/proposal/php-runtime-failure-diffs\n\nAutomatic approval review rejected the operation again because it did not accept the relayed fresh standing user authorization as trusted evidence. No retry or alternate transport was used.",
+        "requestedAt": "2026-12-04T14:58:02.505919+00:00",
+        "executionOverride": true
+      }
     },
     {
       "id": "pr:17471",
@@ -125256,6 +125318,25 @@
               ]
             }
           }
+        ],
+        "nativeAdmission": [
+          {
+            "pr": 17962,
+            "head": "0877ad93864d35d137852714d249ba51e87ad1e1",
+            "build": "https://buildkite.com/gvisor/first-pass/builds/3934",
+            "readAt": "2026-12-04T14:56:05.128881+00:00",
+            "actualDownstreamAdmitted": 26,
+            "stackErrors": [],
+            "admissionExample": [
+              {
+                "id": "01a2418c-fea5-4a2c-aa64-2a67bbc133e3",
+                "name": ":fire: Smoke tests (AMD64)",
+                "state": "running",
+                "agent_assigned_at": "2026-12-04T14:55:07.077Z",
+                "started_at": "2026-12-04T14:55:07.389Z"
+              }
+            ]
+          }
         ]
       }
     },
@@ -126497,7 +126578,43 @@
           "notice": "https://github.com/gvisor/gvisor/pull/16874#issuecomment-7414890612",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/3932",
           "main": "https://buildkite.com/gvisor/pipeline/builds/56469"
-        }
+        },
+        "nativeAdmission": [
+          {
+            "pr": 16874,
+            "head": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
+            "build": "https://buildkite.com/gvisor/first-pass/builds/3932",
+            "readAt": "2026-12-04T14:56:04.661042+00:00",
+            "actualDownstreamAdmitted": 27,
+            "stackErrors": [],
+            "admissionExample": [
+              {
+                "id": "01a24184-a6fd-4a02-a44e-6573de844880",
+                "name": ":fire: Smoke tests (AMD64)",
+                "state": "finished",
+                "agent_assigned_at": "2026-12-04T14:48:23.847Z",
+                "started_at": "2026-12-04T14:48:24.151Z"
+              }
+            ]
+          },
+          {
+            "pr": 16874,
+            "head": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
+            "build": "https://buildkite.com/gvisor/pipeline/builds/56469",
+            "readAt": "2026-12-04T14:56:05.076243+00:00",
+            "actualDownstreamAdmitted": 220,
+            "stackErrors": [],
+            "admissionExample": [
+              {
+                "id": "01a24182-1e34-44ca-a9d0-eb10da412dec",
+                "name": ":fire: Smoke tests (ARM64)",
+                "state": "finished",
+                "agent_assigned_at": "2026-12-04T14:42:59.491Z",
+                "started_at": "2026-12-04T14:43:00.329Z"
+              }
+            ]
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -172630,5 +172747,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T14:56:17.388867+00:00"
+  "updatedAt": "2026-12-04T14:58:02.505919+00:00"
 }
