@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-03T23:47:26.875204+00:00",
+    "updatedAt": "2026-12-04T00:06:55.246147+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65614,7 +65614,7 @@
       "title": "Release the eventfd file after a failed host import",
       "url": "https://github.com/google/gvisor/pull/16854",
       "group": "runtime",
-      "summary": "Prepared a local-only patch-equivalent hook recovery on 34432714; public source remains f0e414b08b. No push or new CI was dispatched after the confirmed First Pass 3845 quota refusal. Existing source-specific qualification and performance limits remain. The matching maintainer-owned export is an alternative delivery, not an implementation prerequisite; original source anchors and foreign export refs/footer identities are preserved.",
+      "summary": "Equivalent source recovery cd36f7aeb7 is delivered with DCO and the factual rebase notice. Exact-head First Pass3852 upload passed and an actual downstream job was assigned/accepted/running. Main56406 and remaining checks/reviews remain pending; this is admission evidence, not a test success or general quota clearance.",
       "evidence": [
         {
           "label": "Published the production-only rebase and replied on the review thread",
@@ -65647,11 +65647,23 @@
         {
           "label": "Merged corrected TestSudo reland",
           "url": "https://github.com/gvisor/gvisor/pull/17556"
+        },
+        {
+          "label": "Delivered equivalent source",
+          "url": "https://github.com/tamird/gvisor/commit/cd36f7aeb74aeb0285888e94d1c6398883a30c2f"
+        },
+        {
+          "label": "Verified rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16854#issuecomment-7396314044"
+        },
+        {
+          "label": "Actual downstream admission",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3852#01a23e5d-e587-45f7-bcdd-ad784d21a30d"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-03T23:47:26.875204+00:00",
-      "head": "f0e414b08b89f9486132955578fcb8d55346d33c",
+      "updatedAt": "2026-12-04T00:06:55.246147+00:00",
+      "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -65691,12 +65703,12 @@
           "https://github.com/gvisor/gvisor/pull/17006",
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
-        "disposition": "Prepared a local-only patch-equivalent hook recovery on 34432714; public source remains f0e414b08b. No push or new CI was dispatched after the confirmed First Pass 3845 quota refusal. Existing source-specific qualification and performance limits remain. The matching maintainer-owned export is an alternative delivery, not an implementation prerequisite; original source anchors and foreign export refs/footer identities are preserved.",
-        "nextAction": "At a genuine admission opportunity, verify current native quota/other limits and live source/feedback/lease before qualified mechanical delivery; do not infer recovery from sibling builds or retry unchanged.",
-        "recheckCondition": "A genuine native admission event or calendar-day rollover offers a recheck opportunity, not proof of admission or other-limit clearance. No unchanged retry.",
+        "disposition": "Equivalent source recovery cd36f7aeb7 is delivered with DCO and the factual rebase notice. Exact-head First Pass3852 upload passed and an actual downstream job was assigned/accepted/running. Main56406 and remaining checks/reviews remain pending; this is admission evidence, not a test success or general quota clearance.",
+        "nextAction": "Follow exact-head First Pass3852/main56406 and native checks/reviews at the next terminal event; no retry or duplicate reviewer request. Existing source-specific qualification/performance limits remain.",
+        "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic.",
         "owner": "approved_rebase_queue",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
-        "sourceHead": "f0e414b08b89f9486132955578fcb8d55346d33c",
+        "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
         "currentDCOAudit": {
           "number": 16854,
           "head": "f0e414b08b89f9486132955578fcb8d55346d33c",
@@ -65722,7 +65734,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-03T23:47:26.875204+00:00",
+        "curatedAt": "2026-12-04T00:06:55.246147+00:00",
         "publicTestSudoReconciliation": {
           "export": 17006,
           "head": "ed094e62728b2ff4b167e121fbc29ec61cd05383",
@@ -65760,7 +65772,7 @@
           "hasOriginalDCO": false,
           "DCOAction": "Preserved original message; apply standing-authorized same-source DCO metadata at actual delivery if absent, no new logical-source approval question.",
           "routeDecision": "Refresh only existing owned fork source after verified admission recovery. Export is alternative delivery, not prerequisite; preserve foreign export refs and original footer/history. No duplicate proposal or imported unrelated changes.",
-          "publication": "Local candidate only; no source/export push, CI dispatch, reply or review request while quota rejects admission."
+          "publication": "Delivered as DCO-only same-source cd36f7aeb74aeb0285888e94d1c6398883a30c2f from exact original f0 lease."
         },
         "admissionBoundary": {
           "build": 3845,
@@ -65770,7 +65782,9 @@
           "stackErrorDetail": "Author with GitHub ID 1535036 has reached 1 day quota of 36000 compute-minutes",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/hook-recovery-quota-3845-receipt.json",
           "nextCalendarOpportunity": "2026-12-04T00:00:00Z",
-          "recheckCondition": "A genuine native admission event or calendar-day rollover offers a recheck opportunity, not proof of admission or other-limit clearance. No unchanged retry."
+          "recheckCondition": "A genuine native admission event or calendar-day rollover offers a recheck opportunity, not proof of admission or other-limit clearance. No unchanged retry.",
+          "historical": true,
+          "currentEvidence": "First Pass3852 exact cd36 actual downstream admission at00:04:52; this does not prove all author limits cleared or erase3845."
         },
         "importSourceAssessment": {
           "owner": "approved_rebase_queue",
@@ -65782,11 +65796,763 @@
           "exportExtraPathsExcluded": [],
           "decision": "No current importing-maintainer preserve-ref instruction or impending landing found in the bounded complete native feedback. Prepare only owned fork source; do not modify the foreign export, add unrelated export changes, or open a duplicate proposal.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json"
+        },
+        "providerHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+        "nativeReviewRequests": [
+          {
+            "__typename": "User",
+            "login": "manninglucas"
+          }
+        ],
+        "firstPassAdmission": {
+          "readAt": "2026-12-04T00:05:14.192665+00:00",
+          "build": {
+            "number": 3852,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3852",
+            "state": "started",
+            "branch": "tamird:research/eventfd-import-failure",
+            "commit": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+            "message": "Release the eventfd file after a failed host import",
+            "pull_request": "https://github.com/gvisor/gvisor/pull/16854"
+          },
+          "jobs": [
+            {
+              "id": "01a23e5c-5f9a-49bf-a1c7-f323c5de5b86",
+              "name": ":pipeline: Pipeline upload",
+              "state": "finished",
+              "exit_status": 0,
+              "agent_assigned_at": "2026-12-04T00:04:07.633Z",
+              "agent_accepted_at": "2026-12-04T00:04:07.658Z",
+              "started_at": "2026-12-04T00:04:07.941Z",
+              "finished_at": "2026-12-04T00:04:32.825Z",
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e575-4444-9761-9a81b6221278",
+              "name": ":fire: Smoke tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e57a-49e7-85e0-d8bc4e4cd6cb",
+              "name": ":fire: Smoke race tests",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e57b-47da-9f55-a5e99c2ce16d",
+              "name": ":soap: Lint (C++)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e57c-480e-a4b8-dcbf17f1f891",
+              "name": ":golang: Nogo tests",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e57e-4dea-bfa8-15933160ec66",
+              "name": ":test_tube: Unit tests (cgroupv2)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e57f-4571-aa13-86f0e21adb29",
+              "name": ":test_tube: Container tests (cgroupv2)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e580-49f1-bc74-e831f6b0bb77",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e581-489c-b1ab-6277f77d0994",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e581-4d02-8250-dedaf30e05dd",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e582-46c8-979c-e57af878738f",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e582-4ce5-a96a-b603f1e33d67",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e582-450a-9194-13361084b13b",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e583-41fe-a8f1-03ec553b2d8a",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e583-4d58-9e8b-224e67dbb538",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e584-491b-b7f8-b2998b9f0207",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e584-445f-9ffb-657f12463f3b",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e584-46fa-9898-825e415f1734",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e584-490a-a32e-0279ea6ae02e",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e585-4af1-a773-0dd225287323",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e585-46d4-82f5-8be84a9d65dc",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e585-4fda-9b05-fce1fdac0e7d",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e585-4c2c-b4bb-4f3ebfb234aa",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e586-4e95-9ea1-d6af59a69cbe",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e586-4b6e-9ec9-8debd493be65",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e586-47c9-96ed-04be4b9f29b1",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e587-4b2e-8e8a-b1dfd7b6c5c2",
+              "name": ":toolbox: System call tests (AMD64)",
+              "state": "reserved",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5d-e587-45f7-bcdd-ad784d21a30d",
+              "name": ":lock: Root tests",
+              "state": "running",
+              "exit_status": null,
+              "agent_assigned_at": "2026-12-04T00:04:52.315Z",
+              "agent_accepted_at": "2026-12-04T00:04:52.348Z",
+              "started_at": "2026-12-04T00:04:52.562Z",
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            },
+            {
+              "id": "01a23e5c-5fa2-42f2-b22a-e2ebe872c159",
+              "name": ":door: Close gate",
+              "state": "waiting",
+              "exit_status": null,
+              "agent_assigned_at": null,
+              "agent_accepted_at": null,
+              "started_at": null,
+              "finished_at": null,
+              "stack_error_detail": null,
+              "stack_errored": false,
+              "retried_in_job_uuid": null
+            }
+          ],
+          "actualDownstreamAdmitted": 1,
+          "classification": "Actual downstream job admission observed"
+        },
+        "deliveredHookRecovery": {
+          "pr": 16854,
+          "old": "f0e414b08b89f9486132955578fcb8d55346d33c",
+          "prepared": "48a281018c5cfc4541bdd7c5a773a2ea22012a1d",
+          "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "parent": "34432714b42dc08f83e2aae44a834176671f42c0",
+          "tree": "63aea5cc5503bf12a82c7ff9af5fe25cc8f8e22f",
+          "branch": "research/eventfd-import-failure",
+          "DCOOnlyFromPrepared": true,
+          "sameAuthorAndDate": true,
+          "sourceApproval": "Original8b approvedNov2; finalf0 amendment approvedNov5; standing same-patch rebase and DCO authorization; root Dec4 single recovery instruction",
+          "qualificationReuse": "Exact owning eventfd source and tests/BUILD unchanged; retained eventfd10/fdnotifier3 package evidence remains historical. Current base fdnotifier implementation changed; reviewed AddFD returned-error ownership contract remains compatible, no new current-base test or broad-performance clearance claimed. Native CI owns current integration.",
+          "scope": "One normal owned-source recovery only; foreign17006 ref preserved; no new subprocess test, no body/source design change, no merge/automerge change.",
+          "notice": {
+            "id": 7396314044,
+            "url": "https://github.com/gvisor/gvisor/pull/16854#issuecomment-7396314044",
+            "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
+            "verified": true
+          },
+          "nativeReadback": {
+            "autoMergeRequest": null,
+            "headRefOid": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+            "mergeable": "MERGEABLE",
+            "reviewDecision": "APPROVED",
+            "reviewRequests": [
+              {
+                "__typename": "User",
+                "login": "manninglucas"
+              }
+            ],
+            "state": "OPEN",
+            "statusCheckRollup": [
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846469/job/144704153957",
+                "name": "license-check",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Dependency licenses"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155638",
+                "name": "do-tests (amd64)",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Do tests"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846444/job/144704154678",
+                "name": "gazelle",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Gazelle"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704153399",
+                "name": "generate",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Go"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846397/job/144704154016",
+                "name": "governance-check",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Governance"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846261/job/144704153056",
+                "name": "fileheader",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "License header"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846490/job/144704153713",
+                "name": "lint",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Lint"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232843701/job/144704146423",
+                "name": "retrigger",
+                "startedAt": "2026-12-04T00:02:56Z",
+                "status": "IN_PROGRESS",
+                "workflowName": "Re-run Pipeline after rebase"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "2026-12-04T00:03:00Z",
+                "conclusion": "SUCCESS",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846172/job/144704152518",
+                "name": "notify",
+                "startedAt": "2026-12-04T00:02:57Z",
+                "status": "COMPLETED",
+                "workflowName": "Pull Request Change"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "0001-01-01T00:00:00Z",
+                "conclusion": "",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155032",
+                "name": "do-tests (arm64)",
+                "startedAt": "2026-12-04T00:02:55Z",
+                "status": "QUEUED",
+                "workflowName": "Do tests"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "2026-12-04T00:02:55Z",
+                "conclusion": "SKIPPED",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156287",
+                "name": "build",
+                "startedAt": "2026-12-04T00:02:55Z",
+                "status": "COMPLETED",
+                "workflowName": "Go"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "2026-12-04T00:02:55Z",
+                "conclusion": "SKIPPED",
+                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156060",
+                "name": "push",
+                "startedAt": "2026-12-04T00:02:55Z",
+                "status": "COMPLETED",
+                "workflowName": "Go"
+              },
+              {
+                "__typename": "StatusContext",
+                "context": "buildkite/first-pass/pr",
+                "startedAt": "2026-12-04T00:02:51Z",
+                "state": "PENDING",
+                "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/3852"
+              },
+              {
+                "__typename": "CheckRun",
+                "completedAt": "2026-12-04T00:02:50Z",
+                "conclusion": "SUCCESS",
+                "detailsUrl": "https://github.com/cncf/dco2",
+                "name": "DCO",
+                "startedAt": "2026-12-04T00:02:50Z",
+                "status": "COMPLETED",
+                "workflowName": ""
+              }
+            ]
+          },
+          "bodyPreserved": true,
+          "foreignExportPreserved": true,
+          "firstPass": {
+            "build": 3852,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3852",
+            "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+            "admissionReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/16854-first-pass-admission-20261204.json"
+          }
+        },
+        "notice": {
+          "id": 7396314044,
+          "url": "https://github.com/gvisor/gvisor/pull/16854#issuecomment-7396314044",
+          "body": "Rebased on master to pick up the Buildkite bootstrap fix from #17735.\n\nPosted by Codex on behalf of @tamird.\n",
+          "verified": true
+        },
+        "currentNativeReadback": {
+          "autoMergeRequest": null,
+          "headRefOid": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "APPROVED",
+          "reviewRequests": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            }
+          ],
+          "state": "OPEN",
+          "statusCheckRollup": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846469/job/144704153957",
+              "name": "license-check",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155638",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704153399",
+              "name": "generate",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:05:10Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846444/job/144704154678",
+              "name": "gazelle",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "COMPLETED",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:04:53Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846397/job/144704154016",
+              "name": "governance-check",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "COMPLETED",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:03:59Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846261/job/144704153056",
+              "name": "fileheader",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:05:27Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846490/job/144704153713",
+              "name": "lint",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "COMPLETED",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:03:00Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846172/job/144704152518",
+              "name": "notify",
+              "startedAt": "2026-12-04T00:02:57Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:03:04Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232843701/job/144704146423",
+              "name": "retrigger",
+              "startedAt": "2026-12-04T00:02:56Z",
+              "status": "COMPLETED",
+              "workflowName": "Re-run Pipeline after rebase"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846468/job/144704155032",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-04T00:03:06Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:02:55Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156287",
+              "name": "build",
+              "startedAt": "2026-12-04T00:02:55Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:02:55Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47232846265/job/144704156060",
+              "name": "push",
+              "startedAt": "2026-12-04T00:02:55Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-04T00:04:08Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/3852"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/pipeline/pr",
+              "startedAt": "2026-12-04T00:03:05Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/pipeline/builds/56406"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "maintainer-approval/master",
+              "startedAt": "2026-12-04T00:04:05Z",
+              "state": "PENDING",
+              "targetUrl": "https://github.com/gvisor/gvisor/actions/runs/47232871029"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-04T00:02:50Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-04T00:02:50Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
         }
       },
       "dcoCoordination": {
         "owner": "root",
-        "sourceHead": "f0e414b08b89f9486132955578fcb8d55346d33c",
+        "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
         "observedAt": "2026-11-26T07:22:31.393956+00:00",
         "imports": [
           {
@@ -65797,11 +66563,12 @@
             "footerSourceHead": "f0e414b08b89f9486132955578fcb8d55346d33c"
           }
         ],
-        "nextAction": "Generic import coordination wait superseded by exact paired-diff/feedback assessment. Apply standing-authorized DCO metadata only at actual owned-source delivery; preserve original source and export identities.",
-        "recheckCondition": "At a genuine admission opportunity, verify current native quota/other limits and live source/feedback/lease before qualified mechanical delivery; do not infer recovery from sibling builds or retry unchanged.",
-        "holdsPreserved": {}
+        "nextAction": "No DCO/import-coordination action remains; follow native source CI/review.",
+        "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic.",
+        "holdsPreserved": {},
+        "disposition": "Owned source recovery and authorized DCO delivered. Originalf0 source/footer retained; foreign export17006 unchanged."
       },
-      "recheckCondition": "A genuine native admission event or calendar-day rollover offers a recheck opportunity, not proof of admission or other-limit clearance. No unchanged retry."
+      "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic."
     },
     {
       "id": "branch:checkpoint-page-read-error",
@@ -78712,6 +79479,14 @@
             }
           ],
           "qualificationReuse": "Existing source/owning qualification remains scoped; automatic identical logical patch replay, no new runtime behavior or full-current-base clearance"
+        },
+        "nativeDailyQuota": {
+          "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
+          "build": 3837,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3837",
+          "deniedJobs": 26,
+          "classification": "Root verified daily-quota denials on this published head; no source failure inferred. Later sibling admission does not erase this result.",
+          "provenance": "Root canonical provider evidence"
         }
       },
       "settledReviews": [
@@ -164794,5 +165569,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-03T23:47:26.875204+00:00"
+  "updatedAt": "2026-12-04T00:06:55.246147+00:00"
 }
