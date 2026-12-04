@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T21:55:36.557230+00:00",
+    "updatedAt": "2026-12-04T22:03:15.621299+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90593,8 +90593,8 @@
       "url": "https://github.com/google/gvisor/pull/17122",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-04T21:55:36.557230+00:00",
-      "summary": "Equivalent rebase 47ee6e7ab4 onto current 6d172 is delivered: all inserted/deleted lines preserved; only upstream Go-wrapper context differs. DCO SUCCESS and MERGEABLE. Required Do 47433000428 QUEUED and First Pass 3975 PENDING; existing Manning/Xinzhong requests retained. Old 17627/17639 closed unmerged; follow current PR checks and review.",
+      "updatedAt": "2026-12-04T22:03:15.621299+00:00",
+      "summary": "Exact 47ee6e7ab4 has ARM64 Do and DCO SUCCESS; AMD64 Do and First Pass 3975 were pending at 22:00 UTC. Equivalent rebase and notice delivered, existing Manning/Xinzhong requests retained. Follow current PR checks/review; obsolete 17627/17639 closed unmerged.",
       "evidence": [
         {
           "label": "AMD64 and ARM64 vDSOs and three malformed ELF controls",
@@ -90682,7 +90682,7 @@
         "owner": "root",
         "sourceHead": "47ee6e7ab490032d1461012e44162b1f079db5ec",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent rebase 47ee6e7ab4 onto current 6d172 is delivered: all inserted/deleted lines preserved; only upstream Go-wrapper context differs. DCO SUCCESS and MERGEABLE. Required Do 47433000428 QUEUED and First Pass 3975 PENDING; existing Manning/Xinzhong requests retained. Old 17627/17639 closed unmerged; follow current PR checks and review.",
+        "disposition": "Exact 47ee6e7ab4 has ARM64 Do and DCO SUCCESS; AMD64 Do and First Pass 3975 were pending at 22:00 UTC. Equivalent rebase and notice delivered, existing Manning/Xinzhong requests retained. Follow current PR checks/review; obsolete 17627/17639 closed unmerged.",
         "nextAction": "Root follows exact 47ee6e7ab4 Do/First Pass completion and existing Manning/Xinzhong requests. Mainline C++-toolchain vDSO was restored by 2db682b3f9, and check_vdso still invokes undeclared readelf; do not wait for closed-unmerged 17627/17639 or retry historical quota failures.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43414236340/artifacts/14030702508",
@@ -90733,7 +90733,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T21:55:36.557230+00:00",
+        "curatedAt": "2026-12-04T22:03:15.621299+00:00",
         "latestRecovery": {
           "head": "47ee6e7ab490032d1461012e44162b1f079db5ec",
           "basePrefix": "6d1726621",
@@ -90742,11 +90742,11 @@
           "mergeable": "MERGEABLE",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47433000428",
-            "state": "QUEUED"
+            "state": "ARM64 SUCCESS; AMD64 PENDING at 22:00 UTC"
           },
           "FirstPass": {
             "build": 3975,
-            "state": "PENDING"
+            "state": "PENDING at 22:00 UTC"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17122#issuecomment-7425277456",
           "reviewers": "Existing Manning/Xinzhong requests retained",
@@ -90760,6 +90760,15 @@
           "actualMainlineRestoration": "2db682b3f9",
           "remainingCurrentMechanism": "check_vdso still calls undeclared readelf",
           "action": "Observe current PR checks/review, not obsolete predecessor landing"
+        },
+        "latestNativeCheckpoint": {
+          "head": "47ee6e7ab490032d1461012e44162b1f079db5ec",
+          "observedAtApprox": "2026-12-04T22:00Z",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "DoAMD64": "PENDING",
+          "FirstPass 3975": "PENDING",
+          "provenance": "Root normal native read; no duplicate watch"
         }
       },
       "refinement": {
@@ -120783,19 +120792,19 @@
       "repo": "google/gvisor",
       "number": 17547,
       "ref": "fix/node-http10-close-event",
-      "head": "fffdcea2be08028cad434ce963888381b027914a",
+      "head": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
       "title": "test/runtimes: backport Node’s HTTP/1.0 close test",
       "url": "https://github.com/google/gvisor/pull/17547",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "updatedAt": "2026-12-04T22:03:15.621299+00:00",
       "followup": {
-        "sourceHead": "fffdcea2be08028cad434ce963888381b027914a",
+        "sourceHead": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source fffdcea2be08028cad434ce963888381b027914a; observed 2026-11-17T19:29:29.454062+00:00): build 1593 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Root follows normal exact-head Do/First Pass/main completion and the existing fvoznika request. Preserve open Node 67426/Python 160218 workarounds and source/contributor boundaries; no retry or duplicate CI observer.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Normal exact-head CI completion, substantive reviewer feedback or supplier issue change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17547",
           "https://github.com/tamird/gvisor/commit/fb415d423cd04ac8d3ce8f405a052ccfc8d711b1",
@@ -120825,7 +120834,64 @@
               ]
             }
           }
-        ]
+        ],
+        "historicalRecoveryDispositions": [
+          {
+            "head": "fffdcea2be08028cad434ce963888381b027914a",
+            "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source fffdcea2be08028cad434ce963888381b027914a; observed 2026-11-17T19:29:29.454062+00:00): build 1593 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+            "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
+          }
+        ],
+        "curatedAt": "2026-12-04T22:03:15.621299+00:00",
+        "disposition": "Byte-exact patch rebase 9bfb734649 onto 6d172 delivered with DCO SUCCESS, approval retained, MERGEABLE and existing fvoznika request. Do 47434018416, First Pass 3976 and Pipeline 56500 started. Pipeline upload passed exit 0 with 221 jobs present, proving old-hook recovery only; full build is not yet green. Node 67426 and Python 160218 remain open; workarounds unchanged.",
+        "latestRecovery": {
+          "oldHead": "fffdcea2be08028cad434ce963888381b027914a",
+          "head": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
+          "basePrefix": "6d1726621",
+          "equivalence": "Byte-exact patch",
+          "DCO": "SUCCESS",
+          "mergeable": "MERGEABLE",
+          "approval": "Retained",
+          "reviewRequest": "fvoznika retained",
+          "Do": {
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47434018416",
+            "state": "STARTED"
+          },
+          "FirstPass": {
+            "build": 3976,
+            "state": "STARTED"
+          },
+          "main": {
+            "build": 56500,
+            "state": "STARTED",
+            "upload": {
+              "job": "https://buildkite.com/gvisor/pipeline/builds/56500#01a24312-cd38-4bb8-8981-24b02b1162de",
+              "state": "PASSED",
+              "exit": 0,
+              "jobsPresent": 221
+            },
+            "fullBuildGreen": false
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/17547#issuecomment-7425412209",
+          "owner": "root"
+        },
+        "oldHeadFailures": {
+          "head": "fffdcea2be08028cad434ce963888381b027914a",
+          "FirstPass": {
+            "build": 3968,
+            "diagnosis": "State-test timeout"
+          },
+          "main": {
+            "build": 56497,
+            "diagnosis": "pre-command fatal: could not find remote ref tamird; old git fetch origin owner:branch hook"
+          },
+          "landedCorrection": "909c3dce2e (#17735), absent old head; new-base uploader passed"
+        },
+        "supplierHolds": {
+          "Node 67426": "OPEN",
+          "Python 160218": "OPEN",
+          "workarounds": "Unchanged"
+        }
       },
       "dcoAmendment": {
         "oldHead": "fb415d423cd04ac8d3ce8f405a052ccfc8d711b1",
@@ -120848,7 +120914,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "summary": "Byte-exact patch rebase 9bfb734649 onto 6d172 delivered with DCO SUCCESS, approval retained, MERGEABLE and existing fvoznika request. Do 47434018416, First Pass 3976 and Pipeline 56500 started. Pipeline upload passed exit 0 with 221 jobs present, proving old-hook recovery only; full build is not yet green. Node 67426 and Python 160218 remain open; workarounds unchanged."
     },
     {
       "id": "pr:17554",
@@ -178250,5 +178317,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T21:55:36.557230+00:00"
+  "updatedAt": "2026-12-04T22:03:15.621299+00:00"
 }
