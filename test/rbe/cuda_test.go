@@ -88,7 +88,7 @@ func TestCUDAVectorAdd(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	cmd := exec.CommandContext(t.Context(), runsc, "--root="+filepath.Join(bundle, "state"),
+	cmd := exec.CommandContext(t.Context(), runsc, "--rootless", "--root="+filepath.Join(bundle, "state"),
 		"--platform=systrap", "--network=none", "--ignore-cgroups", "run", "--bundle="+bundle, "vector-add")
 	out, err := cmd.CombinedOutput()
 	if err != nil {

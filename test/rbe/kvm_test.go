@@ -30,7 +30,8 @@ func TestKVMBoot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.CommandContext(t.Context(), runsc, "--platform=kvm", "--network=none", "do", "/bin/true")
+	cmd := exec.CommandContext(t.Context(), runsc, "--rootless", "--platform=kvm", "--network=none",
+		"--ignore-cgroups", "do", "/bin/true")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("runsc KVM boot: %v\n%s", err, out)
 	}
