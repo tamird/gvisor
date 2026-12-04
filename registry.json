@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T21:23:13.247537+00:00",
+    "updatedAt": "2026-12-04T21:27:49.700217+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12715,19 +12715,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+      "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+      "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
       "group": "rbe",
       "status": "Exact six-commit single-PR source review pending",
-      "updatedAt": "2026-12-04T21:23:13.247537+00:00",
-      "summary": "Exact 4e782949c2 retains the first five license commits and amends only the final checker commit for per-file XML subtests and a measured message. Header policy and inputs are unchanged. Local Make passed all three checks; remote reported 3,386 passing file subtests plus parent, zero failures, reading 32.5 MiB in 1.2s. Independent narrow review is clear. Prior 2f2 opening decision is retired; no upstream publication authorized.",
+      "updatedAt": "2026-12-04T21:27:49.700217+00:00",
+      "summary": "Exact six-commit 2d31ea16e0 updates to landed WithPerf base and adds only two HTTPS notice edits to the mechanical commit. Checker/reporting source is unchanged. Native Make passed all three checks, actual header 0.2s. Prior 3,386-file/1.2s remote timing remains historical. Independent narrow review is clear; exact opening decision remains pending.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews the exact six-commit series ending 4e782949c2 and decides whether to open one PR. No source publication grant or duplicate qualification.",
+        "nextAction": "Tamir reviews exact six-commit 2d31ea16e0 on current base and decides whether to open one PR. No source publication grant, duplicate qualification or CI watch.",
         "recheckCondition": "Exact opening decision or substantive feedback.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+        "sourceHead": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -13137,6 +13137,96 @@
               ]
             },
             "reason": "Per-file t.Run reporting and measured message requested"
+          },
+          {
+            "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+            "qualification": {
+              "nativeMake": {
+                "result": "All three checks PASS",
+                "negativeControl": "Deliberate bad separator identified TestLicenseHeaders/pkg/abi/linux/arch_amd64.go; reverted byte-exact before final source."
+              },
+              "remote": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47427328999",
+                "reportingSourcePrefix": "003d",
+                "overlayPrefix": "340d",
+                "sourcePreservation": "Root verified exact final tree versus tested reporting source",
+                "actualHeaderTest": {
+                  "result": "PASS",
+                  "seconds": 1.2,
+                  "workerSeconds": 1.183,
+                  "actionSeconds": 4.54,
+                  "fileSubtests": 3386,
+                  "parentTests": 1,
+                  "failures": 0,
+                  "bytesReadMiB": 32.5
+                },
+                "scope": "Actual per-file XML reporting; selected source count includes qualification-only files."
+              },
+              "lint": "Clean per root handoff",
+              "independentReview": {
+                "result": "CLEAR, severity none",
+                "mechanicalFirst": "Exact original e3 retained",
+                "fourCorpusFixCommits": [
+                  "Malformed notices",
+                  "Missing notices",
+                  "URL indentation",
+                  "ABI comment separators"
+                ],
+                "finalCommit": "Strict Go checker and maintained Make/CI integration",
+                "corpusDeltaFrom926b": {
+                  "files": 96,
+                  "scope": "All changed hunks in first 20 header lines and comment-only; no runtime statement changes"
+                },
+                "preservedNotices": "BSD-scoped trees unchanged and MIT file byte-identical; canonical Apache line/hash/block, scoped BSD and exact MIT prefixes preserved.",
+                "generatedPolicy": "No generated-marker exemption; tracked generated notices corrected.",
+                "provenance": "Independent complete reduced delta, prefix-policy and commit-chain review; no duplicate tests.",
+                "reportingDelta": {
+                  "oldHead": "2f2d19d6a643c298ede5e8fbf8262b213035ca55",
+                  "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+                  "result": "CLEAR, severity none",
+                  "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
+                }
+              },
+              "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun."
+            },
+            "commitSeries": {
+              "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+              "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+              "count": 6,
+              "commits": [
+                {
+                  "head": "e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264",
+                  "title": "Use HTTPS in Apache license headers",
+                  "url": "https://github.com/tamird/gvisor/commit/e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264"
+                },
+                {
+                  "head": "1d69b2773b47691f64444da449cc542be6198900",
+                  "title": "Fix malformed Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/1d69b2773b47691f64444da449cc542be6198900"
+                },
+                {
+                  "head": "d9e7f6f13e62632a762ebc98cb53247aa8a9a6c8",
+                  "title": "Add missing Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/d9e7f6f13e62632a762ebc98cb53247aa8a9a6c8"
+                },
+                {
+                  "head": "f6260fee53c537226dece2f4450d4132a9529acd",
+                  "title": "Use consistent indentation in license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/f6260fee53c537226dece2f4450d4132a9529acd"
+                },
+                {
+                  "head": "3ddba6b328435739bac44fbca41076ec9d009228",
+                  "title": "Use comment separators in ABI license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/3ddba6b328435739bac44fbca41076ec9d009228"
+                },
+                {
+                  "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+                  "title": "Check all source license headers with Bazel",
+                  "url": "https://github.com/tamird/gvisor/commit/4e782949c2acfdba4a1d7cbae293fd5f11faeae8"
+                }
+              ]
+            },
+            "reason": "Current upstream testutil additions require two mechanical HTTPS edits"
           }
         ],
         "historicalBranchRefObservations": [
@@ -13152,9 +13242,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T21:23:13.247537+00:00",
-        "disposition": "Exact 4e782949c2 retains the first five license commits and amends only the final checker commit for per-file XML subtests and a measured message. Header policy and inputs are unchanged. Local Make passed all three checks; remote reported 3,386 passing file subtests plus parent, zero failures, reading 32.5 MiB in 1.2s. Independent narrow review is clear. Prior 2f2 opening decision is retired; no upstream publication authorized.",
-        "stage": "Per-file reporting revision qualified/reviewed; exact six-commit opening decision pending.",
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "disposition": "Exact six-commit 2d31ea16e0 updates to landed WithPerf base and adds only two HTTPS notice edits to the mechanical commit. Checker/reporting source is unchanged. Native Make passed all three checks, actual header 0.2s. Prior 3,386-file/1.2s remote timing remains historical. Independent narrow review is clear; exact opening decision remains pending.",
+        "stage": "Current-base six-commit source qualified/reviewed; exact opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -13201,7 +13291,7 @@
               "failures": 0,
               "bytesReadMiB": 32.5
             },
-            "scope": "Actual per-file XML reporting; selected source count includes qualification-only files."
+            "scope": "Historical per-file XML timing on unchanged checker/reporting source before current upstream WithPerf addition; no claim that 3,386 is the new native corpus count."
           },
           "lint": "Clean per root handoff",
           "independentReview": {
@@ -13228,14 +13318,20 @@
               "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
             }
           },
-          "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun."
+          "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun.",
+          "currentBaseNativeMake": {
+            "result": "All three PASS; actual header 0.2s",
+            "sourceHead": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+            "base": "6d172662110f89073a3d8c21308e85c537183896",
+            "provenance": "Root exact native Make handoff"
+          }
         },
         "requestedRevision": {
           "selection": "Always check all files",
           "caching": "Let Bazel cache",
           "addedFileSemantics": false,
           "owner": "root",
-          "status": "Completed in 4e782949c2 with per-file XML reporting; six-commit opening review pending",
+          "status": "Completed in current-base 2d31ea16e0; exact six-commit opening decision pending",
           "provenance": "Direct user instruction relayed by root; no new approval inferred."
         },
         "historicalRefinements": [
@@ -13249,45 +13345,45 @@
           }
         ],
         "commitSeries": {
-          "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-          "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+          "base": "6d172662110f89073a3d8c21308e85c537183896",
+          "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
           "count": 6,
           "commits": [
             {
-              "head": "e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264",
+              "head": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
               "title": "Use HTTPS in Apache license headers",
-              "url": "https://github.com/tamird/gvisor/commit/e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264"
+              "url": "https://github.com/tamird/gvisor/commit/16839a837b9a8691b58cb3ab92b9141b4555e66b"
             },
             {
-              "head": "1d69b2773b47691f64444da449cc542be6198900",
+              "head": "b45ff1113a93978977086e4604114385e0b477bf",
               "title": "Fix malformed Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/1d69b2773b47691f64444da449cc542be6198900"
+              "url": "https://github.com/tamird/gvisor/commit/b45ff1113a93978977086e4604114385e0b477bf"
             },
             {
-              "head": "d9e7f6f13e62632a762ebc98cb53247aa8a9a6c8",
+              "head": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
               "title": "Add missing Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/d9e7f6f13e62632a762ebc98cb53247aa8a9a6c8"
+              "url": "https://github.com/tamird/gvisor/commit/c0642d189e03c33f8cc017bbf98c257ecbbf8404"
             },
             {
-              "head": "f6260fee53c537226dece2f4450d4132a9529acd",
+              "head": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
               "title": "Use consistent indentation in license notices",
-              "url": "https://github.com/tamird/gvisor/commit/f6260fee53c537226dece2f4450d4132a9529acd"
+              "url": "https://github.com/tamird/gvisor/commit/5aaf91ef0924d45eed69e078c1bf1fafb23687fb"
             },
             {
-              "head": "3ddba6b328435739bac44fbca41076ec9d009228",
+              "head": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
               "title": "Use comment separators in ABI license notices",
-              "url": "https://github.com/tamird/gvisor/commit/3ddba6b328435739bac44fbca41076ec9d009228"
+              "url": "https://github.com/tamird/gvisor/commit/68f76c03b16ac60579603f9efb9ef0d83022ee1d"
             },
             {
-              "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+              "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
               "title": "Check all source license headers with Bazel",
-              "url": "https://github.com/tamird/gvisor/commit/4e782949c2acfdba4a1d7cbae293fd5f11faeae8"
+              "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5"
             }
           ]
         },
         "splitReview": {
           "result": "CLEAR, severity none",
-          "mechanicalFirst": "Exact original e3 retained",
+          "mechanicalFirst": "Replayed on 6d1726621 with exactly two additional http-to-https edits in newly landed WithPerf notices",
           "fourCorpusFixCommits": [
             "Malformed notices",
             "Missing notices",
@@ -13307,6 +13403,10 @@
             "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
             "result": "CLEAR, severity none",
             "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
+          },
+          "currentBaseDelta": {
+            "result": "CLEAR, severity none",
+            "scope": "Only upstream testutil BUILD/perf sources enter final tree; the two new notices change http to https byte-only against current base. Checker/reporting source unchanged."
           }
         },
         "historicalAllFilesProgress": [
@@ -13521,19 +13621,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T21:23:13.247537+00:00",
           "note": "Superseded by requested per-file XML subtests and measured commit message in 4e782949c2; no source publication grant."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one PR containing these six commits?",
+          "body": "Open one PR for the six-commit series ending 4e782949c2? It preserves the mechanical HTTPS and four separate corpus-fix commits, then adds the strict Go checker with per-file XML results and maintained Make/CI integration.\n\nLocal GNU Make passed all three checks. The remote header test passed 3,386 file subtests plus parent, with zero failures, reading 32.5 MiB in 1.2 seconds. Independent review is clear.",
+          "requestedAt": "2026-12-04T21:23:13.247537+00:00",
+          "reviewCommand": "git log --reverse -p 820638b4ad204521f9ea6a9cd82d47ae8bdb40cc..4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T21:27:49.700217+00:00",
+          "note": "Current upstream WithPerf adds two HTTP notices; superseded by six-commit 2d31 normalization on that base."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
-        "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+        "head": "2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
+        "baseHead": "6d172662110f89073a3d8c21308e85c537183896",
+        "url": "https://github.com/tamird/gvisor/commit/2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5",
         "title": "Check all source license headers with Bazel",
         "summary": "Open one PR containing these six commits?",
-        "body": "Open one PR for the six-commit series ending 4e782949c2? It preserves the mechanical HTTPS and four separate corpus-fix commits, then adds the strict Go checker with per-file XML results and maintained Make/CI integration.\n\nLocal GNU Make passed all three checks. The remote header test passed 3,386 file subtests plus parent, with zero failures, reading 32.5 MiB in 1.2 seconds. Independent review is clear.",
-        "requestedAt": "2026-12-04T21:23:13.247537+00:00",
-        "reviewCommand": "git log --reverse -p 820638b4ad204521f9ea6a9cd82d47ae8bdb40cc..4e782949c2acfdba4a1d7cbae293fd5f11faeae8"
+        "body": "Open one PR for the six-commit series ending 2d31ea16e0? It includes the two new WithPerf notices in mechanical HTTPS normalization, followed by four separate corpus fixes and the strict Go checker with per-file XML reporting. Native Make passed all three checks (header 0.2s). The unchanged reporting source previously passed 3,386 file subtests and parent in 1.2s; that timing is historical. Independent narrow review is clear.",
+        "requestedAt": "2026-12-04T21:27:49.700217+00:00",
+        "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2d31ea16e0c9ecf0f2b90c3cf2375da296331ab5"
       }
     },
     {
@@ -102055,11 +102170,11 @@
       "url": "https://github.com/google/gvisor/pull/17225",
       "status": "open",
       "ref": "research/native-runtime-test-runner",
-      "head": "4a4a9ec725747e9e9893691fb3a6f1b43608a8cc",
+      "head": "9727030f042a2249bf1a218d2d5d21d95e44ccb8",
       "title": "Run language tests without a Bash launcher",
       "group": "tests",
       "updatedAt": "2026-11-17T19:04:55.832924+00:00",
-      "summary": "The original Bash launcher split an exclusion CSV pathname containing a space. With the native launcher, the Go runner opened the complete path and reported the deliberately malformed CSV row. All five language test owners used executable symlinks to the runner, and Buildifier passed. The original Docker proctor exited successfully under the freshly built runsc. A separate replay with the same proctor and image reported 31 passing CPython test_bool cases.",
+      "summary": "Equivalent rebase onto 6d1726621 delivered with original DCO SUCCESS; MERGEABLE. Missing Do checks now running in 47428064345; First Pass 3974 pending. Konstantin/Trantoji requests retained; root owns normal follow-up.",
       "evidence": [
         {
           "label": "Five language launchers, missing Bash, and the exclusion CSV path",
@@ -102091,10 +102206,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4a4a9ec725747e9e9893691fb3a6f1b43608a8cc",
+        "sourceHead": "9727030f042a2249bf1a218d2d5d21d95e44ccb8",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Published the approved change as #17225.",
-        "nextAction": "Follow #17225 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 4a4a9ec725747e9e9893691fb3a6f1b43608a8cc; observed 2026-11-17T19:29:29.454062+00:00): build 1552 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "Equivalent rebase onto 6d1726621 delivered with original DCO SUCCESS; MERGEABLE. Missing Do checks now running in 47428064345; First Pass 3974 pending. Konstantin/Trantoji requests retained; root owns normal follow-up.",
+        "nextAction": "Root follows actual Do/First Pass completion and existing reviewer requests; no retry or duplicate watcher.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17225",
           "https://github.com/tamird/gvisor/commit/0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
@@ -102132,7 +102247,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2861-4fb7-b643-b572d9ee9608"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Normal exact-head CI completion or substantive feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -102183,7 +102298,27 @@
               ]
             }
           }
-        ]
+        ],
+        "history": [
+          {
+            "head": "4a4a9ec725747e9e9893691fb3a6f1b43608a8cc",
+            "disposition": "Published the approved change as #17225.",
+            "nextAction": "Follow #17225 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 4a4a9ec725747e9e9893691fb3a6f1b43608a8cc; observed 2026-11-17T19:29:29.454062+00:00): build 1552 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
+          }
+        ],
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "latestRecovery": {
+          "base": "6d172662110f89073a3d8c21308e85c537183896",
+          "patch": "Byte-identical full-index patch",
+          "DCO": "SUCCESS",
+          "DoRun": "https://github.com/gvisor/gvisor/actions/runs/47428064345",
+          "DoState": "RUNNING",
+          "FirstPass": {
+            "build": 3974,
+            "state": "PENDING"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/17225#issuecomment-7424608649"
+        }
       },
       "dcoAmendment": {
         "oldHead": "0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
@@ -118585,7 +118720,7 @@
       "status": "open",
       "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
       "updatedAt": "2026-12-03T18:48:02.009Z",
-      "summary": "Rebased onto 4bf63f17c with the MariaDB and Ollama entries. All three helper image contexts and the MariaDB context built.",
+      "summary": "Published cfa7b6982 awaits review; both Do checks, DCO and First Pass 3800 succeeded. Hey prerequisites remain open; no requalification.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -118601,8 +118736,8 @@
         "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
         "observedAt": "2026-12-03T18:48:02.009Z",
         "mergeable": "MERGEABLE",
-        "disposition": "Rebased onto 4bf63f17c with the MariaDB and Ollama entries. All three helper image contexts and the MariaDB context built.",
-        "nextAction": "Follow upstream checks and reviewer feedback on the published head.",
+        "disposition": "Published cfa7b6982 awaits review; both Do checks, DCO and First Pass 3800 succeeded. Hey prerequisites remain open; no requalification.",
+        "nextAction": "Follow existing review on exact cfa7b6982; preserve open Hey prerequisites and existing qualification.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
@@ -118645,7 +118780,18 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T18:48:02.009Z"
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "latestNativeCheckpoint": {
+          "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "FirstPass": {
+            "build": 3800,
+            "state": "SUCCESS"
+          },
+          "review": "Pending"
+        }
       },
       "evidence": [
         {
@@ -121947,7 +122093,7 @@
         "sourceHead": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
         "observedAt": "2026-12-03T15:36:17.775403+00:00",
         "disposition": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
-        "nextAction": "Follow checks and respond to maintainer feedback.",
+        "nextAction": "Follow existing reviewer requests; both Hey prerequisites remain open. No duplicate outreach or requalification.",
         "recheckCondition": "A reviewer responds or a check changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
@@ -122588,7 +122734,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -122908,7 +123054,8 @@
             "agentStarted": false,
             "cause": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
           }
-        }
+        },
+        "heyPrerequisites": "Both remain open, per root current handoff"
       },
       "settledReviews": [
         {
@@ -132289,14 +132436,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
       "status": "open",
-      "summary": "Public db29ac4be remains unchanged. The partial 897-target audit timed out after 750 completed (607pass/143unused-only/no other diagnostics). Local f862 is provisional, retaining required architecture/generator lock behavior; remaining 147 original-checkout targets run under the sole existing owner before final source qualification. No contributor decision or source publication is ready.",
+      "summary": "Public db29 remains unchanged. Corrective native 273470bb98 supersedes provisional f862; focused gate 47424559479 passed. Final gate 47426892930 is live under the sole existing owner; no source decision or publication yet.",
       "updatedAt": "2026-12-04T20:48:40.935188+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Public db29ac4be remains unchanged. The partial 897-target audit timed out after 750 completed (607pass/143unused-only/no other diagnostics). Local f862 is provisional, retaining required architecture/generator lock behavior; remaining 147 original-checkout targets run under the sole existing owner before final source qualification. No contributor decision or source publication is ready.",
-        "nextAction": "Keep the public db29 source unchanged while the existing audit owner completes 147 remaining original targets; root then combines evidence and qualifies the final revision. No new source decision, duplicate watcher or unchanged retry.",
-        "recheckCondition": "Sole owner reports remaining audit terminal, then revised-source owning qualification/review completes.",
-        "curatedAt": "2026-12-04T20:48:40.935188+00:00",
+        "disposition": "Public db29 remains unchanged. Corrective native 273470bb98 supersedes provisional f862; focused gate 47424559479 passed. Final gate 47426892930 is live under the sole existing owner; no source decision or publication yet.",
+        "nextAction": "Existing owner consumes final gate 47426892930, then root combines evidence and review before any source decision. No duplicate watcher.",
+        "recheckCondition": "Sole owner reports terminal qualification and source review outcome.",
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
         "sourceHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -132334,26 +132481,37 @@
             "scope": "Partial audit, not full-corpus or provisional-source qualification."
           },
           "provisionalSource": {
-            "head": "f862c529cb3397d9061cc52246c1803f69dd8d3f",
-            "location": "Local only; not published or qualified",
+            "head": "273470bb98",
+            "location": "Current corrective native candidate; supersedes outdated f862 provisional source",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
             "generatedInstancesExemptOnlyFromUnusedDiagnostics": 6,
             "normalLockChecks": "Preserved",
-            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant"
+            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant",
+            "historicalHead": "f862c529cb3397d9061cc52246c1803f69dd8d3f"
           },
           "remainingOriginalCheckoutRun": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47421612453",
             "targets": 147,
-            "state": "Owner-run pending at root handoff",
+            "state": "Historical original-checkout stage; current corrective qualification tracked separately",
             "soleWatcher": "approved_delivery_batch",
             "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
           },
           "combinedPublicationDecision": null,
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
-          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication."
+          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication.",
+          "correctiveFocusedGate": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47424559479",
+            "state": "SUCCESS"
+          },
+          "currentQualification": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47426892930",
+            "state": "Live at root handoff",
+            "soleWatcher": "approved_delivery_batch",
+            "handle": 1692
+          }
         }
       },
       "settledReviews": [
@@ -176884,7 +177042,7 @@
       "status": "active",
       "owner": "root",
       "updatedAt": "2026-12-04T20:48:40.935188+00:00",
-      "summary": "Full-corpus audit 47405200412 reached its 90-minute limit after 750/897 remote completions: 607 passed and 143 reported unused-only diagnostics, with no other diagnostics. Local provisional f862 removes 34 symmetric tracked forces plus the approved TCP ignore; six generated instances are exempt only from unused reports, and one AMD-required PostFork directive is architecture-split. This source is not qualified/published. Approved_delivery_batch solely owns remaining 147-target original-checkout run 47421612453; combine results and qualify final source before any contributor decision.",
+      "summary": "Public db29 remains unchanged. Corrective native 273470bb98 supersedes provisional f862; focused gate 47424559479 passed. Final gate 47426892930 is live under the sole existing owner; no source decision or publication yet.",
       "nextStep": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
       "findings": [
         {
@@ -176918,10 +177076,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Full-corpus audit 47405200412 reached its 90-minute limit after 750/897 remote completions: 607 passed and 143 reported unused-only diagnostics, with no other diagnostics. Local provisional f862 removes 34 symmetric tracked forces plus the approved TCP ignore; six generated instances are exempt only from unused reports, and one AMD-required PostFork directive is architecture-split. This source is not qualified/published. Approved_delivery_batch solely owns remaining 147-target original-checkout run 47421612453; combine results and qualify final source before any contributor decision.",
-        "nextAction": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
-        "recheckCondition": "Sole owner reports remaining audit terminal, then revised-source owning qualification/review completes.",
-        "curatedAt": "2026-12-04T20:48:40.935188+00:00",
+        "disposition": "Public db29 remains unchanged. Corrective native 273470bb98 supersedes provisional f862; focused gate 47424559479 passed. Final gate 47426892930 is live under the sole existing owner; no source decision or publication yet.",
+        "nextAction": "Existing owner consumes final gate 47426892930, then root combines evidence and review before any source decision. No duplicate watcher.",
+        "recheckCondition": "Sole owner reports terminal qualification and source review outcome.",
+        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -176945,26 +177103,37 @@
             "scope": "Partial audit, not full-corpus or provisional-source qualification."
           },
           "provisionalSource": {
-            "head": "f862c529cb3397d9061cc52246c1803f69dd8d3f",
-            "location": "Local only; not published or qualified",
+            "head": "273470bb98",
+            "location": "Current corrective native candidate; supersedes outdated f862 provisional source",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
             "generatedInstancesExemptOnlyFromUnusedDiagnostics": 6,
             "normalLockChecks": "Preserved",
-            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant"
+            "PostFork": "One AMD-required directive moved to an architecture split; not globally redundant",
+            "historicalHead": "f862c529cb3397d9061cc52246c1803f69dd8d3f"
           },
           "remainingOriginalCheckoutRun": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47421612453",
             "targets": 147,
-            "state": "Owner-run pending at root handoff",
+            "state": "Historical original-checkout stage; current corrective qualification tracked separately",
             "soleWatcher": "approved_delivery_batch",
             "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
           },
           "combinedPublicationDecision": null,
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
-          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication."
+          "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication.",
+          "correctiveFocusedGate": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47424559479",
+            "state": "SUCCESS"
+          },
+          "currentQualification": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47426892930",
+            "state": "Live at root handoff",
+            "soleWatcher": "approved_delivery_batch",
+            "handle": 1692
+          }
         },
         "historicalAudits": [
           {
@@ -177851,5 +178020,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T21:23:13.247537+00:00"
+  "updatedAt": "2026-12-04T21:27:49.700217+00:00"
 }
