@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T18:02:01.683453+00:00",
+    "updatedAt": "2026-12-04T18:07:24.066265+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12714,26 +12714,79 @@
       "id": "branch:rbe-license-headers",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "recovery/bazel-license-header-ready-20261204",
-      "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
-      "title": "Run added-file license checks through Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+      "ref": "recovery/license-header-replace-shell-20261204",
+      "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+      "title": "Run the added-file license check with Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
       "group": "rbe",
-      "status": "Revision requested; publication held",
-      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
-      "summary": "Tamir requested a smaller replacement of the existing license-check path, considering removal of the shell entry point. The b1764fcde4 publication request is withdrawn. Existing source-bound qualification is historical; no replacement is ready for approval.",
+      "status": "Exact replacement source review pending",
+      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
+      "summary": "Replacement c093f0d44 deletes the old shell checker and launcher; the sole workflow invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy. Native checks passed two added known files, excluded the exact excluded-to-in-scope R100 rename, and correctly rejected missing copyright. Buildifier and independent review passed. RBE passed the same two inputs on the pre-rename-fix overlay with unchanged checker/BUILD and selected bytes; that result does not qualify final rename selection remotely.",
       "followup": {
         "owner": "root",
-        "nextAction": "Root revises the existing path in response to Tamir, considering removal of the shell entry point. Qualify and independently review the replacement before presenting a new exact-source decision; do not publish b1764fcde4.",
-        "recheckCondition": "A qualified replacement is ready or Tamir changes the requested scope.",
+        "nextAction": "Tamir reviews exact c093f0d44 and decides whether to open one standalone PR. Root owns publication after approval; withdrawn b176 remains historical.",
+        "recheckCondition": "Tamir answers the replacement exact-source decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+        "sourceHead": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
             "summary": "Public source-reviewed migration of the existing license-header lane to declared added-file inputs and its existing shell policy. Immutable comparison revisions retain added-only selection; current contents and missing paths are watched, and outside-checkout symlink targets are rejected before transfer. Independent review 6aa3ca3b94e9 closes seven actual actions covering unconfigured rejection, same-revision absent/invalid/corrected files and a mixed invocation. Those two original parent harnesses remain FAILED on fixture/capture defects, with existing CAS recovery. The later reviewed one-invocation integration 11890 passes this owner alongside ten other shared checks and checks 47 actual added files. No full license audit or ARM/Mac execution is claimed. Upstream extraction/review is pending; no policy change.",
             "status": "scope pending",
             "sourceScope": "Historical integration evidence; not qualification of the new four-file extraction."
+          },
+          {
+            "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+            "scope": {
+              "files": [
+                "MODULE.bazel",
+                "tools/BUILD",
+                "tools/check_license_headers.sh",
+                "tools/license_header_sources.bzl"
+              ],
+              "sharedWholeTreeIndex": false,
+              "testRBEScripts": false,
+              "multiTargetCallerMigrated": false,
+              "baseHeadConfiguration": "Explicit base/head through repo_env",
+              "sharedSourceMirroringDependency": false
+            },
+            "qualification": {
+              "nativeCLI": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47375279085",
+                "result": "PASS",
+                "inputs": "Two real Go exporter files",
+                "scope": "Prior 7d1b090253 source, not a new final-native run."
+              },
+              "RBE": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47376585883",
+                "result": "PASS",
+                "inputs": "Two real Go exporter files, with an excluded outside-checkout symlink intentionally present",
+                "scope": "Revised extraction prior to final Buildifier-only changes."
+              },
+              "independentReview": {
+                "source": "6f6aa4dcec12fc589d4df904cb05f463de7fce10",
+                "result": "CLEAR after path-parity correction"
+              },
+              "finalFormatting": {
+                "source": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+                "delta": "Only MODULE blank line and tools/BUILD load ordering; verified directly against 6f6aa4dcec.",
+                "check": "Buildifier --mode=check --lint=warn",
+                "result": "PASS; root terminal handoff"
+              },
+              "supersededCIPlan": {
+                "failure": "Step-scoped PATH variable in first CI-only plan",
+                "replaced": true
+              },
+              "provenance": "Root exact-source terminal/review handoffs; immutable final source URL and Git diff verified; no duplicate qualification."
+            },
+            "branchRefObservation": {
+              "repo": "tamird/gvisor",
+              "ref": "recovery/bazel-license-header-ready-20261204",
+              "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+              "state": "present",
+              "observedAt": "2026-12-04T16:37:40.035973+00:00",
+              "method": "Exact git ls-remote ref and immutable GitHub commit readback"
+            }
           }
         ],
         "historicalBranchRefObservations": [
@@ -12749,59 +12802,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
-        "disposition": "Tamir requested a smaller replacement of the existing license-check path, considering removal of the shell entry point. The b1764fcde4 publication request is withdrawn. Existing source-bound qualification is historical; no replacement is ready for approval.",
-        "stage": "Revision requested; no active publication decision.",
-        "scope": {
-          "files": [
-            "MODULE.bazel",
-            "tools/BUILD",
-            "tools/check_license_headers.sh",
-            "tools/license_header_sources.bzl"
-          ],
-          "sharedWholeTreeIndex": false,
-          "testRBEScripts": false,
-          "multiTargetCallerMigrated": false,
-          "baseHeadConfiguration": "Explicit base/head through repo_env",
-          "sharedSourceMirroringDependency": false
-        },
-        "qualification": {
-          "nativeCLI": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47375279085",
-            "result": "PASS",
-            "inputs": "Two real Go exporter files",
-            "scope": "Prior 7d1b090253 source, not a new final-native run."
-          },
-          "RBE": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47376585883",
-            "result": "PASS",
-            "inputs": "Two real Go exporter files, with an excluded outside-checkout symlink intentionally present",
-            "scope": "Revised extraction prior to final Buildifier-only changes."
-          },
-          "independentReview": {
-            "source": "6f6aa4dcec12fc589d4df904cb05f463de7fce10",
-            "result": "CLEAR after path-parity correction"
-          },
-          "finalFormatting": {
-            "source": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
-            "delta": "Only MODULE blank line and tools/BUILD load ordering; verified directly against 6f6aa4dcec.",
-            "check": "Buildifier --mode=check --lint=warn",
-            "result": "PASS; root terminal handoff"
-          },
-          "supersededCIPlan": {
-            "failure": "Step-scoped PATH variable in first CI-only plan",
-            "replaced": true
-          },
-          "provenance": "Root exact-source terminal/review handoffs; immutable final source URL and Git diff verified; no duplicate qualification."
-        },
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "recovery/bazel-license-header-ready-20261204",
-          "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
-          "state": "present",
-          "observedAt": "2026-12-04T16:37:40.035973+00:00",
-          "method": "Exact git ls-remote ref and immutable GitHub commit readback"
-        },
+        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
+        "disposition": "Replacement c093f0d44 deletes the old shell checker and launcher; the sole workflow invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy. Native checks passed two added known files, excluded the exact excluded-to-in-scope R100 rename, and correctly rejected missing copyright. Buildifier and independent review passed. RBE passed the same two inputs on the pre-rename-fix overlay with unchanged checker/BUILD and selected bytes; that result does not qualify final rename selection remotely.",
+        "stage": "Replacement reviewed; exact standalone opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12818,7 +12821,34 @@
             "retiredForSource": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
             "reason": "Historical integration dependency is absent from the standalone extraction. tools/license_header_sources.bzl defines its own narrow _mirror_sources and imports no shared source-mirroring owner. Four-file extraction and native/RBE proofs are self-contained."
           }
-        ]
+        ],
+        "scope": {
+          "entryPoint": "Sole workflow directly invokes Bazel Python test",
+          "oldShellChecker": "deleted",
+          "oldLauncher": "deleted",
+          "renamePolicy": "Whole-tree rename detection before file policy"
+        },
+        "qualification": {
+          "nativeAddedKnownFiles": {
+            "checked": 2,
+            "result": "PASS"
+          },
+          "nativeR100ExcludedToInScopeRename": {
+            "checked": 0,
+            "result": "PASS"
+          },
+          "nativeMissingCopyright": {
+            "result": "Expected failure confirmed"
+          },
+          "Buildifier": "PASS",
+          "independentReview": "CLEAR",
+          "RBE": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47393091628",
+            "result": "PASS; actual remote test for two same inputs",
+            "scope": "Pre-rename-fix overlay; checker/BUILD and selected file bytes unchanged. Final rename selection is qualified by native evidence, not this remote run."
+          },
+          "provenance": "Root exact-source qualification/review handoff; no new run or watcher."
+        }
       },
       "evidence": [
         {
@@ -12832,6 +12862,14 @@
         {
           "label": "Earlier native shell entry-point proof",
           "url": "https://github.com/tamird/gvisor/actions/runs/47375279085"
+        },
+        {
+          "label": "Exact replacement candidate",
+          "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6"
+        },
+        {
+          "label": "Actual remote test on same selected inputs",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47393091628"
         }
       ],
       "settledReviews": [
@@ -12850,7 +12888,27 @@
           "at": "2026-12-04T17:53:19.298523+00:00",
           "note": "Tamir rejected this additive extraction and requested replacing the existing path, considering removal of the shell entry point. Publication request withdrawn; replacement must be qualified before a new decision."
         }
-      ]
+      ],
+      "refinement": {
+        "before": {
+          "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
+        },
+        "after": {
+          "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+        "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+        "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+        "title": "Run the added-file license check with Bazel",
+        "summary": "Open one standalone PR for the reviewed replacement of the existing shell path?",
+        "body": "Open one standalone PR for c093f0d44, “Run the added-file license check with Bazel”? It deletes the old shell checker and launcher; the sole workflow now invokes the Bazel Python test directly. Git detects renames over the whole tree before file policy.\n\nNative checks passed two added known files, checked zero files for the excluded-to-in-scope R100 rename, and correctly rejected a file missing copyright. Buildifier and independent review passed. The actual remote test passed the same two inputs on the pre-rename-fix overlay; checker/BUILD and selected bytes were unchanged, so remote evidence is limited to those inputs.",
+        "requestedAt": "2026-12-04T18:07:24.066265+00:00",
+        "reviewCommand": "git show c093f0d44ca059ea737ccfeb0155f4ca777800f6"
+      }
     },
     {
       "id": "branch:benchmark-remove-unused-ip",
@@ -123300,7 +123358,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T18:02:01.683453+00:00",
+        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123873,7 +123931,13 @@
                 "replication": "automatic",
                 "versions": "empty at root observation"
               }
-            ]
+            ],
+            "workerServiceAccounts": {
+              "count": 2,
+              "secretAccess": "Each has secretAccessor on only its matching executor secret",
+              "VMCount": 0,
+              "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
+            }
           },
           "nextRequirements": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
@@ -124050,7 +124114,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T18:02:01.683453+00:00",
+      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -130637,18 +130701,18 @@
       "title": "Cache Bazel builds in GitHub Actions",
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
-      "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+      "head": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
       "status": "open",
-      "summary": "Approved per-workflow cache amendment is public at 16fb770d00 as one amended original commit, not a child. Parent and original author are preserved; tree exactly matches approved b3bde52ddf. The attributed reply is posted and existing EtiennePerot/relkochta review requests remain. Prior actual Gazelle/Governance qualification applies by exact tree; follow current upstream CI/review.",
-      "updatedAt": "2026-11-29T19:07:17.324482+00:00",
+      "summary": "Equivalent signed/DCO rebase ccad3a1d05 is delivered on upstream 820638b4ad, preserving the landed native release build and every topic added/removed line. The factual notice is posted; title/body and existing EtiennePerot, relkochta and milantracy requests are preserved. Native mergeability and DCO passed; CHANGES_REQUESTED remains. Focused workflow tests passed, while new public First Pass/GitHub checks were initially pending.",
+      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+        "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Approved per-workflow cache amendment is public at 16fb770d00 as one amended original commit, not a child. Parent and original author are preserved; tree exactly matches approved b3bde52ddf. The attributed reply is posted and existing EtiennePerot/relkochta review requests remain. Prior actual Gazelle/Governance qualification applies by exact tree; follow current upstream CI/review.",
-        "nextAction": "Follow exact-head upstream CI and requested maintainer reviews. No source/publication decision or duplicate review request remains.",
-        "recheckCondition": "Owner assessment, exact-source correction/validation or substantive maintainer response.",
-        "curatedAt": "2026-12-01T12:22:29.256613+00:00",
+        "disposition": "Equivalent signed/DCO rebase ccad3a1d05 is delivered on upstream 820638b4ad, preserving the landed native release build and every topic added/removed line. The factual notice is posted; title/body and existing EtiennePerot, relkochta and milantracy requests are preserved. Native mergeability and DCO passed; CHANGES_REQUESTED remains. Focused workflow tests passed, while new public First Pass/GitHub checks were initially pending.",
+        "nextAction": "Follow exact-head First Pass/GitHub checks and the existing requested maintainer reviews. CHANGES_REQUESTED remains; no new publication question, duplicate outreach or automatic merge.",
+        "recheckCondition": "Exact-head check/review changes or substantive source feedback.",
+        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -130663,7 +130727,7 @@
           "repair": "Approved c706 implementation delivered without changing upstream policy.",
           "status": "Resolved on 977d30f63; upstream action accepted and Gazelle/cache post-step passed."
         },
-        "stage": "Single-commit amendment and reply delivered.",
+        "stage": "Equivalent conflict rebase and notice delivered.",
         "deliveredAmendment": {
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
           "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
@@ -130822,7 +130886,7 @@
             ".github/workflows/do.yml"
           ],
           "signing": "operation-scoped unsigned fallback",
-          "state": "QUALIFIED_AND_INDEPENDENTLY_REVIEWED_FORK_ONLY",
+          "state": "Historical producer-only trial; rejected/superseded and not adopted.",
           "contract": "Do tests is sole producer per architecture; all existing other callers restore-only. Immutable partial snapshot, not merged all-job outputs.",
           "push": [
             {
@@ -130876,16 +130940,60 @@
             46642809186
           ],
           "scope": "Two key/prefix lines, workflow-scoped restores and saves. Matrix OS/ISA separation retained; Go caching jobs event-exclusive.",
-          "state": "Qualified; both independent reviews clear; existing exact amendment/reply question pending.",
+          "state": "Historical approved b3 source delivered as exact-tree 16fb770d00; equivalent ccad3a1d05 rebase now public. No pending amendment question.",
           "qualificationReceipt": "18050-workflow-key-candidate.json"
         },
         "publication": {
-          "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
-          "parent": "bf581410aba9e69e4337501a125fc71559e0e001",
-          "approvedTree": "d84c322218c197d4bd864743f3772c553fd8692d",
+          "head": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+          "previousHead": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+          "parent": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
           "singlePRCommit": true,
-          "replyURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7311008381",
-          "receipt": "18050-amended-publication.json"
+          "replyURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7419871171",
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/pr18050-rebase-delivery-20261204.json",
+          "patchEquivalence": "All per-file zero-context added/removed lines exactly match; only insertion context changed adjacent landed native release build307b1bc152.",
+          "titleAndBodyUnchanged": true,
+          "signing": "Normal signed; original DCO preserved",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "CHANGES_REQUESTED",
+          "DCO": "SUCCESS",
+          "requestedReviewers": [
+            "EtiennePerot",
+            "relkochta",
+            "milantracy"
+          ],
+          "initialFirstPass": {
+            "build": 3954,
+            "state": "PENDING"
+          },
+          "initialGitHubChecks": "Running; not all green"
+        },
+        "historicalPublications": [
+          {
+            "head": "16fb770d00d18101f70123fe9db4434cf8d6d399",
+            "parent": "bf581410aba9e69e4337501a125fc71559e0e001",
+            "approvedTree": "d84c322218c197d4bd864743f3772c553fd8692d",
+            "singlePRCommit": true,
+            "replyURL": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7311008381",
+            "receipt": "18050-amended-publication.json"
+          }
+        ],
+        "currentConflictAssessment": {
+          "head": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+          "state": "resolved and delivered",
+          "nativeMergeable": true,
+          "qualification": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47393019755",
+            "ci": "12179a97a70ca0e4c901e119019f9eeec341e13f",
+            "targets": [
+              "github_actions_test",
+              "github_workflows_test"
+            ],
+            "XMLCases": 2,
+            "failures": 0,
+            "skips": 0,
+            "sourcePreservation": "PASS"
+          },
+          "limits": "Cache helper and tools.mk byte-identical, so retained native/Docker/Go-worktree evidence applies only to unchanged inputs. No new cache-hit, speedup, full-release or Go-branch execution claim."
         }
       },
       "evidence": [
@@ -130920,6 +131028,14 @@
         {
           "label": "First Pass 3088 quota refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3088"
+        },
+        {
+          "label": "Equivalent rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7419871171"
+        },
+        {
+          "label": "Focused workflow qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47393019755"
         }
       ],
       "settledReviews": [
@@ -175401,5 +175517,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:02:01.683453+00:00"
+  "updatedAt": "2026-12-04T18:07:24.066265+00:00"
 }
