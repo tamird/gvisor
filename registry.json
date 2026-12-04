@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T19:22:47.907141+00:00",
+    "updatedAt": "2026-12-04T19:36:00.882524+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -101996,8 +101996,8 @@
       "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
       "title": "Check locking for TCP zero-window probes",
       "group": "analysis",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
-      "summary": "Equivalent recovery e6050f62cb is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3858 and main 56413 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "updatedAt": "2026-12-04T19:36:00.882524+00:00",
+      "summary": "Exact e6050f62cb has green CI and two native GitHub approvals, but the authoritative maintainer gate records 1, needs 2: nybidari qualifies under the current roster; shayonj does not. Dashboard review cost already correctly renders one more agreement, with parth-opensrc eligible and already requested. Any-reviewer filters remain separate. No code fix, duplicate outreach or retry is needed.",
       "evidence": [
         {
           "label": "Runtime test and three guard findings on both architectures",
@@ -102043,8 +102043,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery e6050f62cb is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3858 and main 56413 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
-        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
+        "disposition": "Exact e6050f62cb has green CI and two native GitHub approvals, but the authoritative maintainer gate records 1, needs 2: nybidari qualifies under the current roster; shayonj does not. Dashboard review cost already correctly renders one more agreement, with parth-opensrc eligible and already requested. Any-reviewer filters remain separate. No code fix, duplicate outreach or retry is needed.",
+        "nextAction": "Wait for the existing eligible parth-opensrc review request and authoritative maintainer gate. One further maintainer agreement is needed despite two native GitHub approvals; no duplicate outreach or CI retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17228",
           "https://github.com/tamird/gvisor/commit/e7991239d",
@@ -102082,7 +102082,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1556#01a1ead9-6b9a-4acc-955a-90b6d444df62"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
+        "recheckCondition": "Changed exact-head authoritative maintainer gate or substantive reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -102133,7 +102133,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
+        "curatedAt": "2026-12-04T19:36:00.882524+00:00",
         "preparedHookRecovery": {
           "pr": 17228,
           "old": "f3d4a108ec7db1187082e2f19ed78e69cccac968",
@@ -102889,6 +102889,29 @@
           "recordedAt": "2026-12-04T01:07:41.525877+00:00",
           "outstandingNativeReviewRequests": true,
           "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
+        },
+        "nativeReviewPlanningDiagnosis": {
+          "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
+          "anyExactHeadApprovals": [
+            "shayonj",
+            "nybidari"
+          ],
+          "maintainerGate": {
+            "approvals": 1,
+            "needs": 2,
+            "state": "PENDING",
+            "evidence": "https://github.com/gvisor/gvisor/actions/runs/47238684642"
+          },
+          "why": "The project gate counts current-roster maintainers, not all native GitHub approvals. nybidari qualifies; shayonj is not in the current roster.",
+          "existingEligibleRequest": "parth-opensrc",
+          "renderer": "1 current approvals · 1 more agreement",
+          "reviewComplete": false,
+          "candidateCheck": "parth-opensrc remains eligible/already requested; shayonj is not offered",
+          "anyReviewerFilter": "Kept separate; shayonj approval exclusion independently hides this row",
+          "codeChangeRequired": false,
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/maintainer-review-real-row-audit-20261204.json",
+          "provenance": "Root native gate/roster proof plus maintained-client real-row model/renderer evaluation; no repeated provider reads.",
+          "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         }
       },
       "dcoAmendment": {
@@ -123510,13 +123533,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Root began pilot teardown at19:21Z; Terraform apply remained running at handoff and terminal inventory is not yet confirmed. No GitHub check/status, executor tasks or user receipt were observed. Prior KVM/GPU readiness/CDI receipts remain valid within startup scope; actual device workloads were not established. The old clickable dispatch action is retired. Next step is a fresh bounded window coordinated with Tamir when ready; do not manually click until notified. Root owns cloud state/cleanup under $10.",
+      "summary": "Root confirmed terminal teardown around 19:23Z: Terraform destroyed both Spot VMs, NAT and router; native GCE instances/disks/routers are empty. No dispatch or workload was observed. Prior KVM/GPU readiness/CDI receipts retain startup-only scope. The old clickable action is retired; coordinate a fresh bounded window with Tamir before any manual click. Enabled executor-secret versions remain retained without values recorded; $10 Spot-only and workload/cleanup gates remain.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Root began pilot teardown at19:21Z; Terraform apply remained running at handoff and terminal inventory is not yet confirmed. No GitHub check/status, executor tasks or user receipt were observed. Prior KVM/GPU readiness/CDI receipts remain valid within startup scope; actual device workloads were not established. The old clickable dispatch action is retired. Next step is a fresh bounded window coordinated with Tamir when ready; do not manually click until notified. Root owns cloud state/cleanup under $10.",
-        "nextAction": "Root completes teardown and verifies terminal inventory. Coordinate a fresh bounded pilot window with Tamir when ready; do not click the prior workflow link until notified. Readiness receipts remain valid as host/startup evidence, not completed workloads. No new approval question.",
-        "recheckCondition": "Root reports terminal teardown inventory or a newly coordinated bounded window with Tamir.",
+        "disposition": "Root confirmed terminal teardown around 19:23Z: Terraform destroyed both Spot VMs, NAT and router; native GCE instances/disks/routers are empty. No dispatch or workload was observed. Prior KVM/GPU readiness/CDI receipts retain startup-only scope. The old clickable action is retired; coordinate a fresh bounded window with Tamir before any manual click. Enabled executor-secret versions remain retained without values recorded; $10 Spot-only and workload/cleanup gates remain.",
+        "nextAction": "Coordinate a fresh bounded pilot window with Tamir when ready; no manual workflow click until notified. Previous pair/NAT/router teardown completed and native VM/disk/router inventories are empty. Keep retained keys, initial $10 Spot-only ceiling, real workload/placement and cleanup gates.",
+        "recheckCondition": "A newly coordinated bounded window or root-provided actual workload/placement/cleanup evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123546,7 +123569,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T19:22:47.907141+00:00",
+        "curatedAt": "2026-12-04T19:36:00.882524+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -124107,7 +124130,7 @@
               "Compute Engine",
               "Secret Manager"
             ],
-            "VMCount": null,
+            "VMCount": 0,
             "secretContainers": [
               {
                 "name": "gvisor-rbe-executor-kvm",
@@ -124126,13 +124149,14 @@
               "VMCount": 0,
               "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
             },
-            "diskCount": null,
-            "routerCount": null,
+            "diskCount": 0,
+            "routerCount": 0,
             "secretVersionState": "Enabled KVM v1 and GPU v2 verified by metadata only",
             "enabledExecutorSecretVersions": {
               "KVM": 1,
               "GPU": 2
-            }
+            },
+            "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded"
           },
           "nextRequirements": "Root owns one-at-a-time KVM worker readiness/connectivity recovery, then actual registration/placement/device smoke and explicit empty-worker-map/VM/disk/router checks. Keys remain answered; no new pilot question. Keep $10 Spot-only ceiling and no parallel runners.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
@@ -124270,7 +124294,7 @@
           },
           "currentWorkerApply": {
             "owner": "root",
-            "state": "Teardown began19:21Z; Terraform apply still running at root handoff",
+            "state": "Teardown terminal; provider inventory empty",
             "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
             "startup": "Actual Spot flag correction, fixed readiness header and direct-connectivity telemetry",
             "firstAttempt": {
@@ -124278,7 +124302,7 @@
               "diagnostic": "Remote BuildBuddy TCP timeout logged",
               "scope": "No successful registration/device-workload qualification established"
             },
-            "actualDeviceWorkload": "No executor tasks or user receipt observed; no completed device workload",
+            "actualDeviceWorkload": "No observed dispatch or workload; startup receipts only",
             "executorRegistration": "Ready per root; actual workload routing not yet verified",
             "parallelRunners": false,
             "scope": "Root sole cloud owner; preserve $10 Spot-only ceiling and teardown gates",
@@ -124288,8 +124312,18 @@
             "NVIDIACDI": "Startup succeeded per root",
             "placement": "Pending actual TestRunner evidence",
             "teardownBeganAt": "2026-12-04T19:21:00Z",
-            "inventory": "Terminal inventory not yet confirmed; do not claim zero resources",
-            "dispatch": "No GitHub check/status observed; prior UI action retired"
+            "inventory": "Native GCE instances/disks/routers all empty; root verified terminal cleanup",
+            "dispatch": "No GitHub check/status observed; prior UI action retired",
+            "teardown": {
+              "Terraform": "Destroyed exactly both Spot VMs, NAT and router",
+              "nativeInventory": {
+                "instances": 0,
+                "disks": 0,
+                "routers": 0
+              },
+              "verifiedAt": "Approximately 2026-12-04 19:23Z",
+              "owner": "root"
+            }
           }
         },
         "historicalDevicePilotMilestones": [
@@ -125459,7 +125493,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T19:22:47.907141+00:00",
+      "updatedAt": "2026-12-04T19:36:00.882524+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -133633,14 +133667,14 @@
       "ref": "review/webhook-published-manifest",
       "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
       "status": "open",
-      "updatedAt": "2026-12-04T18:27:33.465003+00:00",
-      "summary": "Patch-equivalent conflict rebase bdce24975e is delivered on upstream820638b4ad. It preserves upstream webhook go_export_sources and original nonblank added/removed lines; only patch context/blank differences remain. Buildifier and manifest/load/export aquery passed as analysis only. Native MERGEABLE and DCO SUCCESS; First Pass initially pending, with carzh/zkoopmans already requested. Factual rebase notice is posted.",
+      "updatedAt": "2026-12-04T19:36:00.882524+00:00",
+      "summary": "Delivered equivalent bdce24975e now has First Pass 3956 and DCO SUCCESS, with carzh/zkoopmans still requested. Patch preservation, posted notice and analysis-only Buildifier/aquery scope remain; follow remaining native checks/review without duplicate outreach.",
       "followup": {
         "owner": "root",
         "sourceHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
-        "curatedAt": "2026-12-04T18:27:33.465003+00:00",
+        "curatedAt": "2026-12-04T19:36:00.882524+00:00",
         "stage": "Equivalent conflict rebase and notice delivered.",
-        "nextAction": "Follow exact-head CI and existing carzh/zkoopmans review requests; no duplicate outreach or publication decision.",
+        "nextAction": "Follow existing carzh/zkoopmans reviewer requests and remaining exact-head native gates; First Pass 3956 and DCO passed. No duplicate outreach or retry.",
         "recheckCondition": "Changed exact-head CI/review or substantive source feedback.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -133660,7 +133694,24 @@
           "Buildifier": "PASS",
           "manifestLoadExportAquery": "PASS",
           "scope": "Analysis only; no runtime deployment or actual export/build action claim."
-        }
+        },
+        "currentNativeCheckpoint": {
+          "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
+          "FirstPass": {
+            "build": 3956,
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3956"
+          },
+          "DCO": "SUCCESS",
+          "requestedReviewers": [
+            "carzh",
+            "zkoopmans"
+          ],
+          "scope": "Exact-head First Pass/DCO success; no claim that every other check or approval gate passed.",
+          "provenance": "Root native terminal handoff; no duplicate provider read.",
+          "recordedAt": "2026-12-04T19:36:00.882524+00:00"
+        },
+        "disposition": "Delivered equivalent bdce24975e now has First Pass 3956 and DCO SUCCESS, with carzh/zkoopmans still requested. Patch preservation, posted notice and analysis-only Buildifier/aquery scope remain; follow remaining native checks/review without duplicate outreach."
       },
       "evidence": [
         {
@@ -177076,5 +177127,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T19:22:47.907141+00:00"
+  "updatedAt": "2026-12-04T19:36:00.882524+00:00"
 }
