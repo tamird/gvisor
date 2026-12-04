@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T01:24:03.778819+00:00",
+    "updatedAt": "2026-12-04T01:39:05.892329+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153908,9 +153908,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-04T00:51:34.641943+00:00",
+      "updatedAt": "2026-12-04T01:39:05.892329+00:00",
       "group": "analysis",
-      "summary": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. RubyNoOp remains blocked by the original-permission FUSE fixture; the diagnostic narrows the source-level boundary without proving the rejecting mechanism. Separate zero-workload true probes and restoration passed, but do not explain or clear the original cleanup failure.",
+      "summary": "Current-source seven-case syscall A/A and A/B completed: 700 unique children, zero of 35 flagged contrasts in either phase at .01/35. Primary candidate medians range −1.955% to +2.328%, with reported A/B uncertainty up to 6%. This supports only the measured cohort. Both-architecture NoGo/source gates remain passed; RubyNoOp FUSE/failure cleanup and all independent holds remain open.",
       "findings": [
         {
           "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
@@ -154309,9 +154309,18 @@
               "url": "https://github.com/tamird/gvisor/actions/runs/43255315077/artifacts/13961069039"
             }
           ]
+        },
+        {
+          "text": "On exact c5b54c5e0 versus 70cfb6609, all seven primary A/A controls passed and all seven A/B comparisons actually ran: 700 unique children, 700 rows, 24 retained pairs plus warmup per case/phase, all 18 products and common executable verified, command/cleanup 0. Zero of 35 contrasts flagged in either phase at .01/35. Primary descriptive effects range −1.955% to +2.328%; reported A/B primary uncertainty reaches 6%, ancillary 11%. This is cohort-scoped evidence, not fine equivalence or clearance of independent holds.",
+          "evidence": [
+            {
+              "label": "Immutable terminal result and raw paired artifacts",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47240960748/artifacts/15793880398"
+            }
+          ]
         }
       ],
-      "nextStep": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm. RubyNoOp waits for compatible unchanged-permission fixture or identified original cleanup cause; no workload/timing or privilege expansion.",
+      "nextStep": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied.",
       "evidence": [
         {
           "label": "Current 36-commit analyzer series",
@@ -154896,6 +154905,10 @@
         {
           "label": "Successful no-workload true/restoration only",
           "url": "https://github.com/tamird/gvisor/actions/runs/47237358893/artifacts/15788384650"
+        },
+        {
+          "label": "Current-source seven-case syscall A/A + actual A/B, all raw contrasts and limits",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47240960748/artifacts/15793880398"
         }
       ],
       "reviewWatch": {
@@ -154918,7 +154931,7 @@
           }
         ]
       },
-      "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes.",
+      "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. The current-source seven-case syscall cohort is complete; all independent conditions remain.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
@@ -155154,14 +155167,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. RubyNoOp remains blocked by the original-permission FUSE fixture; the diagnostic narrows the source-level boundary without proving the rejecting mechanism. Separate zero-workload true probes and restoration passed, but do not explain or clear the original cleanup failure.",
-        "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm. RubyNoOp waits for compatible unchanged-permission fixture or identified original cleanup cause; no workload/timing or privilege expansion.",
-        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. RubyNoOp requires compatible unchanged-permission fixture evidence or a concrete original cleanup diagnosis.",
+        "disposition": "Current-source seven-case syscall A/A and A/B completed: 700 unique children, zero of 35 flagged contrasts in either phase at .01/35. Primary candidate medians range −1.955% to +2.328%, with reported A/B uncertainty up to 6%. This supports only the measured cohort. Both-architecture NoGo/source gates remain passed; RubyNoOp FUSE/failure cleanup and all independent holds remain open.",
+        "nextAction": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied.",
+        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. RubyNoOp requires compatible unchanged-permission fixture evidence or a concrete original cleanup diagnosis. The current-source seven-case syscall cohort is complete; all independent conditions remain.",
         "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-04T00:51:34.641943+00:00",
+        "curatedAt": "2026-12-04T01:39:05.892329+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -155176,18 +155189,78 @@
         },
         "syscallQualification": {
           "owner": "analysis_delivery",
-          "run": 45714898966,
-          "state": "Running; no timing result accepted yet",
-          "nativeAnalyzerHead": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
-          "recorderProjectionPrefix": "d227d5c46",
-          "scope": "Seven original syscall leaves, n24, co-located AA then conditional AB only if all primary contrast/product/placement/integrity controls pass. All 35 contrasts/CIs retained; no retries/expansion."
+          "state": "TERMINAL: all seven primary A/A controls passed; all seven conditional A/B cases actually completed",
+          "run": 47240960748,
+          "artifact": 15793880398,
+          "nativeAnalyzerHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+          "nativeBaseline": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "projection": "8c2b439debe54d82fcecb7f806b470324329519c",
+          "uniqueChildren": 700,
+          "rawRows": 700,
+          "contrastsPerPhase": 35,
+          "flaggedContrastsPerPhase": {
+            "aa": 0,
+            "ab": 0
+          },
+          "cutoff": ".01/35",
+          "candidatePrimaryMedianChange": "−1.955% to +2.328%",
+          "reportedPrimaryABUncertainty": "up to 6%",
+          "productIntegrity": {
+            "all18ProductsVerified": true,
+            "commonBinarySha256": "977587c49c364627ff7a0378effa10ca3f7b67a42556e18aa1ec56a5b0cd0e8d"
+          },
+          "commandExit": 0,
+          "cleanupExit": 0,
+          "scope": "Measured cohort only; all independent controls/holds retained, no fine equivalence claim.",
+          "recordedAt": "2026-12-04T01:39:05.892329+00:00"
         },
         "performanceCurrent": {
           "owner": "analysis_delivery",
           "syscall": {
-            "run": 45714898966,
-            "state": "AA and admitted AB complete",
-            "scope": "Seven original leaves/counts;700 fresh children;all35 contrasts/phase unflagged at original .01/35;primary CIs up to7% AA/8% AB,ancillary10%"
+            "source": "8c2b439debe54d82fcecb7f806b470324329519c",
+            "nativeBaseline": "70cfb66098574623bbc005a5aa56a185baa9c897",
+            "nativeCandidate": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+            "run": 47240960748,
+            "artifact": 15793880398,
+            "state": "AA admitted AB; both complete, original seven-case group",
+            "freshChildren": 700,
+            "rawRows": 700,
+            "all18ProductsVerified": true,
+            "commonBinarySha256": "977587c49c364627ff7a0378effa10ca3f7b67a42556e18aa1ec56a5b0cd0e8d",
+            "all35FlagsPerPhase": {
+              "aa": 0,
+              "ab": 0
+            },
+            "primary95CIRoundedMax": {
+              "aa": "7%",
+              "ab": "6%"
+            },
+            "ancillary95CIRoundedMax": {
+              "aa": "12%",
+              "ab": "11%"
+            },
+            "ABDescriptiveMedianChangeRange": "-1.955% to +2.328%",
+            "commandExit": 0,
+            "cleanupExit": 0,
+            "evidence": "syscall-group-matched-verdict.json",
+            "limits": "This supports the measured cohort only. Zero flagged contrasts is not equivalence or a fine nonregression bound. Reported primary uncertainty reaches 7% in A/A and 6% in A/B; ancillary uncertainty reaches 12%/11%. Preserve all independent groups, hardware, source-review and performance holds. Historical data are not pooled.",
+            "owner": "analysis_delivery",
+            "primaryAAControlsPassed": 7,
+            "actualABCaseCount": 7,
+            "caseCount": 7,
+            "uniqueChildren": 700,
+            "retainedPairsPerCasePerPhase": 24,
+            "warmup": "One A/B warmup pair per case and phase; original seven case counts retained.",
+            "contrastsPerPhase": 35,
+            "cutoff": ".01/35",
+            "reportedPrimaryABUncertainty": "Up to 6% in the reported 95% CIs; no ± or full-width interpretation asserted here.",
+            "scope": "Original seven-case syscall cohort on these exact current runtime products only. All primary A/A controls passed before conditional A/B actually ran on the same worker; no sample expansion or unchanged retry.",
+            "receipt": "/private/tmp/gvisor-layout-rebase-20261203/performance/current-performance-receipt.json:syscall",
+            "verdict": "syscall-group-matched-verdict.json",
+            "rawArtifacts": [
+              "syscall-group-matched.zip",
+              "syscall-group-matched-outputs.zip"
+            ]
           },
           "cpu": {
             "run": 45716778895,
@@ -156039,7 +156112,25 @@
             "verificationReceipt": "memory-matched-verified.json"
           },
           "scope": "Original CPU/Memory 1/16-thread workloads only. Each run retained 100 successful children/200 rows, common executable and 18 release hashes, 24 pairs per phase. No flagged contrasts does not establish equivalence; CPU primary CIs AA1–3%/AB1–4%, ancillary up to5%, 16-thread early/late +4.30% limits precision; Memory primary CIs up to3%, ancillary up to8%. Other workload groups remain historical."
-        }
+        },
+        "historicalSyscallQualification": [
+          {
+            "priorQualification": {
+              "owner": "analysis_delivery",
+              "run": 45714898966,
+              "state": "Running; no timing result accepted yet",
+              "nativeAnalyzerHead": "0edf29aac22811b7ef84d6da461c54edb5af8d78",
+              "recorderProjectionPrefix": "d227d5c46",
+              "scope": "Seven original syscall leaves, n24, co-located AA then conditional AB only if all primary contrast/product/placement/integrity controls pass. All 35 contrasts/CIs retained; no retries/expansion."
+            },
+            "priorPerformanceSummary": {
+              "run": 45714898966,
+              "state": "AA and admitted AB complete",
+              "scope": "Seven original leaves/counts;700 fresh children;all35 contrasts/phase unflagged at original .01/35;primary CIs up to7% AA/8% AB,ancillary10%"
+            },
+            "disposition": "Historical earlier-source evidence only. Superseded as the active current-source milestone by run 47240960748; do not pool old-source samples or infer an active old watcher."
+          }
+        ]
       },
       "comparisons": [
         {
@@ -171052,5 +171143,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T01:24:03.778819+00:00"
+  "updatedAt": "2026-12-04T01:39:05.892329+00:00"
 }
