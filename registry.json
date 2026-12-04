@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T21:33:06.709330+00:00",
+    "updatedAt": "2026-12-04T21:44:38.909552+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -128,6 +128,26 @@
       "scope": "LGTM means code approval and DCO approval for the reviewed change. Native review re-request is always allowed within authorized work.",
       "recordedAt": "2026-12-01T12:08:03.497370+00:00",
       "boundaries": "Preserve exact source/publication/merge and sensitive-work holds; no merge or unrelated outreach authority."
+    },
+    "nativeScheduleObservation": {
+      "workflowId": 378998679,
+      "state": "active",
+      "trustedSource": "master work-map.yml",
+      "cronMinutes": [
+        7,
+        17,
+        27,
+        37,
+        47,
+        57
+      ],
+      "latestSevenScheduleRuns": "All SUCCESS",
+      "latestVisibleSchedule": "2026-12-04T19:28:45Z",
+      "previousVisibleSchedule": "2026-12-04T10:47:02Z",
+      "earlierVisibleSchedule": "2026-12-03T21:27:39Z",
+      "guard": "No newer/active native run visible at 21:39 guard; single snapshot fallback 47430733426",
+      "interpretation": "Intermittent observed delivery; exact provider reason unknown; no new scheduler.",
+      "provenance": "Root verified native workflow history; no duplicate collection."
     }
   },
   "groups": [
@@ -102301,7 +102321,7 @@
       "title": "Run language tests without a Bash launcher",
       "group": "tests",
       "updatedAt": "2026-11-17T19:04:55.832924+00:00",
-      "summary": "Equivalent rebase onto 6d1726621 delivered with original DCO SUCCESS; MERGEABLE. Missing Do checks now running in 47428064345; First Pass 3974 pending. Konstantin/Trantoji requests retained; root owns normal follow-up.",
+      "summary": "Exact 9727030f04 has DCO and both Do 47428064345 checks SUCCESS; First Pass 3974 SUCCESS at 21:36:05Z. MERGEABLE; original Konstantin/Trantoji requests retained. Root owns normal exact-head CI/review follow-up; no retry or duplicate watcher.",
       "evidence": [
         {
           "label": "Five language launchers, missing Bash, and the exclusion CSV path",
@@ -102335,8 +102355,8 @@
         "owner": "root",
         "sourceHead": "9727030f042a2249bf1a218d2d5d21d95e44ccb8",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent rebase onto 6d1726621 delivered with original DCO SUCCESS; MERGEABLE. Missing Do checks now running in 47428064345; First Pass 3974 pending. Konstantin/Trantoji requests retained; root owns normal follow-up.",
-        "nextAction": "Root follows actual Do/First Pass completion and existing reviewer requests; no retry or duplicate watcher.",
+        "disposition": "Exact 9727030f04 has DCO and both Do 47428064345 checks SUCCESS; First Pass 3974 SUCCESS at 21:36:05Z. MERGEABLE; original Konstantin/Trantoji requests retained. Root owns normal exact-head CI/review follow-up; no retry or duplicate watcher.",
+        "nextAction": "Root follows existing maintainer reviewer requests. All restored DCO, Do and First Pass checks succeeded; no retry or mirrored watch.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17225",
           "https://github.com/tamird/gvisor/commit/0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
@@ -102433,16 +102453,17 @@
             "nextAction": "Follow #17225 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 4a4a9ec725747e9e9893691fb3a6f1b43608a8cc; observed 2026-11-17T19:29:29.454062+00:00): build 1552 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "curatedAt": "2026-12-04T21:44:38.909552+00:00",
         "latestRecovery": {
           "base": "6d172662110f89073a3d8c21308e85c537183896",
           "patch": "Byte-identical full-index patch",
           "DCO": "SUCCESS",
           "DoRun": "https://github.com/gvisor/gvisor/actions/runs/47428064345",
-          "DoState": "RUNNING",
+          "DoState": "SUCCESS",
           "FirstPass": {
             "build": 3974,
-            "state": "PENDING"
+            "state": "SUCCESS",
+            "completedAt": "2026-12-04T21:36:05Z"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17225#issuecomment-7424608649"
         }
@@ -124383,13 +124404,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Root confirmed terminal teardown around 19:23Z: Terraform destroyed both Spot VMs, NAT and router; native GCE instances/disks/routers are empty. No dispatch or workload was observed. Prior KVM/GPU readiness/CDI receipts retain startup-only scope. The old clickable action is retired; coordinate a fresh bounded window with Tamir before any manual click. Enabled executor-secret versions remain retained without values recorded; $10 Spot-only and workload/cleanup gates remain.",
+      "summary": "The prior Spot pair/NAT/router was torn down and no workload was observed. Coordinate a fresh roughly ten-minute window: Tamir provides date/time with timezone and clicks a fresh BuildBuddy UI action only after both workers are ready. Old link expired; existing $10 Spot-only, placement/workload and cleanup gates remain. This is availability, not spending or dispatch approval.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Root confirmed terminal teardown around 19:23Z: Terraform destroyed both Spot VMs, NAT and router; native GCE instances/disks/routers are empty. No dispatch or workload was observed. Prior KVM/GPU readiness/CDI receipts retain startup-only scope. The old clickable action is retired; coordinate a fresh bounded window with Tamir before any manual click. Enabled executor-secret versions remain retained without values recorded; $10 Spot-only and workload/cleanup gates remain.",
-        "nextAction": "Coordinate a fresh bounded pilot window with Tamir when ready; no manual workflow click until notified. Previous pair/NAT/router teardown completed and native VM/disk/router inventories are empty. Keep retained keys, initial $10 Spot-only ceiling, real workload/placement and cleanup gates.",
-        "recheckCondition": "A newly coordinated bounded window or root-provided actual workload/placement/cleanup evidence.",
+        "disposition": "The prior Spot pair/NAT/router was torn down and no workload was observed. Coordinate a fresh roughly ten-minute window: Tamir provides date/time with timezone and clicks a fresh BuildBuddy UI action only after both workers are ready. Old link expired; existing $10 Spot-only, placement/workload and cleanup gates remain. This is availability, not spending or dispatch approval.",
+        "nextAction": "Tamir supplies a fresh roughly ten-minute date/time window with timezone. Root then coordinates readiness, a fresh verified UI action and teardown under the existing $10 Spot-only ceiling. No manual click before notification; previous pair teardown is complete.",
+        "recheckCondition": "Tamir supplies availability, then root reports verified readiness/actual dispatch/cleanup.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -124419,7 +124440,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T20:02:05.812668+00:00",
+        "curatedAt": "2026-12-04T21:44:38.909552+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -126421,9 +126442,19 @@
           "scope": "Canonical observed cache/job data, not full-suite RBE speedup or proposed source change.",
           "provenance": "Root canonical Buildkite log audit; no duplicate reads or outreach.",
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
+        },
+        "pilotCoordination": {
+          "status": "Awaiting Tamir availability",
+          "requestedWindowMinutes": 10,
+          "requiredResponse": "Date/time with timezone",
+          "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
+          "oldLink": "Expired; not actionable",
+          "spendingOrDispatchApprovalRequested": false,
+          "providerChangesByTrackerOwner": false,
+          "recordedAt": "2026-12-04T21:44:38.909552+00:00"
         }
       },
-      "updatedAt": "2026-12-04T20:02:05.812668+00:00",
+      "updatedAt": "2026-12-04T21:44:38.909552+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -126800,7 +126831,16 @@
           "url": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd"
         }
       ],
-      "additionalReviews": []
+      "additionalReviews": [],
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "url": "https://github.com/gvisor/gvisor/issues/17832",
+        "requestedAt": "2026-12-04T21:44:38.909552+00:00",
+        "title": "Choose a fresh ten-minute device pilot window",
+        "summary": "Provide a date and time with timezone when you can manually click the BuildBuddy UI action after both Spot workers are ready.",
+        "body": "What date and time, with timezone, works for a fresh roughly ten-minute pilot window? Once both Spot workers are ready, root will provide a verified BuildBuddy UI action for you to click manually. The old link has expired. This asks only for availability; the existing $10 Spot-only ceiling and workload/cleanup gates remain. No secrets are needed."
+      }
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -178147,5 +178187,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T21:33:06.709330+00:00"
+  "updatedAt": "2026-12-04T21:44:38.909552+00:00"
 }
