@@ -33,5 +33,6 @@ go_test(
 
 exports_files([
     "products.json",
+    "syscall_group.py",
     "test.sh",
 ])
