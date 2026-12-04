@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:04:18.856931+00:00",
+    "updatedAt": "2026-12-04T16:10:14.511261+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -79526,8 +79526,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains.",
+      "updatedAt": "2026-12-04T16:10:14.511261+00:00",
+      "summary": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains. A separate UDP annotation-removal experiment passed udp_x_test but NoGo rejected all 15 removed suppressions. It remains evidence of the tested checker boundary, with no publication decision; root owns technical follow-up.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -79640,6 +79640,10 @@
         {
           "label": "Open report about a locationless range-over-func lock diagnostic",
           "url": "https://github.com/google/gvisor/pull/16868#discussion_r4531734437"
+        },
+        {
+          "label": "UDP callback-consumer experiment: unit pass, fifteen NoGo rejections",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47371328007"
         }
       ],
       "refinement": {
@@ -79738,7 +79742,7 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains.",
+        "disposition": "Approved single-commit amendment e2b94ed8e is public on #16868, independently read back as one commit and mergeable. Notice 7315402560 is posted, and nybidari’s existing review request remains. Final checker, actual LisaFS/Gofer consumers and source/negative-control proofs retain their exact scope. Follow native CI, review and integration; no source/publication decision remains. A separate UDP annotation-removal experiment passed udp_x_test but NoGo rejected all 15 removed suppressions. It remains evidence of the tested checker boundary, with no publication decision; root owns technical follow-up.",
         "nextAction": "Root follows current-head native CI, nybidari review and actual checker integration. #14361 annotation removal remains dependent on integration, not merely publication; unrelated Conn identity suppression stays separate.",
         "sourceHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
@@ -79755,7 +79759,7 @@
         "mergeable": "MERGEABLE",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
         "stage": "Approved amendment and notice delivered.",
-        "curatedAt": "2026-12-01T15:09:32.993023+00:00",
+        "curatedAt": "2026-12-04T16:10:14.511261+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -79809,6 +79813,23 @@
           "authority": "Root confirmed explicit user approval for exact amendment; existing DCO preserved",
           "push": "Normal SSH, expected old-head lease7c55→e2",
           "connectorNoticeWrite": "Integration403; existing authenticated gh posting succeeded/read back, no access change"
+        },
+        "consumerExperiments": {
+          "UDP": {
+            "source": "9397c19263615306af9cf38c08fe0b72b77b26cc",
+            "CI": "577d36b58b239888d86f7e9d89846906af6f7293",
+            "run": "https://github.com/tamird/gvisor/actions/runs/47371328007",
+            "recordedAt": "2026-12-04T16:10:14.511261+00:00",
+            "provenance": "Root exact-source terminal result and technical assessment; no duplicate CI read or run.",
+            "udp_x_test": "PASS",
+            "udp_nogo": "Rejected all 15 removed suppressions",
+            "removedSuppressions": 15,
+            "checkerBoundary": "In this experiment, callbackSlot exports package functions and onlyCalls rejects additional calls/defers. The UDP helpers are cross-package methods with receiver locking/defer and ordinary calls.",
+            "disposition": "Retain as a failed consumer-removal experiment; do not publish the removal or infer expanded callback support.",
+            "publicationDecision": false,
+            "technicalOwner": "root",
+            "recheckCondition": "A sound checker capability covering these exact helper/callback contracts or an equivalent landed implementation."
+          }
         }
       },
       "dcoAmendment": {
@@ -122979,11 +123000,11 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job.",
+      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm.",
+        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows.",
         "nextAction": "Use these results for the measured NoGo workload. Keep the issue edit withdrawn. Revisit the full syscall comparison when a qualified KVM worker is available.",
         "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
         "evidence": [
@@ -123015,7 +123036,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-03T20:36:54.756516+00:00",
+        "curatedAt": "2026-12-04T16:10:14.511261+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123475,9 +123496,41 @@
           "finding": "New maintainer feedback questions concurrent cache-save reservation failures on exact 977d30f63. Root verified one X64 archive (424,993,270 bytes) and one ARM64 archive (878,664,708 bytes) for revision 079123eee; the key omits job/workflow, so the first saver wins and later jobs’ unique outputs are not accumulated.",
           "nextAction": "Root owns the cache-feedback follow-up. Preserve earned save/restore proofs, PR/default-branch scope and first-writer limits. Assess the actual shared-cache design before any new source or response; no cache-write expansion, repeated reply or qualification in this audit.",
           "at": "2026-12-01T01:20:49.383201+00:00"
+        },
+        "providerDeviceAdmissionDocumentation": {
+          "recordedAt": "2026-12-04T16:10:14.511261+00:00",
+          "verifiedAt": "2026-12-04T16:10:14.511261+00:00",
+          "sources": [
+            {
+              "label": "Official self-hosted GPU/CDI executor configuration",
+              "url": "https://www.buildbuddy.io/docs/config-rbe/#gpu-support"
+            },
+            {
+              "label": "Official target-level named worker pools",
+              "url": "https://www.buildbuddy.io/docs/rbe-pools/#target-level"
+            },
+            {
+              "label": "Official Docker and OCI device configuration options",
+              "url": "https://www.buildbuddy.io/docs/config-all-options/"
+            }
+          ],
+          "documentedMechanisms": [
+            "Self-hosted OCI executors can expose GPU devices through configured CDI specifications.",
+            "Tests can select an executor pool with target exec_properties.",
+            "Executor configuration documents docker_devices, OCI devices and OCI cdi_devices."
+          ],
+          "inference": "These configuration mechanisms justify consideration of a narrow KVM device-admission pilot only; GPU/CDI documentation is not proof that KVM works on an available worker.",
+          "notEstablished": [
+            "KVM functionality",
+            "worker entitlement or availability",
+            "isolation guarantees"
+          ],
+          "noPilotOrProvisioningExecuted": true,
+          "noProvisioningOrPublicationDecision": true,
+          "scope": "Provider documentation added to existing RBE execution/routing work; no new card, source proposal or issue edit."
         }
       },
-      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
+      "updatedAt": "2026-12-04T16:10:14.511261+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -123738,6 +123791,18 @@
         {
           "label": "First Pass finish-order sample, build 3812 (end)",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3812"
+        },
+        {
+          "label": "Official self-hosted GPU/CDI executor configuration",
+          "url": "https://www.buildbuddy.io/docs/config-rbe/#gpu-support"
+        },
+        {
+          "label": "Official target-level named worker pools",
+          "url": "https://www.buildbuddy.io/docs/rbe-pools/#target-level"
+        },
+        {
+          "label": "Official Docker and OCI device configuration options",
+          "url": "https://www.buildbuddy.io/docs/config-all-options/"
         }
       ],
       "additionalReviews": []
@@ -174532,5 +174597,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:04:18.856931+00:00"
+  "updatedAt": "2026-12-04T16:10:14.511261+00:00"
 }
