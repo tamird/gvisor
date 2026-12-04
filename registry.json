@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T17:56:26.180756+00:00",
+    "updatedAt": "2026-12-04T18:02:01.683453+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -123264,13 +123264,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; Tamir completed login and root created the dedicated billed project gvisor-rbe-pilot-tamird. No workers exist yet; root owns image/network/Spot quota and price checks within $10.",
+      "summary": "Measured NoGo results and the five-build main-pipeline elapsed baseline retain their existing scope; no full Buildkite parity, causal critical path or RBE speedup is established. Pilot source 7c0af2e815 has fixture-verified device-result checks and rootless runsc, without hardware execution. Dedicated project billing and Compute/Secret Manager are enabled, with two empty automatic-replication executor secret containers and no VMs. The remaining user action is storing two independent executor-enabled BuildBuddy keys directly in Secret Manager. Shapes and quotas are listed in us-central1-a/b/c; actual Spot capacity is unverified. Published combined two-hour compute is about $1.04; network/disk/image extras are still being bounded under the approved $10 Spot-only ceiling.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; Tamir completed login and root created the dedicated billed project gvisor-rbe-pilot-tamird. No workers exist yet; root owns image/network/Spot quota and price checks within $10.",
-        "nextAction": "Root checks image/network compatibility, Spot quotas and prices within the approved initial $10 ceiling. No workers exist yet. Preserve device admission, isolated executor-key handling through Secret Manager, placement and teardown gates before the held full matrix.",
-        "recheckCondition": "Root produces image/network/Spot quota and pricing checks or actual device-admission evidence; no outstanding login/project user question.",
+        "disposition": "Measured NoGo results and the five-build main-pipeline elapsed baseline retain their existing scope; no full Buildkite parity, causal critical path or RBE speedup is established. Pilot source 7c0af2e815 has fixture-verified device-result checks and rootless runsc, without hardware execution. Dedicated project billing and Compute/Secret Manager are enabled, with two empty automatic-replication executor secret containers and no VMs. The remaining user action is storing two independent executor-enabled BuildBuddy keys directly in Secret Manager. Shapes and quotas are listed in us-central1-a/b/c; actual Spot capacity is unverified. Published combined two-hour compute is about $1.04; network/disk/image extras are still being bounded under the approved $10 Spot-only ceiling.",
+        "nextAction": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
+        "recheckCondition": "User stores the matching enabled secret versions or root supplies bootstrap/device-admission evidence. No duplicate key question or provisioning by tracker owner.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123300,7 +123300,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T17:56:26.180756+00:00",
+        "curatedAt": "2026-12-04T18:02:01.683453+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123851,14 +123851,31 @@
             "activeSelectedAccount": "Authorized local session verified by root; identity value not recorded",
             "SpotOnly": true,
             "budgetProvenance": "Tamir explicitly confirmed initial $10 ceiling, Spot only, through the pilot side thread; relayed by root.",
-            "executorKeyHandling": "Isolated executor keys through Secret Manager setup; no key values in chat or tracker.",
+            "executorKeyHandling": "Create independent BuildBuddy executor-enabled keys and save each directly as an enabled version in its matching Secret Manager container. No values in chat/tracker; root uses numbered versions.",
             "projectCreationAuthorized": true,
-            "remainingPrerequisite": null,
+            "remainingPrerequisite": "Two independent Executor key (for self-hosted executors) keys stored as enabled versions in matching Secret Manager containers.",
             "billingEnabled": true,
             "eligibleBillingAccounts": "Root verified one eligible account; account identifier not recorded",
-            "projectSetupProvenance": "Root verified completed login, dedicated project creation and billing link."
+            "projectSetupProvenance": "Root verified completed login, dedicated project creation and billing link.",
+            "enabledAPIs": [
+              "Compute Engine",
+              "Secret Manager"
+            ],
+            "VMCount": 0,
+            "secretContainers": [
+              {
+                "name": "gvisor-rbe-executor-kvm",
+                "replication": "automatic",
+                "versions": "empty at root observation"
+              },
+              {
+                "name": "gvisor-rbe-executor-gpu",
+                "replication": "automatic",
+                "versions": "empty at root observation"
+              }
+            ]
           },
-          "nextRequirements": "Root checks image/network compatibility, Spot quotas and prices within the approved initial $10 ceiling. No workers exist yet. Preserve device admission, isolated executor-key handling through Secret Manager, placement and teardown gates before the held full matrix.",
+          "nextRequirements": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -123887,7 +123904,31 @@
             "GitHubAppInstallEnumeration": "Current GitHub credential cannot enumerate installs",
             "nextVisibilityStep": "UI-only smoke remains a verification task, not a user decision.",
             "appSettingsChangedByTrackerOwner": false
-          }
+          },
+          "spotAdmission": {
+            "zones": [
+              "us-central1-a",
+              "us-central1-b",
+              "us-central1-c"
+            ],
+            "bothPlannedShapesListed": true,
+            "quota": {
+              "preemptibleL4": 1,
+              "standardCPUs": 200,
+              "CPUQuotaScope": "Google documents standard CPU quota applies when no dedicated preemptible CPU quota exists."
+            },
+            "actualSpotCapacityVerified": false,
+            "publishedComputePricesUSDPerHour": {
+              "N2": 0.116512,
+              "G2": 0.402748
+            },
+            "twoHourCombinedComputeEstimateUSD": 1.03852,
+            "extras": "Network, disk and image costs still being bounded.",
+            "scope": "Listed shapes, quotas and published prices do not prove Spot capacity or successful provisioning.",
+            "provenance": "Root verified pilot infrastructure/quota/price milestone; no duplicate cloud reads by tracker owner.",
+            "recordedAt": "2026-12-04T18:02:01.683453+00:00"
+          },
+          "bootstrapRegistrationVerified": false
         },
         "historicalDevicePilotMilestones": [
           {
@@ -124009,7 +124050,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T17:56:26.180756+00:00",
+      "updatedAt": "2026-12-04T18:02:01.683453+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -124354,7 +124395,20 @@
           "url": "https://buildkite.com/gvisor/pipeline/builds/56474"
         }
       ],
-      "additionalReviews": []
+      "additionalReviews": [],
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Store the two BuildBuddy executor keys",
+        "summary": "Create independent executor-enabled keys and save them directly into the matching Secret Manager containers.",
+        "body": "In the linked personal BuildBuddy organization settings, create two independent keys with “Executor key (for self-hosted executors)” enabled. Save each as an enabled version directly in its matching [GCP Secret Manager container](https://console.cloud.google.com/security/secret-manager?project=gvisor-rbe-pilot-tamird):\n\n- gvisor-rbe-executor-kvm\n- gvisor-rbe-executor-gpu\n\nDo not put key values in chat or this tracker. Root will use numbered secret versions. Both containers currently have automatic replication and no versions. Project billing, Compute Engine and Secret Manager are enabled; no VMs exist. Bootstrap registration and actual workflow visibility remain to be verified. The initial $10, Spot-only ceiling is already approved.",
+        "requestedAt": "2026-12-04T18:02:01.683453+00:00",
+        "url": "https://console.cloud.google.com/security/secret-manager?project=gvisor-rbe-pilot-tamird",
+        "remainingInformation": [
+          "Independent executor-enabled keys saved as enabled numbered Secret Manager versions"
+        ],
+        "keyValuesRequested": false
+      }
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -175347,5 +175401,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T17:56:26.180756+00:00"
+  "updatedAt": "2026-12-04T18:02:01.683453+00:00"
 }
