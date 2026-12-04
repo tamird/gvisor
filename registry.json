@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:29:48.113810+00:00",
+    "updatedAt": "2026-12-04T22:34:16.581170+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114854,14 +114854,14 @@
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-04T22:21:10.953939+00:00",
-      "summary": "Patch-equivalent 52864525c3 on current 8187341 delivered with exact expected merge tree, added/deleted lines and rename paths. DCO SUCCESS, APPROVED and MERGEABLE; aaltinaydev request retained. Both restored Do 47437110246 queued/running and First Pass 3979 pending. Compiler/Go-export prerequisites remain: #16522 changes requested and #17067 conflict held on internal adapter; no compiler-delivery claim.",
+      "updatedAt": "2026-12-04T22:34:16.581170+00:00",
+      "summary": "Exact 52864525c3 is MERGEABLE with both Do checks, DCO and First Pass 3979 SUCCESS; main remains pending. Existing aaltinaydev request and independent #16522/17067 compiler/adapter prerequisites remain. No compiler-delivery claim.",
       "followup": {
         "owner": "root",
         "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Patch-equivalent 52864525c3 on current 8187341 delivered with exact expected merge tree, added/deleted lines and rename paths. DCO SUCCESS, APPROVED and MERGEABLE; aaltinaydev request retained. Both restored Do 47437110246 queued/running and First Pass 3979 pending. Compiler/Go-export prerequisites remain: #16522 changes requested and #17067 conflict held on internal adapter; no compiler-delivery claim.",
-        "nextAction": "Root follows exact 52864525c3 Do/First Pass completion and existing aaltinaydev request. Preserve #16522 changes-requested/private adapter and #17067 held-conflict prerequisites. Analyzer #17884 still needs a second maintainer; x/tools hold remains. No compiler delivery, retry or duplicate outreach.",
+        "disposition": "Exact 52864525c3 is MERGEABLE with both Do checks, DCO and First Pass 3979 SUCCESS; main remains pending. Existing aaltinaydev request and independent #16522/17067 compiler/adapter prerequisites remain. No compiler-delivery claim.",
+        "nextAction": "Root follows remaining main check and existing aaltinaydev review; retain #16522 changes-requested/17067 adapter conflict and #17884 second-maintainer/x-tools hold. No retry or duplicate watch.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -114964,7 +114964,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T22:21:10.953939+00:00",
+        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
         "mainBootstrap": {
           "build": 55988,
           "sourceHead": "53f2efd95be8bed7e53be3e681a37f7a519a7c16",
@@ -115048,14 +115048,17 @@
           "mergeable": "MERGEABLE",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47437110246",
-            "state": "Queued/running, both architectures"
+            "state": "SUCCESS, both architectures"
           },
           "FirstPass": {
             "build": 3979,
-            "state": "PENDING"
+            "state": "SUCCESS"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
-          "owner": "root"
+          "owner": "root",
+          "main": {
+            "state": "PENDING at root handoff"
+          }
         },
         "independentPrerequisites": {
           "16522": "CHANGES_REQUESTED; adapter prerequisite remains",
@@ -132823,14 +132826,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
       "status": "open",
-      "summary": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
-      "updatedAt": "2026-12-04T20:48:40.935188+00:00",
+      "summary": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
+      "updatedAt": "2026-12-04T22:34:16.581170+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
-        "nextAction": "Existing owner consumes canonical lint 47436498317, then root integrates final source/review evidence before any contributor opening decision. No new CI, duplicate watcher or source publication.",
-        "recheckCondition": "Sole owner reports canonical lint terminal, followed by root source disposition.",
-        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
+        "disposition": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
+        "nextAction": "Tamir reviews exact e6ee997065 amendment and standalone range-diff. Root delivers only after approval; public db29 stays unchanged, existing reviewer requests retained.",
+        "recheckCondition": "Exact amendment decision or substantive source feedback.",
+        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
         "sourceHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -132869,7 +132872,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Corrected native candidate; full NoGo passed, canonical lint still pending; no contributor decision",
+            "location": "Qualified corrected candidate; exact amendment approval pending, public source unchanged",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -132885,7 +132888,13 @@
             "soleWatcher": "approved_delivery_batch",
             "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
           },
-          "combinedPublicationDecision": null,
+          "combinedPublicationDecision": {
+            "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "kind": "Existing PR amendment",
+            "state": "Pending contributor approval",
+            "publicHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
+            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
+          },
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
           "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication.",
@@ -132918,10 +132927,37 @@
           },
           "canonicalLint": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47436498317",
-            "state": "Live at root handoff",
-            "scope": "Still blocks source opening decision"
+            "state": "SUCCESS",
+            "source": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "architecture": "AMD64",
+            "targets": [
+              "lint",
+              "lint-cc"
+            ],
+            "clangTidySources": 377
           }
-        }
+        },
+        "currentNativeCheckpoint": {
+          "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
+          "state": "OPEN",
+          "mergeable": false,
+          "requestedReviewers": [
+            "manninglucas",
+            "trantoji"
+          ],
+          "observedAt": "2026-12-04T22:34:16.581170+00:00",
+          "source": "Fresh GitHub connector get_pr_info; no source operation",
+          "laggedBaseMetadata": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7"
+        },
+        "candidateCurrentBaseCheck": {
+          "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+          "upstream": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "method": "git merge-tree --write-tree",
+          "result": "Clean",
+          "mergedTreePrefix": "29ccff9bc",
+          "scope": "Root authoritative upstream ls-remote and clean merge analysis; candidate remains qualified on 6d172, not a fresh test of combined current-master tree"
+        },
+        "mergeable": "Public old head conflicting; exact candidate clean in current-master merge analysis"
       },
       "settledReviews": [
         {
@@ -132954,7 +132990,29 @@
           "label": "First Pass 3076 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3076"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+        "baseHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
+        "url": "https://github.com/tamird/gvisor/commit/e6ee997065b625d15fb375652e2a7c157ce2e048",
+        "title": "Amend #18042 with the qualified unused-directive checker",
+        "summary": "Approve exact e6ee997065 to replace published db29ac4be on #18042?",
+        "body": "Amend #18042 with exact e6ee997065, replacing published db29ac4be? The revision preserves used line directives across analysis visits, keeps generated unused-directive filtering narrow, removes verified unused directives and retains the architecture-specific PostFork force.\n\nThe corrected checker regression and reviews passed. All 897 NoGo targets executed remotely and passed, with zero omissions/failures. Canonical AMD64 lint and lint-cc passed, including 377 clang-tidy sources.\n\nThe public old head is still open and conflicting; root verified this candidate merges cleanly against current master 8187341 (merge analysis only, not fresh tests of that combined tree). Existing Manning/Trantoji requests remain. No amendment or outreach occurs before approval.",
+        "requestedAt": "2026-12-04T22:34:16.581170+00:00",
+        "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
+      },
+      "refinement": {
+        "before": {
+          "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
+          "base": "c3efd8c9381c89b78c1d86b6c64a49d53ee938f8"
+        },
+        "after": {
+          "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+          "base": "6d172662110f89073a3d8c21308e85c537183896"
+        }
+      }
     },
     {
       "id": "pr:18044",
@@ -177450,8 +177508,8 @@
       "head": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-04T20:48:40.935188+00:00",
-      "summary": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
+      "updatedAt": "2026-12-04T22:34:16.581170+00:00",
+      "summary": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
       "nextStep": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
       "findings": [
         {
@@ -177485,10 +177543,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
-        "nextAction": "Existing owner consumes canonical lint 47436498317, then root integrates final source/review evidence before any contributor opening decision. No new CI, duplicate watcher or source publication.",
-        "recheckCondition": "Sole owner reports canonical lint terminal, followed by root source disposition.",
-        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
+        "disposition": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
+        "nextAction": "Tamir reviews exact e6ee997065 amendment and standalone range-diff. Root delivers only after approval; public db29 stays unchanged, existing reviewer requests retained.",
+        "recheckCondition": "Exact amendment decision or substantive source feedback.",
+        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -177513,7 +177571,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Corrected native candidate; full NoGo passed, canonical lint still pending; no contributor decision",
+            "location": "Qualified corrected candidate; exact amendment approval pending, public source unchanged",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -177529,7 +177587,13 @@
             "soleWatcher": "approved_delivery_batch",
             "sourceScope": "Exact original checkout; combine with completed audit before final revised-source qualification"
           },
-          "combinedPublicationDecision": null,
+          "combinedPublicationDecision": {
+            "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "kind": "Existing PR amendment",
+            "state": "Pending contributor approval",
+            "publicHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
+            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
+          },
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
           "provenance": "Root/sole audit owner terminal and provisional-source handoffs; no new read/run/source publication.",
@@ -177562,8 +177626,14 @@
           },
           "canonicalLint": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47436498317",
-            "state": "Live at root handoff",
-            "scope": "Still blocks source opening decision"
+            "state": "SUCCESS",
+            "source": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "architecture": "AMD64",
+            "targets": [
+              "lint",
+              "lint-cc"
+            ],
+            "clangTidySources": 377
           }
         },
         "historicalAudits": [
@@ -178451,5 +178521,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:29:48.113810+00:00"
+  "updatedAt": "2026-12-04T22:34:16.581170+00:00"
 }
