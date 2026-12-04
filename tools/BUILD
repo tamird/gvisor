@@ -1,5 +1,6 @@
 load("@bazel_skylib//rules:common_settings.bzl", "bool_setting")
 load("@rules_python//python:py_test.bzl", "py_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:defs.bzl", "bzl_library", "go_cov", "gotsan_flag_values", "gotsan_values", "select_goarch")
 
 package(
@@ -119,4 +120,19 @@ py_test(
         "lint.sh",
         "//:.clang-format",
     ],
+)
+
+sh_test(
+    name = "license_headers_test",
+    size = "small",
+    srcs = ["check_license_headers.sh"],
+    args = [
+        "--manifest",
+        "$(rootpath @license_header_sources//:manifest)",
+    ],
+    data = [
+        "@license_header_sources//:files",
+        "@license_header_sources//:manifest",
+    ],
+    tags = ["manual"],
 )
