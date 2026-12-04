@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T20:10:57.660488+00:00",
+    "updatedAt": "2026-12-04T20:31:13.608349+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12715,19 +12715,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+      "head": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+      "url": "https://github.com/tamird/gvisor/commit/926b5503a69ebdea9addb82323f9d47ca476e2e7",
       "group": "rbe",
-      "status": "Exact HTTPS-only source review pending",
-      "updatedAt": "2026-12-04T20:10:57.660488+00:00",
-      "summary": "Exact 26d2728885 is ready for a standalone opening decision: all project Apache header URLs use HTTPS, and the Go checker no longer folds HTTP/HTTPS. Independent review verified 3,320 files/3,321 line pairs as exact URL changes plus one checker simplification; LICENSE and .patch context remain unchanged. Native Make passed; actual remote header and existing Go-generics tests passed, while both governance checks passed from cache. Prior 55bb decision is superseded; no upstream PR is authorized by the source request alone.",
+      "status": "Exact two-commit single-PR source review pending",
+      "updatedAt": "2026-12-04T20:31:13.608349+00:00",
+      "summary": "Requested two-commit proposal is ready: e3bd3c1b4d contains mechanical Apache URL normalization; 926b5503a6 adds the checker/integration. Independent split review confirms 3,321 exact URL-only line pairs in the first commit and preserves the interim shell checker behavior. Final tree is byte-identical to qualified 26d2728885, so existing code/CI evidence transfers without rerun. Only one two-commit PR opening decision is pending; no upstream publication is authorized by the split request alone.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact 26d2728885 and decides whether to open one standalone PR. Root owns delivery after approval. No range-diff, duplicate qualification or automatic upstream opening.",
-        "recheckCondition": "Tamir answers this exact-source opening decision or substantive source feedback requires revision.",
+        "nextAction": "Tamir reviews exact e3bd3c1b4d then 926b5503a6 and decides whether to open one PR containing both. Root owns publication after approval. Preserve final-tree qualification; no duplicate run or range-diff.",
+        "recheckCondition": "Tamir answers the exact two-commit opening decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+        "sourceHead": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -12995,9 +12995,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T20:10:57.660488+00:00",
-        "disposition": "Exact 26d2728885 is ready for a standalone opening decision: all project Apache header URLs use HTTPS, and the Go checker no longer folds HTTP/HTTPS. Independent review verified 3,320 files/3,321 line pairs as exact URL changes plus one checker simplification; LICENSE and .patch context remain unchanged. Native Make passed; actual remote header and existing Go-generics tests passed, while both governance checks passed from cache. Prior 55bb decision is superseded; no upstream PR is authorized by the source request alone.",
-        "stage": "HTTPS-only source qualified/reviewed; one exact standalone opening decision pending.",
+        "curatedAt": "2026-12-04T20:31:13.608349+00:00",
+        "disposition": "Requested two-commit proposal is ready: e3bd3c1b4d contains mechanical Apache URL normalization; 926b5503a6 adds the checker/integration. Independent split review confirms 3,321 exact URL-only line pairs in the first commit and preserves the interim shell checker behavior. Final tree is byte-identical to qualified 26d2728885, so existing code/CI evidence transfers without rerun. Only one two-commit PR opening decision is pending; no upstream publication is authorized by the split request alone.",
+        "stage": "Requested two-commit split verified; one single-PR opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -13020,7 +13020,8 @@
           "selection": "Native Git pathspec filtering of all tracked policy files",
           "workflow": "make governance-check owns both Bazel checks; CI calls make DOCKER_BUILD=false governance-check. Required fileheader status retained; redundant job permissions removed, top-level contents:read inherited.",
           "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch.",
-          "ApacheURLs": "All project Apache header URLs normalized to HTTPS; checker no longer folds HTTP/HTTPS. Verbatim LICENSE and patch removal context remain unchanged."
+          "ApacheURLs": "All project Apache header URLs normalized to HTTPS; checker no longer folds HTTP/HTTPS. Verbatim LICENSE and patch removal context remain unchanged.",
+          "commitStructure": "Two commits in one proposed PR: mechanical HTTPS normalization, then checker/integration."
         },
         "qualification": {
           "nativeMakeEntry": {
@@ -13056,6 +13057,12 @@
             "preserved": "No LICENSE or .patch files changed; no literal HTTP Apache URL remains outside those exceptions",
             "generators": "Generator/input/golden headers migrate together; no generator logic change or line-structure change.",
             "provenance": "Independent full-delta machine verification and scoped generator source read; no duplicate Bazel run."
+          },
+          "reuseForSplit": {
+            "head": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
+            "qualifiedFinalTreeSource": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+            "identicalFinalTree": true,
+            "rerun": false
           }
         },
         "requestedRevision": {
@@ -13090,7 +13097,36 @@
               "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6"
             }
           }
-        ]
+        ],
+        "commitSeries": {
+          "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "head": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
+          "count": 2,
+          "commits": [
+            {
+              "head": "e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264",
+              "title": "Use HTTPS in Apache license headers",
+              "url": "https://github.com/tamird/gvisor/commit/e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264",
+              "scope": "Mechanical project Apache header URL normalization only"
+            },
+            {
+              "head": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
+              "title": "Check all source license headers with Bazel",
+              "url": "https://github.com/tamird/gvisor/commit/926b5503a69ebdea9addb82323f9d47ca476e2e7",
+              "scope": "Go/Bazel checker, maintained Make/CI integration and required existing-header corrections"
+            }
+          ]
+        },
+        "splitReview": {
+          "result": "CLEAR, severity none",
+          "mechanicalLinePairs": 3321,
+          "allMechanicalPairsExactURLReplacements": true,
+          "interimShell": "Old HTTP BODY and HTTPS-to-HTTP normalization retained; only two displayed notice URLs changed. Root bash -n passed.",
+          "finalTreeIdenticalTo": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+          "qualificationReuse": "Code/CI evidence transfers by exact final-tree identity; no rerun.",
+          "provenance": "Independent split-boundary/parent/tree review; full unchanged implementation not re-reviewed.",
+          "recordedAt": "2026-12-04T20:31:13.608349+00:00"
+        }
       },
       "evidence": [
         {
@@ -13140,6 +13176,14 @@
         {
           "label": "Actual header/generics and cached governance qualification",
           "url": "https://github.com/tamird/gvisor/actions/runs/47415176736"
+        },
+        {
+          "label": "Mechanical first commit",
+          "url": "https://github.com/tamird/gvisor/commit/e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264"
+        },
+        {
+          "label": "Checker second commit; exact proposed PR head",
+          "url": "https://github.com/tamird/gvisor/commit/926b5503a69ebdea9addb82323f9d47ca476e2e7"
         }
       ],
       "settledReviews": [
@@ -13217,19 +13261,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T20:10:57.660488+00:00",
           "note": "Tamir requested normalization of all project Apache header URLs to HTTPS and removal of HTTP/HTTPS folding. Superseded by exact 26d2728885; no publication authority inferred from the source request."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one standalone PR for the reviewed HTTPS-only all-source license check?",
+          "body": "Open one standalone PR for 26d2728885, “Check all source license headers with Bazel”? The Go check uses Git-selected tracked inputs and the maintained Make governance entry. Project Apache header URLs are normalized to HTTPS, so the checker no longer maps between HTTP and HTTPS. LICENSE and patch removal context remain unchanged.\n\nNative Make passed. The header and existing Go-generics tests actually passed remotely; both governance checks passed from cache. Independent source review is clear.",
+          "requestedAt": "2026-12-04T20:10:57.660488+00:00",
+          "reviewCommand": "git show 26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T20:31:13.608349+00:00",
+          "note": "Tamir requested separating mechanical URL normalization from the checker into two commits in one PR. Superseded by e3bd3c1b4d followed by 926b5503a6; source split alone does not authorize upstream opening."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+        "head": "926b5503a69ebdea9addb82323f9d47ca476e2e7",
         "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/26d27288852b9bd23b4c5b53ea3766936f6a5b99",
+        "url": "https://github.com/tamird/gvisor/commit/926b5503a69ebdea9addb82323f9d47ca476e2e7",
         "title": "Check all source license headers with Bazel",
-        "summary": "Open one standalone PR for the reviewed HTTPS-only all-source license check?",
-        "body": "Open one standalone PR for 26d2728885, “Check all source license headers with Bazel”? The Go check uses Git-selected tracked inputs and the maintained Make governance entry. Project Apache header URLs are normalized to HTTPS, so the checker no longer maps between HTTP and HTTPS. LICENSE and patch removal context remain unchanged.\n\nNative Make passed. The header and existing Go-generics tests actually passed remotely; both governance checks passed from cache. Independent source review is clear.",
-        "requestedAt": "2026-12-04T20:10:57.660488+00:00",
-        "reviewCommand": "git show 26d27288852b9bd23b4c5b53ea3766936f6a5b99"
+        "summary": "Open one PR containing the requested two commits?",
+        "body": "Open one PR containing e3bd3c1b4d (mechanical Apache header HTTPS normalization), then 926b5503a6 (Go/Bazel checker and Make/CI integration)?\n\nThe split boundaries are independently clear. The interim shell checker retains its HTTP body and normalization; only its displayed notice URLs change before it is removed in the second commit. Final tree is identical to qualified 26d2728885, so existing native/RBE and generator evidence transfers without rerunning.",
+        "requestedAt": "2026-12-04T20:31:13.608349+00:00",
+        "reviewCommand": "git show e3bd3c1b4d86d85b6d751d8b1649cd6aa7c67264 926b5503a69ebdea9addb82323f9d47ca476e2e7"
       }
     },
     {
@@ -177416,5 +177475,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T20:10:57.660488+00:00"
+  "updatedAt": "2026-12-04T20:31:13.608349+00:00"
 }
