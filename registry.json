@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:34:17.979529+00:00",
+    "updatedAt": "2026-12-04T23:42:52.764951+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12769,13 +12769,13 @@
       "title": "Check all source license headers with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
-      "status": "Approved signed branch pushed; exact upstream PR creation execution blocked",
-      "updatedAt": "2026-12-04T23:34:17.979529+00:00",
-      "summary": "The approved six-commit license series is pushed at exact e19f1e46df; every tree matches its approved source and all commits are signed off. The push override is settled. Automatic review separately rejected upstream PR creation with the supplied title/body; branch verified and no PR found. Only that exact execution override remains, with no new source/DCO/opening-approval question.",
+      "status": "Delivered as #18220",
+      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
+      "summary": "Approved six-commit license series is delivered as #18220 at exact signed e19f1e46df. Root verified OPEN/MERGEABLE, ready-for-review on master, with all six approved trees identical. Source, DCO and both execution overrides are complete; no decision remains. Follow canonical PR #18220 through normal CI and maintainer review.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir resolves only the rejected gh pr create operation with its exact supplied title/body. Root owns approved publication; no retry, alternate creation route, new source/DCO approval or duplicate qualification.",
-        "recheckCondition": "Exact creation-execution override or actual published PR receipt.",
+        "nextAction": "Follow canonical #18220 for normal native CI and reviewers. All source/DCO/publication decisions are complete; no repeat approval, push or PR creation.",
+        "recheckCondition": "Canonical #18220 native CI/review/source/landing event.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
         "historicalExtractionScopes": [
@@ -13429,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T23:34:17.979529+00:00",
-        "disposition": "The approved six-commit license series is pushed at exact e19f1e46df; every tree matches its approved source and all commits are signed off. The push override is settled. Automatic review separately rejected upstream PR creation with the supplied title/body; branch verified and no PR found. Only that exact execution override remains, with no new source/DCO/opening-approval question.",
-        "stage": "Approved signed branch pushed; exact upstream PR creation execution blocked",
+        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
+        "disposition": "Approved six-commit license series is delivered as #18220 at exact signed e19f1e46df. Root verified OPEN/MERGEABLE, ready-for-review on master, with all six approved trees identical. Source, DCO and both execution overrides are complete; no decision remains. Follow canonical PR #18220 through normal CI and maintainer review.",
+        "stage": "Delivered; canonical upstream PR lifecycle",
         "historicalDependencies": [
           {
             "edge": {
@@ -13682,7 +13682,7 @@
           "resolution": "Manually approved and pushed, verified remote exact e19",
           "resolvedAt": "2026-12-04T23:34:17.979529+00:00"
         },
-        "prCreationExecutionBlocker": {
+        "resolvedPRCreationExecutionBlocker": {
           "operation": "gh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers",
           "title": "Check all source license headers with Bazel",
           "body": "Run the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038",
@@ -13692,8 +13692,13 @@
           "branchVerified": true,
           "matchingPRs": [],
           "sourceDCOAndOpeningAlreadyApproved": true,
-          "retry": "STOPPED; no alternate route or repeated creation attempt"
-        }
+          "retry": "STOPPED; no alternate route or repeated creation attempt",
+          "resolvedAt": "2026-12-04T23:42:52.764951+00:00",
+          "resolution": "Approved exact operation executed; #18220 native readback verified",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18220"
+        },
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18220",
+        "canonicalPR": "pr:18220"
       },
       "evidence": [
         {
@@ -13960,22 +13965,28 @@
           "at": "2026-12-04T23:34:17.979529+00:00",
           "postedURL": "https://github.com/tamird/gvisor/tree/proposal/bazel-license-headers",
           "note": "Exact branch push manually approved and executed; remote branch verified at e19f1e46df. This push execution decision is complete; upstream PR creation was separately rejected."
+        },
+        {
+          "kind": "information",
+          "status": "delivered",
+          "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "requestedAt": "2026-12-04T23:34:17.979529+00:00",
+          "title": "Allow the rejected license PR creation",
+          "summary": "Exact execution override for gh pr create and the supplied title/body; source, DCO and opening one PR were already approved.",
+          "body": "Allow only the rejected upstream PR-creation operation below? The approved six-commit signed branch is verified at e19f1e46df and no matching PR exists.\n\ngh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers\n\nTitle: Check all source license headers with Bazel\n\nExact PR body:\n\nRun the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038\n\nAutomatic review rejected creation separately from the approved push, claiming no clear approval for PR creation or its title/body. This is execution-only; code, DCO and opening one PR are already approved. No retry or workaround has been attempted.",
+          "executionOperation": "gh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers",
+          "proposedTitle": "Check all source license headers with Bazel",
+          "proposedBody": "Run the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038",
+          "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "executionRejection": "Opening the upstream PR is a separate public publication from the explicitly approved branch push, and the transcript does not contain clear user approval for creating this PR or its title/body.",
+          "outcome": "posted",
+          "approvalOutcome": "approved-execution",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
+          "publishedHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "at": "2026-12-04T23:42:52.764951+00:00",
+          "note": "Exact upstream PR creation manually approved and executed. Native #18220 OPEN/MERGEABLE, ready-for-review on master, exact signed six-commit tree-identical source verified by root."
         }
-      ],
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
-        "requestedAt": "2026-12-04T23:34:17.979529+00:00",
-        "title": "Allow the rejected license PR creation",
-        "summary": "Exact execution override for gh pr create and the supplied title/body; source, DCO and opening one PR were already approved.",
-        "body": "Allow only the rejected upstream PR-creation operation below? The approved six-commit signed branch is verified at e19f1e46df and no matching PR exists.\n\ngh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers\n\nTitle: Check all source license headers with Bazel\n\nExact PR body:\n\nRun the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038\n\nAutomatic review rejected creation separately from the approved push, claiming no clear approval for PR creation or its title/body. This is execution-only; code, DCO and opening one PR are already approved. No retry or workaround has been attempted.",
-        "executionOperation": "gh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers",
-        "proposedTitle": "Check all source license headers with Bazel",
-        "proposedBody": "Run the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038",
-        "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
-        "executionRejection": "Opening the upstream PR is a separate public publication from the explicitly approved branch push, and the transcript does not contain clear user approval for creating this PR or its title/body."
-      }
+      ]
     },
     {
       "id": "branch:benchmark-remove-unused-ip",
@@ -125044,13 +125055,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Pilot timing is delegated; the availability question is retired. Authenticated workflow dispatch is blocked: Chrome Apple Events and System Events both return macOS -1743, with no browser connector available. No worker provisioned this turn. Enable supported interactive UI control or an authorized equivalent dispatch route before spending; existing $10 Spot-only, real workload and cleanup gates remain.",
+      "summary": "Native BuildBuddy ExecuteWorkflow dispatched exact 3e9a Device pilot after the no-run missing-action preflight. Two private Spot workers are RUNNING in us-central1-a, GPU/KVM ready at 23:37:40/23:37:55Z. Invocation fe3356a7 is PARTIAL under root’s sole watch/handle 44976 and bounded teardown. No user timing/browser/spending/capability decision remains. Full matrix held until actual fresh placement, skips/pass and cleanup are verified.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Pilot timing is delegated; the availability question is retired. Authenticated workflow dispatch is blocked: Chrome Apple Events and System Events both return macOS -1743, with no browser connector available. No worker provisioned this turn. Enable supported interactive UI control or an authorized equivalent dispatch route before spending; existing $10 Spot-only, real workload and cleanup gates remain.",
-        "nextAction": "Resolve supported authenticated UI control or an authorized equivalent dispatch route; root verifies it before worker spending. Do not ask about timing, provision now, revive the expired link or expand credentials.",
-        "recheckCondition": "Authenticated browser-control/authorized dispatch capability becomes available.",
+        "disposition": "Native BuildBuddy ExecuteWorkflow dispatched exact 3e9a Device pilot after the no-run missing-action preflight. Two private Spot workers are RUNNING in us-central1-a, GPU/KVM ready at 23:37:40/23:37:55Z. Invocation fe3356a7 is PARTIAL under root’s sole watch/handle 44976 and bounded teardown. No user timing/browser/spending/capability decision remains. Full matrix held until actual fresh placement, skips/pass and cleanup are verified.",
+        "nextAction": "Root alone consumes native invocation fe3356a7 via existing handle 44976, verifies actual fresh device-action placement, skips/pass and performs bounded Spot/NAT/router teardown. Preserve $10 ceiling and hold full matrix; no user question or duplicate watcher.",
+        "recheckCondition": "Root reports actual pilot placement/result and terminal teardown.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125078,9 +125089,10 @@
           "https://github.com/tamird/gvisor/actions/runs/45768609331/artifacts/15092339833",
           "https://github.com/tamird/gvisor/actions/runs/45768612458/artifacts/15092842201",
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
-          "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
+          "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c",
+          "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5"
         ],
-        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125580,7 +125592,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
-            "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
+            "manualDevicePilot": "Exactly Device pilot dispatched through native API; one fresh KVM and one CUDA test still require actual placement/skip/pass verification.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
             "newPR": false,
             "issueEdit": false
@@ -125641,7 +125653,7 @@
               "Compute Engine",
               "Secret Manager"
             ],
-            "VMCount": 0,
+            "VMCount": 2,
             "secretContainers": [
               {
                 "name": "gvisor-rbe-executor-kvm",
@@ -125661,15 +125673,17 @@
               "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
             },
             "diskCount": 0,
-            "routerCount": 0,
+            "routerCount": 1,
             "secretVersionState": "Enabled KVM v1 and GPU v2 verified by metadata only",
             "enabledExecutorSecretVersions": {
               "KVM": 1,
               "GPU": 2
             },
-            "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded"
+            "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded",
+            "NATCount": 1,
+            "inventoryScope": "Current root-owned live Spot window; previous empty inventory is historical and teardown remains pending"
           },
-          "nextRequirements": "Authenticated interactive workflow dispatch access or verified authorized equivalent route before spending. Timing is delegated; keep existing $10 Spot-only, actual placement/workload and teardown gates.",
+          "nextRequirements": "Root consumes the actual native pilot outcome, verifies fresh action placement, skips/pass and teardown, before any full matrix. No user timing, browser, spending or capability decision remains.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -125805,36 +125819,44 @@
           },
           "currentWorkerApply": {
             "owner": "root",
-            "state": "Teardown terminal; provider inventory empty",
             "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
-            "startup": "Actual Spot flag correction, fixed readiness header and direct-connectivity telemetry",
-            "firstAttempt": {
-              "readiness": "FAILED",
-              "diagnostic": "Remote BuildBuddy TCP timeout logged",
-              "scope": "No successful registration/device-workload qualification established"
+            "state": "Exactly two private Spot workers RUNNING",
+            "zone": "us-central1-a",
+            "actualPlanCreates": {
+              "count": 4,
+              "privateSpotVMs": 2,
+              "NAT": 1,
+              "router": 1
             },
-            "actualDeviceWorkload": "No observed dispatch or workload; startup receipts only",
-            "executorRegistration": "Ready per root; actual workload routing not yet verified",
-            "parallelRunners": false,
-            "scope": "Root sole cloud owner; preserve $10 Spot-only ceiling and teardown gates",
-            "recordedAt": "2026-12-04T19:08:14.919706+00:00",
-            "KVMReadyAt": "2026-12-04T19:09:58Z",
-            "GPUReadyAt": "2026-12-04T19:11:27Z",
-            "NVIDIACDI": "Startup succeeded per root",
-            "placement": "Pending actual TestRunner evidence",
-            "teardownBeganAt": "2026-12-04T19:21:00Z",
-            "inventory": "Native GCE instances/disks/routers all empty; root verified terminal cleanup",
-            "dispatch": "No GitHub check/status observed; prior UI action retired",
-            "teardown": {
-              "Terraform": "Destroyed exactly both Spot VMs, NAT and router",
-              "nativeInventory": {
-                "instances": 0,
-                "disks": 0,
-                "routers": 0
-              },
-              "verifiedAt": "Approximately 2026-12-04 19:23Z",
-              "owner": "root"
-            }
+            "bootDisks": "Auto-delete",
+            "maxTTLSeconds": 7200,
+            "startupReadiness": {
+              "gvisor-gpu": "2026-12-04T23:37:40Z",
+              "gvisor-kvm": "2026-12-04T23:37:55Z"
+            },
+            "actualDeviceWorkload": "Device pilot native invocation PARTIAL at root observation; no placement/pass claim yet",
+            "placement": "Pending actual fresh test action evidence",
+            "teardown": "Root sole owner always performs bounded teardown and verifies final inventory; not complete",
+            "scope": "Existing $10 Spot-only ceiling; Device pilot only, full matrix held",
+            "recordedAt": "2026-12-04T23:42:52.764951+00:00",
+            "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch"
+          },
+          "bootstrapReadiness": {
+            "rootMarkersObserved": true,
+            "actualActionPlacementPending": true,
+            "scope": "Startup readiness is not completed device-test coverage"
+          },
+          "nativeDevicePilot": {
+            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "ref": "qualification/rbe-device-pilot-20261204",
+            "action": "Device pilot",
+            "API": "Native ExecuteWorkflow",
+            "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+            "state": "PARTIAL at root observation",
+            "owner": "root",
+            "soleHandle": 44976,
+            "fullMatrixRun": false,
+            "resultBoundary": "No actual fresh placement, skips/pass or successful teardown claim yet"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -127084,7 +127106,7 @@
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         },
         "pilotCoordination": {
-          "status": "Timing delegated; authenticated UI access unresolved",
+          "status": "Timing delegated; native pilot active; no user input pending",
           "requestedWindowMinutes": 10,
           "requiredResponse": "Date/time with timezone",
           "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
@@ -127094,20 +127116,72 @@
           "recordedAt": "2026-12-04T21:44:38.909552+00:00",
           "timingDelegated": true,
           "dateTimeQuestionRetired": true,
-          "manualWindowRequired": false
+          "manualWindowRequired": false,
+          "browserQuestionRetired": true,
+          "capabilityQuestionRetired": true,
+          "userDecisionRemaining": false
         },
+        "historicalDispatchAccess": [
+          {
+            "Chrome": "Installed; Apple Events authorization denied macOS -1743",
+            "SystemEvents": "Alternative accessibility path also denied -1743",
+            "browserConnector": "No callable authenticated browser connector",
+            "timing": "User authorized anytime; no availability decision remains",
+            "dispatchPolicy": "Verify authenticated interactive UI control or an authorized equivalent route before any worker spending",
+            "workerProvisioningThisTurn": false,
+            "owner": "root",
+            "provenance": "Root actual browser capability checks; no tracker-owner provider operation"
+          }
+        ],
         "dispatchAccess": {
-          "Chrome": "Installed; Apple Events authorization denied macOS -1743",
-          "SystemEvents": "Alternative accessibility path also denied -1743",
-          "browserConnector": "No callable authenticated browser connector",
-          "timing": "User authorized anytime; no availability decision remains",
-          "dispatchPolicy": "Verify authenticated interactive UI control or an authorized equivalent route before any worker spending",
-          "workerProvisioningThisTurn": false,
+          "route": "Official native BuildBuddy ExecuteWorkflow API",
+          "state": "Actual authorized dispatch succeeded",
+          "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+          "ref": "qualification/rbe-device-pilot-20261204",
+          "preflight": "Existing authorized key reached linked repository; nonexistent action returned NotFound after resolution. Root verified action filtering precedes dispatch: zero preflight runs/spend.",
+          "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+          "stateObserved": "PARTIAL",
+          "decisionRemaining": false,
           "owner": "root",
-          "provenance": "Root actual browser capability checks; no tracker-owner provider operation"
-        }
+          "noCredentialValuesRecorded": true
+        },
+        "historicalWorkerWindows": [
+          {
+            "owner": "root",
+            "state": "Teardown terminal; provider inventory empty",
+            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "startup": "Actual Spot flag correction, fixed readiness header and direct-connectivity telemetry",
+            "firstAttempt": {
+              "readiness": "FAILED",
+              "diagnostic": "Remote BuildBuddy TCP timeout logged",
+              "scope": "No successful registration/device-workload qualification established"
+            },
+            "actualDeviceWorkload": "No observed dispatch or workload; startup receipts only",
+            "executorRegistration": "Ready per root; actual workload routing not yet verified",
+            "parallelRunners": false,
+            "scope": "Root sole cloud owner; preserve $10 Spot-only ceiling and teardown gates",
+            "recordedAt": "2026-12-04T19:08:14.919706+00:00",
+            "KVMReadyAt": "2026-12-04T19:09:58Z",
+            "GPUReadyAt": "2026-12-04T19:11:27Z",
+            "NVIDIACDI": "Startup succeeded per root",
+            "placement": "Pending actual TestRunner evidence",
+            "teardownBeganAt": "2026-12-04T19:21:00Z",
+            "inventory": "Native GCE instances/disks/routers all empty; root verified terminal cleanup",
+            "dispatch": "No GitHub check/status observed; prior UI action retired",
+            "teardown": {
+              "Terraform": "Destroyed exactly both Spot VMs, NAT and router",
+              "nativeInventory": {
+                "instances": 0,
+                "disks": 0,
+                "routers": 0
+              },
+              "verifiedAt": "Approximately 2026-12-04 19:23Z",
+              "owner": "root"
+            }
+          }
+        ]
       },
-      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -127340,6 +127414,18 @@
           "outcome": "answered",
           "at": "2026-12-04T23:11:50.486629+00:00",
           "note": "Tamir delegated timing and authorized anytime; date/time question permanently retired, no spending question."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/gvisor/gvisor/issues/17832",
+          "requestedAt": "2026-12-04T23:11:50.486629+00:00",
+          "title": "Enable authenticated pilot workflow dispatch",
+          "summary": "macOS denies both available browser-control paths; authenticated UI dispatch access is the concrete prerequisite, not timing or spending approval.",
+          "body": "Enable authenticated interactive browser control for the pilot, or provide an authorized equivalent workflow-dispatch route. Chrome exists, but Apple Events control and the System Events alternative both return macOS -1743; no browser connector is available. Timing is delegated and the existing $10 Spot-only ceiling is already set. Root will verify dispatch capability before spending or provisioning workers. No date/time, key values or new spending approval are requested.",
+          "outcome": "resolved",
+          "at": "2026-12-04T23:42:52.764951+00:00",
+          "note": "Official native BuildBuddy ExecuteWorkflow proved equivalent manual dispatch and succeeded. User delegated timing; no browser/auth/spend/capability question remains."
         }
       ],
       "evidence": [
@@ -127496,16 +127582,7 @@
           "url": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd"
         }
       ],
-      "additionalReviews": [],
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/gvisor/gvisor/issues/17832",
-        "requestedAt": "2026-12-04T23:11:50.486629+00:00",
-        "title": "Enable authenticated pilot workflow dispatch",
-        "summary": "macOS denies both available browser-control paths; authenticated UI dispatch access is the concrete prerequisite, not timing or spending approval.",
-        "body": "Enable authenticated interactive browser control for the pilot, or provide an authorized equivalent workflow-dispatch route. Chrome exists, but Apple Events control and the System Events alternative both return macOS -1743; no browser connector is available. Timing is delegated and the existing $10 Spot-only ceiling is already set. Root will verify dispatch capability before spending or provisioning workers. No date/time, key values or new spending approval are requested."
-      }
+      "additionalReviews": []
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -135756,6 +135833,100 @@
           "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100368"
         ]
       }
+    },
+    {
+      "id": "pr:18220",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18220,
+      "title": "Check all source license headers with Bazel",
+      "url": "https://github.com/google/gvisor/pull/18220",
+      "group": "rbe",
+      "status": "open",
+      "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
+      "summary": "Exact signed e19f1e46df six-commit license PR is OPEN/MERGEABLE and ready-for-review on master. Every source tree matches the approved series; publication and all execution decisions are complete. Native CI and reviewer lifecycle remain; no all-green or merge claim.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
+        "stage": "Published; normal native CI/review",
+        "disposition": "Approved six-commit source/DCO delivered as #18220 and independently verified by root.",
+        "nextAction": "Root follows normal #18220 exact-head native CI and actual reviewer requests. No duplicate outreach, execution override, source approval or source operation.",
+        "recheckCondition": "Actual native CI/review/source/landing event.",
+        "publication": {
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "commits": 6,
+          "base": "master",
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "draft": false,
+          "allApprovedTreesIdentical": true,
+          "verifiedBy": "Root native readback"
+        },
+        "qualificationReuse": {
+          "nativeMake": {
+            "result": "All three PASS",
+            "negativeControl": "Malformed real Apache and BSD notices yielded named per-file cmp diffs; original bytes restored exactly."
+          },
+          "remote": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47429186038",
+            "sourcePreservation": "6d243 tested tree identical to final 2c9daf94e3; timing-only final message",
+            "actualHeaderTest": {
+              "result": "PASS",
+              "seconds": 0.2,
+              "trackedInputs": 3388,
+              "bytesReadMiB": 32.5,
+              "perFileXML": true
+            },
+            "governance": "Both PASS from cache",
+            "scope": "Actual revised header checker execution and cached governance checks, not a full generator or repository correctness suite."
+          },
+          "lint": "Clean per root handoff",
+          "independentReview": {
+            "result": "CLEAR, severity none",
+            "mechanicalFirst": "Replayed on 6d1726621 with exactly two additional http-to-https edits in newly landed WithPerf notices",
+            "fourCorpusFixCommits": [
+              "Malformed notices",
+              "Missing notices",
+              "URL indentation",
+              "ABI comment separators"
+            ],
+            "finalCommit": "Strict Go checker and maintained Make/CI integration",
+            "corpusDeltaFrom926b": {
+              "files": 96,
+              "scope": "All changed hunks in first 20 header lines and comment-only; no runtime statement changes"
+            },
+            "preservedNotices": "BSD-scoped trees unchanged and MIT file byte-identical; canonical Apache line/hash/block, scoped BSD and exact MIT prefixes preserved.",
+            "generatedPolicy": "No generated-marker exemption; tracked generated notices corrected.",
+            "provenance": "Independent complete reduced delta, prefix-policy and commit-chain review; no duplicate tests.",
+            "reportingDelta": {
+              "oldHead": "2f2d19d6a643c298ede5e8fbf8262b213035ca55",
+              "head": "4e782949c2acfdba4a1d7cbae293fd5f11faeae8",
+              "result": "CLEAR, severity none",
+              "scope": "Sole source delta is sequential per-file t.Run; correct manifest index/name, Fatal limited to current file, unchanged selection and header policy. Same first five commits."
+            },
+            "currentBaseDelta": {
+              "result": "CLEAR, severity none",
+              "scope": "Only upstream testutil BUILD/perf sources enter final tree; the two new notices change http to https byte-only against current base. Checker/reporting source unchanged."
+            },
+            "plainNoticeDelta": {
+              "testedHead": "6d243557c8981c7074a1305368d4b82028818f7c",
+              "finalHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+              "treeIdentity": "Exact, final change is measured commit text only",
+              "result": "CLEAR, severity none",
+              "scope": "Reconstructed Apache/hash/block/BSD/MIT prefixes preserve policy; copyright newline aligns with rendered notices; four BSD prefixes preserved; named cmp diff bounded to expected notice extent; existing go-cmp dependency declared only on owner test."
+            }
+          },
+          "provenance": "Root sole-watch terminal and exact native Make receipts plus independent source review; no rerun."
+        },
+        "proposal": "branch:rbe-license-headers",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18220",
+          "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013"
+        ]
+      },
+      "providerObservationPending": true
     }
   ],
   "edges": [
@@ -179254,5 +179425,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:34:17.979529+00:00"
+  "updatedAt": "2026-12-04T23:42:52.764951+00:00"
 }
