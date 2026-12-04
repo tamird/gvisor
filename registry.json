@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:21:10.953939+00:00",
+    "updatedAt": "2026-12-04T22:29:48.113810+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11874,8 +11874,8 @@
       "group": "bazel",
       "status": "open",
       "head": "eff71339188e3043bca1d5146c62648806eabcb0",
-      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
-      "summary": "Equivalent rebase eff7133918 onto 6d172 delivered: dry-merged tree exact and all inserted/deleted lines identical. DCO SUCCESS, MERGEABLE, carzh/fvoznika still requested. Missing Do 47435495817 AMD64/ARM64 now QUEUED and First Pass 3978 PENDING. Prior qualification remains scoped; root owns normal follow-up.",
+      "updatedAt": "2026-12-04T22:29:48.113810+00:00",
+      "summary": "Exact eff7133918 restored both Do checks, DCO and First Pass 3978 SUCCESS. Equivalent rebase and notice delivered, MERGEABLE at delivery, existing carzh/fvoznika requests retained. Root follows normal maintainer review; earlier quota/qualification evidence remains historical.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -12087,8 +12087,8 @@
         "owner": "root",
         "sourceHead": "eff71339188e3043bca1d5146c62648806eabcb0",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent rebase eff7133918 onto 6d172 delivered: dry-merged tree exact and all inserted/deleted lines identical. DCO SUCCESS, MERGEABLE, carzh/fvoznika still requested. Missing Do 47435495817 AMD64/ARM64 now QUEUED and First Pass 3978 PENDING. Prior qualification remains scoped; root owns normal follow-up.",
-        "nextAction": "Root follows exact eff7133918 restored Do/First Pass checks and existing carzh/fvoznika requests; no duplicate CI, retry or source operation.",
+        "disposition": "Exact eff7133918 restored both Do checks, DCO and First Pass 3978 SUCCESS. Equivalent rebase and notice delivered, MERGEABLE at delivery, existing carzh/fvoznika requests retained. Root follows normal maintainer review; earlier quota/qualification evidence remains historical.",
+        "nextAction": "Follow existing carzh/fvoznika requests and normal remaining native gates. Both Do checks, DCO and First Pass 3978 passed; no retry or duplicate outreach.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b3cf8596d",
           "https://github.com/tamird/gvisor/actions/runs/43095873400",
@@ -12184,7 +12184,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T22:11:40.270124+00:00",
+        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
         "latestRecovery": {
           "head": "eff71339188e3043bca1d5146c62648806eabcb0",
           "oldHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
@@ -12195,12 +12195,12 @@
           "reviewRequests": "carzh/fvoznika retained",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47435495817",
-            "AMD64": "QUEUED",
-            "ARM64": "QUEUED"
+            "AMD64": "SUCCESS",
+            "ARM64": "SUCCESS"
           },
           "FirstPass": {
             "build": 3978,
-            "state": "PENDING"
+            "state": "SUCCESS"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7425599864",
           "owner": "root"
@@ -120873,11 +120873,11 @@
       "url": "https://github.com/google/gvisor/pull/17547",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-04T22:03:15.621299+00:00",
+      "updatedAt": "2026-12-04T22:29:48.113810+00:00",
       "followup": {
         "sourceHead": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
         "owner": "root",
-        "nextAction": "Root follows normal exact-head Do/First Pass/main completion and the existing fvoznika request. Preserve open Node 67426/Python 160218 workarounds and source/contributor boundaries; no retry or duplicate CI observer.",
+        "nextAction": "Root follows main Pipeline 56500 completion and existing reviewer requests. Do/DCO/First Pass passed; retain open supplier workarounds, no full-main-green claim, retry or duplicate watcher.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "Normal exact-head CI completion, substantive reviewer feedback or supplier issue change.",
@@ -120918,8 +120918,8 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T22:03:15.621299+00:00",
-        "disposition": "Byte-exact patch rebase 9bfb734649 onto 6d172 delivered with DCO SUCCESS, approval retained, MERGEABLE and existing fvoznika request. Do 47434018416, First Pass 3976 and Pipeline 56500 started. Pipeline upload passed exit 0 with 221 jobs present, proving old-hook recovery only; full build is not yet green. Node 67426 and Python 160218 remain open; workarounds unchanged.",
+        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
+        "disposition": "Exact 9bfb734649 has both Do checks, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 remained pending at 22:23 UTC; its earlier successful upload proved hook recovery only. Existing approval/fvoznika request and open Node 67426/Python 160218 workarounds remain. Root owns normal follow-up.",
         "latestRecovery": {
           "oldHead": "fffdcea2be08028cad434ce963888381b027914a",
           "head": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
@@ -120931,15 +120931,15 @@
           "reviewRequest": "fvoznika retained",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47434018416",
-            "state": "STARTED"
+            "state": "SUCCESS, both architectures"
           },
           "FirstPass": {
             "build": 3976,
-            "state": "STARTED"
+            "state": "SUCCESS"
           },
           "main": {
             "build": 56500,
-            "state": "STARTED",
+            "state": "PENDING at 22:23 UTC",
             "upload": {
               "job": "https://buildkite.com/gvisor/pipeline/builds/56500#01a24312-cd38-4bb8-8981-24b02b1162de",
               "state": "PASSED",
@@ -120991,7 +120991,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "summary": "Byte-exact patch rebase 9bfb734649 onto 6d172 delivered with DCO SUCCESS, approval retained, MERGEABLE and existing fvoznika request. Do 47434018416, First Pass 3976 and Pipeline 56500 started. Pipeline upload passed exit 0 with 221 jobs present, proving old-hook recovery only; full build is not yet green. Node 67426 and Python 160218 remain open; workarounds unchanged."
+      "summary": "Exact 9bfb734649 has both Do checks, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 remained pending at 22:23 UTC; its earlier successful upload proved hook recovery only. Existing approval/fvoznika request and open Node 67426/Python 160218 workarounds remain. Root owns normal follow-up."
     },
     {
       "id": "pr:17554",
@@ -132823,14 +132823,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
       "status": "open",
-      "summary": "Public db29 remains unchanged. Baseline 273470 full 897-target NoGo passed; review found deferred-call force use tracking needed correction. Local e6ee997065 adds the focused driver-proven fix with narrow review clear. Corrective full gate 47432741111 is live under the existing sole owner. No contributor decision yet.",
+      "summary": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
       "updatedAt": "2026-12-04T20:48:40.935188+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Public db29 remains unchanged. Baseline 273470 full 897-target NoGo passed; review found deferred-call force use tracking needed correction. Local e6ee997065 adds the focused driver-proven fix with narrow review clear. Corrective full gate 47432741111 is live under the existing sole owner. No contributor decision yet.",
-        "nextAction": "Sole owner consumes corrective full gate 47432741111, then root integrates final source/review evidence. Preserve public db29 and no contributor decision, duplicate CI or watcher.",
-        "recheckCondition": "Existing owner reports corrective full qualification terminal and root completes source disposition.",
-        "curatedAt": "2026-12-04T21:55:36.557230+00:00",
+        "disposition": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
+        "nextAction": "Existing owner consumes canonical lint 47436498317, then root integrates final source/review evidence before any contributor opening decision. No new CI, duplicate watcher or source publication.",
+        "recheckCondition": "Sole owner reports canonical lint terminal, followed by root source disposition.",
+        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
         "sourceHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -132869,7 +132869,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Corrected local candidate on 6d172; not a contributor decision or public source",
+            "location": "Corrected native candidate; full NoGo passed, canonical lint still pending; no contributor decision",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -132895,10 +132895,14 @@
           },
           "currentQualification": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47432741111",
-            "source": "ef0ce07106",
-            "state": "Live at root handoff",
-            "soleWatcher": "approved_delivery_batch",
-            "handle": 97097
+            "source": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "overlayPrefix": "ef0ce071",
+            "state": "SUCCESS",
+            "executedRemotely": 897,
+            "passed": 897,
+            "omissions": 0,
+            "failures": 0,
+            "provenance": "Root consumed sole-owner terminal evidence"
           },
           "baselineFullQualification": {
             "source": "273470bb98eebe4378aa38153240b812637ec877",
@@ -132911,6 +132915,11 @@
             "fix": "Minimal existing-driver regression failed before fix and full driver passed afterward",
             "review": "Narrow-clear",
             "source": "e6ee997065b625d15fb375652e2a7c157ce2e048"
+          },
+          "canonicalLint": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47436498317",
+            "state": "Live at root handoff",
+            "scope": "Still blocks source opening decision"
           }
         }
       },
@@ -177442,7 +177451,7 @@
       "status": "active",
       "owner": "root",
       "updatedAt": "2026-12-04T20:48:40.935188+00:00",
-      "summary": "Public db29 remains unchanged. Baseline 273470 full 897-target NoGo passed; review found deferred-call force use tracking needed correction. Local e6ee997065 adds the focused driver-proven fix with narrow review clear. Corrective full gate 47432741111 is live under the existing sole owner. No contributor decision yet.",
+      "summary": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
       "nextStep": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
       "findings": [
         {
@@ -177476,10 +177485,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Public db29 remains unchanged. Baseline 273470 full 897-target NoGo passed; review found deferred-call force use tracking needed correction. Local e6ee997065 adds the focused driver-proven fix with narrow review clear. Corrective full gate 47432741111 is live under the existing sole owner. No contributor decision yet.",
-        "nextAction": "Sole owner consumes corrective full gate 47432741111, then root integrates final source/review evidence. Preserve public db29 and no contributor decision, duplicate CI or watcher.",
-        "recheckCondition": "Existing owner reports corrective full qualification terminal and root completes source disposition.",
-        "curatedAt": "2026-12-04T21:55:36.557230+00:00",
+        "disposition": "Public db29 remains unchanged. Corrected e6ee997065 NoGo run 47432741111 executed all 897 targets remotely: 897 passed, zero omissions or failures. Canonical lint 47436498317 remains live, so no source approval/opening ask yet. Existing focused regression and narrow review retained.",
+        "nextAction": "Existing owner consumes canonical lint 47436498317, then root integrates final source/review evidence before any contributor opening decision. No new CI, duplicate watcher or source publication.",
+        "recheckCondition": "Sole owner reports canonical lint terminal, followed by root source disposition.",
+        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -177504,7 +177513,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Corrected local candidate on 6d172; not a contributor decision or public source",
+            "location": "Corrected native candidate; full NoGo passed, canonical lint still pending; no contributor decision",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -177530,10 +177539,14 @@
           },
           "currentQualification": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47432741111",
-            "source": "ef0ce07106",
-            "state": "Live at root handoff",
-            "soleWatcher": "approved_delivery_batch",
-            "handle": 97097
+            "source": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "overlayPrefix": "ef0ce071",
+            "state": "SUCCESS",
+            "executedRemotely": 897,
+            "passed": 897,
+            "omissions": 0,
+            "failures": 0,
+            "provenance": "Root consumed sole-owner terminal evidence"
           },
           "baselineFullQualification": {
             "source": "273470bb98eebe4378aa38153240b812637ec877",
@@ -177546,6 +177559,11 @@
             "fix": "Minimal existing-driver regression failed before fix and full driver passed afterward",
             "review": "Narrow-clear",
             "source": "e6ee997065b625d15fb375652e2a7c157ce2e048"
+          },
+          "canonicalLint": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47436498317",
+            "state": "Live at root handoff",
+            "scope": "Still blocks source opening decision"
           }
         },
         "historicalAudits": [
@@ -178433,5 +178451,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:21:10.953939+00:00"
+  "updatedAt": "2026-12-04T22:29:48.113810+00:00"
 }
