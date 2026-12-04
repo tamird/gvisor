@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+    "updatedAt": "2026-12-04T23:20:05.410521+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -60293,8 +60293,8 @@
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/1801418f9",
       "status": "Original source approved; prerequisites landed; current-base owner active",
-      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
-      "summary": "Original 1801418f9 approval/ref retained. Current-base ff1cc251c AMD64 gate 47442891476 passed owning VFIO unit/NoGo and linked the C++ binary; ARM64 47442893413 remains live under root’s sole watch. No physical-device coverage, final source decision or rollout claim.",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "summary": "Original 1801418f9 approval/ref retained. Current ff1cc251c AMD64 and ARM64 gates passed owning VFIO unit/NoGo and C++ binary link scope. Native lint 47444858488 remains live under root’s sole watch. Hardware execution and final current approval/quality disposition are not claimed.",
       "evidence": [
         {
           "label": "Exact source: shared Readiness on Linux and both gVisor modes",
@@ -60369,8 +60369,8 @@
         "owner": "root",
         "sourceHead": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
-        "disposition": "Original 1801418f9 approval/ref retained. Current-base ff1cc251c AMD64 gate 47442891476 passed owning VFIO unit/NoGo and linked the C++ binary; ARM64 47442893413 remains live under root’s sole watch. No physical-device coverage, final source decision or rollout claim.",
-        "nextAction": "Root consumes the existing ARM64 gate and integrates actual scoped qualification/review against retained approval. No duplicate watcher, new source question or source operation.",
+        "disposition": "Original 1801418f9 approval/ref retained. Current ff1cc251c AMD64 and ARM64 gates passed owning VFIO unit/NoGo and C++ binary link scope. Native lint 47444858488 remains live under root’s sole watch. Hardware execution and final current approval/quality disposition are not claimed.",
+        "nextAction": "Root consumes the existing native lint gate, integrates scoped dual-ISA results and verifies current source/review against original approval. No duplicate watcher, new decision or source publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -60416,7 +60416,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
         "currentBasePreparation": {
           "candidate": "ff1cc251cdf4cb337906ffb485f0e50d54eede43",
           "supportChildPrefix": "24833ff6a",
@@ -60431,12 +60431,17 @@
             {
               "architecture": "ARM64",
               "run": "https://github.com/tamird/gvisor/actions/runs/47442893413",
-              "state": "Live; root sole watcher"
+              "state": "SUCCESS",
+              "scope": "Same owning VFIO unit/NoGo pass and linked C++ binary scope as AMD64; not physical-device execution"
             }
           ],
           "owner": "root",
           "qualificationScope": "Admission only; not terminal test success or physical hardware coverage",
-          "sourceDecision": "No new quality/source approval decision"
+          "sourceDecision": "No new quality/source approval decision",
+          "nativeLint": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47444858488",
+            "state": "Live; root sole watcher"
+          }
         }
       }
     },
@@ -61779,7 +61784,7 @@
       "url": "https://github.com/tamird/gvisor/commit/41d324e51",
       "status": "Original source approved; prerequisites landed; current-base owner active",
       "summary": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
-      "updatedAt": "2026-12-04T22:58:44.438752+00:00",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
       "evidence": [
         {
           "label": "Pure test change against its integrated parent",
@@ -61817,7 +61822,7 @@
         "sourceHead": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
         "observedAt": "2026-11-05T02:52:45.192796+00:00",
         "disposition": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
-        "nextAction": "approved_delivery_batch prepares/qualifies the approved eventfd syscall test on current base, reusing scoped evidence. Root handles later delivery disposition; no duplicate preparation, upstream opening or contributor decision now.",
+        "nextAction": "approved_delivery_batch consumes its existing LLVM action preflight 47445040257 for the demonstrated compiler-database compatibility blocker, then reports scoped eventfd qualification. No duplicate build, retry, source publication or new contributor decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/google/gvisor/pull/16627",
@@ -61864,7 +61869,16 @@
           "owner": "approved_delivery_batch",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T22:58:44.438752+00:00"
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "sharedCompilerDatabaseBlocker": {
+          "diagnostic": "GCC-only -fno-canonical-system-headers rejected by strict clang-tidy path",
+          "relatedPR": 17963,
+          "provenance": "Root actual strict eventfd qualification and canonical First Pass comparison",
+          "preflight": "https://github.com/tamird/gvisor/actions/runs/47445040257",
+          "owner": "approved_delivery_batch",
+          "state": "Existing LLVM action preflight active",
+          "sourcePolicy": "No speculative source change or automatic retry"
+        }
       }
     },
     {
@@ -80914,8 +80928,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
-      "summary": "Patch-identical 6d0179a589 recovery and the exact approved rebase notice are delivered. Native source/DCO and 29-job admission proof remain source-bound; notice 7426631357 is verified live. No execution blocker remains; follow normal CI and existing nybidari review, preserving #14361 integration and other checker limits.",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "summary": "Exact 6d0179a589 has both Do checks and DCO PASS; First Pass 3983 remains pending. Equivalent CI recovery and approved notice are delivered. Existing nybidari request and actual #14361 integration dependency remain; no duplicate comment or retry.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -81148,7 +81162,7 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Patch-identical 6d0179a589 recovery and the exact approved rebase notice are delivered. Native source/DCO and 29-job admission proof remain source-bound; notice 7426631357 is verified live. No execution blocker remains; follow normal CI and existing nybidari review, preserving #14361 integration and other checker limits.",
+        "disposition": "Exact 6d0179a589 has both Do checks and DCO PASS; First Pass 3983 remains pending. Equivalent CI recovery and approved notice are delivered. Existing nybidari request and actual #14361 integration dependency remain; no duplicate comment or retry.",
         "nextAction": "Root follows normal exact 6d0179a589 CI/review/integration events and existing nybidari request. Notice is delivered; no duplicate comment, retry, review request or execution approval ask.",
         "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
@@ -81168,7 +81182,7 @@
         "mergeable": "MERGEABLE at delivered-head native read",
         "recheckCondition": "Normal source-bound CI, reviewer or integration event.",
         "stage": "Equivalent CI recovery and authorized notice complete",
-        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -81330,6 +81344,18 @@
           "resolvedAt": "2026-12-04T23:11:50.486629+00:00",
           "resolution": "Exact operation manually approved and notice posted/verified",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357"
+        },
+        "latestNativeMilestone": {
+          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "DoAMD64": "PASS",
+          "DoARM64": "PASS",
+          "DCO": "PASS",
+          "FirstPass": {
+            "build": 3983,
+            "state": "PENDING"
+          },
+          "notice": "Already live; no execution blocker",
+          "provenance": "Root current normal check"
         }
       },
       "dcoAmendment": {
@@ -130689,26 +130715,27 @@
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-11-25T12:53:06.511271+00:00",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "New native approval from riverafernando is recorded on exact 24a0f1e19e. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "summary": "Exact 24a0f1e19 is natively APPROVED/MERGEABLE with existing trantoji request and Pipeline 56133 PASS. First Pass 3280 C++ lint exposes GCC-only -fno-canonical-system-headers as clang-diagnostic-error under the strict wrapper. Separate cgroupv2 failure has no public diagnostic. Existing LLVM-action preflight owns the shared compatibility question; no speculative source change or retry.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "New native approval from riverafernando is recorded on exact 24a0f1e19e. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Root and the existing CI/provider workstream follow actual quota/admission or current-head review/check changes. The 2807 diagnosis is its own canonical evidence, not transferred from Node 2806. No unchanged retry, quota outreach, source edit or merge.",
-        "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
+        "disposition": "Exact 24a0f1e19 is natively APPROVED/MERGEABLE with existing trantoji request and Pipeline 56133 PASS. First Pass 3280 C++ lint exposes GCC-only -fno-canonical-system-headers as clang-diagnostic-error under the strict wrapper. Separate cgroupv2 failure has no public diagnostic. Existing LLVM-action preflight owns the shared compatibility question; no speculative source change or retry.",
+        "nextAction": "Root follows the actual compiler-database/strict-wrapper compatibility result and existing trantoji request. approved_delivery_batch alone owns LLVM action preflight 47445040257 for the shared eventfd blocker. Keep cgroup cause unknown; no speculative source revision, retry or outreach.",
+        "recheckCondition": "Owning compatibility preflight/result, concrete cgroup diagnostic or substantive native review/check change.",
         "observedAt": "2026-11-25T12:53:06.511271+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/17963",
           "https://buildkite.com/gvisor/first-pass/builds/2807",
           "https://github.com/tamird/gvisor/actions/runs/45613400880/artifacts/15021501658",
-          "https://buildkite.com/gvisor/first-pass/builds/2807#01a212b0-2808-440f-b9f4-99f1dddefc18"
+          "https://buildkite.com/gvisor/first-pass/builds/2807#01a212b0-2808-440f-b9f4-99f1dddefc18",
+          "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397"
         ],
         "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
@@ -130769,8 +130796,28 @@
           "nextAction": "Root and the existing CI/provider workstream follow actual quota/admission or current-head review/check changes. The 2807 diagnosis is its own canonical evidence, not transferred from Node 2806. No unchanged retry, quota outreach, source edit or merge.",
           "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         },
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "stage": "Approval recorded; no new source request, independent gates remain.",
+        "currentCIFailure": {
+          "head": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
+          "FirstPass": 3280,
+          "cppLint": {
+            "job": "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397",
+            "diagnostic": "GCC-only -fno-canonical-system-headers rejected as clang-diagnostic-error",
+            "mechanism": "Compiler database flag incompatibility surfaced by the strict wrapper"
+          },
+          "cgroupv2": {
+            "state": "Failed separately",
+            "publicDiagnostic": "None available"
+          },
+          "main": {
+            "build": 56133,
+            "state": "PASS"
+          },
+          "review": "Native APPROVED/MERGEABLE; existing trantoji request retained",
+          "scope": "Do not infer cgroup cause from C++ diagnostic; no speculative source fix, retry or outreach",
+          "provenance": "Root canonical Buildkite log inspection"
+        }
       }
     },
     {
@@ -133182,14 +133229,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
-      "summary": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
-      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+      "summary": "Exact a3016dd0db is now MERGEABLE with both Do checks and DCO PASS. Canonical First Pass 3992 started the exact head with zero reported failures at 23:14; it remains pending. Approved source/body delivery is complete; existing maintainer review and independent holds remain.",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
-        "nextAction": "Follow normal a3016dd0db CI/mergeability and existing maintainer requests. Qualified e6ee997 tree/parent are identical after DCO-only signing; no further source decision or qualification.",
+        "disposition": "Exact a3016dd0db is now MERGEABLE with both Do checks and DCO PASS. Canonical First Pass 3992 started the exact head with zero reported failures at 23:14; it remains pending. Approved source/body delivery is complete; existing maintainer review and independent holds remain.",
+        "nextAction": "Root follows pending First Pass 3992 and existing maintainer review on exact a3016dd0db. No new approval, duplicate monitor, source revision or retry.",
         "recheckCondition": "Normal native CI/mergeability or substantive maintainer review event.",
-        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
         "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -133303,7 +133350,7 @@
           "mergedTreePrefix": "29ccff9bc",
           "scope": "Root authoritative upstream ls-remote and clean merge analysis; candidate remains qualified on 6d172, not a fresh test of combined current-master tree"
         },
-        "mergeable": "UNKNOWN at latest exact native read; initial post-push read mergeable",
+        "mergeable": "MERGEABLE",
         "historicalRefinements": [
           {
             "before": {
@@ -133332,85 +133379,8 @@
         ],
         "currentNativeCheckpoint": {
           "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
-          "mergeable": "UNKNOWN",
+          "mergeable": "MERGEABLE",
           "DCO": "SUCCESS",
-          "checks": [
-            {
-              "name": "license-check",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
-            },
-            {
-              "name": "do-tests (amd64)",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
-            },
-            {
-              "name": "gazelle",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
-            },
-            {
-              "name": "generate",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
-            },
-            {
-              "name": "governance-check",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
-            },
-            {
-              "name": "lint",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
-            },
-            {
-              "name": "fileheader",
-              "state": "SUCCESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
-            },
-            {
-              "name": "notify",
-              "state": "SUCCESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
-            },
-            {
-              "name": "notify",
-              "state": "SUCCESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
-            },
-            {
-              "name": "retrigger",
-              "state": "SUCCESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
-            },
-            {
-              "name": "do-tests (arm64)",
-              "state": "IN_PROGRESS",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
-            },
-            {
-              "name": "build",
-              "state": "SKIPPED",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
-            },
-            {
-              "name": "push",
-              "state": "SKIPPED",
-              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
-            },
-            {
-              "name": "buildkite/first-pass/pr",
-              "state": "PENDING",
-              "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
-            },
-            {
-              "name": "DCO",
-              "state": "SUCCESS",
-              "url": "https://github.com/cncf/dco2"
-            }
-          ],
           "reviewDecision": "REVIEW_REQUIRED",
           "requestedReviewers": [
             {
@@ -133422,8 +133392,98 @@
               "login": "trantoji"
             }
           ],
-          "verifiedAt": "2026-12-04T23:07:15.549656+00:00",
-          "sourceAheadOfSnapshot": true
+          "sourceAheadOfSnapshot": true,
+          "initialCheckReadback": {
+            "checks": [
+              {
+                "name": "license-check",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
+              },
+              {
+                "name": "do-tests (amd64)",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
+              },
+              {
+                "name": "gazelle",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
+              },
+              {
+                "name": "generate",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
+              },
+              {
+                "name": "governance-check",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
+              },
+              {
+                "name": "lint",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
+              },
+              {
+                "name": "fileheader",
+                "state": "SUCCESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
+              },
+              {
+                "name": "notify",
+                "state": "SUCCESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
+              },
+              {
+                "name": "notify",
+                "state": "SUCCESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
+              },
+              {
+                "name": "retrigger",
+                "state": "SUCCESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
+              },
+              {
+                "name": "do-tests (arm64)",
+                "state": "IN_PROGRESS",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
+              },
+              {
+                "name": "build",
+                "state": "SKIPPED",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
+              },
+              {
+                "name": "push",
+                "state": "SKIPPED",
+                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
+              },
+              {
+                "name": "buildkite/first-pass/pr",
+                "state": "PENDING",
+                "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
+              },
+              {
+                "name": "DCO",
+                "state": "SUCCESS",
+                "url": "https://github.com/cncf/dco2"
+              }
+            ],
+            "verifiedAt": "2026-12-04T23:07:15.549656+00:00"
+          },
+          "observedAtApprox": "2026-12-04T23:14Z",
+          "recordedAt": "2026-12-04T23:20:05.410521+00:00",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "FirstPass": {
+            "build": 3992,
+            "state": "STARTED/PENDING",
+            "reportedFailures": 0,
+            "observedAtApprox": "2026-12-04T23:14Z"
+          },
+          "milestoneProvenance": "Root exact native and canonical First Pass check"
         },
         "publication": {
           "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -135534,6 +135594,68 @@
           "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7420315686"
         }
       ]
+    },
+    {
+      "id": "pr:18218",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18218,
+      "title": "test/syscalls: build test binaries with KCFI",
+      "url": "https://github.com/google/gvisor/pull/18218",
+      "group": "runtime",
+      "status": "open",
+      "head": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
+      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "summary": "Tamir submitted CHANGES_REQUESTED on exact 39e9c9ff, with four inline findings and a request for real per-ISA Clang/KCFI execution while runsc retains its default toolchain. Wait for author milantracy to revise/respond; no draft or execution decision remains. Registered through the existing PR-node mechanism, ahead of the provider snapshot.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
+        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "stage": "Submitted review; waiting author revision",
+        "disposition": "Review 6198136283 submitted CHANGES_REQUESTED; actual body and four inline findings retained.",
+        "nextAction": "Wait for the author to address the submitted inline findings and provide actual per-ISA Clang/KCFI build/execution evidence with default-toolchain runsc. Review substantive author changes/replies; no duplicate review, source implementation or CI dispatch.",
+        "recheckCondition": "Author pushes a source revision or substantively answers the submitted review.",
+        "reviewTaskScope": "User-requested review of milantracy-owned PR, not a Tamir-owned source/import delivery.",
+        "providerObservationPending": true,
+        "submittedReview": {
+          "head": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
+          "state": "CHANGES_REQUESTED",
+          "review": "https://github.com/gvisor/gvisor/pull/18218#pullrequestreview-6198136283",
+          "submittedAt": "2026-12-04T23:11:35Z",
+          "author": "tamird",
+          "body": "Please address the inline comments. Before enabling KCFI across the syscall shards, can you share one run per ISA showing that the test binary was built with Clang and KCFI, that it ran, and that runsc kept the default toolchain?\n\nPosted by Codex on behalf of @tamird.",
+          "inline": [
+            {
+              "path": "test/util/errno_safe_allocator.cc",
+              "body": "please help me merge https://github.com/gvisor/gvisor/pull/15368 instead?",
+              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807078648"
+            },
+            {
+              "path": "test/util/test_util.h",
+              "body": "Can we keep this exemption at the libc call sites? RetryEINTR also accepts arbitrary callables, and RetryEINTRPartial forwards its caller-provided callable here. This turns off both indirect-call checks for every instantiation. A direct call through a lambda or a dedicated libc adapter would keep the generic retry helper instrumented.",
+              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100210"
+            },
+            {
+              "path": "tools/bazeldefs/cc.bzl",
+              "body": "Can we scope this to the GCC-only warning flags inherited here? For example, .bazelrc sets -Wno-error=maybe-uninitialized. Silencing all unknown warning options also hides misspelled or unsupported Clang flags in future changes.",
+              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100301"
+            },
+            {
+              "path": ".bazelrc",
+              "body": "Can we keep the GCC compile check in a dedicated build lane? First Pass runs this config in 20 syscall shards. Each shard expands test/syscalls/..., so the untransitioned GCC binaries are also requested alongside the runnable Clang binaries. An explicit GCC build job would preserve that coverage without coupling it to the sharded test invocation.",
+              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100368"
+            }
+          ],
+          "provenance": "Exact native review and comments read back; no new submission"
+        },
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18218#pullrequestreview-6198136283",
+          "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807078648",
+          "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100210",
+          "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100301",
+          "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100368"
+        ]
+      }
     }
   ],
   "edges": [
@@ -179032,5 +179154,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:11:50.486629+00:00"
+  "updatedAt": "2026-12-04T23:20:05.410521+00:00"
 }
