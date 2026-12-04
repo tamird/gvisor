@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T17:53:19.298523+00:00",
+    "updatedAt": "2026-12-04T17:54:59.723833+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -123264,13 +123264,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; project and authorized identity remain needed.",
+      "summary": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; root is authorized to create the project; local gcloud auth login with project-create and billing-link permissions remains needed.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; project and authorized identity remain needed.",
-        "nextAction": "Root needs only the designated billed GCP project and authorized identity/session for the initial $10 Spot-only pilot. Preserve UI-only workflow-visibility verification, isolated executor-key handling through Secret Manager, and all device/admission/teardown/full-matrix gates. No provision/apply. The observed main-pipeline baseline is descriptive; it supplies no DAG critical path or RBE speedup.",
-        "recheckCondition": "User supplies remaining project/identity information or root produces actual visibility/device-admission evidence; no automatic provisioning or duplicate question.",
+        "disposition": "Existing measured NoGo results remain scoped to their recorded 894-target workload and job counts; they do not establish full Buildkite parity. Five public main builds observed 17m55s–29m24s from first job start to Close gate finish (median 21m23s). The last observed job was Go runtime in four and AMD64 Build runsc/pkg in one; public records lack DAG edges, so neither a causal critical path nor RBE speedup is established. The latest fork pilot adds a fixture-verified smoke gate and rootless runsc without CAP_SYS_ADMIN, but has no live BuildBuddy hardware proof. The initial $10/Spot-only ceiling and personal repository link are confirmed; root is authorized to create the project; local gcloud auth login with project-create and billing-link permissions remains needed.",
+        "nextAction": "Local gcloud auth login is the remaining user prerequisite. Root may create the pilot project under the approved $10 Spot-only ceiling after authorization is available. Verify UI visibility, isolated executor keys through Secret Manager, device admission and teardown before the held full matrix. No provisioning performed by this metadata update.",
+        "recheckCondition": "Local GCP sign-in becomes available; discover actual eligible billing accounts before any selection question. Retain device and matrix gates.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123300,7 +123300,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T17:53:19.298523+00:00",
+        "curatedAt": "2026-12-04T17:54:59.723833+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123851,9 +123851,13 @@
             "activeSelectedAccount": null,
             "SpotOnly": true,
             "budgetProvenance": "Tamir explicitly confirmed initial $10 ceiling, Spot only, through the pilot side thread; relayed by root.",
-            "executorKeyHandling": "Isolated executor keys through Secret Manager setup; no key values in chat or tracker."
+            "executorKeyHandling": "Isolated executor keys through Secret Manager setup; no key values in chat or tracker.",
+            "projectCreationAuthorized": true,
+            "activeAccountEvidence": "Root gcloud billing accounts list confirmed no active account",
+            "remainingPrerequisite": "Tamir runs gcloud auth login on this Mac with project-create and billing-link permissions",
+            "billingAccountSelection": "Discover eligible billing accounts after sign-in; ask only if multiple require selection."
           },
-          "nextRequirements": "Obtain the designated billed GCP project and authorized identity/session. Root handles isolated executor keys through Secret Manager setup without sharing values. Keep UI visibility verification, device admission, permissions/images/placement/cleanup and teardown gates before any full matrix. No provision/apply.",
+          "nextRequirements": "Local gcloud auth login is the remaining user prerequisite. Root may create the pilot project under the approved $10 Spot-only ceiling after authorization is available. Verify UI visibility, isolated executor keys through Secret Manager, device admission and teardown before the held full matrix. No provisioning performed by this metadata update.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -124004,7 +124008,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T17:53:19.298523+00:00",
+      "updatedAt": "2026-12-04T17:54:59.723833+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -124319,10 +124323,10 @@
       "contributorReview": {
         "kind": "information",
         "status": "pending",
-        "title": "Designate the billed GCP project and identity",
+        "title": "Sign in to GCP on this Mac",
         "url": "https://github.com/gvisor/gvisor/issues/17832",
-        "summary": "Which designated billed project and authorized identity/session should root use for the Spot-only initial $10 pilot?",
-        "body": "Which designated billed GCP project and authorized identity/session should root use for the initial $10, Spot-only pilot? The default gcloud config has no selected project and the active-account list is empty.\n\nTamir confirmed the personal BuildBuddy repository link worked. Fork workflow visibility remains a UI-only verification step, not another user decision. Root will report isolated executor-key setup through Secret Manager; do not send secret values in chat or this tracker.\n\nCurrent fork source is 7c0af2e815. Local verifier fixtures passed and cached/skipped cases were rejected, but no BuildBuddy device execution or provisioning is established. No provision/apply is authorized.",
+        "summary": "Run gcloud auth login using an account that can create projects and link billing.",
+        "body": "Please run `gcloud auth login` on this Mac using an account that can create GCP projects and link billing. The active-account list is empty. Root is authorized to create the pilot project; the initial $10, Spot-only ceiling is already approved. If the signed-in account exposes more than one eligible billing account, selection can follow actual discovery.\n\nThe personal BuildBuddy link is confirmed. UI visibility, isolated executor keys through Secret Manager, device admission and teardown remain verification steps before the held full matrix. Do not send secrets in chat or the tracker. This metadata update performs no provisioning.",
         "requestedAt": "2026-12-04T17:04:18.961904+00:00",
         "priorContexts": [
           {
@@ -124330,16 +124334,21 @@
             "body": "Which approved GCP project and spending ceiling (currency and period) should the fork-only RBE device pilot use? Who owns the restricted BuildBuddy tenant/app link and creation of its separate executor key?\n\nThe prepared source is c66fd66b88. Only graph analysis and configuration/syntax checks are established; no BuildBuddy hardware execution or provisioning is authorized. Provide the project, ceiling and responsible owners only; do not put key values in this tracker.",
             "source": "c66fd66b8811a6baa59570a8d9e969161e02b3d3",
             "recordedAt": "2026-12-04T17:04:18.961904+00:00"
+          },
+          {
+            "title": "Designate the billed GCP project and identity",
+            "body": "Which designated billed GCP project and authorized identity/session should root use for the initial $10, Spot-only pilot? The default gcloud config has no selected project and the active-account list is empty.\n\nTamir confirmed the personal BuildBuddy repository link worked. Fork workflow visibility remains a UI-only verification step, not another user decision. Root will report isolated executor-key setup through Secret Manager; do not send secret values in chat or this tracker.\n\nCurrent fork source is 7c0af2e815. Local verifier fixtures passed and cached/skipped cases were rejected, but no BuildBuddy device execution or provisioning is established. No provision/apply is authorized.",
+            "recordedAt": "2026-12-04T17:53:19.298523+00:00"
           }
         ],
-        "contextUpdatedAt": "2026-12-04T17:53:19.298523+00:00",
+        "contextUpdatedAt": "2026-12-04T17:54:59.723833+00:00",
         "answeredParts": {
           "initialSpendCeiling": "$10, Spot only",
-          "personalBuildBuddyRepositoryLink": "Tamir confirmed it worked"
+          "personalBuildBuddyRepositoryLink": "Tamir confirmed it worked",
+          "projectCreation": "Root authorized to create the pilot GCP project"
         },
         "remainingInformation": [
-          "Designated billed GCP project",
-          "Authorized identity/session"
+          "Local gcloud auth login with project-create and billing-link permissions"
         ]
       }
     },
@@ -175334,5 +175343,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T17:53:19.298523+00:00"
+  "updatedAt": "2026-12-04T17:54:59.723833+00:00"
 }
