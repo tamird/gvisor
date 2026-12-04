@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:39:13.590862+00:00",
+    "updatedAt": "2026-12-04T17:04:18.961904+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -21804,19 +21804,29 @@
       "title": "Capture iperf metrics from the client",
       "group": "tests",
       "url": "https://github.com/tamird/gvisor/commit/bfdd9b1f0bddb0437bfd703df21ccf84e27a93b9",
-      "status": "Published as #15858",
-      "updatedAt": "2026-10-16T09:09:45.847153+00:00",
-      "summary": "The single-connection benchmark read the server logs for both labels, duplicating server metrics and omitting client metrics. The one-line correction reads the client container logs for the client series, matching the multi-connection benchmark. Two independent source reviews passed; no new runtime result is claimed. This is an independent fixture correction, with no production dependency from the RACK change.",
+      "status": "Merged as #15858",
+      "updatedAt": "2026-12-04T17:04:18.961904+00:00",
+      "summary": "The iperf client-metrics fixture correction landed in #15858 on October 16 at 17:30:13 UTC as 33c39e826a. This alias’s only delivery/check/review action is complete. Original source and source-review evidence remain historical; the independent esnet/iperf#2137 supplier hold is unchanged.",
       "followup": {
         "owner": "external_sweeps",
-        "disposition": "Delivered; follow public checks and review",
+        "disposition": "The iperf client-metrics fixture correction landed in #15858 on October 16 at 17:30:13 UTC as 33c39e826a. This alias’s only delivery/check/review action is complete. Original source and source-review evidence remain historical; the independent esnet/iperf#2137 supplier hold is unchanged.",
         "sourceHead": "bfdd9b1f0bddb0437bfd703df21ccf84e27a93b9",
         "observedAt": "2026-10-16T09:09:45.847153+00:00",
-        "nextAction": "Follow current-head checks and reviewer feedback on #15858.",
+        "nextAction": "Delivery complete for this alias. Preserve the independent supplier hold on esnet/iperf#2137; do not start another #15858 watcher, source update or outreach.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/eebbf58262c97c1a3ab8703c851db029367678aa",
           "https://github.com/google/gvisor/pull/15858"
-        ]
+        ],
+        "historicalSummary": "The single-connection benchmark read the server logs for both labels, duplicating server metrics and omitting client metrics. The one-line correction reads the client container logs for the client series, matching the multi-connection benchmark. Two independent source reviews passed; no new runtime result is claimed. This is an independent fixture correction, with no production dependency from the RACK change.",
+        "curatedAt": "2026-12-04T17:04:18.961904+00:00",
+        "recheckCondition": "A substantive post-landing fixture regression.",
+        "landing": {
+          "PR": 15858,
+          "sourceHead": "bfdd9b1f0bddb0437bfd703df21ccf84e27a93b9",
+          "mergeCommit": "33c39e826af3e69a9baaf4e3012fc05b1745d8c8",
+          "mergedAt": "2026-10-16T17:30:13Z",
+          "source": "Root live exact-source and merge readback; fresh provider independently reports same head/mergedAt, with its historic row timestamp preserved."
+        }
       },
       "refinement": {
         "before": {
@@ -21826,7 +21836,14 @@
           "head": "bfdd9b1f0bddb0437bfd703df21ccf84e27a93b9"
         }
       },
-      "inactive": true
+      "inactive": true,
+      "recheckCondition": "A substantive post-landing fixture regression.",
+      "evidence": [
+        {
+          "label": "Landed client-metrics fixture correction",
+          "url": "https://github.com/gvisor/gvisor/commit/33c39e826af3e69a9baaf4e3012fc05b1745d8c8"
+        }
+      ]
     },
     {
       "id": "branch:fixes/gofer-cgo-rule-init",
@@ -123200,13 +123217,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows.",
+      "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows.",
-        "nextAction": "Use these results for the measured NoGo workload. Keep the issue edit withdrawn. Revisit the full syscall comparison when a qualified KVM worker is available.",
-        "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
+        "disposition": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
+        "nextAction": "Retain measured NoGo evidence and the withdrawn issue-edit decision. Root needs the approved GCP project/spending ceiling and owners for the restricted BuildBuddy tenant/app link and separate executor key before provisioning can be considered. Validate permissions, hardware images, placement and cleanup before a full matrix; no hardware execution or full Buildkite parity is established.",
+        "recheckCondition": "User provides the project/budget/access ownership details or root supplies substantive device-admission evidence; no extra watcher or provisioning without authorization.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123236,7 +123253,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T16:10:14.511261+00:00",
+        "curatedAt": "2026-12-04T17:04:18.961904+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123728,9 +123745,69 @@
           "noPilotOrProvisioningExecuted": true,
           "noProvisioningOrPublicationDecision": true,
           "scope": "Provider documentation added to existing RBE execution/routing work; no new card, source proposal or issue edit."
+        },
+        "manualDevicePilot": {
+          "source": "c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+          "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
+          "commitURL": "https://github.com/tamird/gvisor/commit/c66fd66b8811a6baa59570a8d9e969161e02b3d3",
+          "owner": "root",
+          "recordedAt": "2026-12-04T17:04:18.961904+00:00",
+          "scope": {
+            "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
+            "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
+            "newPR": false,
+            "issueEdit": false
+          },
+          "analysis": {
+            "invocation": "06af07ce-ace6-4b4e-9c94-97d830200c7f",
+            "result": "SUCCESS",
+            "actions": 0,
+            "TestRunnerPools": {
+              "KVM": "gvisor-kvm",
+              "CUDA": "gvisor-gpu"
+            },
+            "deviceTestArchitecture": "AMD64",
+            "user": "root",
+            "network": "off",
+            "isolation": "OCI",
+            "repositoryCacheMissingLocalKeyDidNotBlockAnalysis": true,
+            "limits": "Analysis only; no remote hardware execution, worker entitlement or device isolation proof."
+          },
+          "configurationChecks": {
+            "TerraformCLI": "1.13.5",
+            "googleProvider": "7.21.0",
+            "terraformValidate": "PASS on original VM configuration before final metadata startup attachment",
+            "startupBashSyntax": "PASS",
+            "startupPythonSyntax": "PASS",
+            "finalStartupAttachmentAddedAfterTerraformValidation": true,
+            "startupExecutedOnProvisionedVM": false
+          },
+          "hostAdmissionEvidence": {
+            "AMD64GitHubHost": {
+              "run": "https://github.com/tamird/gvisor/actions/runs/47380077738",
+              "KVMAPIVersion": 12,
+              "rootOnly": true
+            },
+            "ARM64GitHubHost": {
+              "run": "https://github.com/tamird/gvisor/actions/runs/47380074864",
+              "KVMDevice": "absent"
+            },
+            "limits": "These host probes do not establish BuildBuddy hardware execution; the new pilot uses BuildBuddy."
+          },
+          "cloudAndAccess": {
+            "activeGCPProject": "unset at root check",
+            "provisioningAuthorized": false,
+            "approvedProject": null,
+            "approvedSpendingCeiling": null,
+            "restrictedBuildBuddyTenantAppLinkOwner": null,
+            "separateExecutorKeyCreationOwner": null,
+            "keyValuesRecorded": false
+          },
+          "nextRequirements": "Identify approved project/spending ceiling and access owners; validate permissions, hardware images, placement and cleanup before any full matrix. No provisioning or credentials action performed by tracker owner.",
+          "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher."
         }
       },
-      "updatedAt": "2026-12-04T16:10:14.511261+00:00",
+      "updatedAt": "2026-12-04T17:04:18.961904+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -124003,9 +124080,30 @@
         {
           "label": "Official Docker and OCI device configuration options",
           "url": "https://www.buildbuddy.io/docs/config-all-options/"
+        },
+        {
+          "label": "Fork-only RBE device pilot source",
+          "url": "https://github.com/tamird/gvisor/commit/c66fd66b8811a6baa59570a8d9e969161e02b3d3"
+        },
+        {
+          "label": "AMD64 GitHub-host KVM API admission only",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47380077738"
+        },
+        {
+          "label": "ARM64 GitHub-host device absence",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47380074864"
         }
       ],
-      "additionalReviews": []
+      "additionalReviews": [],
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Identify RBE pilot project, budget and access owners",
+        "url": "https://github.com/gvisor/gvisor/issues/17832",
+        "summary": "Which approved project/spending ceiling and restricted BuildBuddy access owners should root use for the prepared fork-only pilot?",
+        "body": "Which approved GCP project and spending ceiling (currency and period) should the fork-only RBE device pilot use? Who owns the restricted BuildBuddy tenant/app link and creation of its separate executor key?\n\nThe prepared source is c66fd66b88. Only graph analysis and configuration/syntax checks are established; no BuildBuddy hardware execution or provisioning is authorized. Provide the project, ceiling and responsible owners only; do not put key values in this tracker.",
+        "requestedAt": "2026-12-04T17:04:18.961904+00:00"
+      }
     },
     {
       "id": "pr:kiron1/bazel-compile-commands:236",
@@ -174787,5 +174885,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:39:13.590862+00:00"
+  "updatedAt": "2026-12-04T17:04:18.961904+00:00"
 }
