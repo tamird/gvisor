@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:16:43.423386+00:00",
+    "updatedAt": "2026-12-04T16:37:40.035973+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12714,32 +12714,120 @@
       "id": "branch:rbe-license-headers",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-license-headers",
-      "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
-      "title": "Run added-file license header checks through Bazel",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-license-headers",
+      "ref": "recovery/bazel-license-header-ready-20261204",
+      "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+      "title": "Run added-file license checks through Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
       "group": "rbe",
-      "status": "scope pending",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Public source-reviewed migration of the existing license-header lane to declared added-file inputs and its existing shell policy. Immutable comparison revisions retain added-only selection; current contents and missing paths are watched, and outside-checkout symlink targets are rejected before transfer. Independent review 6aa3ca3b94e9 closes seven actual actions covering unconfigured rejection, same-revision absent/invalid/corrected files and a mixed invocation. Those two original parent harnesses remain FAILED on fixture/capture defects, with existing CAS recovery. The later reviewed one-invocation integration 11890 passes this owner alongside ten other shared checks and checks 47 actual added files. No full license audit or ARM/Mac execution is claimed. Upstream extraction/review is pending; no policy change.",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-04T16:37:40.035973+00:00",
+      "summary": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
       "followup": {
+        "owner": "root",
+        "nextAction": "Tamir reviews exact b1764fcde4 and decides whether to open one upstream PR. Root owns delivery after approval; no upstream publication or duplicate qualification before then.",
+        "recheckCondition": "Tamir answers the exact-source opening request or a substantive source issue requires revision.",
+        "observedAt": "2026-11-17T19:58:25.300858+00:00",
+        "sourceHead": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+        "historicalExtractionScopes": [
+          {
+            "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
+            "summary": "Public source-reviewed migration of the existing license-header lane to declared added-file inputs and its existing shell policy. Immutable comparison revisions retain added-only selection; current contents and missing paths are watched, and outside-checkout symlink targets are rejected before transfer. Independent review 6aa3ca3b94e9 closes seven actual actions covering unconfigured rejection, same-revision absent/invalid/corrected files and a mixed invocation. Those two original parent harnesses remain FAILED on fixture/capture defects, with existing CAS recovery. The later reviewed one-invocation integration 11890 passes this owner alongside ten other shared checks and checks 47 actual added files. No full license audit or ARM/Mac execution is claimed. Upstream extraction/review is pending; no policy change.",
+            "status": "scope pending",
+            "sourceScope": "Historical integration evidence; not qualification of the new four-file extraction."
+          }
+        ],
+        "historicalBranchRefObservations": [
+          {
+            "repo": "tamird/gvisor",
+            "ref": "rbe-license-headers",
+            "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
+            "observedAt": "2026-11-17T19:58:25.300858+00:00",
+            "state": "present",
+            "canonicalPRs": [],
+            "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
+            "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
+            "owner": "root"
+          }
+        ],
+        "curatedAt": "2026-12-04T16:37:40.035973+00:00",
+        "disposition": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
+        "stage": "Reviewed extraction; one exact-source opening decision pending.",
+        "scope": {
+          "files": [
+            "MODULE.bazel",
+            "tools/BUILD",
+            "tools/check_license_headers.sh",
+            "tools/license_header_sources.bzl"
+          ],
+          "sharedWholeTreeIndex": false,
+          "testRBEScripts": false,
+          "multiTargetCallerMigrated": false,
+          "baseHeadConfiguration": "Explicit base/head through repo_env"
+        },
+        "qualification": {
+          "nativeCLI": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47375279085",
+            "result": "PASS",
+            "inputs": "Two real Go exporter files",
+            "scope": "Prior 7d1b090253 source, not a new final-native run."
+          },
+          "RBE": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47376585883",
+            "result": "PASS",
+            "inputs": "Two real Go exporter files, with an excluded outside-checkout symlink intentionally present",
+            "scope": "Revised extraction prior to final Buildifier-only changes."
+          },
+          "independentReview": {
+            "source": "6f6aa4dcec12fc589d4df904cb05f463de7fce10",
+            "result": "CLEAR after path-parity correction"
+          },
+          "finalFormatting": {
+            "source": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+            "delta": "Only MODULE blank line and tools/BUILD load ordering; verified directly against 6f6aa4dcec.",
+            "check": "Buildifier --mode=check --lint=warn",
+            "result": "PASS; root terminal handoff"
+          },
+          "supersededCIPlan": {
+            "failure": "Step-scoped PATH variable in first CI-only plan",
+            "replaced": true
+          },
+          "provenance": "Root exact-source terminal/review handoffs; immutable final source URL and Git diff verified; no duplicate qualification."
+        },
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "rbe-license-headers",
-          "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
-          "observedAt": "2026-11-17T19:58:25.300858+00:00",
+          "ref": "recovery/bazel-license-header-ready-20261204",
+          "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
           "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "observedAt": "2026-12-04T16:37:40.035973+00:00",
+          "method": "Exact git ls-remote ref and immutable GitHub commit readback"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+        "baseHead": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+        "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+        "title": "Run added-file license checks through Bazel",
+        "summary": "Open a one-commit PR for the reviewed four-file extraction?",
+        "body": "Open a one-commit PR for b1764fcde4, “Run added-file license checks through Bazel”? It extracts the existing checker, preserves its shell entry point, and declares only policy-selected files before mirroring or validation.\n\nThe revised check passed on two real exporter files on BuildBuddy RBE with an excluded outside-checkout symlink present. The earlier native CLI proof remains scoped to its prior source. Independent review is clear after the path-parity correction; the final difference is Buildifier formatting only, and its check passed.\n\nCallers can supply base/head through repo_env; no multi-target caller is migrated.",
+        "requestedAt": "2026-12-04T16:37:40.035973+00:00",
+        "reviewCommand": "git show b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
+      },
+      "evidence": [
+        {
+          "label": "Exact reviewed four-file extraction",
+          "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
         },
-        "owner": "root",
-        "nextAction": "Extract the existing Run added-file license header checks through Bazel work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "46f60ead2225ac7ca6273a0d0874219fbdf8d066"
-      }
+        {
+          "label": "Revised extraction: real exporter inputs on RBE",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47376585883"
+        },
+        {
+          "label": "Earlier native shell entry-point proof",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47375279085"
+        }
+      ]
     },
     {
       "id": "branch:benchmark-remove-unused-ip",
@@ -174691,5 +174779,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:16:43.423386+00:00"
+  "updatedAt": "2026-12-04T16:37:40.035973+00:00"
 }
