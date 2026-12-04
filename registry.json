@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:46:27.353735+00:00",
+    "updatedAt": "2026-12-04T22:53:17.810009+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -82331,8 +82331,8 @@
       "url": "https://github.com/google/gvisor/pull/16928",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T22:50:12.396659+00:00",
-      "summary": "Equivalent bootstrap-recovery rebase 02c5773ca6 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
+      "updatedAt": "2026-12-04T22:53:17.810009+00:00",
+      "summary": "Exact 02c5773ca6 is APPROVED/MERGEABLE with both Do checks, DCO and main 56391 SUCCESS; First Pass 3837 is the sole CI failure. Native structured metadata confirms 26 daily-quota exit80 jobs, plus a dependent close gate with no exit code; upload and one AMD syscall job passed. Empty public logs do not erase the positive quota evidence. Equivalent recovery already delivered; no repeat rebase, retry or outreach.",
       "evidence": [
         {
           "label": "Fresh positive analyzer, retained timeout and eight required unlocked-access observations",
@@ -82356,11 +82356,11 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "02c5773ca63343a29933470d499b394dbc48bfdd",
         "observedAt": "2026-12-03T22:49:30.634810+00:00",
-        "disposition": "Equivalent bootstrap-recovery rebase 02c5773ca6 is published with unchanged logical patch and DCO. The factual notice is verified, DCO passes, and new-head native CI is running. Existing qualification and historical approvals retain their source scope; pending review requests are preserved.",
-        "nextAction": "Follow exact-head upstream CI and maintainer review through the existing collector. Do not repeat unchanged qualification or duplicate pending review requests.",
+        "disposition": "Exact 02c5773ca6 is APPROVED/MERGEABLE with both Do checks, DCO and main 56391 SUCCESS; First Pass 3837 is the sole CI failure. Native structured metadata confirms 26 daily-quota exit80 jobs, plus a dependent close gate with no exit code; upload and one AMD syscall job passed. Empty public logs do not erase the positive quota evidence. Equivalent recovery already delivered; no repeat rebase, retry or outreach.",
+        "nextAction": "Root follows actual First Pass quota/admission recovery or a changed check on exact 02c5773ca6, preserving existing approvals/requests. Equivalent recovery already delivered; no repeat rebase, manual retry, duplicate diagnosis or outreach.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/41723394622/artifacts/13272764172",
           "https://github.com/google/gvisor/pull/16928",
@@ -82372,7 +82372,7 @@
         ],
         "providerHead": "7cc517cf12c1e38e8e09a3a2149c51b538af8d9e",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI result, substantive reviewer feedback or source/import lifecycle change.",
+        "recheckCondition": "Actual exact-head First Pass/admission/check change or substantive existing review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -82397,7 +82397,7 @@
           }
         ],
         "technicalOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-03T22:50:12.396659+00:00",
+        "curatedAt": "2026-12-04T22:53:17.810009+00:00",
         "stage": "Equivalent bootstrap-recovery rebase and factual notice delivered; CI/review follow-up.",
         "currentRebase": {
           "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
@@ -82433,8 +82433,46 @@
           "build": 3837,
           "url": "https://buildkite.com/gvisor/first-pass/builds/3837",
           "deniedJobs": 26,
-          "classification": "Root verified daily-quota denials on this published head; no source failure inferred. Later sibling admission does not erase this result.",
-          "provenance": "Root canonical provider evidence"
+          "classification": "Same-build native stack_error_detail explicitly confirms daily 36000 compute-minute quota on 26 exit80 jobs.27 nonpassing includes close gate waiting_failed/null exit. Upload and one AMD syscall job passed; no general admission/reset inference.",
+          "provenance": "Root canonical provider evidence",
+          "structuredRecheckAt": "2026-12-04T22:51:27.362126+00:00"
+        },
+        "currentFirstPassDisposition": {
+          "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
+          "build": 3837,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3837",
+          "jobs": 29,
+          "exit80QuotaFailures": 26,
+          "explicitNativeMessage": "Author with GitHub ID 1535036 has reached 1 day quota of 36000 compute-minutes",
+          "nonpassingCloseGate": {
+            "state": "waiting_failed",
+            "exit": null
+          },
+          "passed": {
+            "upload": true,
+            "AMD64Syscall": true
+          },
+          "publicLogs": "Empty on the failed exit80 jobs; does not contradict affirmative structured quota evidence",
+          "evidence": [
+            "https://buildkite.com/gvisor/first-pass/builds/3837#01a23e18-fe56-4ca4-a8d4-cdc33e2057b5",
+            "https://buildkite.com/gvisor/first-pass/builds/3837#01a23e18-fe5b-4501-9b43-6812a7312094",
+            "https://buildkite.com/gvisor/first-pass/builds/3837#01a23e18-fe5c-486a-8531-43e8e770b55c"
+          ],
+          "readAt": "2026-12-04T22:51:27.362126+00:00",
+          "provenance": "Canonical public structured job records; root sampled empty logs separately"
+        },
+        "nativeGateCheckpoint": {
+          "head": "02c5773ca63343a29933470d499b394dbc48bfdd",
+          "review": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "main": {
+            "build": 56391,
+            "state": "SUCCESS"
+          },
+          "onlyCIFailure": "First Pass 3837"
         }
       },
       "settledReviews": [
@@ -83600,8 +83638,8 @@
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:51.199074+00:00",
-      "summary": "Published the patch-equivalent rebase d39380bf0 and notified reviewers. Main pipeline 56203 failed on the previous head while the pre-command hook looked up an obsolete branch. Upstream removed the lookup in 909c3dce2. The old First Pass 3442 failed quota admission.",
+      "updatedAt": "2026-12-04T22:53:17.810009+00:00",
+      "summary": "Exact d39380bf0 is APPROVED/MERGEABLE with both Do checks, DCO and main 56359 SUCCESS; First Pass 3781 is the sole CI failure. Two cgroupv2 failures passed on retry, then the terminal syscall shard clone timed out connecting to github.com:443. Equivalent recovery already delivered; follow actual changed First Pass state, no repeat rebase, retry or outreach.",
       "evidence": [
         {
           "label": "Proposed Make change (b79cad511)",
@@ -83658,8 +83696,8 @@
         "sourceHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
         "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "Published the patch-equivalent rebase d39380bf0 and notified reviewers. Main pipeline 56203 failed on the previous head while the pre-command hook looked up an obsolete branch. Upstream removed the lookup in 909c3dce2. The old First Pass 3442 failed quota admission.",
-        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
+        "disposition": "Exact d39380bf0 is APPROVED/MERGEABLE with both Do checks, DCO and main 56359 SUCCESS; First Pass 3781 is the sole CI failure. Two cgroupv2 failures passed on retry, then the terminal syscall shard clone timed out connecting to github.com:443. Equivalent recovery already delivered; follow actual changed First Pass state, no repeat rebase, retry or outreach.",
+        "nextAction": "Root follows actual First Pass recovery or a changed check on exact d39380bf0 and existing review. Preserve observed cgroupv2 retries and clone timeout without source attribution; no repeat rebase, manual retry or outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -83698,7 +83736,7 @@
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
           "https://buildkite.com/gvisor/pipeline/builds/56203"
         ],
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "recheckCondition": "Actual exact-head First Pass/check change or substantive existing review feedback.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -83750,7 +83788,29 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T15:46:03.204916+00:00"
+        "curatedAt": "2026-12-04T22:53:17.810009+00:00",
+        "currentFirstPassDisposition": {
+          "head": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+          "build": 3781,
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3781",
+          "cgroupv2": "Two failed attempts, then passed on retry",
+          "terminalSyscallFailure": "Clone timed out connecting to github.com:443",
+          "scope": "Actual setup/network endpoint failure; no source regression or root cause of network reachability established",
+          "provenance": "Root canonical tools/buildkite reader/log inspection"
+        },
+        "nativeGateCheckpoint": {
+          "head": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+          "review": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "main": {
+            "build": 56359,
+            "state": "SUCCESS"
+          },
+          "onlyCIFailure": "First Pass 3781"
+        }
       },
       "dcoAmendment": {
         "oldHead": "b79cad51119968aff3e0027237e3d646d00b6a4c",
@@ -178266,17 +178326,17 @@
           "url": "https://github.com/gvisor/gvisor/pull/18051"
         }
       ],
-      "summary": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
-      "nextStep": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
-      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
+      "summary": "Quota source c872f43d23 merged, but running revision and realized refunds remain unverified. Tracked deployment search found only source/BUILD/Gazelle references, no manifest/version receipt. Refund success has no public marker; failure warnings cannot establish successful refunds. Verification requires running-version provenance and authorized quota ledger/allocation evidence.",
+      "nextStep": "Verify the actual running coordinator revision, then inspect already-authorized quota ledger credits and admitted VM allocation lifetimes. Preserve minute rounding, observation/restart/ambiguous-failure limits; job finish or later admission alone does not prove a refund. No credentials, deployment, access expansion or outreach.",
+      "updatedAt": "2026-12-04T22:53:17.810009+00:00",
       "followup": {
         "owner": "approved_rebase_queue",
-        "disposition": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
-        "nextAction": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
-        "recheckCondition": "Actual deployed coordinator version is verified, then source-bound admitted VM lifetime and credit evidence becomes available.",
-        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
+        "disposition": "Quota source c872f43d23 merged, but running revision and realized refunds remain unverified. Tracked deployment search found only source/BUILD/Gazelle references, no manifest/version receipt. Refund success has no public marker; failure warnings cannot establish successful refunds. Verification requires running-version provenance and authorized quota ledger/allocation evidence.",
+        "nextAction": "Verify the actual running coordinator revision, then inspect already-authorized quota ledger credits and admitted VM allocation lifetimes. Preserve minute rounding, observation/restart/ambiguous-failure limits; job finish or later admission alone does not prove a refund. No credentials, deployment, access expansion or outreach.",
+        "recheckCondition": "Running-version provenance or authorized ledger/allocation receipt becomes available.",
+        "curatedAt": "2026-12-04T22:53:17.810009+00:00",
         "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
-        "stage": "Merged #18051; actual deployment/refunds unverified.",
+        "stage": "Source landed; deployment and actual credits unverified",
         "qualification": {
           "source": "de4adac93f1acbfde6a4ffc26134ff0b0351d1c0",
           "ci": "1c02851b82e5e05f87872de41c6674413e0ff62f",
@@ -178578,7 +178638,18 @@
           "verified": false,
           "requiredCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
           "realizedRefundsVerified": false,
-          "nextEvidence": "Running coordinator version, followed by admitted VM allocation lifetimes and corresponding credit records."
+          "nextEvidence": "Running coordinator revision, then authorized quota ledger credits tied to admitted VM allocation lifetimes. No access expansion.",
+          "trackedDeploymentSearch": {
+            "scope": "Tracked .github/.buildkite and other repository paths",
+            "matches": "Only source/BUILD/Gazelle references",
+            "deploymentManifestOrVersionReceipt": "Not found",
+            "limit": "Does not establish private deployment state"
+          },
+          "publicRefundMarker": {
+            "success": "No public success marker emitted",
+            "failure": "Refund failure logs warnings",
+            "limit": "Absence of warnings/success logs does not prove deployment or realized refunds"
+          }
         }
       },
       "recheckCondition": "Substantive #18051 review, CI or quota-admission event.",
@@ -178624,5 +178695,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:46:27.353735+00:00"
+  "updatedAt": "2026-12-04T22:53:17.810009+00:00"
 }
