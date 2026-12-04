@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T18:07:24.066265+00:00",
+    "updatedAt": "2026-12-04T18:21:28.773539+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -123322,13 +123322,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Measured NoGo results and the five-build main-pipeline elapsed baseline retain their existing scope; no full Buildkite parity, causal critical path or RBE speedup is established. Pilot source 7c0af2e815 has fixture-verified device-result checks and rootless runsc, without hardware execution. Dedicated project billing and Compute/Secret Manager are enabled, with two empty automatic-replication executor secret containers and no VMs. The remaining user action is storing two independent executor-enabled BuildBuddy keys directly in Secret Manager. Shapes and quotas are listed in us-central1-a/b/c; actual Spot capacity is unverified. Published combined two-hour compute is about $1.04; network/disk/image extras are still being bounded under the approved $10 Spot-only ceiling.",
+      "summary": "Pilot source 0cdfdd655 checksum-pins executor/crun and declares the CUDA sample as a Bazel runfile; managed compile uses the pinned public CUDA12.8.1 image and only GPU TestRunner uses its dedicated worker. Local aquery and independent review support configuration, not hardware execution. One no-key/no-public-IP L4 Spot preflight was denied by global project GPU quota0 despite regional Spot L4 quota1. The single existing preference requests1, grants0 and is reconciling; root owns recheck without zone/on-demand retry. One nested-KVM N2 Spot admitted, but short observation collected no startup markers, so no KVM capability is established. Instance and boot disk were deleted; both inventories are empty. The two-key Secret Manager question remains, with the initial $10 Spot-only ceiling and real workload/cleanup gates.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Measured NoGo results and the five-build main-pipeline elapsed baseline retain their existing scope; no full Buildkite parity, causal critical path or RBE speedup is established. Pilot source 7c0af2e815 has fixture-verified device-result checks and rootless runsc, without hardware execution. Dedicated project billing and Compute/Secret Manager are enabled, with two empty automatic-replication executor secret containers and no VMs. The remaining user action is storing two independent executor-enabled BuildBuddy keys directly in Secret Manager. Shapes and quotas are listed in us-central1-a/b/c; actual Spot capacity is unverified. Published combined two-hour compute is about $1.04; network/disk/image extras are still being bounded under the approved $10 Spot-only ceiling.",
-        "nextAction": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
-        "recheckCondition": "User stores the matching enabled secret versions or root supplies bootstrap/device-admission evidence. No duplicate key question or provisioning by tracker owner.",
+        "disposition": "Pilot source 0cdfdd655 checksum-pins executor/crun and declares the CUDA sample as a Bazel runfile; managed compile uses the pinned public CUDA12.8.1 image and only GPU TestRunner uses its dedicated worker. Local aquery and independent review support configuration, not hardware execution. One no-key/no-public-IP L4 Spot preflight was denied by global project GPU quota0 despite regional Spot L4 quota1. The single existing preference requests1, grants0 and is reconciling; root owns recheck without zone/on-demand retry. One nested-KVM N2 Spot admitted, but short observation collected no startup markers, so no KVM capability is established. Instance and boot disk were deleted; both inventories are empty. The two-key Secret Manager question remains, with the initial $10 Spot-only ceiling and real workload/cleanup gates.",
+        "nextAction": "Root rechecks the existing gvisor-rbe-pilot-one-spot-gpu quota preference (preferred1, granted0, reconciling). No zone retry or on-demand substitution. Keep the existing independent executor-key Secret Manager request; Tamir has no quota action unless GCP demands it. Preserve initial $10 Spot-only ceiling, bootstrap/device proof, real workload and cleanup gates; current instances and disks are empty.",
+        "recheckCondition": "Existing provider quota preference changes, user stores the matching enabled secret versions, or root supplies actual startup/device/workload/cleanup evidence. No duplicate watcher or new quota request.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123358,7 +123358,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
+        "curatedAt": "2026-12-04T18:21:28.773539+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123852,11 +123852,11 @@
           "scope": "Provider documentation added to existing RBE execution/routing work; no new card, source proposal or issue edit."
         },
         "manualDevicePilot": {
-          "source": "7c0af2e815561aa9801102730b2d8ccf45e99d9a",
+          "source": "0cdfdd6552314e1a5259034be7eb0d079dc723d6",
           "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
-          "commitURL": "https://github.com/tamird/gvisor/commit/7c0af2e815561aa9801102730b2d8ccf45e99d9a",
+          "commitURL": "https://github.com/tamird/gvisor/commit/0cdfdd6552314e1a5259034be7eb0d079dc723d6",
           "owner": "root",
-          "recordedAt": "2026-12-04T17:53:19.298523+00:00",
+          "recordedAt": "2026-12-04T18:21:28.773539+00:00",
           "scope": {
             "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
@@ -123902,7 +123902,7 @@
           },
           "cloudAndAccess": {
             "activeGCPProject": "gvisor-rbe-pilot-tamird",
-            "provisioningAuthorized": false,
+            "provisioningAuthorized": "Root-owned bounded pilot only, under initial $10 Spot ceiling and remaining admission/cleanup gates.",
             "approvedProject": null,
             "approvedSpendingCeiling": "$10 initial pilot",
             "keyValuesRecorded": false,
@@ -123937,9 +123937,10 @@
               "secretAccess": "Each has secretAccessor on only its matching executor secret",
               "VMCount": 0,
               "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
-            }
+            },
+            "diskCount": 0
           },
-          "nextRequirements": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
+          "nextRequirements": "Root rechecks the existing gvisor-rbe-pilot-one-spot-gpu quota preference (preferred1, granted0, reconciling). No zone retry or on-demand substitution. Keep the existing independent executor-key Secret Manager request; Tamir has no quota action unless GCP demands it. Preserve initial $10 Spot-only ceiling, bootstrap/device proof, real workload and cleanup gates; current instances and disks are empty.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -123958,7 +123959,7 @@
             "documentationOnlyNotLiveEnforcementProof": true
           },
           "manualFullMatrixHeld": true,
-          "provisioningAuthorized": false,
+          "provisioningAuthorized": "Bounded Spot preflight performed by root; further work retains quota, budget, workload and cleanup gates.",
           "appSettingChanges": false,
           "repositoryLink": {
             "repository": "tamird/gvisor",
@@ -123981,7 +123982,7 @@
               "standardCPUs": 200,
               "CPUQuotaScope": "Google documents standard CPU quota applies when no dedicated preemptible CPU quota exists."
             },
-            "actualSpotCapacityVerified": false,
+            "actualSpotCapacityVerified": "One N2 Spot admitted; GPU request blocked by global project quota before capacity could be established.",
             "publishedComputePricesUSDPerHour": {
               "N2": 0.116512,
               "G2": 0.402748
@@ -123992,7 +123993,49 @@
             "provenance": "Root verified pilot infrastructure/quota/price milestone; no duplicate cloud reads by tracker owner.",
             "recordedAt": "2026-12-04T18:02:01.683453+00:00"
           },
-          "bootstrapRegistrationVerified": false
+          "bootstrapRegistrationVerified": false,
+          "startupAdmission": {
+            "executorAndCrun": "Checksum-pinned",
+            "installerAndHostNATReview": "Verified; independent review passed",
+            "CUDACompile": "Declared Bazel runfile; pinned public CUDA12.8.1 image used only by managed compile",
+            "dedicatedGPUPlacement": "Only GPU TestRunner uses dedicated worker",
+            "localAquery": {
+              "invocation": "6934486d-4007-421b-82a5-f103463e1fb7",
+              "scope": "Analysis only; no device execution claim"
+            },
+            "independentReview": "CLEAR per root handoff"
+          },
+          "providerPreflight": {
+            "owner": "root",
+            "GPU": {
+              "attempts": 1,
+              "request": "No-key, no-public-IP, 15-minute L4 Spot preflight",
+              "admission": "DENIED",
+              "reason": "GPUS-ALL-REGIONS-per-project=0",
+              "regionalSpotL4Quota": 1,
+              "quotaPreference": {
+                "name": "gvisor-rbe-pilot-one-spot-gpu",
+                "preferred": 1,
+                "granted": 0,
+                "reconciling": true
+              },
+              "nextStep": "Recheck the same provider quota request; no zone retry or on-demand substitution. No Tamir action unless GCP requires it."
+            },
+            "KVM": {
+              "shape": "N2 Spot with nested KVM",
+              "admission": "One instance admitted",
+              "observation": "Short observation collected no startup markers",
+              "KVMCapabilityEstablished": false,
+              "cleanup": "Instance deleted with boot disk"
+            },
+            "finalInventory": {
+              "instances": 0,
+              "disks": 0,
+              "evidence": "Root verified instances list and disks list empty"
+            },
+            "provenance": "Root source/provider/cleanup milestone; no repeated cloud query or test by tracker owner.",
+            "recordedAt": "2026-12-04T18:21:28.773539+00:00"
+          }
         },
         "historicalDevicePilotMilestones": [
           {
@@ -124054,6 +124097,149 @@
             },
             "nextRequirements": "Identify approved project/spending ceiling and access owners; validate permissions, hardware images, placement and cleanup before any full matrix. No provisioning or credentials action performed by tracker owner.",
             "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher."
+          },
+          {
+            "source": "7c0af2e815561aa9801102730b2d8ccf45e99d9a",
+            "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
+            "commitURL": "https://github.com/tamird/gvisor/commit/7c0af2e815561aa9801102730b2d8ccf45e99d9a",
+            "owner": "root",
+            "recordedAt": "2026-12-04T17:53:19.298523+00:00",
+            "scope": {
+              "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
+              "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
+              "newPR": false,
+              "issueEdit": false
+            },
+            "analysis": {
+              "invocation": "06af07ce-ace6-4b4e-9c94-97d830200c7f",
+              "result": "SUCCESS",
+              "actions": 0,
+              "TestRunnerPools": {
+                "KVM": "gvisor-kvm",
+                "CUDA": "gvisor-gpu"
+              },
+              "deviceTestArchitecture": "AMD64",
+              "user": "root",
+              "network": "off",
+              "isolation": "OCI",
+              "repositoryCacheMissingLocalKeyDidNotBlockAnalysis": true,
+              "limits": "Historical zero-action analysis for the recorded prior source; not new hardware execution or revalidation of the latest matrix.",
+              "sourceContext": "c66fd66b8811a6baa59570a8d9e969161e02b3d3"
+            },
+            "configurationChecks": {
+              "TerraformCLI": "1.13.5",
+              "googleProvider": "7.21.0",
+              "terraformValidate": "PASS on original VM configuration before final metadata startup attachment",
+              "startupBashSyntax": "PASS",
+              "startupPythonSyntax": "PASS",
+              "finalStartupAttachmentAddedAfterTerraformValidation": true,
+              "startupExecutedOnProvisionedVM": false
+            },
+            "hostAdmissionEvidence": {
+              "AMD64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380077738",
+                "KVMAPIVersion": 12,
+                "rootOnly": true
+              },
+              "ARM64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380074864",
+                "KVMDevice": "absent"
+              },
+              "limits": "These host probes do not establish BuildBuddy hardware execution; the new pilot uses BuildBuddy."
+            },
+            "cloudAndAccess": {
+              "activeGCPProject": "gvisor-rbe-pilot-tamird",
+              "provisioningAuthorized": false,
+              "approvedProject": null,
+              "approvedSpendingCeiling": "$10 initial pilot",
+              "keyValuesRecorded": false,
+              "activeSelectedAccount": "Authorized local session verified by root; identity value not recorded",
+              "SpotOnly": true,
+              "budgetProvenance": "Tamir explicitly confirmed initial $10 ceiling, Spot only, through the pilot side thread; relayed by root.",
+              "executorKeyHandling": "Create independent BuildBuddy executor-enabled keys and save each directly as an enabled version in its matching Secret Manager container. No values in chat/tracker; root uses numbered versions.",
+              "projectCreationAuthorized": true,
+              "remainingPrerequisite": "Two independent Executor key (for self-hosted executors) keys stored as enabled versions in matching Secret Manager containers.",
+              "billingEnabled": true,
+              "eligibleBillingAccounts": "Root verified one eligible account; account identifier not recorded",
+              "projectSetupProvenance": "Root verified completed login, dedicated project creation and billing link.",
+              "enabledAPIs": [
+                "Compute Engine",
+                "Secret Manager"
+              ],
+              "VMCount": 0,
+              "secretContainers": [
+                {
+                  "name": "gvisor-rbe-executor-kvm",
+                  "replication": "automatic",
+                  "versions": "empty at root observation"
+                },
+                {
+                  "name": "gvisor-rbe-executor-gpu",
+                  "replication": "automatic",
+                  "versions": "empty at root observation"
+                }
+              ],
+              "workerServiceAccounts": {
+                "count": 2,
+                "secretAccess": "Each has secretAccessor on only its matching executor secret",
+                "VMCount": 0,
+                "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
+              }
+            },
+            "nextRequirements": "User creates two independent executor-enabled keys in the linked personal BuildBuddy organization and saves enabled versions directly into matching Secret Manager containers. Root checks numbered versions, bootstrap registration and actual workflow visibility, bounds network/disk/image extras, and verifies device admission/teardown before the held matrix. No VMs exist; actual Spot capacity remains unverified.",
+            "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
+            "rootlessRunsc": {
+              "sourcePrefix": "bfe757",
+              "rootless": true,
+              "CAP_SYS_ADMIN_added": false
+            },
+            "smokeVerifier": {
+              "contract": "BEP must show one uncached remote PASSED action per label; JUnit must contain exactly one expected passing, unskipped case.",
+              "localFixtureResult": "Accepted positive fixture and rejected cached/skipped fixtures.",
+              "componentRevision": "9848e1bf8b3703a6b40f2c04151d62d4699d9ced",
+              "liveHardwareProof": false
+            },
+            "readmeTrustBoundary": {
+              "independentBuildBuddyOrgCacheKeyTrustBoundary": true,
+              "deviceAdmissionAndTeardownBeforeMatrix": true,
+              "documentationOnlyNotLiveEnforcementProof": true
+            },
+            "manualFullMatrixHeld": true,
+            "provisioningAuthorized": false,
+            "appSettingChanges": false,
+            "repositoryLink": {
+              "repository": "tamird/gvisor",
+              "personalBuildBuddyLink": "User confirmed it worked",
+              "forkWorkflowVisibilityIndependentlyVerified": false,
+              "nativeForkPilotSourceChecks": "Empty list at root observation",
+              "GitHubAppInstallEnumeration": "Current GitHub credential cannot enumerate installs",
+              "nextVisibilityStep": "UI-only smoke remains a verification task, not a user decision.",
+              "appSettingsChangedByTrackerOwner": false
+            },
+            "spotAdmission": {
+              "zones": [
+                "us-central1-a",
+                "us-central1-b",
+                "us-central1-c"
+              ],
+              "bothPlannedShapesListed": true,
+              "quota": {
+                "preemptibleL4": 1,
+                "standardCPUs": 200,
+                "CPUQuotaScope": "Google documents standard CPU quota applies when no dedicated preemptible CPU quota exists."
+              },
+              "actualSpotCapacityVerified": false,
+              "publishedComputePricesUSDPerHour": {
+                "N2": 0.116512,
+                "G2": 0.402748
+              },
+              "twoHourCombinedComputeEstimateUSD": 1.03852,
+              "extras": "Network, disk and image costs still being bounded.",
+              "scope": "Listed shapes, quotas and published prices do not prove Spot capacity or successful provisioning.",
+              "provenance": "Root verified pilot infrastructure/quota/price milestone; no duplicate cloud reads by tracker owner.",
+              "recordedAt": "2026-12-04T18:02:01.683453+00:00"
+            },
+            "bootstrapRegistrationVerified": false
           }
         ],
         "observedMainPipelineElapsedBaseline": {
@@ -124114,7 +124300,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
+      "updatedAt": "2026-12-04T18:21:28.773539+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -124457,6 +124643,10 @@
         {
           "label": "Observed main pipeline elapsed sample 56474",
           "url": "https://buildkite.com/gvisor/pipeline/builds/56474"
+        },
+        {
+          "label": "Latest checksum-pinned device pilot source",
+          "url": "https://github.com/tamird/gvisor/commit/0cdfdd6552314e1a5259034be7eb0d079dc723d6"
         }
       ],
       "additionalReviews": [],
@@ -175517,5 +175707,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:07:24.066265+00:00"
+  "updatedAt": "2026-12-04T18:21:28.773539+00:00"
 }
