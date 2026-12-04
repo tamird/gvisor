@@ -40,8 +40,7 @@ for (const node of nodes) {
     if (vm.runInContext('alreadyReviewed(node, decision)', context)) {
       throw new Error(`Already reviewed: ${node.id} at ${decision.head || decision.url}`);
     }
-    if (node.type === 'branch' && decision.kind === 'proposal' &&
-        (node.refinement || node.settledReviews?.some(review => review.kind === 'proposal' && review.head !== decision.head)) &&
+    if (vm.runInContext('proposalNeedsComparison(node, decision, candidateSnapshot.prs, candidateRegistry.meta.repo, candidateSnapshot.publishedDecisions?.[node.id])', context) &&
         !vm.runInContext('refinementComparison(node, decision)', context)) {
       throw new Error(`Missing range-diff for revised proposal: ${node.id} at ${decision.head}`);
     }

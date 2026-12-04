@@ -4266,3 +4266,39 @@ test('an open review page discovers changed PRs and reports a failed later check
   assert.equal(vm.runInContext('reviewScanAt', c), checked);
   assert.match(vm.runInContext('reviewScanMessage', c), /429/);
 });
+
+test('withdrawn opening proposals need no comparison until approved or published', () => {
+  const c = client(), before = 'a'.repeat(40), after = 'b'.repeat(40);
+  c.node = { type: 'branch', repo: 'tamird/gvisor', ref: 'proposal', head: after };
+  c.decision = { kind: 'proposal', head: after };
+  c.prs = []; c.receipts = [];
+  const needsComparison = () => vm.runInContext(
+    'proposalNeedsComparison(node, decision, prs, "google/gvisor", receipts)', c);
+  for (const outcome of ['withdrawn', 'revision-requested']) {
+    const review = { kind: 'proposal', head: before, outcome,
+      url: 'https://github.com/tamird/gvisor/commit/' + before };
+    c.node.settledReviews = [review];
+    assert.equal(needsComparison(), false, outcome);
+    for (const approval of [{ outcome: 'approved' }, { outcome: 'APPROVED' },
+      { outcome: 'approved-with-changes' }, { approvalOutcome: 'approved' },
+      { status: 'delivered' }, { postedURL: 'https://github.com/google/gvisor/pull/1' }]) {
+      c.receipts = [{ kind: 'proposal', head: before, ...approval }];
+      assert.equal(needsComparison(), true, JSON.stringify(approval));
+    }
+    c.receipts = [];
+    c.prs = [{ repo: 'google/gvisor', number: 1, head: before,
+      url: 'https://github.com/google/gvisor/pull/1', headRepo: 'tamird/gvisor',
+      ref: 'proposal', status: 'merged' }];
+    assert.equal(needsComparison(), true, 'published predecessor');
+    c.prs[0].status = 'closed';
+    assert.equal(needsComparison(), true, 'closed published predecessor');
+    c.prs = [];
+    c.node.refinement = { before: { head: before }, after: { head: after } };
+    assert.equal(needsComparison(), true, 'explicit refinement');
+    delete c.node.refinement;
+  }
+  for (const outcome of ['approved', 'changes-requested', undefined]) {
+    c.node.settledReviews = [{ kind: 'proposal', head: before, outcome }];
+    assert.equal(needsComparison(), true, String(outcome));
+  }
+});

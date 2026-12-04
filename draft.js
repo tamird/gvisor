@@ -31,7 +31,7 @@ async function findDraft(item, key) {
   return null;
 }
 
-function sourcePublication(node, decision, prs, primary, receipts = []) {
+function sourcePublication(node, decision, prs, primary, receipts = [], includeClosed = false) {
   if (!decision || ![undefined, "proposal", "amendment"].includes(decision.kind) || !/^[a-f0-9]{40}$/.test(decision.head || "")) return null;
   const recorded = [...(node.settledReviews || []), ...receipts].find(item => (item.kind || "proposal") === (decision.kind || "proposal")
     && item.head === decision.head && item.outcome === "posted" && item.postedURL);
@@ -39,7 +39,7 @@ function sourcePublication(node, decision, prs, primary, receipts = []) {
     const repo = pr.repo || primary;
     if (pr.url !== `https://github.com/${repo}/pull/${pr.number}`) return false;
     if (recorded?.postedURL === pr.url) return true;
-    const statuses = decision.kind === "amendment" ? ["open", "draft", "merged", "closed"] : ["open", "draft", "merged"];
+    const statuses = decision.kind === "amendment" || includeClosed ? ["open", "draft", "merged", "closed"] : ["open", "draft", "merged"];
     if (pr.head !== decision.head || !statuses.includes(pr.status)) return false;
     let matches;
     if (decision.kind === "amendment") matches = node.type === "pr" && (node.repo || primary) === repo && node.number === pr.number;
@@ -66,4 +66,22 @@ function decisionReceipt(node, decision, receipts = []) {
     && (!(issueUpdate || ["review", "reply", "issue", "information", "exception", "closure"].includes(item.kind)) || item.body === decision.body)
     && (!(issueUpdate || ["issue", "information", "exception", "closure"].includes(item.kind))
       || item.url === decision.url && item.title === decision.title)) || null;
+}
+
+// An abandoned opening request is not a previously approved revision. Retain
+// comparisons when approval/publication is recorded separately for that head.
+function proposalNeedsComparison(node, decision, prs, primary, receipts = []) {
+  if (node.type !== "branch" || decision.kind !== "proposal") return false;
+  if (node.refinement) return true;
+  const reviews = [...(node.settledReviews || []), ...receipts];
+  return reviews.some(review => {
+    if (review.kind !== "proposal" || review.head === decision.head) return false;
+    if (!["withdrawn", "revision-requested"].includes(review.outcome)) return true;
+    return reviews.some(prior => prior.head === review.head &&
+      (/^approved(?:$|[- ])/i.test(prior.outcome || "") ||
+       prior.approvalOutcome === "approved" ||
+       ["approved", "delivered"].includes(prior.status) ||
+       prior.postedURL || prior.publishedHead)) ||
+      !!sourcePublication(node, review, prs, primary, receipts, true);
+  });
 }

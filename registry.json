@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T19:00:32.512571+00:00",
+    "updatedAt": "2026-12-04T19:15:17.383290+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12714,20 +12714,20 @@
       "id": "branch:rbe-license-headers",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "recovery/license-header-replace-shell-20261204",
-      "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
-      "title": "Run the added-file license check with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+      "ref": "recovery/license-header-all-files-20261204",
+      "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+      "title": "Check all source license headers with Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
       "group": "rbe",
-      "status": "All-files revision requested; publication held",
-      "updatedAt": "2026-12-04T19:00:32.512571+00:00",
-      "summary": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening decision is retired. Root owns the replacement revision; retained added-file qualification is historical and does not qualify the new all-files scope.",
+      "status": "Exact all-files source review pending",
+      "updatedAt": "2026-12-04T19:08:14.919706+00:00",
+      "summary": "Exact 799ae6b798 replaces diff/full-history selection and the shell path with a Bazel check declaring all tracked policy files. Native checked 3,384 files and the unchanged follow-up was cached; fresh Linux RBE checked 3,386 including two overlay helpers with exact checker bytes. Independent review is clear. The source normalizes 13 Apache boilerplates and adds two history-supported headers, preserving 30 existing BSD and one MIT notice with scoped alternate formats. One standalone opening decision is pending.",
       "followup": {
         "owner": "root",
-        "nextAction": "Root replaces added-file selection with an always-all-files Bazel check, relying on normal action caching. Qualify and review the replacement before any new exact-source opening question; do not publish c093f0d44.",
-        "recheckCondition": "Root reports a qualified/reviewable all-files replacement or the user changes scope.",
+        "nextAction": "Tamir reviews exact 799ae6b798 and decides whether to open one standalone PR. Root owns delivery after approval. No range comparison or new qualification is needed for this decision.",
+        "recheckCondition": "Tamir answers the exact-source opening decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+        "sourceHead": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -12819,6 +12819,38 @@
             },
             "retiredAt": "2026-12-04T18:54:09.189542+00:00",
             "reason": "Direct user requested all-files semantics instead."
+          },
+          {
+            "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6",
+            "scope": {
+              "entryPoint": "Sole workflow directly invokes Bazel Python test",
+              "oldShellChecker": "deleted",
+              "oldLauncher": "deleted",
+              "renamePolicy": "Whole-tree rename detection before file policy"
+            },
+            "qualification": {
+              "nativeAddedKnownFiles": {
+                "checked": 2,
+                "result": "PASS"
+              },
+              "nativeR100ExcludedToInScopeRename": {
+                "checked": 0,
+                "result": "PASS"
+              },
+              "nativeMissingCopyright": {
+                "result": "Expected failure confirmed"
+              },
+              "Buildifier": "PASS",
+              "independentReview": "CLEAR",
+              "RBE": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47393091628",
+                "result": "PASS; actual remote test for two same inputs",
+                "scope": "Pre-rename-fix overlay; checker/BUILD and selected file bytes unchanged. Final rename selection is qualified by native evidence, not this remote run."
+              },
+              "provenance": "Root exact-source qualification/review handoff; no new run or watcher."
+            },
+            "retiredAt": "2026-12-04T19:08:14.919706+00:00",
+            "reason": "Replaced by always-all-files standalone candidate."
           }
         ],
         "historicalBranchRefObservations": [
@@ -12834,9 +12866,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T19:00:32.512571+00:00",
-        "disposition": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening decision is retired. Root owns the replacement revision; retained added-file qualification is historical and does not qualify the new all-files scope.",
-        "stage": "All-files revision active; no publication decision.",
+        "curatedAt": "2026-12-04T19:08:14.919706+00:00",
+        "disposition": "Exact 799ae6b798 replaces diff/full-history selection and the shell path with a Bazel check declaring all tracked policy files. Native checked 3,384 files and the unchanged follow-up was cached; fresh Linux RBE checked 3,386 including two overlay helpers with exact checker bytes. Independent review is clear. The source normalizes 13 Apache boilerplates and adds two history-supported headers, preserving 30 existing BSD and one MIT notice with scoped alternate formats. One standalone opening decision is pending.",
+        "stage": "All-files replacement qualified/reviewed; exact standalone opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12855,38 +12887,39 @@
           }
         ],
         "scope": {
-          "entryPoint": "Sole workflow directly invokes Bazel Python test",
-          "oldShellChecker": "deleted",
-          "oldLauncher": "deleted",
-          "renamePolicy": "Whole-tree rename detection before file policy"
+          "selection": "All tracked policy files declared; no added-file/diff/full-history selection",
+          "shell": "Old shell checker and launcher removed",
+          "cache": "Bazel normal action cache",
+          "notices": {
+            "ApacheBoilerplateNormalizations": 13,
+            "headersAddedWithHistory": 2,
+            "existingBSDPreserved": 30,
+            "existingMITPreserved": 1,
+            "alternateFormats": "Scoped accepted alternate formats"
+          }
         },
         "qualification": {
-          "nativeAddedKnownFiles": {
-            "checked": 2,
-            "result": "PASS"
+          "native": {
+            "checked": 3384,
+            "result": "PASS",
+            "unchangedFollowup": "Actual cache hit"
           },
-          "nativeR100ExcludedToInScopeRename": {
-            "checked": 0,
-            "result": "PASS"
+          "LinuxRBE": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47404094164",
+            "checked": 3386,
+            "inputs": "3,384 native files plus two overlay helpers",
+            "execution": "Fresh remote",
+            "checkerBytes": "Exact candidate checker"
           },
-          "nativeMissingCopyright": {
-            "result": "Expected failure confirmed"
-          },
-          "Buildifier": "PASS",
           "independentReview": "CLEAR",
-          "RBE": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47393091628",
-            "result": "PASS; actual remote test for two same inputs",
-            "scope": "Pre-rename-fix overlay; checker/BUILD and selected file bytes unchanged. Final rename selection is qualified by native evidence, not this remote run."
-          },
-          "provenance": "Root exact-source qualification/review handoff; no new run or watcher."
+          "provenance": "Root terminal source/qualification/review handoff; no duplicate run or watcher."
         },
         "requestedRevision": {
           "selection": "Always check all files",
           "caching": "Let Bazel cache",
           "addedFileSemantics": false,
           "owner": "root",
-          "status": "Active source revision",
+          "status": "Completed in exact799ae6b798; standalone review pending",
           "provenance": "Direct user instruction relayed by root; no new approval inferred."
         },
         "localAllFilesProgress": {
@@ -12903,7 +12936,17 @@
           "scope": "Root is working through compatible policy and exact-source green checks; local findings are not a selected-file count or final qualification. No opening ask.",
           "provenance": "Root retained source-owner handoff",
           "recordedAt": "2026-12-04T19:00:32.512571+00:00"
-        }
+        },
+        "historicalRefinements": [
+          {
+            "before": {
+              "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
+            },
+            "after": {
+              "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6"
+            }
+          }
+        ]
       },
       "evidence": [
         {
@@ -12925,6 +12968,14 @@
         {
           "label": "Actual remote test on same selected inputs",
           "url": "https://github.com/tamird/gvisor/actions/runs/47393091628"
+        },
+        {
+          "label": "Exact all-files standalone candidate",
+          "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722"
+        },
+        {
+          "label": "Fresh remote all-files checker qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47404094164"
         }
       ],
       "settledReviews": [
@@ -12959,13 +13010,17 @@
           "note": "Tamir requested always checking all files and relying on Bazel caching, without added-file semantics. The c093f0d44 opening ask is retired. Root owns the revision; no new approval question until replacement is qualified/reviewable."
         }
       ],
-      "refinement": {
-        "before": {
-          "head": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb"
-        },
-        "after": {
-          "head": "c093f0d44ca059ea737ccfeb0155f4ca777800f6"
-        }
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+        "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+        "url": "https://github.com/tamird/gvisor/commit/799ae6b7980ec3cc405ccbc4b57252e24ecaa722",
+        "title": "Check all source license headers with Bazel",
+        "summary": "Open one standalone PR for the reviewed all-files Bazel license check?",
+        "body": "Open one standalone PR for 799ae6b798, “Check all source license headers with Bazel”? It removes diff/full-history selection and the shell checker/launcher, and declares all tracked policy files for a Bazel check.\n\nNative checked 3,384 files successfully, then reused the cache unchanged. Fresh Linux RBE checked 3,386 files, including two overlay helpers, with the exact checker; independent review is clear.\n\nThe source normalizes 13 Apache boilerplates and adds two history-supported headers. It preserves 30 existing BSD and one MIT notice, with alternate accepted formats scoped to those policies.",
+        "requestedAt": "2026-12-04T19:08:14.919706+00:00",
+        "reviewCommand": "git show 799ae6b7980ec3cc405ccbc4b57252e24ecaa722"
       }
     },
     {
@@ -123455,13 +123510,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Tamir confirmed both executor keys are stored; root verified enabled KVM Secret Manager v1 and GPU v2 metadata only. The key question is retired with no values recorded. Pilot source a636c30941 adds readiness/CDI-isolation startup. Root is applying one bounded private KVM Spot worker plus NAT; validation, registration and actual device workload remain pending. Prior host probes and read-only plans retain their limits; initial $10 Spot-only and real workload/cleanup gates remain.",
+      "summary": "Both private Spot executors are ready (KVM19:09:58Z; GPU19:11:27Z, CDI startup succeeded). Tamir must click the exact prefilled Device pilot workflow in personal BuildBuddy UI; root already alerted Tamir directly. This is an authorized execution action, not a new approval. Actual device workloads and placement remain pending; root owns GCP state and teardown within the $10 ceiling. Keys remain answered without values recorded.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Tamir confirmed both executor keys are stored; root verified enabled KVM Secret Manager v1 and GPU v2 metadata only. The key question is retired with no values recorded. Pilot source a636c30941 adds readiness/CDI-isolation startup. Root is applying one bounded private KVM Spot worker plus NAT; validation, registration and actual device workload remain pending. Prior host probes and read-only plans retain their limits; initial $10 Spot-only and real workload/cleanup gates remain.",
-        "nextAction": "Keys are stored and the user question is answered. Root owns the one bounded private KVM Spot worker/NAT apply, controlled registration and actual device smoke, then explicit empty-worker-map/VM/disk/router checks. Readiness/CDI isolation source is pushed; validation and actual workload remain pending under $10 Spot-only scope.",
-        "recheckCondition": "Root reports actual apply, bootstrap registration, placement/device workload and teardown evidence; no repeated key question or duplicate watcher.",
+        "disposition": "Both private Spot executors are ready (KVM19:09:58Z; GPU19:11:27Z, CDI startup succeeded). Tamir must click the exact prefilled Device pilot workflow in personal BuildBuddy UI; root already alerted Tamir directly. This is an authorized execution action, not a new approval. Actual device workloads and placement remain pending; root owns GCP state and teardown within the $10 ceiling. Keys remain answered without values recorded.",
+        "nextAction": "Tamir clicks Run workflow in the personal BuildBuddy UI using the exact prefilled Device pilot link. Root already alerted Tamir directly and owns live GCP workers/state/teardown. Both executors are ready; actual workloads and placement remain pending. Retire this transient UI action once dispatch is observed; no new approval or duplicate cloud/CI watch.",
+        "recheckCondition": "Root observes actual UI dispatch, workload/placement evidence or teardown.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123491,7 +123546,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T19:00:32.512571+00:00",
+        "curatedAt": "2026-12-04T19:15:17.383290+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -123985,11 +124040,11 @@
           "scope": "Provider documentation added to existing RBE execution/routing work; no new card, source proposal or issue edit."
         },
         "manualDevicePilot": {
-          "source": "a636c30941287c67bae7a04ca158a3f37af68e2e",
+          "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
           "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
-          "commitURL": "https://github.com/tamird/gvisor/commit/a636c30941287c67bae7a04ca158a3f37af68e2e",
+          "commitURL": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd",
           "owner": "root",
-          "recordedAt": "2026-12-04T19:00:32.512571+00:00",
+          "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
             "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
@@ -124079,7 +124134,7 @@
               "GPU": 2
             }
           },
-          "nextRequirements": "Keys are stored and the user question is answered. Root owns the one bounded private KVM Spot worker/NAT apply, controlled registration and actual device smoke, then explicit empty-worker-map/VM/disk/router checks. Readiness/CDI isolation source is pushed; validation and actual workload remain pending under $10 Spot-only scope.",
+          "nextRequirements": "Root owns one-at-a-time KVM worker readiness/connectivity recovery, then actual registration/placement/device smoke and explicit empty-worker-map/VM/disk/router checks. Keys remain answered; no new pilot question. Keep $10 Spot-only ceiling and no parallel runners.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -124215,14 +124270,23 @@
           },
           "currentWorkerApply": {
             "owner": "root",
-            "state": "Applying one bounded private KVM Spot worker plus NAT at root handoff",
-            "source": "a636c30941287c67bae7a04ca158a3f37af68e2e",
-            "startup": "Readiness and CDI-isolation startup pushed",
+            "state": "Both private Spot executors ready; UI dispatch/device workloads pending",
+            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "startup": "Actual Spot flag correction, fixed readiness header and direct-connectivity telemetry",
+            "firstAttempt": {
+              "readiness": "FAILED",
+              "diagnostic": "Remote BuildBuddy TCP timeout logged",
+              "scope": "No successful registration/device-workload qualification established"
+            },
             "actualDeviceWorkload": "Pending",
-            "executorRegistration": "Pending verification",
-            "inventory": "Previous empty inventory is historical; current apply/cleanup result pending",
-            "scope": "One bounded private worker under initial $10 Spot-only ceiling; no tracker-owner cloud or duplicate watch",
-            "recordedAt": "2026-12-04T19:00:32.512571+00:00"
+            "executorRegistration": "Ready per root; actual workload routing not yet verified",
+            "parallelRunners": false,
+            "scope": "Root sole cloud owner; preserve $10 Spot-only ceiling and teardown gates",
+            "recordedAt": "2026-12-04T19:08:14.919706+00:00",
+            "KVMReadyAt": "2026-12-04T19:09:58Z",
+            "GPUReadyAt": "2026-12-04T19:11:27Z",
+            "NVIDIACDI": "Startup succeeded per root",
+            "placement": "Pending actual TestRunner evidence"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -125037,6 +125101,247 @@
               "scope": "Read-only configuration/provider plan, not successful bootstrap or a workload",
               "provenance": "Root verified exact source and actual-project plan results; no duplicate Terraform operation."
             }
+          },
+          {
+            "source": "a636c30941287c67bae7a04ca158a3f37af68e2e",
+            "forkURL": "https://github.com/tamird/gvisor/tree/qualification/rbe-device-pilot-20261204",
+            "commitURL": "https://github.com/tamird/gvisor/commit/a636c30941287c67bae7a04ca158a3f37af68e2e",
+            "owner": "root",
+            "recordedAt": "2026-12-04T19:00:32.512571+00:00",
+            "scope": {
+              "manualDevicePilot": "One fresh KVM test and one CUDA test via BuildBuddy; not executed.",
+              "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
+              "newPR": false,
+              "issueEdit": false
+            },
+            "analysis": {
+              "invocation": "06af07ce-ace6-4b4e-9c94-97d830200c7f",
+              "result": "SUCCESS",
+              "actions": 0,
+              "TestRunnerPools": {
+                "KVM": "gvisor-kvm",
+                "CUDA": "gvisor-gpu"
+              },
+              "deviceTestArchitecture": "AMD64",
+              "user": "root",
+              "network": "off",
+              "isolation": "OCI",
+              "repositoryCacheMissingLocalKeyDidNotBlockAnalysis": true,
+              "limits": "Historical zero-action analysis for the recorded prior source; not new hardware execution or revalidation of the latest matrix.",
+              "sourceContext": "c66fd66b8811a6baa59570a8d9e969161e02b3d3"
+            },
+            "configurationChecks": {
+              "TerraformCLI": "1.13.5",
+              "googleProvider": "7.21.0",
+              "terraformValidate": "PASS on original VM configuration before final metadata startup attachment",
+              "startupBashSyntax": "PASS",
+              "startupPythonSyntax": "PASS",
+              "finalStartupAttachmentAddedAfterTerraformValidation": true,
+              "startupExecutedOnProvisionedVM": false
+            },
+            "hostAdmissionEvidence": {
+              "AMD64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380077738",
+                "KVMAPIVersion": 12,
+                "rootOnly": true
+              },
+              "ARM64GitHubHost": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47380074864",
+                "KVMDevice": "absent"
+              },
+              "limits": "These host probes do not establish BuildBuddy hardware execution; the new pilot uses BuildBuddy."
+            },
+            "cloudAndAccess": {
+              "activeGCPProject": "gvisor-rbe-pilot-tamird",
+              "provisioningAuthorized": "Root-owned bounded pilot only, under initial $10 Spot ceiling and remaining admission/cleanup gates.",
+              "approvedProject": null,
+              "approvedSpendingCeiling": "$10 initial pilot",
+              "keyValuesRecorded": false,
+              "activeSelectedAccount": "Authorized local session verified by root; identity value not recorded",
+              "SpotOnly": true,
+              "budgetProvenance": "Tamir explicitly confirmed initial $10 ceiling, Spot only, through the pilot side thread; relayed by root.",
+              "executorKeyHandling": "Create independent BuildBuddy executor-enabled keys and save each directly as an enabled version in its matching Secret Manager container. No values in chat/tracker; root uses numbered versions.",
+              "projectCreationAuthorized": true,
+              "remainingPrerequisite": null,
+              "billingEnabled": true,
+              "eligibleBillingAccounts": "Root verified one eligible account; account identifier not recorded",
+              "projectSetupProvenance": "Root verified completed login, dedicated project creation and billing link.",
+              "enabledAPIs": [
+                "Compute Engine",
+                "Secret Manager"
+              ],
+              "VMCount": null,
+              "secretContainers": [
+                {
+                  "name": "gvisor-rbe-executor-kvm",
+                  "replication": "automatic",
+                  "versions": "empty at root observation"
+                },
+                {
+                  "name": "gvisor-rbe-executor-gpu",
+                  "replication": "automatic",
+                  "versions": "empty at root observation"
+                }
+              ],
+              "workerServiceAccounts": {
+                "count": 2,
+                "secretAccess": "Each has secretAccessor on only its matching executor secret",
+                "VMCount": 0,
+                "provenance": "Root verified pilot milestone; no IAM operation by tracker owner."
+              },
+              "diskCount": null,
+              "routerCount": null,
+              "secretVersionState": "Enabled KVM v1 and GPU v2 verified by metadata only",
+              "enabledExecutorSecretVersions": {
+                "KVM": 1,
+                "GPU": 2
+              }
+            },
+            "nextRequirements": "Keys are stored and the user question is answered. Root owns the one bounded private KVM Spot worker/NAT apply, controlled registration and actual device smoke, then explicit empty-worker-map/VM/disk/router checks. Readiness/CDI isolation source is pushed; validation and actual workload remain pending under $10 Spot-only scope.",
+            "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
+            "rootlessRunsc": {
+              "sourcePrefix": "bfe757",
+              "rootless": true,
+              "CAP_SYS_ADMIN_added": false
+            },
+            "smokeVerifier": {
+              "contract": "BEP must show one uncached remote PASSED action per label; JUnit must contain exactly one expected passing, unskipped case.",
+              "localFixtureResult": "Accepted positive fixture and rejected cached/skipped fixtures.",
+              "componentRevision": "9848e1bf8b3703a6b40f2c04151d62d4699d9ced",
+              "liveHardwareProof": false
+            },
+            "readmeTrustBoundary": {
+              "independentBuildBuddyOrgCacheKeyTrustBoundary": true,
+              "deviceAdmissionAndTeardownBeforeMatrix": true,
+              "documentationOnlyNotLiveEnforcementProof": true
+            },
+            "manualFullMatrixHeld": true,
+            "provisioningAuthorized": "Bounded Spot preflight performed by root; further work retains quota, budget, workload and cleanup gates.",
+            "appSettingChanges": false,
+            "repositoryLink": {
+              "repository": "tamird/gvisor",
+              "personalBuildBuddyLink": "User confirmed it worked",
+              "forkWorkflowVisibilityIndependentlyVerified": false,
+              "nativeForkPilotSourceChecks": "Empty list at root observation",
+              "GitHubAppInstallEnumeration": "Current GitHub credential cannot enumerate installs",
+              "nextVisibilityStep": "UI-only smoke remains a verification task, not a user decision.",
+              "appSettingsChangedByTrackerOwner": false
+            },
+            "spotAdmission": {
+              "zones": [
+                "us-central1-a",
+                "us-central1-b",
+                "us-central1-c"
+              ],
+              "bothPlannedShapesListed": true,
+              "quota": {
+                "preemptibleL4": 1,
+                "standardCPUs": 200,
+                "CPUQuotaScope": "Google documents standard CPU quota applies when no dedicated preemptible CPU quota exists."
+              },
+              "actualSpotCapacityVerified": "One L4 g2-standard-4 Spot instance and earlier N2 Spot admitted; no assurance of future capacity.",
+              "publishedComputePricesUSDPerHour": {
+                "N2": 0.116512,
+                "G2": 0.402748
+              },
+              "twoHourCombinedComputeEstimateUSD": 1.03852,
+              "extras": "Network, disk and image costs still being bounded.",
+              "scope": "Listed shapes, quotas and published prices do not prove Spot capacity or successful provisioning.",
+              "provenance": "Root verified pilot infrastructure/quota/price milestone; no duplicate cloud reads by tracker owner.",
+              "recordedAt": "2026-12-04T18:02:01.683453+00:00"
+            },
+            "bootstrapRegistrationVerified": false,
+            "startupAdmission": {
+              "executorAndCrun": "Checksum-pinned",
+              "installerAndHostNATReview": "Verified; independent review passed",
+              "CUDACompile": "Declared Bazel runfile; pinned public CUDA12.8.1 image used only by managed compile",
+              "dedicatedGPUPlacement": "Only GPU TestRunner uses dedicated worker",
+              "localAquery": {
+                "invocation": "6934486d-4007-421b-82a5-f103463e1fb7",
+                "scope": "Analysis only; no device execution claim"
+              },
+              "independentReview": "CLEAR per root handoff"
+            },
+            "providerPreflight": {
+              "owner": "root",
+              "GPU": {
+                "quotaPreference": {
+                  "name": "gvisor-rbe-pilot-one-spot-gpu",
+                  "preferred": 1,
+                  "granted": 1
+                },
+                "admission": "One g2-standard-4 L4 Spot instance admitted",
+                "image": "common-cu129-ubuntu-2404-nvidia-580-v20261125",
+                "imagePublisher": "Google Deep Learning",
+                "keys": "No executor keys",
+                "externalAddress": false,
+                "deleteTTLMinutes": 15,
+                "hostProbe": {
+                  "NVIDIADevicePresent": true,
+                  "generatedCDISpecVersion": "0.7.0",
+                  "gVisorWorkloadExecuted": false,
+                  "executorRegistered": false
+                },
+                "cleanup": "Instance deleted with boot disk"
+              },
+              "KVM": {
+                "shape": "Second N2 Spot on dedicated private subnet",
+                "image": "ubuntu-2404-noble-amd64-v20261130",
+                "observedAt": "2026-12-04T18:28:03Z",
+                "serialCapture": "Improved capture returned Python 3.12.3, iptables POSTROUTING and /dev/kvm API 12",
+                "scope": "Host capability only; no executor registration or gVisor boot",
+                "cleanup": "Instance deleted; instances and disks lists empty",
+                "supersedes": "Earlier short N2 observation without startup markers"
+              },
+              "finalInventory": {
+                "instances": 0,
+                "disks": 0,
+                "routers": 0,
+                "evidence": "Root verified provider inventories empty"
+              },
+              "provenance": "Root verified source/provider/cleanup milestone; no repeated cloud operation by tracker owner.",
+              "recordedAt": "2026-12-04T18:27:33.465003+00:00"
+            },
+            "networkPreflight": {
+              "subnet": "gvisor-rbe-pilot-central",
+              "region": "us-central1",
+              "state": "Created",
+              "explicitIngressFirewallRules": "None verified",
+              "NATPolicy": "Exists only alongside a live worker run",
+              "limits": "No broader isolation, executor connectivity or workload claim."
+            },
+            "terraformPlans": {
+              "source": "573d73b49b68b3cc121fccc69c7174293b1a490b",
+              "TerraformCLI": "1.13.5",
+              "googleProvider": "7.21.0",
+              "validation": "PASS",
+              "actualProjectReadOnlyPlans": {
+                "zeroWorkers": "No changes",
+                "twoWorkers": {
+                  "privateSpotVMs": 2,
+                  "publicAddresses": 0,
+                  "autoDeleteDisks": true,
+                  "cloudRouters": 1,
+                  "subnetRestrictedNAT": 1
+                }
+              },
+              "applyPerformed": false,
+              "resourcesCreatedByPlans": 0,
+              "existingResource": "Dedicated private subnet only",
+              "scope": "Read-only configuration/provider plan, not successful bootstrap or a workload",
+              "provenance": "Root verified exact source and actual-project plan results; no duplicate Terraform operation."
+            },
+            "currentWorkerApply": {
+              "owner": "root",
+              "state": "Applying one bounded private KVM Spot worker plus NAT at root handoff",
+              "source": "a636c30941287c67bae7a04ca158a3f37af68e2e",
+              "startup": "Readiness and CDI-isolation startup pushed",
+              "actualDeviceWorkload": "Pending",
+              "executorRegistration": "Pending verification",
+              "inventory": "Previous empty inventory is historical; current apply/cleanup result pending",
+              "scope": "One bounded private worker under initial $10 Spot-only ceiling; no tracker-owner cloud or duplicate watch",
+              "recordedAt": "2026-12-04T19:00:32.512571+00:00"
+            }
           }
         ],
         "observedMainPipelineElapsedBaseline": {
@@ -125136,9 +125441,19 @@
             "summary": "Cold NoGo took 57m57s locally at 8 jobs and 34m02s on BuildBuddy at 50 jobs. Both passed the same 894 targets at 19e1bc9b1. RBE saved 23m55s (41%) in this pair, with up to 35 overlapping remote execution spans. At 50 jobs each, warm-cache visits took 137.5s locally and 152.7s remotely; forcing the 894 tests to execute took 35.4s and 89.6s. The full syscall shard still needs /dev/kvm. In First Pass builds 3803–3812, six ran NoGo. In all four successful gates that ran it, NoGo finished 182–677 seconds before the final test job. Official executor, device and pool documentation adds configuration feasibility for a narrow KVM device-admission pilot only. Actual KVM functionality, worker entitlement and isolation remain unverified; no provisioning or publication decision follows. Fork-only device pilot c66fd66b88 is prepared: graph analysis succeeded with zero actions, and limited configuration/syntax checks passed. No BuildBuddy hardware execution or provisioning is established. Project, budget and restricted-tenant/executor-key ownership must be identified; root owns the technical follow-up.",
             "recordedBefore": "2026-12-04T17:53:19.298523+00:00"
           }
-        ]
+        ],
+        "livePilotUIAction": {
+          "action": "Click Run workflow in personal BuildBuddy UI only",
+          "url": "https://app.buildbuddy.io/workflows/run?repo_url=https%3A%2F%2Fgithub.com%2Ftamird%2Fgvisor&action_name=Device%20pilot&branch=qualification%2Frbe-device-pilot-20261204&commit=3e9a43e155e141329e1016fc873610f32eb2e7dd",
+          "status": "User alerted directly by root; actual dispatch not yet observed",
+          "approval": "Existing authorized pilot execution; no new approval question",
+          "owner": "root",
+          "rootResponsibilities": "GCP state and teardown",
+          "retireWhen": "Actual dispatch observed",
+          "recordedAt": "2026-12-04T19:15:17.383290+00:00"
+        }
       },
-      "updatedAt": "2026-12-04T19:00:32.512571+00:00",
+      "updatedAt": "2026-12-04T19:15:17.383290+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -125509,6 +125824,14 @@
         {
           "label": "Pilot readiness/CDI-isolation source",
           "url": "https://github.com/tamird/gvisor/commit/a636c30941287c67bae7a04ca158a3f37af68e2e"
+        },
+        {
+          "label": "Pilot readiness/connectivity recovery source",
+          "url": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd"
+        },
+        {
+          "label": "Run the authorized Device pilot in personal BuildBuddy UI",
+          "url": "https://app.buildbuddy.io/workflows/run?repo_url=https%3A%2F%2Fgithub.com%2Ftamird%2Fgvisor&action_name=Device%20pilot&branch=qualification%2Frbe-device-pilot-20261204&commit=3e9a43e155e141329e1016fc873610f32eb2e7dd"
         }
       ],
       "additionalReviews": []
@@ -176751,5 +177074,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T19:00:32.512571+00:00"
+  "updatedAt": "2026-12-04T19:15:17.383290+00:00"
 }

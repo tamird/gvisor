@@ -112,7 +112,9 @@ has to wait. Keep these records when promoting a branch to a PR. The metadata
 preflight rejects a pending request for work that has already been reviewed.
 For a new PR proposal, link the card and its review button to the same
 single commit. Keep the branch name in `ref` for tracking dependencies.
-A changed proposal gets its own head and range-diff. Include the runnable Git
+A changed proposal gets its own head and range-diff. A withdrawn or revision-requested
+opening proposal that was never approved or published does not require a comparison
+for a standalone replacement. Preserve its settled record. Include the runnable Git
 command in the card and in the outgoing contributor request itself, on its own
 line as plain text, without backticks, quotation marks, or a code fence. For an
 amendment, compare the published PR head with the proposed head. When the
@@ -935,7 +937,9 @@ these classifications in `work_states.py`, and the UI consumes its snapshot:
   These ranges compare the previously reviewed proposal with its replacement,
   independently of intervening base changes. Publication fails if a pending
   branch proposal has a recorded comparison or an earlier contributor decision
-  but the current revision would display no range-diff.
+  but the current revision would display no range-diff. An explicitly withdrawn
+  or revision-requested, unapproved and unpublished opening request is exempt;
+  separate approval/publication receipts retain the comparison requirement.
   A PR node suppresses its own
   retained comparison when the observed head differs. A branch proposal keeps
   its earlier-proposal comparison even when the destination PR advances.
