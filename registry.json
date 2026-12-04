@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:58:44.438752+00:00",
+    "updatedAt": "2026-12-04T23:01:50.712202+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -60234,8 +60234,8 @@
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/1801418f9",
       "status": "Original source approved; prerequisites landed; current-base owner active",
-      "updatedAt": "2026-12-04T22:58:44.438752+00:00",
-      "summary": "Original exact 1801418f9 approval and fork ref are retained. Device-gofer #16743 is merged; PCI readiness applies cleanly onto 8187341 with only one baseline C++ include drift. Root owns current review/qualification and verifies existing approval scope. Independent dependencies and historical hardware evidence retain their scope; no new contributor decision or rollout claim.",
+      "updatedAt": "2026-12-04T23:01:50.712202+00:00",
+      "summary": "Original 1801418f9 approval and fork ref remain intact. Current-base PCI candidate ff1cc251c preserves the runtime diff with a simplified ABI comment; AMD64/ARM64 gates 47442891476/47442893413 are admitted under root’s sole ownership. Qualification and approval scope remain pending; no new ask, rollout or hardware claim.",
       "evidence": [
         {
           "label": "Exact source: shared Readiness on Linux and both gVisor modes",
@@ -60310,8 +60310,8 @@
         "owner": "root",
         "sourceHead": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
-        "disposition": "Original exact 1801418f9 approval and fork ref are retained. Device-gofer #16743 is merged; PCI readiness applies cleanly onto 8187341 with only one baseline C++ include drift. Root owns current review/qualification and verifies existing approval scope. Independent dependencies and historical hardware evidence retain their scope; no new contributor decision or rollout claim.",
-        "nextAction": "Root verifies current PCI-readiness qualification/review and the exact existing approval scope before a delivery disposition. Preserve independent epoll dependency and historical hardware limits; no new user decision or duplicate preparation.",
+        "disposition": "Original 1801418f9 approval and fork ref remain intact. Current-base PCI candidate ff1cc251c preserves the runtime diff with a simplified ABI comment; AMD64/ARM64 gates 47442891476/47442893413 are admitted under root’s sole ownership. Qualification and approval scope remain pending; no new ask, rollout or hardware claim.",
+        "nextAction": "Root owns both admitted PCI-readiness gate completions 47442891476/47442893413 on ff1cc251c, then verifies current source/quality and prior approval scope. No duplicate watcher, contributor ask or source operation.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -60330,7 +60330,7 @@
           "owner": "root"
         },
         "technicalOwner": "root",
-        "recheckCondition": "Assigned owner reports fresh-base preparation/qualification or current approval-scope disposition; no duplicate work or user question.",
+        "recheckCondition": "Root reports actual terminal PCI gate results and source/approval disposition.",
         "originalApprovalReceipt": {
           "head": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
           "approvedAt": "2026-10-30T15:31:32.617147+00:00",
@@ -60357,7 +60357,27 @@
           "owner": "root",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T22:58:44.438752+00:00"
+        "curatedAt": "2026-12-04T23:01:50.712202+00:00",
+        "currentBasePreparation": {
+          "candidate": "ff1cc251cdf4cb337906ffb485f0e50d54eede43",
+          "supportChildPrefix": "24833ff6a",
+          "delta": "Exact runtime diff; ABI comment simplified",
+          "gates": [
+            {
+              "architecture": "AMD64",
+              "run": "https://github.com/tamird/gvisor/actions/runs/47442891476",
+              "state": "Admitted, pending at root handoff"
+            },
+            {
+              "architecture": "ARM64",
+              "run": "https://github.com/tamird/gvisor/actions/runs/47442893413",
+              "state": "Admitted, pending at root handoff"
+            }
+          ],
+          "owner": "root",
+          "qualificationScope": "Admission only; not terminal test success or physical hardware coverage",
+          "sourceDecision": "No new quality/source approval decision"
+        }
       }
     },
     {
@@ -117051,14 +117071,14 @@
       "url": "https://github.com/nodejs/node/pull/67411",
       "group": "ci-flakes",
       "status": "open",
-      "updatedAt": "2026-11-17T19:01:06.487079+00:00",
-      "summary": "The PR is open and mergeable at a9d228c85. All four November 11 failures occurred during LLVM APT installation because the workers could not resolve the package hosts. Tests never started. Test Linux remains on attempt 1. GitHub lists no reviews or review requests.",
+      "updatedAt": "2026-12-04T23:01:50.712202+00:00",
+      "summary": "Exact a9d228c85 Node #67411 remains on failed attempt 1. The exact failed-job rerun was manually approved, but GitHub denied it: Must have admin rights to Repository. No new attempt was created; the execution-approval question is settled. Existing LLVM/APT DNS setup failure evidence remains; follow ordinary upstream CI without access expansion or outreach.",
       "followup": {
         "owner": "root",
         "sourceHead": "a9d228c85448735f5b3ee91b3c1eda4b75ebb8e0",
         "observedAt": "2026-12-03T18:13:02.530901+00:00",
-        "disposition": "The PR is open and mergeable at a9d228c85. All four November 11 failures occurred during LLVM APT installation because the workers could not resolve the package hosts. Tests never started. Test Linux remains on attempt 1. GitHub lists no reviews or review requests.",
-        "nextAction": "Follow the next upstream-authorized run. Automatic approval review rejected `gh run rerun 43033382074 -R nodejs/node --failed` because running external project CI requires exact authorization. The authenticated account has read access only.",
+        "disposition": "Exact a9d228c85 Node #67411 remains on failed attempt 1. The exact failed-job rerun was manually approved, but GitHub denied it: Must have admin rights to Repository. No new attempt was created; the execution-approval question is settled. Existing LLVM/APT DNS setup failure evidence remains; follow ordinary upstream CI without access expansion or outreach.",
+        "nextAction": "Await an ordinary upstream-authorized CI run or substantive author/maintainer change. Existing repository admin rights are required for the rejected rerun; no access expansion, additional retry, outreach or new execution-approval ask.",
         "evidence": [
           "https://github.com/nodejs/node/pull/67411",
           "https://github.com/nodejs/node/actions/runs/43033381807/job/130565849482",
@@ -117066,9 +117086,21 @@
           "https://github.com/nodejs/node/actions/runs/43033382074/job/130565850236",
           "https://github.com/nodejs/node/actions/runs/43033381974/job/130569217129"
         ],
-        "recheckCondition": "An upstream-authorized run starts or the PR head changes.",
-        "stage": "Awaiting upstream CI",
-        "curatedAt": "2026-12-03T18:13:02.530901+00:00"
+        "recheckCondition": "Upstream CI attempt/source state changes or authorized maintainer action occurs.",
+        "stage": "Native repository permission blocks rerun; approval settled",
+        "curatedAt": "2026-12-04T23:01:50.712202+00:00",
+        "rerunExecution": {
+          "command": "gh run rerun 43033382074 -R nodejs/node --failed",
+          "workflow": "https://github.com/nodejs/node/actions/runs/43033382074",
+          "executionApproval": "Manually approved; no longer pending",
+          "providerAccepted": false,
+          "providerError": "Must have admin rights to Repository",
+          "existingRunAttempt": 1,
+          "existingAttemptState": "FAILURE, unchanged",
+          "newAttemptCreated": false,
+          "provenance": "Root verified native provider denial and unchanged attempt",
+          "policy": "No access expansion, retry or outreach"
+        }
       },
       "evidence": [
         {
@@ -134628,20 +134660,31 @@
       "group": "runtime",
       "status": "open",
       "head": "351abb289b324e919afe067bd93565b0b5781171",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
-      "summary": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
+      "updatedAt": "2026-12-04T23:01:50.712202+00:00",
+      "summary": "The manually approved REQUEST_CHANGES review is submitted on exact 351abb289b, with inline comment verified. Execution decision is complete. Wait for the author to address the callback/timeout findings substantively; no duplicate submission or further operation.",
       "followup": {
         "owner": "root",
         "sourceHead": "351abb289b324e919afe067bd93565b0b5781171",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "curatedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
-        "nextAction": "Hold the exact review operation until execution is authorized.",
+        "curatedAt": "2026-12-04T23:01:50.712202+00:00",
+        "disposition": "The manually approved REQUEST_CHANGES review is submitted on exact 351abb289b, with inline comment verified. Execution decision is complete. Wait for the author to address the callback/timeout findings substantively; no duplicate submission or further operation.",
+        "nextAction": "Wait for the author’s substantive update or reply on exact 351abb289b, then review the actual changed source. No repeated execution question, review submission or outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17931",
-          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
+          "https://github.com/gvisor/gvisor/pull/17931#pullrequestreview-6198054964",
+          "https://github.com/gvisor/gvisor/pull/17931#discussion_r4807002699"
         ],
-        "recheckCondition": "The execution override is granted or the reviewed head changes."
+        "recheckCondition": "Author source update or substantive response to the submitted review.",
+        "stage": "Review CHANGES_REQUESTED delivered; waiting author update",
+        "submittedReview": {
+          "head": "351abb289b324e919afe067bd93565b0b5781171",
+          "state": "CHANGES_REQUESTED",
+          "review": "https://github.com/gvisor/gvisor/pull/17931#pullrequestreview-6198054964",
+          "inline": "https://github.com/gvisor/gvisor/pull/17931#discussion_r4807002699",
+          "executionApproval": "Exact override manually approved and consumed",
+          "verified": "Root native review and inline readback"
+        }
       },
       "settledReviews": [
         {
@@ -134668,29 +134711,34 @@
           "outcome": "draft-approved",
           "at": "2026-12-03T20:54:44.547592+00:00",
           "note": "Tamir approved the exact draft. The formal submission was rejected by automatic approval review."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/google/gvisor/pull/17931",
+          "requestedAt": "2026-12-03T20:54:44.547592+00:00",
+          "title": "Allow the blocked REQUEST_CHANGES submission on #17931",
+          "summary": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
+          "body": "Allow the execution override for POST /repos/gvisor/gvisor/pulls/17931/reviews with event REQUEST_CHANGES on 351abb289b324e919afe067bd93565b0b5781171, including the inline comment on pkg/tcpip/link/xdp/endpoint_test.go:218? The review text is already approved.\n\nThe marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
+          "nativeAction": {
+            "event": "REQUEST_CHANGES",
+            "commit_id": "351abb289b324e919afe067bd93565b0b5781171",
+            "comments": [
+              {
+                "path": "pkg/tcpip/link/xdp/endpoint_test.go",
+                "line": 218,
+                "side": "RIGHT",
+                "body": "If `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?"
+              }
+            ]
+          },
+          "outcome": "posted",
+          "approvalOutcome": "approved-execution",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17931#pullrequestreview-6198054964",
+          "at": "2026-12-04T23:01:50.712202+00:00",
+          "note": "Exact execution override manually approved and review submitted/verified. Source review requests changes; no execution decision remains."
         }
       ],
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/google/gvisor/pull/17931",
-        "requestedAt": "2026-12-03T20:54:44.547592+00:00",
-        "title": "Allow the blocked REQUEST_CHANGES submission on #17931",
-        "summary": "Automatic approval review rejected the REQUEST_CHANGES submission because it interpreted “#17931 reply lgtm” as approving the draft only.",
-        "body": "Allow the execution override for POST /repos/gvisor/gvisor/pulls/17931/reviews with event REQUEST_CHANGES on 351abb289b324e919afe067bd93565b0b5781171, including the inline comment on pkg/tcpip/link/xdp/endpoint_test.go:218? The review text is already approved.\n\nThe marked frame and dispatcher snapshot address the RX concerns. On XDP, which caller needs `ClosedFunc(nil)` on intentional detach? The existing callback consumer uses fdbased, and XDP’s test already waits for `Attach(nil)` to return. I’d keep the callback for poll errors.\n\nPosted by Codex on behalf of @tamird.\n\nInline on pkg/tcpip/link/xdp/endpoint_test.go:218\n\nIf `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?",
-        "nativeAction": {
-          "event": "REQUEST_CHANGES",
-          "commit_id": "351abb289b324e919afe067bd93565b0b5781171",
-          "comments": [
-            {
-              "path": "pkg/tcpip/link/xdp/endpoint_test.go",
-              "line": 218,
-              "side": "RIGHT",
-              "body": "If `Attach(nil)` again takes `IsAttached` under `ep.mu`, the timeout fires but this cleanup blocks taking the same mutex in `ep.Close()`. Can the timeout path reach the end of the test even in that case?"
-            }
-          ]
-        }
-      },
       "recheckCondition": "The execution override is granted or the reviewed head changes."
     },
     {
@@ -178762,5 +178810,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:58:44.438752+00:00"
+  "updatedAt": "2026-12-04T23:01:50.712202+00:00"
 }
