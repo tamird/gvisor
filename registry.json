@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T18:33:36.940791+00:00",
+    "updatedAt": "2026-12-04T18:41:04.650902+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -98121,8 +98121,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-18T22:30:58.775869+00:00",
-      "summary": "All eight checkpoint N1 rows and owning completion JSON passed, as did scoped namespace/lease/content cleanup. Final original-Docker restart failed after package restoration; original-store/image/daemon reattachment is unverified, so the run is not qualified.",
+      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
+      "summary": "Published 440aba98a0 remains mergeable with two existing review requests. Equivalent current-base integration 36d1f02183 applies cleanly; owner-only run 47399747736 is checking correctness after base pgalloc/async cleanup changes. First Pass 3954 on unrelated cache PR 18050 repeats the same checkpoint-dump signature without exact causal proof. Independent performance/restoration limits and review hold remain.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -98248,8 +98248,8 @@
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
         "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "All eight checkpoint N1 rows and owning completion JSON passed, as did scoped namespace/lease/content cleanup. Final original-Docker restart failed after package restoration; original-store/image/daemon reattachment is unverified, so the run is not qualified.",
-        "nextAction": "Root evaluates a permanent Bazel benchmark-worker/setup and restoration owner before any further per-item execution. Frozen rollback-only1dc6 has root+independent peer source review PASS, but is held for mechanism migration, not user approval. Reuse all8 valid workload/completion records; old run remains FAILED and old daemon-start cause UNKNOWN. No cold links or eight-case repeat.",
+        "disposition": "Published 440aba98a0 remains mergeable with two existing review requests. Equivalent current-base integration 36d1f02183 applies cleanly; owner-only run 47399747736 is checking correctness after base pgalloc/async cleanup changes. First Pass 3954 on unrelated cache PR 18050 repeats the same checkpoint-dump signature without exact causal proof. Independent performance/restoration limits and review hold remain.",
+        "nextAction": "analysis_pass_inventory owns the current-base correctness run 47399747736. Root retains independent performance/restoration and review holds; no public amendment or duplicate watcher. Recheck actual terminal result or changed feedback/recurrence.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -98302,7 +98302,7 @@
           "https://github.com/tamird/gvisor/actions/runs/44350079319"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Root permanent worker/setup mechanism decision or scoped prospective restoration evidence.",
+        "recheckCondition": "Sole owner reports terminal correctness evidence, substantive review feedback or natural signature recurrence.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -98952,7 +98952,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-11-18T22:30:58.775869+00:00",
+        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -98965,6 +98965,50 @@
             "file": "checkpoint-daemon-recovery-frozen.json",
             "sha256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f"
           }
+        },
+        "currentCorrectnessIntegration": {
+          "nativePublicHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
+          "mergeable": "MERGEABLE",
+          "existingReviewRequests": 2,
+          "currentBase": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "dryIntegration": {
+            "head": "36d1f02183287a5042fab88e5be00669970064ad",
+            "result": "Clean application; exact merge tree"
+          },
+          "correctness": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47399747736",
+            "overlay": "68c6e62ae2a93ed1f2c508bff8f325851975b4a9",
+            "state": "Running at root handoff",
+            "soleWatcher": "analysis_pass_inventory",
+            "reason": "Current pgalloc sparse-page and async wait/reference cleanup changed on base.",
+            "scope": "Correctness only; no public amendment or performance/restoration acceptance."
+          },
+          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
+        },
+        "relatedFirstPass3954": {
+          "sourcePR": 18050,
+          "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/3954",
+          "result": "FAILURE",
+          "attempts": [
+            {
+              "attempt": 2,
+              "configuration": "container cgroupv2 shard 2 systrap"
+            },
+            {
+              "attempt": 3,
+              "configuration": "container cgroupv2 shard 2 KVM"
+            }
+          ],
+          "test": "TestCheckpointRestoreCrossEngineChained/wire_to_graph_to_wire",
+          "hop": 0,
+          "exitCode": 128,
+          "signature": "error printing state: unreachable",
+          "routing": "Existing root-owned checkpoint-dump investigation and #17208; no cache-code revision or duplicate issue/manual retry.",
+          "artifactBoundary": "Bazel retained statefiles locally, but current Buildkite upload allowlist omits them; checkpoint zip HTTP404.",
+          "causalLimit": "Same signature as prior stock 2/8 versus corrected 8/8 evidence, not exact causal proof for these failed files.",
+          "provenance": "Root canonical reader and public artifact audit; no duplicate reads by tracker owner.",
+          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
         }
       },
       "refinement": {
@@ -126689,8 +126733,8 @@
       "url": "https://github.com/google/gvisor/pull/17884",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-11-27T14:54:23.907715+00:00",
-      "summary": "First Pass 3780 and main pipeline 56358 passed on 70cfb6609, including all six previously failing cross-OS/Go jobs.",
+      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
+      "summary": "Exact 70cfb6609 remains OPEN/MERGEABLE: both Do checks, First Pass 3780, main 56358 and DCO passed; approval gate and two existing reviewer requests remain. ARM64 KVM is independently held: Google Arm VMs exclude nested virtualization, this Mac is Apple M1 and the existing ARM GitHub worker lacks /dev/kvm. AWS c7g.metal is only a listed candidate without access/cost clearance; no provision or new user decision.",
       "evidence": [
         {
           "label": "Published source",
@@ -126705,9 +126749,9 @@
         "owner": "root",
         "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "observedAt": "2026-12-03T16:22:52.632651+00:00",
-        "disposition": "First Pass 3780 and main pipeline 56358 passed on 70cfb6609, including all six previously failing cross-OS/Go jobs.",
-        "nextAction": "Await maintainer review and address feedback.",
-        "recheckCondition": "A reviewer responds or the PR head changes.",
+        "disposition": "Exact 70cfb6609 remains OPEN/MERGEABLE: both Do checks, First Pass 3780, main 56358 and DCO passed; approval gate and two existing reviewer requests remain. ARM64 KVM is independently held: Google Arm VMs exclude nested virtualization, this Mac is Apple M1 and the existing ARM GitHub worker lacks /dev/kvm. AWS c7g.metal is only a listed candidate without access/cost clearance; no provision or new user decision.",
+        "nextAction": "Await the existing two reviewer requests/approval gate. Preserve independent ARM64 KVM and other performance/fixture limits; AMD64/GPU pilot does not satisfy ARM64 KVM. No duplicate outreach or new cloud decision.",
+        "recheckCondition": "Substantive reviewer/native check change or actual supported ARM64 KVM worker evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17884",
           "https://buildkite.com/gvisor/first-pass/builds/2458",
@@ -126719,7 +126763,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3780",
           "https://buildkite.com/gvisor/pipeline/builds/56358"
         ],
-        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
+        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -126807,7 +126851,39 @@
           "upstreamAmended": false,
           "personalQuestion": "Actual accepted async amendment/reply question, unanswered."
         },
-        "publishedReply": "https://github.com/gvisor/gvisor/pull/17884#discussion_r4753812182"
+        "publishedReply": "https://github.com/gvisor/gvisor/pull/17884#discussion_r4753812182",
+        "currentNativeGate": {
+          "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "approvalGate": "Pending",
+          "existingReviewRequests": 2,
+          "checks": {
+            "DoAMD64": "SUCCESS",
+            "DoARM64": "SUCCESS",
+            "FirstPass 3780": "SUCCESS",
+            "main 56358": "SUCCESS",
+            "DCO": "SUCCESS"
+          },
+          "provenance": "Root verified native exact-head checkpoint; no duplicate provider collection.",
+          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
+        },
+        "ARM64KVMFacility": {
+          "status": "Independent hold; no supported available worker established",
+          "GoogleCompute": "Google explicitly excludes Arm VMs from nested virtualization",
+          "MacHost": "Apple M1",
+          "existingARMGitHubWorker": "No /dev/kvm",
+          "AWSCandidate": "arm64 c7g.metal is listed; candidate only, no CLI/access/cost clearance",
+          "separateFrom": "Authorized AMD64/GPU pilot; not an ARM64 KVM facility",
+          "provisioningPerformed": false,
+          "newUserDecision": false,
+          "evidence": [
+            "https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+          ],
+          "nextAction": "Retain ARM64 KVM hold until a real supported worker/access/cost route is established within scope; no apply or new user ask.",
+          "provenance": "Root retained provider documentation and host/worker observations."
+        }
       },
       "settledReviews": [
         {
@@ -131341,16 +131417,16 @@
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
       "status": "open",
-      "summary": "Equivalent signed/DCO rebase ccad3a1d05 is delivered on upstream 820638b4ad, preserving the landed native release build and every topic added/removed line. The factual notice is posted; title/body and existing EtiennePerot, relkochta and milantracy requests are preserved. Native mergeability and DCO passed; CHANGES_REQUESTED remains. Focused workflow tests passed, while new public First Pass/GitHub checks were initially pending.",
-      "updatedAt": "2026-12-04T18:07:24.066265+00:00",
+      "summary": "Equivalent cache rebase ccad3a1d05 remains MERGEABLE with DCO SUCCESS and CHANGES_REQUESTED; existing reviewer requests remain. First Pass 3954 failed in container cgroupv2 shard 2: attempts 2/3 hit the existing systrap/KVM hop 0 checkpoint dump signature, exit 128 “error printing state: unreachable”. Route to the existing checkpoint-dump investigation and #17208; no cache-code regression is established.",
+      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Equivalent signed/DCO rebase ccad3a1d05 is delivered on upstream 820638b4ad, preserving the landed native release build and every topic added/removed line. The factual notice is posted; title/body and existing EtiennePerot, relkochta and milantracy requests are preserved. Native mergeability and DCO passed; CHANGES_REQUESTED remains. Focused workflow tests passed, while new public First Pass/GitHub checks were initially pending.",
-        "nextAction": "Follow exact-head First Pass/GitHub checks and the existing requested maintainer reviews. CHANGES_REQUESTED remains; no new publication question, duplicate outreach or automatic merge.",
-        "recheckCondition": "Exact-head check/review changes or substantive source feedback.",
-        "curatedAt": "2026-12-04T18:07:24.066265+00:00",
+        "disposition": "Equivalent cache rebase ccad3a1d05 remains MERGEABLE with DCO SUCCESS and CHANGES_REQUESTED; existing reviewer requests remain. First Pass 3954 failed in container cgroupv2 shard 2: attempts 2/3 hit the existing systrap/KVM hop 0 checkpoint dump signature, exit 128 “error printing state: unreachable”. Route to the existing checkpoint-dump investigation and #17208; no cache-code regression is established.",
+        "nextAction": "Follow existing requested reviews and root-owned checkpoint-dump/#17208 investigation for First Pass 3954. Observe changed feedback or natural recurrence; no cache source revision, duplicate issue or manual retry.",
+        "recheckCondition": "Changed native checks/reviews, checkpoint correctness result or natural recurrence.",
+        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
@@ -131603,7 +131679,12 @@
             "build": 3954,
             "state": "PENDING"
           },
-          "initialGitHubChecks": "Running; not all green"
+          "initialGitHubChecks": "Running; not all green",
+          "currentFirstPass": {
+            "build": 3954,
+            "state": "FAILURE",
+            "route": "investigation:ci-flake-checkpoint-dump"
+          }
         },
         "historicalPublications": [
           {
@@ -131632,6 +131713,31 @@
             "sourcePreservation": "PASS"
           },
           "limits": "Cache helper and tools.mk byte-identical, so retained native/Docker/Go-worktree evidence applies only to unchanged inputs. No new cache-hit, speedup, full-release or Go-branch execution claim."
+        },
+        "firstPass3954": {
+          "sourcePR": 18050,
+          "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/3954",
+          "result": "FAILURE",
+          "attempts": [
+            {
+              "attempt": 2,
+              "configuration": "container cgroupv2 shard 2 systrap"
+            },
+            {
+              "attempt": 3,
+              "configuration": "container cgroupv2 shard 2 KVM"
+            }
+          ],
+          "test": "TestCheckpointRestoreCrossEngineChained/wire_to_graph_to_wire",
+          "hop": 0,
+          "exitCode": 128,
+          "signature": "error printing state: unreachable",
+          "routing": "Existing root-owned checkpoint-dump investigation and #17208; no cache-code revision or duplicate issue/manual retry.",
+          "artifactBoundary": "Bazel retained statefiles locally, but current Buildkite upload allowlist omits them; checkpoint zip HTTP404.",
+          "causalLimit": "Same signature as prior stock 2/8 versus corrected 8/8 evidence, not exact causal proof for these failed files.",
+          "provenance": "Root canonical reader and public artifact audit; no duplicate reads by tracker owner.",
+          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
         }
       },
       "evidence": [
@@ -163095,8 +163201,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-12-03T16:22:52.632651+00:00",
-      "summary": "First Pass 3780 had one failed checkpoint dump and 3781 had two. All three failed on container shard 2, systrap/wire_to_graph_to_wire, hop 0 with exit 128 and “error printing state: unreachable”. Subsequent attempts passed. #17208 covers the same signature: two of eight stock dumps failed and all eight corrected dumps passed. Its two review requests are outstanding with no open threads.",
+      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
+      "summary": "First Pass 3954 on exact cache PR 18050 head ccad3a1d05 failed cgroupv2 container shard 2 in systrap and KVM at wire_to_graph_to_wire hop 0, exit 128 “error printing state: unreachable”. This matches the existing #17208 signature but does not establish the cause of these files. Exact checkpoint zip is unavailable under the Buildkite upload allowlist. A current-base correctness run is owner-watched; independent restoration/performance and review holds remain.",
       "findings": [
         {
           "text": "The chained cross-engine checkpoint dump at hop 0 in build 54697 printed “error printing state: overflow”. Earlier incidents printed “unreachable”. This build did not include #17208. The original log artifact is 01a1d0e9-f9a2-4a6d-94e0-2b02ed74b004.",
@@ -163298,7 +163404,7 @@
           ]
         }
       ],
-      "nextStep": "Follow the two existing review requests on #17208 and its independent qualification and restoration hold.",
+      "nextStep": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
       "evidence": [
         {
           "label": "Repeated systrap hop-0 failure on #17475",
@@ -163354,18 +163460,18 @@
         }
       ],
       "technicalOwner": "CI flake triage",
-      "recheckCondition": "Reviewer feedback, a new source revision or a materially different dump failure.",
+      "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Follow existing #17208 review/import and real CI/admission events. Preserve its independent qualification/cleanup limits; no fixed-series rerun or duplicate outreach.",
-        "recheckCondition": "Substantive #17208 reviewer/source/import/CI event or natural signature recurrence."
+        "nextAction": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
+        "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence."
       },
       "followup": {
         "owner": "root",
-        "disposition": "First Pass 3780 had one failed checkpoint dump and 3781 had two. All three failed on container shard 2, systrap/wire_to_graph_to_wire, hop 0 with exit 128 and “error printing state: unreachable”. Subsequent attempts passed. #17208 covers the same signature: two of eight stock dumps failed and all eight corrected dumps passed. Its two review requests are outstanding with no open threads.",
-        "nextAction": "Follow the two existing review requests on #17208 and its independent qualification and restoration hold.",
-        "recheckCondition": "Reviewer feedback, a new source revision or a materially different dump failure.",
-        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
+        "disposition": "First Pass 3954 on exact cache PR 18050 head ccad3a1d05 failed cgroupv2 container shard 2 in systrap and KVM at wire_to_graph_to_wire hop 0, exit 128 “error printing state: unreachable”. This matches the existing #17208 signature but does not establish the cause of these files. Exact checkpoint zip is unavailable under the Buildkite upload allowlist. A current-base correctness run is owner-watched; independent restoration/performance and review holds remain.",
+        "nextAction": "Consume the existing owner-watched #17208 correctness result, then follow substantive review or natural recurrence. No manual retry, cache revision or duplicate issue.",
+        "recheckCondition": "Owner terminal correctness evidence, substantive reviewer feedback or natural signature recurrence.",
+        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
         "firstPass1910": {
           "job": "https://buildkite.com/gvisor/first-pass/builds/1910#01a1f3b8-3395-4f41-91b8-b6fdbedae4b8",
           "attemptMinutes": 22.27,
@@ -163383,7 +163489,40 @@
           "https://buildkite.com/gvisor/first-pass/builds/3780",
           "https://buildkite.com/gvisor/first-pass/builds/3781"
         ],
-        "observedAt": "2026-12-03T16:22:52.632651+00:00"
+        "observedAt": "2026-12-03T16:22:52.632651+00:00",
+        "firstPass3954": {
+          "sourcePR": 18050,
+          "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/3954",
+          "result": "FAILURE",
+          "attempts": [
+            {
+              "attempt": 2,
+              "configuration": "container cgroupv2 shard 2 systrap"
+            },
+            {
+              "attempt": 3,
+              "configuration": "container cgroupv2 shard 2 KVM"
+            }
+          ],
+          "test": "TestCheckpointRestoreCrossEngineChained/wire_to_graph_to_wire",
+          "hop": 0,
+          "exitCode": 128,
+          "signature": "error printing state: unreachable",
+          "routing": "Existing root-owned checkpoint-dump investigation and #17208; no cache-code revision or duplicate issue/manual retry.",
+          "artifactBoundary": "Bazel retained statefiles locally, but current Buildkite upload allowlist omits them; checkpoint zip HTTP404.",
+          "causalLimit": "Same signature as prior stock 2/8 versus corrected 8/8 evidence, not exact causal proof for these failed files.",
+          "provenance": "Root canonical reader and public artifact audit; no duplicate reads by tracker owner.",
+          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
+        },
+        "currentCorrectnessRun": {
+          "run": "https://github.com/tamird/gvisor/actions/runs/47399747736",
+          "overlay": "68c6e62ae2a93ed1f2c508bff8f325851975b4a9",
+          "state": "Running at root handoff",
+          "soleWatcher": "analysis_pass_inventory",
+          "reason": "Current pgalloc sparse-page and async wait/reference cleanup changed on base.",
+          "scope": "Correctness only; no public amendment or performance/restoration acceptance."
+        }
       }
     },
     {
@@ -176206,5 +176345,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:33:36.940791+00:00"
+  "updatedAt": "2026-12-04T18:41:04.650902+00:00"
 }
