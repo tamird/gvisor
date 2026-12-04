@@ -707,10 +707,7 @@ func (e *endpoint) Connect(addr tcpip.FullAddress) tcpip.Error {
 	defer e.mu.Unlock()
 
 	err := e.net.ConnectAndThen(addr, func(netProto tcpip.NetworkProtocolNumber, previousID, nextID stack.TransportEndpointID) tcpip.Error {
-		// ConnectAndThen invokes this callback synchronously while Connect
-		// holds e.mu. checklocks cannot propagate the captured lock into
-		// a passed callback, so only the guarded accesses and call are ignored.
-		nextID.LocalPort = e.localPort // +checklocksignore
+		nextID.LocalPort = e.localPort
 		nextID.RemotePort = addr.Port
 
 		// Even if we're connected, this endpoint can still be used to send
@@ -724,24 +721,24 @@ func (e *endpoint) Connect(addr tcpip.FullAddress) tcpip.Error {
 			}
 		}
 
-		oldPortFlags := e.boundPortFlags // +checklocksignore
+		oldPortFlags := e.boundPortFlags
 
 		// Remove the old registration.
-		if e.localPort != 0 { // +checklocksignore
-			previousID.LocalPort = e.localPort                                                                                          // +checklocksignore
-			previousID.RemotePort = e.remotePort                                                                                        // +checklocksignore
-			e.stack.UnregisterTransportEndpoint(e.effectiveNetProtos, ProtocolNumber, previousID, e, oldPortFlags, e.boundBindToDevice) // +checklocksignore
+		if e.localPort != 0 {
+			previousID.LocalPort = e.localPort
+			previousID.RemotePort = e.remotePort
+			e.stack.UnregisterTransportEndpoint(e.effectiveNetProtos, ProtocolNumber, previousID, e, oldPortFlags, e.boundBindToDevice)
 		}
 
-		nextID, btd, err := e.registerWithStack(netProtos, nextID) // +checklocksignore
+		nextID, btd, err := e.registerWithStack(netProtos, nextID)
 		if err != nil {
 			return err
 		}
 
-		e.localPort = nextID.LocalPort   // +checklocksignore
-		e.remotePort = nextID.RemotePort // +checklocksignore
-		e.boundBindToDevice = btd        // +checklocksignore
-		e.effectiveNetProtos = netProtos // +checklocksignore
+		e.localPort = nextID.LocalPort
+		e.remotePort = nextID.RemotePort
+		e.boundBindToDevice = btd
+		e.effectiveNetProtos = netProtos
 		return nil
 	})
 	if err != nil {
@@ -863,10 +860,6 @@ func (e *endpoint) bindLocked(addr tcpip.FullAddress) tcpip.Error {
 	}
 
 	err := e.net.BindAndThen(addr, func(boundNetProto tcpip.NetworkProtocolNumber, boundAddr tcpip.Address) tcpip.Error {
-		// BindAndThen invokes this callback synchronously while bindLocked
-		// holds e.mu. checklocks cannot propagate the captured lock into
-		// a passed callback, so only the guarded accesses and call are ignored.
-
 		// Expand netProtos to include v4 and v6 if the caller is binding to a
 		// wildcard (empty) address, and this is an IPv6 endpoint with v6only
 		// set to false.
@@ -882,14 +875,14 @@ func (e *endpoint) bindLocked(addr tcpip.FullAddress) tcpip.Error {
 			LocalPort:    addr.Port,
 			LocalAddress: boundAddr,
 		}
-		id, btd, err := e.registerWithStack(netProtos, id) // +checklocksignore
+		id, btd, err := e.registerWithStack(netProtos, id)
 		if err != nil {
 			return err
 		}
 
-		e.localPort = id.LocalPort       // +checklocksignore
-		e.boundBindToDevice = btd        // +checklocksignore
-		e.effectiveNetProtos = netProtos // +checklocksignore
+		e.localPort = id.LocalPort
+		e.boundBindToDevice = btd
+		e.effectiveNetProtos = netProtos
 		return nil
 	})
 	if err != nil {
