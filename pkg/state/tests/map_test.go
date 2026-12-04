@@ -17,45 +17,52 @@ package tests
 import (
 	"bytes"
 	"context"
+	"maps"
 	"math"
 	"reflect"
+	"slices"
+	"strings"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/state"
 	"gvisor.dev/gvisor/pkg/state/wire"
 )
 
-var allMapPrimitives = []any{
-	bool(true),
-	int(1),
-	int8(1),
-	int16(1),
-	int32(1),
-	int64(1),
-	uint(1),
-	uintptr(1),
-	uint8(1),
-	uint16(1),
-	uint32(1),
-	uint64(1),
-	string(""),
-	registeredMapStruct{},
+// mapFixtures generates one map per key and value type. The map constructors
+// consume types, so multiple exemplars of a type exercise the same case.
+func mapFixtures(populated bool) []any {
+	primitives := map[any]struct{}{
+		true: {}, int(1): {}, int8(1): {}, int16(1): {}, int32(1): {}, int64(1): {},
+		uint(1): {}, uintptr(1): {}, uint8(1): {}, uint16(1): {}, uint32(1): {}, uint64(1): {},
+		"": {}, registeredMapStruct{}: {},
+	}
+	keys := make(map[reflect.Type]struct{})
+	for v := range primitives {
+		t := reflect.TypeOf(v)
+		keys[t] = struct{}{}
+		keys[reflect.PointerTo(t)] = struct{}{}
+	}
+	values := maps.Clone(keys)
+	for _, v := range interfacesTo(slices.Collect(maps.Keys(primitives))) {
+		values[reflect.TypeOf(v)] = struct{}{}
+	}
+
+	var fixtures []any
+	for key := range keys {
+		for value := range values {
+			m := reflect.MakeMap(reflect.MapOf(key, value))
+			if populated {
+				m.SetMapIndex(reflect.Zero(key), reflect.Zero(value))
+			}
+			fixtures = append(fixtures, m.Interface())
+		}
+	}
+	// runTestCases numbers subtests by position.
+	slices.SortFunc(fixtures, func(a, b any) int {
+		return strings.Compare(reflect.TypeOf(a).String(), reflect.TypeOf(b).String())
+	})
+	return fixtures
 }
-
-var allMapKeys = flatten(allMapPrimitives, pointersTo(allMapPrimitives))
-
-var allMapValues = append(allMapKeys, [1]any{})
-
-var emptyMaps = combine(allMapKeys, allMapValues, func(v1, v2 any) any {
-	m := reflect.MakeMap(reflect.MapOf(reflect.TypeOf(v1), reflect.TypeOf(v2)))
-	return m.Interface()
-})
-
-var fullMaps = combine(allMapKeys, allMapValues, func(v1, v2 any) any {
-	m := reflect.MakeMap(reflect.MapOf(reflect.TypeOf(v1), reflect.TypeOf(v2)))
-	m.SetMapIndex(reflect.Zero(reflect.TypeOf(v1)), reflect.Zero(reflect.TypeOf(v2)))
-	return m.Interface()
-})
 
 func TestMapAliasing(t *testing.T) {
 	v := make(map[int]int)
@@ -104,6 +111,7 @@ func TestMapNaNKeys(t *testing.T) {
 }
 
 func TestMapsEmpty(t *testing.T) {
+	emptyMaps := mapFixtures(false)
 	runTestCases(t, false, "plain", emptyMaps)
 	runTestCases(t, false, "pointers", pointersTo(emptyMaps))
 	runTestCases(t, false, "interfaces", interfacesTo(emptyMaps))
@@ -111,6 +119,7 @@ func TestMapsEmpty(t *testing.T) {
 }
 
 func TestMapsFull(t *testing.T) {
+	fullMaps := mapFixtures(true)
 	runTestCases(t, false, "plain", fullMaps)
 	runTestCases(t, false, "pointers", pointersTo(fullMaps))
 	runTestCases(t, false, "interfaces", interfacesTo(fullMaps))

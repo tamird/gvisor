@@ -6,8 +6,10 @@ import (
 )
 
 func TestQualificationMapInventory(t *testing.T) {
+	allMapPrimitives := []any{true, int(1), int8(1), int16(1), int32(1), int64(1), uint(1), uintptr(1), uint8(1), uint16(1), uint32(1), uint64(1), "", registeredMapStruct{}}
+	allMapKeys := flatten(allMapPrimitives, pointersTo(allMapPrimitives))
 	oldValues := flatten(allMapPrimitives, pointersTo(allMapPrimitives), interfacesTo(allMapPrimitives))
-	for _, maps := range [][]any{emptyMaps, fullMaps} {
+	for _, maps := range [][]any{mapFixtures(false), mapFixtures(true)} {
 		current := make(map[reflect.Type]any, len(maps))
 		for _, obj := range maps {
 			current[reflect.TypeOf(obj)] = obj
