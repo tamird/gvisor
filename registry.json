@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T01:39:05.892329+00:00",
+    "updatedAt": "2026-12-04T01:59:42.405620+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65641,7 +65641,7 @@
       "title": "Release the eventfd file after a failed host import",
       "url": "https://github.com/google/gvisor/pull/16854",
       "group": "runtime",
-      "summary": "Equivalent recovery cd36f7aeb7 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3852 and main 56406 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "summary": "Delivered source cd36f7aeb7 merged as db28dc9758 by EtiennePerot at 01:42:08 UTC on December 4. The bootstrap recovery, source review and source-branch delivery wait are complete. Original f0 source/import history and scoped qualification evidence remain retained; no new reimport, notice or branch deletion is needed.",
       "evidence": [
         {
           "label": "Published the production-only rebase and replied on the review thread",
@@ -65694,10 +65694,14 @@
         {
           "label": "Exact-head main success",
           "url": "https://buildkite.com/gvisor/pipeline/builds/56406"
+        },
+        {
+          "label": "Exact delivered source merged natively",
+          "url": "https://github.com/gvisor/gvisor/commit/db28dc97587d62929d7a72ee6192f2dc16e3d22d"
         }
       ],
-      "status": "open",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-04T01:59:42.405620+00:00",
       "head": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
       "settledReviews": [
         {
@@ -65738,9 +65742,9 @@
           "https://github.com/gvisor/gvisor/pull/17006",
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
         ],
-        "disposition": "Equivalent recovery cd36f7aeb7 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3852 and main 56406 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
-        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
-        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
+        "disposition": "Delivered source cd36f7aeb7 merged as db28dc9758 by EtiennePerot at 01:42:08 UTC on December 4. The bootstrap recovery, source review and source-branch delivery wait are complete. Original f0 source/import history and scoped qualification evidence remain retained; no new reimport, notice or branch deletion is needed.",
+        "nextAction": "No active recovery or source-branch delivery action. Preserve source/import history and the branch reference; handle only a genuinely new dependent event.",
+        "recheckCondition": "A genuinely new dependent event; no repeat notice or review request.",
         "owner": "approved_rebase_queue",
         "observedAt": "2026-11-17T19:01:06.487079+00:00",
         "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
@@ -65769,7 +65773,7 @@
           "historical": true,
           "currentDisposition": "See importSourceAssessment and preparedHookRecovery; no foreign export mutation."
         },
-        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
+        "curatedAt": "2026-12-04T01:59:42.405620+00:00",
         "publicTestSudoReconciliation": {
           "export": 17006,
           "head": "ed094e62728b2ff4b167e121fbc29ec61cd05383",
@@ -65807,7 +65811,7 @@
           "hasOriginalDCO": false,
           "DCOAction": "Preserved original message; apply standing-authorized same-source DCO metadata at actual delivery if absent, no new logical-source approval question.",
           "routeDecision": "Refresh only existing owned fork source after verified admission recovery. Export is alternative delivery, not prerequisite; preserve foreign export refs and original footer/history. No duplicate proposal or imported unrelated changes.",
-          "publication": "Delivered as DCO-only same-source cd36f7aeb74aeb0285888e94d1c6398883a30c2f from exact original f0 lease."
+          "publication": "Delivered as cd36f7aeb74aeb0285888e94d1c6398883a30c2f and merged as db28dc97587d62929d7a72ee6192f2dc16e3d22d"
         },
         "admissionBoundary": {
           "build": 3845,
@@ -65830,7 +65834,9 @@
           "owningPatchEquivalent": true,
           "exportExtraPathsExcluded": [],
           "decision": "No current importing-maintainer preserve-ref instruction or impending landing found in the bounded complete native feedback. Prepare only owned fork source; do not modify the foreign export, add unrelated export changes, or open a duplicate proposal.",
-          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json"
+          "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json",
+          "sourceLanding": "db28dc97587d62929d7a72ee6192f2dc16e3d22d",
+          "sourceLifecycle": "Native owned source landed; foreign export identity/state is not changed by this metadata closure."
         },
         "providerHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
         "nativeReviewRequests": [
@@ -66711,7 +66717,32 @@
           "recordedAt": "2026-12-04T01:07:41.525877+00:00",
           "outstandingNativeReviewRequests": true,
           "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
-        }
+        },
+        "nativeLanding": {
+          "number": 16854,
+          "url": "https://github.com/gvisor/gvisor/pull/16854",
+          "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "sourceRepo": "tamird/gvisor",
+          "sourceBranch": "research/eventfd-import-failure",
+          "state": "MERGED",
+          "mergedAt": "2026-12-04T01:42:08Z",
+          "mergeCommit": "db28dc97587d62929d7a72ee6192f2dc16e3d22d",
+          "mergedBy": "EtiennePerot",
+          "provenance": "Direct GitHub REST /repos/gvisor/gvisor/pulls/16854 during daily pass; matches canonical 01:50 snapshot source/merge time.",
+          "recordedAt": "2026-12-04T01:59:42.405620+00:00",
+          "branchReferencePreserved": true,
+          "standaloneStoredAliasFound": false
+        },
+        "sourceBranchLifecycle": {
+          "ref": "research/eventfd-import-failure",
+          "repo": "tamird/gvisor",
+          "sourceHead": "cd36f7aeb74aeb0285888e94d1c6398883a30c2f",
+          "state": "Complete: source merged through #16854",
+          "mergeCommit": "db28dc97587d62929d7a72ee6192f2dc16e3d22d",
+          "mergedAt": "2026-12-04T01:42:08Z",
+          "referencePreserved": true
+        },
+        "reviewLifecycle": "Native merge fulfilled the active source review/delivery obligation; prior request records are historical."
       },
       "dcoCoordination": {
         "owner": "root",
@@ -66726,13 +66757,14 @@
             "footerSourceHead": "f0e414b08b89f9486132955578fcb8d55346d33c"
           }
         ],
-        "nextAction": "No DCO/import-coordination action remains; follow native source CI/review.",
-        "recheckCondition": "Exact-head terminal CI/review event or actual new quota diagnostic.",
+        "nextAction": "No active source DCO/import wait or duplicate reimport request.",
+        "recheckCondition": "A genuinely new independent source/export event.",
         "holdsPreserved": {},
-        "disposition": "Owned source recovery and authorized DCO delivered. Originalf0 source/footer retained; foreign export17006 unchanged."
+        "disposition": "Source/DCO delivery fulfilled by native #16854 merge; foreign export 17006 relation and original footer preserved."
       },
-      "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
-      "reviewDecision": "REVIEW_REQUIRED"
+      "recheckCondition": "A genuinely new dependent event; no repeat notice or review request.",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "inactive": true
     },
     {
       "id": "branch:checkpoint-page-read-error",
@@ -153010,9 +153042,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
-      "lastReviewedAt": "2026-12-03T20:09:50.814042+00:00",
-      "summary": "Reviewed 49 changed PR URLs (one duplicate repository alias) and 14 branch leads at the 20:09:50Z collection. There were zero incoming review requests. #14343 and #15730 have amendment decisions; #15189’s revised stack is public.",
+      "updatedAt": "2026-12-04T01:59:42.405620+00:00",
+      "lastReviewedAt": "2026-12-04T01:50:07.564065+00:00",
+      "summary": "Completed the daily pass on the 01:50:07 UTC snapshot: 28 changed leads (24 PR URLs and 4 branch leads), zero incoming requests. No newly submitted substantive external feedback or new actionable author request was found; the two updated nonempty review bodies were approvals. Native #16854 merge and source-branch lifecycle are reconciled. #17490 remains unchanged with Parth already requested; existing amendment decisions and independent holds remain.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -153516,9 +153548,22 @@
               "url": "https://github.com/gvisor/gvisor/pull/16788"
             }
           ]
+        },
+        {
+          "text": "December 4 daily pass:28 changed leads and zero incoming requests; no new substantive request. Verified #16854 delivered cd36f7aeb7 merged as db28dc9758; retired its recovery/branch delivery wait without deleting references or changing the foreign export. #17490 only retains the already-pending Parth review; no duplicate upstream notices or source work.",
+          "evidence": [
+            {
+              "label": "Native #16854 merge",
+              "url": "https://github.com/gvisor/gvisor/commit/db28dc97587d62929d7a72ee6192f2dc16e3d22d"
+            },
+            {
+              "label": "#17490 current discussion",
+              "url": "https://github.com/gvisor/gvisor/pull/17490"
+            }
+          ]
         }
       ],
-      "nextStep": "Reconcile changed discussions with their PR cards at the next daily pass.",
+      "nextStep": "Review new human feedback or source changes at the next normal event/daily pass; no duplicate notices, requests or source work from this pass.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -153542,29 +153587,45 @@
       "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Reconcile changed discussions with their PR cards at the next daily pass.",
+        "nextAction": "Review new human feedback or source changes at the next normal event/daily pass; no duplicate notices, requests or source work from this pass.",
         "recheckCondition": "New human feedback, a changed source head, or the next daily review."
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-03T20:09:50.814042+00:00",
-        "curatedAt": "2026-12-03T20:16:11.864864+00:00",
-        "disposition": "Reviewed 49 changed PR URLs (one duplicate repository alias) and 14 branch leads at the 20:09:50Z collection. There were zero incoming review requests. #14343 and #15730 have amendment decisions; #15189’s revised stack is public.",
-        "nextAction": "Reconcile changed discussions with their PR cards at the next daily pass.",
+        "observedAt": "2026-12-04T01:50:07.564065+00:00",
+        "curatedAt": "2026-12-04T01:59:42.405620+00:00",
+        "disposition": "Completed the daily pass on the 01:50:07 UTC snapshot: 28 changed leads (24 PR URLs and 4 branch leads), zero incoming requests. No newly submitted substantive external feedback or new actionable author request was found; the two updated nonempty review bodies were approvals. Native #16854 merge and source-branch lifecycle are reconciled. #17490 remains unchanged with Parth already requested; existing amendment decisions and independent holds remain.",
+        "nextAction": "Review new human feedback or source changes at the next normal event/daily pass; no duplicate notices, requests or source work from this pass.",
         "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
         "lastAudit": {
-          "completedAt": "2026-12-03T20:16:11.864864+00:00",
-          "sourceObservationAt": "2026-12-03T20:09:50.814042+00:00",
-          "collectorRun": "https://github.com/tamird/gvisor/actions/runs/47192223714",
-          "changedWorkLeads": 63,
+          "completedAt": "2026-12-04T01:59:42.405620+00:00",
+          "sourceObservationAt": "2026-12-04T01:50:07.564065+00:00",
+          "snapshotCommit": "f0404aa053a65ac4596c145f11b0bbf0957c4fd6",
+          "priorReviewCutoff": "2026-12-03T20:09:50.814042+00:00",
+          "changedWorkLeads": 28,
+          "changedPRUrls": 24,
+          "changedBranchLeads": 4,
           "incomingReviewRequests": 0,
-          "findings": [
-            "#17279’s scratch-path suggestion was withdrawn.",
-            "#16793’s remaining discussions belong to its native reviewers.",
-            "#17641 merged; its rebase request is obsolete.",
-            "rules_go #4774 has automated-only feedback.",
-            "The hostnet fixture is published as #18172; the npm source verifier is waiting for the license classifiers."
-          ]
+          "newlySubmittedSubstantiveExternalItems": 0,
+          "updatedNonemptyExternalBodies": 2,
+          "updatedBodiesDisposition": "#16391 LGTM and #17490 comment-addressed approval; no new commitment or unanswered request.",
+          "nativeReads": [
+            {
+              "number": 16854,
+              "purpose": "Verify exact merged head/merge commit/actor; native REST response in16854-native-merge-20261204.json"
+            },
+            {
+              "number": 17490,
+              "purpose": "Changed-body lead: exact5d6acbaf source unchanged, Parth already pending, only outdated answered thread; no new substantive comment.",
+              "receipt": "daily-feedback-17490-native-20261204.json"
+            }
+          ],
+          "branchLifecycleScope": "No separate stored eventfd-import-failure branch alias exists. Close its actual source-branch lifecycle on canonical #16854; unrelated eventfd-counter/VFIO/fdnotifier cards untouched.",
+          "newActions": [
+            "Retired merged #16854 hook-recovery/source-branch wait.",
+            "Completed daily feedback bookkeeping using existing canonical feedback_sweep."
+          ],
+          "noSourceOutreachOrSecondCollection": true
         },
         "postSnapshotReview": {
           "inspectedAt": "2026-11-30T12:09:44.083024+00:00",
@@ -153900,7 +153961,23 @@
             "new": "b8bf8ffae7ea225ce85ed94e44745d644a58404a"
           },
           "limits": "Targeted native review/status normalization only; no full collection, outreach, approval request, test or source edit. Approvals do not waive governance, failing checks, imports or performance. Reviewer reports remain attributed evidence."
-        }
+        },
+        "priorAudit": [
+          {
+            "completedAt": "2026-12-03T20:16:11.864864+00:00",
+            "sourceObservationAt": "2026-12-03T20:09:50.814042+00:00",
+            "collectorRun": "https://github.com/tamird/gvisor/actions/runs/47192223714",
+            "changedWorkLeads": 63,
+            "incomingReviewRequests": 0,
+            "findings": [
+              "#17279’s scratch-path suggestion was withdrawn.",
+              "#16793’s remaining discussions belong to its native reviewers.",
+              "#17641 merged; its rebase request is obsolete.",
+              "rules_go #4774 has automated-only feedback.",
+              "The hostnet fixture is published as #18172; the npm source verifier is waiting for the license classifiers."
+            ]
+          }
+        ]
       }
     },
     {
@@ -171143,5 +171220,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T01:39:05.892329+00:00"
+  "updatedAt": "2026-12-04T01:59:42.405620+00:00"
 }
