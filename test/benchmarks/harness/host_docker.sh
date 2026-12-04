@@ -269,7 +269,7 @@ config["experimental"] = False
 path.write_text(json.dumps(config))
 PYCONFIG
     fi
-    sudo cp "$owned_config" "$config" || ret=1
+    sudo cp "$owned_config" "$config" || { echo HOST_DOCKER_RESTORE_FAILURE=install_uninstalled_config >&2; ret=1; }
     if $engine_changed; then
       sudo rm -f "$dropin" || ret=1
       sudo systemctl daemon-reload || ret=1
@@ -277,7 +277,7 @@ PYCONFIG
     if $restart_experimental || $engine_changed; then
       restart_original_service || ret=1
     else
-      reload_docker reload || ret=1
+      reload_docker reload || { echo HOST_DOCKER_RESTORE_FAILURE=reload >&2; ret=1; }
     fi
     for i in {1..10}; do
       if test "$(docker info --format '{{json .Runtimes}}')" = "$initial_runtimes" &&
@@ -287,14 +287,14 @@ PYCONFIG
       sleep 1
     done
     if $config_existed; then
-      sudo cp --preserve=all "$work/daemon.before" "$config" || ret=1
+      sudo cp --preserve=all "$work/daemon.before" "$config" || { echo HOST_DOCKER_RESTORE_FAILURE=restore_config >&2; ret=1; }
     else
-      sudo rm -f "$config" || ret=1
+      sudo rm -f "$config" || { echo HOST_DOCKER_RESTORE_FAILURE=remove_config >&2; ret=1; }
     fi
   fi
-  test "$(docker info --format '{{json .Runtimes}}')" = "$initial_runtimes" || ret=1
-  test "$(docker ps -aq)" = "$initial_containers" || ret=1
-  test "$(docker info --format '{{.ExperimentalBuild}}')" = "$initial_experimental" || ret=1
+  test "$(docker info --format '{{json .Runtimes}}')" = "$initial_runtimes" || { echo HOST_DOCKER_RESTORE_MISMATCH=runtimes >&2; ret=1; }
+  test "$(docker ps -aq)" = "$initial_containers" || { echo HOST_DOCKER_RESTORE_MISMATCH=containers >&2; ret=1; }
+  test "$(docker info --format '{{.ExperimentalBuild}}')" = "$initial_experimental" || { echo HOST_DOCKER_RESTORE_MISMATCH=experimental >&2; ret=1; }
   if $checkpoint_mode; then
     test "$(docker version --format '{{.Server.Version}}')" = "$initial_engine" || ret=1
     test "$(docker info --format '{{.DockerRootDir}}')" = "$docker_root" || ret=1
