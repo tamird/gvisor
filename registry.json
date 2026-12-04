@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:01:50.712202+00:00",
+    "updatedAt": "2026-12-04T23:11:50.486629+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12769,13 +12769,13 @@
       "title": "Check all source license headers with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
       "group": "rbe",
-      "status": "Exact six-commit single-PR source review pending",
-      "updatedAt": "2026-12-04T21:33:06.709330+00:00",
-      "summary": "Exact 2c9daf94e3 preserves the first five commits and uses plain license constants, slices.ContainsFunc and named per-file notice diffs in the final checker commit. Independent review is clear; native Make all three passed. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with per-file XML; both governance checks passed cached. Genuine malformed Apache/BSD trials produced named diffs and were restored exactly. Prior 2d31 decision retired; no upstream opening authorized.",
+      "status": "Source and one-PR publication approved; exact push execution blocked",
+      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+      "summary": "License 2c9daf94e source and opening one six-commit PR are approved by explicit LGTM. Six signed DCO commits through e19f1e46df preserve every tree. Automatic review blocked the exact origin push, claiming publication was not approved; branch remains absent, no retry. Only that exact execution override is pending, not source or opening approval.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact six-commit 2c9daf94e3 and decides whether to open one PR. Source change requests do not authorize upstream publication; no duplicate qualification.",
-        "recheckCondition": "Exact opening decision or substantive source feedback.",
+        "nextAction": "Tamir resolves the exact rejected branch-push execution override. Root retains approved source/DCO/one-PR delivery ownership; no new source approval, retry, alternate push or duplicate qualification.",
+        "recheckCondition": "Exact rejected-operation override or substantive source steering.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
         "historicalExtractionScopes": [
@@ -13388,9 +13388,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T21:33:06.709330+00:00",
-        "disposition": "Exact 2c9daf94e3 preserves the first five commits and uses plain license constants, slices.ContainsFunc and named per-file notice diffs in the final checker commit. Independent review is clear; native Make all three passed. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with per-file XML; both governance checks passed cached. Genuine malformed Apache/BSD trials produced named diffs and were restored exactly. Prior 2d31 decision retired; no upstream opening authorized.",
-        "stage": "Plain constants and useful mismatch diff revision qualified/reviewed; exact six-commit opening decision pending.",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "disposition": "License 2c9daf94e source and opening one six-commit PR are approved by explicit LGTM. Six signed DCO commits through e19f1e46df preserve every tree. Automatic review blocked the exact origin push, claiming publication was not approved; branch remains absent, no retry. Only that exact execution override is pending, not source or opening approval.",
+        "stage": "Source and one-PR publication approved; exact push execution blocked",
         "historicalDependencies": [
           {
             "edge": {
@@ -13478,7 +13478,7 @@
           "caching": "Let Bazel cache",
           "addedFileSemantics": false,
           "owner": "root",
-          "status": "Plain constants, slices.ContainsFunc and useful diff requested changes completed in 2c9daf94e3; exact opening review pending",
+          "status": "All requested source revisions satisfied and approved; exact publication execution remains blocked",
           "provenance": "Direct user instruction relayed by root; no new approval inferred."
         },
         "historicalRefinements": [
@@ -13579,7 +13579,50 @@
             "provenance": "Root retained source-owner handoff",
             "recordedAt": "2026-12-04T19:00:32.512571+00:00"
           }
-        ]
+        ],
+        "signedPublicationSeries": {
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "count": 6,
+          "mapping": [
+            {
+              "approved": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+              "signedDCO": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "treeIdentical": true
+            },
+            {
+              "approved": "b45ff1113a93978977086e4604114385e0b477bf",
+              "signedDCO": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "treeIdentical": true
+            },
+            {
+              "approved": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+              "signedDCO": "f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "treeIdentical": true
+            },
+            {
+              "approved": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+              "signedDCO": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "treeIdentical": true
+            },
+            {
+              "approved": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+              "signedDCO": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+              "treeIdentical": true
+            },
+            {
+              "approved": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+              "signedDCO": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+              "treeIdentical": true
+            }
+          ],
+          "sourceAndPublicationApproved": true,
+          "branch": "proposal/bazel-license-headers",
+          "branchPresent": false,
+          "pushExecuted": false,
+          "rejection": "Automatic reviewer interpreted recorded approval as source only, without publication authority (root-reported reason)",
+          "exactRejectedOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
+          "retry": "STOPPED, no reroute"
+        }
       },
       "evidence": [
         {
@@ -13813,19 +13856,35 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T21:33:06.709330+00:00",
           "note": "Superseded by requested plain license constants, slices.ContainsFunc and useful named notice diffs in 2c9daf94e3."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "baseHead": "6d172662110f89073a3d8c21308e85c537183896",
+          "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one PR containing these six commits?",
+          "body": "Open one PR for the six-commit series ending 2c9daf94e3? It contains mechanical HTTPS normalization, four separate corpus fixes and the strict Go checker with plain notice constants, slices.ContainsFunc and useful per-file mismatch diffs.\n\nNative Make passed all three checks. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with XML reporting; both governance checks passed cached. Malformed real Apache/BSD trials produced named diffs and were restored exactly. Independent review is clear.",
+          "requestedAt": "2026-12-04T21:33:06.709330+00:00",
+          "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "outcome": "approved",
+          "approvalOutcome": "approved",
+          "at": "2026-12-04T23:11:50.486629+00:00",
+          "note": "Tamir LGTM answered the exact open-one-PR question; source and publication approved. Only automatic execution review blocked the subsequent branch push."
         }
       ],
       "contributorReview": {
-        "kind": "proposal",
+        "kind": "information",
         "status": "pending",
-        "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
-        "baseHead": "6d172662110f89073a3d8c21308e85c537183896",
         "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
-        "title": "Check all source license headers with Bazel",
-        "summary": "Open one PR containing these six commits?",
-        "body": "Open one PR for the six-commit series ending 2c9daf94e3? It contains mechanical HTTPS normalization, four separate corpus fixes and the strict Go checker with plain notice constants, slices.ContainsFunc and useful per-file mismatch diffs.\n\nNative Make passed all three checks. Actual RBE header execution checked 3,388 tracked inputs / 32.5 MiB in 0.2s with XML reporting; both governance checks passed cached. Malformed real Apache/BSD trials produced named diffs and were restored exactly. Independent review is clear.",
-        "requestedAt": "2026-12-04T21:33:06.709330+00:00",
-        "reviewCommand": "git log --reverse -p 6d172662110f89073a3d8c21308e85c537183896..2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
+        "requestedAt": "2026-12-04T23:11:50.486629+00:00",
+        "title": "Allow the rejected license branch push",
+        "summary": "Execution-only override for the exact branch push; source, DCO and opening one PR already approved by explicit LGTM.",
+        "body": "Allow only the rejected operation below? Tamir LGTM answered the exact open-one-PR card for 2c9daf94e, including DCO. All six signed commits preserve every approved tree; final signed head is e19f1e46df4ffa2600e9c9ad6aef3816c40db013.\n\ngit push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers\n\nAutomatic review nevertheless treated the recorded approval as source-only and rejected publication. The destination branch is absent and no push ran. This is an execution override, not another source or PR-opening approval. No retry or alternate route has been attempted.",
+        "executionOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
+        "approvedSource": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+        "signedHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013"
       }
     },
     {
@@ -60234,8 +60293,8 @@
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/1801418f9",
       "status": "Original source approved; prerequisites landed; current-base owner active",
-      "updatedAt": "2026-12-04T23:01:50.712202+00:00",
-      "summary": "Original 1801418f9 approval and fork ref remain intact. Current-base PCI candidate ff1cc251c preserves the runtime diff with a simplified ABI comment; AMD64/ARM64 gates 47442891476/47442893413 are admitted under root’s sole ownership. Qualification and approval scope remain pending; no new ask, rollout or hardware claim.",
+      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+      "summary": "Original 1801418f9 approval/ref retained. Current-base ff1cc251c AMD64 gate 47442891476 passed owning VFIO unit/NoGo and linked the C++ binary; ARM64 47442893413 remains live under root’s sole watch. No physical-device coverage, final source decision or rollout claim.",
       "evidence": [
         {
           "label": "Exact source: shared Readiness on Linux and both gVisor modes",
@@ -60310,8 +60369,8 @@
         "owner": "root",
         "sourceHead": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
-        "disposition": "Original 1801418f9 approval and fork ref remain intact. Current-base PCI candidate ff1cc251c preserves the runtime diff with a simplified ABI comment; AMD64/ARM64 gates 47442891476/47442893413 are admitted under root’s sole ownership. Qualification and approval scope remain pending; no new ask, rollout or hardware claim.",
-        "nextAction": "Root owns both admitted PCI-readiness gate completions 47442891476/47442893413 on ff1cc251c, then verifies current source/quality and prior approval scope. No duplicate watcher, contributor ask or source operation.",
+        "disposition": "Original 1801418f9 approval/ref retained. Current-base ff1cc251c AMD64 gate 47442891476 passed owning VFIO unit/NoGo and linked the C++ binary; ARM64 47442893413 remains live under root’s sole watch. No physical-device coverage, final source decision or rollout claim.",
+        "nextAction": "Root consumes the existing ARM64 gate and integrates actual scoped qualification/review against retained approval. No duplicate watcher, new source question or source operation.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -60357,7 +60416,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T23:01:50.712202+00:00",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
         "currentBasePreparation": {
           "candidate": "ff1cc251cdf4cb337906ffb485f0e50d54eede43",
           "supportChildPrefix": "24833ff6a",
@@ -60366,12 +60425,13 @@
             {
               "architecture": "AMD64",
               "run": "https://github.com/tamird/gvisor/actions/runs/47442891476",
-              "state": "Admitted, pending at root handoff"
+              "state": "SUCCESS",
+              "scope": "Owning VFIO unit and NoGo passed; C++ syscall binary linked through shared RBE, not physical-device execution"
             },
             {
               "architecture": "ARM64",
               "run": "https://github.com/tamird/gvisor/actions/runs/47442893413",
-              "state": "Admitted, pending at root handoff"
+              "state": "Live; root sole watcher"
             }
           ],
           "owner": "root",
@@ -80854,8 +80914,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T22:46:27.353735+00:00",
-      "summary": "Patch-identical rebase 6d0179a589 on 8187341 is public and native MERGEABLE/DCO SUCCESS; original author/message/signoff preserved. Initial both Do checks launched, and First Pass 3983 upload passed exit 0 with 29 jobs and downstream execution. Old 3422 upload exit 80 cause remains unknown; no full-suite success claim. The authorized rebase notice was rejected before execution; one exact execution-only override is pending. nybidari remains requested; #14361 removal still depends on integration.",
+      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
+      "summary": "Patch-identical 6d0179a589 recovery and the exact approved rebase notice are delivered. Native source/DCO and 29-job admission proof remain source-bound; notice 7426631357 is verified live. No execution blocker remains; follow normal CI and existing nybidari review, preserving #14361 integration and other checker limits.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -81065,13 +81125,31 @@
           "at": "2026-12-01T15:09:32.993023+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7315402560",
           "note": "Exact approved single-commit amendment published/read back. Existing nybidari request retained; no duplicate re-request."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/google/gvisor/pull/16868",
+          "requestedAt": "2026-12-04T22:46:27.353735+00:00",
+          "title": "Allow the rejected #16868 rebase notice",
+          "summary": "Execution-only override for one already-authorized rebase notice; source delivered and verified, no source/DCO/prose reapproval.",
+          "body": "Allow only the rejected GitHub add_comment_to_issue operation on gvisor/gvisor#16868, posting this retained rebase notice on delivered 6d0179a589?\n\nRebased onto current master, preserving the complete patch and signoff. This brings the PR onto the current First Pass configuration; the earlier upload exited before any tests ran.\n\nPosted by Codex on behalf of @tamird.\n\nTamir already authorized public replies and specifically requested notices after rebases. Automatic review nevertheless rejected this operation because it did not find clear trusted authorization for the specific reviewer notice. This is an execution-policy override only; no source push, new prose approval, review request or retry is bundled.",
+          "executionOperation": "mcp__codex_apps__github_add_comment_to_issue",
+          "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "retainedDraft": "/private/tmp/gvisor-owner-20261117.knEPWo/16868-rebase-notice-20261204.txt",
+          "executionRejection": "Posting a public PR comment is an external outreach side effect, and the trusted instructions authorize the rebase/push but do not clearly authorize this specific reviewer notice; prepare it locally or obtain explicit approval first.",
+          "outcome": "posted",
+          "approvalOutcome": "approved-execution",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
+          "at": "2026-12-04T23:11:50.486629+00:00",
+          "note": "Exact rejected notice was manually approved, posted by Tamir and verified byte-exact by root; no duplicate."
         }
       ],
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Patch-identical rebase 6d0179a589 on 8187341 is public and native MERGEABLE/DCO SUCCESS; original author/message/signoff preserved. Initial both Do checks launched, and First Pass 3983 upload passed exit 0 with 29 jobs and downstream execution. Old 3422 upload exit 80 cause remains unknown; no full-suite success claim. The authorized rebase notice was rejected before execution; one exact execution-only override is pending. nybidari remains requested; #14361 removal still depends on integration.",
-        "nextAction": "Tamir resolves only the exact rejected notice operation. Root follows normal new-head native CI and existing nybidari request; no retry/reroute, duplicate monitor or source approval question. Preserve #14361 integration dependency and unrelated Conn/UDP checker limits.",
+        "disposition": "Patch-identical 6d0179a589 recovery and the exact approved rebase notice are delivered. Native source/DCO and 29-job admission proof remain source-bound; notice 7426631357 is verified live. No execution blocker remains; follow normal CI and existing nybidari review, preserving #14361 integration and other checker limits.",
+        "nextAction": "Root follows normal exact 6d0179a589 CI/review/integration events and existing nybidari request. Notice is delivered; no duplicate comment, retry, review request or execution approval ask.",
         "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
@@ -81084,12 +81162,13 @@
           "https://github.com/tamird/gvisor/actions/runs/46650214102/artifacts/15489757813",
           "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867",
           "https://buildkite.com/gvisor/first-pass/builds/3983",
-          "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9"
+          "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Exact notice execution override or normal new-head CI/reviewer/integration event.",
-        "stage": "Equivalent required-CI recovery delivered; notice execution-only blocker pending.",
-        "curatedAt": "2026-12-04T22:46:27.353735+00:00",
+        "recheckCondition": "Normal source-bound CI, reviewer or integration event.",
+        "stage": "Equivalent CI recovery and authorized notice complete",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -81130,8 +81209,8 @@
           "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
           "commits": 1,
           "mergeable": true,
-          "notice": null,
-          "noticeState": "Rejected before execution; exact override pending",
+          "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
+          "noticeState": "Posted and verified after exact manual execution approval",
           "requestedReviewers": [
             "nybidari"
           ],
@@ -81235,7 +81314,7 @@
           ],
           "scope": "Actual new-head upload exit 0,29 jobs and downstream execution verify admission recovery, not full suite success"
         },
-        "noticeExecutionBlocker": {
+        "resolvedNoticeExecutionBlocker": {
           "operation": "mcp__codex_apps__github_add_comment_to_issue",
           "arguments": {
             "repository_full_name": "gvisor/gvisor",
@@ -81247,7 +81326,10 @@
           "classification": "Execution-policy rejection only; no source/prose approval requested",
           "standingNoticeAuthority": "Root confirms Tamir explicitly authorized public replies and specifically requested notices after completed rebases",
           "retry": "STOPPED; no alternate route or repeated attempt",
-          "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9"
+          "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "resolvedAt": "2026-12-04T23:11:50.486629+00:00",
+          "resolution": "Exact operation manually approved and notice posted/verified",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357"
         }
       },
       "dcoAmendment": {
@@ -81271,19 +81353,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/google/gvisor/pull/16868",
-        "requestedAt": "2026-12-04T22:46:27.353735+00:00",
-        "title": "Allow the rejected #16868 rebase notice",
-        "summary": "Execution-only override for one already-authorized rebase notice; source delivered and verified, no source/DCO/prose reapproval.",
-        "body": "Allow only the rejected GitHub add_comment_to_issue operation on gvisor/gvisor#16868, posting this retained rebase notice on delivered 6d0179a589?\n\nRebased onto current master, preserving the complete patch and signoff. This brings the PR onto the current First Pass configuration; the earlier upload exited before any tests ran.\n\nPosted by Codex on behalf of @tamird.\n\nTamir already authorized public replies and specifically requested notices after rebases. Automatic review nevertheless rejected this operation because it did not find clear trusted authorization for the specific reviewer notice. This is an execution-policy override only; no source push, new prose approval, review request or retry is bundled.",
-        "executionOperation": "mcp__codex_apps__github_add_comment_to_issue",
-        "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
-        "retainedDraft": "/private/tmp/gvisor-owner-20261117.knEPWo/16868-rebase-notice-20261204.txt",
-        "executionRejection": "Posting a public PR comment is an external outreach side effect, and the trusted instructions authorize the rebase/push but do not clearly authorize this specific reviewer notice; prepare it locally or obtain explicit approval first."
       }
     },
     {
@@ -124849,13 +124918,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The prior Spot pair/NAT/router was torn down and no workload was observed. Coordinate a fresh roughly ten-minute window: Tamir provides date/time with timezone and clicks a fresh BuildBuddy UI action only after both workers are ready. Old link expired; existing $10 Spot-only, placement/workload and cleanup gates remain. This is availability, not spending or dispatch approval.",
+      "summary": "Pilot timing is delegated; the availability question is retired. Authenticated workflow dispatch is blocked: Chrome Apple Events and System Events both return macOS -1743, with no browser connector available. No worker provisioned this turn. Enable supported interactive UI control or an authorized equivalent dispatch route before spending; existing $10 Spot-only, real workload and cleanup gates remain.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "The prior Spot pair/NAT/router was torn down and no workload was observed. Coordinate a fresh roughly ten-minute window: Tamir provides date/time with timezone and clicks a fresh BuildBuddy UI action only after both workers are ready. Old link expired; existing $10 Spot-only, placement/workload and cleanup gates remain. This is availability, not spending or dispatch approval.",
-        "nextAction": "Tamir supplies a fresh roughly ten-minute date/time window with timezone. Root then coordinates readiness, a fresh verified UI action and teardown under the existing $10 Spot-only ceiling. No manual click before notification; previous pair teardown is complete.",
-        "recheckCondition": "Tamir supplies availability, then root reports verified readiness/actual dispatch/cleanup.",
+        "disposition": "Pilot timing is delegated; the availability question is retired. Authenticated workflow dispatch is blocked: Chrome Apple Events and System Events both return macOS -1743, with no browser connector available. No worker provisioned this turn. Enable supported interactive UI control or an authorized equivalent dispatch route before spending; existing $10 Spot-only, real workload and cleanup gates remain.",
+        "nextAction": "Resolve supported authenticated UI control or an authorized equivalent dispatch route; root verifies it before worker spending. Do not ask about timing, provision now, revive the expired link or expand credentials.",
+        "recheckCondition": "Authenticated browser-control/authorized dispatch capability becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -124885,7 +124954,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T21:44:38.909552+00:00",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125474,7 +125543,7 @@
             },
             "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded"
           },
-          "nextRequirements": "Root owns one-at-a-time KVM worker readiness/connectivity recovery, then actual registration/placement/device smoke and explicit empty-worker-map/VM/disk/router checks. Keys remain answered; no new pilot question. Keep $10 Spot-only ceiling and no parallel runners.",
+          "nextRequirements": "Authenticated interactive workflow dispatch access or verified authorized equivalent route before spending. Timing is delegated; keep existing $10 Spot-only, actual placement/workload and teardown gates.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -126889,17 +126958,30 @@
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         },
         "pilotCoordination": {
-          "status": "Awaiting Tamir availability",
+          "status": "Timing delegated; authenticated UI access unresolved",
           "requestedWindowMinutes": 10,
           "requiredResponse": "Date/time with timezone",
           "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
           "oldLink": "Expired; not actionable",
           "spendingOrDispatchApprovalRequested": false,
           "providerChangesByTrackerOwner": false,
-          "recordedAt": "2026-12-04T21:44:38.909552+00:00"
+          "recordedAt": "2026-12-04T21:44:38.909552+00:00",
+          "timingDelegated": true,
+          "dateTimeQuestionRetired": true,
+          "manualWindowRequired": false
+        },
+        "dispatchAccess": {
+          "Chrome": "Installed; Apple Events authorization denied macOS -1743",
+          "SystemEvents": "Alternative accessibility path also denied -1743",
+          "browserConnector": "No callable authenticated browser connector",
+          "timing": "User authorized anytime; no availability decision remains",
+          "dispatchPolicy": "Verify authenticated interactive UI control or an authorized equivalent route before any worker spending",
+          "workerProvisioningThisTurn": false,
+          "owner": "root",
+          "provenance": "Root actual browser capability checks; no tracker-owner provider operation"
         }
       },
-      "updatedAt": "2026-12-04T21:44:38.909552+00:00",
+      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -127120,6 +127202,18 @@
           "outcome": "answered",
           "at": "2026-12-04T19:00:32.512571+00:00",
           "note": "Tamir confirmed keys stored. Root verified enabled Secret Manager metadata only: KVM version 1 and GPU version 2. No key values read or recorded by tracker owner."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/gvisor/gvisor/issues/17832",
+          "requestedAt": "2026-12-04T21:44:38.909552+00:00",
+          "title": "Choose a fresh ten-minute device pilot window",
+          "summary": "Provide a date and time with timezone when you can manually click the BuildBuddy UI action after both Spot workers are ready.",
+          "body": "What date and time, with timezone, works for a fresh roughly ten-minute pilot window? Once both Spot workers are ready, root will provide a verified BuildBuddy UI action for you to click manually. The old link has expired. This asks only for availability; the existing $10 Spot-only ceiling and workload/cleanup gates remain. No secrets are needed.",
+          "outcome": "answered",
+          "at": "2026-12-04T23:11:50.486629+00:00",
+          "note": "Tamir delegated timing and authorized anytime; date/time question permanently retired, no spending question."
         }
       ],
       "evidence": [
@@ -127281,10 +127375,10 @@
         "kind": "information",
         "status": "pending",
         "url": "https://github.com/gvisor/gvisor/issues/17832",
-        "requestedAt": "2026-12-04T21:44:38.909552+00:00",
-        "title": "Choose a fresh ten-minute device pilot window",
-        "summary": "Provide a date and time with timezone when you can manually click the BuildBuddy UI action after both Spot workers are ready.",
-        "body": "What date and time, with timezone, works for a fresh roughly ten-minute pilot window? Once both Spot workers are ready, root will provide a verified BuildBuddy UI action for you to click manually. The old link has expired. This asks only for availability; the existing $10 Spot-only ceiling and workload/cleanup gates remain. No secrets are needed."
+        "requestedAt": "2026-12-04T23:11:50.486629+00:00",
+        "title": "Enable authenticated pilot workflow dispatch",
+        "summary": "macOS denies both available browser-control paths; authenticated UI dispatch access is the concrete prerequisite, not timing or spending approval.",
+        "body": "Enable authenticated interactive browser control for the pilot, or provide an authorized equivalent workflow-dispatch route. Chrome exists, but Apple Events control and the System Events alternative both return macOS -1743; no browser connector is available. Timing is delegated and the existing $10 Spot-only ceiling is already set. Root will verify dispatch capability before spending or provisioning workers. No date/time, key values or new spending approval are requested."
       }
     },
     {
@@ -133086,17 +133180,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
+      "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
-      "summary": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
-      "updatedAt": "2026-12-04T22:34:16.581170+00:00",
+      "summary": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
+      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
-        "nextAction": "Tamir reviews exact e6ee997065 amendment and standalone range-diff. Root delivers only after approval; public db29 stays unchanged, existing reviewer requests retained.",
-        "recheckCondition": "Exact amendment decision or substantive source feedback.",
-        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
-        "sourceHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
+        "disposition": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
+        "nextAction": "Follow normal a3016dd0db CI/mergeability and existing maintainer requests. Qualified e6ee997 tree/parent are identical after DCO-only signing; no further source decision or qualification.",
+        "recheckCondition": "Normal native CI/mergeability or substantive maintainer review event.",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
+        "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -133134,7 +133228,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Qualified corrected candidate; exact amendment approval pending, public source unchanged",
+            "location": "Qualified e6ee997 source delivered as signed DCO-only a3016dd0db; no pending contributor decision",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -133153,9 +133247,11 @@
           "combinedPublicationDecision": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
             "kind": "Existing PR amendment",
-            "state": "Pending contributor approval",
-            "publicHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
-            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
+            "state": "Delivered",
+            "publicHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!",
+            "approvedSource": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "publishedHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061"
           },
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
@@ -133199,18 +133295,6 @@
             "clangTidySources": 377
           }
         },
-        "currentNativeCheckpoint": {
-          "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
-          "state": "OPEN",
-          "mergeable": false,
-          "requestedReviewers": [
-            "manninglucas",
-            "trantoji"
-          ],
-          "observedAt": "2026-12-04T22:34:16.581170+00:00",
-          "source": "Fresh GitHub connector get_pr_info; no source operation",
-          "laggedBaseMetadata": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7"
-        },
         "candidateCurrentBaseCheck": {
           "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
           "upstream": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
@@ -133219,7 +133303,146 @@
           "mergedTreePrefix": "29ccff9bc",
           "scope": "Root authoritative upstream ls-remote and clean merge analysis; candidate remains qualified on 6d172, not a fresh test of combined current-master tree"
         },
-        "mergeable": "Public old head conflicting; exact candidate clean in current-master merge analysis"
+        "mergeable": "UNKNOWN at latest exact native read; initial post-push read mergeable",
+        "historicalRefinements": [
+          {
+            "before": {
+              "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
+              "base": "c3efd8c9381c89b78c1d86b6c64a49d53ee938f8"
+            },
+            "after": {
+              "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+              "base": "6d172662110f89073a3d8c21308e85c537183896"
+            }
+          }
+        ],
+        "historicalNativeCheckpoints": [
+          {
+            "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
+            "state": "OPEN",
+            "mergeable": false,
+            "requestedReviewers": [
+              "manninglucas",
+              "trantoji"
+            ],
+            "observedAt": "2026-12-04T22:34:16.581170+00:00",
+            "source": "Fresh GitHub connector get_pr_info; no source operation",
+            "laggedBaseMetadata": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7"
+          }
+        ],
+        "currentNativeCheckpoint": {
+          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+          "mergeable": "UNKNOWN",
+          "DCO": "SUCCESS",
+          "checks": [
+            {
+              "name": "license-check",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
+            },
+            {
+              "name": "do-tests (amd64)",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
+            },
+            {
+              "name": "gazelle",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
+            },
+            {
+              "name": "generate",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
+            },
+            {
+              "name": "governance-check",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
+            },
+            {
+              "name": "lint",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
+            },
+            {
+              "name": "fileheader",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
+            },
+            {
+              "name": "notify",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
+            },
+            {
+              "name": "retrigger",
+              "state": "SUCCESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
+            },
+            {
+              "name": "do-tests (arm64)",
+              "state": "IN_PROGRESS",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
+            },
+            {
+              "name": "build",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
+            },
+            {
+              "name": "push",
+              "state": "SKIPPED",
+              "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
+            },
+            {
+              "name": "buildkite/first-pass/pr",
+              "state": "PENDING",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
+            },
+            {
+              "name": "DCO",
+              "state": "SUCCESS",
+              "url": "https://github.com/cncf/dco2"
+            }
+          ],
+          "reviewDecision": "REVIEW_REQUIRED",
+          "requestedReviewers": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            },
+            {
+              "__typename": "User",
+              "login": "trantoji"
+            }
+          ],
+          "verifiedAt": "2026-12-04T23:07:15.549656+00:00",
+          "sourceAheadOfSnapshot": true
+        },
+        "publication": {
+          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+          "approvedSource": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+          "tree": "f6ee1c1a5633d2567f00f6dc8d9570d226629f75",
+          "parent": "6d172662110f89073a3d8c21308e85c537183896",
+          "signedDCO": true,
+          "patchExact": true,
+          "soleMessageChange": "Approved signoff",
+          "bodyExact": true,
+          "bodySha256": "855a8dd647c6d3a9a4203737ae210b73592d542c1603bb94503424c1d8d3cc7b",
+          "sourceReceipt": "18042-approved-amendment-delivery-20261204.json",
+          "noNewCommentOrReviewRequest": true,
+          "bodyCapabilityFallback": {
+            "connector": "Capability403 Resource not accessible by integration",
+            "CLI": "Existing verified tamird identity succeeded; no access/config change"
+          }
+        },
+        "stage": "Approved amendment delivered; normal native CI and maintainer review"
       },
       "settledReviews": [
         {
@@ -133237,6 +133460,24 @@
           "postedURL": "https://github.com/google/gvisor/pull/18042",
           "note": "User approved e3e8c97d2; signed/DCO db29ac4be preserves its exact source tree.",
           "approvalOutcome": "approved"
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+          "baseHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
+          "url": "https://github.com/tamird/gvisor/commit/e6ee997065b625d15fb375652e2a7c157ce2e048",
+          "title": "Amend #18042 with the qualified unused-directive checker",
+          "summary": "Approve exact e6ee997065 to replace published db29ac4be on #18042?",
+          "body": "Amend #18042 with exact e6ee997065, replacing published db29ac4be? The revision preserves used line directives across analysis visits, keeps generated unused-directive filtering narrow, removes verified unused directives and retains the architecture-specific PostFork force.\n\nThe corrected checker regression and reviews passed. All 897 NoGo targets executed remotely and passed, with zero omissions/failures. Canonical AMD64 lint and lint-cc passed, including 377 clang-tidy sources.\n\nThe public old head is still open and conflicting; root verified this candidate merges cleanly against current master 8187341 (merge analysis only, not fresh tests of that combined tree). Existing Manning/Trantoji requests remain. No amendment or outreach occurs before approval.",
+          "requestedAt": "2026-12-04T22:34:16.581170+00:00",
+          "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!",
+          "outcome": "delivered",
+          "approvalOutcome": "approved",
+          "publishedHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+          "postedURL": "https://github.com/google/gvisor/pull/18042",
+          "at": "2026-12-04T23:11:50.486629+00:00",
+          "note": "Tamir approved exact e6ee997 source and DCO. Signed identical-tree/parent replacement a3016dd0db delivered by exact old-head lease; title/body and source read back."
         }
       ],
       "evidence": [
@@ -133252,29 +133493,7 @@
           "label": "First Pass 3076 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3076"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-        "baseHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
-        "url": "https://github.com/tamird/gvisor/commit/e6ee997065b625d15fb375652e2a7c157ce2e048",
-        "title": "Amend #18042 with the qualified unused-directive checker",
-        "summary": "Approve exact e6ee997065 to replace published db29ac4be on #18042?",
-        "body": "Amend #18042 with exact e6ee997065, replacing published db29ac4be? The revision preserves used line directives across analysis visits, keeps generated unused-directive filtering narrow, removes verified unused directives and retains the architecture-specific PostFork force.\n\nThe corrected checker regression and reviews passed. All 897 NoGo targets executed remotely and passed, with zero omissions/failures. Canonical AMD64 lint and lint-cc passed, including 377 clang-tidy sources.\n\nThe public old head is still open and conflicting; root verified this candidate merges cleanly against current master 8187341 (merge analysis only, not fresh tests of that combined tree). Existing Manning/Trantoji requests remain. No amendment or outreach occurs before approval.",
-        "requestedAt": "2026-12-04T22:34:16.581170+00:00",
-        "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
-      },
-      "refinement": {
-        "before": {
-          "head": "db29ac4be27b340ecf7754a35865f55ff460df25",
-          "base": "c3efd8c9381c89b78c1d86b6c64a49d53ee938f8"
-        },
-        "after": {
-          "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-          "base": "6d172662110f89073a3d8c21308e85c537183896"
-        }
-      }
+      ]
     },
     {
       "id": "pr:18044",
@@ -177787,7 +178006,7 @@
       "status": "active",
       "owner": "root",
       "updatedAt": "2026-12-04T22:34:16.581170+00:00",
-      "summary": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
+      "summary": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
       "nextStep": "The existing audit owner consumes remaining 147-target run 47421612453, then root combines original-corpus findings and qualifies the final revision. Preserve normal lock checks, architecture-specific required directives and approved TCP scope. No contributor decision or source publication yet.",
       "findings": [
         {
@@ -177820,11 +178039,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
-        "disposition": "Public db29 remains unchanged and conflicting. Exact e6ee997065 amendment is review-ready: corrected regression/reviews passed, all 897 NoGo targets actually executed remotely/pass, and canonical AMD64 lint/lint-cc passed including 377 clang-tidy sources. Candidate merges cleanly against current 8187341 by analysis only. Exact amendment approval is pending; no source push or outreach.",
-        "nextAction": "Tamir reviews exact e6ee997065 amendment and standalone range-diff. Root delivers only after approval; public db29 stays unchanged, existing reviewer requests retained.",
-        "recheckCondition": "Exact amendment decision or substantive source feedback.",
-        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
+        "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+        "disposition": "Approved #18042 amendment is public at a3016dd0db: exact e6ee997 source tree/parent/author preserved, with signed DCO-only message change. DCO passed; both Do 47443878866 and First Pass 3992 were live at native readback. Latest mergeability UNKNOWN, earlier post-push read mergeable; Manning/Trantoji requests retained. Corrected 897-remote NoGo and lint 377 evidence reused for identical inputs; no approval ask remains.",
+        "nextAction": "Follow normal a3016dd0db CI/mergeability and existing maintainer requests. Qualified e6ee997 tree/parent are identical after DCO-only signing; no further source decision or qualification.",
+        "recheckCondition": "Normal native CI/mergeability or substantive maintainer review event.",
+        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -177849,7 +178068,7 @@
           },
           "provisionalSource": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-            "location": "Qualified corrected candidate; exact amendment approval pending, public source unchanged",
+            "location": "Qualified e6ee997 source delivered as signed DCO-only a3016dd0db; no pending contributor decision",
             "trackedSymmetricForceRemovals": 34,
             "approvedTCPIgnoreRemoval": true,
             "sourceVerification": "Removed tracked force lines verified comment-only",
@@ -177868,9 +178087,11 @@
           "combinedPublicationDecision": {
             "head": "e6ee997065b625d15fb375652e2a7c157ce2e048",
             "kind": "Existing PR amendment",
-            "state": "Pending contributor approval",
-            "publicHead": "db29ac4be27b340ecf7754a35865f55ff460df25",
-            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!"
+            "state": "Delivered",
+            "publicHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "reviewCommand": "git range-diff db29ac4be^! e6ee99706^!",
+            "approvedSource": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "publishedHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061"
           },
           "owner": "root",
           "recordedAt": "2026-12-04T20:48:40.935188+00:00",
@@ -177937,7 +178158,8 @@
             "scope": "Generated overlay/tmpfs lines are not globally proven redundant; findings are candidates, not approved removals.",
             "combinedWork": "750c local development; no reviewed combined publication source"
           }
-        ]
+        ],
+        "stage": "Approved amendment delivered; normal native CI and maintainer review"
       },
       "settledReviews": [
         {
@@ -178810,5 +179032,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:01:50.712202+00:00"
+  "updatedAt": "2026-12-04T23:11:50.486629+00:00"
 }
