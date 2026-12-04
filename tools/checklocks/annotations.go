@@ -76,7 +76,17 @@ func (pc *passContext) addExemption(pos token.Pos) {
 
 // addForce adds a force annotation.
 func (pc *passContext) addForce(pos token.Pos) {
-	pc.forced[pc.positionKey(pos)] = struct{}{}
+	pc.forced[pc.positionKey(pos)] = pos
+}
+
+// forceAt records when a force annotation changes analysis at pos.
+func (pc *passContext) forceAt(pos token.Pos) bool {
+	key := pc.positionKey(pos)
+	if _, ok := pc.forced[key]; !ok {
+		return false
+	}
+	pc.forced[key] = token.NoPos
+	return true
 }
 
 // markExemptionUsed retains the suppression for later analysis visits.
