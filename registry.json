@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T15:04:03.295311+00:00",
+    "updatedAt": "2026-12-04T15:13:35.033956+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -77025,8 +77025,12 @@
         },
         "currentBaseQualification": {
           "CI": "a38a033e845f4341d505b8463007767f570ce485",
-          "preflight": "https://github.com/tamird/gvisor/actions/runs/47360310857",
-          "state": "pending"
+          "preflight": "https://github.com/tamird/gvisor/actions/runs/47360913190",
+          "state": "configured-target preflight PASS; substantive gates next",
+          "historicalSelectorFailure": {
+            "run": 47360310857,
+            "error": "Nonexistent unsuffixed systrap label; macro-defined systrap_shared selected by corrected preflight."
+          }
         }
       },
       "dcoAmendment": {
@@ -129810,12 +129814,12 @@
       "group": "tests",
       "repo": "tamird/gvisor",
       "ref": "review/state-map-test-inventory-20261203",
-      "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+      "head": "e12a8ad23367abc7225e956f95485b10a77a6777",
       "status": "Awaiting contributor review",
-      "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+      "url": "https://github.com/tamird/gvisor/commit/e12a8ad23367abc7225e956f95485b10a77a6777",
       "title": "Exercise each generated state map type once",
-      "summary": "89f55da1d8 opening question withdrawn after Tamir requested restoring original allMapPrimitives and a simpler revision. Root owns the replacement. Retained tests/reviews describe89f only; no upstream publication is authorized.",
-      "updatedAt": "2026-12-04T15:04:03.295311+00:00",
+      "summary": "Simplified revision e12a8ad233 leaves original allMapPrimitives untouched and keeps the first exemplar of each type in fixture-list order. All 812 map types remain; 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. One-commit PR opening awaits Tamir.",
+      "updatedAt": "2026-12-04T15:13:35.033956+00:00",
       "evidence": [
         {
           "label": "Fixture inventory, full state suite and NoGo",
@@ -129828,26 +129832,32 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "curatedAt": "2026-12-04T15:04:03.295311+00:00",
-        "disposition": "89f55da1d8 opening question withdrawn after Tamir requested restoring original allMapPrimitives and a simpler revision. Root owns the replacement. Retained tests/reviews describe89f only; no upstream publication is authorized.",
-        "nextAction": "Root prepares the requested simpler replacement and obtains exact-source validation/review before re-presenting. No pending89f publication question or upstream action.",
-        "recheckCondition": "Root supplies a reviewed replacement matching the requested revision.",
+        "sourceHead": "e12a8ad23367abc7225e956f95485b10a77a6777",
+        "curatedAt": "2026-12-04T15:13:35.033956+00:00",
+        "disposition": "Simplified revision e12a8ad233 leaves original allMapPrimitives untouched and keeps the first exemplar of each type in fixture-list order. All 812 map types remain; 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. One-commit PR opening awaits Tamir.",
+        "nextAction": "Tamir reviews exact e12a8ad233 and decides whether to open one upstream PR. No upstream publication before that decision.",
+        "recheckCondition": "Tamir answers the exact revised opening request or new source evidence requires revision.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
           "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213",
           "https://buildkite.com/gvisor/first-pass/builds/3821"
         ],
         "qualification": {
-          "run": "https://github.com/tamird/gvisor/actions/runs/47355515700",
-          "artifact": "https://github.com/tamird/gvisor/actions/runs/47355515700/artifacts/15852731332",
-          "fullTests": "PASS",
-          "format": "PASS",
+          "run": "https://github.com/tamird/gvisor/actions/runs/47361083929",
+          "stateCases": 8662,
+          "inventoryParity": "PASS",
           "NoGo": "PASS",
-          "originalInventoryParity": "PASS",
-          "independentReview": "CLEAR"
+          "independentReview": "CLEAR",
+          "originalAllMapPrimitivesUnchanged": true
         },
-        "withdrawnSource": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086"
+        "withdrawnSource": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
+        "historicalQualifications": [
+          {
+            "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
+            "run": "https://github.com/tamird/gvisor/actions/runs/47355515700",
+            "disposition": "Historical withdrawn89f source; no transfer of its opening question."
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -129883,17 +129893,23 @@
       "recheckCondition": "Exact-source CI/review/landing event or the independently recorded blocker changes.",
       "refinement": {
         "before": {
-          "head": "49ef9deec86f8ccd0d27b841cd5932ee23ccb086"
+          "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe"
         },
         "after": {
-          "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe"
+          "head": "e12a8ad23367abc7225e956f95485b10a77a6777"
         }
       },
-      "contributorChangesRequested": {
-        "head": "89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "url": "https://github.com/tamird/gvisor/commit/89f55da1d8e33e345b8e9ce24e6d3937f5f715fe",
-        "summary": "Restore original allMapPrimitives and simplify the fixture generation.",
-        "requestedAt": "2026-12-04T15:04:03.295311+00:00"
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "e12a8ad23367abc7225e956f95485b10a77a6777",
+        "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+        "url": "https://github.com/tamird/gvisor/commit/e12a8ad23367abc7225e956f95485b10a77a6777",
+        "title": "Exercise each generated state map type once",
+        "summary": "Open a one-commit PR for the requested simpler revision?",
+        "body": "Open a one-commit PR for e12a8ad233? It leaves allMapPrimitives unchanged and deduplicates the combined fixture lists by type while preserving their order. All 812distinct map types remain, with 2,912 duplicate subtests removed. All 8,662 state cases, inventory parity and NoGo passed; independent review is clear.\n\ngit range-diff 89f55da1d8^! e12a8ad233^!",
+        "requestedAt": "2026-12-04T15:13:35.033956+00:00",
+        "reviewCommand": "git range-diff 89f55da1d8^! e12a8ad233^!"
       }
     },
     {
@@ -173229,5 +173245,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T15:04:03.295311+00:00"
+  "updatedAt": "2026-12-04T15:13:35.033956+00:00"
 }
