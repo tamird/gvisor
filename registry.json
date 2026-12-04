@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:53:17.810009+00:00",
+    "updatedAt": "2026-12-04T22:58:44.438752+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -60233,9 +60233,9 @@
       "head": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/1801418f9",
-      "status": "Contributor approved; waiting for #16743",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Linux reports the default read/write readiness mask on a VFIO PCI file and rejects epoll ADD with EPERM. Stock gVisor accepted ADD; the corrected guest matches Linux.",
+      "status": "Original source approved; prerequisites landed; current-base owner active",
+      "updatedAt": "2026-12-04T22:58:44.438752+00:00",
+      "summary": "Original exact 1801418f9 approval and fork ref are retained. Device-gofer #16743 is merged; PCI readiness applies cleanly onto 8187341 with only one baseline C++ include drift. Root owns current review/qualification and verifies existing approval scope. Independent dependencies and historical hardware evidence retain their scope; no new contributor decision or rollout claim.",
       "evidence": [
         {
           "label": "Exact source: shared Readiness on Linux and both gVisor modes",
@@ -60310,11 +60310,13 @@
         "owner": "root",
         "sourceHead": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
-        "disposition": "Approved to open after #16743",
-        "nextAction": "Open the accepted PCI readiness change after the device-gofer change merges.",
+        "disposition": "Original exact 1801418f9 approval and fork ref are retained. Device-gofer #16743 is merged; PCI readiness applies cleanly onto 8187341 with only one baseline C++ include drift. Root owns current review/qualification and verifies existing approval scope. Independent dependencies and historical hardware evidence retain their scope; no new contributor decision or rollout claim.",
+        "nextAction": "Root verifies current PCI-readiness qualification/review and the exact existing approval scope before a delivery disposition. Preserve independent epoll dependency and historical hardware limits; no new user decision or duplicate preparation.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
-          "https://github.com/tamird/gvisor/commit/1801418f9"
+          "https://github.com/tamird/gvisor/commit/1801418f9",
+          "https://github.com/gvisor/gvisor/commit/acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+          "https://github.com/gvisor/gvisor/commit/8ae1c243b83ad8de7ef227aee6b07a97c92fe3df"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -60327,8 +60329,35 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "technicalOwner": "overlay_owner",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "technicalOwner": "root",
+        "recheckCondition": "Assigned owner reports fresh-base preparation/qualification or current approval-scope disposition; no duplicate work or user question.",
+        "originalApprovalReceipt": {
+          "head": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
+          "approvedAt": "2026-10-30T15:31:32.617147+00:00",
+          "record": "Existing settledReviews exact-head approved record, preserved unchanged",
+          "externalReceiptURL": "None retained in metadata; no repeated investigation"
+        },
+        "prerequisiteTransition": {
+          "deviceGofer": {
+            "pr": 16743,
+            "sourceHead": "f375b014d909e428df678f383621a659d756d1bf",
+            "mergeCommit": "acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+            "mergedAt": "2026-12-04T09:58:05Z"
+          },
+          "eventfdImplementation": {
+            "pr": 16627,
+            "mergeCommit": "8ae1c243b83ad8de7ef227aee6b07a97c92fe3df",
+            "state": "Merged"
+          },
+          "baseline": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "originalForkRef": "Intact at exact approved head, per root verification",
+          "apply": "Clean onto verified 8187341, per root check",
+          "owningBaselineDrift": "Only one direct C++ include differs",
+          "qualificationScope": "Original evidence remains bound to original source; no new current-base, production rollout or physical-device claim",
+          "owner": "root",
+          "recordedAt": "2026-12-04T22:58:44.438752+00:00"
+        },
+        "curatedAt": "2026-12-04T22:58:44.438752+00:00"
       }
     },
     {
@@ -60681,9 +60710,9 @@
       "head": "f375b014d909e428df678f383621a659d756d1bf",
       "title": "Open exclusive devices only when the application opens them",
       "url": "https://github.com/google/gvisor/pull/16743",
-      "status": "open",
-      "summary": "Published f375b014d clarifying the DeviceGofer flag comment, replied to relkochta, and requested his review again.",
-      "updatedAt": "2026-12-02T14:04:51.086439+00:00",
+      "status": "merged",
+      "summary": "Device-gofer #16743 merged from exact f375b014d as acc076870f at 09:58:05 UTC on December 4, verified in upstream 8187341. Its source/review delivery is complete; the PCI-readiness and eventfd syscall follow-ups retain their exact original approvals and now advance through their assigned current-base preparation/qualification owners. No rollout or physical-hardware claim.",
+      "updatedAt": "2026-12-04T22:58:44.438752+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -60771,8 +60800,8 @@
         "owner": "root",
         "sourceHead": "f375b014d909e428df678f383621a659d756d1bf",
         "observedAt": "2026-12-02T14:04:51.086439+00:00",
-        "disposition": "Published f375b014d clarifying the DeviceGofer flag comment, replied to relkochta, and requested his review again.",
-        "nextAction": "Follow review and CI on f375b014d.",
+        "disposition": "Device-gofer #16743 merged from exact f375b014d as acc076870f at 09:58:05 UTC on December 4, verified in upstream 8187341. Its source/review delivery is complete; the PCI-readiness and eventfd syscall follow-ups retain their exact original approvals and now advance through their assigned current-base preparation/qualification owners. No rollout or physical-hardware claim.",
+        "nextAction": "No further #16743 amendment, review request or source delivery. approved_delivery_batch owns eventfd test-only fresh-base preparation/qualification; root owns PCI-readiness review/qualification and existing approval scope.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743#discussion_r4582400440",
           "https://github.com/tamird/gvisor/blob/ef55959ef13c80404a1efe7890044f9ca211f047/pkg/devutil/devutil.go",
@@ -60804,9 +60833,10 @@
           "https://github.com/gvisor/gvisor/pull/16743#issuecomment-7294604187",
           "https://github.com/gvisor/gvisor/pull/16743#discussion_r4746736764",
           "https://github.com/gvisor/gvisor/pull/16743#discussion_r4759356937",
-          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4770742219"
+          "https://github.com/gvisor/gvisor/pull/16743#discussion_r4770742219",
+          "https://github.com/gvisor/gvisor/commit/acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea"
         ],
-        "recheckCondition": "A reviewer responds or exact-head CI changes.",
+        "recheckCondition": "Assigned dependent preparation/qualification reaches a material result.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "qualificationHistory": [
@@ -61213,7 +61243,7 @@
           "selectionGap": "Master-onlysoft-failingbenchmark lane already includednative; not PR-blocking FUSEfixture coverage. Newsmall maintained owner smoke targets that specific gap.",
           "causeLimit": "No claim thatf196 introduced missingdevice or that this fix resolves laterbenchmark cancellation."
         },
-        "curatedAt": "2026-12-02T14:04:51.086439+00:00",
+        "curatedAt": "2026-12-04T22:58:44.438752+00:00",
         "technicalOwner": "root",
         "full20Recovery": {
           "owner": "fuse_full20_resume",
@@ -61341,7 +61371,7 @@
           "nextAction": "Root owns source-review/publication resolution and missing permanent Bazel consumer/device/KVM/current-base gates; qualify exact required runtime/configuration and performance separately. Existing full20 historical proof retained; do not call the new preflight full qualification.",
           "sourceHead": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e"
         },
-        "stage": "Amendment and review reply delivered.",
+        "stage": "Merged; prerequisite satisfied",
         "actionableComment": {
           "kind": "comment",
           "head": "c7aee950fd7b714652f8122c1b0ff4c52406bb0e",
@@ -61620,6 +61650,14 @@
           "classification": "Admission/quota refusal before agent/test execution; not a source-test failure.",
           "nextAction": "Subscriber wait for actual quota/admission event; no retry or ping.",
           "source": "Root verified canonical structured Buildkite job data."
+        },
+        "landing": {
+          "head": "f375b014d909e428df678f383621a659d756d1bf",
+          "mergeCommit": "acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+          "mergedAt": "2026-12-04T09:58:05Z",
+          "verifiedAncestorOf": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "url": "https://github.com/gvisor/gvisor/commit/acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+          "provenance": "Root verified native merge and upstream ancestry"
         }
       },
       "dcoAmendment": {
@@ -61659,9 +61697,9 @@
       "head": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
       "title": "Check the full eventfd counter when VFIO configures an interrupt",
       "url": "https://github.com/tamird/gvisor/commit/41d324e51",
-      "status": "Contributor approved; waiting for #16743",
-      "summary": "The same real VFIO PCI interrupt ioctl preserved at least 4,294,967,297 events on Linux and on corrected ordinary/direct gVisor. Both stock gVisor modes read 1. The positive test uses the device fixture from #16743 and the implementation from #16627; it adds one syscall test and shares setup with the open-device check.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Original source approved; prerequisites landed; current-base owner active",
+      "summary": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
+      "updatedAt": "2026-12-04T22:58:44.438752+00:00",
       "evidence": [
         {
           "label": "Pure test change against its integrated parent",
@@ -61672,7 +61710,7 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/41080784167/artifacts/12990052532"
         },
         {
-          "label": "Eventfd fix under upstream review",
+          "label": "Landed eventfd implementation (#16627)",
           "url": "https://github.com/google/gvisor/pull/16627"
         }
       ],
@@ -61695,15 +61733,17 @@
         }
       ],
       "followup": {
-        "owner": "root",
+        "owner": "approved_delivery_batch",
         "sourceHead": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
         "observedAt": "2026-11-05T02:52:45.192796+00:00",
-        "disposition": "Approved after #16743",
-        "nextAction": "Submit the approved syscall test as a separate follow-up after the VFIO fixture in #16743 lands. The eventfd implementation landed in #16627.",
+        "disposition": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
+        "nextAction": "approved_delivery_batch prepares/qualifies the approved eventfd syscall test on current base, reusing scoped evidence. Root handles later delivery disposition; no duplicate preparation, upstream opening or contributor decision now.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/google/gvisor/pull/16627",
-          "https://github.com/tamird/gvisor/actions/runs/41080784167/artifacts/12990052532"
+          "https://github.com/tamird/gvisor/actions/runs/41080784167/artifacts/12990052532",
+          "https://github.com/gvisor/gvisor/commit/acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+          "https://github.com/gvisor/gvisor/commit/8ae1c243b83ad8de7ef227aee6b07a97c92fe3df"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -61716,8 +61756,35 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "technicalOwner": "overlay_owner",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "technicalOwner": "approved_delivery_batch",
+        "recheckCondition": "Assigned owner reports fresh-base preparation/qualification or current approval-scope disposition; no duplicate work or user question.",
+        "originalApprovalReceipt": {
+          "head": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
+          "approvedAt": "2026-10-30T15:57:13.800523+00:00",
+          "record": "Existing settledReviews exact-head approved record, preserved unchanged",
+          "externalReceiptURL": "None retained in metadata; no repeated investigation"
+        },
+        "prerequisiteTransition": {
+          "deviceGofer": {
+            "pr": 16743,
+            "sourceHead": "f375b014d909e428df678f383621a659d756d1bf",
+            "mergeCommit": "acc076870f7585f6f9fb9faa4f6d4fe6c1a57dea",
+            "mergedAt": "2026-12-04T09:58:05Z"
+          },
+          "eventfdImplementation": {
+            "pr": 16627,
+            "mergeCommit": "8ae1c243b83ad8de7ef227aee6b07a97c92fe3df",
+            "state": "Merged"
+          },
+          "baseline": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "originalForkRef": "Intact at exact approved head, per root verification",
+          "apply": "Clean onto verified 8187341, per root check",
+          "owningBaselineDrift": "Only one direct C++ include differs",
+          "qualificationScope": "Original evidence remains bound to original source; no new current-base, production rollout or physical-device claim",
+          "owner": "approved_delivery_batch",
+          "recordedAt": "2026-12-04T22:58:44.438752+00:00"
+        },
+        "curatedAt": "2026-12-04T22:58:44.438752+00:00"
       }
     },
     {
@@ -178695,5 +178762,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:53:17.810009+00:00"
+  "updatedAt": "2026-12-04T22:58:44.438752+00:00"
 }
