@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:37:40.035973+00:00",
+    "updatedAt": "2026-12-04T16:39:13.590862+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12720,7 +12720,7 @@
       "url": "https://github.com/tamird/gvisor/commit/b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
       "group": "rbe",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-04T16:37:40.035973+00:00",
+      "updatedAt": "2026-12-04T16:39:13.590862+00:00",
       "summary": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
       "followup": {
         "owner": "root",
@@ -12749,7 +12749,7 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T16:37:40.035973+00:00",
+        "curatedAt": "2026-12-04T16:39:13.590862+00:00",
         "disposition": "Four-file extraction b1764fcde4 is ready for exact-source review. It preserves the existing shell entry point and declares only policy-selected inputs before mirroring/validation. Revised RBE proof passed on two real Go exporter files with an excluded outside-checkout symlink present; native CLI evidence is retained at its earlier source. Independent review is clear; the final change is Buildifier formatting only. One-commit PR opening awaits Tamir.",
         "stage": "Reviewed extraction; one exact-source opening decision pending.",
         "scope": {
@@ -12762,7 +12762,8 @@
           "sharedWholeTreeIndex": false,
           "testRBEScripts": false,
           "multiTargetCallerMigrated": false,
-          "baseHeadConfiguration": "Explicit base/head through repo_env"
+          "baseHeadConfiguration": "Explicit base/head through repo_env",
+          "sharedSourceMirroringDependency": false
         },
         "qualification": {
           "nativeCLI": {
@@ -12800,7 +12801,24 @@
           "state": "present",
           "observedAt": "2026-12-04T16:37:40.035973+00:00",
           "method": "Exact git ls-remote ref and immutable GitHub commit readback"
-        }
+        },
+        "historicalDependencies": [
+          {
+            "edge": {
+              "from": "branch:rbe-shared-source-inputs",
+              "to": "branch:rbe-license-headers",
+              "type": "depends_on",
+              "reason": "The header input repository reuses the generic source-mirroring owner and its declared checkout root.",
+              "evidence": [
+                "https://github.com/tamird/gvisor/tree/rbe-shared-source-inputs",
+                "https://github.com/tamird/gvisor/tree/rbe-license-headers"
+              ]
+            },
+            "retiredAt": "2026-12-04T16:39:13.590862+00:00",
+            "retiredForSource": "b1764fcde4ae5a7619fbf5ae89fb14c7663f55eb",
+            "reason": "Historical integration dependency is absent from the standalone extraction. tools/license_header_sources.bzl defines its own narrow _mirror_sources and imports no shared source-mirroring owner. Four-file extraction and native/RBE proofs are self-contained."
+          }
+        ]
       },
       "contributorReview": {
         "kind": "proposal",
@@ -132564,16 +132582,6 @@
       ]
     },
     {
-      "from": "branch:rbe-shared-source-inputs",
-      "to": "branch:rbe-license-headers",
-      "type": "depends_on",
-      "reason": "The header input repository reuses the generic source-mirroring owner and its declared checkout root.",
-      "evidence": [
-        "https://github.com/tamird/gvisor/tree/rbe-shared-source-inputs",
-        "https://github.com/tamird/gvisor/tree/rbe-license-headers"
-      ]
-    },
-    {
       "from": "pr:15316",
       "to": "branch:netfilter-action-netip",
       "type": "includes",
@@ -174779,5 +174787,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:37:40.035973+00:00"
+  "updatedAt": "2026-12-04T16:39:13.590862+00:00"
 }
