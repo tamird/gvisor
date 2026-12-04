@@ -125,6 +125,7 @@ resource "google_compute_instance" "worker" {
     automatic_restart           = false
     instance_termination_action = "DELETE"
     on_host_maintenance         = "TERMINATE"
+    preemptible                 = true
     provisioning_model          = "SPOT"
 
     max_run_duration {
