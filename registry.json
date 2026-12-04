@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T16:10:14.511261+00:00",
+    "updatedAt": "2026-12-04T16:15:07.089069+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45650,13 +45650,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "qualification/native-sidecar-cc",
-      "head": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
+      "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
       "title": "Build the runsc sidecars with the C toolchain",
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
-      "summary": "Current-base fork candidate 0487b60f71 has verified AMD64 public-toolchain build/export evidence: all three *_binary targets passed, and the earlier run completed //:go_export plus five assembler cases despite its separate bad-label failure. Public source remains c125b0e272. Etienne’s CHANGES_REQUESTED and private freestanding adapter integration remain open; these builds do not settle them.",
+      "updatedAt": "2026-12-04T16:15:07.089069+00:00",
+      "summary": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open.",
       "evidence": [
         {
           "label": "Latest exact-head review",
@@ -45809,17 +45809,23 @@
         {
           "label": "Exact current-base native candidate",
           "url": "https://github.com/tamird/gvisor/commit/0487b60f71ac65b47f3b1a1e3ffa313e1766c242"
+        },
+        {
+          "label": "Verified rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16522#issuecomment-7417057960"
+        },
+        {
+          "label": "ARM64 three binary targets and source preservation",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47372864778"
         }
       ],
       "number": 16522,
       "refinement": {
         "before": {
-          "head": "11fc65fd99396932faecf9b8ed2c298fe7288f70",
-          "base": "61a70083c96e207179500c29a2db85da204914bf"
+          "head": "c125b0e272ddb337b4c78588c79a86b2f5e228b6"
         },
         "after": {
-          "head": "4e034130e26ee192130ec828c5ea135612536f26",
-          "base": "6ff6a1f498df61c356ed0c7d8597b04b2bed86a9"
+          "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242"
         }
       },
       "settledReviews": [
@@ -45899,10 +45905,10 @@
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-24T20:51:36.949756+00:00",
-        "sourceHead": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
+        "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
-        "disposition": "Current-base fork candidate 0487b60f71 has verified AMD64 public-toolchain build/export evidence: all three *_binary targets passed, and the earlier run completed //:go_export plus five assembler cases despite its separate bad-label failure. Public source remains c125b0e272. Etienne’s CHANGES_REQUESTED and private freestanding adapter integration remain open; these builds do not settle them.",
-        "nextAction": "Root follows the existing private freestanding adapter and Etienne review conditions and evaluates any separate source-delivery step under existing authority. Do not repeat the passed assembler unit, infer private acceptance, retry unchanged qualification or send duplicate outreach.",
+        "disposition": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open.",
+        "nextAction": "Follow Etienne’s already-pending review, private freestanding adapter integration and actual exact-head native CI. Do not duplicate the notice/review request, rerun passed qualification, or infer the private gate is resolved.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -45930,10 +45936,269 @@
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682382293",
           "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
         ],
-        "recheckCondition": "Actual private-adapter/maintainer acceptance or a substantive source finding changes the existing gate.",
-        "curatedAt": "2026-12-04T16:04:18.856931+00:00",
+        "recheckCondition": "Actual private-adapter/maintainer response, exact-head native CI or substantive integration/source event.",
+        "curatedAt": "2026-12-04T16:15:07.089069+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
-        "attentionDispositions": [
+        "qualificationOwner": "approved_rebase_queue",
+        "currentBaseQualification": {
+          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+          "AMD64": {
+            "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+            "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+            "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+            "nativeTouchedFileByteIdentity": {
+              "runsc/fdparking/BUILD": true,
+              "runsc/prewarmer/BUILD": true,
+              "runsc/prewarmer/prewarmer_single_page_test.go": true,
+              "runsc/procumounter/BUILD": true,
+              "runsc/sidecar.bzl": true,
+              "tools/bazeldefs/cc.bzl": false,
+              "tools/defs.bzl": true,
+              "tools/go_export/main.go": true
+            },
+            "documentedOverlayException": {
+              "path": "tools/bazeldefs/cc.bzl",
+              "change": "Only cc_toolchain current_cc_toolchain→toolchain_type, established RBE support. Reversing exactly this line makes file byte-identical to native; new freestanding transition/wrapper logic remains unchanged."
+            },
+            "oldRun": {
+              "run": 47368755242,
+              "artifact": 15858877035,
+              "overallConclusion": "failure caused by three incorrect sidecar labels; partial successes retained",
+              "exporterUnitCases": [
+                {
+                  "file": "16522-qualification-47368755242/bazel-amd64-47368755242-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/go_export/assemble_test/test.xml",
+                  "caseCount": 5,
+                  "skips": 0,
+                  "failures": 0
+                }
+              ],
+              "goExport": {
+                "label": "//:go_export",
+                "configuration": {
+                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                },
+                "success": true,
+                "outputs": [
+                  {
+                    "files": [
+                      {
+                        "name": "go_export.zip",
+                        "uri": "bytestream://remote.buildbuddy.io/blobs/056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081/6366414",
+                        "pathPrefix": [
+                          "bazel-out",
+                          "k8-fastbuild",
+                          "bin"
+                        ],
+                        "digest": "056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081",
+                        "length": "6366414"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actionEvidence": {
+                "run": 47368755242,
+                "source": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+                "span": {
+                  "cat": "action processing",
+                  "name": "GoExport go_export.zip",
+                  "ph": "X",
+                  "ts": 432210772,
+                  "dur": 2190545,
+                  "pid": 1,
+                  "args": {
+                    "mnemonic": "GoExport"
+                  },
+                  "tid": 2133
+                },
+                "nestedRelevantEvents": [
+                  {
+                    "name": "execute remotely",
+                    "cat": "remote action execution",
+                    "ts": 432780853,
+                    "dur": 1139664
+                  },
+                  {
+                    "name": "execute",
+                    "cat": "Remote execution process wall time",
+                    "ts": 433188529,
+                    "dur": 309000
+                  },
+                  {
+                    "name": "download outputs",
+                    "cat": "remote output download",
+                    "ts": 433920552,
+                    "dur": 476356
+                  },
+                  {
+                    "name": "GoExport go_export.zip",
+                    "cat": "action processing",
+                    "ts": 432210772,
+                    "dur": 2190545
+                  }
+                ]
+              }
+            },
+            "correctedRun": {
+              "run": 47370396877,
+              "artifact": 15857009778,
+              "conclusion": "success",
+              "targets": [
+                {
+                  "label": "//runsc/procumounter:procumounter_binary",
+                  "configuration": {
+                    "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                  },
+                  "success": true,
+                  "outputs": [
+                    {
+                      "files": [
+                        {
+                          "name": "runsc/procumounter/gvisor-proc-umounter",
+                          "uri": "bytestream://remote.buildbuddy.io/blobs/3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731/1680",
+                          "pathPrefix": [
+                            "bazel-out",
+                            "k8-fastbuild",
+                            "bin"
+                          ],
+                          "digest": "3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731",
+                          "length": "1680"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "//runsc/prewarmer:prewarmer_binary",
+                  "configuration": {
+                    "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                  },
+                  "success": true,
+                  "outputs": [
+                    {
+                      "files": [
+                        {
+                          "name": "runsc/prewarmer/gvisor-sentry-prewarmer",
+                          "uri": "bytestream://remote.buildbuddy.io/blobs/98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233/2144",
+                          "pathPrefix": [
+                            "bazel-out",
+                            "k8-fastbuild",
+                            "bin"
+                          ],
+                          "digest": "98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233",
+                          "length": "2144"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "//runsc/fdparking:fdparking_binary",
+                  "configuration": {
+                    "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
+                  },
+                  "success": true,
+                  "outputs": [
+                    {
+                      "files": [
+                        {
+                          "name": "runsc/fdparking/runsc-fd-parking",
+                          "uri": "bytestream://remote.buildbuddy.io/blobs/055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66/1744",
+                          "pathPrefix": [
+                            "bazel-out",
+                            "k8-fastbuild",
+                            "bin"
+                          ],
+                          "digest": "055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66",
+                          "length": "1744"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "sourcePreservation": "Exact797 CI checkout, final unstaged/staged source and credential-file absence checks passed."
+            },
+            "limits": [
+              "AMD64 public-toolchain build/export evidence only; underlying *_binary targets in corrected run.",
+              "No private/internal adapter acceptance, new runtime sidecar test, ARM64 build, new benchmark or public source update.",
+              "Etienne changes-requested and private freestanding adapter integration remain open; prior automated COMMENTED report is not approval."
+            ]
+          },
+          "ARM64": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47372864778",
+            "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+            "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+            "architecture": "ARM64",
+            "conclusion": "SUCCESS",
+            "sourcePreserved": true,
+            "remoteSidecarCompileLinkProcesses": 6,
+            "completedTargets": [
+              "//runsc/fdparking:fdparking_binary",
+              "//runsc/prewarmer:prewarmer_binary",
+              "//runsc/procumounter:procumounter_binary"
+            ],
+            "provenance": "Root terminal artifact/action audit; reused without duplicate polling or workflow."
+          },
+          "privateAdapterIntegration": "OPEN",
+          "scope": "Public-toolchain underlying binary builds on both ISAs; existing AMD64 //:go_export and assembler evidence retains exact scope. These results do not resolve private/internal adapter acceptance or Etienne changes requested."
+        },
+        "currentBaseCandidate": {
+          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
+          "url": "https://github.com/tamird/gvisor/commit/0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "rangeCommand": "git range-diff c125b0e272^! 0487b60f71^!",
+          "rangeScope": "README correction moves to the landed tools/go_export/main.go generator; other range changes are upstream context.",
+          "privateAdapterAcceptance": false,
+          "changesRequestedGateRetained": true,
+          "previousPublicSource": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
+          "publicSource": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "publicationStatus": "Delivered with verified notice"
+        },
+        "historicalRefinements": [
+          {
+            "before": {
+              "head": "11fc65fd99396932faecf9b8ed2c298fe7288f70",
+              "base": "61a70083c96e207179500c29a2db85da204914bf"
+            },
+            "after": {
+              "head": "4e034130e26ee192130ec828c5ea135612536f26",
+              "base": "6ff6a1f498df61c356ed0c7d8597b04b2bed86a9"
+            }
+          }
+        ],
+        "providerHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+        "stage": "Equivalent current-base source delivered; private-adapter and maintainer gate retained.",
+        "deliveredEquivalentRebase": {
+          "oldHead": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
+          "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
+          "notice": "https://github.com/gvisor/gvisor/pull/16522#issuecomment-7417057960",
+          "signedAndDCOConfirmed": true,
+          "nativeReadback": {
+            "mergeable": "MERGEABLE",
+            "reviewDecision": "CHANGES_REQUESTED",
+            "verifiedPendingReviewer": "EtiennePerot",
+            "requestInventoryComplete": false,
+            "autoMergeRequest": null
+          },
+          "equivalence": {
+            "sevenNonREADMEsPatchesExact": true,
+            "oldExpectedAndNewGeneratedREADMEByteIdentical": true,
+            "provenance": "Root independent exact-patch and generated README proof; no source/record rework performed by tracker owner."
+          },
+          "publicationAndNoticeVerifiedBy": "root"
+        },
+        "providerFreshnessForBatch": {
+          "snapshotAt": "2026-12-04T15:33:31.108941+00:00",
+          "assessedAt": "2026-12-04T16:15:07.089069+00:00",
+          "ageSeconds": 2495.980128,
+          "existingStaleThresholdSeconds": 7200,
+          "refreshStarted": false
+        },
+        "historicalAttentionDispositions": [
           {
             "reason": "author-public-checks",
             "action": "ci-infrastructure-retry",
@@ -46541,202 +46806,7 @@
               }
             }
           }
-        ],
-        "qualificationOwner": "approved_rebase_queue",
-        "currentBaseQualification": {
-          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
-          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
-          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
-          "nativeTouchedFileByteIdentity": {
-            "runsc/fdparking/BUILD": true,
-            "runsc/prewarmer/BUILD": true,
-            "runsc/prewarmer/prewarmer_single_page_test.go": true,
-            "runsc/procumounter/BUILD": true,
-            "runsc/sidecar.bzl": true,
-            "tools/bazeldefs/cc.bzl": false,
-            "tools/defs.bzl": true,
-            "tools/go_export/main.go": true
-          },
-          "documentedOverlayException": {
-            "path": "tools/bazeldefs/cc.bzl",
-            "change": "Only cc_toolchain current_cc_toolchain→toolchain_type, established RBE support. Reversing exactly this line makes file byte-identical to native; new freestanding transition/wrapper logic remains unchanged."
-          },
-          "oldRun": {
-            "run": 47368755242,
-            "artifact": 15858877035,
-            "overallConclusion": "failure caused by three incorrect sidecar labels; partial successes retained",
-            "exporterUnitCases": [
-              {
-                "file": "16522-qualification-47368755242/bazel-amd64-47368755242-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/tools/go_export/assemble_test/test.xml",
-                "caseCount": 5,
-                "skips": 0,
-                "failures": 0
-              }
-            ],
-            "goExport": {
-              "label": "//:go_export",
-              "configuration": {
-                "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
-              },
-              "success": true,
-              "outputs": [
-                {
-                  "files": [
-                    {
-                      "name": "go_export.zip",
-                      "uri": "bytestream://remote.buildbuddy.io/blobs/056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081/6366414",
-                      "pathPrefix": [
-                        "bazel-out",
-                        "k8-fastbuild",
-                        "bin"
-                      ],
-                      "digest": "056136ebd2acd5962446b4e00cd4928f64795ce0350a5a7924d21eb120950081",
-                      "length": "6366414"
-                    }
-                  ]
-                }
-              ]
-            },
-            "actionEvidence": {
-              "run": 47368755242,
-              "source": "797f28fb8352ea20567562fd40b87e416a4d0d80",
-              "span": {
-                "cat": "action processing",
-                "name": "GoExport go_export.zip",
-                "ph": "X",
-                "ts": 432210772,
-                "dur": 2190545,
-                "pid": 1,
-                "args": {
-                  "mnemonic": "GoExport"
-                },
-                "tid": 2133
-              },
-              "nestedRelevantEvents": [
-                {
-                  "name": "execute remotely",
-                  "cat": "remote action execution",
-                  "ts": 432780853,
-                  "dur": 1139664
-                },
-                {
-                  "name": "execute",
-                  "cat": "Remote execution process wall time",
-                  "ts": 433188529,
-                  "dur": 309000
-                },
-                {
-                  "name": "download outputs",
-                  "cat": "remote output download",
-                  "ts": 433920552,
-                  "dur": 476356
-                },
-                {
-                  "name": "GoExport go_export.zip",
-                  "cat": "action processing",
-                  "ts": 432210772,
-                  "dur": 2190545
-                }
-              ]
-            }
-          },
-          "correctedRun": {
-            "run": 47370396877,
-            "artifact": 15857009778,
-            "conclusion": "success",
-            "targets": [
-              {
-                "label": "//runsc/procumounter:procumounter_binary",
-                "configuration": {
-                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
-                },
-                "success": true,
-                "outputs": [
-                  {
-                    "files": [
-                      {
-                        "name": "runsc/procumounter/gvisor-proc-umounter",
-                        "uri": "bytestream://remote.buildbuddy.io/blobs/3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731/1680",
-                        "pathPrefix": [
-                          "bazel-out",
-                          "k8-fastbuild",
-                          "bin"
-                        ],
-                        "digest": "3a570b72d9451193461c7390d819ad1553800518887c082b948af86a7dff5731",
-                        "length": "1680"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "label": "//runsc/prewarmer:prewarmer_binary",
-                "configuration": {
-                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
-                },
-                "success": true,
-                "outputs": [
-                  {
-                    "files": [
-                      {
-                        "name": "runsc/prewarmer/gvisor-sentry-prewarmer",
-                        "uri": "bytestream://remote.buildbuddy.io/blobs/98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233/2144",
-                        "pathPrefix": [
-                          "bazel-out",
-                          "k8-fastbuild",
-                          "bin"
-                        ],
-                        "digest": "98b96603dc756fbe769eee4ff435dcfa4a35a05d2b60c00ce0f7dc63b94dc233",
-                        "length": "2144"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "label": "//runsc/fdparking:fdparking_binary",
-                "configuration": {
-                  "id": "b1f1c81309a663e54b851611ef621b8eec07bddf771a7873555c65a2fb592bef"
-                },
-                "success": true,
-                "outputs": [
-                  {
-                    "files": [
-                      {
-                        "name": "runsc/fdparking/runsc-fd-parking",
-                        "uri": "bytestream://remote.buildbuddy.io/blobs/055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66/1744",
-                        "pathPrefix": [
-                          "bazel-out",
-                          "k8-fastbuild",
-                          "bin"
-                        ],
-                        "digest": "055e8bc09c8cfae26e89c601fb13821b5cc19f9ad4cf0ace7ebe9207bf6e6b66",
-                        "length": "1744"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "sourcePreservation": "Exact797 CI checkout, final unstaged/staged source and credential-file absence checks passed."
-          },
-          "limits": [
-            "AMD64 public-toolchain build/export evidence only; underlying *_binary targets in corrected run.",
-            "No private/internal adapter acceptance, new runtime sidecar test, ARM64 build, new benchmark or public source update.",
-            "Etienne changes-requested and private freestanding adapter integration remain open; prior automated COMMENTED report is not approval."
-          ]
-        },
-        "currentBaseCandidate": {
-          "native": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
-          "base": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
-          "CI": "797f28fb8352ea20567562fd40b87e416a4d0d80",
-          "url": "https://github.com/tamird/gvisor/commit/0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
-          "rangeCommand": "git range-diff c125b0e272^! 0487b60f71^!",
-          "rangeScope": "README correction moves to the landed tools/go_export/main.go generator; other range changes are upstream context.",
-          "publicSourceUnchanged": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
-          "privateAdapterAcceptance": false,
-          "changesRequestedGateRetained": true
-        }
+        ]
       },
       "dcoAmendment": {
         "oldHead": "4e034130e26ee192130ec828c5ea135612536f26",
@@ -46758,9 +46828,11 @@
           "https://github.com/tamird/gvisor/commit/ce4d7247286c0bce2a9e445f5be52b81784d02fc"
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
-        "priorOwner": "Maintainer"
+        "priorOwner": "Maintainer",
+        "historical": true
       },
-      "recheckCondition": "A genuine maintainer/import/check event or evidenced provider admission recovery."
+      "recheckCondition": "Actual private-adapter/maintainer response, exact-head native CI or substantive integration/source event.",
+      "reviewDecision": "CHANGES_REQUESTED"
     },
     {
       "id": "branch:licensecheck-native-bazel-mod",
@@ -174597,5 +174669,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T16:10:14.511261+00:00"
+  "updatedAt": "2026-12-04T16:15:07.089069+00:00"
 }
