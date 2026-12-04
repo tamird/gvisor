@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T19:15:17.383290+00:00",
+    "updatedAt": "2026-12-04T19:22:47.907141+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -123510,13 +123510,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Both private Spot executors are ready (KVM19:09:58Z; GPU19:11:27Z, CDI startup succeeded). Tamir must click the exact prefilled Device pilot workflow in personal BuildBuddy UI; root already alerted Tamir directly. This is an authorized execution action, not a new approval. Actual device workloads and placement remain pending; root owns GCP state and teardown within the $10 ceiling. Keys remain answered without values recorded.",
+      "summary": "Root began pilot teardown at19:21Z; Terraform apply remained running at handoff and terminal inventory is not yet confirmed. No GitHub check/status, executor tasks or user receipt were observed. Prior KVM/GPU readiness/CDI receipts remain valid within startup scope; actual device workloads were not established. The old clickable dispatch action is retired. Next step is a fresh bounded window coordinated with Tamir when ready; do not manually click until notified. Root owns cloud state/cleanup under $10.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Both private Spot executors are ready (KVM19:09:58Z; GPU19:11:27Z, CDI startup succeeded). Tamir must click the exact prefilled Device pilot workflow in personal BuildBuddy UI; root already alerted Tamir directly. This is an authorized execution action, not a new approval. Actual device workloads and placement remain pending; root owns GCP state and teardown within the $10 ceiling. Keys remain answered without values recorded.",
-        "nextAction": "Tamir clicks Run workflow in the personal BuildBuddy UI using the exact prefilled Device pilot link. Root already alerted Tamir directly and owns live GCP workers/state/teardown. Both executors are ready; actual workloads and placement remain pending. Retire this transient UI action once dispatch is observed; no new approval or duplicate cloud/CI watch.",
-        "recheckCondition": "Root observes actual UI dispatch, workload/placement evidence or teardown.",
+        "disposition": "Root began pilot teardown at19:21Z; Terraform apply remained running at handoff and terminal inventory is not yet confirmed. No GitHub check/status, executor tasks or user receipt were observed. Prior KVM/GPU readiness/CDI receipts remain valid within startup scope; actual device workloads were not established. The old clickable dispatch action is retired. Next step is a fresh bounded window coordinated with Tamir when ready; do not manually click until notified. Root owns cloud state/cleanup under $10.",
+        "nextAction": "Root completes teardown and verifies terminal inventory. Coordinate a fresh bounded pilot window with Tamir when ready; do not click the prior workflow link until notified. Readiness receipts remain valid as host/startup evidence, not completed workloads. No new approval question.",
+        "recheckCondition": "Root reports terminal teardown inventory or a newly coordinated bounded window with Tamir.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -123546,7 +123546,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T19:15:17.383290+00:00",
+        "curatedAt": "2026-12-04T19:22:47.907141+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -124270,7 +124270,7 @@
           },
           "currentWorkerApply": {
             "owner": "root",
-            "state": "Both private Spot executors ready; UI dispatch/device workloads pending",
+            "state": "Teardown began19:21Z; Terraform apply still running at root handoff",
             "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
             "startup": "Actual Spot flag correction, fixed readiness header and direct-connectivity telemetry",
             "firstAttempt": {
@@ -124278,7 +124278,7 @@
               "diagnostic": "Remote BuildBuddy TCP timeout logged",
               "scope": "No successful registration/device-workload qualification established"
             },
-            "actualDeviceWorkload": "Pending",
+            "actualDeviceWorkload": "No executor tasks or user receipt observed; no completed device workload",
             "executorRegistration": "Ready per root; actual workload routing not yet verified",
             "parallelRunners": false,
             "scope": "Root sole cloud owner; preserve $10 Spot-only ceiling and teardown gates",
@@ -124286,7 +124286,10 @@
             "KVMReadyAt": "2026-12-04T19:09:58Z",
             "GPUReadyAt": "2026-12-04T19:11:27Z",
             "NVIDIACDI": "Startup succeeded per root",
-            "placement": "Pending actual TestRunner evidence"
+            "placement": "Pending actual TestRunner evidence",
+            "teardownBeganAt": "2026-12-04T19:21:00Z",
+            "inventory": "Terminal inventory not yet confirmed; do not claim zero resources",
+            "dispatch": "No GitHub check/status observed; prior UI action retired"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -125442,18 +125445,21 @@
             "recordedBefore": "2026-12-04T17:53:19.298523+00:00"
           }
         ],
-        "livePilotUIAction": {
-          "action": "Click Run workflow in personal BuildBuddy UI only",
-          "url": "https://app.buildbuddy.io/workflows/run?repo_url=https%3A%2F%2Fgithub.com%2Ftamird%2Fgvisor&action_name=Device%20pilot&branch=qualification%2Frbe-device-pilot-20261204&commit=3e9a43e155e141329e1016fc873610f32eb2e7dd",
-          "status": "User alerted directly by root; actual dispatch not yet observed",
-          "approval": "Existing authorized pilot execution; no new approval question",
-          "owner": "root",
-          "rootResponsibilities": "GCP state and teardown",
-          "retireWhen": "Actual dispatch observed",
-          "recordedAt": "2026-12-04T19:15:17.383290+00:00"
-        }
+        "historicalLiveUIActions": [
+          {
+            "action": "Click Run workflow in personal BuildBuddy UI only",
+            "url": "https://app.buildbuddy.io/workflows/run?repo_url=https%3A%2F%2Fgithub.com%2Ftamird%2Fgvisor&action_name=Device%20pilot&branch=qualification%2Frbe-device-pilot-20261204&commit=3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "status": "Window closing; do not dispatch",
+            "approval": "Existing authorized pilot execution; no new approval question",
+            "owner": "root",
+            "rootResponsibilities": "GCP state and teardown",
+            "retireWhen": "Actual dispatch observed",
+            "recordedAt": "2026-12-04T19:15:17.383290+00:00",
+            "retiredAt": "2026-12-04T19:22:47.907141+00:00"
+          }
+        ]
       },
-      "updatedAt": "2026-12-04T19:15:17.383290+00:00",
+      "updatedAt": "2026-12-04T19:22:47.907141+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -125828,10 +125834,6 @@
         {
           "label": "Pilot readiness/connectivity recovery source",
           "url": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd"
-        },
-        {
-          "label": "Run the authorized Device pilot in personal BuildBuddy UI",
-          "url": "https://app.buildbuddy.io/workflows/run?repo_url=https%3A%2F%2Fgithub.com%2Ftamird%2Fgvisor&action_name=Device%20pilot&branch=qualification%2Frbe-device-pilot-20261204&commit=3e9a43e155e141329e1016fc873610f32eb2e7dd"
         }
       ],
       "additionalReviews": []
@@ -177074,5 +177076,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T19:15:17.383290+00:00"
+  "updatedAt": "2026-12-04T19:22:47.907141+00:00"
 }
