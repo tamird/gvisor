@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+    "updatedAt": "2026-12-04T01:24:03.778819+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -87493,8 +87493,8 @@
       "url": "https://github.com/google/gvisor/pull/17111",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
-      "summary": "Delivered equivalent recovery cd0184e0c9 now has fresh main 56415 SUCCESS. First Pass 3869 started on the same head with no terminal failure at root's latest read; its outcome remains open. Nybidari approved, and original maintainer rexren-gif is already re-requested with native readback verified. Historical 3845 daily-quota refusal is retained; no general quota-clearance claim.",
+      "updatedAt": "2026-12-04T01:24:03.778819+00:00",
+      "summary": "Equivalent recovery cd0184e0c9 passed both First Pass 3869 (13m11s) and main 56415. Nybidari approved; original maintainer rexren-gif is already re-requested with native readback verified. Follow the pending Rex review. Historical 3845 daily-quota refusal and original qualification/review scopes remain recorded; no general quota-clearance or merge claim.",
       "evidence": [
         {
           "label": "Native AF_PACKET mapping, retained UDP packet and checkpoint control",
@@ -87537,10 +87537,10 @@
       "followup": {
         "sourceHead": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow existing First Pass 3869 to completion and the already-requested rexren-gif review; no parallel polling, retry or duplicate notification.",
+        "nextAction": "Follow the existing rexren-gif maintainer request and actual native approval/governance state. Both current CI pipelines passed; no retry, parallel polling or duplicate request.",
         "mergeable": "UNKNOWN",
         "observedAt": "2026-12-03T23:10:11.684052+00:00",
-        "recheckCondition": "First Pass 3869 terminal or native maintainer review event.",
+        "recheckCondition": "Native maintainer review, source or governance event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17111",
           "https://github.com/tamird/gvisor/commit/2ab3d20352bb6bd468cbd6d4d1d9d7b7b955bdc9",
@@ -87574,8 +87574,8 @@
           }
         ],
         "technicalOwner": "approved_rebase_queue",
-        "disposition": "Delivered equivalent recovery cd0184e0c9 now has fresh main 56415 SUCCESS. First Pass 3869 started on the same head with no terminal failure at root's latest read; its outcome remains open. Nybidari approved, and original maintainer rexren-gif is already re-requested with native readback verified. Historical 3845 daily-quota refusal is retained; no general quota-clearance claim.",
-        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
+        "disposition": "Equivalent recovery cd0184e0c9 passed both First Pass 3869 (13m11s) and main 56415. Nybidari approved; original maintainer rexren-gif is already re-requested with native readback verified. Follow the pending Rex review. Historical 3845 daily-quota refusal and original qualification/review scopes remain recorded; no general quota-clearance or merge claim.",
+        "curatedAt": "2026-12-04T01:24:03.778819+00:00",
         "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
         "currentRebase": {
           "head": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
@@ -87627,10 +87627,11 @@
           },
           "firstPass": {
             "number": 3869,
-            "state": "STARTED",
-            "terminal": false,
-            "terminalFailuresObserved": false,
-            "url": "https://buildkite.com/gvisor/first-pass/builds/3869"
+            "state": "SUCCESS",
+            "terminal": true,
+            "duration": "13m11s",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3869",
+            "provenance": "Root native commit-status verification on exact cd0184e0 after the preceding tracker batch was published."
           },
           "review": {
             "approvedBy": "nybidari",
@@ -87639,7 +87640,14 @@
             "requestOwner": "root"
           },
           "provenance": "Root native checkpoint after 00:46 snapshot;3869 status explicitly clarified by root.",
-          "recordedAt": "2026-12-04T01:07:41.525877+00:00"
+          "recordedAt": "2026-12-04T01:24:03.778819+00:00",
+          "firstPassHistoricalStart": {
+            "number": 3869,
+            "state": "STARTED",
+            "terminal": false,
+            "terminalFailuresObserved": false,
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3869"
+          }
         }
       },
       "dcoAmendment": {
@@ -87664,7 +87672,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "First Pass 3869 terminal or native maintainer review event."
+      "recheckCondition": "Native maintainer review, source or governance event."
     },
     {
       "id": "pr:16081",
@@ -107062,7 +107070,14 @@
           }
         ],
         "curatedAt": "2026-12-03T20:54:44.547592+00:00",
-        "technicalOwner": "graph_validation"
+        "technicalOwner": "graph_validation",
+        "confirmedConcernDisposition": {
+          "sourceHead": "1616a727c758fb29e57684bf054a0a613a9af0fa",
+          "concern": "Root-mount EBUSY",
+          "substantiveConcern": "Resolved; Ayush confirmed the fix in his latest reply.",
+          "nextAction": "Ayush already has a pending native review request; follow it without duplicate outreach.",
+          "provenance": "Root reaffirmed the existing retained disposition; no source, reply or request change."
+        }
       },
       "dcoAmendment": {
         "oldHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
@@ -113772,7 +113787,7 @@
       "url": "https://github.com/protocolbuffers/protobuf/pull/31530",
       "group": "bazel",
       "status": "open",
-      "summary": "Verified pull_request_target run 45077691189 on exact 2f8840c64 fails Apply Safe for Tests Label because the unsafe fork has not been approved to run tests. All Blocking Tests (fork) only runs false. This is a protobuf-team test-approval gate; no source-test failure or unrelated-error cause is established. The existing author comment already requests approval. Prior generator/output qualification does not transfer to this changed head.",
+      "summary": "Actual tests run 45083534057 on exact 2f8840c640 supersedes the earlier safe-for-tests gate. Sampled Linux Python and μpb jobs failed loading nonexistent //python:use_hermetic_python; the Rust job reached cargo_test line 57 and failed because cargo was unavailable. The PR changes only upb_generator/bootstrap_compiler.bzl. Ericsalo approved, and the contributor already reported these same unrelated CI failures. No diagnosis is asserted for unsampled jobs.",
       "evidence": [
         {
           "label": "Supplier CI requires team authorization",
@@ -113801,16 +113816,28 @@
         {
           "label": "Release cherry-pick policy",
           "url": "https://github.com/protocolbuffers/protobuf/blob/0cf7641d2/CONTRIBUTING.md#L56-L60"
+        },
+        {
+          "label": "Linux Python actual test-run failure",
+          "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396893523"
+        },
+        {
+          "label": "μpb actual test-run failure",
+          "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396894061"
+        },
+        {
+          "label": "Rust actual test-run failure",
+          "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396894056"
         }
       ],
-      "updatedAt": "2026-11-17T19:01:06.487079+00:00",
+      "updatedAt": "2026-12-04T01:24:03.778819+00:00",
       "number": 31530,
       "followup": {
         "owner": "root",
         "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7",
         "observedAt": "2026-11-22T22:57:01.440210+00:00",
-        "disposition": "Exact 2f8840c64 now has native APPROVED review. The verified failing test_runner remains the protobuf-team safe-for-tests approval gate, not a source-test failure; the new author comment does not independently establish unrelated failures. Prior generator/output qualification does not transfer to this changed head.",
-        "nextAction": "Root follows the existing test-approval request; a protobuf team member owns the safe-for-tests label. No duplicate outreach, source change, manual retry or permission bypass is authorized.",
+        "disposition": "Actual tests run 45083534057 on exact 2f8840c640 supersedes the earlier safe-for-tests gate. Sampled Linux Python and μpb jobs failed loading nonexistent //python:use_hermetic_python; the Rust job reached cargo_test line 57 and failed because cargo was unavailable. The PR changes only upb_generator/bootstrap_compiler.bzl. Ericsalo approved, and the contributor already reported these same unrelated CI failures. No diagnosis is asserted for unsampled jobs.",
+        "nextAction": "Watch maintainer CI repair followed by an exact-head test run, or PR landing. The contributor already reported the sampled failures; no duplicate ping, source change or manual retry.",
         "evidence": [
           "https://github.com/protocolbuffers/protobuf/pull/31530",
           "https://github.com/protocolbuffers/protobuf/actions/runs/43039912432/job/130588617472",
@@ -113818,8 +113845,58 @@
           "https://github.com/protocolbuffers/protobuf/actions/runs/45077691189/job/137378521730",
           "https://github.com/protocolbuffers/protobuf/actions/runs/45077691189/job/137378502010"
         ],
-        "recheckCondition": "Actual safe-for-tests label, new trusted run, maintainer review or exact head change."
-      }
+        "recheckCondition": "Maintainer CI repair/test run, actual PR landing or a new source head.",
+        "supersededSafeForTestsDisposition": {
+          "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7",
+          "run": 45077691189,
+          "summary": "Verified pull_request_target run 45077691189 on exact 2f8840c64 fails Apply Safe for Tests Label because the unsafe fork has not been approved to run tests. All Blocking Tests (fork) only runs false. This is a protobuf-team test-approval gate; no source-test failure or unrelated-error cause is established. The existing author comment already requests approval. Prior generator/output qualification does not transfer to this changed head.",
+          "disposition": "Exact 2f8840c64 now has native APPROVED review. The verified failing test_runner remains the protobuf-team safe-for-tests approval gate, not a source-test failure; the new author comment does not independently establish unrelated failures. Prior generator/output qualification does not transfer to this changed head.",
+          "nextAction": "Root follows the existing test-approval request; a protobuf team member owns the safe-for-tests label. No duplicate outreach, source change, manual retry or permission bypass is authorized.",
+          "observedAt": "2026-11-22T22:57:01.440210+00:00",
+          "status": "Historical: superseded by actual tests in run45083534057 on the same exact source."
+        },
+        "curatedAt": "2026-12-04T01:24:03.778819+00:00",
+        "actualTestRun": {
+          "run": 45083534057,
+          "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7",
+          "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057",
+          "sourceScope": [
+            "upb_generator/bootstrap_compiler.bzl"
+          ],
+          "jobs": [
+            {
+              "name": "Linux Python",
+              "id": 137396893523,
+              "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396893523",
+              "result": "FAILURE",
+              "observedFailure": "Loading nonexistent //python:use_hermetic_python"
+            },
+            {
+              "name": "μpb",
+              "id": 137396894061,
+              "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396894061",
+              "result": "FAILURE",
+              "observedFailure": "Loading nonexistent //python:use_hermetic_python"
+            },
+            {
+              "name": "Rust",
+              "id": 137396894056,
+              "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396894056",
+              "result": "FAILURE",
+              "observedFailure": "Reached cargo_test line57, then cargo: command not found"
+            }
+          ],
+          "approval": {
+            "reviewer": "ericsalo",
+            "state": "APPROVED",
+            "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7"
+          },
+          "contributorAlreadyReportedSameFailures": true,
+          "provenance": "Root verified exact source/run and these immutable job results; no new collector or provider reads by metadata writer.",
+          "limits": "Observed CI configuration/tool availability failures in these three sampled jobs only. No unsampled-job diagnosis or whole-run source clearance. Prior generator/output qualification retains its original input scope."
+        }
+      },
+      "recheckCondition": "Maintainer CI repair/test run, actual PR landing or a new source head."
     },
     {
       "id": "pr:17478",
@@ -170975,5 +171052,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T01:07:41.525877+00:00"
+  "updatedAt": "2026-12-04T01:24:03.778819+00:00"
 }
