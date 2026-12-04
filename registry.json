@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T19:51:33.755092+00:00",
+    "updatedAt": "2026-12-04T20:02:05.812668+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12715,19 +12715,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+      "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+      "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38",
       "group": "rbe",
-      "status": "Exact Go source review pending",
-      "updatedAt": "2026-12-04T19:51:33.755092+00:00",
-      "summary": "Exact 07ea1f910 is ready for standalone opening review. It uses a Go license-header test, native Git pathspec filtering of all tracked policy files and one shared Bazel invocation for governance/headers. All three checks passed locally and remotely; the unchanged native repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint/Buildifier and independent full-source review passed. Prior 799 opening ask is superseded, and only this exact new source is pending.",
+      "status": "Exact maintained-Make source review pending",
+      "updatedAt": "2026-12-04T20:02:05.812668+00:00",
+      "summary": "Exact 55bb485e2c keeps the maintained Make governance-check entry alive: it owns both license/governance Bazel labels, and CI calls make DOCKER_BUILD=false governance-check. The required fileheader status remains and top-level read-only permissions replace redundant job permissions. Exact new GNU Make entry passed all three checks locally; actionlint and narrow source review are clear. Prior RBE checks retain unchanged checker/build scope and did not exercise the new Make entry. One exact standalone opening decision is pending.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact 07ea1f910 and decides whether to open one standalone PR. Root owns delivery after approval; no range-diff or duplicate qualification is needed.",
-        "recheckCondition": "Tamir answers this exact-source opening decision or substantive source feedback requires revision.",
+        "nextAction": "Tamir reviews exact 55bb485e2c and decides whether to open one standalone PR. Root owns publication after approval; no range-diff or duplicate qualification.",
+        "recheckCondition": "Tamir answers exact-source opening decision or substantive source feedback requires revision.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+        "sourceHead": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -12884,6 +12884,59 @@
             },
             "retiredAt": "2026-12-04T19:51:33.755092+00:00",
             "reason": "Replaced by user-requested Go/native-pathspec/shared-invocation revision."
+          },
+          {
+            "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+            "qualification": {
+              "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+              "toolingChild": "4bdc222a9e",
+              "preservation": "Root verified exact checker/rule/governance workflow unchanged in tooling composition",
+              "state": "Terminal PASS; root substantive audit complete",
+              "soleWatcher": "root",
+              "supersededRun": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47411578542",
+                "stage": "Stopped before checks; older source lacked credential helper",
+                "result": "No source-check failure established"
+              },
+              "independentSourceReview": {
+                "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+                "result": "CLEAR",
+                "reviewer": "approved_rebase_queue",
+                "scopes": [
+                  "correctness",
+                  "style",
+                  "simplification",
+                  "maintainer"
+                ],
+                "limits": "No duplicate Bazel runs; qualification remains pending."
+              },
+              "remote": {
+                "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+                "targets": 3,
+                "passed": 3,
+                "headerTestSeconds": 0.3,
+                "governanceTestSeconds": [
+                  0.1,
+                  0.1
+                ],
+                "remoteActions": 16,
+                "remoteCacheHits": 6,
+                "invocations": 1,
+                "scope": "Exact checker/rule/governance workflow preserved in proven tooling child; no full-pipeline claim."
+              },
+              "native": {
+                "targets": 3,
+                "passed": 3,
+                "unchangedExactRepeatExecutedActions": 0,
+                "GitPathspecParityFiles": 3384
+              },
+              "sourceChecks": {
+                "actionlint": "PASS",
+                "Buildifier": "PASS"
+              }
+            },
+            "reason": "Narrow maintained Make-entry follow-up",
+            "recordedAt": "2026-12-04T20:02:05.812668+00:00"
           }
         ],
         "historicalBranchRefObservations": [
@@ -12899,9 +12952,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T19:51:33.755092+00:00",
-        "disposition": "Exact 07ea1f910 is ready for standalone opening review. It uses a Go license-header test, native Git pathspec filtering of all tracked policy files and one shared Bazel invocation for governance/headers. All three checks passed locally and remotely; the unchanged native repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint/Buildifier and independent full-source review passed. Prior 799 opening ask is superseded, and only this exact new source is pending.",
-        "stage": "Go revision qualified/reviewed; one exact standalone opening decision pending.",
+        "curatedAt": "2026-12-04T20:02:05.812668+00:00",
+        "disposition": "Exact 55bb485e2c keeps the maintained Make governance-check entry alive: it owns both license/governance Bazel labels, and CI calls make DOCKER_BUILD=false governance-check. The required fileheader status remains and top-level read-only permissions replace redundant job permissions. Exact new GNU Make entry passed all three checks locally; actionlint and narrow source review are clear. Prior RBE checks retain unchanged checker/build scope and did not exercise the new Make entry. One exact standalone opening decision is pending.",
+        "stage": "Maintained Make-entry follow-up reviewed/qualified; exact opening decision pending.",
         "historicalDependencies": [
           {
             "edge": {
@@ -12922,56 +12975,46 @@
         "scope": {
           "checker": "Go",
           "selection": "Native Git pathspec filtering of all tracked policy files",
-          "workflow": "One shared Bazel invocation for governance and license headers, retaining required fileheader status",
+          "workflow": "make governance-check owns both Bazel checks; CI calls make DOCKER_BUILD=false governance-check. Required fileheader status retained; redundant job permissions removed, top-level contents:read inherited.",
           "credentials": "Existing persist-credentials:false remains: later Git operations are read-only and require no authenticated fetch."
         },
         "qualification": {
-          "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
-          "toolingChild": "4bdc222a9e",
-          "preservation": "Root verified exact checker/rule/governance workflow unchanged in tooling composition",
-          "state": "Terminal PASS; root substantive audit complete",
-          "soleWatcher": "root",
-          "supersededRun": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47411578542",
-            "stage": "Stopped before checks; older source lacked credential helper",
-            "result": "No source-check failure established"
+          "nativeMakeEntry": {
+            "source": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+            "command": "make DOCKER_BUILD=false governance-check",
+            "make": "GNU Make",
+            "targets": 3,
+            "passed": 3,
+            "result": "PASS"
           },
-          "independentSourceReview": {
-            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
-            "result": "CLEAR",
-            "reviewer": "approved_rebase_queue",
-            "scopes": [
-              "correctness",
-              "style",
-              "simplification",
-              "maintainer"
-            ],
-            "limits": "No duplicate Bazel runs; qualification remains pending."
+          "actionlint": "PASS",
+          "narrowIndependentReview": {
+            "before": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+            "after": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
+            "result": "CLEAR, severity none",
+            "scope": "Only Makefile and governance workflow; complete prior source review retained."
           },
-          "remote": {
+          "retainedRBE": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
             "targets": 3,
             "passed": 3,
-            "headerTestSeconds": 0.3,
-            "governanceTestSeconds": [
-              0.1,
-              0.1
-            ],
-            "remoteActions": 16,
-            "remoteCacheHits": 6,
-            "invocations": 1,
-            "scope": "Exact checker/rule/governance workflow preserved in proven tooling child; no full-pipeline claim."
+            "scope": "Unchanged Go checker/rule and build inputs. Remote did not exercise the new Make entry; exact new Make entry is qualified locally. The changed Makefile test-data input is not represented as a new remote run."
           },
-          "native": {
-            "targets": 3,
-            "passed": 3,
-            "unchangedExactRepeatExecutedActions": 0,
-            "GitPathspecParityFiles": 3384
+          "GitPathspecParityFiles": 3384,
+          "headerProfile": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47411900531",
+            "source": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+            "TestRunnerActionSeconds": 3.827,
+            "remoteProcessSeconds": 0.307,
+            "uploadMissingInputsSeconds": 1.333,
+            "MerkleConstructionSecondsIncludedInUpload": 1.174,
+            "remoteQueueSeconds": 1.107,
+            "workerFetchSeconds": 0.616,
+            "repositoryEnumerationMaterializationSeconds": 3.193,
+            "scope": "Recorded cold Linux profile supports keeping one owning test; splitting still pays repository work and adds scheduler actions. No new timing or universal cost claim."
           },
-          "sourceChecks": {
-            "actionlint": "PASS",
-            "Buildifier": "PASS"
-          }
+          "provenance": "Root exact new-entry local result plus previous immutable RBE and narrow full-diff review; no duplicate tests."
         },
         "requestedRevision": {
           "selection": "Always check all files",
@@ -13043,6 +13086,10 @@
         {
           "label": "Three owning checks in one remote invocation",
           "url": "https://github.com/tamird/gvisor/actions/runs/47411900531"
+        },
+        {
+          "label": "Exact maintained-Make standalone candidate",
+          "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38"
         }
       ],
       "settledReviews": [
@@ -13090,19 +13137,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-04T19:51:33.755092+00:00",
           "note": "Tamir requested Go, native Git pathspec filtering, one shared existing Bazel invocation and rationale for persist-credentials. The799 opening decision is superseded; no approval inferred for new source."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+          "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
+          "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+          "title": "Check all source license headers with Bazel",
+          "summary": "Open one standalone PR for the reviewed Go license-header check?",
+          "body": "Open one standalone PR for 07ea1f910, “Check all source license headers with Bazel”? It checks all tracked policy files with Go, filters paths through Git and runs headers/governance in one Bazel invocation.\n\nAll three checks passed locally and on Linux RBE; the unchanged local repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint, Buildifier and independent full-source review passed. Existing BSD/MIT notices are retained, with 13 Apache boilerplate normalizations and two history-supported headers.",
+          "requestedAt": "2026-12-04T19:51:33.755092+00:00",
+          "reviewCommand": "git show 07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+          "outcome": "revision-requested",
+          "at": "2026-12-04T20:02:05.812668+00:00",
+          "note": "User asked whether the maintained make governance-check entry was dead. Superseded by 55bb, which owns both checks in Make and uses that native entry in CI. No code/DCO approval inferred for the replacement."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+        "head": "55bb485e2cbefdb70fda53f99f8d47188fa19f38",
         "baseHead": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
-        "url": "https://github.com/tamird/gvisor/commit/07ea1f910eb42822d27887dbdfb4a5f988515a1c",
+        "url": "https://github.com/tamird/gvisor/commit/55bb485e2cbefdb70fda53f99f8d47188fa19f38",
         "title": "Check all source license headers with Bazel",
-        "summary": "Open one standalone PR for the reviewed Go license-header check?",
-        "body": "Open one standalone PR for 07ea1f910, “Check all source license headers with Bazel”? It checks all tracked policy files with Go, filters paths through Git and runs headers/governance in one Bazel invocation.\n\nAll three checks passed locally and on Linux RBE; the unchanged local repeat executed zero actions. Git pathspec parity covered 3,384 files; actionlint, Buildifier and independent full-source review passed. Existing BSD/MIT notices are retained, with 13 Apache boilerplate normalizations and two history-supported headers.",
-        "requestedAt": "2026-12-04T19:51:33.755092+00:00",
-        "reviewCommand": "git show 07ea1f910eb42822d27887dbdfb4a5f988515a1c"
+        "summary": "Open one standalone PR for the all-source license check through the maintained Make entry?",
+        "body": "Open one standalone PR for 55bb485e2c, “Check all source license headers with Bazel”? It checks tracked policy files with Go and Git pathspecs. The existing make governance-check target owns both checks; CI calls that target natively and retains fileheader.\n\nThe exact new GNU Make entry passed all three checks locally; actionlint and source review are clear. Earlier Linux RBE checks cover the unchanged checker/build inputs, not execution of the new Make entry. Existing BSD/MIT notices and the reviewed header normalizations remain.",
+        "requestedAt": "2026-12-04T20:02:05.812668+00:00",
+        "reviewCommand": "git show 55bb485e2cbefdb70fda53f99f8d47188fa19f38"
       }
     },
     {
@@ -123651,7 +123713,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c"
         ],
-        "curatedAt": "2026-12-04T19:51:33.755092+00:00",
+        "curatedAt": "2026-12-04T20:02:05.812668+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125608,10 +125670,54 @@
           ],
           "limits": "Managed jobs overlapped, so possible in-flight deduplication prevents an independent managed A/A precision claim. Actual compile observations only; no full-suite projection, observed speedup or issue edit. No correctness tests rerun.",
           "provenance": "Root/sole measurement-owner terminal handoff; no duplicate run, collection or watcher.",
-          "recordedAt": "2026-12-04T19:51:33.755092+00:00"
+          "recordedAt": "2026-12-04T19:51:33.755092+00:00",
+          "profileBreakdown": {
+            "matching": "Same action name/time/thread matched in exact traces",
+            "managedCriticalPathReportedQueueSeconds": "Approximately 91 on each",
+            "GoStandardLibraryAnalysis": {
+              "managedProcessSeconds": 89.257,
+              "sameMicrosecondDuration": true,
+              "absoluteStartDifferenceMillisecondsLessThan": 0.4,
+              "interpretation": "Strong evidence of shared execution on overlapping managed invocations; not independent timing replicas",
+              "localProcessSeconds": [
+                60.7,
+                63.3
+              ]
+            },
+            "StaticcheckQueuedPackageSeconds": "Approximately 21 on the path",
+            "nextPriority": "Shared toolchain/NoGo cache reuse and nonoverlapping replicas for independent timing",
+            "scope": "No independent managed A/A precision, full-suite projection or upstream issue edit.",
+            "provenance": "Root matched exact retained trace actions; no new run or provider read."
+          }
+        },
+        "existingFirstPassCacheEvidence": {
+          "NoGo": [
+            {
+              "build": 3954,
+              "remoteCacheHits": 18505,
+              "BazelSeconds": 157.754,
+              "criticalPathSeconds": 11.67,
+              "job": "https://buildkite.com/gvisor/first-pass/builds/3954#01a2423b-1fc4-4e2b-a54c-bec1b82bfa38"
+            },
+            {
+              "build": 3956,
+              "remoteCacheHits": 18505,
+              "BazelSeconds": 177.078,
+              "criticalPathSeconds": 12.74,
+              "job": "https://buildkite.com/gvisor/first-pass/builds/3956#01a2424b-c338-44dc-9984-594c955b7810"
+            }
+          ],
+          "FirstPass3956OtherHits": {
+            "Smoke": 2451,
+            "unitCgroupv2": 15426
+          },
+          "disposition": "Current First Pass already shares Bazel action cache. Unpublished a19da812a7 direct-exec NoGo proposal is not needed to enable cache; no lane change based solely on cold compile comparison. Prioritize measured feedback-path lanes or demonstrated cache gaps.",
+          "scope": "Canonical observed cache/job data, not full-suite RBE speedup or proposed source change.",
+          "provenance": "Root canonical Buildkite log audit; no duplicate reads or outreach.",
+          "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         }
       },
-      "updatedAt": "2026-12-04T19:51:33.755092+00:00",
+      "updatedAt": "2026-12-04T20:02:05.812668+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -177245,5 +177351,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T19:51:33.755092+00:00"
+  "updatedAt": "2026-12-04T20:02:05.812668+00:00"
 }
