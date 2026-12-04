@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T01:59:42.405620+00:00",
+    "updatedAt": "2026-12-04T02:11:25.040730+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -126575,14 +126575,14 @@
       "ref": "review/first-pass-smoke-budgets-20261127",
       "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
       "status": "open",
-      "summary": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
-      "updatedAt": "2026-12-03T21:08:51.883826+00:00",
+      "summary": "First Pass smoke jobs passed in 3789 and schema in 3794. Main 56366 hit the Node error-serdes timeout; unrelated #16076 main 56401 now shows the same natural timeout signature and a passing shard retry. The PR changes only smoke timeouts. Relkochta approved and Etienne remains requested. The recurrence is context, not a source-cause or fix claim.",
+      "updatedAt": "2026-12-04T02:11:25.040730+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Both smoke jobs passed in First Pass 3789 and the schema check passed in 3794. Main 56366 failed on the Node.js 22.2.0 shard 3/8: parallel/test-error-serdes.js timed out after three minutes on attempts 2 and 3. The PR changes only First Pass smoke timeouts. Relkochta approved; Etienne remains requested.",
-        "nextAction": "Follow upstream review and check for a natural recurrence of the Node timeout.",
-        "recheckCondition": "New Node timeout evidence or maintainer feedback.",
-        "curatedAt": "2026-12-03T18:09:36.827613+00:00",
+        "disposition": "First Pass smoke jobs passed in 3789 and schema in 3794. Main 56366 hit the Node error-serdes timeout; unrelated #16076 main 56401 now shows the same natural timeout signature and a passing shard retry. The PR changes only smoke timeouts. Relkochta approved and Etienne remains requested. The recurrence is context, not a source-cause or fix claim.",
+        "nextAction": "Follow the existing requested maintainer review and native CI lifecycle. Natural Node recurrence is now recorded; do not request a retry, reopen a backport or duplicate the reviewer request.",
+        "recheckCondition": "Substantive maintainer/source/check event or evidence from the existing Node26/license route.",
+        "curatedAt": "2026-12-04T02:11:25.040730+00:00",
         "sourceHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "approvedSource": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
@@ -126595,7 +126595,41 @@
           "https://buildkite.com/gvisor/pipeline/builds/56366",
           "https://buildkite.com/gvisor/first-pass/builds/3794",
           "https://buildkite.com/gvisor/pipeline/builds/56366#01a23cf4-d4c9-47a2-a1c9-686b9001f252"
-        ]
+        ],
+        "naturalNodeRecurrence": {
+          "sourcePR": 16076,
+          "sourceHead": "568ed245fe1f6af9db2b116bb8377a3385a5f6cd",
+          "mainBuild": 56401,
+          "failedJob": {
+            "id": "01a23e2b-c43e-46c8-8acb-c6a623b5afea",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e2b-c43e-46c8-8acb-c6a623b5afea",
+            "markers": [
+              "=== release test-error-serdes ===",
+              "--- TIMEOUT ---"
+            ]
+          },
+          "retry": {
+            "id": "01a23e32-8b4d-4b0d-9194-f4382d8cf281",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e32-8b4d-4b0d-9194-f4382d8cf281",
+            "result": "PASSED"
+          },
+          "matchesIncident": {
+            "sourcePR": 18043,
+            "mainBuild": 56366,
+            "scope": "Same error-serdes timeout signature on the smoke-timeout-only PR."
+          },
+          "provenance": "Root verified canonical job log markers and passing shard retry; no new provider read or collector by metadata writer.",
+          "limits": "Natural recurrence on an unrelated source. This does not prove the timeout cause, demonstrate a fix or clear unsampled cases. No retry/reopen request or backport proposal."
+        },
+        "nodeFixRoute": {
+          "nativeFixReference": "37834997f",
+          "disposition": "Already superseded locally by the existing qualified Node26 proposal; do not revive or reopen the backport.",
+          "ownerRecord": "branch:upgrade/nodejs-26.12.0",
+          "retainedNativeHead": "4679222fbe470d0f75f1382d71206d8a927b6bbc",
+          "status": "Contributor approved; waiting for licensing prerequisites",
+          "remainingGate": "Licensing prerequisites and existing source/publication boundaries remain; follow the owning Node26 record.",
+          "provenance": "Root verified supersession/current license gate; native upgrade/backport records remain unchanged."
+        }
       },
       "settledReviews": [
         {
@@ -126643,8 +126677,17 @@
         {
           "label": "Node reduced the V8 stack size and moved test-error-serdes to the sequential suite",
           "url": "https://github.com/nodejs/node/commit/37834997f"
+        },
+        {
+          "label": "Natural error-serdes recurrence on unrelated source",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e2b-c43e-46c8-8acb-c6a623b5afea"
+        },
+        {
+          "label": "Passing retry of the same shard",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e32-8b4d-4b0d-9194-f4382d8cf281"
         }
-      ]
+      ],
+      "recheckCondition": "Substantive maintainer/source/check event or evidence from the existing Node26/license route."
     },
     {
       "id": "branch:first-pass-syscall-timeout",
@@ -164978,8 +165021,8 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-25T20:41:47.538216+00:00",
-      "summary": "The three split changes are published: runtime output #17921 at f05f486dc, Node TAP #17962 at8044063a9 and image outputs #17971 at e17f88ffd are OPEN. Their opening decisions are complete. Follow their canonical PR records for current CI/review; the original serialization-timeout incident retains its source-bound evidence and natural-recurrence condition, with no causal fix inferred from publication.",
+      "updatedAt": "2026-12-04T02:11:25.040730+00:00",
+      "summary": "The error-serdes timeout recurred naturally in unrelated #16076 main 56401, then its shard retry passed; it matches main 56366 on smoke-timeout-only #18043. Cause and fix efficacy are not established by recurrence. Native fix 37834997f remains superseded by the qualified Node26 proposal awaiting licensing. #17921 merged; #17962 and #17971 are independently based on master, not waiting for that output PR.",
       "findings": [
         {
           "text": "The same test timed out in build 54544. Neither log identifies the operation still running at the deadline.",
@@ -164997,9 +165040,22 @@
               "url": "https://buildkite.com/gvisor/pipeline/builds/54544#01a1cd0b-b9e6-4ca1-899c-edfd23122fcf"
             }
           ]
+        },
+        {
+          "text": "Natural recurrence: main 56401 on unrelated #16076 source 568ed245f logged “=== release test-error-serdes ===” and “--- TIMEOUT ---”; the shard retry passed. Same signature as main 56366 on #18043, but no cause or fix efficacy is inferred. The already-superseded backport is not reopened; the qualified Node26 route retains its license gates.",
+          "evidence": [
+            {
+              "label": "Failing natural occurrence",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e2b-c43e-46c8-8acb-c6a623b5afea"
+            },
+            {
+              "label": "Passing shard retry",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e32-8b4d-4b0d-9194-f4382d8cf281"
+            }
+          ]
         }
       ],
-      "nextStep": "Root follows actual feedback/check/source events on #17921, #17962 and #17971 through their canonical lifecycles, and a natural recurrence of the original error-serialization timeout. No opening approval, duplicate PR/reply or validation rerun is pending here.",
+      "nextStep": "Follow the owning Node26 licensing/source route and the independent native review/check lifecycles for #17962 and #17971. #17921 is landed. No new retry, backport reopening, duplicate proposal or outreach is requested.",
       "evidence": [
         {
           "label": "Original Node shard",
@@ -165044,26 +165100,94 @@
         {
           "label": "Canonical PR #17971",
           "url": "https://github.com/gvisor/gvisor/pull/17971"
+        },
+        {
+          "label": "Natural occurrence outside smoke-timeout-only source",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e2b-c43e-46c8-8acb-c6a623b5afea"
+        },
+        {
+          "label": "Passing retry",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e32-8b4d-4b0d-9194-f4382d8cf281"
         }
       ],
       "technicalOwner": "CI flake triage",
-      "recheckCondition": "Natural error-serialization timeout recurrence or a substantive source/review/check event on the owning published PR.",
+      "recheckCondition": "Actual Node26 licensing/source progress or substantive native review/check/incident evidence; no duplicate retry or backport task.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Root follows actual feedback/check/source events on #17921, #17962 and #17971 through their canonical lifecycles, and a natural recurrence of the original error-serialization timeout. No opening approval, duplicate PR/reply or validation rerun is pending here.",
-        "recheckCondition": "Natural error-serialization timeout recurrence or a substantive source/review/check event on the owning published PR."
+        "nextAction": "Follow the owning Node26 licensing/source route and the independent native review/check lifecycles for #17962 and #17971. #17921 is landed. No new retry, backport reopening, duplicate proposal or outreach is requested.",
+        "recheckCondition": "Actual Node26 licensing/source progress or substantive native review/check/incident evidence; no duplicate retry or backport task."
       },
       "followup": {
         "owner": "root",
-        "disposition": "The three split changes are published: runtime output #17921 at f05f486dc, Node TAP #17962 at8044063a9 and image outputs #17971 at e17f88ffd are OPEN. Their opening decisions are complete. Follow their canonical PR records for current CI/review; the original serialization-timeout incident retains its source-bound evidence and natural-recurrence condition, with no causal fix inferred from publication.",
-        "nextAction": "Root follows actual feedback/check/source events on #17921, #17962 and #17971 through their canonical lifecycles, and a natural recurrence of the original error-serialization timeout. No opening approval, duplicate PR/reply or validation rerun is pending here.",
-        "recheckCondition": "Natural error-serialization timeout recurrence or a substantive source/review/check event on the owning published PR.",
-        "curatedAt": "2026-11-25T20:41:47.538216+00:00",
+        "disposition": "The error-serdes timeout recurred naturally in unrelated #16076 main 56401, then its shard retry passed; it matches main 56366 on smoke-timeout-only #18043. Cause and fix efficacy are not established by recurrence. Native fix 37834997f remains superseded by the qualified Node26 proposal awaiting licensing. #17921 merged; #17962 and #17971 are independently based on master, not waiting for that output PR.",
+        "nextAction": "Follow the owning Node26 licensing/source route and the independent native review/check lifecycles for #17962 and #17971. #17921 is landed. No new retry, backport reopening, duplicate proposal or outreach is requested.",
+        "recheckCondition": "Actual Node26 licensing/source progress or substantive native review/check/incident evidence; no duplicate retry or backport task.",
+        "curatedAt": "2026-12-04T02:11:25.040730+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17921",
           "https://github.com/gvisor/gvisor/pull/17962",
           "https://github.com/gvisor/gvisor/pull/17971"
-        ]
+        ],
+        "historicalDispositions": [
+          {
+            "disposition": "The three split changes are published: runtime output #17921 at f05f486dc, Node TAP #17962 at8044063a9 and image outputs #17971 at e17f88ffd are OPEN. Their opening decisions are complete. Follow their canonical PR records for current CI/review; the original serialization-timeout incident retains its source-bound evidence and natural-recurrence condition, with no causal fix inferred from publication.",
+            "status": "Superseded current summary: natural recurrence now observed and #17921 landed."
+          }
+        ],
+        "naturalRecurrence": {
+          "sourcePR": 16076,
+          "sourceHead": "568ed245fe1f6af9db2b116bb8377a3385a5f6cd",
+          "mainBuild": 56401,
+          "failedJob": {
+            "id": "01a23e2b-c43e-46c8-8acb-c6a623b5afea",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e2b-c43e-46c8-8acb-c6a623b5afea",
+            "markers": [
+              "=== release test-error-serdes ===",
+              "--- TIMEOUT ---"
+            ]
+          },
+          "retry": {
+            "id": "01a23e32-8b4d-4b0d-9194-f4382d8cf281",
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56401#01a23e32-8b4d-4b0d-9194-f4382d8cf281",
+            "result": "PASSED"
+          },
+          "matchesIncident": {
+            "sourcePR": 18043,
+            "mainBuild": 56366,
+            "scope": "Same error-serdes timeout signature on the smoke-timeout-only PR."
+          },
+          "provenance": "Root verified canonical job log markers and passing shard retry; no new provider read or collector by metadata writer.",
+          "limits": "Natural recurrence on an unrelated source. This does not prove the timeout cause, demonstrate a fix or clear unsampled cases. No retry/reopen request or backport proposal."
+        },
+        "nodeFixRoute": {
+          "nativeFixReference": "37834997f",
+          "disposition": "Already superseded locally by the existing qualified Node26 proposal; do not revive or reopen the backport.",
+          "ownerRecord": "branch:upgrade/nodejs-26.12.0",
+          "retainedNativeHead": "4679222fbe470d0f75f1382d71206d8a927b6bbc",
+          "status": "Contributor approved; waiting for licensing prerequisites",
+          "remainingGate": "Licensing prerequisites and existing source/publication boundaries remain; follow the owning Node26 record.",
+          "provenance": "Root verified supersession/current license gate; native upgrade/backport records remain unchanged."
+        },
+        "splitSourceRelationships": {
+          "17921": {
+            "status": "MERGED",
+            "mergeCommitReference": "97c2a6f32",
+            "sourceRecord": "pr:17921"
+          },
+          "17962": {
+            "sourceHead": "8044063a9a1f7d76cca2656cdbee0310d2bb1266",
+            "directlyBasedOn": "master",
+            "dependsOn17921": false,
+            "sourceRecord": "pr:17962"
+          },
+          "17971": {
+            "sourceHead": "e17f88ffdd7a4e532f187741a4c58b7b09c109fc",
+            "directlyBasedOn": "master",
+            "dependsOn17921": false,
+            "sourceRecord": "pr:17971"
+          },
+          "provenance": "Root verified current source relationship; existing registry dependency edges are already empty for these three and remain unchanged."
+        }
       }
     },
     {
@@ -171220,5 +171344,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T01:59:42.405620+00:00"
+  "updatedAt": "2026-12-04T02:11:25.040730+00:00"
 }
