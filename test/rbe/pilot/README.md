@@ -8,9 +8,10 @@ separate from upstream and release CI. BuildBuddy documents
 [cache and executor key permissions](https://www.buildbuddy.io/docs/guide-auth/).
 
 The Terraform module starts at zero workers. For an approved project and subnet,
-enable one profile at a time to check registration before starting both. The
-pinned VM images supply `/usr/local/bin/buildbuddy-executor` and its OCI runtime.
-The GPU image also supplies an L4-compatible driver, NVIDIA CDI tools, and the
+enable one profile at a time to check registration before starting both.
+Startup installs the checksum-pinned BuildBuddy executor and crun. Use images
+with Python 3.11 or newer, a default route, and iptables with host NAT support.
+The GPU image supplies an L4-compatible driver, NVIDIA CDI tools, and the
 compiled NVIDIA CUDA sample at `/opt/gvisor-rbe/vectorAdd`. Give each worker
 service account access to its own numbered executor-key secret version.
 

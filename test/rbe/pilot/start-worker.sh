@@ -4,16 +4,19 @@ set -euo pipefail
 exec /usr/bin/python3 - <<'PY'
 import base64
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import stat
 import subprocess
+from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
 METADATA = "http://metadata.google.internal/computeMetadata/v1"
 EXECUTOR = Path("/usr/local/bin/buildbuddy-executor")
+CRUN = Path("/usr/local/bin/crun")
 
 
 def read(url, headers):
@@ -25,12 +28,30 @@ def metadata(path):
     return read(f"{METADATA}/{path}", {"Metadata-Flavor": "Google"}).decode()
 
 
+def install_binary(path, repository, tag, asset, sha256):
+    if path.is_file():
+        with path.open("rb") as installed:
+            if hashlib.file_digest(installed, "sha256").hexdigest() == sha256:
+                path.chmod(0o755)
+                return
+    url = f"https://github.com/{repository}/releases/download/{tag}/{asset}"
+    with TemporaryDirectory(dir=path.parent) as directory:
+        binary = Path(directory) / path.name
+        digest = hashlib.sha256()
+        with urlopen(url, timeout=30) as response, binary.open("wb") as output:
+            while chunk := response.read(1024 * 1024):
+                digest.update(chunk)
+                output.write(chunk)
+        if digest.hexdigest() != sha256:
+            raise SystemExit(f"SHA-256 mismatch for {asset}")
+        binary.chmod(0o755)
+        binary.replace(path)
+
+
 pool = metadata("instance/attributes/gvisor-rbe-pool")
 secret = metadata("instance/attributes/gvisor-rbe-key-version")
 if not re.fullmatch(r"projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*", secret):
     raise SystemExit("Executor key must name a numbered Secret Manager version")
-if not EXECUTOR.is_file() or not os.access(EXECUTOR, os.X_OK):
-    raise SystemExit("The pinned VM image must provide buildbuddy-executor")
 
 if pool == "gvisor-kvm":
     kvm = Path("/dev/kvm")
@@ -73,6 +94,25 @@ elif pool == "gvisor-gpu":
     }
 else:
     raise SystemExit(f"Unknown executor pool {pool!r}")
+
+# BuildBuddy initializes host NAT even when actions use loopback only.
+subprocess.run(
+    ["iptables", "--wait", "-t", "nat", "-S", "POSTROUTING"],
+    check=True,
+    stdout=subprocess.DEVNULL,
+    timeout=10,
+)
+
+install_binary(
+    EXECUTOR, "buildbuddy-io/buildbuddy", "v2.329.0",
+    "executor-enterprise-linux-amd64-static",
+    "27c1f9a092693b41a57e4b8ccc941583ff2461f88ffeb64a9b3a6ffc248a9a59",
+)
+install_binary(
+    CRUN, "containers/crun", "1.31", "crun-1.31-linux-amd64",
+    "8cacae171bb0e5f9e275adac2eeb2c6ec8c69fdedff7b008eadd8cdd25b0d349",
+)
+oci.update({"runtime": str(CRUN), "default_network_mode": "off"})
 
 token = json.loads(metadata("instance/service-accounts/default/token"))["access_token"]
 payload = json.loads(read(
