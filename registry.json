@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T22:11:40.270124+00:00",
+    "updatedAt": "2026-12-04T22:21:10.953939+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114849,19 +114849,19 @@
       "repo": "google/gvisor",
       "number": 17444,
       "ref": "research/tldk-musl-exported-builds",
-      "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+      "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
       "title": "Allow the TLDK plugin to link against musl",
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
-      "summary": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation.",
+      "updatedAt": "2026-12-04T22:21:10.953939+00:00",
+      "summary": "Patch-equivalent 52864525c3 on current 8187341 delivered with exact expected merge tree, added/deleted lines and rename paths. DCO SUCCESS, APPROVED and MERGEABLE; aaltinaydev request retained. Both restored Do 47437110246 queued/running and First Pass 3979 pending. Compiler/Go-export prerequisites remain: #16522 changes requested and #17067 conflict held on internal adapter; no compiler-delivery claim.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+        "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation.",
-        "nextAction": "Follow genuinely new source-bound review, CI or lifecycle evidence. The approved action is complete; no repeated reply, review request or source approval is needed.",
+        "disposition": "Patch-equivalent 52864525c3 on current 8187341 delivered with exact expected merge tree, added/deleted lines and rename paths. DCO SUCCESS, APPROVED and MERGEABLE; aaltinaydev request retained. Both restored Do 47437110246 queued/running and First Pass 3979 pending. Compiler/Go-export prerequisites remain: #16522 changes requested and #17067 conflict held on internal adapter; no compiler-delivery claim.",
+        "nextAction": "Root follows exact 52864525c3 Do/First Pass completion and existing aaltinaydev request. Preserve #16522 changes-requested/private adapter and #17067 held-conflict prerequisites. Analyzer #17884 still needs a second maintainer; x/tools hold remains. No compiler delivery, retry or duplicate outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -114936,10 +114936,11 @@
           "https://github.com/tamird/gvisor/actions/runs/45737647916",
           "https://github.com/tamird/gvisor/actions/runs/45737005712",
           "https://github.com/tamird/gvisor/actions/runs/45737438146",
-          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227"
+          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
+          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New or edited substantive feedback, source/head or actual CI/lifecycle change.",
+        "recheckCondition": "Normal exact-head CI/review completion or an actual independent prerequisite change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114963,7 +114964,7 @@
             }
           }
         ],
-        "curatedAt": "2026-11-28T16:09:58.323579+00:00",
+        "curatedAt": "2026-12-04T22:21:10.953939+00:00",
         "mainBootstrap": {
           "build": 55988,
           "sourceHead": "53f2efd95be8bed7e53be3e681a37f7a519a7c16",
@@ -114971,13 +114972,14 @@
           "evidence": "https://buildkite.com/gvisor/pipeline/builds/55988",
           "classification": "Root source-bound canonical-reader diagnosis; distinct from FirstPass admission/runtime outcomes. Existing source/import/performance boundaries remain."
         },
-        "providerHead": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
-        "base": "f6b3afd7368b3ef9e0e92302e248c94e0db22f2b",
+        "providerHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
+        "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
         "noticeDisposition": "Unposted; notice-only execution override actually requested. Earlier automatic public-reply-hold rejection retained; no prior override/retry.",
         "sourcePublication": {
-          "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+          "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
           "state": "Delivered",
-          "sourceApproval": "Complete; independent from notice execution"
+          "DCO": "SUCCESS",
+          "sourceApproval": "Existing patch-equivalent rebase authority"
         },
         "historicalDeliveryRecords": {
           "currentCI": {
@@ -115013,10 +115015,53 @@
           "priorRejection": "Automatic approval review applied separate public-reply hold"
         },
         "deliveredAction": {
-          "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
-          "url": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
-          "verifiedAt": "2026-11-28T16:07:17.254690+00:00",
-          "kind": "attributed-rebase-notice"
+          "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
+          "url": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
+          "kind": "Verified rebase notice",
+          "provenance": "Root native readback"
+        },
+        "historicalRecoveryDispositions": [
+          {
+            "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+            "summary": "Approved exact attributed rebase notice posted once and byte-verified at unchanged source ad7b865833. Earlier automatic-review rejection remains historical; standing public-reply authority now covers this operation.",
+            "sourcePublication": {
+              "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+              "state": "Delivered",
+              "sourceApproval": "Complete; independent from notice execution"
+            },
+            "deliveredAction": {
+              "head": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+              "url": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
+              "verifiedAt": "2026-11-28T16:07:17.254690+00:00",
+              "kind": "attributed-rebase-notice"
+            },
+            "base": "f6b3afd7368b3ef9e0e92302e248c94e0db22f2b"
+          }
+        ],
+        "latestRecovery": {
+          "oldHead": "ad7b865833d3c68da3a36aa010a167a7a18bbf42",
+          "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
+          "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+          "equivalence": "Expected merge tree, all added/deleted lines and rename paths proven",
+          "DCO": "SUCCESS",
+          "review": "APPROVED; existing aaltinaydev request retained",
+          "mergeable": "MERGEABLE",
+          "Do": {
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47437110246",
+            "state": "Queued/running, both architectures"
+          },
+          "FirstPass": {
+            "build": 3979,
+            "state": "PENDING"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
+          "owner": "root"
+        },
+        "independentPrerequisites": {
+          "16522": "CHANGES_REQUESTED; adapter prerequisite remains",
+          "17067": "Conflict held on internal adapter prerequisite",
+          "17884": "Second maintainer still required; x/tools hold preserved",
+          "compilerDelivery": "Not claimed"
         }
       },
       "settledReviews": [
@@ -128618,7 +128663,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3780",
           "https://buildkite.com/gvisor/pipeline/builds/56358"
         ],
-        "curatedAt": "2026-12-04T18:41:04.650902+00:00",
+        "curatedAt": "2026-12-04T22:21:10.953939+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -128738,6 +128783,12 @@
           ],
           "nextAction": "Retain ARM64 KVM hold until a real supported worker/access/cost route is established within scope; no apply or new user ask.",
           "provenance": "Root retained provider documentation and host/worker observations."
+        },
+        "currentReviewCheckpoint": {
+          "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "gate": "Still waiting for second maintainer",
+          "independentHold": "x/tools hold preserved",
+          "provenance": "Root current normal handoff"
         }
       },
       "settledReviews": [
@@ -178382,5 +178433,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T22:11:40.270124+00:00"
+  "updatedAt": "2026-12-04T22:21:10.953939+00:00"
 }
