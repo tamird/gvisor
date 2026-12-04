@@ -66,6 +66,8 @@ resource "google_compute_instance" "worker" {
     scopes = ["cloud-platform"]
   }
 
+  metadata_startup_script = file("${path.module}/start-worker.sh")
+
   metadata = {
     block-project-ssh-keys = "TRUE"
     gvisor-rbe-pool        = "gvisor-${each.key}"
