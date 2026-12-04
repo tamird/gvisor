@@ -12,6 +12,8 @@ import re
 import stat
 import subprocess
 from tempfile import TemporaryDirectory
+import time
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 METADATA = "http://metadata.google.internal/computeMetadata/v1"
@@ -74,13 +76,14 @@ if pool == "gvisor-kvm":
     }
 elif pool == "gvisor-gpu":
     subprocess.run(["nvidia-smi", "-L"], check=True, timeout=30)
-    Path("/var/run/cdi").mkdir(parents=True, exist_ok=True)
+    cdi = Path("/run/gvisor-rbe-cdi")
+    cdi.mkdir(mode=0o700, exist_ok=True)
     subprocess.run(
-        ["nvidia-ctk", "cdi", "generate", "--output=/var/run/cdi/gvisor-nvidia.yaml"],
+        ["nvidia-ctk", "cdi", "generate", f"--output={cdi / 'nvidia.yaml'}"],
         check=True,
         timeout=30,
     )
-    oci = {"cdi_devices": ["nvidia.com/gpu=all"]}
+    oci = {"cdi_devices": ["nvidia.com/gpu=all"], "cdi_spec_dirs": [str(cdi)]}
 else:
     raise SystemExit(f"Unknown executor pool {pool!r}")
 
@@ -137,4 +140,15 @@ subprocess.run(
     check=True,
     timeout=30,
 )
+
+deadline = time.monotonic() + 180
+while time.monotonic() < deadline:
+    try:
+        with urlopen("http://127.0.0.1:8080/readyz", timeout=5):
+            print(f"{pool}: executor ready", flush=True)
+            break
+    except URLError:
+        time.sleep(3)
+else:
+    raise SystemExit(f"{pool}: executor readiness timed out")
 PY
