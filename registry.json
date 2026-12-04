@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+    "updatedAt": "2026-12-04T23:34:17.979529+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12765,19 +12765,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+      "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "title": "Check all source license headers with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+      "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
-      "status": "Source and one-PR publication approved; exact push execution blocked",
-      "updatedAt": "2026-12-04T23:11:50.486629+00:00",
-      "summary": "License 2c9daf94e source and opening one six-commit PR are approved by explicit LGTM. Six signed DCO commits through e19f1e46df preserve every tree. Automatic review blocked the exact origin push, claiming publication was not approved; branch remains absent, no retry. Only that exact execution override is pending, not source or opening approval.",
+      "status": "Approved signed branch pushed; exact upstream PR creation execution blocked",
+      "updatedAt": "2026-12-04T23:34:17.979529+00:00",
+      "summary": "The approved six-commit license series is pushed at exact e19f1e46df; every tree matches its approved source and all commits are signed off. The push override is settled. Automatic review separately rejected upstream PR creation with the supplied title/body; branch verified and no PR found. Only that exact execution override remains, with no new source/DCO/opening-approval question.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir resolves the exact rejected branch-push execution override. Root retains approved source/DCO/one-PR delivery ownership; no new source approval, retry, alternate push or duplicate qualification.",
-        "recheckCondition": "Exact rejected-operation override or substantive source steering.",
+        "nextAction": "Tamir resolves only the rejected gh pr create operation with its exact supplied title/body. Root owns approved publication; no retry, alternate creation route, new source/DCO approval or duplicate qualification.",
+        "recheckCondition": "Exact creation-execution override or actual published PR receipt.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+        "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -13373,6 +13373,47 @@
               ]
             },
             "reason": "Plain notice constants and useful per-file mismatch diffs requested"
+          },
+          {
+            "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+            "commitSeries": {
+              "base": "6d172662110f89073a3d8c21308e85c537183896",
+              "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+              "count": 6,
+              "commits": [
+                {
+                  "head": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+                  "title": "Use HTTPS in Apache license headers",
+                  "url": "https://github.com/tamird/gvisor/commit/16839a837b9a8691b58cb3ab92b9141b4555e66b"
+                },
+                {
+                  "head": "b45ff1113a93978977086e4604114385e0b477bf",
+                  "title": "Fix malformed Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/b45ff1113a93978977086e4604114385e0b477bf"
+                },
+                {
+                  "head": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+                  "title": "Add missing Apache license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/c0642d189e03c33f8cc017bbf98c257ecbbf8404"
+                },
+                {
+                  "head": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+                  "title": "Use consistent indentation in license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/5aaf91ef0924d45eed69e078c1bf1fafb23687fb"
+                },
+                {
+                  "head": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+                  "title": "Use comment separators in ABI license notices",
+                  "url": "https://github.com/tamird/gvisor/commit/68f76c03b16ac60579603f9efb9ef0d83022ee1d"
+                },
+                {
+                  "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+                  "title": "Check all source license headers with Bazel",
+                  "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
+                }
+              ]
+            },
+            "reason": "Approved source series preserved before signed DCO publication"
           }
         ],
         "historicalBranchRefObservations": [
@@ -13388,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T23:11:50.486629+00:00",
-        "disposition": "License 2c9daf94e source and opening one six-commit PR are approved by explicit LGTM. Six signed DCO commits through e19f1e46df preserve every tree. Automatic review blocked the exact origin push, claiming publication was not approved; branch remains absent, no retry. Only that exact execution override is pending, not source or opening approval.",
-        "stage": "Source and one-PR publication approved; exact push execution blocked",
+        "curatedAt": "2026-12-04T23:34:17.979529+00:00",
+        "disposition": "The approved six-commit license series is pushed at exact e19f1e46df; every tree matches its approved source and all commits are signed off. The push override is settled. Automatic review separately rejected upstream PR creation with the supplied title/body; branch verified and no PR found. Only that exact execution override remains, with no new source/DCO/opening-approval question.",
+        "stage": "Approved signed branch pushed; exact upstream PR creation execution blocked",
         "historicalDependencies": [
           {
             "edge": {
@@ -13478,7 +13519,7 @@
           "caching": "Let Bazel cache",
           "addedFileSemantics": false,
           "owner": "root",
-          "status": "All requested source revisions satisfied and approved; exact publication execution remains blocked",
+          "status": "Requested source changes and DCO complete; fork push executed; upstream PR creation execution-only blocker pending",
           "provenance": "Direct user instruction relayed by root; no new approval inferred."
         },
         "historicalRefinements": [
@@ -13493,38 +13534,50 @@
         ],
         "commitSeries": {
           "base": "6d172662110f89073a3d8c21308e85c537183896",
-          "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
           "count": 6,
           "commits": [
             {
-              "head": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+              "head": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "approvedSource": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
               "title": "Use HTTPS in Apache license headers",
-              "url": "https://github.com/tamird/gvisor/commit/16839a837b9a8691b58cb3ab92b9141b4555e66b"
+              "url": "https://github.com/tamird/gvisor/commit/c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "treeIdentical": true
             },
             {
-              "head": "b45ff1113a93978977086e4604114385e0b477bf",
+              "head": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "approvedSource": "b45ff1113a93978977086e4604114385e0b477bf",
               "title": "Fix malformed Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/b45ff1113a93978977086e4604114385e0b477bf"
+              "url": "https://github.com/tamird/gvisor/commit/025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "treeIdentical": true
             },
             {
-              "head": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+              "head": "f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "approvedSource": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
               "title": "Add missing Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/c0642d189e03c33f8cc017bbf98c257ecbbf8404"
+              "url": "https://github.com/tamird/gvisor/commit/f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "treeIdentical": true
             },
             {
-              "head": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+              "head": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "approvedSource": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
               "title": "Use consistent indentation in license notices",
-              "url": "https://github.com/tamird/gvisor/commit/5aaf91ef0924d45eed69e078c1bf1fafb23687fb"
+              "url": "https://github.com/tamird/gvisor/commit/ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "treeIdentical": true
             },
             {
-              "head": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+              "head": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+              "approvedSource": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
               "title": "Use comment separators in ABI license notices",
-              "url": "https://github.com/tamird/gvisor/commit/68f76c03b16ac60579603f9efb9ef0d83022ee1d"
+              "url": "https://github.com/tamird/gvisor/commit/66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+              "treeIdentical": true
             },
             {
-              "head": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+              "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+              "approvedSource": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
               "title": "Check all source license headers with Bazel",
-              "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e"
+              "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+              "treeIdentical": true
             }
           ]
         },
@@ -13617,11 +13670,29 @@
           ],
           "sourceAndPublicationApproved": true,
           "branch": "proposal/bazel-license-headers",
-          "branchPresent": false,
-          "pushExecuted": false,
-          "rejection": "Automatic reviewer interpreted recorded approval as source only, without publication authority (root-reported reason)",
+          "branchPresent": true,
+          "pushExecuted": true,
           "exactRejectedOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
-          "retry": "STOPPED, no reroute"
+          "retry": "No push retry needed",
+          "pushOverride": "Manually approved and executed; exact remote head verified"
+        },
+        "resolvedPushExecutionBlocker": {
+          "operation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
+          "reason": "Automatic reviewer interpreted recorded approval as source only, without publication authority (root-reported reason)",
+          "resolution": "Manually approved and pushed, verified remote exact e19",
+          "resolvedAt": "2026-12-04T23:34:17.979529+00:00"
+        },
+        "prCreationExecutionBlocker": {
+          "operation": "gh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers",
+          "title": "Check all source license headers with Bazel",
+          "body": "Run the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038",
+          "reason": "Opening the upstream PR is a separate public publication from the explicitly approved branch push, and the transcript does not contain clear user approval for creating this PR or its title/body.",
+          "executed": false,
+          "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "branchVerified": true,
+          "matchingPRs": [],
+          "sourceDCOAndOpeningAlreadyApproved": true,
+          "retry": "STOPPED; no alternate route or repeated creation attempt"
         }
       },
       "evidence": [
@@ -13872,19 +13943,38 @@
           "approvalOutcome": "approved",
           "at": "2026-12-04T23:11:50.486629+00:00",
           "note": "Tamir LGTM answered the exact open-one-PR question; source and publication approved. Only automatic execution review blocked the subsequent branch push."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "requestedAt": "2026-12-04T23:11:50.486629+00:00",
+          "title": "Allow the rejected license branch push",
+          "summary": "Execution-only override for the exact branch push; source, DCO and opening one PR already approved by explicit LGTM.",
+          "body": "Allow only the rejected operation below? Tamir LGTM answered the exact open-one-PR card for 2c9daf94e, including DCO. All six signed commits preserve every approved tree; final signed head is e19f1e46df4ffa2600e9c9ad6aef3816c40db013.\n\ngit push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers\n\nAutomatic review nevertheless treated the recorded approval as source-only and rejected publication. The destination branch is absent and no push ran. This is an execution override, not another source or PR-opening approval. No retry or alternate route has been attempted.",
+          "executionOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
+          "approvedSource": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
+          "signedHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "outcome": "executed",
+          "approvalOutcome": "approved-execution",
+          "at": "2026-12-04T23:34:17.979529+00:00",
+          "postedURL": "https://github.com/tamird/gvisor/tree/proposal/bazel-license-headers",
+          "note": "Exact branch push manually approved and executed; remote branch verified at e19f1e46df. This push execution decision is complete; upstream PR creation was separately rejected."
         }
       ],
       "contributorReview": {
         "kind": "information",
         "status": "pending",
-        "url": "https://github.com/tamird/gvisor/commit/2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
-        "requestedAt": "2026-12-04T23:11:50.486629+00:00",
-        "title": "Allow the rejected license branch push",
-        "summary": "Execution-only override for the exact branch push; source, DCO and opening one PR already approved by explicit LGTM.",
-        "body": "Allow only the rejected operation below? Tamir LGTM answered the exact open-one-PR card for 2c9daf94e, including DCO. All six signed commits preserve every approved tree; final signed head is e19f1e46df4ffa2600e9c9ad6aef3816c40db013.\n\ngit push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers\n\nAutomatic review nevertheless treated the recorded approval as source-only and rejected publication. The destination branch is absent and no push ran. This is an execution override, not another source or PR-opening approval. No retry or alternate route has been attempted.",
-        "executionOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
-        "approvedSource": "2c9daf94e3ab2c1ee66d7af079969321e0b06d4e",
-        "signedHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013"
+        "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+        "requestedAt": "2026-12-04T23:34:17.979529+00:00",
+        "title": "Allow the rejected license PR creation",
+        "summary": "Exact execution override for gh pr create and the supplied title/body; source, DCO and opening one PR were already approved.",
+        "body": "Allow only the rejected upstream PR-creation operation below? The approved six-commit signed branch is verified at e19f1e46df and no matching PR exists.\n\ngh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers\n\nTitle: Check all source license headers with Bazel\n\nExact PR body:\n\nRun the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038\n\nAutomatic review rejected creation separately from the approved push, claiming no clear approval for PR creation or its title/body. This is execution-only; code, DCO and opening one PR are already approved. No retry or workaround has been attempted.",
+        "executionOperation": "gh pr create -R gvisor/gvisor --base master --head tamird:proposal/bazel-license-headers",
+        "proposedTitle": "Check all source license headers with Bazel",
+        "proposedBody": "Run the license-header and governance checks together through Bazel. The header test checks every tracked source file so Bazel can reuse a passing result when the inputs are unchanged. Each file has its own subtest, and failures show a diff against the expected notice.\n\nThe first five commits normalize the existing headers by category so the checker can match exact notices. The final commit replaces the shell checker and its separate workflow. The test read 32.5 MiB across 3,388 files in 0.2 seconds in the qualification run [1].\n\n[1]: https://github.com/tamird/gvisor/actions/runs/47429186038",
+        "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+        "executionRejection": "Opening the upstream PR is a separate public publication from the explicitly approved branch push, and the transcript does not contain clear user approval for creating this PR or its title/body."
       }
     },
     {
@@ -60293,8 +60383,8 @@
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/1801418f9",
       "status": "Original source approved; prerequisites landed; current-base owner active",
-      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
-      "summary": "Original 1801418f9 approval/ref retained. Current ff1cc251c AMD64 and ARM64 gates passed owning VFIO unit/NoGo and C++ binary link scope. Native lint 47444858488 remains live under root’s sole watch. Hardware execution and final current approval/quality disposition are not claimed.",
+      "updatedAt": "2026-12-04T23:34:17.979529+00:00",
+      "summary": "Original 1801418f9 approval/ref retained. Current ff1cc251c passed scoped AMD64/ARM64 owning VFIO unit/NoGo and C++ binary linkage, plus native lint 47444858488. No new hardware execution, production rollout or final source/publication decision is claimed; root owns readiness and approval-scope disposition.",
       "evidence": [
         {
           "label": "Exact source: shared Readiness on Linux and both gVisor modes",
@@ -60369,8 +60459,8 @@
         "owner": "root",
         "sourceHead": "1801418f9a170d7fe78c5b92141f8e8c9e166d4a",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
-        "disposition": "Original 1801418f9 approval/ref retained. Current ff1cc251c AMD64 and ARM64 gates passed owning VFIO unit/NoGo and C++ binary link scope. Native lint 47444858488 remains live under root’s sole watch. Hardware execution and final current approval/quality disposition are not claimed.",
-        "nextAction": "Root consumes the existing native lint gate, integrates scoped dual-ISA results and verifies current source/review against original approval. No duplicate watcher, new decision or source publication.",
+        "disposition": "Original 1801418f9 approval/ref retained. Current ff1cc251c passed scoped AMD64/ARM64 owning VFIO unit/NoGo and C++ binary linkage, plus native lint 47444858488. No new hardware execution, production rollout or final source/publication decision is claimed; root owns readiness and approval-scope disposition.",
+        "nextAction": "Root integrates completed dual-ISA/scoped native lint results and current review against the retained original approval before delivery disposition. Preserve hardware/evidence limits; no duplicate CI or new contributor ask.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -60416,7 +60506,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "curatedAt": "2026-12-04T23:34:17.979529+00:00",
         "currentBasePreparation": {
           "candidate": "ff1cc251cdf4cb337906ffb485f0e50d54eede43",
           "supportChildPrefix": "24833ff6a",
@@ -60440,7 +60530,7 @@
           "sourceDecision": "No new quality/source approval decision",
           "nativeLint": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47444858488",
-            "state": "Live; root sole watcher"
+            "state": "SUCCESS"
           }
         }
       }
@@ -61783,8 +61873,8 @@
       "title": "Check the full eventfd counter when VFIO configures an interrupt",
       "url": "https://github.com/tamird/gvisor/commit/41d324e51",
       "status": "Original source approved; prerequisites landed; current-base owner active",
-      "summary": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
-      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "summary": "Original 41d approval/ref and landed prerequisites retained. Current test-only 5228556d corrects the C++17 raw-storage lifetime issue; exact revised-source validation is pending, so no user ask or publication. Earlier b6 route qualification and historical 41d hardware evidence retain their source/architecture bounds.",
+      "updatedAt": "2026-12-04T23:34:17.979529+00:00",
       "evidence": [
         {
           "label": "Pure test change against its integrated parent",
@@ -61821,8 +61911,8 @@
         "owner": "approved_delivery_batch",
         "sourceHead": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
         "observedAt": "2026-11-05T02:52:45.192796+00:00",
-        "disposition": "Original exact 41d324e51 approval and fork ref are retained. Device-gofer #16743 and eventfd implementation #16627 are merged; the test-only change applies cleanly onto 8187341 with only one baseline C++ include drift. approved_delivery_batch owns current-base preparation/qualification. Historical real-device/control evidence keeps its original scope; no new decision, rollout or hardware claim.",
-        "nextAction": "approved_delivery_batch consumes its existing LLVM action preflight 47445040257 for the demonstrated compiler-database compatibility blocker, then reports scoped eventfd qualification. No duplicate build, retry, source publication or new contributor decision.",
+        "disposition": "Original 41d approval/ref and landed prerequisites retained. Current test-only 5228556d corrects the C++17 raw-storage lifetime issue; exact revised-source validation is pending, so no user ask or publication. Earlier b6 route qualification and historical 41d hardware evidence retain their source/architecture bounds.",
+        "nextAction": "approved_delivery_batch completes exact 5228556d source validation and reports to root. Retain shared compiler-database context and historical hardware bounds; no duplicate observer, source push or contributor decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/google/gvisor/pull/16627",
@@ -61842,7 +61932,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_delivery_batch",
-        "recheckCondition": "Assigned owner reports fresh-base preparation/qualification or current approval-scope disposition; no duplicate work or user question.",
+        "recheckCondition": "Owning revised-source validation and review terminal.",
         "originalApprovalReceipt": {
           "head": "41d324e51e290a3b7a52bcdb6b0685147f74d2a9",
           "approvedAt": "2026-10-30T15:57:13.800523+00:00",
@@ -61869,7 +61959,7 @@
           "owner": "approved_delivery_batch",
           "recordedAt": "2026-12-04T22:58:44.438752+00:00"
         },
-        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "curatedAt": "2026-12-04T23:34:17.979529+00:00",
         "sharedCompilerDatabaseBlocker": {
           "diagnostic": "GCC-only -fno-canonical-system-headers rejected by strict clang-tidy path",
           "relatedPR": 17963,
@@ -61878,7 +61968,17 @@
           "owner": "approved_delivery_batch",
           "state": "Existing LLVM action preflight active",
           "sourcePolicy": "No speculative source change or automatic retry"
-        }
+        },
+        "currentCxx17Revision": {
+          "head": "5228556d613d6a5ec3160558ffe81ab3b43d5e18",
+          "change": "Construct real vfio_irq_set header and copy it into aligned bytes, avoiding cast-based C++17 object lifetime issue",
+          "validation": "Pending exact revised-source validation",
+          "earlierRouteSource": "b6d3fb2d250c628a13586f79ed231944204af1c8",
+          "qualificationBoundary": "Earlier route qualification is not revised-source validation. Historical hardware evidence remains exact 41d x86-64/provisioned-device scope, not current or ARM hardware.",
+          "owner": "approved_delivery_batch",
+          "sourcePublication": "Held, no contributor decision"
+        },
+        "stage": "C++17 source correction; exact validation pending"
       }
     },
     {
@@ -179154,5 +179254,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:20:05.410521+00:00"
+  "updatedAt": "2026-12-04T23:34:17.979529+00:00"
 }
