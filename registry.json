@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T15:13:35.033956+00:00",
+    "updatedAt": "2026-12-04T15:16:16.025935+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1434,14 +1434,14 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-04T15:03:02.817502+00:00",
-      "summary": "Equivalent required-workflow rebase delivered as d0b6895de5. Native MERGEABLE/APPROVED and DCO SUCCESS; required do-tests and fresh native CI started. Factual rebase notice was rejected before execution; existing import/image/V8 and independent qualification limits remain.",
+      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
+      "summary": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
       "followup": {
         "owner": "analysis_pass_inventory",
         "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
         "observedAt": "2026-11-23T23:03:59.853434+00:00",
-        "disposition": "Equivalent required-workflow rebase delivered as d0b6895de5. Native MERGEABLE/APPROVED and DCO SUCCESS; required do-tests and fresh native CI started. Factual rebase notice was rejected before execution; existing import/image/V8 and independent qualification limits remain.",
-        "nextAction": "Follow exact-head CI and existing reviewers; Tamir can authorize only the blocked factual notice. No source/DCO question, duplicate source update, notice reroute or unchanged retry.",
+        "disposition": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
+        "nextAction": "Follow native CI and existing reviewers/independent blockers; no duplicate notice or source update.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42849078055/artifacts/13780790760",
           "https://github.com/tamird/gvisor/compare/4ecb0b121...45137f922",
@@ -1479,7 +1479,7 @@
           "https://github.com/cncf/dco2/blob/2b9ce5f/src/dco/event/mod.rs"
         ],
         "recheckCondition": "A genuine new source-head event or actually updated source-bound DCO/check/import result.",
-        "curatedAt": "2026-12-04T15:03:02.817502+00:00",
+        "curatedAt": "2026-12-04T15:16:16.025935+00:00",
         "priorImportNextAction": "Follow the importing maintainer correction of #17664 assemble_test. Verify the corrected export head no longer embeds a go_binary, then inspect its owning analysis/tests and current required CI. Preserve the already-valid source and do not push the Copybara branch.",
         "closedExportReconciliation": {
           "export": 17664,
@@ -1770,7 +1770,9 @@
               }
             ],
             "isError": true
-          }
+          },
+          "historical": true,
+          "supersededBy": "Exact user override and root successful notice publication."
         },
         "historicalAttentionDispositions": [
           {
@@ -2075,7 +2077,19 @@
               "sourceHead": "c83396e33ae1b1b77b0d6f7d0bc88062926d3c2e"
             }
           }
-        ]
+        ],
+        "executionOverrideOutcome": {
+          "userApproved": true,
+          "executor": "root",
+          "executed": true,
+          "notice": "https://github.com/gvisor/gvisor/pull/15106#issuecomment-7415571739",
+          "readbackProvenance": "Root exact execution/native readback handoff; no duplicate operation."
+        },
+        "notice": {
+          "url": "https://github.com/gvisor/gvisor/pull/15106#issuecomment-7415571739",
+          "delivered": true,
+          "executor": "root"
+        }
       },
       "head": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
       "evidence": [
@@ -2158,6 +2172,10 @@
         {
           "label": "Published amendment and reply to Zachary",
           "url": "https://github.com/google/gvisor/pull/15106#issuecomment-6805836974"
+        },
+        {
+          "label": "Authorized rebase notice, delivered after exact override",
+          "url": "https://github.com/gvisor/gvisor/pull/15106#issuecomment-7415571739"
         }
       ],
       "ciRecovery": {
@@ -2261,6 +2279,25 @@
           "summary": "Superseded after upstream fix127 merged; the acknowledgment-only reply no longer reflects current facts. No new reply question or agent post.",
           "body": "The PR’s single commit has a valid sign-off. The DCO check is including upstream commits outside the PR; the app maintainer has acknowledged the bug in cncf/dco2#126.\n\nPosted by Codex on behalf of @tamird.",
           "outcome": "superseded"
+        },
+        {
+          "kind": "exception",
+          "status": "settled",
+          "head": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "url": "https://github.com/tamird/gvisor/commit/d0b6895de5289bb3c87ede8d0463896e297c3efe",
+          "title": "Allow the factual #15106 rebase notice",
+          "summary": "Execution override for an already-authorized factual notice only. Source and DCO are delivered.",
+          "body": "Allow posting this exact rebase notice on #15106? Automatic review rejected the public comment because it did not accept the available notice authorization. The equivalent source update is already delivered; this asks for no source or DCO decision.\n\nRebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. This also includes the fork-branch CI hook fix.\n\nPosted by Codex on behalf of @tamird.\n",
+          "requestedAt": "2026-12-04T15:03:02.817502+00:00",
+          "executionOverride": true,
+          "nativeAction": {
+            "method": "POST",
+            "endpoint": "repos/gvisor/gvisor/issues/15106/comments",
+            "body": "Rebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. This also includes the fork-branch CI hook fix.\n\nPosted by Codex on behalf of @tamird.\n"
+          },
+          "outcome": "approved",
+          "settledAt": "2026-12-04T15:16:16.025935+00:00",
+          "disposition": "Tamir explicitly approved all three exact execution overrides; root executed this operation and supplied native readback. This settles execution only, preserving source qualification and other independent limits."
         }
       ],
       "dcoCoordination": {
@@ -2280,22 +2317,6 @@
         "nextAction": "Footer-only DCO metadata delivery is complete. Follow remaining current-head CI and the existing technical importing-maintainer disposition; do not request permission for the completed metadata operation.",
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
-      },
-      "contributorReview": {
-        "kind": "exception",
-        "status": "pending",
-        "head": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
-        "url": "https://github.com/tamird/gvisor/commit/d0b6895de5289bb3c87ede8d0463896e297c3efe",
-        "title": "Allow the factual #15106 rebase notice",
-        "summary": "Execution override for an already-authorized factual notice only. Source and DCO are delivered.",
-        "body": "Allow posting this exact rebase notice on #15106? Automatic review rejected the public comment because it did not accept the available notice authorization. The equivalent source update is already delivered; this asks for no source or DCO decision.\n\nRebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. This also includes the fork-branch CI hook fix.\n\nPosted by Codex on behalf of @tamird.\n",
-        "requestedAt": "2026-12-04T15:03:02.817502+00:00",
-        "executionOverride": true,
-        "nativeAction": {
-          "method": "POST",
-          "endpoint": "repos/gvisor/gvisor/issues/15106/comments",
-          "body": "Rebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. This also includes the fork-branch CI hook fix.\n\nPosted by Codex on behalf of @tamird.\n"
-        }
       }
     },
     {
@@ -113941,13 +113962,13 @@
       "repo": "google/gvisor",
       "number": 17470,
       "ref": "proposal/php-runtime-failure-diffs",
-      "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+      "head": "9a23311bb1ec7a2662256dc43a8bdca92467a146",
       "title": "Show output differences for failing PHP runtime tests",
       "url": "https://github.com/google/gvisor/pull/17470",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-04T14:58:02.505919+00:00",
-      "summary": "Equivalent signed rebase prepared; remote publication was rejected twice by automatic review. Exact source and DCO remain reviewed; only execution is blocked. No retry or transport reroute.",
+      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
+      "summary": "Explicitly authorized equivalent rebase delivered as9a23311bb1. The exact push restriction is settled; fresh exact-head CI remains separate from old green main. No source or DCO question remains.",
       "evidence": [
         {
           "label": "Published diagnostic change",
@@ -113971,9 +113992,9 @@
         }
       ],
       "followup": {
-        "sourceHead": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+        "sourceHead": "9a23311bb1ec7a2662256dc43a8bdca92467a146",
         "owner": "analysis_pass_inventory",
-        "nextAction": "Tamir authorizes the exact rejected lease-protected push if desired; no additional source or DCO review is requested.",
+        "nextAction": "Follow newly launched required do-tests/native CI and existing reviewer state; no duplicate push, merge or auto-merge action.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-23T23:03:59.853434+00:00",
         "recheckCondition": "A genuine new source-head event or actually updated source-bound DCO/check/import result.",
@@ -114021,8 +114042,8 @@
             }
           ]
         },
-        "curatedAt": "2026-12-04T14:58:02.505919+00:00",
-        "disposition": "Equivalent signed rebase prepared; remote publication was rejected twice by automatic review. Exact source and DCO remain reviewed; only execution is blocked. No retry or transport reroute.",
+        "curatedAt": "2026-12-04T15:16:16.025935+00:00",
+        "disposition": "Explicitly authorized equivalent rebase delivered as9a23311bb1. The exact push restriction is settled; fresh exact-head CI remains separate from old green main. No source or DCO question remains.",
         "currentDCOAudit": {
           "number": 17470,
           "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
@@ -114060,8 +114081,17 @@
               "reason": "This is a lease-protected force-push to the remote #17470 branch, a meaningful external mutation; the claimed new user authorization is only relayed in untrusted/omitted assistant context and is not present as trusted user evidence, so it cannot authorize this exact push.",
               "basis": "Root communicated new direct user AGENTS standing patch-equivalent-rebase authorization; tool review could not see it as trusted user evidence in this child."
             }
-          ]
-        }
+          ],
+          "supersededBy": "Explicit user override and root successful exact-lease publication."
+        },
+        "executionOverrideOutcome": {
+          "userApproved": true,
+          "executor": "root",
+          "executed": true,
+          "notice": null,
+          "readbackProvenance": "Root exact execution/native readback handoff; no duplicate operation."
+        },
+        "providerHead": "9a23311bb1ec7a2662256dc43a8bdca92467a146"
       },
       "dcoAmendment": {
         "oldHead": "60ec8592c1c5fcec63846664b77a1bec5018b97c",
@@ -114097,19 +114127,22 @@
           "body": "On https://github.com/gvisor/gvisor/pull/17470, check 136732232020 for bc55ab6327453ed38e289b2b1b1f7197b38087e8 lists 55 commits and 27 sign-off failures. It accepts that commit’s sign-off. GitHub’s current PR range contains only that commit. The standard re-request returned HTTP 404.\n\nThe inspected event handler uses the webhook’s base/head and ignores re-request events: https://github.com/cncf/dco2/blob/cd8272fff227aab9eeb5ffac398f1abd88508d73/dco2/src/dco/event/mod.rs . The deployed revision and original webhook base are unknown.\n\nCould the app operator recompute the check from the current PR range and investigate the range-refresh and re-request handling?\n\nPosted by Codex on behalf of @tamird.",
           "outcome": "SUPERSEDED",
           "postedURL": "https://github.com/cncf/dco2/issues/126"
+        },
+        {
+          "kind": "exception",
+          "status": "settled",
+          "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+          "url": "https://github.com/tamird/gvisor/commit/bc55ab6327453ed38e289b2b1b1f7197b38087e8",
+          "title": "Allow the exact #17470 equivalent-rebase push",
+          "summary": "Execution override only; patch-equivalent source and DCO are already reviewed.",
+          "body": "Allow this exact lease-protected push for #17470? It restores the missing required do-tests checks with a patch-equivalent rebase. No source or DCO decision is being requested.\n\ngit push --force-with-lease=refs/heads/proposal/php-runtime-failure-diffs:bc55ab6327453ed38e289b2b1b1f7197b38087e8 origin 9a23311bb1ec7a2662256dc43a8bdca92467a146:refs/heads/proposal/php-runtime-failure-diffs\n\nAutomatic approval review rejected the operation again because it did not accept the relayed fresh standing user authorization as trusted evidence. No retry or alternate transport was used.",
+          "requestedAt": "2026-12-04T14:58:02.505919+00:00",
+          "executionOverride": true,
+          "outcome": "approved",
+          "settledAt": "2026-12-04T15:16:16.025935+00:00",
+          "disposition": "Tamir explicitly approved all three exact execution overrides; root executed this operation and supplied native readback. This settles execution only, preserving source qualification and other independent limits."
         }
-      ],
-      "contributorReview": {
-        "kind": "exception",
-        "status": "pending",
-        "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
-        "url": "https://github.com/tamird/gvisor/commit/bc55ab6327453ed38e289b2b1b1f7197b38087e8",
-        "title": "Allow the exact #17470 equivalent-rebase push",
-        "summary": "Execution override only; patch-equivalent source and DCO are already reviewed.",
-        "body": "Allow this exact lease-protected push for #17470? It restores the missing required do-tests checks with a patch-equivalent rebase. No source or DCO decision is being requested.\n\ngit push --force-with-lease=refs/heads/proposal/php-runtime-failure-diffs:bc55ab6327453ed38e289b2b1b1f7197b38087e8 origin 9a23311bb1ec7a2662256dc43a8bdca92467a146:refs/heads/proposal/php-runtime-failure-diffs\n\nAutomatic approval review rejected the operation again because it did not accept the relayed fresh standing user authorization as trusted evidence. No retry or alternate transport was used.",
-        "requestedAt": "2026-12-04T14:58:02.505919+00:00",
-        "executionOverride": true
-      }
+      ]
     },
     {
       "id": "pr:17471",
@@ -124363,15 +124396,15 @@
       "url": "https://github.com/google/gvisor/pull/17885",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T15:03:02.817502+00:00",
-      "summary": "Equivalent required-workflow rebase delivered as be1c0a4b02. Native MERGEABLE/APPROVED and DCO SUCCESS; required do-tests and fresh native CI started. Factual rebase notice was rejected before execution; existing import/image/V8 and independent qualification limits remain.",
+      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
+      "summary": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
       "followup": {
         "owner": "analysis_pass_inventory",
         "sourceHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
         "providerHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
         "observedAt": "2026-11-24T06:20:46.557823+00:00",
-        "disposition": "Equivalent required-workflow rebase delivered as be1c0a4b02. Native MERGEABLE/APPROVED and DCO SUCCESS; required do-tests and fresh native CI started. Factual rebase notice was rejected before execution; existing import/image/V8 and independent qualification limits remain.",
-        "nextAction": "Follow exact-head CI and existing reviewers; Tamir can authorize only the blocked factual notice. No source/DCO question, duplicate source update, notice reroute or unchanged retry.",
+        "disposition": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
+        "nextAction": "Follow native CI and existing reviewers/independent blockers; no duplicate notice or source update.",
         "recheckCondition": "An existing authorized fork pipeline/build handle, a qualified same-build artifact handoff, or a source-bound published patched image. First Pass success alone is not main-build artifact proof.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17885",
@@ -124384,7 +124417,7 @@
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a215b7-64b2-429c-9851-b459d26fe16d",
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a214b6-9c62-4297-8edd-1426545fee1a"
         ],
-        "curatedAt": "2026-12-04T15:03:02.817502+00:00",
+        "curatedAt": "2026-12-04T15:16:16.025935+00:00",
         "mainTerminal": {
           "build": 55964,
           "state": "FAILURE",
@@ -124633,7 +124666,21 @@
               }
             ],
             "isError": true
-          }
+          },
+          "historical": true,
+          "supersededBy": "Exact user override and root successful notice publication."
+        },
+        "executionOverrideOutcome": {
+          "userApproved": true,
+          "executor": "root",
+          "executed": true,
+          "notice": "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7415573270",
+          "readbackProvenance": "Root exact execution/native readback handoff; no duplicate operation."
+        },
+        "notice": {
+          "url": "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7415573270",
+          "delivered": true,
+          "executor": "root"
         }
       },
       "recheckCondition": "An existing authorized fork pipeline/build handle, a qualified same-build artifact handoff, or a source-bound published patched image. First Pass success alone is not main-build artifact proof.",
@@ -124645,24 +124692,33 @@
         {
           "label": "Sibling local build then cached test result",
           "url": "https://buildkite.com/gvisor/pipeline/builds/55964#01a214b6-9c62-4297-8edd-1426545fee1a"
+        },
+        {
+          "label": "Authorized rebase notice, delivered after exact override",
+          "url": "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7415573270"
         }
       ],
-      "contributorReview": {
-        "kind": "exception",
-        "status": "pending",
-        "head": "be1c0a4b02854152b37c11254161764f0bf963b9",
-        "url": "https://github.com/tamird/gvisor/commit/be1c0a4b02854152b37c11254161764f0bf963b9",
-        "title": "Allow the factual #17885 rebase notice",
-        "summary": "Execution override for an already-authorized factual notice only. Source and DCO are delivered.",
-        "body": "Allow posting this exact rebase notice on #17885? Automatic review rejected the public comment because it did not accept the available notice authorization. The equivalent source update is already delivered; this asks for no source or DCO decision.\n\nRebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. The earlier V8 image-build failure remains separate from this test-only backport.\n\nPosted by Codex on behalf of @tamird.\n",
-        "requestedAt": "2026-12-04T15:03:02.817502+00:00",
-        "executionOverride": true,
-        "nativeAction": {
-          "method": "POST",
-          "endpoint": "repos/gvisor/gvisor/issues/17885/comments",
-          "body": "Rebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. The earlier V8 image-build failure remains separate from this test-only backport.\n\nPosted by Codex on behalf of @tamird.\n"
+      "settledReviews": [
+        {
+          "kind": "exception",
+          "status": "settled",
+          "head": "be1c0a4b02854152b37c11254161764f0bf963b9",
+          "url": "https://github.com/tamird/gvisor/commit/be1c0a4b02854152b37c11254161764f0bf963b9",
+          "title": "Allow the factual #17885 rebase notice",
+          "summary": "Execution override for an already-authorized factual notice only. Source and DCO are delivered.",
+          "body": "Allow posting this exact rebase notice on #17885? Automatic review rejected the public comment because it did not accept the available notice authorization. The equivalent source update is already delivered; this asks for no source or DCO decision.\n\nRebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. The earlier V8 image-build failure remains separate from this test-only backport.\n\nPosted by Codex on behalf of @tamird.\n",
+          "requestedAt": "2026-12-04T15:03:02.817502+00:00",
+          "executionOverride": true,
+          "nativeAction": {
+            "method": "POST",
+            "endpoint": "repos/gvisor/gvisor/issues/17885/comments",
+            "body": "Rebased the patch unchanged onto the newer upstream base so both required `runsc do` checks can run. The earlier V8 image-build failure remains separate from this test-only backport.\n\nPosted by Codex on behalf of @tamird.\n"
+          },
+          "outcome": "approved",
+          "settledAt": "2026-12-04T15:16:16.025935+00:00",
+          "disposition": "Tamir explicitly approved all three exact execution overrides; root executed this operation and supplied native readback. This settles execution only, preserving source qualification and other independent limits."
         }
-      }
+      ]
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14275",
@@ -129818,8 +129874,8 @@
       "status": "Awaiting contributor review",
       "url": "https://github.com/tamird/gvisor/commit/e12a8ad23367abc7225e956f95485b10a77a6777",
       "title": "Exercise each generated state map type once",
-      "summary": "Simplified revision e12a8ad233 leaves original allMapPrimitives untouched and keeps the first exemplar of each type in fixture-list order. All 812 map types remain; 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. One-commit PR opening awaits Tamir.",
-      "updatedAt": "2026-12-04T15:13:35.033956+00:00",
+      "summary": "Tamir approved exact simplified e12a8ad233. AllMapPrimitives is unchanged; all 812 map types remain and 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. Root owns PR opening, not yet claimed delivered.",
+      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
       "evidence": [
         {
           "label": "Fixture inventory, full state suite and NoGo",
@@ -129833,10 +129889,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e12a8ad23367abc7225e956f95485b10a77a6777",
-        "curatedAt": "2026-12-04T15:13:35.033956+00:00",
-        "disposition": "Simplified revision e12a8ad233 leaves original allMapPrimitives untouched and keeps the first exemplar of each type in fixture-list order. All 812 map types remain; 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. One-commit PR opening awaits Tamir.",
-        "nextAction": "Tamir reviews exact e12a8ad233 and decides whether to open one upstream PR. No upstream publication before that decision.",
-        "recheckCondition": "Tamir answers the exact revised opening request or new source evidence requires revision.",
+        "curatedAt": "2026-12-04T15:16:16.025935+00:00",
+        "disposition": "Tamir approved exact simplified e12a8ad233. AllMapPrimitives is unchanged; all 812 map types remain and 2,912 duplicate subtests are removed. All 8,662 state cases, inventory parity and NoGo passed; independent review clear. Root owns PR opening, not yet claimed delivered.",
+        "nextAction": "Root completes the approved DCO/publication and verifies exact upstream PR/head before recording delivery. No pending source question or duplicate opening.",
+        "recheckCondition": "Root supplies verified PR publication receipt or an actual execution blocker.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
           "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213",
@@ -129888,6 +129944,21 @@
           "outcome": "revision-requested",
           "settledAt": "2026-12-04T15:04:03.295311+00:00",
           "disposition": "Tamir requested restoring original allMapPrimitives and simplifying the set-based revision. Root owns the replacement;89f is not approved for publication."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "e12a8ad23367abc7225e956f95485b10a77a6777",
+          "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
+          "url": "https://github.com/tamird/gvisor/commit/e12a8ad23367abc7225e956f95485b10a77a6777",
+          "title": "Exercise each generated state map type once",
+          "summary": "Open a one-commit PR for the requested simpler revision?",
+          "body": "Open a one-commit PR for e12a8ad233? It leaves allMapPrimitives unchanged and deduplicates the combined fixture lists by type while preserving their order. All 812distinct map types remain, with 2,912 duplicate subtests removed. All 8,662 state cases, inventory parity and NoGo passed; independent review is clear.\n\ngit range-diff 89f55da1d8^! e12a8ad233^!",
+          "requestedAt": "2026-12-04T15:13:35.033956+00:00",
+          "reviewCommand": "git range-diff 89f55da1d8^! e12a8ad233^!",
+          "outcome": "approved",
+          "settledAt": "2026-12-04T15:16:16.025935+00:00",
+          "disposition": "Tamir explicitly approved exact e12a8ad source and one-commit PR opening; root owns delivery."
         }
       ],
       "recheckCondition": "Exact-source CI/review/landing event or the independently recorded blocker changes.",
@@ -129898,18 +129969,6 @@
         "after": {
           "head": "e12a8ad23367abc7225e956f95485b10a77a6777"
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "e12a8ad23367abc7225e956f95485b10a77a6777",
-        "baseHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
-        "url": "https://github.com/tamird/gvisor/commit/e12a8ad23367abc7225e956f95485b10a77a6777",
-        "title": "Exercise each generated state map type once",
-        "summary": "Open a one-commit PR for the requested simpler revision?",
-        "body": "Open a one-commit PR for e12a8ad233? It leaves allMapPrimitives unchanged and deduplicates the combined fixture lists by type while preserving their order. All 812distinct map types remain, with 2,912 duplicate subtests removed. All 8,662 state cases, inventory parity and NoGo passed; independent review is clear.\n\ngit range-diff 89f55da1d8^! e12a8ad233^!",
-        "requestedAt": "2026-12-04T15:13:35.033956+00:00",
-        "reviewCommand": "git range-diff 89f55da1d8^! e12a8ad233^!"
       }
     },
     {
@@ -173245,5 +173304,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T15:13:35.033956+00:00"
+  "updatedAt": "2026-12-04T15:16:16.025935+00:00"
 }
