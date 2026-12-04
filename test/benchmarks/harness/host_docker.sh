@@ -292,9 +292,9 @@ PYCONFIG
       sudo rm -f "$config" || ret=1
     fi
   fi
-  test "$(docker info --format '{{json .Runtimes}}')" = "$initial_runtimes" || ret=1
-  test "$(docker ps -aq)" = "$initial_containers" || ret=1
-  test "$(docker info --format '{{.ExperimentalBuild}}')" = "$initial_experimental" || ret=1
+  test "$(docker info --format '{{json .Runtimes}}')" = "$initial_runtimes" || { echo HOST_DOCKER_RESTORE_MISMATCH=runtimes >&2; ret=1; }
+  test "$(docker ps -aq)" = "$initial_containers" || { echo HOST_DOCKER_RESTORE_MISMATCH=containers >&2; ret=1; }
+  test "$(docker info --format '{{.ExperimentalBuild}}')" = "$initial_experimental" || { echo HOST_DOCKER_RESTORE_MISMATCH=experimental >&2; ret=1; }
   if $checkpoint_mode; then
     test "$(docker version --format '{{.Server.Version}}')" = "$initial_engine" || ret=1
     test "$(docker info --format '{{.DockerRootDir}}')" = "$docker_root" || ret=1
@@ -394,7 +394,9 @@ PY
   "$root/runsc" --version
   configured+=("$i")
   sudo "$root/runsc" install --experimental="$restart_experimental" \
-    --config_file="$owned_config" --runtime="${runtime_names[$i]}" -- --platform=systrap
+    --config_file="$owned_config" --runtime="${runtime_names[$i]}" -- \
+    --platform=systrap --strace --strace-syscalls=open,openat,stat,newfstatat,mount \
+    --debug-log="$TEST_UNDECLARED_OUTPUTS_DIR/fuse-strace.%COMMAND%.%TIMESTAMP%.txt"
 done
 if $checkpoint_mode; then
   engine=$(repository_file docker_27_5_1 dockerd)
