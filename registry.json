@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T08:57:19.616435+00:00",
+    "updatedAt": "2026-12-05T09:05:09.159846+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91707,8 +91707,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
-      "summary": "On cd5b2a5a2, all ten offline Buildkite agent controls passed for the two-command source coordinator. Installed Bazelisk, matching plain Bazel, Go alone, and a mismatched Bazel with Go each selected Bazel 9.3.1. The native license job selected it too. Each shut down its own server and preserved the caller’s files. A mismatched Bazel without Go stopped in setup. Four controlled exit pairs exercised the rendered mixed-test and ARM64-build commands. Each ran both commands, reported both exit codes and failed the job if either command failed. The release install hooks, Bazel profiles and ARM64 target manifest were preserved.\n\nThe source coordinator built all 3,246 ARM64 roots on efaf79761 across six configurations. No root was missing, failed, or unexpected. The four runsc and Sentry coverage executables and the metric archive’s object member were AArch64. BuildBuddy executed 321 actions remotely and served 48,239 remote cache hits. This was a build of default outputs and ran zero tests.\n\nTamir approved 4eb27c408, which runs the statefile permission tests as UID 65534. Its BUILD rule selects //test/rbe:source_presubmit, introduced by its parent d78fe07a0. The test change ships with that configuration.\n\nOne mixed Bazel invocation built the 2,887 top-level build-only labels in their selected configurations and all 728 test targets. It executed 374 uncached test shards on native AMD64 workers and 374 on native ARM64 workers. Of the 748 shards, 747 passed. The ARM64 runsc/cmd shard failed its five Sentry posture comparisons. The five corresponding gofer comparisons passed. All five Sentry diffs report a thread with a different Seccomp_filters count from the process. The gofer cases check its environment. A separate hosted ARM64 6.8 run observed an extra pidfd on the fourth default Sentry repeat. A retained-helper control reproduced that observation on stock. Waiting through the proc umounter’s Go handle fixed it, and all ten original comparisons passed on the uninstrumented corrected runtime. The Linux 5.10 per-thread reporting failure remains open. In a two-thread control, the ARM64 Linux 5.10.0 worker enforced the filter on both threads but increased the procfs count only on the thread that installed it. The AMD64 Linux 6.18.57 worker increased both counts. Linux fixed that reporting bug and backported the fix to 5.10.60. In isolated QEMU guests, the public 5.10.0 image and BuildBuddy #11090’s proposed 6.1.0 image both enforced the filter on both threads. Only the 6.1.0 image reported the increase on both threads.\n\nThe separate native ARM64 wildcard selects //runsc:runsc_race_coverage, //runsc/cmd/sentry:gvisor_sentry_race_coverage and //pkg/metric:metric_cc_proto. Across all 11 mixed cquery partitions, encompassing 16,709 distinct pkg/runsc rows, those three targets and their generated output paths appeared only in AMD64 configurations. Both inventories used the same source tree, 4305e961c. The mixed selection on 4305e961c omitted those ARM64 defaults. The local Go standard-library analyzer could not run with processwrapper-sandbox, so the comparison produced no new binaries. The separate native wildcard projection also omitted some selected rows.\n\nA targeted build on x86_64 produced the three ARM64 defaults for //pkg/metric:metric_cc_proto: the generated C++ source, header and libmetric_proto.a. The archive contained an AArch64 ELF object. A separate analysis of coordinator change efaf79761 selected all 3,246 original ARM64 root labels (2,882 build-only labels and 364 existing test labels), with zero missing or extra. It checked 321 roots outside pkg and runsc, including four aliases. Eight shell controls checked propagation of build and test failures. The 747 passing shards out of 748 belong to the earlier mixed test execution.\n\nThe frozen local qualifier (7b920f2cd) checks which labels belong to each of the six Bazel configuration groups across all 3,246 roots. It compares CPU, platform, mnemonic and tool-configuration flag, then inspects the metric archive and four runsc and Sentry ELF binaries. In the earlier mixed analysis and physical run, all 728 test labels kept their original group membership while every raw configuration checksum changed. The separate PacketImpact family analysis on 61a9e54af selected all 164 mixed tests. Dependency build failures prevented any of them from running. The pristine baseline was a separate qualification step.\n\nOnce the common RBE source presubmit runs the native AMD64 netfilter syscall test upstream, it can replace the “Nftables native syscall tests” Buildkite step and its nftables-syscall-runc-tests Make target. On fork 1b8d903a7, AMD64 Linux 6.18.57 matched all 267 named Buildkite results (262 passed, five skipped). ARM64 Linux 5.10.0 passed six and skipped 261. The test’s kernel-version guard accounted for all 256 additional skips. The separate “Nftables docker tests” step still uses the image.\n\nOn fork 1bda86e0c, the two ARM64 guest syscall suites expanded to the same 915 test labels as Buildkite #53930: 907 syscall and eight rtnetlink owners, comprising 257 ptrace and 658 systrap variants. Their shard counts yield 1,671 runs. The query found 87 ordinary performance variants and zero ARM64 companions for them. Buildkite also selected 2,837 build-only roots. This query measured test membership and attributes; whole-lane execution and build-only coverage remain open. Buildkite’s Make target supplied --cxxopt=-Werror, which the mixed profile at 1bda86e0c did not set.\n\nOf those 2,837 additional labels in the earlier configured-root census, 2,525 are generated test launchers and 312 are other build roots. Following the ARM/Linux srcs, data and deps from the 257 selected fixtures in the source reaches 305 of the 312. Five remaining binaries cover the other seven labels: memfd_test, sigaltstack_test and the three socket_bind_to_device test binaries, including their sigaltstack_check and socket_bind_to_device_util dependencies. Earlier builds linked all five ARM64 binaries and sigaltstack_check, then verified the same outputs by digest. The mixed selector at 1bda86e0c omitted those five build roots.\n\nFive owners on 1bda86e0c ran uncached on native ARM64 Ubuntu Firecracker workers. Ptrace uname and systrap uname with directfs each passed all four named cases, with zero skips. Three rtnetlink owners failed before their guest scripts started: systrap bridge, ptrace bridge and systrap setlink. All three logged a connection reset in containerManager.SetNetworkArgs during default-loopback setup, produced empty XML, and reached zero fixture assertions. On the original systrap bridge run, its filesystem gofer exited after the read-only bind remount of the root filesystem returned EBUSY. Runsc then reported the SetNetworkArgs reset. The log does not identify what kept the mount busy. The ptrace bridge and systrap setlink TestRunners used the same verified AArch64 runsc (SHA-256 552148f89…) and Sentry (132e77dfd…). The initial uname test binary was linked on an AMD64 distroless worker.\n\nAll five original TestRunners received 1,000 millicpu. The effective memory estimates were 300 MB for each uname owner and 220 MB for each rtnetlink owner. Repeating systrap setlink with its original timeout, Linux 5.10.0 and CPUs 0–3 raised the VM’s measured MemTotal from 186,960 KiB to 508,760 KiB with a 512 MB request. Both runs failed in SetNetworkArgs before the guest script started, and the VM’s oom_kill counter stayed at zero in both.\n\nUsing test scratch for overlay backing in 0a851bf99 let all three rtnetlink tests start on Ubuntu. Each guest then failed because ip was missing. With the same source and the existing pinned Istio networking image, both bridge variants each delivered two distinct TCP messages, and systrap setlink verified the MTU, rename, MAC address and three cleanup checks. Across the six uncached ARM64 Firecracker tests, / and /tmp had mount ID 25 and TEST_TMPDIR had mount ID 38. Both images used the same runsc and Sentry binaries, and each action received 1 CPU and 220 MB. The standalone gVisor proposal changes only the overlay backing path. The networking image remains a separate fork integration.\n\nOn research/mixed-arm64-syscalls at 6ed4ed427, Bazel ran //test/rtnetlink:arm64_syscalls through its checked-in worker settings. All eight bridge, route, setlink and veth owners passed across ptrace and systrap on uncached native ARM64 Firecracker TestRunners using the pinned Istio networking image. Each bridge delivered two TCP messages. Both route tests observed two, one and then zero routes to 10.0.0.0/24 after successive deletions and recovered the original routing table. Both veth tests checked the restricted move and exited successfully. Bazel exited zero. All 3,777 recorded compile and link actions were AMD64 scratch-worker cache hits. Together with the two earlier uname owners, 10 distinct owners have passed out of the 915 selected for the ARM64 syscall lane. The full 1,671-shard guest run remains open.\n\nThe mixed ARM64 selector at fbeacd531 adds the five standalone syscall binaries. Both single-architecture profiles select zero of those five through the new group. Aquery showed -Werror last on the native, guest and standalone C++ fixtures and their checked dependencies. The unrelated AMD64 control kept -Wno-error. In the first build on 9ae8c6df6, Clang rejected two delete signatures missing noexcept. No test ran. The fork then integrated #15368 at 403195966.\n\nOn the corrected source, AMD64 scratch workers cross-linked all five AArch64 standalone binaries and the native RSEQ test binary. All six links were fresh. The three socket links consumed the same socket_bind_to_device_util object. The separate sigaltstack_check and freestanding RSEQ helper outputs matched their cached ARM64 links. One uncached native ARM64 Firecracker TestRunner passed all 13 RSEQ cases with no skips. The five standalone binaries were build-only. The allocator contract test did not run. Guest coverage remains 10 of 915 owners across the earlier runs.\n\nA historical ARM64 archive contains 1,671 XML reports matching all 915 selected owner names. For 46 owners, every recorded case was skipped or suppressed (392 skipped, 22 suppressed). Seven UDP external-networking owners accounted for 176 setup skips because the fixture found loopback but no addressed non-loopback interface.\n\nThe mixed fork at 6daca2aa7 selects 1,171 existing AMD64 syscall owners, comprising the same 257 ptrace and 658 systrap names as ARM64, plus 256 native Linux owners. Adding the 257 KVM owners and the separate tcp_serv_nogo analyzer reproduces all 1,429 Buildkite #53930 names. The three AMD64 smoke tests ran uncached on Firecracker. Native and ptrace uname each passed all four cases with no skips. The systrap bridge on the networking image delivered both TCP payloads and removed its bridge and namespaces. Its shell transcript records the results. The XML is empty. The October Actions/Docker qualification ran 1,172 owners on an earlier source and host route. Of those, 1,164 passed and eight native owners failed.\n\nBuildkite selected 3,753 AMD64 labels, comprising 1,429 tests and 2,324 build-only labels. Bazel loading identified 2,012 allsave wrappers and 312 other producers. The ordinary AMD64 suite reaches all 224 distinct fixture labels used by those wrappers. Five standalone fixture roots, their signal-stack helper and their shared socket utility were missing from the AMD64 closure. Two older RSEQ rules have since been replaced by the native rseq binary.\n\nOn mixed fork a023961f0, building //test/syscalls:standalone_fixtures produced six AMD64 ELF executables in fresh LLVM link actions on scratch workers. The outputs were memfd_test, sigaltstack_test, sigaltstack_check and three socket_bind_to_device binaries. All three socket links consumed the same verified utility object. The ARM64 configured query returned the same five default output paths as the previous ARM64 build. This invocation built the AMD64 fixture group only and ran no tests. This comparison did not build the 2,012 wrapper outputs or the full wildcard.\n\nOn ARM64, all 176 UDP cases in the seven original guest owners also skipped on fbeacd531 for lack of an addressed non-loopback interface. Adding a dummy interface failed with EOPNOTSUPP before GTest in all nine guest and native owners. On the separate fork at ff35512db, a bridge with no ports let all 176 guest cases pass. IPv4 native and IPv4 host-network systrap had passing TestResults. The other six guest wrappers failed because runsc warned that Linux had rejected the raw socket receive and send buffer requests on eth0 (4,194,304 bytes requested, 425,984 available). Native IPv6 passed six of eight cases. Both multicast join/leave cases sent 200 bytes but timed out receiving them. Their sender bound ::1 without selecting loopback as the multicast output interface. The receiver had joined on loopback.\n\nThe corrected fork at cf2339899 passed all eight uncached Firecracker TestRunners. Seven ARM64 owners passed 146 cases, and the original AMD64 native IPv6 owner passed all eight cases. None skipped. Both native IPv6 multicast joins selected loopback on the sender and received the payload. Each of the six Netstack logs retained the two eth0 socket-buffer warnings and the usable 425,984-byte buffer size. The earlier IPv4 ARM64 native and host-network controls each passed 38 cases on ff35512db. On the separate standalone patch e1a7eb4e5, one AMD64 systrap case passed and completed 11 restores. Bazel exited 0. The reporting script failed to recognize the BEP finish identifier.\n\nOn a023961f0, two uncached native AMD64 TestRunners used Linux 6.18.57. All six selected read-only ip6tables socket-option cases passed. The other 16 cases did not run. Both cgroup2 transfer cases failed with EPERM on their first cgroup2 mount, before either could exercise the transfer to v1. The earlier October failures occurred later, when mounting v1.",
+      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
+      "summary": "Historical coordinator projection e3812508dd completed the full existing ARM64 source-presubmit profile: 365/365 Bazel test targets passed, 44,647 remote processes and 4,294 remote cache hits in 49m23s. This is target-level historical-source evidence; device coverage and internal case skips are not established. Current-source 12-leaf posture remains separate; same-batch AMD64 is still owned by root, with no new outcome here.",
       "evidence": [
         {
           "label": "Ten Buildkite controls for the launcher, shutdown and both source command results",
@@ -92433,6 +92433,10 @@
         {
           "label": "Landed shared Bazelisk bootstrap",
           "url": "https://github.com/gvisor/gvisor/commit/b7e93ffc4474132319ed027317c9b97808d56421"
+        },
+        {
+          "label": "Historical ARM64 full source-presubmit profile passed 365 targets",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47497702124/artifacts/15924184755"
         }
       ],
       "settledReviews": [
@@ -92465,8 +92469,8 @@
         "owner": "root",
         "sourceHead": "4eb27c4081e535d69c1257998a6c94256d9812e2",
         "observedAt": "2026-11-13T17:09:10.801249+00:00",
-        "disposition": "Shared Bazelisk bootstrap #16904 is fulfilled. The fork coordinator selects the checkout’s Bazel and reports both command results. All 3,246 ARM64 default outputs passed in the earlier build. The mixed test run still has one failed ARM64 runsc/cmd shard.",
-        "nextAction": "Run the unchanged Sentry and gofer posture comparisons on a native ARM64 Firecracker worker whose kernel includes the Linux 5.10.60 per-thread Seccomp_filters reporting fix. Verify the full mixed test run on that worker. The shared Bazelisk bootstrap from #16904 is landed. The upstream coordinator still needs its Buildkite hook, both source profiles and their target manifest. The UID 65534 test change depends on d78fe07a0. Track netfilter and the rejected cgroup2 mounts separately. For the direct jobs, verify an agent-provided BAZELRC on the real queues. The local control preserved the regular and first-pass cache policies on both build and test; the production RBE endpoint and server-side write permissions still need confirmation.",
+        "disposition": "Historical coordinator projection e3812508dd completed the full existing ARM64 source-presubmit profile: 365/365 Bazel test targets passed, 44,647 remote processes and 4,294 remote cache hits in 49m23s. This is target-level historical-source evidence; device coverage and internal case skips are not established. Current-source 12-leaf posture remains separate; same-batch AMD64 is still owned by root, with no new outcome here.",
+        "nextAction": "Root consumes the existing AMD64 manifest completion and keeps historical/current-source evidence separate. Preserve current full-mixed-suite/device/internal-skip limits, coordinator Buildkite hook/profile/manifest, real-agent BAZELRC and production RBE endpoint/write-permission requirements plus separate netfilter/cgroup2 holds. Standalone statefile 080 decision is independent; no rerun, extra observer or new source decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43187657704/artifacts/13929386881",
           "https://github.com/tamird/gvisor/commit/cd5b2a5a2",
@@ -92517,8 +92521,8 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Source-bound worker/kernel admission, remaining coordinator/profile/manifest integration, real-queue BAZELRC or provider write-policy evidence, or an actual source/prerequisite event.",
-        "curatedAt": "2026-11-26T05:43:54.635646+00:00",
+        "recheckCondition": "Root-owned AMD64 terminal result, actual current-source full-profile evidence or a controlling source decision.",
+        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
         "bootstrapPrerequisite": {
           "pr": 16904,
           "mergedAt": "2026-11-23T15:53:11Z",
@@ -92544,8 +92548,34 @@
             ],
             "workExecuted": false
           },
-          "nextAction": "Root consumes existing completion results; no duplicate dispatch or source/publication decision."
-        }
+          "nextAction": "Root consumes existing completion results; no duplicate dispatch or source/publication decision.",
+          "ARM64Terminal": {
+            "owner": "root",
+            "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "profile": "Full existing source-presubmit profile, ARM64",
+            "run": 47497702124,
+            "job": 145604450911,
+            "artifact": 15924184755,
+            "state": "PASS",
+            "BazelTestTargetsPassed": 365,
+            "BazelTestTargetsTotal": 365,
+            "remoteProcesses": 44647,
+            "remoteCacheHits": 4294,
+            "jobDuration": "49m23s",
+            "scope": "Historical coordinator projection only. Target-level PASS does not establish device coverage or zero internal skips. Current-source 12-leaf posture and earlier Go-pass/output-packaging-fail result retain their separate scopes.",
+            "pendingCounterparts": {
+              "AMD64": 47497696839,
+              "owner": "root",
+              "state": "Pending at last handoff, no mirror watch"
+            }
+          }
+        },
+        "historicalSourceDisposition": [
+          {
+            "summary": "On cd5b2a5a2, all ten offline Buildkite agent controls passed for the two-command source coordinator. Installed Bazelisk, matching plain Bazel, Go alone, and a mismatched Bazel with Go each selected Bazel 9.3.1. The native license job selected it too. Each shut down its own server and preserved the caller’s files. A mismatched Bazel without Go stopped in setup. Four controlled exit pairs exercised the rendered mixed-test and ARM64-build commands. Each ran both commands, reported both exit codes and failed the job if either command failed. The release install hooks, Bazel profiles and ARM64 target manifest were preserved.\n\nThe source coordinator built all 3,246 ARM64 roots on efaf79761 across six configurations. No root was missing, failed, or unexpected. The four runsc and Sentry coverage executables and the metric archive’s object member were AArch64. BuildBuddy executed 321 actions remotely and served 48,239 remote cache hits. This was a build of default outputs and ran zero tests.\n\nTamir approved 4eb27c408, which runs the statefile permission tests as UID 65534. Its BUILD rule selects //test/rbe:source_presubmit, introduced by its parent d78fe07a0. The test change ships with that configuration.\n\nOne mixed Bazel invocation built the 2,887 top-level build-only labels in their selected configurations and all 728 test targets. It executed 374 uncached test shards on native AMD64 workers and 374 on native ARM64 workers. Of the 748 shards, 747 passed. The ARM64 runsc/cmd shard failed its five Sentry posture comparisons. The five corresponding gofer comparisons passed. All five Sentry diffs report a thread with a different Seccomp_filters count from the process. The gofer cases check its environment. A separate hosted ARM64 6.8 run observed an extra pidfd on the fourth default Sentry repeat. A retained-helper control reproduced that observation on stock. Waiting through the proc umounter’s Go handle fixed it, and all ten original comparisons passed on the uninstrumented corrected runtime. The Linux 5.10 per-thread reporting failure remains open. In a two-thread control, the ARM64 Linux 5.10.0 worker enforced the filter on both threads but increased the procfs count only on the thread that installed it. The AMD64 Linux 6.18.57 worker increased both counts. Linux fixed that reporting bug and backported the fix to 5.10.60. In isolated QEMU guests, the public 5.10.0 image and BuildBuddy #11090’s proposed 6.1.0 image both enforced the filter on both threads. Only the 6.1.0 image reported the increase on both threads.\n\nThe separate native ARM64 wildcard selects //runsc:runsc_race_coverage, //runsc/cmd/sentry:gvisor_sentry_race_coverage and //pkg/metric:metric_cc_proto. Across all 11 mixed cquery partitions, encompassing 16,709 distinct pkg/runsc rows, those three targets and their generated output paths appeared only in AMD64 configurations. Both inventories used the same source tree, 4305e961c. The mixed selection on 4305e961c omitted those ARM64 defaults. The local Go standard-library analyzer could not run with processwrapper-sandbox, so the comparison produced no new binaries. The separate native wildcard projection also omitted some selected rows.\n\nA targeted build on x86_64 produced the three ARM64 defaults for //pkg/metric:metric_cc_proto: the generated C++ source, header and libmetric_proto.a. The archive contained an AArch64 ELF object. A separate analysis of coordinator change efaf79761 selected all 3,246 original ARM64 root labels (2,882 build-only labels and 364 existing test labels), with zero missing or extra. It checked 321 roots outside pkg and runsc, including four aliases. Eight shell controls checked propagation of build and test failures. The 747 passing shards out of 748 belong to the earlier mixed test execution.\n\nThe frozen local qualifier (7b920f2cd) checks which labels belong to each of the six Bazel configuration groups across all 3,246 roots. It compares CPU, platform, mnemonic and tool-configuration flag, then inspects the metric archive and four runsc and Sentry ELF binaries. In the earlier mixed analysis and physical run, all 728 test labels kept their original group membership while every raw configuration checksum changed. The separate PacketImpact family analysis on 61a9e54af selected all 164 mixed tests. Dependency build failures prevented any of them from running. The pristine baseline was a separate qualification step.\n\nOnce the common RBE source presubmit runs the native AMD64 netfilter syscall test upstream, it can replace the “Nftables native syscall tests” Buildkite step and its nftables-syscall-runc-tests Make target. On fork 1b8d903a7, AMD64 Linux 6.18.57 matched all 267 named Buildkite results (262 passed, five skipped). ARM64 Linux 5.10.0 passed six and skipped 261. The test’s kernel-version guard accounted for all 256 additional skips. The separate “Nftables docker tests” step still uses the image.\n\nOn fork 1bda86e0c, the two ARM64 guest syscall suites expanded to the same 915 test labels as Buildkite #53930: 907 syscall and eight rtnetlink owners, comprising 257 ptrace and 658 systrap variants. Their shard counts yield 1,671 runs. The query found 87 ordinary performance variants and zero ARM64 companions for them. Buildkite also selected 2,837 build-only roots. This query measured test membership and attributes; whole-lane execution and build-only coverage remain open. Buildkite’s Make target supplied --cxxopt=-Werror, which the mixed profile at 1bda86e0c did not set.\n\nOf those 2,837 additional labels in the earlier configured-root census, 2,525 are generated test launchers and 312 are other build roots. Following the ARM/Linux srcs, data and deps from the 257 selected fixtures in the source reaches 305 of the 312. Five remaining binaries cover the other seven labels: memfd_test, sigaltstack_test and the three socket_bind_to_device test binaries, including their sigaltstack_check and socket_bind_to_device_util dependencies. Earlier builds linked all five ARM64 binaries and sigaltstack_check, then verified the same outputs by digest. The mixed selector at 1bda86e0c omitted those five build roots.\n\nFive owners on 1bda86e0c ran uncached on native ARM64 Ubuntu Firecracker workers. Ptrace uname and systrap uname with directfs each passed all four named cases, with zero skips. Three rtnetlink owners failed before their guest scripts started: systrap bridge, ptrace bridge and systrap setlink. All three logged a connection reset in containerManager.SetNetworkArgs during default-loopback setup, produced empty XML, and reached zero fixture assertions. On the original systrap bridge run, its filesystem gofer exited after the read-only bind remount of the root filesystem returned EBUSY. Runsc then reported the SetNetworkArgs reset. The log does not identify what kept the mount busy. The ptrace bridge and systrap setlink TestRunners used the same verified AArch64 runsc (SHA-256 552148f89…) and Sentry (132e77dfd…). The initial uname test binary was linked on an AMD64 distroless worker.\n\nAll five original TestRunners received 1,000 millicpu. The effective memory estimates were 300 MB for each uname owner and 220 MB for each rtnetlink owner. Repeating systrap setlink with its original timeout, Linux 5.10.0 and CPUs 0–3 raised the VM’s measured MemTotal from 186,960 KiB to 508,760 KiB with a 512 MB request. Both runs failed in SetNetworkArgs before the guest script started, and the VM’s oom_kill counter stayed at zero in both.\n\nUsing test scratch for overlay backing in 0a851bf99 let all three rtnetlink tests start on Ubuntu. Each guest then failed because ip was missing. With the same source and the existing pinned Istio networking image, both bridge variants each delivered two distinct TCP messages, and systrap setlink verified the MTU, rename, MAC address and three cleanup checks. Across the six uncached ARM64 Firecracker tests, / and /tmp had mount ID 25 and TEST_TMPDIR had mount ID 38. Both images used the same runsc and Sentry binaries, and each action received 1 CPU and 220 MB. The standalone gVisor proposal changes only the overlay backing path. The networking image remains a separate fork integration.\n\nOn research/mixed-arm64-syscalls at 6ed4ed427, Bazel ran //test/rtnetlink:arm64_syscalls through its checked-in worker settings. All eight bridge, route, setlink and veth owners passed across ptrace and systrap on uncached native ARM64 Firecracker TestRunners using the pinned Istio networking image. Each bridge delivered two TCP messages. Both route tests observed two, one and then zero routes to 10.0.0.0/24 after successive deletions and recovered the original routing table. Both veth tests checked the restricted move and exited successfully. Bazel exited zero. All 3,777 recorded compile and link actions were AMD64 scratch-worker cache hits. Together with the two earlier uname owners, 10 distinct owners have passed out of the 915 selected for the ARM64 syscall lane. The full 1,671-shard guest run remains open.\n\nThe mixed ARM64 selector at fbeacd531 adds the five standalone syscall binaries. Both single-architecture profiles select zero of those five through the new group. Aquery showed -Werror last on the native, guest and standalone C++ fixtures and their checked dependencies. The unrelated AMD64 control kept -Wno-error. In the first build on 9ae8c6df6, Clang rejected two delete signatures missing noexcept. No test ran. The fork then integrated #15368 at 403195966.\n\nOn the corrected source, AMD64 scratch workers cross-linked all five AArch64 standalone binaries and the native RSEQ test binary. All six links were fresh. The three socket links consumed the same socket_bind_to_device_util object. The separate sigaltstack_check and freestanding RSEQ helper outputs matched their cached ARM64 links. One uncached native ARM64 Firecracker TestRunner passed all 13 RSEQ cases with no skips. The five standalone binaries were build-only. The allocator contract test did not run. Guest coverage remains 10 of 915 owners across the earlier runs.\n\nA historical ARM64 archive contains 1,671 XML reports matching all 915 selected owner names. For 46 owners, every recorded case was skipped or suppressed (392 skipped, 22 suppressed). Seven UDP external-networking owners accounted for 176 setup skips because the fixture found loopback but no addressed non-loopback interface.\n\nThe mixed fork at 6daca2aa7 selects 1,171 existing AMD64 syscall owners, comprising the same 257 ptrace and 658 systrap names as ARM64, plus 256 native Linux owners. Adding the 257 KVM owners and the separate tcp_serv_nogo analyzer reproduces all 1,429 Buildkite #53930 names. The three AMD64 smoke tests ran uncached on Firecracker. Native and ptrace uname each passed all four cases with no skips. The systrap bridge on the networking image delivered both TCP payloads and removed its bridge and namespaces. Its shell transcript records the results. The XML is empty. The October Actions/Docker qualification ran 1,172 owners on an earlier source and host route. Of those, 1,164 passed and eight native owners failed.\n\nBuildkite selected 3,753 AMD64 labels, comprising 1,429 tests and 2,324 build-only labels. Bazel loading identified 2,012 allsave wrappers and 312 other producers. The ordinary AMD64 suite reaches all 224 distinct fixture labels used by those wrappers. Five standalone fixture roots, their signal-stack helper and their shared socket utility were missing from the AMD64 closure. Two older RSEQ rules have since been replaced by the native rseq binary.\n\nOn mixed fork a023961f0, building //test/syscalls:standalone_fixtures produced six AMD64 ELF executables in fresh LLVM link actions on scratch workers. The outputs were memfd_test, sigaltstack_test, sigaltstack_check and three socket_bind_to_device binaries. All three socket links consumed the same verified utility object. The ARM64 configured query returned the same five default output paths as the previous ARM64 build. This invocation built the AMD64 fixture group only and ran no tests. This comparison did not build the 2,012 wrapper outputs or the full wildcard.\n\nOn ARM64, all 176 UDP cases in the seven original guest owners also skipped on fbeacd531 for lack of an addressed non-loopback interface. Adding a dummy interface failed with EOPNOTSUPP before GTest in all nine guest and native owners. On the separate fork at ff35512db, a bridge with no ports let all 176 guest cases pass. IPv4 native and IPv4 host-network systrap had passing TestResults. The other six guest wrappers failed because runsc warned that Linux had rejected the raw socket receive and send buffer requests on eth0 (4,194,304 bytes requested, 425,984 available). Native IPv6 passed six of eight cases. Both multicast join/leave cases sent 200 bytes but timed out receiving them. Their sender bound ::1 without selecting loopback as the multicast output interface. The receiver had joined on loopback.\n\nThe corrected fork at cf2339899 passed all eight uncached Firecracker TestRunners. Seven ARM64 owners passed 146 cases, and the original AMD64 native IPv6 owner passed all eight cases. None skipped. Both native IPv6 multicast joins selected loopback on the sender and received the payload. Each of the six Netstack logs retained the two eth0 socket-buffer warnings and the usable 425,984-byte buffer size. The earlier IPv4 ARM64 native and host-network controls each passed 38 cases on ff35512db. On the separate standalone patch e1a7eb4e5, one AMD64 systrap case passed and completed 11 restores. Bazel exited 0. The reporting script failed to recognize the BEP finish identifier.\n\nOn a023961f0, two uncached native AMD64 TestRunners used Linux 6.18.57. All six selected read-only ip6tables socket-option cases passed. The other 16 cases did not run. Both cgroup2 transfer cases failed with EPERM on their first cgroup2 mount, before either could exercise the transfer to v1. The earlier October failures occurred later, when mounting v1.",
+            "nextAction": "Run the unchanged Sentry and gofer posture comparisons on a native ARM64 Firecracker worker whose kernel includes the Linux 5.10.60 per-thread Seccomp_filters reporting fix. Verify the full mixed test run on that worker. The shared Bazelisk bootstrap from #16904 is landed. The upstream coordinator still needs its Buildkite hook, both source profiles and their target manifest. The UID 65534 test change depends on d78fe07a0. Track netfilter and the rejected cgroup2 mounts separately. For the direct jobs, verify an agent-provided BAZELRC on the real queues. The local control preserved the regular and first-pass cache policies on both build and test; the production RBE endpoint and server-side write permissions still need confirmation."
+          }
+        ]
       },
       "links": [
         {
@@ -124945,15 +124975,15 @@
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T01:35:57.843058+00:00",
-      "summary": "Exact #17780 e845a7bfdd now has both required Do lanes and DCO SUCCESS; First Pass4020 remains PENDING at root native read around01:33Z. Native MERGEABLE, historical CHANGES_REQUESTED and kerumeto/Parth requests remain. Equivalent rebase and notice are verified; both Hey prerequisites and downstream #16871 hold remain unchanged.",
+      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
+      "summary": "Exact #17780 e845a7bfdd is MERGEABLE. Kerumeto earlier CHANGES_REQUESTED asked for the helper rename; current source contains runHTTPBenchmark and delegated reply 4671115442 already answered it. Kerumeto and parth-opensrc are requested. Recheck at a new review/check event; both Hey prerequisites and downstream #16871 hold remain independent.",
       "followup": {
         "owner": "root",
         "sourceHead": "e845a7bfddfaa63aeccbf611b04ae21964093651",
         "observedAt": "2026-12-05T01:21:00.411417+00:00",
-        "disposition": "Exact #17780 e845a7bfdd now has both required Do lanes and DCO SUCCESS; First Pass4020 remains PENDING at root native read around01:33Z. Native MERGEABLE, historical CHANGES_REQUESTED and kerumeto/Parth requests remain. Equivalent rebase and notice are verified; both Hey prerequisites and downstream #16871 hold remain unchanged.",
-        "nextAction": "Root follows actual First Pass4020 completion and existing reviewer requests in normal native sweep. Keep both Hey prerequisites/#16871 hold; no duplicate notices, benchmarks, requalification, source refresh or retry.",
-        "recheckCondition": "Actual exact-head First Pass completion, substantive reviewer feedback or Hey prerequisite change.",
+        "disposition": "Exact #17780 e845a7bfdd is MERGEABLE. Kerumeto earlier CHANGES_REQUESTED asked for the helper rename; current source contains runHTTPBenchmark and delegated reply 4671115442 already answered it. Kerumeto and parth-opensrc are requested. Recheck at a new review/check event; both Hey prerequisites and downstream #16871 hold remain independent.",
+        "nextAction": "Root follows new native review/check events and the already pending kerumeto/parth-opensrc requests. The requested helper rename and delegated reply are delivered; no duplicate outreach, benchmark, source refresh or qualification. Preserve Hey prerequisites/downstream #16871 hold.",
+        "recheckCondition": "Actual new review/check/source or prerequisite/merge event.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -125597,7 +125627,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-12-05T01:35:57.843058+00:00",
+        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -126004,6 +126034,25 @@
             "DCO": "SUCCESS",
             "FirstPass": "4020 PENDING at approximately 01:33 UTC root read"
           }
+        },
+        "historicalLifecycleDispositions": [
+          {
+            "summary": "Exact #17780 e845a7bfdd now has both required Do lanes and DCO SUCCESS; First Pass4020 remains PENDING at root native read around01:33Z. Native MERGEABLE, historical CHANGES_REQUESTED and kerumeto/Parth requests remain. Equivalent rebase and notice are verified; both Hey prerequisites and downstream #16871 hold remain unchanged.",
+            "nextAction": "Root follows actual First Pass4020 completion and existing reviewer requests in normal native sweep. Keep both Hey prerequisites/#16871 hold; no duplicate notices, benchmarks, requalification, source refresh or retry."
+          }
+        ],
+        "latestHelperReviewDisposition": {
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "originalReview": "kerumeto CHANGES_REQUESTED helper rename",
+          "currentHelper": "runHTTPBenchmark",
+          "delegatedReplyID": 4671115442,
+          "nativeRequests": [
+            "kerumeto",
+            "parth-opensrc"
+          ],
+          "mergeable": "MERGEABLE",
+          "source": "Root retained native verification",
+          "scope": "No new CI conclusion beyond already recorded evidence; earlier FirstPass4020 pending text remains historical, not an asserted current state."
         }
       },
       "settledReviews": [
@@ -129747,9 +129796,29 @@
           "behavior": "Zero workers by default; preloaded enforcing profile required before credentials; checksum and umount before registration",
           "validation": "Terraform fmt/schema google 7.21; empty plan No changes; two planned Spot/private/templates with auto-delete+7200s; syntax/independent review CLEAR",
           "scope": "No apply or device workload; no access changes/new user decision"
+        },
+        "historicalSourcePresubmitARMManifest": {
+          "owner": "root",
+          "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+          "profile": "Full existing source-presubmit profile, ARM64",
+          "run": 47497702124,
+          "job": 145604450911,
+          "artifact": 15924184755,
+          "state": "PASS",
+          "BazelTestTargetsPassed": 365,
+          "BazelTestTargetsTotal": 365,
+          "remoteProcesses": 44647,
+          "remoteCacheHits": 4294,
+          "jobDuration": "49m23s",
+          "scope": "Historical coordinator projection only. Target-level PASS does not establish device coverage or zero internal skips. Current-source 12-leaf posture and earlier Go-pass/output-packaging-fail result retain their separate scopes.",
+          "pendingCounterparts": {
+            "AMD64": 47497696839,
+            "owner": "root",
+            "state": "Pending at last handoff, no mirror watch"
+          }
         }
       },
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -130172,6 +130241,10 @@
         {
           "label": "Validated private-payload pilot source",
           "url": "https://github.com/tamird/gvisor/commit/2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a"
+        },
+        {
+          "label": "Historical ARM64 coordinator profile, target-level PASS",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47497702124/artifacts/15924184755"
         }
       ],
       "additionalReviews": []
@@ -136066,14 +136139,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
-      "summary": "Exact a3016dd0db First Pass 3992 passed with zero failures; both required Do checks and DCO already passed. Approved source/DCO/body delivery is complete; existing Manning/Trantoji review and other independently recorded gates remain. No new source or CI retry is needed.",
-      "updatedAt": "2026-12-05T00:04:53.702748+00:00",
+      "summary": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
+      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Exact a3016dd0db First Pass 3992 passed with zero failures; both required Do checks and DCO already passed. Approved source/DCO/body delivery is complete; existing Manning/Trantoji review and other independently recorded gates remain. No new source or CI retry is needed.",
-        "nextAction": "Root follows existing maintainer requests and normal remaining native lifecycle on exact a3016dd0db. First Pass 3992, both Do and DCO passed; no repeat qualification, source change, manual retry or outreach.",
-        "recheckCondition": "Substantive maintainer response or normal remaining native lifecycle event.",
-        "curatedAt": "2026-12-05T00:04:53.702748+00:00",
+        "disposition": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
+        "nextAction": "Root follows the existing ManningLucas/trantoji requests and actual native lifecycle on exact a3016dd0db. Preserve independently recorded source/qualification scope; no new decision, source change, manual retry or outreach.",
+        "recheckCondition": "Substantive maintainer review or actual current-head source/check/merge event.",
+        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
         "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -136217,109 +136290,19 @@
         "currentNativeCheckpoint": {
           "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
           "mergeable": "MERGEABLE",
-          "DCO": "SUCCESS",
-          "reviewDecision": "REVIEW_REQUIRED",
-          "requestedReviewers": [
-            {
-              "__typename": "User",
-              "login": "manninglucas"
-            },
-            {
-              "__typename": "User",
-              "login": "trantoji"
-            }
+          "review": "REVIEW_REQUIRED",
+          "requests": [
+            "ManningLucas",
+            "trantoji"
           ],
-          "sourceAheadOfSnapshot": true,
-          "initialCheckReadback": {
-            "checks": [
-              {
-                "name": "license-check",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
-              },
-              {
-                "name": "do-tests (amd64)",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
-              },
-              {
-                "name": "gazelle",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
-              },
-              {
-                "name": "generate",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
-              },
-              {
-                "name": "governance-check",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
-              },
-              {
-                "name": "lint",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
-              },
-              {
-                "name": "fileheader",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
-              },
-              {
-                "name": "notify",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
-              },
-              {
-                "name": "notify",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
-              },
-              {
-                "name": "retrigger",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
-              },
-              {
-                "name": "do-tests (arm64)",
-                "state": "IN_PROGRESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
-              },
-              {
-                "name": "build",
-                "state": "SKIPPED",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
-              },
-              {
-                "name": "push",
-                "state": "SKIPPED",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
-              },
-              {
-                "name": "buildkite/first-pass/pr",
-                "state": "PENDING",
-                "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
-              },
-              {
-                "name": "DCO",
-                "state": "SUCCESS",
-                "url": "https://github.com/cncf/dco2"
-              }
-            ],
-            "verifiedAt": "2026-12-04T23:07:15.549656+00:00"
+          "checks": {
+            "DoAMD64": "SUCCESS",
+            "DoARM64": "SUCCESS",
+            "FirstPass": "SUCCESS",
+            "DCO": "SUCCESS",
+            "auxiliarySkipped": 2
           },
-          "recordedAt": "2026-12-05T00:04:53.702748+00:00",
-          "DoAMD64": "SUCCESS",
-          "DoARM64": "SUCCESS",
-          "FirstPass": {
-            "build": 3992,
-            "state": "SUCCESS",
-            "reportedFailures": 0,
-            "provenance": "Root canonical terminal exact-head observation"
-          },
-          "milestoneProvenance": "Root exact native and canonical First Pass check"
+          "source": "Root retained exact native verification"
         },
         "publication": {
           "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -136445,6 +136428,113 @@
               "state": "STARTED/PENDING",
               "reportedFailures": 0,
               "observedAtApprox": "2026-12-04T23:14Z"
+            },
+            "milestoneProvenance": "Root exact native and canonical First Pass check"
+          },
+          {
+            "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "mergeable": "MERGEABLE",
+            "DCO": "SUCCESS",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "requestedReviewers": [
+              {
+                "__typename": "User",
+                "login": "manninglucas"
+              },
+              {
+                "__typename": "User",
+                "login": "trantoji"
+              }
+            ],
+            "sourceAheadOfSnapshot": true,
+            "initialCheckReadback": {
+              "checks": [
+                {
+                  "name": "license-check",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
+                },
+                {
+                  "name": "do-tests (amd64)",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
+                },
+                {
+                  "name": "gazelle",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
+                },
+                {
+                  "name": "generate",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
+                },
+                {
+                  "name": "governance-check",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
+                },
+                {
+                  "name": "lint",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
+                },
+                {
+                  "name": "fileheader",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
+                },
+                {
+                  "name": "notify",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
+                },
+                {
+                  "name": "notify",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
+                },
+                {
+                  "name": "retrigger",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
+                },
+                {
+                  "name": "do-tests (arm64)",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
+                },
+                {
+                  "name": "build",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
+                },
+                {
+                  "name": "push",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
+                },
+                {
+                  "name": "buildkite/first-pass/pr",
+                  "state": "PENDING",
+                  "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
+                },
+                {
+                  "name": "DCO",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/cncf/dco2"
+                }
+              ],
+              "verifiedAt": "2026-12-04T23:07:15.549656+00:00"
+            },
+            "recordedAt": "2026-12-05T00:04:53.702748+00:00",
+            "DoAMD64": "SUCCESS",
+            "DoARM64": "SUCCESS",
+            "FirstPass": {
+              "build": 3992,
+              "state": "SUCCESS",
+              "reportedFailures": 0,
+              "provenance": "Root canonical terminal exact-head observation"
             },
             "milestoneProvenance": "Root exact native and canonical First Pass check"
           }
@@ -187033,5 +187123,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T08:57:19.616435+00:00"
+  "updatedAt": "2026-12-05T09:05:09.159846+00:00"
 }
