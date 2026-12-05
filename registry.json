@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-04T23:55:28.105989+00:00",
+    "updatedAt": "2026-12-05T00:04:53.702748+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81039,8 +81039,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
-      "summary": "Exact 6d0179a589 has both Do checks and DCO PASS; First Pass 3983 remains pending. Equivalent CI recovery and approved notice are delivered. Existing nybidari request and actual #14361 integration dependency remain; no duplicate comment or retry.",
+      "updatedAt": "2026-12-05T00:04:53.702748+00:00",
+      "summary": "Exact 6d0179a589 both Do and DCO passed, but First Pass 3983 failed: its only unrecovered syscall shard timed out cloning from github.com:443 after repeated 132–136s connections and interrupted checkout. Same observed timeout class as #16951, not a proven common cause. Rebase and notice are delivered; await actual provider/check recovery with no repeat source update, retry or outreach.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -81273,8 +81273,8 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Exact 6d0179a589 has both Do checks and DCO PASS; First Pass 3983 remains pending. Equivalent CI recovery and approved notice are delivered. Existing nybidari request and actual #14361 integration dependency remain; no duplicate comment or retry.",
-        "nextAction": "Root follows normal exact 6d0179a589 CI/review/integration events and existing nybidari request. Notice is delivered; no duplicate comment, retry, review request or execution approval ask.",
+        "disposition": "Exact 6d0179a589 both Do and DCO passed, but First Pass 3983 failed: its only unrecovered syscall shard timed out cloning from github.com:443 after repeated 132–136s connections and interrupted checkout. Same observed timeout class as #16951, not a proven common cause. Rebase and notice are delivered; await actual provider/check recovery with no repeat source update, retry or outreach.",
+        "nextAction": "Root follows actual provider/checkout recovery or a changed exact-head check through the existing CI workstream. Preserve source equivalence and nybidari request; no source change, repeat rebase, manual retry, public comment or outreach.",
         "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
@@ -81288,12 +81288,13 @@
           "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867",
           "https://buildkite.com/gvisor/first-pass/builds/3983",
           "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9",
-          "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357"
+          "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
+          "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Normal source-bound CI, reviewer or integration event.",
-        "stage": "Equivalent CI recovery and authorized notice complete",
-        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "recheckCondition": "Actual current-head provider/check recovery or substantive existing reviewer feedback.",
+        "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
+        "curatedAt": "2026-12-05T00:04:53.702748+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -81463,11 +81464,33 @@
           "DCO": "PASS",
           "FirstPass": {
             "build": 3983,
-            "state": "PENDING"
+            "state": "FAILURE",
+            "onlyUnrecoveredFailureCount": 1,
+            "failure": "Syscall shard checkout/clone timed out connecting to github.com:443",
+            "job": "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f",
+            "connectionAttemptSeconds": "Repeated 132–136s",
+            "checkout": "Interrupted",
+            "sameObservedClassAs": "#16951; no common root cause established",
+            "scope": "Provider/checkout recovery next; no source fix or rebase/retry justified"
           },
           "notice": "Already live; no execution blocker",
-          "provenance": "Root current normal check"
-        }
+          "provenance": "Root canonical terminal Buildkite log observation",
+          "recordedAt": "2026-12-05T00:04:53.702748+00:00"
+        },
+        "historicalNativeMilestones": [
+          {
+            "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+            "DoAMD64": "PASS",
+            "DoARM64": "PASS",
+            "DCO": "PASS",
+            "FirstPass": {
+              "build": 3983,
+              "state": "PENDING"
+            },
+            "notice": "Already live; no execution blocker",
+            "provenance": "Root current normal check"
+          }
+        ]
       },
       "dcoAmendment": {
         "oldHead": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
@@ -125055,13 +125078,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Native Device pilot fe3356a7 completed FAILED: both device targets FAILED TO BUILD and zero tests executed. Exact child 796d6601 rejected undeclared GCC13 stddef/stdint headers in //vdso:vdso.so compile, while preserving 2538 remote-cache hits / 30 remote actions. Root destroyed both Spot VMs, NAT/router and verified three inventories empty. Worker-free exact vDSO LLVM preflight 47449037270 passed (671 actions/557 remote). Central correction db6d1d9989 is pushed; both-target worker-free build 47450304307 is live under root’s sole watch. No new VMs before terminal proof; no device-success or user timing/access/spend decision.",
+      "summary": "Device pilot remains unqualified: prior attempt built no device tests and completed teardown. Worker-free exact db6d1d9989 build 47450304307 now failed after vDSO was resolved: sighandler_object genrule LD expands to clang++, pulling Scrt1.o/.note.ABI-tag and causing undefined main/overlapping .crblob. No VMs started. Pilot-only cd385296f4 is pushed, declaring -nostdlib; focused worker-free link/ELF preflight 47451458656 is live under root 60690 before any staging/full repeat/device retry; no user decision or full-matrix permission exercised.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Native Device pilot fe3356a7 completed FAILED: both device targets FAILED TO BUILD and zero tests executed. Exact child 796d6601 rejected undeclared GCC13 stddef/stdint headers in //vdso:vdso.so compile, while preserving 2538 remote-cache hits / 30 remote actions. Root destroyed both Spot VMs, NAT/router and verified three inventories empty. Worker-free exact vDSO LLVM preflight 47449037270 passed (671 actions/557 remote). Central correction db6d1d9989 is pushed; both-target worker-free build 47450304307 is live under root’s sole watch. No new VMs before terminal proof; no device-success or user timing/access/spend decision.",
-        "nextAction": "Root alone consumes exact both-device-binary worker-free build 47450304307 via handle 47735; the vDSO LLVM preflight passed and correction db6d1d9989 is pushed. Do not start a new VM before terminal build proof. Preserve unrelated cached products; do not retry opaque device builds, open extra watchers or run the held matrix. No user decision remains.",
-        "recheckCondition": "Root reports both-device build 47450304307 terminal, then actual fresh device proof and cleanup in a later authorized window.",
+        "disposition": "Device pilot remains unqualified: prior attempt built no device tests and completed teardown. Worker-free exact db6d1d9989 build 47450304307 now failed after vDSO was resolved: sighandler_object genrule LD expands to clang++, pulling Scrt1.o/.note.ABI-tag and causing undefined main/overlapping .crblob. No VMs started. Pilot-only cd385296f4 is pushed, declaring -nostdlib; focused worker-free link/ELF preflight 47451458656 is live under root 60690 before any staging/full repeat/device retry; no user decision or full-matrix permission exercised.",
+        "nextAction": "Root alone consumes focused RBE link/cross-tool ELF preflight 47451458656 via handle 60690 on published cd385296f4. Both-device build proof remains required afterward; no staging or full repeated build yet. Do not retry devices, provision VMs or run the held matrix until build passes. No duplicate CI/cloud watcher or new user question.",
+        "recheckCondition": "Root reports focused link/ELF preflight 47451458656, then terminal passing worker-free both-device build and later fresh device evidence/teardown.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125095,7 +125118,7 @@
           "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
           "https://github.com/tamird/gvisor/actions/runs/47449037270"
         ],
-        "curatedAt": "2026-12-04T23:55:28.105989+00:00",
+        "curatedAt": "2026-12-05T00:04:53.702748+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125684,9 +125707,9 @@
             },
             "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded",
             "NATCount": 0,
-            "inventoryScope": "Root terminal teardown and three subsequent empty native inventory checks; no child provider read"
+            "inventoryScope": "Last terminal Spot teardown and empty inventories retained; no VMs started for worker-free build"
           },
-          "nextRequirements": "The vDSO LLVM preflight passed; root verifies both device binaries build without VMs before any further controlled worker window. Future real device placement, skips/pass and teardown remain required; no user timing/access/spending question.",
+          "nextRequirements": "Root consumes the focused link/cross-tool ELF preflight for published pilot-only cd385296f4, then requires both exact device binaries to build without provisioned Spot VMs. No device retry or worker window before a passing build; fresh device placement/skips/pass and teardown remain required afterward.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -125916,16 +125939,45 @@
             "location": "Pushed on tamird/gvisor; root verified",
             "path": ".bazelrc",
             "scope": "Central buildbuddy config declares LLVM; worker-free vDSO pass retained",
-            "signing": "Normal signer failed on SSH agent; operation-scoped unsigned and HTTPS authorized fallback succeeded"
+            "signing": "Normal signer failed on SSH agent; operation-scoped unsigned and HTTPS authorized fallback succeeded",
+            "progress": "Declared LLVM resolved vDSO; both-device build remains blocked at owning freestanding sighandler link rule"
           },
           "nextBothTargetPrebuild": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47450304307",
             "source": "db6d1d9989356c9144737f0394033f530017cbda",
             "scope": "Both exact device binaries, build only with no VMs",
-            "state": "Live at root handoff",
+            "state": "TERMINAL FAILURE",
             "owner": "root",
             "soleHandle": 47735,
-            "gate": "No new VM until terminal build proof"
+            "gate": "No new VM until terminal build proof",
+            "provenance": "Root sole-owner terminal observation",
+            "dedicatedPilotVMsStarted": false,
+            "buildFailure": {
+              "target": "//pkg/sentry/platform/systrap/sysmsg:sighandler_object",
+              "rule": "Existing genrule",
+              "mechanism": "LD expands to clang++, which links Scrt1.o and .note.ABI-tag",
+              "diagnostics": [
+                "Undefined main",
+                "Overlapping .crblob"
+              ],
+              "scope": "Freestanding link incompatibility after vDSO resolved; no device test or hardware execution"
+            }
+          },
+          "freestandingLinkCandidate": {
+            "head": "cd385296f4a04159bf239c88e687ef15c628fbcd",
+            "ref": "qualification/rbe-device-pilot-llvm-20261204",
+            "publication": "Exact remote ref verified before metadata freeze",
+            "change": "Declare -nostdlib on systrap stub link to avoid Clang LD-driver CRT injection; same flag supported by GNU ld per root",
+            "scope": "Pilot-only fork correction; no production rollout or device success"
+          },
+          "focusedFreestandingPreflight": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47451458656",
+            "source": "cd385296f4a04159bf239c88e687ef15c628fbcd",
+            "scope": "Worker-free RBE link plus cross-tool ELF extractor",
+            "state": "Live at root handoff",
+            "owner": "root",
+            "soleHandle": 60690,
+            "gate": "No new VM, staging or full repeated build yet"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -127175,7 +127227,7 @@
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         },
         "pilotCoordination": {
-          "status": "Timing delegated; native pilot active; no user input pending",
+          "status": "Timing delegated; previous pilot teardown complete; worker-free freestanding-link recovery active",
           "requestedWindowMinutes": 10,
           "requiredResponse": "Date/time with timezone",
           "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
@@ -127250,7 +127302,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-04T23:55:28.105989+00:00",
+      "updatedAt": "2026-12-05T00:04:53.702748+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -133475,14 +133527,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
-      "summary": "Exact a3016dd0db is now MERGEABLE with both Do checks and DCO PASS. Canonical First Pass 3992 started the exact head with zero reported failures at 23:14; it remains pending. Approved source/body delivery is complete; existing maintainer review and independent holds remain.",
-      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "summary": "Exact a3016dd0db First Pass 3992 passed with zero failures; both required Do checks and DCO already passed. Approved source/DCO/body delivery is complete; existing Manning/Trantoji review and other independently recorded gates remain. No new source or CI retry is needed.",
+      "updatedAt": "2026-12-05T00:04:53.702748+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Exact a3016dd0db is now MERGEABLE with both Do checks and DCO PASS. Canonical First Pass 3992 started the exact head with zero reported failures at 23:14; it remains pending. Approved source/body delivery is complete; existing maintainer review and independent holds remain.",
-        "nextAction": "Root follows pending First Pass 3992 and existing maintainer review on exact a3016dd0db. No new approval, duplicate monitor, source revision or retry.",
-        "recheckCondition": "Normal native CI/mergeability or substantive maintainer review event.",
-        "curatedAt": "2026-12-04T23:20:05.410521+00:00",
+        "disposition": "Exact a3016dd0db First Pass 3992 passed with zero failures; both required Do checks and DCO already passed. Approved source/DCO/body delivery is complete; existing Manning/Trantoji review and other independently recorded gates remain. No new source or CI retry is needed.",
+        "nextAction": "Root follows existing maintainer requests and normal remaining native lifecycle on exact a3016dd0db. First Pass 3992, both Do and DCO passed; no repeat qualification, source change, manual retry or outreach.",
+        "recheckCondition": "Substantive maintainer response or normal remaining native lifecycle event.",
+        "curatedAt": "2026-12-05T00:04:53.702748+00:00",
         "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -133719,15 +133771,14 @@
             ],
             "verifiedAt": "2026-12-04T23:07:15.549656+00:00"
           },
-          "observedAtApprox": "2026-12-04T23:14Z",
-          "recordedAt": "2026-12-04T23:20:05.410521+00:00",
+          "recordedAt": "2026-12-05T00:04:53.702748+00:00",
           "DoAMD64": "SUCCESS",
           "DoARM64": "SUCCESS",
           "FirstPass": {
             "build": 3992,
-            "state": "STARTED/PENDING",
+            "state": "SUCCESS",
             "reportedFailures": 0,
-            "observedAtApprox": "2026-12-04T23:14Z"
+            "provenance": "Root canonical terminal exact-head observation"
           },
           "milestoneProvenance": "Root exact native and canonical First Pass check"
         },
@@ -133748,7 +133799,117 @@
             "CLI": "Existing verified tamird identity succeeded; no access/config change"
           }
         },
-        "stage": "Approved amendment delivered; normal native CI and maintainer review"
+        "stage": "Approved amendment delivered; normal native CI and maintainer review",
+        "historicalNativeMilestones": [
+          {
+            "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "mergeable": "MERGEABLE",
+            "DCO": "SUCCESS",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "requestedReviewers": [
+              {
+                "__typename": "User",
+                "login": "manninglucas"
+              },
+              {
+                "__typename": "User",
+                "login": "trantoji"
+              }
+            ],
+            "sourceAheadOfSnapshot": true,
+            "initialCheckReadback": {
+              "checks": [
+                {
+                  "name": "license-check",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878707/job/145428256618"
+                },
+                {
+                  "name": "do-tests (amd64)",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257806"
+                },
+                {
+                  "name": "gazelle",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878776/job/145428258208"
+                },
+                {
+                  "name": "generate",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428256906"
+                },
+                {
+                  "name": "governance-check",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878747/job/145428257072"
+                },
+                {
+                  "name": "lint",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878795/job/145428257027"
+                },
+                {
+                  "name": "fileheader",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878828/job/145428257508"
+                },
+                {
+                  "name": "notify",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878824/job/145428257146"
+                },
+                {
+                  "name": "notify",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47444017900/job/145428737096"
+                },
+                {
+                  "name": "retrigger",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443873144/job/145428237560"
+                },
+                {
+                  "name": "do-tests (arm64)",
+                  "state": "IN_PROGRESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878866/job/145428257372"
+                },
+                {
+                  "name": "build",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259088"
+                },
+                {
+                  "name": "push",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47443878871/job/145428259702"
+                },
+                {
+                  "name": "buildkite/first-pass/pr",
+                  "state": "PENDING",
+                  "url": "https://buildkite.com/gvisor/first-pass/builds/3992"
+                },
+                {
+                  "name": "DCO",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/cncf/dco2"
+                }
+              ],
+              "verifiedAt": "2026-12-04T23:07:15.549656+00:00"
+            },
+            "observedAtApprox": "2026-12-04T23:14Z",
+            "recordedAt": "2026-12-04T23:20:05.410521+00:00",
+            "DoAMD64": "SUCCESS",
+            "DoARM64": "SUCCESS",
+            "FirstPass": {
+              "build": 3992,
+              "state": "STARTED/PENDING",
+              "reportedFailures": 0,
+              "observedAtApprox": "2026-12-04T23:14Z"
+            },
+            "milestoneProvenance": "Root exact native and canonical First Pass check"
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -179494,5 +179655,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T23:55:28.105989+00:00"
+  "updatedAt": "2026-12-05T00:04:53.702748+00:00"
 }
