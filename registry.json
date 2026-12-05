@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T12:16:06.056299+00:00",
+    "updatedAt": "2026-12-05T12:29:09.929799+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83115,13 +83115,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+      "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
-      "summary": "Exact #16868 6d0179a589 still has FirstPass3983 FAILURE: the unrecovered syscall shard timed out cloning GitHub:443 before tests. Existing source rebase and notice are delivered. Await actual provider/check recovery; no repeated source update, CI retry or outreach and no source failure inferred.",
+      "updatedAt": "2026-12-05T12:29:09.929799+00:00",
+      "summary": "Patch-equivalent #16868 recovery 148324dfb1 on 24d414c719 preserves message/DCO and stable U0 patch ID (range-diff =). Exact-lease publication and notice verified; CI pending and nybidari request retained. Prior FirstPass3983 checkout-only timeout remains historical; #14361 still waits actual merge.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -83238,6 +83238,10 @@
         {
           "label": "UDP callback-consumer experiment: unit pass, fifteen NoGo rejections",
           "url": "https://github.com/tamird/gvisor/actions/runs/47371328007"
+        },
+        {
+          "label": "Verified equivalent recovery notice on new public head148324dfb1",
+          "url": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7437957459"
         }
       ],
       "refinement": {
@@ -83354,9 +83358,9 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Exact #16868 6d0179a589 still has FirstPass3983 FAILURE: the unrecovered syscall shard timed out cloning GitHub:443 before tests. Existing source rebase and notice are delivered. Await actual provider/check recovery; no repeated source update, CI retry or outreach and no source failure inferred.",
-        "nextAction": "Root follows actual exact-head provider/check recovery or substantive review. Preserve the established checkout-only diagnosis and delivered notice; no unchanged rebase, manual retry or outreach.",
-        "sourceHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+        "disposition": "Patch-equivalent #16868 recovery 148324dfb1 on 24d414c719 preserves message/DCO and stable U0 patch ID (range-diff =). Exact-lease publication and notice verified; CI pending and nybidari request retained. Prior FirstPass3983 checkout-only timeout remains historical; #14361 still waits actual merge.",
+        "nextAction": "Root follows actual new-head CI and existing nybidari review; #14361 waits actual #16868 merge. No duplicate outreach, re-request or retry.",
+        "sourceHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
@@ -83373,9 +83377,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Actual source/check/provider recovery or substantive reviewer feedback.",
+        "recheckCondition": "Changed exact-head CI/review or actual merge.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
-        "curatedAt": "2026-12-05T04:16:33.804352+00:00",
+        "curatedAt": "2026-12-05T12:29:09.929799+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -83413,18 +83417,18 @@
         },
         "publication": {
           "pr": "https://github.com/google/gvisor/pull/16868",
-          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
           "commits": 1,
           "mergeable": true,
-          "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
-          "noticeState": "Posted and verified after exact manual execution approval",
+          "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7437957459",
+          "noticeState": "Posted and verified",
           "requestedReviewers": [
             "nybidari"
           ],
           "reviewAction": "Existing request retained; no duplicate",
           "authority": "Standing patch-equivalent broken-required-check rebase and exact-lease push grant",
-          "push": "Normal signed SSH exact-old-head lease",
-          "originalAuthorMessageDCO": "Exact preservation"
+          "push": "HTTPS exact-old-head lease",
+          "originalAuthorMessageDCO": "Message/DCO identical"
         },
         "consumerExperiments": {
           "UDP": {
@@ -83477,49 +83481,101 @@
               "publicSource": "Approved e2b94ed8e delivered as one commit; no pending amendment question."
             },
             "stage": "Approved amendment and notice delivered."
+          },
+          {
+            "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+            "currentRecovery": {
+              "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+              "oldHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
+              "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
+              "normalSigning": "Normal signed commit",
+              "rangeDiff": "1:  e2b94ed8e4 = 1:  6d0179a589 checklocks: infer synchronous callback lock contracts\n",
+              "fullBinaryPatchIdentical": true,
+              "DCO": "SUCCESS",
+              "nativeMergeable": true,
+              "initialDo": {
+                "run": "https://github.com/gvisor/gvisor/actions/runs/47440195829",
+                "AMD64": "IN_PROGRESS",
+                "ARM64": "IN_PROGRESS"
+              },
+              "initialFirstPass": {
+                "build": 3983,
+                "state": "PENDING",
+                "jobsPresent": 29,
+                "upload": {
+                  "id": "01a24337-07e3-4c98-9c12-a62b74f2a24f",
+                  "name": ":pipeline: Pipeline upload",
+                  "state": "finished",
+                  "exit_status": 0,
+                  "started_at": "2026-12-04T22:40:40.101Z",
+                  "finished_at": "2026-12-04T22:41:21.188Z",
+                  "type": "script"
+                },
+                "downstreamActuallyRunning": true
+              },
+              "initialObservedAt": "2026-12-04T22:41:57.889576+00:00",
+              "historicalFailure": {
+                "build": 3422,
+                "state": "Upload exited80; public log empty, no project actions ran",
+                "cause": "Unknown; no attribution to 909c3dce2e"
+              },
+              "landedFirstPassChanges": [
+                "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa (#17733)",
+                "a9559b37d5bc6c6484cec98b57b39e469042bf8a (#17843)",
+                "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2 (#17920)"
+              ],
+              "scope": "Actual new-head upload exit 0,29 jobs and downstream execution verify admission recovery, not full suite success"
+            },
+            "publication": {
+              "pr": "https://github.com/google/gvisor/pull/16868",
+              "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+              "commits": 1,
+              "mergeable": true,
+              "notice": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
+              "noticeState": "Posted and verified after exact manual execution approval",
+              "requestedReviewers": [
+                "nybidari"
+              ],
+              "reviewAction": "Existing request retained; no duplicate",
+              "authority": "Standing patch-equivalent broken-required-check rebase and exact-lease push grant",
+              "push": "Normal signed SSH exact-old-head lease",
+              "originalAuthorMessageDCO": "Exact preservation"
+            },
+            "latestNativeMilestone": {
+              "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+              "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
+              "FirstPass": {
+                "id": "SC_kwDOB9IlXs8AAAAOIx69Mw",
+                "name": "buildkite/first-pass/pr",
+                "state": "FAILURE",
+                "url": "https://buildkite.com/gvisor/first-pass/builds/3983",
+                "description": "Build #3983 failed (59 minutes, 40 seconds)",
+                "app": null,
+                "kind": "status",
+                "purpose": "validation"
+              },
+              "mergeable": "MERGEABLE",
+              "reviewDecision": "REVIEW_REQUIRED",
+              "reviewRequests": [
+                {
+                  "__typename": "User",
+                  "login": "nybidari"
+                }
+              ],
+              "classification": "Unrecovered checkout GitHub:443 timeout before project tests; same observed class as16951, no proven common cause"
+            },
+            "summary": "Exact #16868 6d0179a589 still has FirstPass3983 FAILURE: the unrecovered syscall shard timed out cloning GitHub:443 before tests. Existing source rebase and notice are delivered. Await actual provider/check recovery; no repeated source update, CI retry or outreach and no source failure inferred."
           }
         ],
         "currentRecovery": {
-          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
-          "oldHead": "e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-          "base": "8187341b164cd66f98ed2297452b7b7397bcb5e1",
-          "normalSigning": "Normal signed commit",
-          "rangeDiff": "1:  e2b94ed8e4 = 1:  6d0179a589 checklocks: infer synchronous callback lock contracts\n",
-          "fullBinaryPatchIdentical": true,
-          "DCO": "SUCCESS",
-          "nativeMergeable": true,
-          "initialDo": {
-            "run": "https://github.com/gvisor/gvisor/actions/runs/47440195829",
-            "AMD64": "IN_PROGRESS",
-            "ARM64": "IN_PROGRESS"
-          },
-          "initialFirstPass": {
-            "build": 3983,
-            "state": "PENDING",
-            "jobsPresent": 29,
-            "upload": {
-              "id": "01a24337-07e3-4c98-9c12-a62b74f2a24f",
-              "name": ":pipeline: Pipeline upload",
-              "state": "finished",
-              "exit_status": 0,
-              "started_at": "2026-12-04T22:40:40.101Z",
-              "finished_at": "2026-12-04T22:41:21.188Z",
-              "type": "script"
-            },
-            "downstreamActuallyRunning": true
-          },
-          "initialObservedAt": "2026-12-04T22:41:57.889576+00:00",
-          "historicalFailure": {
-            "build": 3422,
-            "state": "Upload exited80; public log empty, no project actions ran",
-            "cause": "Unknown; no attribution to 909c3dce2e"
-          },
-          "landedFirstPassChanges": [
-            "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa (#17733)",
-            "a9559b37d5bc6c6484cec98b57b39e469042bf8a (#17843)",
-            "01ba9b382b5f10a9d1dad4e7af9e786c1273fbc2 (#17920)"
-          ],
-          "scope": "Actual new-head upload exit 0,29 jobs and downstream execution verify admission recovery, not full suite success"
+          "oldHead": "6d0179a5896f2c7a08df49447022a62de5809ec9",
+          "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
+          "base": "24d414c719",
+          "equivalence": "git range-diff =; stable U0 patch ID and identical message/DCO",
+          "push": "HTTPS exact-old-head lease; native head verified",
+          "reason": "Recover First Pass3983 checkout-only GitHub:443 timeout; no source defect inferred",
+          "CI": "PENDING",
+          "owner": "root"
         },
         "resolvedNoticeExecutionBlocker": {
           "operation": "mcp__codex_apps__github_add_comment_to_issue",
@@ -83539,27 +83595,12 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357"
         },
         "latestNativeMilestone": {
-          "head": "6d0179a5896f2c7a08df49447022a62de5809ec9",
-          "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
-          "FirstPass": {
-            "id": "SC_kwDOB9IlXs8AAAAOIx69Mw",
-            "name": "buildkite/first-pass/pr",
-            "state": "FAILURE",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/3983",
-            "description": "Build #3983 failed (59 minutes, 40 seconds)",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          "mergeable": "MERGEABLE",
-          "reviewDecision": "REVIEW_REQUIRED",
+          "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
+          "checks": "PENDING",
           "reviewRequests": [
-            {
-              "__typename": "User",
-              "login": "nybidari"
-            }
+            "nybidari"
           ],
-          "classification": "Unrecovered checkout GitHub:443 timeout before project tests; same observed class as16951, no proven common cause"
+          "scope": "New head verified; no CI completion or admission inferred"
         },
         "historicalNativeMilestones": [
           {
@@ -101911,8 +101952,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T12:16:06.056299+00:00",
-      "summary": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate.",
+      "updatedAt": "2026-12-05T12:29:09.929799+00:00",
+      "summary": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate. Focused text alloc_space attributes about 12.44 MiB/operation replacement cost to candidate io.ReadAll versus the original direct allocation, consistent with the measured allocation increase.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -102009,6 +102050,10 @@
         {
           "label": "Fresh-process graph print A/A passed; matched A/B regression and allocation bytes",
           "url": "https://github.com/tamird/gvisor/actions/runs/47517958076/artifacts/15931648020"
+        },
+        {
+          "label": "Same-product text allocation attribution, two iterations",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47519060779/artifacts/15932546511"
         }
       ],
       "settledReviews": [
@@ -102054,7 +102099,7 @@
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
         "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate.",
+        "disposition": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate. Focused text alloc_space attributes about 12.44 MiB/operation replacement cost to candidate io.ReadAll versus the original direct allocation, consistent with the measured allocation increase.",
         "nextAction": "Root isolates read-path cost while retaining the truncated-input memory bound and correctness. Keep public source on hold; no unchanged rerun. Preserve prior SaveTo/systrap evidence, earlier print control history and independent KVM/review conditions.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
@@ -102758,7 +102803,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-05T12:16:06.056299+00:00",
+        "curatedAt": "2026-12-05T12:29:09.929799+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -102991,6 +103036,18 @@
           },
           "allocationInterpretation": "About 13.0 MB/op more allocated bytes in both modes, consistent with ReadAll growth; causation unproven.",
           "scope": "Measured print regression; prior unchanged-process A/A failure retained separately. No source publication, unchanged rerun, KVM or reviewer clearance."
+        },
+        "printAllocationAttribution": {
+          "owner": "root",
+          "run": 47519060779,
+          "artifact": 15932546511,
+          "inputAndProducts": "Same binaries and shared input as isolated-process timing",
+          "profile": "Focused 2x text alloc_space",
+          "candidate": "io.ReadAll 42.93 MiB over two iterations",
+          "baseline": "Original direct allocation 18.05 MiB over two iterations",
+          "replacementCostMiBPerOperation": 12.44,
+          "interpretation": "Accounts for about 12.44 MiB/operation replacement cost, consistent with observed A/B allocation growth.",
+          "scope": "Allocation attribution only; actual latency scope and print hold retained. No unchanged timing rerun or other clearance."
         }
       },
       "refinement": {
@@ -117861,14 +117918,14 @@
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T01:15:23.987028+00:00",
-      "summary": "Exact #17444 52864525c has Pipeline 56503, First Pass 3979, both Do checks and DCO SUCCESS. Native reviewDecision is APPROVED, but maintainer-approval/master remains PENDING and aaltinaydev is still requested. Current mergeability is UNKNOWN; not ready. Independent compiler/export/adapter prerequisites remain.",
+      "updatedAt": "2026-12-05T12:29:09.929799+00:00",
+      "summary": "Exact #17444 52864525c is now GitHub MERGEABLE; Pipeline56503, FirstPass3979, both Do and DCO remain SUCCESS. Shailend-g already approved, but distinct maintainer-approval/master remains PENDING. Existing requests and independent compiler/export/adapter prerequisites remain; not ready solely from native approval.",
       "followup": {
         "owner": "root",
         "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact #17444 52864525c has Pipeline 56503, First Pass 3979, both Do checks and DCO SUCCESS. Native reviewDecision is APPROVED, but maintainer-approval/master remains PENDING and aaltinaydev is still requested. Current mergeability is UNKNOWN; not ready. Independent compiler/export/adapter prerequisites remain.",
-        "nextAction": "Root rechecks actual separate maintainer gate, unresolved native mergeability and existing reviewer response on normal changed feedback. Preserve independent compiler/export/adapter prerequisites; no source refresh, retry or outreach.",
+        "disposition": "Exact #17444 52864525c is now GitHub MERGEABLE; Pipeline56503, FirstPass3979, both Do and DCO remain SUCCESS. Shailend-g already approved, but distinct maintainer-approval/master remains PENDING. Existing requests and independent compiler/export/adapter prerequisites remain; not ready solely from native approval.",
+        "nextAction": "Root follows the distinct pending maintainer-approval/master gate and existing review requests. Preserve independent compiler/export/adapter prerequisites; no re-request, source refresh or retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -117948,7 +118005,7 @@
           "https://buildkite.com/gvisor/pipeline/builds/56503",
           "https://buildkite.com/gvisor/first-pass/builds/3979"
         ],
-        "mergeable": "UNKNOWN",
+        "mergeable": "MERGEABLE",
         "recheckCondition": "Actual maintainer gate or mergeability resolution, or substantive reviewer/prerequisite change.",
         "attentionDispositions": [
           {
@@ -117973,7 +118030,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-05T01:15:23.987028+00:00",
+        "curatedAt": "2026-12-05T12:29:09.929799+00:00",
         "mainBootstrap": {
           "build": 55988,
           "sourceHead": "53f2efd95be8bed7e53be3e681a37f7a519a7c16",
@@ -118054,7 +118111,7 @@
           "equivalence": "Expected merge tree, all added/deleted lines and rename paths proven",
           "DCO": "SUCCESS",
           "review": "APPROVED; existing aaltinaydev request retained",
-          "mergeable": "UNKNOWN",
+          "mergeable": "MERGEABLE",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47437110246",
             "state": "SUCCESS, both architectures"
@@ -118077,7 +118134,8 @@
             "state": "PENDING",
             "reviewDecision": "APPROVED",
             "request": "aaltinaydev remains",
-            "scope": "Native reviewDecision does not establish separate gate completion"
+            "scope": "Native reviewDecision does not establish separate gate completion",
+            "approvedReviewer": "shailend-g"
           }
         },
         "independentPrerequisites": {
@@ -188299,5 +188357,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T12:16:06.056299+00:00"
+  "updatedAt": "2026-12-05T12:29:09.929799+00:00"
 }
