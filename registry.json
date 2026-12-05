@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+    "updatedAt": "2026-12-05T21:11:50.862330+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -92510,8 +92510,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
-      "summary": "Current-source exact423807c5c2 full profiles terminal on both ISAs: each374 results,366 pass/8 fail. ARM64 ran1h0m44s,5,988 cache hits/19,705 remote actions: same six #17861 environment targets, NVIDIA live parser/checksum reachability and boot FD import EPERM. Exact isolated boot-fixture child then passed all262 ARM XML records uncached; broader profile failures and hardware/NoGo holds remain.",
+      "updatedAt": "2026-12-05T21:11:50.862330+00:00",
+      "summary": "Current-source exact423807c5c2 full profiles terminal on both ISAs: each374 results,366 pass/8 fail. ARM64 ran1h0m44s,5,988 cache hits/19,705 remote actions: same six #17861 environment targets, NVIDIA live parser/checksum reachability and boot FD import EPERM. Exact isolated boot-fixture child then passed all262 ARM XML records uncached; broader profile failures and hardware/NoGo holds remain. Runsc-do component 80c0112931 is qualified: three remote and three fresh native cases passed on each ISA, with final reviews clear. It waits for #17861 landing and replay verification before a publication decision.",
       "evidence": [
         {
           "label": "Ten Buildkite controls for the launcher, shutdown and both source command results",
@@ -93264,6 +93264,14 @@
         {
           "label": "Exact current-source ARM64 full profile:366 pass/8 fail",
           "url": "https://github.com/tamird/gvisor/actions/runs/47517314419/artifacts/15933937074"
+        },
+        {
+          "label": "Exact runsc-do native AMD64 entire suite:3/3 fresh",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47567514855/artifacts/15952797906"
+        },
+        {
+          "label": "Exact runsc-do native ARM64 entire suite:3/3 fresh",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47567512323/artifacts/15952866774"
         }
       ],
       "settledReviews": [
@@ -93349,7 +93357,7 @@
         },
         "technicalOwner": "Agent",
         "recheckCondition": "Material existing source/worker/prerequisite diagnosis or approved boot-fixture delivery; no unchanged full-profile rerun.",
-        "curatedAt": "2026-12-05T13:08:21.708928+00:00",
+        "curatedAt": "2026-12-05T21:11:50.862330+00:00",
         "bootstrapPrerequisite": {
           "pr": 16904,
           "mergedAt": "2026-11-23T15:53:11Z",
@@ -93494,6 +93502,96 @@
             "soleObserver": "root"
           },
           "scope": "Current-source admission and launched profile only. No full-manifest result, device/hardware/NoGo scope clearance or upstream publication inferred."
+        },
+        "runscDoMigration": {
+          "owner": "root",
+          "candidate": "80c01129318c0cfebbb7067d972e7d30b9107cc8",
+          "qualificationOverlay": "16e9ec4c84",
+          "state": "Runsc-do qualification complete; prerequisite landing outstanding",
+          "callerContract": "Existing GHA invocation and Make staging share one runner; native workflow disables only test-result caching, retaining build caching",
+          "cases": [
+            "Rootless default",
+            "Rootless network-none",
+            "Rootful"
+          ],
+          "remote": {
+            "UIDContract": "Rootless network-none UID65534 and rootful UID0",
+            "casesPassedEachISA": 3,
+            "initialRealReleaseProof": [
+              47564146980,
+              47564145369
+            ],
+            "candidateProof": [
+              47565182382,
+              47565182015
+            ],
+            "finalChangedRootfulProof": [
+              47566899818,
+              47566897210
+            ],
+            "rootfulFixture": "Pinned dual-ISA network-tools image and private default route in a fresh guest netns; guest-side route assertion makes fallback fail",
+            "externalNetworking": "Off",
+            "cleanup": "Logs show actual veth setup; script checks no leftover named netns/NAT rules"
+          },
+          "native": {
+            "AMD64": {
+              "run": 47567514855,
+              "artifact": 15952797906,
+              "passed": 3,
+              "total": 3,
+              "result": "PASS fresh entire suite"
+            },
+            "ARM64": {
+              "run": 47567512323,
+              "artifact": 15952866774,
+              "passed": 3,
+              "total": 3,
+              "result": "PASS fresh entire suite"
+            },
+            "setup": "One plan replays unchanged existing GitHub Do workflow setup in a disposable hosted job",
+            "baselineWorkflow": 47492114157,
+            "baselineSetup": "Existing AppArmor step verified on both architectures",
+            "scope": "Exact source. No permission/config changes in source or other hosts. Native evidence uses fresh local TestRunner results.",
+            "BazelStepSecondsReported": [
+              425.4,
+              293.9
+            ],
+            "timingScope": "Raw native steps only; no comparative speed claim"
+          },
+          "reviews": {
+            "shell": "PASS",
+            "BUILD": "PASS",
+            "actionlint": "PASS",
+            "finalAdversarial": "Both final reviews CLEAR"
+          },
+          "history": {
+            "prototype": "9f62b36285aadcab40b1ff437301f0dd8e47e5dd",
+            "firstCallerCandidate": "2d22bcea1afd67928ab05628289de30ef072cb8e",
+            "nativePipeCandidate": "ac8eedab2b9d7ffeca2569c91821ca9c781bca03",
+            "nativeRootfulProof": [
+              47566012603,
+              47566516966
+            ],
+            "invalidLocalProof": [
+              47565275783,
+              47565273512
+            ],
+            "invalidLocalReason": "Remote test-result replays do not qualify local execution",
+            "earlierFreshLocalFailures": [
+              47565572448,
+              47565571031
+            ],
+            "failureScope": "Rootless reexec permission and rootful test.log hardlink EPERM; pipe A/B finding does not establish the full hardlink failure mechanism"
+          },
+          "prerequisite": {
+            "PR": 17861,
+            "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+            "state": "OPEN, landing required",
+            "policy": "Existing architecture-policy hold retained"
+          },
+          "nextAction": "Root follows #17861 landing, verifies the replay against the landed prerequisite, then surfaces a publication decision when unblocked.",
+          "decision": "No pending user decision or publication authorization yet",
+          "scope": "Three runsc-do cases only; other source-presubmit, hardware and policy holds remain independent."
         }
       },
       "links": [
@@ -128611,7 +128709,7 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision.",
+      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision. The hosted AMD64 OCI runtime probe passed enforcing-profile and invalid-profile gates; executor integration and pilot-specific policy remain prerequisites for device smoke.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
@@ -131283,9 +131381,27 @@
             "scope": "Separate NoGo workload; not a speedup comparison"
           },
           "scope": "Reported processing/concurrency and elapsed/critical-path diagnostics only; no causal or whole-CI speedup inference, source/issue edit or unchanged rerun."
+        },
+        "OCIAppArmorRuntimeAdmission": {
+          "probeSource": "a4feb552fc",
+          "run": 47568796040,
+          "artifact": 15953317222,
+          "platform": "Hosted Linux AMD64",
+          "runtimes": [
+            "BuildBuddy bundled crun 1.28-buildbuddy.1",
+            "Pilot crun 1.31"
+          ],
+          "binaryIdentity": "Exact SHA verified; features report AppArmor enabled",
+          "freshAndReusedExec": "Both show docker-default (enforce)",
+          "negativeGate": "Invalid profile rejected before marker",
+          "cleanup": "Runtime state empty",
+          "policy": "Preexisting enforcing Docker host profile; no profile changes, devices or cloud resources",
+          "scope": "OCI runtime semantics only; no executor-integrated labels or gVisor/device workload proof",
+          "remaining": "Privately delivered e6dabacadf executor label integration and reviewed pilot-specific enforcing profile before KVM/GPU",
+          "owner": "root"
         }
       },
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "updatedAt": "2026-12-05T21:11:50.862330+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -131716,6 +131832,10 @@
         {
           "label": "Historical paired profiles, AMD64 terminal",
           "url": "https://github.com/tamird/gvisor/actions/runs/47497696839/artifacts/15925590297"
+        },
+        {
+          "label": "OCI enforcing-profile admission:runtime semantics only",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47568796040/artifacts/15953317222"
         }
       ],
       "additionalReviews": []
@@ -161098,7 +161218,7 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "updatedAt": "2026-12-05T21:11:50.862330+00:00",
       "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
       "findings": [
         {
@@ -161369,7 +161489,7 @@
         "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
         "owner": "root",
-        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
+        "curatedAt": "2026-12-05T21:11:50.862330+00:00",
         "nativeScheduleEvidence": {
           "workflow": "Refresh work map",
           "cron": "7,17,27,37,47,57 * * * *",
@@ -161389,10 +161509,10 @@
           "scope": "Missed recorded dispatch intervals despite ten-minute cron; provider reason unverified; no new scheduler"
         },
         "latestGuardFallback": {
-          "run": 47562595031,
+          "run": 47568789611,
           "state": "SUCCESS",
-          "providerCheckedAt": "2026-12-05T20:01:05.239828+00:00",
-          "scope": "Single due19:56:27 snapshot-only fallback; all outreach skipped",
+          "providerCheckedAt": "2026-12-05T21:04:43.981950+00:00",
+          "scope": "Single due21:01:05 snapshot-only fallback; all outreach skipped",
           "owner": "approved_rebase_queue"
         },
         "scheduleDeliveryObservation": {
@@ -190628,5 +190748,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T20:05:06.603220+00:00"
+  "updatedAt": "2026-12-05T21:11:50.862330+00:00"
 }
