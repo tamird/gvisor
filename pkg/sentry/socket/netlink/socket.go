@@ -196,8 +196,9 @@ func (s *Socket) Release(ctx context.Context) {
 	s.connection.Release(ctx)
 	s.ep.Close(ctx)
 
-	if s.bound {
-		s.ports.Release(s.protocol.Protocol(), s.portID)
+	// The last file reference is gone, so the socket can no longer be bound.
+	if s.bound { // +checklocksignore
+		s.ports.Release(s.protocol.Protocol(), s.portID) // +checklocksignore
 	}
 	s.netns.DecRef(ctx)
 }
