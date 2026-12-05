@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T22:00:10.121946+00:00",
+    "updatedAt": "2026-12-05T22:26:43.812180+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -136311,14 +136311,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T17:20:32.792102+00:00",
-      "summary": "#16874 exact ce03236ee5 has main 56469 SUCCESS but First Pass 3932 FAILURE: TestRunRecordsHostFS reported importing-fds permission failure, then two state tests_test attempts hit 60-second timeouts. Root is tracking this beside #18189 state-fixture work without a proven cause or fix/qualification transfer. Manning’s reviewer requirement remains.",
+      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
+      "summary": "#16874 ce03236ee5 First Pass 3932 remains failed. State timeout consumed the suite-wide 60s budget; exact #18189 fixture integration passed in isolation. HostFS failures imported an unsupported directory fd as stdio; #18235 uses /dev/null and passed fresh cgroupv2 boot tests. Wait for both PR landings, then one equivalent rebase/recheck; exact #16874 combined integration remains unverified. Manning review remains required.",
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "#16874 exact ce03236ee5 has main 56469 SUCCESS but First Pass 3932 FAILURE: TestRunRecordsHostFS reported importing-fds permission failure, then two state tests_test attempts hit 60-second timeouts. Root is tracking this beside #18189 state-fixture work without a proven cause or fix/qualification transfer. Manning’s reviewer requirement remains.",
-        "nextAction": "Root assesses the three exact-source failed attempts alongside the existing #18189 state-fixture work, keeping cause and fix effectiveness unproven. Preserve Manning’s pending review and independent gates; no unchanged retry, source/qualification transfer or duplicate outreach.",
-        "recheckCondition": "A source-bound diagnosis or relevant #18189 integration evidence changes, or Manning reviews the current source.",
+        "disposition": "#16874 ce03236ee5 First Pass 3932 remains failed. State timeout consumed the suite-wide 60s budget; exact #18189 fixture integration passed in isolation. HostFS failures imported an unsupported directory fd as stdio; #18235 uses /dev/null and passed fresh cgroupv2 boot tests. Wait for both PR landings, then one equivalent rebase/recheck; exact #16874 combined integration remains unverified. Manning review remains required.",
+        "nextAction": "Wait for both #18235 and #18189 to land, then perform one eligible equivalent rebase and fresh cgroupv2 First Pass recheck. Preserve existing approvals and Manning request.",
+        "recheckCondition": "Both fixture prerequisites land, or material exact-source feedback changes the diagnosis.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -136344,7 +136344,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-12-04T17:20:32.792102+00:00",
+        "curatedAt": "2026-12-05T22:26:43.812180+00:00",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -136616,7 +136616,7 @@
           "relatedStateFixtureWork": {
             "PR": 18189,
             "head": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
-            "relation": "Relevant state-fixture decomposition/deduplication work; no proof it caused or fixes these failures.",
+            "relation": "Identical map fixture preimage; deduplication directly applies. Exact composite isolated suite passed 7.2s, but matching First Pass efficacy remains unverified.",
             "qualificationTransfer": false
           },
           "rerun": false
@@ -136633,7 +136633,56 @@
             "__typename": "User",
             "login": "manninglucas"
           }
-        ]
+        ],
+        "fixtureRecoveryDependencies": {
+          "head": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
+          "owner": "root",
+          "stateTimeout": {
+            "build": 3932,
+            "stack": "TestTruncatedStreams inside state.Load when cumulative suite limit of 60 seconds elapsed",
+            "limits": "Not a per-case duration or proof of a hang",
+            "mapTestBlob": "05df295b76",
+            "relation": "Identical to #18189 preimage, so its deduplication patch directly applies",
+            "integration": "ce03236ee5 plus exact #18189 patch e9629de3f1",
+            "run": 47576086034,
+            "artifact": 15956088655,
+            "result": "Fresh native AMD64 state suite PASS in 7.2 seconds under original 60-second limit, Bazel9.3.1",
+            "scope": "Isolated hosted composite only; no matched First Pass speed or causal/effectiveness claim",
+            "prerequisite": 18189,
+            "state": "OPEN, landing required",
+            "supersededPreparation": {
+              "run": 47575915173,
+              "failure": "Missing buildbuddy config before tests",
+              "recovery": "Existing native plan"
+            }
+          },
+          "hostFD": {
+            "job": "https://buildkite.com/gvisor/first-pass/builds/3932#01a24184-a707-4852-96dc-b1bbb7c31e98",
+            "diagnostic": "cannot import host fd 253 with file type 40000",
+            "occurrences": 2,
+            "type": "S_IFDIR",
+            "alignment": "Both directfs and no_directfs TestRunRecordsHostFS EPERM failures before HostFS assertion",
+            "source": "ce03236ee5:pkg/sentry/fsimpl/host/host.go:798 default unsupported-type EPERM",
+            "bootTree": "Identical across ce03236ee5 parent to head",
+            "prerequisite": 18235,
+            "prerequisiteHead": "e30c98f090d29e1d897c430048a53584e19f2907",
+            "change": "Fixture-owned /dev/null stdio replaces inherited streams",
+            "sourcePreimage": "loader_test differs only by 100-line insertion in unrelated TestRestoreHostFSAccess",
+            "freshCgroupV2Proof": {
+              "job": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b",
+              "bootTest": "PASS fresh 2.2 seconds"
+            },
+            "exact16874Integration": "Unverified"
+          },
+          "mainContext": {
+            "exactCgroupV1": "https://buildkite.com/gvisor/pipeline/builds/56469#01a24182-1e5e-4910-83ff-f2ad1561b103",
+            "bootTest": "PASS actually executed 2.5 seconds",
+            "stateTests": "PASS actually executed 46.5 seconds",
+            "baseCgroupV2": "Main56465 cached boot PASS 1.8 seconds",
+            "limits": "No equivalent fresh #16874 cgroupv2 result or worker-policy cause claim"
+          },
+          "recheck": "Both landings before one rebase/recheck, avoiding separate First Pass attempts."
+        }
       },
       "settledReviews": [
         {
@@ -136673,10 +136722,22 @@
         {
           "label": "Independent related state-fixture work",
           "url": "https://github.com/gvisor/gvisor/pull/18189"
+        },
+        {
+          "label": "Exact #16874 plus #18189 isolated state suite",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47576086034/artifacts/15956088655"
+        },
+        {
+          "label": "Original unsupported directory fd import",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/3932#01a24184-a707-4852-96dc-b1bbb7c31e98"
+        },
+        {
+          "label": "#18235 fresh cgroupv2 boot test passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b"
         }
       ],
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "A source-bound diagnosis or relevant #18189 integration evidence changes, or Manning reviews the current source."
+      "recheckCondition": "Both fixture prerequisites land, or material exact-source feedback changes the diagnosis."
     },
     {
       "id": "branch:absl-prefetch",
@@ -145081,8 +145142,8 @@
       "url": "https://github.com/google/gvisor/pull/18235",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
-      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass was pending at owner read.",
+      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
+      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass 4062 passed; fresh cgroupv2 boot_test passed in 2.2 seconds.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -145092,7 +145153,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e30c98f090d29e1d897c430048a53584e19f2907",
-        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
+        "curatedAt": "2026-12-05T22:26:43.812180+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18235",
           "head": "e30c98f090d29e1d897c430048a53584e19f2907",
@@ -145114,8 +145175,13 @@
           "DoAMD64": "SUCCESS",
           "DoARM64": "SUCCESS",
           "DCO": "SUCCESS",
-          "FirstPass": "PENDING at owner handoff",
-          "provenance": "Root native exact-head readback; no mirrored observation"
+          "FirstPass": "SUCCESS",
+          "provenance": "Root native exact-head readback; no mirrored observation",
+          "FirstPassBuild": 4062
+        },
+        "freshCgroupV2BootProof": {
+          "job": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b",
+          "result": "boot_test PASS fresh 2.2 seconds"
         }
       }
     },
@@ -145279,8 +145345,8 @@
       "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
       "group": "bazel",
       "status": "Exact opening/DCO approval pending",
-      "updatedAt": "2026-12-05T15:08:07.580861+00:00",
-      "summary": "Six added lines configure a fallback for integrity-declared BCR overlay files, keeping bcr.bazel.build primary and trying its backing GitHub repository. Module metadata, patches and archives are not rewritten. Isolated hash-checked fallback, uncached-repository Linux cquery, Mac subdirectory query and independent review passed; one exact opening/DCO decision pending.",
+      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
+      "summary": "Six added lines configure a fallback for integrity-declared BCR overlay files, keeping bcr.bazel.build primary and trying its backing GitHub repository. Module metadata, patches and archives are not rewritten. Isolated hash-checked fallback, uncached-repository Linux cquery, Mac subdirectory query and independent review passed; one exact opening/DCO decision pending. Held after the Cloudflare endpoint question: the existing module mirror returned 404 for the exact libbpf overlay, while BCR and its raw backing repository returned 200; the Worker documents archives only. No opening approval.",
       "links": [
         {
           "label": "Distinct merged archive-mirroring work #17311",
@@ -145309,9 +145375,9 @@
         "owner": "root",
         "sourceHead": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T15:08:07.580861+00:00",
-        "stage": "Scoped checks/review complete; exact opening/DCO decision pending",
-        "nextAction": "Tamir reviews exactce5dad9337 for one standalone upstream PR and DCO. Root owns delivery after approval. Keep merged #17311 archive mirroring distinct; no compile/actual timeout reproduction or merge claim.",
+        "curatedAt": "2026-12-05T22:26:43.812180+00:00",
+        "stage": "Held for user source decision after Cloudflare endpoint question",
+        "nextAction": "Root follows the existing exact ce5dad933 opening decision, distinguishing archive mirror coverage from overlay files. No opening approval has been given.",
         "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
         "qualification": {
           "isolatedFallback": {
@@ -145342,7 +145408,19 @@
           "unchangedPolicy": "No module metadata/patch/archive rewrite"
         },
         "motivation": "Main56557 Java retry timed out downloading exact libbpf BUILD overlay; controlled fallback qualification does not reproduce that timeout.",
-        "priorArchiveMirroring": "Merged pr:17311 remains unchanged and distinct"
+        "priorArchiveMirroring": "Merged pr:17311 remains unchanged and distinct",
+        "CloudflareOverlayScope": {
+          "source": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "existingModuleMirror": "https://bcr.cloudflaremirrors.com",
+          "path": "libbpf 1.7.0.bcr.1 BUILD overlay",
+          "CloudflareHTTP": 404,
+          "BCRHTTP": 200,
+          "rawBackingRepositoryHTTP": 200,
+          "officialWorker": "cda1ae69d",
+          "documentedScope": "Source archives only",
+          "state": "Held after user endpoint question; no opening approval",
+          "sourceChanged": false
+        }
       },
       "contributorReview": {
         "kind": "proposal",
@@ -190834,5 +190912,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T22:00:10.121946+00:00"
+  "updatedAt": "2026-12-05T22:26:43.812180+00:00"
 }
