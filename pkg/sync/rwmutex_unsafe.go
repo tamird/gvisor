@@ -305,6 +305,7 @@ func (rw *RWMutex) Unlock() {
 // Preconditions:
 //   - rw is locked for writing.
 //
+// +checklocksdowngrade:rw
 func (rw *RWMutex) DowngradeLock() {
 	// No note change for DowngradeLock.
 	rw.m.DowngradeLock()

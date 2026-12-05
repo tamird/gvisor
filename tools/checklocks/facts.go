@@ -460,16 +460,21 @@ func (lff *lockFunctionFacts) addExcludes(pc *passContext, d *ast.FuncDecl, guar
 }
 
 // addGuardedBy adds a field to both HeldOnEntry and HeldOnExit.
-func (lff *lockFunctionFacts) addGuardedBy(pc *passContext, d *ast.FuncDecl, guardName string, exclusive bool) {
-	if fg, ok := lff.checkGuard(pc, d, guardName, exclusive, false /* allowReturn */); ok {
+func (lff *lockFunctionFacts) addGuardedBy(pc *passContext, d *ast.FuncDecl, guardName string, entryExclusive, exitExclusive bool) {
+	if _, ok := lff.ExcludedOnEntry[guardName]; ok && entryExclusive {
+		pc.maybeFail(d.Pos(), "annotation %s cannot be both required and forbidden", guardName)
+		return
+	}
+	if fg, ok := lff.checkGuard(pc, d, guardName, exitExclusive, false /* allowReturn */); ok {
 		if lff.HeldOnEntry == nil {
 			lff.HeldOnEntry = make(map[string]functionGuardInfo)
 		}
 		if lff.HeldOnExit == nil {
 			lff.HeldOnExit = make(map[string]functionGuardInfo)
 		}
-		lff.HeldOnEntry[guardName] = fg
 		lff.HeldOnExit[guardName] = fg
+		fg.Exclusive = entryExclusive
+		lff.HeldOnEntry[guardName] = fg
 	}
 }
 
@@ -1113,8 +1118,9 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 				pc.maybeFail(d.Pos(), "checklocksignore is not valid on functions")
 			},
 			checkLocksReadAny:        func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
-			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* exclusive */) },
-			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* exclusive */) },
+			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, true /* exitExclusive */) },
+			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* entryExclusive */, false /* exitExclusive */) },
+			checkLocksDowngrade:      func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, false /* exitExclusive */) },
 			checkLocksAcquires:       func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
 			checkLocksAcquiresRead:   func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
 			checkLocksTryAcquire:     func(guardSpec string) { lff.addTryAcquire(pc, d, guardSpec, true /* exclusive */) },

@@ -571,13 +571,18 @@ func (pc *passContext) checkCall(call callCommon, ls *lockState) {
 func (pc *passContext) postFunctionCallUpdate(call callCommon, lff *lockFunctionFacts, ls *lockState) {
 	// Release all locks not still held.
 	for fieldName, fg := range lff.HeldOnEntry {
-		if _, ok := lff.HeldOnExit[fieldName]; ok {
+		exit, retained := lff.HeldOnExit[fieldName]
+		if retained && fg.Exclusive == exit.Exclusive {
 			continue
 		}
 		r := fg.Resolver.resolveCall(pc, ls, call.Common().Args, call.Value())
 		if !r.valid() {
 			// See above: this cannot be forced.
 			pc.maybeFail(call.Pos(), "field %s cannot be resolved", fieldName)
+			continue
+		}
+		if retained {
+			ls.downgradeField(r)
 			continue
 		}
 		if s, ok := ls.unlockField(r, fg.Exclusive); !ok {
@@ -1049,6 +1054,13 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					// This cannot be forced, since we have no reference.
 					pc.maybeFail(rvPos, "lock %s cannot be resolved", fieldName)
 					continue
+				}
+				if entry, ok := lff.HeldOnEntry[fieldName]; ok && entry.Exclusive && !fg.Exclusive {
+					if key, held := rls.isHeld(r, true /* exclusiveRequired */); held {
+						pc.maybeFail(rvPos, "lock %s (%s) still held exclusively after downgrade", fieldName, key)
+						failed = true
+						continue
+					}
 				}
 				if s, ok := rls.isHeld(r, fg.Exclusive); !ok {
 					if _, ok := pc.forced[pc.positionKey(rvPos)]; !ok {

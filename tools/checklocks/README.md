@@ -197,6 +197,8 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     to the caller's lock state.
 *   `+checklocksacquireread`: A read variant of `+checklocksacquire`.
 *   `+checklocksreleaseread`: A read variant of `+checklocksrelease`.
+*   `+checklocksdowngrade`: The lock is held exclusively on entry and held
+    for reading on return.
 *   `+checklockstryacquire:true:lock`: A function with one Boolean result
     acquires the named lock exclusively when it returns the specified value.
     Use `false` when that value indicates success. The caller must branch

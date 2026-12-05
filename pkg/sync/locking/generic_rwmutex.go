@@ -109,6 +109,7 @@ func (m *RWMutex) RUnlockBypass() {
 }
 
 // DowngradeLock atomically unlocks rw for writing and locks it for reading.
+// +checklocksdowngrade:m
 func (m *RWMutex) DowngradeLock() {
 	m.mu.DowngradeLock()
 }
