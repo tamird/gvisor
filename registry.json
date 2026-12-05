@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T09:29:18.686879+00:00",
+    "updatedAt": "2026-12-05T09:38:01.699228+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142465,6 +142465,67 @@
         "requestedAt": "2026-12-05T09:29:18.686879+00:00",
         "approvalScope": "Exact source and opening one upstream one-commit BuildBuddy PR; no DCO requested"
       }
+    },
+    {
+      "id": "branch:buildbuddy-filecache-join-startup-scan",
+      "type": "branch",
+      "repo": "tamird/buildbuddy",
+      "ref": "review/filecache-join-startup-scan",
+      "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+      "title": "filecache: join startup scan on shutdown",
+      "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
+      "group": "analysis",
+      "status": "Exact opening decision pending",
+      "updatedAt": "2026-12-05T09:38:01.699228+00:00",
+      "summary": "Recovery-mode Close joins startup scan before filesystem sync/boot-ID removal; cancellation finishes the in-flight filesystem operation, legacy disabled mode stays asynchronous. Full macOS target/format/review passed; deterministic overlap test absent. Independent opening-only decision, separate from 78d95a63e.",
+      "evidence": [
+        {
+          "label": "Exact independent shutdown-scan source",
+          "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41"
+        },
+        {
+          "label": "Full macOS target passed",
+          "url": "https://app.buildbuddy.io/invocation/ca3ad12f-6769-45fe-a904-0cac6b60072a"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+        "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+        "curatedAt": "2026-12-05T09:38:01.699228+00:00",
+        "nextAction": "Tamir reviews exact 408495acd for one independent upstream BuildBuddy PR. Opening only, no DCO request; preserve the 78d95a63e decision and do not bundle these commits.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "scope": {
+          "files": 1,
+          "added": 12,
+          "removed": 1,
+          "recoveryEnabled": "Close joins scan before sync/removing boot ID; cancellation stops walking after current in-flight filesystem operation",
+          "recoveryDisabled": "Legacy asynchronous scan and post-Close stat fallback retained",
+          "independence": "Same 3bd4e7e8e4 parent as missing-entry fix, not a two-commit stack/combined PR"
+        },
+        "qualification": {
+          "platform": "macOS",
+          "tool": "Bazel",
+          "fullTarget": "PASS",
+          "invocation": "https://app.buildbuddy.io/invocation/ca3ad12f-6769-45fe-a904-0cac6b60072a",
+          "format": "gofmt/diff PASS",
+          "review": "Focused independent reviewers PASS",
+          "limits": "No dedicated deterministic overlap test, Linux/Windows or production deployment claim"
+        },
+        "DCO": "No repository DCO requirement identified; opening-only request"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+        "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+        "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
+        "title": "Open the BuildBuddy shutdown scan fix?",
+        "summary": "Open one independent upstream one-commit PR?",
+        "body": "Open one independent upstream BuildBuddy PR for exact 408495acd? With unclean-shutdown recovery enabled, Close joins the startup scan before syncing the filesystem and removing the boot ID. Cancellation stops the walk after the current in-flight filesystem operation. The disabled legacy mode keeps its asynchronous scan and post-Close stat fallback. One existing file changes, +12/−1.\n\nThe full macOS Bazel target passed; gofmt/diff checks and focused independent reviewers passed. There is no dedicated deterministic overlap test. This is a separate one-commit PR from the pending 78d95a63e missing-entry scan fix.",
+        "requestedAt": "2026-12-05T09:38:01.699228+00:00",
+        "approvalScope": "Open one independent upstream one-commit BuildBuddy PR for exact source, no DCO requested; do not bundle with 78d95a63e"
+      }
     }
   ],
   "edges": [
@@ -159588,9 +159649,9 @@
       "title": "BuildBuddy fixes for gVisor qualification",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
-      "summary": "The disappearing-entry startup scan finding now has qualified exact 78d95a63e and a pending standalone opening decision. Expected missing-path errors continue scanning; the existing regression fails before and full Mac target passes after. The separate Close/shutdown-waits-for-scan observation remains open and outside this fix. Neither finding is established as the cause of the older Windows timeout.\n\nEarlier investigation evidence:\n\nBoth Linux 5.15 and 6.1 diagnostic kernels pass all seven feature checks: vhost control operations and IPv4/IPv6 CT, mark and FIB packet handling. BuildBuddy incorporated netfilter into merged PR #13810 and announced a planned deployment. Brandon accepted the vhost changes for a follow-up after his 6.18 upgrade, including the kernel upload and dependency update. Hosted deployment and affected gVisor runtime behavior remain unverified. Cleanup #13814 merged on October 16 at 12:31 UTC as 4f32b1686. Maintainer sluongng confirmed that the failing workflows were non-mandatory. The two Linux missing-key failures and separate Windows filecache timeout remain historical CI observations, with no cleanup-code regression established. The merge does not establish a worker deployment or runtime capability change.",
-      "nextStep": "Keep the observed Linux 6.18.57 netfilter qualification distinct from pool-wide deployment. Follow replacement #13826 for vhost source landing and actual deployment; obsolete #13803 is closed. The completed cleanup and attribution PRs need no further review. Tamir reviews the exact missing-entry scan opening decision; shutdown waiting for the scan remains a separate open investigation.",
+      "updatedAt": "2026-12-05T09:38:01.699228+00:00",
+      "summary": "The two deferred filecache production observations now have independent qualified sources and separate opening decisions: 78d95a63e skips expected missing scan entries; 408495acd joins startup scan on shutdown only when unclean-shutdown recovery is enabled. Legacy disabled-mode async scan/post-Close stat fallback remains. Both underlying obligations remain open pending delivery/review; these commits must not be bundled. Neither is established as the cause of the older Windows timeout.\n\nEarlier investigation evidence:\n\nBoth Linux 5.15 and 6.1 diagnostic kernels pass all seven feature checks: vhost control operations and IPv4/IPv6 CT, mark and FIB packet handling. BuildBuddy incorporated netfilter into merged PR #13810 and announced a planned deployment. Brandon accepted the vhost changes for a follow-up after his 6.18 upgrade, including the kernel upload and dependency update. Hosted deployment and affected gVisor runtime behavior remain unverified. Cleanup #13814 merged on October 16 at 12:31 UTC as 4f32b1686. Maintainer sluongng confirmed that the failing workflows were non-mandatory. The two Linux missing-key failures and separate Windows filecache timeout remain historical CI observations, with no cleanup-code regression established. The merge does not establish a worker deployment or runtime capability change.",
+      "nextStep": "Keep the observed Linux 6.18.57 netfilter qualification distinct from pool-wide deployment. Follow replacement #13826 for vhost source landing and actual deployment; obsolete #13803 is closed. The completed cleanup and attribution PRs need no further review. Tamir reviews the two exact independent filecache opening decisions separately; do not bundle commits or infer approval of one from the other.",
       "evidence": [
         {
           "label": "Missing hosted kernel features and recorded failures",
@@ -159828,7 +159889,7 @@
           ]
         },
         {
-          "text": "The disappearing-entry startup scan finding now has qualified exact 78d95a63e and a pending standalone opening decision. Expected missing-path errors continue scanning; the existing regression fails before and full Mac target passes after. The separate Close/shutdown-waits-for-scan observation remains open and outside this fix. Neither finding is established as the cause of the older Windows timeout.",
+          "text": "The two deferred filecache production observations now have independent qualified sources and separate opening decisions: 78d95a63e skips expected missing scan entries; 408495acd joins startup scan on shutdown only when unclean-shutdown recovery is enabled. Legacy disabled-mode async scan/post-Close stat fallback remains. Both underlying obligations remain open pending delivery/review; these commits must not be bundled. Neither is established as the cause of the older Windows timeout.",
           "evidence": [
             {
               "label": "Separate-scope observations in existing review",
@@ -159841,6 +159902,14 @@
             {
               "label": "Existing target passed after correction",
               "url": "https://app.buildbuddy.io/invocation/f2d8d1ab-2632-4fc8-8763-dc6b1c0371af"
+            },
+            {
+              "label": "Independent shutdown-scan candidate, opening pending",
+              "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41"
+            },
+            {
+              "label": "Existing macOS target passed",
+              "url": "https://app.buildbuddy.io/invocation/ca3ad12f-6769-45fe-a904-0cac6b60072a"
             }
           ]
         }
@@ -159861,10 +159930,13 @@
             "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017"
           },
           "shutdownWait": {
-            "state": "OPEN, separate",
+            "state": "OPEN, qualified independent source; opening decision pending",
             "finding": "Close does not wait for startup scan; scan may mutate files after shutdown synchronization or boot_id removal",
             "origin": "https://github.com/buildbuddy-io/buildbuddy/pull/13781#issuecomment-6107710821",
-            "scope": "Not addressed or closed by this scan candidate; no new fix/publication commitment"
+            "scope": "Recovery-enabled join/cancellation only; disabled legacy async/stat fallback preserved. Separate from 78d95a63e, no bundled PR or implicit publication approval.",
+            "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+            "candidateNode": "branch:buildbuddy-filecache-join-startup-scan",
+            "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41"
           }
         }
       }
@@ -187410,5 +187482,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T09:29:18.686879+00:00"
+  "updatedAt": "2026-12-05T09:38:01.699228+00:00"
 }
