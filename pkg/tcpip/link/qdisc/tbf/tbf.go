@@ -186,10 +186,10 @@ func New(lower stack.LinkEndpoint, clock tcpip.Clock, rate uint64, burst, queueL
 		clock:          clock,
 		rate:           rate,
 		burst:          burst,
-		queue:          qdisc.NewPacketBufferCircularList(int(queueLen)),
 		buffer:         buffer,
 		tokens:         buffer,
 		timeCheckpoint: clock.NowMonotonic(),
+		queue:          qdisc.NewPacketBufferCircularList(int(queueLen)),
 	}
 	d.wg.Add(1)
 	go func() {
