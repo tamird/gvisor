@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+    "updatedAt": "2026-12-05T23:47:16.513187+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145121,9 +145121,9 @@
       "title": "Track explicit try-acquire annotations",
       "url": "https://github.com/tamird/gvisor/commit/0ae8348b34432f896c5f8247af32d62d581c01f5",
       "group": "analysis",
-      "status": "Exact revised opening/DCO approval pending",
-      "updatedAt": "2026-12-05T23:13:27.981525+00:00",
-      "summary": "Exact 0ae8348b34 checks both CAS lock bodies. A success-line force asserts logical CAS ownership only; writer private mutex state is verified on success and not exported. Contracts that could alias private effects or skip body analysis are rejected. Four final owning NoGo targets, matching runtime code on both ISAs, formatting and two independent reviews passed; one exact source/opening/DCO decision pending.",
+      "status": "Held for prerequisite layering",
+      "updatedAt": "2026-12-05T23:47:16.513187+00:00",
+      "summary": "Exact 0ae8348b34 opening/DCO ask is retired after the user reordered prerequisites: remove function-level suppression first, close remaining RWMutex analyzer gaps, then revisit try-acquire. Root owns the global migration. Existing fork results are intermediate evidence; no new approval ask or upstream publication.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -145182,9 +145182,9 @@
         "owner": "root",
         "sourceHead": "0ae8348b34432f896c5f8247af32d62d581c01f5",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T23:13:27.981525+00:00",
-        "nextAction": "Tamir reviews exact 0ae8348b34 source, DCO and opening one standalone upstream PR. Root owns delivery after approval.",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "curatedAt": "2026-12-05T23:47:16.513187+00:00",
+        "nextAction": "Root completes function-level suppression removal, then remaining RWMutex analyzer gaps, then prepares and qualifies try-acquire on that foundation.",
+        "recheckCondition": "Global removal and remaining RWMutex analyzer prerequisites qualified; revised try-acquire source ready for review.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -145204,12 +145204,12 @@
           "matchingRuntimeARM64": 47578451627,
           "independentReviews": "Two CLEAR"
         },
-        "stage": "Checked-body CAS revision qualified; exact opening/DCO decision pending",
+        "stage": "Held behind reordered analyzer prerequisites",
         "latestContributorDecision": {
           "outcome": "revision-requested",
-          "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
-          "at": "2026-12-05T22:33:37.567886+00:00",
-          "note": "Latest user correction superseded the source LGTM before publication; no push or PR occurred. Whole-function ignores skip local lock and atomic checks including conditional-success validation, while caller facts still export."
+          "head": "0ae8348b34432f896c5f8247af32d62d581c01f5",
+          "at": "2026-12-05T23:47:16.513187+00:00",
+          "note": "Tamir explicitly reordered the work: function-level suppression removal first, remaining RWMutex analyzer gaps second, then checklockstryacquire. Exact 0ae opening ask retired; no publication authorization."
         },
         "explicitTryAcquirePreparation": {
           "candidatePrefix": "eeebb6f34bf46faecc157a2076265b9021fe0157",
@@ -145312,7 +145312,7 @@
             "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
           }
         },
-        "publicationReady": true,
+        "publicationReady": false,
         "priorSourceOnlyRequest": {
           "kind": "proposal",
           "status": "pending",
@@ -145456,7 +145456,12 @@
             "independentReviews": "Two CLEAR"
           },
           "scope": "No fresh full-corpus899 outcome inferred for this revision"
-        }
+        },
+        "layeringPrerequisites": [
+          "Remove function-level suppression",
+          "Resolve remaining RWMutex analyzer gaps",
+          "Then checklockstryacquire"
+        ]
       },
       "settledReviews": [
         {
@@ -145503,20 +145508,23 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T22:33:37.567886+00:00",
           "note": "Latest user correction superseded the source LGTM before publication; no push or PR occurred. Whole-function ignores skip local lock and atomic checks including conditional-success validation, while caller facts still export."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "0ae8348b34432f896c5f8247af32d62d581c01f5",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/0ae8348b34432f896c5f8247af32d62d581c01f5",
+          "title": "Open the checked-body try-acquire fix?",
+          "summary": "Approve this exact source, DCO and one standalone upstream PR?",
+          "body": "Open one standalone upstream PR for exact 0ae8348b34432f896c5f8247af32d62d581c01f5, with DCO? Both CAS lock bodies are checked. A force on the success line asserts only logical CAS ownership; the writer private mutex is verified on success and is not exported. Contracts that could alias private effects or skip body analysis are rejected.\n\nAll four final owning NoGo targets passed in 47579995084 (fixture plus sync/EROFS/IP; fixture analyzes both ISAs). Final formatting 47580063492 and retained unchanged changed-file formatting 47579627133 passed. Matching runtime code passed on AMD64 47578099660 and ARM64 47578451627. Two independent reviews are clear.\n\n```sh\ngit range-diff eeebb6f34b^! 0ae8348b34^!\n```",
+          "requestedAt": "2026-12-05T23:13:27.981525+00:00",
+          "approvalScope": "Exact 0ae8348b34 source, DCO and opening one standalone upstream gVisor PR; no merge authority",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T23:47:16.513187+00:00",
+          "note": "Tamir explicitly reordered the work: function-level suppression removal first, remaining RWMutex analyzer gaps second, then checklockstryacquire. Exact 0ae opening ask retired; no publication authorization."
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "0ae8348b34432f896c5f8247af32d62d581c01f5",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/0ae8348b34432f896c5f8247af32d62d581c01f5",
-        "title": "Open the checked-body try-acquire fix?",
-        "summary": "Approve this exact source, DCO and one standalone upstream PR?",
-        "body": "Open one standalone upstream PR for exact 0ae8348b34432f896c5f8247af32d62d581c01f5, with DCO? Both CAS lock bodies are checked. A force on the success line asserts only logical CAS ownership; the writer private mutex is verified on success and is not exported. Contracts that could alias private effects or skip body analysis are rejected.\n\nAll four final owning NoGo targets passed in 47579995084 (fixture plus sync/EROFS/IP; fixture analyzes both ISAs). Final formatting 47580063492 and retained unchanged changed-file formatting 47579627133 passed. Matching runtime code passed on AMD64 47578099660 and ARM64 47578451627. Two independent reviews are clear.\n\n```sh\ngit range-diff eeebb6f34b^! 0ae8348b34^!\n```",
-        "requestedAt": "2026-12-05T23:13:27.981525+00:00",
-        "approvalScope": "Exact 0ae8348b34 source, DCO and opening one standalone upstream gVisor PR; no merge authority"
-      }
+      ]
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14429",
@@ -169631,8 +169639,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
-      "summary": "Add annotations where actual callers establish a locking invariant. Check analyzer coverage and any effect on lock order or runtime behavior rather than adding locks solely to silence a diagnostic. Root is auditing global removal of all 43 function-level checklocksignore directives, independently of the narrower pending try-acquire decision.",
+      "updatedAt": "2026-12-05T23:47:16.513187+00:00",
+      "summary": "Add annotations where actual callers establish a locking invariant. Check analyzer coverage and any effect on lock order or runtime behavior rather than adding locks solely to silence a diagnostic. Root is auditing global removal of all 43 function-level checklocksignore directives, independently of the narrower pending try-acquire decision. User-required layering is global function-ignore removal first, remaining RWMutex analyzer gaps second, and try-acquire last; the narrower opening decision is held.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170060,7 +170068,7 @@
       "followup": {
         "globalFunctionIgnoreRemoval": {
           "owner": "root",
-          "state": "Active technical follow-up requested by Tamir; no new contributor decision",
+          "state": "Active root-owned migration; prerequisite before RWMutex gap fixes and try-acquire",
           "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
           "preflightProjection": "cb9966c831",
           "run": 47581586266,
@@ -170071,7 +170079,40 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Root diagnoses resulting contract/body gaps and qualifies a reviewable revision. Preserve narrower exact try-acquire source/opening decision."
+          "nextAction": "Root verifies wrapper identity and precise contracts, finishes global removal, then resolves remaining RWMutex analyzer gaps before try-acquire.",
+          "order": [
+            "Remove function-level suppression",
+            "Resolve remaining RWMutex analyzer gaps",
+            "Then checklockstryacquire"
+          ],
+          "preflight": {
+            "run": 47581586266,
+            "artifact": 15958653962,
+            "requestedNoGoTargets": 8,
+            "result": "Expected diagnostics in all eight targets; generated wrappers dominate, plus direct constructor and VFS/test ownership gaps"
+          },
+          "analyzerRemoval": {
+            "source": "cf3bcf8d87",
+            "scope": "Reject function syntax and remove fact propagation; field and line semantics preserved"
+          },
+          "wrapperContracts": {
+            "source": "792eea40fb",
+            "explicitCheckedContracts": 24,
+            "VFSHelpers": "3a95ac4f85",
+            "run": 47582353957,
+            "artifact": 15959505439,
+            "result": "Ordinary wrapper diagnostics cleared in selected targets; locking target retained two generated reports versus 46 earlier, from one remaining downgrade source across ISAs"
+          },
+          "stateify": {
+            "source": "e5f4da9f7d",
+            "scope": "No function-wide ignore emission remains",
+            "focusedRun": 47582867921,
+            "result": "No generated stateify diagnostics in atomicbitops/CPUID scope; dependency RWMutex primitive/downgrade diagnostics remain"
+          },
+          "downgradeContract": {
+            "source": "50c0e3f794",
+            "state": "Explicit forwarding contract prepared; integrated gate pending"
+          }
         }
       }
     },
@@ -192206,5 +192247,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T23:20:34.588645+00:00"
+  "updatedAt": "2026-12-05T23:47:16.513187+00:00"
 }
