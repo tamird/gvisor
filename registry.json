@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T14:16:03.325055+00:00",
+    "updatedAt": "2026-12-05T14:22:43.745552+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -177566,9 +177566,18 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
-      "summary": "Java JDI ThreadMemoryLeakTest recurred in main 56409: -Xmx7m, multiple Java heap OOMs, waitForVMDisconnect and 600-second timeout. The next retry got Hangup and the final retry passed. Failing-worker CPU/memory pressure counters were not present; underlying cause remains unresolved.",
+      "updatedAt": "2026-12-05T14:22:43.745552+00:00",
+      "summary": "Main56557 on exact165e66fa79 naturally repeated Java shard8 ThreadMemoryLeakTest: JDI Target VM Interface OutOfMemoryError and600s timeout (611081ms including handling). Retry clone terminated, then Hangup, final retry passed. Retained jtreg has no worker-pressure counters; cause remains unresolved. Other httpserver and MonitorVmStartTerminate failures are distinct.",
       "findings": [
+        {
+          "text": "Exact165e66fa79 main56557 shard8 repeated ThreadMemoryLeakTest.java with JDI Target VM Interface OutOfMemoryError and600s timeout including handling611081ms. Retry clone terminated, subsequent Hangup, final retry passed. Worker pressure absent from retained jtreg; eight-CPU/31GiB diagnostic retained, cause unknown. httpserver bugs/6725892 runtime test3 and MonitorVmStartTerminate timeout are separate observed failures.",
+          "evidence": [
+            {
+              "label": "Immutable main56557 Java shard8 job and retry history",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56557#01a245c1-f791-446e-8ee3-31fb4a08055e"
+            }
+          ]
+        },
         {
           "text": "The test deliberately limits the debugger heap to 7 MB. Its source already includes the upstream increase from 6 MB.",
           "evidence": [
@@ -177695,7 +177704,7 @@
           "url": "https://buildkite.com/gvisor/pipeline/builds/56409#01a23e65-32cb-46a7-96e7-b6027f248627"
         }
       ],
-      "nextStep": "Compare target and debugger scheduling under the original eight-CPU, approximately 31 GiB shard configuration. At a failing milestone, collect the worker's actual CPU and memory pressure alongside JDI progress.",
+      "nextStep": "Root follows a natural recurrence or changed evidence under the existing eight-CPU/approximately31GiB shard diagnostic. Retain missing worker-pressure counters and unresolved cause; no unchanged rerun or common-cause inference for other Java failures.",
       "technicalOwner": "CI flake triage",
       "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
       "lifecycleCoordination": {
@@ -177705,19 +177714,44 @@
       },
       "followup": {
         "owner": "root",
-        "curatedAt": "2026-12-04T01:07:41.525877+00:00",
-        "disposition": "Java JDI ThreadMemoryLeakTest recurred in main 56409: -Xmx7m, multiple Java heap OOMs, waitForVMDisconnect and 600-second timeout. The next retry got Hangup and the final retry passed. Failing-worker CPU/memory pressure counters were not present; underlying cause remains unresolved.",
-        "nextAction": "Compare target and debugger scheduling under the original eight-CPU, approximately 31 GiB shard configuration. At a failing milestone, collect the worker's actual CPU and memory pressure alongside JDI progress.",
+        "curatedAt": "2026-12-05T14:22:43.745552+00:00",
+        "disposition": "Main56557 on exact165e66fa79 naturally repeated Java shard8 ThreadMemoryLeakTest: JDI Target VM Interface OutOfMemoryError and600s timeout (611081ms including handling). Retry clone terminated, then Hangup, final retry passed. Retained jtreg has no worker-pressure counters; cause remains unresolved. Other httpserver and MonitorVmStartTerminate failures are distinct.",
+        "nextAction": "Root follows a natural recurrence or changed evidence under the existing eight-CPU/approximately31GiB shard diagnostic. Retain missing worker-pressure counters and unresolved cause; no unchanged rerun or common-cause inference for other Java failures.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
         "latestRecurrence": {
-          "mainBuild": 56409,
-          "job": "01a23e65-32cb-46a7-96e7-b6027f248627",
-          "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
-          "finalProviderResult": "SUCCESS after retries",
+          "mainBuild": 56557,
+          "job": "01a245c1-f791-446e-8ee3-31fb4a08055e",
+          "sourceHead": "165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
+          "test": "com/sun/jdi/ThreadMemoryLeakTest.java",
+          "shard": 8,
+          "symptom": "OutOfMemoryError in JDI Target VM Interface;600s timeout including handling611081ms",
+          "retryHistory": [
+            "Retry clone terminated",
+            "Subsequent Hangup",
+            "Final retry passed"
+          ],
           "pressureCountersAvailable": false,
-          "cause": "unresolved",
-          "provenance": "Root inspected attached jtreg and retry outcomes; no new provider read/collector by writer."
-        }
+          "workerDiagnostic": "Original eight-CPU, approximately31GiB configuration retained; no pressure measurement in retained jtreg log",
+          "cause": "Unresolved",
+          "distinctOtherFailures": [
+            "httpserver bugs/6725892 runtime test3 failure",
+            "MonitorVmStartTerminate timeout"
+          ],
+          "otherFailureScope": "Distinct Java failures, not evidence of the JDI recurrence cause",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56557#01a245c1-f791-446e-8ee3-31fb4a08055e",
+          "provenance": "Root retained jtreg/retry audit; no new run or provider polling by tracker writer"
+        },
+        "historicalRecurrences": [
+          {
+            "mainBuild": 56409,
+            "job": "01a23e65-32cb-46a7-96e7-b6027f248627",
+            "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
+            "finalProviderResult": "SUCCESS after retries",
+            "pressureCountersAvailable": false,
+            "cause": "unresolved",
+            "provenance": "Root inspected attached jtreg and retry outcomes; no new provider read/collector by writer."
+          }
+        ]
       }
     },
     {
@@ -189430,5 +189464,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T14:16:03.325055+00:00"
+  "updatedAt": "2026-12-05T14:22:43.745552+00:00"
 }
