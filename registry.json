@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T07:51:20.622839+00:00",
+    "updatedAt": "2026-12-05T08:47:12.777078+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3018,12 +3018,12 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": null,
-      "updatedAt": "2026-11-26T17:20:00.247741+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "summary": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
       "followup": {
         "disposition": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
         "owner": "root",
-        "nextAction": "After #16868 actually integrates, reuse the exact retained three-suppression removal patch and integration proof on #14361, then reassess current source. No separate premature source question; Conn identity suppression stays unchanged.",
+        "nextAction": "Root follows #16868 integration and existing #14361 review/import/performance conditions; leave callback TODOs until checker integrates. No duplicate reply, First Pass retrigger or invented admission/source cause.",
         "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -3265,6 +3265,21 @@
           "removed": "Three matching callback suppressions/TODOs only in dependent integration, not public PR.",
           "retained": "Unrelated Conn identity ignore; independent runtime/performance/import holds.",
           "next": "Actual #16868 integration."
+        },
+        "independentCallbackValidation": {
+          "head": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+          "checker": "e2b94ed8e4",
+          "source": "Ayush delegated inline review",
+          "url": "https://github.com/gvisor/gvisor/pull/14361#discussion_r4800324990",
+          "scope": "Seven individual suppressions across two WithChildrenMu sites and destroyLocked removed in independent integration; all four owning Nogo targets passed",
+          "disposition": "Agreed leave TODOs until #16868 integrates; no resolved-comment reopening or duplicate reply",
+          "limits": "Existing Conn identity ignore and independent performance/import holds remain"
+        },
+        "currentAdmissionBoundary": {
+          "FirstPass": 3032,
+          "sourceHead": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
+          "failure": "Pipeline upload exit 80, no public job log; specific admission cause unverified",
+          "checkerPrerequisite": "16868 required First Pass clone failure and nybidari request remain; fork retrigger supports main pipeline only, no fork First Pass rerun performed"
         }
       },
       "head": "d5d4d36bb4ff63e5750adf5a1306ffa7586ff754",
@@ -5715,7 +5730,7 @@
       "summary": "Current-source projection ccc12c16da selected 12 sentry/gofer leaves passed on the same TestRunner reporting 6.18.57 aarch64, including five original failing leaves. KVM/coretags skipped; full mixed suite remains unverified. Provider #14129 replaces closed #11090; historical ARM64 qualification retains its original source/kernel scope.",
       "repo": "buildbuddy-io/buildbuddy",
       "number": 13603,
-      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "evidence": [
         {
           "label": "ARM64 Linux and Netstack handshakes, LLVM actions and both packet captures",
@@ -5768,6 +5783,10 @@
         {
           "label": "Current-source ARM64 selected posture",
           "url": "https://github.com/tamird/gvisor/actions/runs/47493474101/artifacts/15921028464"
+        },
+        {
+          "label": "Historical ARM leaves passed; packaging failed afterward",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47495412978/artifacts/15922354478"
         }
       ],
       "reviewWatch": {
@@ -5811,7 +5830,21 @@
         },
         "historicalPostureSummaries": [
           "Both PacketImpact handshake targets passed uncached on Ubuntu ARM64 Firecracker workers with root and IPv6 requested. The native Linux and Netstack captures each show an IPv4 handshake and the full 11-byte payload. The previous attempt was still building when it timed out.\n\nThe shared BuildBuddy pool ran all nine docprocessor cases on an ARM64 Firecracker guest as UID 0 with IPv6 networking requested. A separate shared Linux 5.10.0 guest enforced a seccomp filter on both threads but reported the new filter count on only one. Linux 6.1 was tested under QEMU.\n\nThe earlier ARM64 Podman request was unscheduled and ran zero tests. Podman still needs its own image, nonroot storage and default networking checked. Nested KVM, 64 KiB pages and selection of a particular guest kernel each need separate evidence."
-        ]
+        ],
+        "historicalARMRepairedBootstrapResult": {
+          "source": "e3812508dd",
+          "workflow": "55c2e03a",
+          "run": 47495412978,
+          "artifact": 15922354478,
+          "kernelFromSameTestRunner": "6.18.57 aarch64",
+          "originalLeavesPassed": 10,
+          "skipped": "KVM/coretags",
+          "overall": "Bazel FAIL after Go PASS; old image lacks file and zip, so Bazel test-setup.sh cannot create outputs.zip",
+          "actions": 6352,
+          "remoteHits": 1891,
+          "actualRemote": 2404,
+          "scope": "No same-run or old full mixed-matrix clearance. Current-source 12-leaf green remains separate."
+        }
       }
     },
     {
@@ -17021,7 +17054,7 @@
       "url": "https://github.com/tamird/gvisor/commit/227dd552c",
       "status": "Remote ARM64 selection verified; full unit and QEMU SDK runs remain incomplete",
       "summary": "The mixed unit and non-hybrid profile selectors submit eligible ARM64 Firecracker tests while keeping independent KVM and Nogo exclusions. The original workflow ran all 23 selector tests on a remote AMD64 worker. The new case exercised a retained graph of 29 configured ARM64 actions for 15 owners. These were selection checks; the 15 workloads were not executed by this run.\n\nOn a native ARM64 Ubuntu 22.04 worker, Bazel ran the docprocessor (9 cases), Go SDK (49), and Python SDK (43) tests at 38745c527. All three test targets ran uncached and passed. Nogo analyzed the standard library and produced 10,895,578 bytes of facts.\n\nAn AMD64 worker built the ARM64 kernel and ext4 guest image at 38745c527. The image assembly action now selects tar for the worker’s architecture. Its output digests matched the Bazel build report.\n\nAt its deadline the AMD64/ARM64 unit run at d943b4a177 had attempted 656 of 668 targets: 174,566 cases passed, 52 failed and 69 skipped. Five more targets passed all 34 cases on the same source. The root build test and both AMD64 NVIDIA tests ran in a second job. A native ARM64 run executed both NVIDIA tests: 60 cases passed, and nine skipped for unavailable driver sources. Only the AMD64 and ARM64 cgroup tests still have no attempt at d943b4a177. Both passed on the corrected source in #16496.\n\nOf 357 analyzer-dependent targets, 356 built; the remaining cgroup target required local compilation. These builds do not count as test attempts. The ARM64 SDK and docprocessor guest run separately stopped before any of its 58 cases because QEMU exhausted temporary disk.\n\nRelease qualification is separate. On cb548161f5, the mixed release smoke ran 32 cases successfully and skipped one bwrap case. AMD64 ran in Firecracker and ARM64 under QEMU. The optimized releases have also passed CLI checks on both native architectures.\n\nWith the rules_go coverage change in #16507, the coordinator and Sentry built on AMD64 and ARM64. On AMD64 both the coverage and race-plus-coverage releases reported Sentry source lines and passed the KCOV syscall test. At d837256cb, the instrumented releases passed KCOV with systrap and ptrace in AMD64 Firecracker and ARM64 QEMU guests. Native ARM64 KCOV at 38745c527 remains unmeasured.",
-      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "38745c527784376e0b5d915fe5ebd85e1d1385fd",
@@ -17144,6 +17177,20 @@
             }
           },
           "nextAction": "Use current selected results and actual worker/kernel identity; preserve unverified mixed-suite, KVM, coretags and other architecture/hardware scopes."
+        },
+        "historicalARMRepairedBootstrapResult": {
+          "source": "e3812508dd",
+          "workflow": "55c2e03a",
+          "run": 47495412978,
+          "artifact": 15922354478,
+          "kernelFromSameTestRunner": "6.18.57 aarch64",
+          "originalLeavesPassed": 10,
+          "skipped": "KVM/coretags",
+          "overall": "Bazel FAIL after Go PASS; old image lacks file and zip, so Bazel test-setup.sh cannot create outputs.zip",
+          "actions": 6352,
+          "remoteHits": 1891,
+          "actualRemote": 2404,
+          "scope": "No same-run or old full mixed-matrix clearance. Current-source 12-leaf green remains separate."
         }
       },
       "evidence": [
@@ -18862,6 +18909,10 @@
         {
           "label": "Current-source ARM64 selected posture",
           "url": "https://github.com/tamird/gvisor/actions/runs/47493474101/artifacts/15921028464"
+        },
+        {
+          "label": "Historical ARM leaves passed; packaging failed afterward",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47495412978/artifacts/15922354478"
         }
       ],
       "links": [
@@ -41037,19 +41088,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "tcp-repeated-rto-ssthresh",
-      "head": "0ae405ec7d1ace5894645c28910c69605c0de20e",
+      "head": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
       "title": "Avoid redundant TCP ssthresh cuts on timeout",
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
-      "summary": "Linux repeated closed-window threshold reply is posted, and Lucas is re-requested. Scoped24-pair broad throughput A/B remains estimation-only; no repeated-RTO-specific benefit or full-network qualification claim.",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "summary": "Current exact 4fcc431aa6 is MERGEABLE; 335 zero-context edit records match the earlier source with context-only range-diff changes. Lucas approved this exact head; xinzhong already requested. 14 checks successful, 2 skipped, maintainer-approval pending. Prior throughput evidence retains its original source/scope; no new rebase or review ask.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0ae405ec7d1ace5894645c28910c69605c0de20e",
+        "sourceHead": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
         "observedAt": "2026-11-20T23:31:27.372182+00:00",
-        "disposition": "Linux repeated closed-window threshold reply is posted, and Lucas is re-requested. Scoped24-pair broad throughput A/B remains estimation-only; no repeated-RTO-specific benefit or full-network qualification claim.",
-        "nextAction": "Follow Lucas response and assess remaining source/performance publication gates. No duplicate re-request or extra samples.",
+        "disposition": "Current exact 4fcc431aa6 is MERGEABLE; 335 zero-context edit records match the earlier source with context-only range-diff changes. Lucas approved this exact head; xinzhong already requested. 14 checks successful, 2 skipped, maintainer-approval pending. Prior throughput evidence retains its original source/scope; no new rebase or review ask.",
+        "nextAction": "Root follows the existing xinzhong request and authoritative maintainer-approval gate on exact 4fcc431aa6. No duplicate ask, source rebase or broad performance claim.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16419",
           "https://github.com/google/gvisor/pull/16419#discussion_r4504268180",
@@ -41088,9 +41139,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45710153246",
           "https://github.com/gvisor/gvisor/pull/16419#discussion_r4719441892"
         ],
-        "recheckCondition": "Substantive author/reviewer/importing-owner response or changed source/evidence.",
+        "recheckCondition": "Exact current-head review/gate/source change.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "mergeable": "CONFLICTING",
+        "mergeable": "MERGEABLE",
         "qualificationHistory": [
           {
             "disposition": "Live audit confirmed the unchanged published head remains CONFLICTING. Existing approvals and qualification remain bound to their recorded revisions.",
@@ -41207,7 +41258,7 @@
           ]
         },
         "remainingNetworkOutcomeOwner": "tcp_conflict",
-        "curatedAt": "2026-11-27T12:43:45.159584+00:00",
+        "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "ciExecutionAuthorization": {
           "status": "Authorized CI-only; held for permanent Bazel mechanism migration",
           "owner": "root",
@@ -41290,6 +41341,29 @@
             1.6726
           ],
           "limits": "Exact product hashes, 50 raw transfers, placement and cleanup verified. Frozen A/A +1.2751% interval[-1.1830,+3.7943] was not bias-subtracted. No equivalence/full-network/repeated-RTO-specific benefit claim."
+        },
+        "historicalNativeDispositions": [
+          {
+            "head": "0ae405ec7d1ace5894645c28910c69605c0de20e",
+            "disposition": "Linux repeated closed-window threshold reply is posted, and Lucas is re-requested. Scoped24-pair broad throughput A/B remains estimation-only; no repeated-RTO-specific benefit or full-network qualification claim.",
+            "mergeable": "CONFLICTING"
+          }
+        ],
+        "latestNativeReview": {
+          "head": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
+          "reviewer": "Lucas",
+          "event": "APPROVED",
+          "review": 6156013851,
+          "url": "https://github.com/gvisor/gvisor/pull/16419#pullrequestreview-6156013851",
+          "requests": [
+            "xinzhong"
+          ],
+          "checks": {
+            "successful": 14,
+            "skipped": 2,
+            "maintainerApproval": "PENDING"
+          },
+          "equivalence": "335 zero-context source edit records identical; range-diff context shifted"
         }
       },
       "evidence": [
@@ -43996,7 +44070,7 @@
       "group": "runtime",
       "status": "open",
       "summary": "The published repair keeps the original SACK recovery boundary and promptly replaces a lost repair when a fresh SACK identifies it. A repeated SACK alone does not trigger a retransmission. Tamir marked the qualified single-commit head ready for review on November 8.",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44128,7 +44202,70 @@
         "recheckCondition": "Valid source-bound broad performance/A/A evidence or substantive new source/review guidance; prose correction 428e8fdf is complete.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-11-26T00:39:54.598989+00:00",
-        "base": "eb263e1f414d0bceaf10decea6c73e2c77332112"
+        "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
+        "currentBaselineQualification": {
+          "owner": "root",
+          "baselineNativePrefix": "b89fa5cb56",
+          "baselineChildPrefix": "86b28b4710",
+          "baselineProducts": {
+            "run": 47496807202,
+            "artifact": 15922753558,
+            "state": "PASS"
+          },
+          "initialPreflight": {
+            "run": 47497262397,
+            "result": "Missing platform metadata after first child; retained failure"
+          },
+          "correctedPreflight": {
+            "run": 47497644678,
+            "artifact": 15922779737,
+            "state": "PASS",
+            "scope": "Six visits; exact source/hashes, CPU0, namespace and child cleanup verified with existing platform+reap wrapper"
+          },
+          "AA": {
+            "run": 47497928265,
+            "artifact": 15923764883,
+            "state": "SUCCESS",
+            "baselineBothArms": "86b28b4710",
+            "flags": "opt + nostamp",
+            "transfers": 50,
+            "measuredPairs": 24,
+            "placement": "CPU0",
+            "identities": "Hashes verified",
+            "cleanup": "Child and network cleanup verified",
+            "method": "Established paired log-ratio method, reproduced old reference",
+            "estimatePercent": 0.66118,
+            "paired95IntervalPercent": [
+              -1.51393,
+              2.88433
+            ],
+            "medianMbps": {
+              "A": 8.035,
+              "B": 8.02
+            },
+            "scope": "No detected arm difference; no equivalence claim. Supports one matched A/B estimation after matched candidate products/prerequisites."
+          },
+          "candidate": "A/A control and matched candidate product export passed. Root owns one 24-pair matched A/B 47500810188; no candidate outcome, source/publication approval or full-network gate implied.",
+          "scope": "Baseline same-source control only, no candidate result or full-network clearance.",
+          "candidateProductExport": {
+            "candidatePrefix": "428e8fdf",
+            "tree": "Verified exact against qualified c515",
+            "matchingCompilerProjection": "a6a8e49e7c",
+            "run": 47500598698,
+            "artifact": 15924297612,
+            "state": "SUCCESS",
+            "digests": "All manifest file digests independently verified; helper/script and toolchain identical to baseline, candidate tcp_proxy has different verified SHA",
+            "owner": "root"
+          },
+          "AB": {
+            "run": 47500810188,
+            "pairs": 24,
+            "state": "STARTED at handoff",
+            "owner": "root",
+            "method": "Same workload/affinity and established paired estimator only",
+            "limits": "No result, equivalence, stall-reproduction or publication conclusion"
+          }
+        }
       },
       "dcoAmendment": {
         "oldHead": "ffac28a03554b62419747c41f389bdc9bfe303d9",
@@ -47645,8 +47782,8 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-04T16:16:43.423386+00:00",
-      "summary": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open. Native DCO passed; both architecture Do checks are running and First Pass is pending.",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
           "label": "Latest exact-head review",
@@ -47897,8 +48034,8 @@
         "observedAt": "2026-11-24T20:51:36.949756+00:00",
         "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
-        "disposition": "Equivalent #16522 rebase 0487b60f71 is delivered, signed and signed off, with the factual notice posted. Native head is MERGEABLE/CHANGES_REQUESTED; Etienne is already requested and auto-merge is off. AMD64 and ARM64 public-toolchain binary builds passed, and the existing AMD64 export/archive evidence is retained. Private freestanding adapter integration remains open. Native DCO passed; both architecture Do checks are running and First Pass is pending.",
-        "nextAction": "Follow Etienne’s already-pending review, private freestanding adapter integration and actual exact-head native CI. Do not duplicate the notice/review request, rerun passed qualification, or infer the private gate is resolved.",
+        "disposition": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
+        "nextAction": "Root follows the existing Etienne review request and private freestanding adapter integration; react only to changed source/check/review evidence, no duplicate outreach or required-CI rerun.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -47926,8 +48063,8 @@
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682382293",
           "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
         ],
-        "recheckCondition": "Actual private-adapter/maintainer response, exact-head native CI or substantive integration/source event.",
-        "curatedAt": "2026-12-04T16:16:43.423386+00:00",
+        "recheckCondition": "Substantive reviewer/private-adapter feedback or actual current-head source/check change.",
+        "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
         "qualificationOwner": "approved_rebase_queue",
         "currentBaseQualification": {
@@ -48160,7 +48297,7 @@
           }
         ],
         "providerHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
-        "stage": "Equivalent current-base source delivered; private-adapter and maintainer gate retained.",
+        "stage": "Published checks green; maintainer/private adapter gate remains",
         "deliveredEquivalentRebase": {
           "oldHead": "c125b0e272ddb337b4c78588c79a86b2f5e228b6",
           "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
@@ -48818,6 +48955,13 @@
           "verifiedPendingReviewer": "EtiennePerot",
           "provenance": "Root actual post-push native readback; reused without duplicate provider reads.",
           "limits": "Native checks are incomplete; private adapter and changes-requested gate remain open."
+        },
+        "latestNativeMilestone": {
+          "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+          "checks": "All published checks green, no failures",
+          "reviewerRequest": "Etienne already requested",
+          "privateAdapter": "Open, unchanged",
+          "source": "Root retained live read"
         }
       },
       "dcoAmendment": {
@@ -91563,7 +91707,7 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-11-26T05:43:54.635646+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "summary": "On cd5b2a5a2, all ten offline Buildkite agent controls passed for the two-command source coordinator. Installed Bazelisk, matching plain Bazel, Go alone, and a mismatched Bazel with Go each selected Bazel 9.3.1. The native license job selected it too. Each shut down its own server and preserved the caller’s files. A mismatched Bazel without Go stopped in setup. Four controlled exit pairs exercised the rendered mixed-test and ARM64-build commands. Each ran both commands, reported both exit codes and failed the job if either command failed. The release install hooks, Bazel profiles and ARM64 target manifest were preserved.\n\nThe source coordinator built all 3,246 ARM64 roots on efaf79761 across six configurations. No root was missing, failed, or unexpected. The four runsc and Sentry coverage executables and the metric archive’s object member were AArch64. BuildBuddy executed 321 actions remotely and served 48,239 remote cache hits. This was a build of default outputs and ran zero tests.\n\nTamir approved 4eb27c408, which runs the statefile permission tests as UID 65534. Its BUILD rule selects //test/rbe:source_presubmit, introduced by its parent d78fe07a0. The test change ships with that configuration.\n\nOne mixed Bazel invocation built the 2,887 top-level build-only labels in their selected configurations and all 728 test targets. It executed 374 uncached test shards on native AMD64 workers and 374 on native ARM64 workers. Of the 748 shards, 747 passed. The ARM64 runsc/cmd shard failed its five Sentry posture comparisons. The five corresponding gofer comparisons passed. All five Sentry diffs report a thread with a different Seccomp_filters count from the process. The gofer cases check its environment. A separate hosted ARM64 6.8 run observed an extra pidfd on the fourth default Sentry repeat. A retained-helper control reproduced that observation on stock. Waiting through the proc umounter’s Go handle fixed it, and all ten original comparisons passed on the uninstrumented corrected runtime. The Linux 5.10 per-thread reporting failure remains open. In a two-thread control, the ARM64 Linux 5.10.0 worker enforced the filter on both threads but increased the procfs count only on the thread that installed it. The AMD64 Linux 6.18.57 worker increased both counts. Linux fixed that reporting bug and backported the fix to 5.10.60. In isolated QEMU guests, the public 5.10.0 image and BuildBuddy #11090’s proposed 6.1.0 image both enforced the filter on both threads. Only the 6.1.0 image reported the increase on both threads.\n\nThe separate native ARM64 wildcard selects //runsc:runsc_race_coverage, //runsc/cmd/sentry:gvisor_sentry_race_coverage and //pkg/metric:metric_cc_proto. Across all 11 mixed cquery partitions, encompassing 16,709 distinct pkg/runsc rows, those three targets and their generated output paths appeared only in AMD64 configurations. Both inventories used the same source tree, 4305e961c. The mixed selection on 4305e961c omitted those ARM64 defaults. The local Go standard-library analyzer could not run with processwrapper-sandbox, so the comparison produced no new binaries. The separate native wildcard projection also omitted some selected rows.\n\nA targeted build on x86_64 produced the three ARM64 defaults for //pkg/metric:metric_cc_proto: the generated C++ source, header and libmetric_proto.a. The archive contained an AArch64 ELF object. A separate analysis of coordinator change efaf79761 selected all 3,246 original ARM64 root labels (2,882 build-only labels and 364 existing test labels), with zero missing or extra. It checked 321 roots outside pkg and runsc, including four aliases. Eight shell controls checked propagation of build and test failures. The 747 passing shards out of 748 belong to the earlier mixed test execution.\n\nThe frozen local qualifier (7b920f2cd) checks which labels belong to each of the six Bazel configuration groups across all 3,246 roots. It compares CPU, platform, mnemonic and tool-configuration flag, then inspects the metric archive and four runsc and Sentry ELF binaries. In the earlier mixed analysis and physical run, all 728 test labels kept their original group membership while every raw configuration checksum changed. The separate PacketImpact family analysis on 61a9e54af selected all 164 mixed tests. Dependency build failures prevented any of them from running. The pristine baseline was a separate qualification step.\n\nOnce the common RBE source presubmit runs the native AMD64 netfilter syscall test upstream, it can replace the “Nftables native syscall tests” Buildkite step and its nftables-syscall-runc-tests Make target. On fork 1b8d903a7, AMD64 Linux 6.18.57 matched all 267 named Buildkite results (262 passed, five skipped). ARM64 Linux 5.10.0 passed six and skipped 261. The test’s kernel-version guard accounted for all 256 additional skips. The separate “Nftables docker tests” step still uses the image.\n\nOn fork 1bda86e0c, the two ARM64 guest syscall suites expanded to the same 915 test labels as Buildkite #53930: 907 syscall and eight rtnetlink owners, comprising 257 ptrace and 658 systrap variants. Their shard counts yield 1,671 runs. The query found 87 ordinary performance variants and zero ARM64 companions for them. Buildkite also selected 2,837 build-only roots. This query measured test membership and attributes; whole-lane execution and build-only coverage remain open. Buildkite’s Make target supplied --cxxopt=-Werror, which the mixed profile at 1bda86e0c did not set.\n\nOf those 2,837 additional labels in the earlier configured-root census, 2,525 are generated test launchers and 312 are other build roots. Following the ARM/Linux srcs, data and deps from the 257 selected fixtures in the source reaches 305 of the 312. Five remaining binaries cover the other seven labels: memfd_test, sigaltstack_test and the three socket_bind_to_device test binaries, including their sigaltstack_check and socket_bind_to_device_util dependencies. Earlier builds linked all five ARM64 binaries and sigaltstack_check, then verified the same outputs by digest. The mixed selector at 1bda86e0c omitted those five build roots.\n\nFive owners on 1bda86e0c ran uncached on native ARM64 Ubuntu Firecracker workers. Ptrace uname and systrap uname with directfs each passed all four named cases, with zero skips. Three rtnetlink owners failed before their guest scripts started: systrap bridge, ptrace bridge and systrap setlink. All three logged a connection reset in containerManager.SetNetworkArgs during default-loopback setup, produced empty XML, and reached zero fixture assertions. On the original systrap bridge run, its filesystem gofer exited after the read-only bind remount of the root filesystem returned EBUSY. Runsc then reported the SetNetworkArgs reset. The log does not identify what kept the mount busy. The ptrace bridge and systrap setlink TestRunners used the same verified AArch64 runsc (SHA-256 552148f89…) and Sentry (132e77dfd…). The initial uname test binary was linked on an AMD64 distroless worker.\n\nAll five original TestRunners received 1,000 millicpu. The effective memory estimates were 300 MB for each uname owner and 220 MB for each rtnetlink owner. Repeating systrap setlink with its original timeout, Linux 5.10.0 and CPUs 0–3 raised the VM’s measured MemTotal from 186,960 KiB to 508,760 KiB with a 512 MB request. Both runs failed in SetNetworkArgs before the guest script started, and the VM’s oom_kill counter stayed at zero in both.\n\nUsing test scratch for overlay backing in 0a851bf99 let all three rtnetlink tests start on Ubuntu. Each guest then failed because ip was missing. With the same source and the existing pinned Istio networking image, both bridge variants each delivered two distinct TCP messages, and systrap setlink verified the MTU, rename, MAC address and three cleanup checks. Across the six uncached ARM64 Firecracker tests, / and /tmp had mount ID 25 and TEST_TMPDIR had mount ID 38. Both images used the same runsc and Sentry binaries, and each action received 1 CPU and 220 MB. The standalone gVisor proposal changes only the overlay backing path. The networking image remains a separate fork integration.\n\nOn research/mixed-arm64-syscalls at 6ed4ed427, Bazel ran //test/rtnetlink:arm64_syscalls through its checked-in worker settings. All eight bridge, route, setlink and veth owners passed across ptrace and systrap on uncached native ARM64 Firecracker TestRunners using the pinned Istio networking image. Each bridge delivered two TCP messages. Both route tests observed two, one and then zero routes to 10.0.0.0/24 after successive deletions and recovered the original routing table. Both veth tests checked the restricted move and exited successfully. Bazel exited zero. All 3,777 recorded compile and link actions were AMD64 scratch-worker cache hits. Together with the two earlier uname owners, 10 distinct owners have passed out of the 915 selected for the ARM64 syscall lane. The full 1,671-shard guest run remains open.\n\nThe mixed ARM64 selector at fbeacd531 adds the five standalone syscall binaries. Both single-architecture profiles select zero of those five through the new group. Aquery showed -Werror last on the native, guest and standalone C++ fixtures and their checked dependencies. The unrelated AMD64 control kept -Wno-error. In the first build on 9ae8c6df6, Clang rejected two delete signatures missing noexcept. No test ran. The fork then integrated #15368 at 403195966.\n\nOn the corrected source, AMD64 scratch workers cross-linked all five AArch64 standalone binaries and the native RSEQ test binary. All six links were fresh. The three socket links consumed the same socket_bind_to_device_util object. The separate sigaltstack_check and freestanding RSEQ helper outputs matched their cached ARM64 links. One uncached native ARM64 Firecracker TestRunner passed all 13 RSEQ cases with no skips. The five standalone binaries were build-only. The allocator contract test did not run. Guest coverage remains 10 of 915 owners across the earlier runs.\n\nA historical ARM64 archive contains 1,671 XML reports matching all 915 selected owner names. For 46 owners, every recorded case was skipped or suppressed (392 skipped, 22 suppressed). Seven UDP external-networking owners accounted for 176 setup skips because the fixture found loopback but no addressed non-loopback interface.\n\nThe mixed fork at 6daca2aa7 selects 1,171 existing AMD64 syscall owners, comprising the same 257 ptrace and 658 systrap names as ARM64, plus 256 native Linux owners. Adding the 257 KVM owners and the separate tcp_serv_nogo analyzer reproduces all 1,429 Buildkite #53930 names. The three AMD64 smoke tests ran uncached on Firecracker. Native and ptrace uname each passed all four cases with no skips. The systrap bridge on the networking image delivered both TCP payloads and removed its bridge and namespaces. Its shell transcript records the results. The XML is empty. The October Actions/Docker qualification ran 1,172 owners on an earlier source and host route. Of those, 1,164 passed and eight native owners failed.\n\nBuildkite selected 3,753 AMD64 labels, comprising 1,429 tests and 2,324 build-only labels. Bazel loading identified 2,012 allsave wrappers and 312 other producers. The ordinary AMD64 suite reaches all 224 distinct fixture labels used by those wrappers. Five standalone fixture roots, their signal-stack helper and their shared socket utility were missing from the AMD64 closure. Two older RSEQ rules have since been replaced by the native rseq binary.\n\nOn mixed fork a023961f0, building //test/syscalls:standalone_fixtures produced six AMD64 ELF executables in fresh LLVM link actions on scratch workers. The outputs were memfd_test, sigaltstack_test, sigaltstack_check and three socket_bind_to_device binaries. All three socket links consumed the same verified utility object. The ARM64 configured query returned the same five default output paths as the previous ARM64 build. This invocation built the AMD64 fixture group only and ran no tests. This comparison did not build the 2,012 wrapper outputs or the full wildcard.\n\nOn ARM64, all 176 UDP cases in the seven original guest owners also skipped on fbeacd531 for lack of an addressed non-loopback interface. Adding a dummy interface failed with EOPNOTSUPP before GTest in all nine guest and native owners. On the separate fork at ff35512db, a bridge with no ports let all 176 guest cases pass. IPv4 native and IPv4 host-network systrap had passing TestResults. The other six guest wrappers failed because runsc warned that Linux had rejected the raw socket receive and send buffer requests on eth0 (4,194,304 bytes requested, 425,984 available). Native IPv6 passed six of eight cases. Both multicast join/leave cases sent 200 bytes but timed out receiving them. Their sender bound ::1 without selecting loopback as the multicast output interface. The receiver had joined on loopback.\n\nThe corrected fork at cf2339899 passed all eight uncached Firecracker TestRunners. Seven ARM64 owners passed 146 cases, and the original AMD64 native IPv6 owner passed all eight cases. None skipped. Both native IPv6 multicast joins selected loopback on the sender and received the payload. Each of the six Netstack logs retained the two eth0 socket-buffer warnings and the usable 425,984-byte buffer size. The earlier IPv4 ARM64 native and host-network controls each passed 38 cases on ff35512db. On the separate standalone patch e1a7eb4e5, one AMD64 systrap case passed and completed 11 restores. Bazel exited 0. The reporting script failed to recognize the BEP finish identifier.\n\nOn a023961f0, two uncached native AMD64 TestRunners used Linux 6.18.57. All six selected read-only ip6tables socket-option cases passed. The other 16 cases did not run. Both cgroup2 transfer cases failed with EPERM on their first cgroup2 mount, before either could exercise the transfer to v1. The earlier October failures occurred later, when mounting v1.",
       "evidence": [
         {
@@ -92381,6 +92525,26 @@
           "merge": "b7e93ffc4474132319ed027317c9b97808d56421",
           "state": "fulfilled",
           "scope": "Landed shared Bazelisk launcher;does not satisfy independent consumer/worker/source gates"
+        },
+        "currentManifestQualification": {
+          "owner": "root",
+          "rawOutputPosture": {
+            "run": 47496984103,
+            "state": "SUCCESS"
+          },
+          "fullManifestRuns": [
+            47497696839,
+            47497702124
+          ],
+          "scope": "Positional scope only, exact source/result identities retained by root; outcomes pending at handoff, no mirror watcher",
+          "earlyUsageErrors": {
+            "runs": [
+              47497485830,
+              47497491161
+            ],
+            "workExecuted": false
+          },
+          "nextAction": "Root consumes existing completion results; no duplicate dispatch or source/publication decision."
         }
       },
       "links": [
@@ -129546,7 +129710,8 @@
           "N2Host": "Actual /dev/kvm present",
           "profile": "crun preloaded profile unconfined; no suitable enforcing profile found",
           "cleanup": "Disposable images/buckets, Spot profile VM and boot disk removed",
-          "scope": "No access changes or device workload. Supported operator-loaded enforcing profile and Linux runtime admission still needed."
+          "scope": "No access changes or device workload. Supported operator-loaded enforcing profile and Linux runtime admission still needed.",
+          "supersededBy": "privateSpotPayloadProof; RW attachment plus host read-only ISO mount supersedes the rejected GCE RO+autoDelete combination."
         },
         "qualificationBootstrapFix": {
           "owner": "root",
@@ -129564,9 +129729,27 @@
             "scope": "No-helper source verified the qualification bootstrap; no broader workload or cloud-policy clearance inferred"
           },
           "holds": "Existing source/publication and cloud go/no-go conditions remain independent"
+        },
+        "privateSpotPayloadProof": {
+          "owner": "root",
+          "instance": "gvisor-pilot-payload-1796459216",
+          "attachment": "RW as GCE requires for auto-delete",
+          "hostMount": "ISO9660 ro,nodev,nosuid,noexec; static executor SHA256 ef7df253ce1e85c530eef218aa9a26c0f367c8daca6879b7e27a20c3705edabe verified then unmounted",
+          "cleanup": "Both disks auto-deleted; VM, image, bucket and task-local files verified removed",
+          "serviceAccount": "None",
+          "workload": "None",
+          "scope": "Private payload transport proof only; operator-loaded enforcing policy remains exact blocker"
+        },
+        "privatePilotSource": {
+          "head": "2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a",
+          "url": "https://github.com/tamird/gvisor/commit/2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a",
+          "state": "Fork ref verified",
+          "behavior": "Zero workers by default; preloaded enforcing profile required before credentials; checksum and umount before registration",
+          "validation": "Terraform fmt/schema google 7.21; empty plan No changes; two planned Spot/private/templates with auto-delete+7200s; syntax/independent review CLEAR",
+          "scope": "No apply or device workload; no access changes/new user decision"
         }
       },
-      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -129985,6 +130168,10 @@
         {
           "label": "No-helper-source bootstrap fix qualification",
           "url": "https://github.com/tamird/gvisor/actions/runs/47494855619/artifacts/15922041145"
+        },
+        {
+          "label": "Validated private-payload pilot source",
+          "url": "https://github.com/tamird/gvisor/commit/2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a"
         }
       ],
       "additionalReviews": []
@@ -130510,24 +130697,24 @@
       "repo": "google/gvisor",
       "number": 17853,
       "group": "bazel",
-      "head": "3e39c3a0c85601525990460f46d124bb66c927f7",
+      "head": "cca395c8f555c16f22736fde3443838442418551",
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
       "status": "open",
-      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
-      "summary": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach.",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "summary": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
       "followup": {
         "owner": "root",
-        "sourceHead": "3e39c3a0c85601525990460f46d124bb66c927f7",
+        "sourceHead": "cca395c8f555c16f22736fde3443838442418551",
         "mergeable": "MERGEABLE",
-        "disposition": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach.",
-        "nextAction": "Root follows normal exact-head CI/reviewer events. Coverage jobs passed; six exit-1 causes remain unknown from public logs. No speculative source revision, manual retry or duplicate outreach.",
-        "recheckCondition": "Changed normal CI/review event or concrete diagnostic identifies a responsible mechanism.",
+        "disposition": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
+        "nextAction": "Root follows Milan/xinzhong review and actual required main-pipeline coverage on exact cca395c8f. Retain earlier coverage on its tested old head, no repeated rebase, manual retry or notification.",
+        "recheckCondition": "New exact-head review or required main-pipeline/coverage outcome.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
           "https://buildkite.com/gvisor/first-pass/builds/2284#01a1fdf6-a447-4ae0-a11b-c92ed46f78bc"
         ],
-        "curatedAt": "2026-12-04T22:11:40.270124+00:00",
+        "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -130697,6 +130884,32 @@
           },
           "provenance": "Root canonical public job/log inspection; no new CI or duplicate provider read",
           "scope": "Coverage execution passed; not full main success or an established cause for unrelated exits."
+        },
+        "historicalNativeDispositions": [
+          {
+            "head": "3e39c3a0c85601525990460f46d124bb66c927f7",
+            "disposition": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach.",
+            "mergeable": "MERGEABLE",
+            "summary": "Exact 3e39c3a0c main 56441 failed, while both affected coverage jobs passed: AMD64/default and ARM64/arm64, with 2543/2533 remote hits. Six other terminal jobs exited -1 without a causal public-log diagnostic. Preserve existing Milan approval/Xinzhong request; root follows normal status. No source change, retry or outreach."
+          }
+        ],
+        "deliveredEquivalentRecovery": {
+          "oldHead": "3e39c3a0c85601525990460f46d124bb66c927f7",
+          "head": "cca395c8f555c16f22736fde3443838442418551",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "equivalence": "All 45 per-file/add/delete records identical; only neighboring go_export alias conflict context retained",
+          "format": "Buildifier/whitespacePASS",
+          "DCO": "SUCCESS",
+          "FirstPass": {
+            "build": 4051,
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4051"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7434796272",
+          "review": "Milan prior approval dismissed; native re-request verified, xinzhong already requested",
+          "autoMerge": "Milan request remained visible immediately after push; no merge/auto-merge mutation",
+          "publication": "Exact lease verified; ordinary connector comment403 recovered through authorized same-principal gh fallback, tamird author verified",
+          "qualificationScope": "Old source coverage remains exact old-head evidence; main coverage lanes not run in First Pass"
         }
       },
       "reviewDecision": "APPROVED",
@@ -130705,6 +130918,14 @@
         {
           "label": "Exact-head milantracy approval",
           "url": "https://github.com/gvisor/gvisor/pull/17853#pullrequestreview-6185059277"
+        },
+        {
+          "label": "Equivalent source recovery notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7434796272"
+        },
+        {
+          "label": "Exact new-head First Pass 4051 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4051"
         }
       ]
     },
@@ -141088,16 +141309,16 @@
       "url": "https://github.com/google/gvisor/pull/18230",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
-      "summary": "Exact #18230 2e315d86cc has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "summary": "Exact #18230 2e315d86cc has Milan CHANGES_REQUESTED for a TPU pass-through workflow. The existing clarification asking which workflow is posted. Public tpu-vllm-tests route is known, but no workflow/worker is verified; root awaits reviewer route. Existing code/DCO approval and historical hardware/current strict-check evidence remain distinct.",
       "followup": {
         "owner": "root",
         "sourceHead": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
-        "curatedAt": "2026-12-05T04:16:33.804352+00:00",
+        "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "stage": "Published; collected native checks passed; review pending",
-        "disposition": "Exact #18230 2e315d86cc has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
-        "nextAction": "Root follows existing #18230 reviewer feedback on this exact head. No renewed source decision, duplicate outreach/qualification, source refresh or merge.",
-        "recheckCondition": "Substantive reviewer/source change or actual new native failure.",
+        "disposition": "Exact #18230 2e315d86cc has Milan CHANGES_REQUESTED for a TPU pass-through workflow. The existing clarification asking which workflow is posted. Public tpu-vllm-tests route is known, but no workflow/worker is verified; root awaits reviewer route. Existing code/DCO approval and historical hardware/current strict-check evidence remain distinct.",
+        "nextAction": "Await reviewer-supplied existing workflow route, then root qualifies exact head under the existing authorization. No provisioning/access expansion or extra outreach.",
+        "recheckCondition": "Reviewer supplies an existing TPU workflow/worker route or substantive source/review update.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18230",
           "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
@@ -141313,261 +141534,286 @@
         },
         "latestNativeMilestone": {
           "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
-          "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
-          "checks": {
-            "state": "SUCCESS",
-            "total": 15,
-            "reportedTotal": 15,
-            "supersededContexts": [],
-            "complete": true,
-            "contexts": [
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqF-A",
-                "name": "assign",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501214/job/145524164088",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Auto Assign",
-                "workflowId": "W_kwDOB9IlXs4SzK41",
-                "runNumber": 4303,
-                "runAttempt": 1,
-                "purpose": "reviewer-assignment"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqH0Q",
-                "name": "close",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501309/job/145524164561",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Close Banned PRs",
-                "workflowId": "W_kwDOB9IlXs4UKTw0",
-                "runNumber": 3747,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqLGg",
-                "name": "license-check",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501407/job/145524165402",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Dependency licenses",
-                "workflowId": "W_kwDOB9IlXs4ZXufC",
-                "runNumber": 1318,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqJQQ",
-                "name": "do-tests (amd64)",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501385/job/145524164929",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Do tests",
-                "workflowId": "W_kwDOB9IlXs4ZkR65",
-                "runNumber": 980,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqHpA",
-                "name": "gazelle",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501287/job/145524164516",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Gazelle",
-                "workflowId": "W_kwDOB9IlXs4WaLny",
-                "runNumber": 9954,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqJYg",
-                "name": "generate",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524164962",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Go",
-                "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-                "runNumber": 69792,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqIZg",
-                "name": "governance-check",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501400/job/145524164710",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Governance",
-                "workflowId": "W_kwDOB9IlXs4ZXufE",
-                "runNumber": 1318,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqJRQ",
-                "name": "fileheader",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501409/job/145524164933",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "License header",
-                "workflowId": "W_kwDOB9IlXs4U0Mzi",
-                "runNumber": 12095,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqHJg",
-                "name": "lint",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501327/job/145524164390",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Lint",
-                "workflowId": "W_kwDOB9IlXs4UkKPI",
-                "runNumber": 13363,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqG-A",
-                "name": "notify",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501350/job/145524164344",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Pull Request Change",
-                "workflowId": "W_kwDOB9IlXs4ZQb07",
-                "runNumber": 2924,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqKqg",
-                "name": "do-tests (arm64)",
-                "state": "SUCCESS",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501385/job/145524165290",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Do tests",
-                "workflowId": "W_kwDOB9IlXs4ZkR65",
-                "runNumber": 980,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqQcA",
-                "name": "build",
-                "state": "SKIPPED",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524166768",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Go",
-                "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-                "runNumber": 69792,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4eqQiQ",
-                "name": "push",
-                "state": "SKIPPED",
-                "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524166793",
-                "kind": "check-run",
-                "app": "GitHub Actions",
-                "appSlug": "github-actions",
-                "appId": "MDM6QXBwMTUzNjg=",
-                "workflow": "Go",
-                "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
-                "runNumber": 69792,
-                "runAttempt": 1,
-                "purpose": "validation"
-              },
-              {
-                "id": "CR_kwDOB9IlXs8AAAAh4epupg",
-                "name": "DCO",
-                "state": "SUCCESS",
-                "url": "https://github.com/cncf/dco2",
-                "kind": "check-run",
-                "app": "DCO-2",
-                "appSlug": "dco-2",
-                "appId": "A_kwHOAM1Res4ADt-2",
-                "workflow": null,
-                "workflowId": null,
-                "runNumber": null,
-                "runAttempt": null,
-                "purpose": "validation"
-              },
-              {
-                "id": "SC_kwDOB9IlXs8AAAAOI7vSWQ",
-                "name": "buildkite/first-pass/pr",
-                "state": "SUCCESS",
-                "url": "https://buildkite.com/gvisor/first-pass/builds/4038",
-                "description": "Build #4038 passed (12 minutes, 17 seconds)",
-                "app": null,
-                "kind": "status",
-                "purpose": "validation"
-              }
-            ]
-          },
-          "reviewDecision": "REVIEW_REQUIRED",
-          "mergeable": "MERGEABLE",
-          "reviewRequests": [
-            {
-              "__typename": "User",
-              "login": "manninglucas"
+          "reviewDecision": "CHANGES_REQUESTED",
+          "reviewer": "milantracy",
+          "review": 6201663383,
+          "reviewURL": "https://github.com/gvisor/gvisor/pull/18230#pullrequestreview-6201663383",
+          "request": "TPU pass-through workflow qualification",
+          "reply": "https://github.com/gvisor/gvisor/pull/18230#issuecomment-7434853981",
+          "replyAuthor": "tamird",
+          "replyScope": "Authorized clarification asks which existing workflow; posted/read back, no new source or user decision",
+          "route": "Exact public Make tpu-vllm-tests installs --tpuproxy and runs //test/tpu:vllm_test; no verified public TPU workflow/worker. Personal KVM/GPU pilot TPU API not enabled.",
+          "nextAction": "Await reviewer-supplied existing workflow route, then root qualifies exact head under the existing authorization. No provisioning/access expansion or extra outreach."
+        },
+        "historicalNativeMilestones": [
+          {
+            "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
+            "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
+            "checks": {
+              "state": "SUCCESS",
+              "total": 15,
+              "reportedTotal": 15,
+              "supersededContexts": [],
+              "complete": true,
+              "contexts": [
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqF-A",
+                  "name": "assign",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501214/job/145524164088",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Auto Assign",
+                  "workflowId": "W_kwDOB9IlXs4SzK41",
+                  "runNumber": 4303,
+                  "runAttempt": 1,
+                  "purpose": "reviewer-assignment"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqH0Q",
+                  "name": "close",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501309/job/145524164561",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Close Banned PRs",
+                  "workflowId": "W_kwDOB9IlXs4UKTw0",
+                  "runNumber": 3747,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqLGg",
+                  "name": "license-check",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501407/job/145524165402",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Dependency licenses",
+                  "workflowId": "W_kwDOB9IlXs4ZXufC",
+                  "runNumber": 1318,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqJQQ",
+                  "name": "do-tests (amd64)",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501385/job/145524164929",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Do tests",
+                  "workflowId": "W_kwDOB9IlXs4ZkR65",
+                  "runNumber": 980,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqHpA",
+                  "name": "gazelle",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501287/job/145524164516",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Gazelle",
+                  "workflowId": "W_kwDOB9IlXs4WaLny",
+                  "runNumber": 9954,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqJYg",
+                  "name": "generate",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524164962",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Go",
+                  "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+                  "runNumber": 69792,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqIZg",
+                  "name": "governance-check",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501400/job/145524164710",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Governance",
+                  "workflowId": "W_kwDOB9IlXs4ZXufE",
+                  "runNumber": 1318,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqJRQ",
+                  "name": "fileheader",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501409/job/145524164933",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "License header",
+                  "workflowId": "W_kwDOB9IlXs4U0Mzi",
+                  "runNumber": 12095,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqHJg",
+                  "name": "lint",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501327/job/145524164390",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Lint",
+                  "workflowId": "W_kwDOB9IlXs4UkKPI",
+                  "runNumber": 13363,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqG-A",
+                  "name": "notify",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501350/job/145524164344",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Pull Request Change",
+                  "workflowId": "W_kwDOB9IlXs4ZQb07",
+                  "runNumber": 2924,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqKqg",
+                  "name": "do-tests (arm64)",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501385/job/145524165290",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Do tests",
+                  "workflowId": "W_kwDOB9IlXs4ZkR65",
+                  "runNumber": 980,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqQcA",
+                  "name": "build",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524166768",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Go",
+                  "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+                  "runNumber": 69792,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4eqQiQ",
+                  "name": "push",
+                  "state": "SKIPPED",
+                  "url": "https://github.com/gvisor/gvisor/actions/runs/47472501490/job/145524166793",
+                  "kind": "check-run",
+                  "app": "GitHub Actions",
+                  "appSlug": "github-actions",
+                  "appId": "MDM6QXBwMTUzNjg=",
+                  "workflow": "Go",
+                  "workflowId": "MDg6V29ya2Zsb3cxMjc5NTY5",
+                  "runNumber": 69792,
+                  "runAttempt": 1,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "CR_kwDOB9IlXs8AAAAh4epupg",
+                  "name": "DCO",
+                  "state": "SUCCESS",
+                  "url": "https://github.com/cncf/dco2",
+                  "kind": "check-run",
+                  "app": "DCO-2",
+                  "appSlug": "dco-2",
+                  "appId": "A_kwHOAM1Res4ADt-2",
+                  "workflow": null,
+                  "workflowId": null,
+                  "runNumber": null,
+                  "runAttempt": null,
+                  "purpose": "validation"
+                },
+                {
+                  "id": "SC_kwDOB9IlXs8AAAAOI7vSWQ",
+                  "name": "buildkite/first-pass/pr",
+                  "state": "SUCCESS",
+                  "url": "https://buildkite.com/gvisor/first-pass/builds/4038",
+                  "description": "Build #4038 passed (12 minutes, 17 seconds)",
+                  "app": null,
+                  "kind": "status",
+                  "purpose": "validation"
+                }
+              ]
             },
-            {
-              "__typename": "User",
-              "login": "rexren-gif"
+            "reviewDecision": "REVIEW_REQUIRED",
+            "mergeable": "MERGEABLE",
+            "reviewRequests": [
+              {
+                "__typename": "User",
+                "login": "manninglucas"
+              },
+              {
+                "__typename": "User",
+                "login": "rexren-gif"
+              }
+            ],
+            "scope": "13successful checks and two skipped Go build/push jobs; generate itself succeeded",
+            "FirstPass": {
+              "id": "SC_kwDOB9IlXs8AAAAOI7vSWQ",
+              "name": "buildkite/first-pass/pr",
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/4038",
+              "description": "Build #4038 passed (12 minutes, 17 seconds)",
+              "app": null,
+              "kind": "status",
+              "purpose": "validation"
             }
-          ],
-          "scope": "13successful checks and two skipped Go build/push jobs; generate itself succeeded",
-          "FirstPass": {
-            "id": "SC_kwDOB9IlXs8AAAAOI7vSWQ",
-            "name": "buildkite/first-pass/pr",
-            "state": "SUCCESS",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/4038",
-            "description": "Build #4038 passed (12 minutes, 17 seconds)",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
           }
+        ]
+      },
+      "evidence": [
+        {
+          "label": "Exact TPU workflow review request",
+          "url": "https://github.com/gvisor/gvisor/pull/18230#pullrequestreview-6201663383"
+        },
+        {
+          "label": "Existing workflow clarification reply delivered",
+          "url": "https://github.com/gvisor/gvisor/pull/18230#issuecomment-7434853981"
         }
-      }
+      ]
     },
     {
       "id": "branch:checklocks-reference-global-guards",
@@ -146284,9 +146530,18 @@
       "title": "CUBIC recovery and congestion-control testing",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-12T10:46:41+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "summary": "The original reporter’s stall has a tested repair. In a separate 40-segment test, gVisor #16495 sent one or 31 repairs on the first ACK depending on the SACK layout. With ascending SACK traversal and #15432’s flight accounting, it sent 31 repairs in both layouts. Linux sent four in each.",
       "findings": [
+        {
+          "text": "Exact baseline CUBIC A/A 47497928265 completed 50 CPU0 transfers / 24 measured pairs with hashes and child/network cleanup verified. Established paired log-ratio estimate +0.66118%, paired 95% interval [-1.51393,+2.88433]%, medians 8.035/8.02 Mb/s. No detected arm difference is not equivalence. Candidate products 47500598698 passed verified digests; root owns one 24-pair matched A/B 47500810188 in progress. No candidate result, equivalence, stall-reproduction or source/full-network approval inferred.",
+          "evidence": [
+            {
+              "label": "Exact same-baseline control",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47497928265/artifacts/15923764883"
+            }
+          ]
+        },
         {
           "text": "The first packet comparison stopped before it could send either experimental SACK. During warm-up Linux reached windows of 8 and 15 packets at 536 bytes per segment. gVisor reached 4 on both sockets at 500 bytes per segment. Both passed the existing RACK/SACK control. These runs leave open how Linux handles the 290 repeated ACKs observed on #16495.",
           "evidence": [
@@ -149701,6 +149956,71 @@
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+      },
+      "followup": {
+        "currentBaselineQualification": {
+          "owner": "root",
+          "baselineNativePrefix": "b89fa5cb56",
+          "baselineChildPrefix": "86b28b4710",
+          "baselineProducts": {
+            "run": 47496807202,
+            "artifact": 15922753558,
+            "state": "PASS"
+          },
+          "initialPreflight": {
+            "run": 47497262397,
+            "result": "Missing platform metadata after first child; retained failure"
+          },
+          "correctedPreflight": {
+            "run": 47497644678,
+            "artifact": 15922779737,
+            "state": "PASS",
+            "scope": "Six visits; exact source/hashes, CPU0, namespace and child cleanup verified with existing platform+reap wrapper"
+          },
+          "AA": {
+            "run": 47497928265,
+            "artifact": 15923764883,
+            "state": "SUCCESS",
+            "baselineBothArms": "86b28b4710",
+            "flags": "opt + nostamp",
+            "transfers": 50,
+            "measuredPairs": 24,
+            "placement": "CPU0",
+            "identities": "Hashes verified",
+            "cleanup": "Child and network cleanup verified",
+            "method": "Established paired log-ratio method, reproduced old reference",
+            "estimatePercent": 0.66118,
+            "paired95IntervalPercent": [
+              -1.51393,
+              2.88433
+            ],
+            "medianMbps": {
+              "A": 8.035,
+              "B": 8.02
+            },
+            "scope": "No detected arm difference; no equivalence claim. Supports one matched A/B estimation after matched candidate products/prerequisites."
+          },
+          "candidate": "A/A control and matched candidate product export passed. Root owns one 24-pair matched A/B 47500810188; no candidate outcome, source/publication approval or full-network gate implied.",
+          "scope": "Baseline same-source control only, no candidate result or full-network clearance.",
+          "candidateProductExport": {
+            "candidatePrefix": "428e8fdf",
+            "tree": "Verified exact against qualified c515",
+            "matchingCompilerProjection": "a6a8e49e7c",
+            "run": 47500598698,
+            "artifact": 15924297612,
+            "state": "SUCCESS",
+            "digests": "All manifest file digests independently verified; helper/script and toolchain identical to baseline, candidate tcp_proxy has different verified SHA",
+            "owner": "root"
+          },
+          "AB": {
+            "run": 47500810188,
+            "pairs": 24,
+            "state": "STARTED at handoff",
+            "owner": "root",
+            "method": "Same workload/affinity and established paired estimator only",
+            "limits": "No result, equivalence, stall-reproduction or publication conclusion"
+          }
+        }
       }
     },
     {
@@ -157455,7 +157775,7 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
+      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
       "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
       "findings": [
         {
@@ -157753,6 +158073,22 @@
           "guard": "2026-12-05T04:07:52Z",
           "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
           "singleOwner": true
+        },
+        "scheduleDeliveryObservation": {
+          "workflow": 378998679,
+          "activeDefaultForkMaster": true,
+          "cron": "7,17,27,37,47,57 * * * *",
+          "lastEightObservedScheduleOnly": "All SUCCESS",
+          "latest": {
+            "run": 47464969759,
+            "createdAt": "2026-12-05T02:01:16Z"
+          },
+          "precedingTimes": [
+            "2026-12-04T19:28:45Z",
+            "2026-12-04T10:47:02Z"
+          ],
+          "finding": "No failed step among observed scheduled runs explains the missing run creation; provider delivery/cadence limitation remains external and its cause unverified.",
+          "policy": "Existing single guarded fallback only; no new scheduler/watcher."
         }
       },
       "healthHistory": [
@@ -186641,5 +186977,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T07:51:20.622839+00:00"
+  "updatedAt": "2026-12-05T08:47:12.777078+00:00"
 }
