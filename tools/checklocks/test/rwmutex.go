@@ -22,7 +22,8 @@ import (
 
 // oneReadGuardStruct has one read-guarded field.
 type oneReadGuardStruct struct {
-	mu sync.RWMutex
+	mu       sync.RWMutex
+	internal sync.Mutex
 	// +checklocks:mu
 	guardedField int
 }
@@ -40,6 +41,76 @@ func testRWAccessValidWrite(tc *oneReadGuardStruct) {
 	tc.mu.Lock()
 	tc.guardedField = 1
 	tc.mu.Unlock()
+}
+
+// +checklocksexclude:tc.mu
+// +checklockstryacquireread:false:tc.mu
+func (tc *oneReadGuardStruct) readUnavailable(ready bool) bool {
+	if !ready {
+		return true
+	}
+	tc.mu.RLock()
+	return false
+}
+
+func testConditionalRead(tc *oneReadGuardStruct, ready bool) {
+	if tc.readUnavailable(ready) {
+		_ = tc.guardedField // +checklocksfail
+	} else {
+		_ = tc.guardedField
+		tc.guardedField = 1 // +checklocksfail
+		tc.mu.RUnlock()
+	}
+}
+
+// +checklockstryacquire:true:tc.mu:tc.internal
+// +checklocksexclude:tc.mu
+func (tc *oneReadGuardStruct) reserveWrite(ready bool) bool {
+	if !ready {
+		return false
+	}
+	tc.mu.Lock()
+	tc.internal.Lock()
+	return true
+}
+
+func testConditionalWrite(tc *oneReadGuardStruct, ready bool) {
+	if !tc.reserveWrite(ready) {
+		return
+	}
+	tc.guardedField = 1
+	tc.mu.Unlock()
+}
+
+func testBoundConditionalWrite(tc *oneReadGuardStruct, ready bool) {
+	reserve := tc.reserveWrite
+	if reserve(ready) {
+		tc.guardedField = 1 // +checklocksfail
+		tc.mu.Unlock()      // +checklocksfail
+	}
+}
+
+// +checklockstryacquire:true:tc.mu
+func (tc *oneReadGuardStruct) badConditionalWrite() bool {
+	return true // +checklocksfail=without holding lock
+}
+
+// +checklockstryacquire:true:tc.mu:tc.internal
+func (tc *oneReadGuardStruct) missingInternalLock() bool {
+	tc.mu.Lock()
+	return true // +checklocksfail=without holding retained lock
+}
+
+// +checklockstryacquire:true:tc.mu:tc.internal
+func (tc *oneReadGuardStruct) leakedInternalLock() bool {
+	tc.internal.Lock()
+	return false // +checklocksfail=unexpected locks held
+}
+
+// +checklocksrelease:tc.internal
+// +checklockstryacquire:true:tc.mu:tc.internal
+func (tc *oneReadGuardStruct) conflictingInternalLock() bool { // +checklocksfail=retained lock requires
+	return false
 }
 
 func testRWAccessInvalidWrite(tc *oneReadGuardStruct) {

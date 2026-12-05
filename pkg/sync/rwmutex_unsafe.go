@@ -39,7 +39,7 @@ const rwmutexMaxReaders = 1 << 30
 
 // TryRLock locks rw for reading. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
+// +checklockstryacquireread:true:rw
 func (rw *CrossGoroutineRWMutex) TryRLock() bool {
 	if RaceEnabled {
 		RaceDisable()
@@ -59,7 +59,7 @@ func (rw *CrossGoroutineRWMutex) TryRLock() bool {
 			RaceEnable()
 			RaceAcquire(unsafe.Pointer(&rw.readerSem))
 		}
-		return true
+		return true // +checklocksforce: The readerCount CAS acquired the read lock.
 	}
 }
 
@@ -111,7 +111,7 @@ func (rw *CrossGoroutineRWMutex) RUnlock() {
 
 // TryLock locks rw for writing. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
+// +checklockstryacquire:true:rw:rw.w
 func (rw *CrossGoroutineRWMutex) TryLock() bool {
 	if RaceEnabled {
 		RaceDisable()
@@ -135,7 +135,7 @@ func (rw *CrossGoroutineRWMutex) TryLock() bool {
 		RaceEnable()
 		RaceAcquire(unsafe.Pointer(&rw.writerSem))
 	}
-	return true
+	return true // +checklocksforce: The readerCount CAS acquired the write lock.
 }
 
 // Lock locks rw for writing. If the lock is already locked for reading or
@@ -237,7 +237,7 @@ type RWMutex struct {
 
 // TryRLock locks rw for reading. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
+// +checklockstryacquireread:true:rw
 func (rw *RWMutex) TryRLock() bool {
 	// Note lock first to enforce proper locking even if unsuccessful.
 	noteLock(unsafe.Pointer(rw))
@@ -273,7 +273,7 @@ func (rw *RWMutex) RUnlock() {
 
 // TryLock locks rw for writing. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
+// +checklockstryacquire:true:rw
 func (rw *RWMutex) TryLock() bool {
 	// Note lock first to enforce proper locking even if unsuccessful.
 	noteLock(unsafe.Pointer(rw))

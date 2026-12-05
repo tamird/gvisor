@@ -197,6 +197,22 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     to the caller's lock state.
 *   `+checklocksacquireread`: A read variant of `+checklocksacquire`.
 *   `+checklocksreleaseread`: A read variant of `+checklocksrelease`.
+*   `+checklockstryacquire:true:lock`: A function with one Boolean result
+    acquires the named lock exclusively when it returns the specified value.
+    Use `false` when that value indicates success. The caller must branch
+    immediately on the result of a direct, statically resolved call or its
+    negation to use this contract.
+    Checklocks verifies the lock state at returns whose Boolean value it can
+    determine and trusts the declaration for other returns.
+    A trailing `+checklocksforce` on a known successful return can assert
+    acquisition by a primitive the analyzer cannot model. Checks for retained
+    and unexpected locks still apply.
+    Use `+checklockstryacquire:true:lock:internal` when success also retains
+    a private implementation lock. The analyzer requires a known result,
+    checks that `internal` is held exclusively on success, and exposes only
+    `lock` to callers. This form cannot be combined with other acquire,
+    release, or required-lock contracts, or with a function-wide ignore.
+*   `+checklockstryacquireread`: A read variant of `+checklockstryacquire`.
 
 For examples of these cases see the tests.
 
