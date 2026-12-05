@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T09:05:09.159846+00:00",
+    "updatedAt": "2026-12-05T09:17:14.918387+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44070,7 +44070,7 @@
       "group": "runtime",
       "status": "open",
       "summary": "The published repair keeps the original SACK recovery boundary and promptly replaces a lost repair when a fresh SACK identifies it. A repeated SACK alone does not trigger a retransmission. Tamir marked the qualified single-commit head ready for review on November 8.",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44245,8 +44245,8 @@
             },
             "scope": "No detected arm difference; no equivalence claim. Supports one matched A/B estimation after matched candidate products/prerequisites."
           },
-          "candidate": "A/A control and matched candidate product export passed. Root owns one 24-pair matched A/B 47500810188; no candidate outcome, source/publication approval or full-network gate implied.",
-          "scope": "Baseline same-source control only, no candidate result or full-network clearance.",
+          "candidate": "One matched A/B estimation completed after the established A/A and matched product controls. No detectable difference in the measured 10ms/5%-loss case; no equivalence, stall-reproduction, full-network or source/publication clearance.",
+          "scope": "Source-bound one-case throughput measurement only. Historical stall and broader performance/publication conditions remain independent.",
           "candidateProductExport": {
             "candidatePrefix": "428e8fdf",
             "tree": "Verified exact against qualified c515",
@@ -44258,13 +44258,46 @@
             "owner": "root"
           },
           "AB": {
-            "run": 47500810188,
-            "pairs": 24,
-            "state": "STARTED at handoff",
             "owner": "root",
-            "method": "Same workload/affinity and established paired estimator only",
-            "limits": "No result, equivalence, stall-reproduction or publication conclusion"
-          }
+            "run": 47500810188,
+            "artifact": 15925332038,
+            "state": "SUCCESS",
+            "baselineSourcePrefix": "86b28b4710",
+            "candidateSourcePrefix": "428e8fdf14",
+            "candidate": "RACK",
+            "retainedPairs": 24,
+            "transferSeconds": 30,
+            "visits": 50,
+            "placement": "CPU0",
+            "identities": "Exact source and hashes verified; script/helper identical between arms",
+            "cleanup": "All 50 visits reaped; child/network cleanup verified",
+            "workload": {
+              "latencyMs": 10,
+              "lossPercent": 5
+            },
+            "medianMbps": {
+              "baseline": 8.04,
+              "candidate": 8.07
+            },
+            "pairedThroughputChangePercent": -0.43,
+            "paired95IntervalPercent": [
+              -3.15,
+              2.38
+            ],
+            "method": "Established paired throughput estimator only",
+            "interpretation": "No detectable difference in this case; neither equivalence nor historical-stall reproduction established. Broader performance/publication holds remain.",
+            "nextAction": "Root assesses existing source/real-workload conditions on substantive new evidence; no approval, rerun or expanded program authorized by this result."
+          },
+          "historicalABStages": [
+            {
+              "run": 47500810188,
+              "pairs": 24,
+              "state": "STARTED at handoff",
+              "owner": "root",
+              "method": "Same workload/affinity and established paired estimator only",
+              "limits": "No result, equivalence, stall-reproduction or publication conclusion"
+            }
+          ]
         }
       },
       "dcoAmendment": {
@@ -91707,8 +91740,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
-      "summary": "Historical coordinator projection e3812508dd completed the full existing ARM64 source-presubmit profile: 365/365 Bazel test targets passed, 44,647 remote processes and 4,294 remote cache hits in 49m23s. This is target-level historical-source evidence; device coverage and internal case skips are not established. Current-source 12-leaf posture remains separate; same-batch AMD64 is still owned by root, with no new outcome here.",
+      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
+      "summary": "Historical coordinator e3812508dd source-presubmit profiles both passed 365/365 Bazel targets each: AMD64 job 55m42s with 66,920 total actions/48,083 remote processes; ARM64 job 49m23s with 44,647 remote processes/4,294 remote cache hits. Immutable profiles attribute the largest AMD critical-path action to a 220.77s live NVIDIA installer checksum and the largest ARM component to 125.25s Go stdlib analysis. These are source/profile observations, not device/internal-skip clearance, causality or total speedup.",
       "evidence": [
         {
           "label": "Ten Buildkite controls for the launcher, shutdown and both source command results",
@@ -92437,6 +92470,10 @@
         {
           "label": "Historical ARM64 full source-presubmit profile passed 365 targets",
           "url": "https://github.com/tamird/gvisor/actions/runs/47497702124/artifacts/15924184755"
+        },
+        {
+          "label": "Historical AMD64 full source-presubmit profile passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47497696839/artifacts/15925590297"
         }
       ],
       "settledReviews": [
@@ -92469,8 +92506,8 @@
         "owner": "root",
         "sourceHead": "4eb27c4081e535d69c1257998a6c94256d9812e2",
         "observedAt": "2026-11-13T17:09:10.801249+00:00",
-        "disposition": "Historical coordinator projection e3812508dd completed the full existing ARM64 source-presubmit profile: 365/365 Bazel test targets passed, 44,647 remote processes and 4,294 remote cache hits in 49m23s. This is target-level historical-source evidence; device coverage and internal case skips are not established. Current-source 12-leaf posture remains separate; same-batch AMD64 is still owned by root, with no new outcome here.",
-        "nextAction": "Root consumes the existing AMD64 manifest completion and keeps historical/current-source evidence separate. Preserve current full-mixed-suite/device/internal-skip limits, coordinator Buildkite hook/profile/manifest, real-agent BAZELRC and production RBE endpoint/write-permission requirements plus separate netfilter/cgroup2 holds. Standalone statefile 080 decision is independent; no rerun, extra observer or new source decision.",
+        "disposition": "Historical e381 AMD64 and ARM64 source-presubmit profiles both passed 365/365 targets each; device coverage/internal skips and current-source full mixed suite remain unverified.",
+        "nextAction": "Root follows remaining current-source full-mixed-suite/device/internal-skip and independent coordinator hook/profile/manifest, real-agent BAZELRC, RBE endpoint/write-permission and netfilter/cgroup2 conditions. Historical paired manifest execution is complete; no rerun, extra observer or new source/publication decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43187657704/artifacts/13929386881",
           "https://github.com/tamird/gvisor/commit/cd5b2a5a2",
@@ -92521,8 +92558,8 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Root-owned AMD64 terminal result, actual current-source full-profile evidence or a controlling source decision.",
-        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
+        "recheckCondition": "Substantive remaining source/platform/review condition changes.",
+        "curatedAt": "2026-12-05T09:17:14.918387+00:00",
         "bootstrapPrerequisite": {
           "pr": 16904,
           "mergedAt": "2026-11-23T15:53:11Z",
@@ -92540,7 +92577,7 @@
             47497696839,
             47497702124
           ],
-          "scope": "Positional scope only, exact source/result identities retained by root; outcomes pending at handoff, no mirror watcher",
+          "scope": "Both historical e381 source-presubmit architecture profiles completed 365/365 Bazel targets each. Current-source full mixed suite, device coverage and internal case skip counts remain unverified; no repeat runs implied.",
           "earlyUsageErrors": {
             "runs": [
               47497485830,
@@ -92548,7 +92585,7 @@
             ],
             "workExecuted": false
           },
-          "nextAction": "Root consumes existing completion results; no duplicate dispatch or source/publication decision.",
+          "nextAction": "Root follows only controlling source/qualification feedback and remaining current-source/platform conditions. No extra observer, rerun or source/publication decision.",
           "ARM64Terminal": {
             "owner": "root",
             "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
@@ -92563,11 +92600,45 @@
             "remoteCacheHits": 4294,
             "jobDuration": "49m23s",
             "scope": "Historical coordinator projection only. Target-level PASS does not establish device coverage or zero internal skips. Current-source 12-leaf posture and earlier Go-pass/output-packaging-fail result retain their separate scopes.",
-            "pendingCounterparts": {
-              "AMD64": 47497696839,
-              "owner": "root",
-              "state": "Pending at last handoff, no mirror watch"
-            }
+            "historicalCounterpartState": [
+              {
+                "AMD64": 47497696839,
+                "owner": "root",
+                "state": "Pending at last handoff, no mirror watch"
+              }
+            ]
+          },
+          "AMD64Terminal": {
+            "owner": "root",
+            "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "profile": "Full existing source-presubmit profile, AMD64",
+            "run": 47497696839,
+            "job": 145604434230,
+            "artifact": 15925590297,
+            "state": "PASS",
+            "BazelTestTargetsPassed": 365,
+            "BazelTestTargetsTotal": 365,
+            "jobDuration": "55m42s",
+            "totalBazelActions": 66920,
+            "remoteProcesses": 48083,
+            "scope": "Historical coordinator source profile only; no device coverage or zero internal-skip inference."
+          },
+          "profileAttribution": {
+            "source": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "AMD64": {
+              "run": 47497696839,
+              "longestCriticalPathAction": "NVIDIA live installer checksum",
+              "actionSeconds": 220.77,
+              "testLogDriver": "615.71.09",
+              "driverSubtestSeconds": 159.58,
+              "policy": "Deliberate external/network freshness, separate from cacheable ABI check in this projection"
+            },
+            "ARM64": {
+              "run": 47497702124,
+              "largestCriticalPathComponent": "Go standard-library analysis",
+              "seconds": 125.25
+            },
+            "limits": "Immutable profile attribution only. Do not infer causality, sum overlapping spans, or claim total speedup/whole-CI improvement."
           }
         },
         "historicalSourceDisposition": [
@@ -129816,9 +129887,66 @@
             "owner": "root",
             "state": "Pending at last handoff, no mirror watch"
           }
+        },
+        "historicalSourcePresubmitPairedManifest": {
+          "AMD64": {
+            "owner": "root",
+            "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "profile": "Full existing source-presubmit profile, AMD64",
+            "run": 47497696839,
+            "job": 145604434230,
+            "artifact": 15925590297,
+            "state": "PASS",
+            "BazelTestTargetsPassed": 365,
+            "BazelTestTargetsTotal": 365,
+            "jobDuration": "55m42s",
+            "totalBazelActions": 66920,
+            "remoteProcesses": 48083,
+            "scope": "Historical coordinator source profile only; no device coverage or zero internal-skip inference."
+          },
+          "ARM64": {
+            "owner": "root",
+            "projection": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "profile": "Full existing source-presubmit profile, ARM64",
+            "run": 47497702124,
+            "job": 145604450911,
+            "artifact": 15924184755,
+            "state": "PASS",
+            "BazelTestTargetsPassed": 365,
+            "BazelTestTargetsTotal": 365,
+            "remoteProcesses": 44647,
+            "remoteCacheHits": 4294,
+            "jobDuration": "49m23s",
+            "scope": "Historical coordinator projection only. Target-level PASS does not establish device coverage or zero internal skips. Current-source 12-leaf posture and earlier Go-pass/output-packaging-fail result retain their separate scopes.",
+            "historicalCounterpartState": [
+              {
+                "AMD64": 47497696839,
+                "owner": "root",
+                "state": "Pending at last handoff, no mirror watch"
+              }
+            ]
+          },
+          "profiles": {
+            "source": "e3812508ddec1fda88c1bc0c9a69d06c47d7970e",
+            "AMD64": {
+              "run": 47497696839,
+              "longestCriticalPathAction": "NVIDIA live installer checksum",
+              "actionSeconds": 220.77,
+              "testLogDriver": "615.71.09",
+              "driverSubtestSeconds": 159.58,
+              "policy": "Deliberate external/network freshness, separate from cacheable ABI check in this projection"
+            },
+            "ARM64": {
+              "run": 47497702124,
+              "largestCriticalPathComponent": "Go standard-library analysis",
+              "seconds": 125.25
+            },
+            "limits": "Immutable profile attribution only. Do not infer causality, sum overlapping spans, or claim total speedup/whole-CI improvement."
+          },
+          "scope": "Both historical e381 source-presubmit architecture profiles completed 365/365 Bazel targets each. Current-source full mixed suite, device coverage and internal case skip counts remain unverified; no repeat runs implied."
         }
       },
-      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
+      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -130245,6 +130373,10 @@
         {
           "label": "Historical ARM64 coordinator profile, target-level PASS",
           "url": "https://github.com/tamird/gvisor/actions/runs/47497702124/artifacts/15924184755"
+        },
+        {
+          "label": "Historical paired profiles, AMD64 terminal",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47497696839/artifacts/15925590297"
         }
       ],
       "additionalReviews": []
@@ -146676,9 +146808,18 @@
       "title": "CUBIC recovery and congestion-control testing",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
       "summary": "The original reporter’s stall has a tested repair. In a separate 40-segment test, gVisor #16495 sent one or 31 repairs on the first ACK depending on the SACK layout. With ascending SACK traversal and #15432’s flight accounting, it sent 31 repairs in both layouts. Linux sent four in each.",
       "findings": [
+        {
+          "text": "Exact paired A/B 47500810188 completed 24 retained 30s pairs at 10ms latency/5% loss with baseline 86b28b4710 and RACK candidate 428e8fdf14. Script/helper identical, CPU0, all 50 visits reaped and source/hashes verified. Median throughput 8.04 vs 8.07 Mb/s; paired change −0.43% (95% interval −3.15% to +2.38%). No detectable difference in this case; equivalence and historical stall reproduction are not established. Broader performance/publication holds remain; no approval or rerun.",
+          "evidence": [
+            {
+              "label": "Exact paired throughput estimation, scoped case",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47500810188/artifacts/15925332038"
+            }
+          ]
+        },
         {
           "text": "Exact baseline CUBIC A/A 47497928265 completed 50 CPU0 transfers / 24 measured pairs with hashes and child/network cleanup verified. Established paired log-ratio estimate +0.66118%, paired 95% interval [-1.51393,+2.88433]%, medians 8.035/8.02 Mb/s. No detected arm difference is not equivalence. Candidate products 47500598698 passed verified digests; root owns one 24-pair matched A/B 47500810188 in progress. No candidate result, equivalence, stall-reproduction or source/full-network approval inferred.",
           "evidence": [
@@ -148929,7 +149070,7 @@
           ]
         }
       ],
-      "nextStep": "Follow the recovery PRs in the TCP reviewer guide. The full #16419 comparison closes the interrupted-timeout check. Connecting the earlier 32.85 s stall to this change would require observing that stall under matched conditions.",
+      "nextStep": "Root follows remaining source and real-workload performance/publication conditions. The exact 10ms/5%-loss A/B estimation is complete; no equivalence or historical-stall clearance, source approval, rerun or expanded benchmark program follows from it.",
       "evidence": [
         {
           "label": "Eight alternating pairs with receiver, packet and queue records",
@@ -150146,8 +150287,8 @@
             },
             "scope": "No detected arm difference; no equivalence claim. Supports one matched A/B estimation after matched candidate products/prerequisites."
           },
-          "candidate": "A/A control and matched candidate product export passed. Root owns one 24-pair matched A/B 47500810188; no candidate outcome, source/publication approval or full-network gate implied.",
-          "scope": "Baseline same-source control only, no candidate result or full-network clearance.",
+          "candidate": "One matched A/B estimation completed after the established A/A and matched product controls. No detectable difference in the measured 10ms/5%-loss case; no equivalence, stall-reproduction, full-network or source/publication clearance.",
+          "scope": "Source-bound one-case throughput measurement only. Historical stall and broader performance/publication conditions remain independent.",
           "candidateProductExport": {
             "candidatePrefix": "428e8fdf",
             "tree": "Verified exact against qualified c515",
@@ -150159,13 +150300,46 @@
             "owner": "root"
           },
           "AB": {
-            "run": 47500810188,
-            "pairs": 24,
-            "state": "STARTED at handoff",
             "owner": "root",
-            "method": "Same workload/affinity and established paired estimator only",
-            "limits": "No result, equivalence, stall-reproduction or publication conclusion"
-          }
+            "run": 47500810188,
+            "artifact": 15925332038,
+            "state": "SUCCESS",
+            "baselineSourcePrefix": "86b28b4710",
+            "candidateSourcePrefix": "428e8fdf14",
+            "candidate": "RACK",
+            "retainedPairs": 24,
+            "transferSeconds": 30,
+            "visits": 50,
+            "placement": "CPU0",
+            "identities": "Exact source and hashes verified; script/helper identical between arms",
+            "cleanup": "All 50 visits reaped; child/network cleanup verified",
+            "workload": {
+              "latencyMs": 10,
+              "lossPercent": 5
+            },
+            "medianMbps": {
+              "baseline": 8.04,
+              "candidate": 8.07
+            },
+            "pairedThroughputChangePercent": -0.43,
+            "paired95IntervalPercent": [
+              -3.15,
+              2.38
+            ],
+            "method": "Established paired throughput estimator only",
+            "interpretation": "No detectable difference in this case; neither equivalence nor historical-stall reproduction established. Broader performance/publication holds remain.",
+            "nextAction": "Root assesses existing source/real-workload conditions on substantive new evidence; no approval, rerun or expanded program authorized by this result."
+          },
+          "historicalABStages": [
+            {
+              "run": 47500810188,
+              "pairs": 24,
+              "state": "STARTED at handoff",
+              "owner": "root",
+              "method": "Same workload/affinity and established paired estimator only",
+              "limits": "No result, equivalence, stall-reproduction or publication conclusion"
+            }
+          ]
         }
       }
     },
@@ -187123,5 +187297,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T09:05:09.159846+00:00"
+  "updatedAt": "2026-12-05T09:17:14.918387+00:00"
 }
