@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T05:40:34.112307+00:00",
+    "updatedAt": "2026-12-05T05:54:25.530815+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -35809,13 +35809,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "group": "bazel",
-      "head": "690adff724674719991f63142fe0ba5e07c6bc62",
+      "head": "d2cf84747ccfd5c25b121955ef60271f8c010897",
       "ref": "proposal/nvidia-parser-resources-master",
       "title": "Package Clang headers with the NVIDIA parser",
       "url": "https://github.com/google/gvisor/pull/17112",
       "status": "open",
-      "summary": "Gazelle scans the source tree before Bazel creates builtin_headers.zip. Declaring the filename on pkg_zip lets Gazelle resolve the existing Go embed. The upstream Gazelle command passed in a clean checkout; the original parser test ran uncached and the CLI still contains the complete archive.",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
+      "summary": "Equivalent #17112 source recovery delivered at d2cf84747c with original DCO retained and factual notice posted. Native MERGEABLE/REVIEW_REQUIRED; new required checks pending. Follow actual current-head CI and existing reviewer requests; downstream declared-source proposal still awaits this merge.",
+      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
       "evidence": [
         {
           "label": "Master configures the existing LLVM source",
@@ -35856,6 +35856,10 @@
         {
           "label": "Upstream Gazelle passed on the amended PR",
           "url": "https://github.com/google/gvisor/actions/runs/42332310369/job/128281368072"
+        },
+        {
+          "label": "Delivered equivalent rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17112#issuecomment-7432937221"
         }
       ],
       "settledReviews": [
@@ -35900,10 +35904,10 @@
       "number": 17112,
       "followup": {
         "owner": "root",
-        "sourceHead": "690adff724674719991f63142fe0ba5e07c6bc62",
+        "sourceHead": "d2cf84747ccfd5c25b121955ef60271f8c010897",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The amended target passed upstream Gazelle.",
-        "nextAction": "Await upstream review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 690adff724674719991f63142fe0ba5e07c6bc62; observed 2026-11-17T19:29:29.454062+00:00): build 1539 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "disposition": "Equivalent #17112 source recovery delivered at d2cf84747c with original DCO retained and factual notice posted. Native MERGEABLE/REVIEW_REQUIRED; new required checks pending. Follow actual current-head CI and existing reviewer requests; downstream declared-source proposal still awaits this merge.",
+        "nextAction": "Root follows actual required CI/admission on exact d2cf84747c and existing reviewer requests. Preserve downstream declared-source merge dependency; no repeated source rebase, benchmark or duplicate outreach.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/76747cfd5",
           "https://github.com/google/gvisor/actions/runs/42241581885/job/127972940686",
@@ -35916,31 +35920,53 @@
           "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a5-4e27-b4da-3b71ed608f5b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
-        "attentionDispositions": [
+        "recheckCondition": "Actual published-head required CI completion, substantive review or prerequisite/merge event.",
+        "historicalLifecycleDispositions": [
           {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1539: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a1-4591-a215-d3bf650b1b32",
-              "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a5-4e27-b4da-3b71ed608f5b"
-            ],
-            "binding": {
-              "sourceHead": "690adff724674719991f63142fe0ba5e07c6bc62",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxx5ltw",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1539",
-                  "kind": "status"
+            "head": "690adff724674719991f63142fe0ba5e07c6bc62",
+            "disposition": "The amended target passed upstream Gazelle.",
+            "nextAction": "Await upstream review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 690adff724674719991f63142fe0ba5e07c6bc62; observed 2026-11-17T19:29:29.454062+00:00): build 1539 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+            "attentionDispositions": [
+              {
+                "reason": "author-public-checks",
+                "action": "ci-infrastructure-retry",
+                "title": "First Pass 1539: existing exact-source daily-quota admission diagnosis",
+                "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
+                "evidence": [
+                  "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a1-4591-a215-d3bf650b1b32",
+                  "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a5-4e27-b4da-3b71ed608f5b"
+                ],
+                "binding": {
+                  "sourceHead": "690adff724674719991f63142fe0ba5e07c6bc62",
+                  "checks": [
+                    {
+                      "id": "SC_kwDOB9IlXs8AAAANxx5ltw",
+                      "name": "buildkite/first-pass/pr",
+                      "state": "FAILURE",
+                      "url": "https://buildkite.com/gvisor/first-pass/builds/1539",
+                      "kind": "status"
+                    }
+                  ]
                 }
-              ]
-            }
+              }
+            ]
           }
-        ]
+        ],
+        "rebaseDelivery": {
+          "owner": "root",
+          "oldHead": "690adff724674719991f63142fe0ba5e07c6bc62",
+          "head": "d2cf84747ccfd5c25b121955ef60271f8c010897",
+          "base": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "equivalence": "Exact zero-context added/deleted lines and range-diff =",
+          "DCO": "Original trailer retained",
+          "transport": "Normal signing/SSH unavailable; scoped unsigned commit and exact-lease HTTPS push verified",
+          "notice": "https://github.com/gvisor/gvisor/pull/17112#issuecomment-7432937221",
+          "nativeState": "MERGEABLE/REVIEW_REQUIRED",
+          "checks": "PENDING at delivery; actual new-head admission/outcome not asserted",
+          "autoMerge": false,
+          "reason": "Original First Pass 1539 rejected author quota before agent. Recent same-owner #18228–30 FirstPass successes justify observing actual recovered checks, not inferring admission from calendar or sibling success."
+        },
+        "curatedAt": "2026-12-05T05:54:25.530815+00:00"
       },
       "dcoAmendment": {
         "oldHead": "76747cfd5daf8bc061c2fb5f0af3019805d8e387",
@@ -129275,9 +129301,26 @@
           "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
           "limits": "Analysis only: no actions executed, source push, hardware smoke or workflow dispatch. ARM64 aquery likewise found8/8 KVM TestRunner actions retain Arch=arm64 plus Pool and0/8 systrap actions have Pool. No ARM worker or tests were admitted; GPU matrix gaps remain independent.",
           "owner": "root"
+        },
+        "scopedExecutorSupplierBuild": {
+          "owner": "root",
+          "localSource": "e6dabacadf",
+          "target": "//enterprise/server/cmd/executor:executor_linux_amd64_static",
+          "state": "PASS",
+          "executionPlatform": "Darwin arm64 declared; sandboxed using established Bazel caches",
+          "targetPlatform": "Linux AMD64 musl opt",
+          "product": {
+            "format": "ELF64 x86-64 static stripped",
+            "bytes": 370710928,
+            "sha256": "ef7df253ce1e85c530eef218aa9a26c0f367c8daca6879b7e27a20c3705edabe"
+          },
+          "supersedes": "Earlier library-only Go archive receipt; prior accidental Linux-tool execution on Mac corrected.",
+          "warnings": "NVML Cgo deprecations only",
+          "limits": "Existing Bazel output only; no upload, provisioning, Linux runtime admission, enforcing profile label or device execution.",
+          "nextAction": "Root verifies supported operator-loaded enforcing profile and exact Linux runtime admission, including fresh/reused labels and invalid profile preventing execution, before device smoke."
         }
       },
-      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
+      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -138433,7 +138476,7 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
+      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "links": [
         {
@@ -138493,6 +138536,14 @@
         {
           "label": "ARM64 FUSE socketpair fixture33cases",
           "url": "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462"
+        },
+        {
+          "label": "Exact final seven-case A/A then A/B study",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47482720905/artifacts/15917309907"
+        },
+        {
+          "label": "Qualification-visible exact final native source",
+          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
         }
       ],
       "followup": {
@@ -138570,7 +138621,7 @@
             "qualificationScope": "Transfer only through exact code equivalence; no qualification of additional changed source",
             "effectiveConfigurationChange": false,
             "sourcePublished": false,
-            "scope": "Local1f0 only removes the netdevice.7 URL comment; no effective configuration change. No local SHA link or separate1f0 corpus/publication claim."
+            "scope": "Exact 1f0 removes only the netdevice.7 URL comment from 4ac, no effective configuration change. It is now reachable in the fork through authorized qualification refs, and has its own exact seven-leaf performance study; no separate full corpus execution or upstream publication approval is inferred."
           },
           "provenance": "Root terminal owning qualification/rebase review; no duplicate provider read or test run",
           "historicalCorpusFailures": [
@@ -139021,8 +139072,271 @@
             "statisticalSamples": 0,
             "rawOutputScope": "42 N1 benchmark timing rows retained solely as functional diagnostics; excluded from statistical samples."
           },
-          "scope": "Current opaque products and N1 functional identity/output/cleanup admission only. Zero statistical samples; no A/A stability or candidate performance clearance. A/A has a separate owner; independent runtime/worker and broad performance holds remain.",
+          "scope": "Current opaque products and 42-child N1 admission are qualified; the separate matchedFinalSyscallStudy records subsequent A/A then A/B timing. Independent runtime/worker and broader workload holds remain.",
           "receipt": "x-tools-final-performance-1f0f3547c/matched-products-terminal.json"
+        },
+        "matchedFinalSyscallStudy": {
+          "run": 47482720905,
+          "artifact": 15917309907,
+          "source": "94f8059d911414977469f1ac7279114c7320b3e6",
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+          "all18ProductsVerified": true,
+          "loadedImagesMatchAdmission": true,
+          "configuration": [
+            "goos: linux",
+            "goarch: amd64",
+            "cpu: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+          ],
+          "placement": {
+            "strategy": "local",
+            "hostname": "runnervmdxvd2",
+            "timingBreakdown": {
+              "child": [
+                {
+                  "name": "parseTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "fetchTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "queueTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "uploadTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "setupTime",
+                  "time": "0.804s"
+                },
+                {
+                  "name": "executionWallTime",
+                  "time": "1317.268s"
+                },
+                {
+                  "name": "processOutputsTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "networkTime",
+                  "time": "0s"
+                }
+              ],
+              "name": "totalTime",
+              "time": "1318.076s"
+            }
+          },
+          "freshChildren": 700,
+          "rawRows": 700,
+          "pairsPerCasePerPhase": 24,
+          "warmupPairsPerCasePerPhase": 1,
+          "originalCounts": {
+            "Syscallbench/syscall.getpid": 282717,
+            "Syscallbench/syscall.getpidopt": 1878572,
+            "SyscallUnderSeccomp/cacheable.false": 1765923,
+            "SyscallUnderSeccomp/cacheable.true": 1846006,
+            "ForkUnderSeccomp/seccomp.none": 1326,
+            "ForkUnderSeccomp/seccomp.cacheable": 1298,
+            "ForkUnderSeccomp/seccomp.uncacheable": 1312
+          },
+          "alphaEach": 0.00028571428571428574,
+          "confidence": 0.95,
+          "allSevenPrimaryAAControlsPassed": true,
+          "ABRan": true,
+          "flagCounts": {
+            "aa": 0,
+            "ab": 0
+          },
+          "primaryEstimates": [
+            {
+              "phase": "aa",
+              "case": "Syscallbench/syscall.getpid",
+              "contrast": "A-B",
+              "a": 3.6895e-06,
+              "aCI": "1%",
+              "b": 3.7015e-06,
+              "bCI": "1%",
+              "changePercent": 0.32524732348557794,
+              "comparison": "~",
+              "statistic": "p=0.826 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "Syscallbench/syscall.getpidopt",
+              "contrast": "A-B",
+              "a": 1.0075e-06,
+              "aCI": "2%",
+              "b": 1.0035000000000002e-06,
+              "bCI": "3%",
+              "changePercent": -0.3970223325061917,
+              "comparison": "~",
+              "statistic": "p=0.890 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "SyscallUnderSeccomp/cacheable.false",
+              "contrast": "A-B",
+              "a": 1.0910000000000002e-06,
+              "aCI": "2%",
+              "b": 1.0960000000000002e-06,
+              "bCI": "2%",
+              "changePercent": 0.45829514207149646,
+              "comparison": "~",
+              "statistic": "p=0.996 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "SyscallUnderSeccomp/cacheable.true",
+              "contrast": "A-B",
+              "a": 1.031e-06,
+              "aCI": "3%",
+              "b": 1.0395e-06,
+              "bCI": "3%",
+              "changePercent": 0.8244422890397729,
+              "comparison": "~",
+              "statistic": "p=0.882 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.none",
+              "contrast": "A-B",
+              "a": 0.0008275940000000001,
+              "aCI": "1%",
+              "b": 0.0008328345,
+              "bCI": "0%",
+              "changePercent": 0.633221120501104,
+              "comparison": "~",
+              "statistic": "p=0.097 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.cacheable",
+              "contrast": "A-B",
+              "a": 0.000841173,
+              "aCI": "1%",
+              "b": 0.0008385615,
+              "bCI": "1%",
+              "changePercent": -0.3104593228741237,
+              "comparison": "~",
+              "statistic": "p=0.959 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.uncacheable",
+              "contrast": "A-B",
+              "a": 0.0008311660000000002,
+              "aCI": "1%",
+              "b": 0.0008354055000000001,
+              "bCI": "1%",
+              "changePercent": 0.5100665811642813,
+              "comparison": "~",
+              "statistic": "p=0.273 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "Syscallbench/syscall.getpid",
+              "contrast": "A-B",
+              "a": 3.7095000000000002e-06,
+              "aCI": "1%",
+              "b": 3.7075000000000005e-06,
+              "bCI": "1%",
+              "changePercent": -0.05391562205148137,
+              "comparison": "~",
+              "statistic": "p=0.834 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "Syscallbench/syscall.getpidopt",
+              "contrast": "A-B",
+              "a": 1.0265e-06,
+              "aCI": "2%",
+              "b": 1.0215e-06,
+              "bCI": "1%",
+              "changePercent": -0.4870920603994078,
+              "comparison": "~",
+              "statistic": "p=0.740 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "SyscallUnderSeccomp/cacheable.false",
+              "contrast": "A-B",
+              "a": 1.088e-06,
+              "aCI": "1%",
+              "b": 1.0935000000000002e-06,
+              "bCI": "2%",
+              "changePercent": 0.5055147058823817,
+              "comparison": "~",
+              "statistic": "p=0.996 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "SyscallUnderSeccomp/cacheable.true",
+              "contrast": "A-B",
+              "a": 1.029e-06,
+              "aCI": "2%",
+              "b": 1.0435e-06,
+              "bCI": "3%",
+              "changePercent": 1.4091350826044735,
+              "comparison": "~",
+              "statistic": "p=0.359 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.none",
+              "contrast": "A-B",
+              "a": 0.0008509965000000001,
+              "aCI": "1%",
+              "b": 0.0008484105,
+              "bCI": "1%",
+              "changePercent": -0.3038790406306058,
+              "comparison": "~",
+              "statistic": "p=0.992 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.cacheable",
+              "contrast": "A-B",
+              "a": 0.0008450205000000001,
+              "aCI": "0%",
+              "b": 0.0008435040000000001,
+              "bCI": "1%",
+              "changePercent": -0.17946310178273972,
+              "comparison": "~",
+              "statistic": "p=0.301 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.uncacheable",
+              "contrast": "A-B",
+              "a": 0.000833227,
+              "aCI": "0%",
+              "b": 0.0008318735000000001,
+              "bCI": "0%",
+              "changePercent": -0.16244072743680782,
+              "comparison": "~",
+              "statistic": "p=0.214 n=24"
+            }
+          ],
+          "primaryMedian95CIRoundedMax": {
+            "aa": 3.0,
+            "ab": 3.0
+          },
+          "ancillaryMedian95CIRoundedMax": {
+            "aa": 5.0,
+            "ab": 4.0
+          },
+          "precisionNote": "Reported percentages are rounded per-arm median95%CIs, not simultaneous confidence bounds on the change; rounded0% is not zero variance.",
+          "freshControlPlacement": "Actual matched cohort ran on one Xeon Platinum8370C worker with fresh co-located A/A; N1 admission used a different worker. No historical stability transferred.",
+          "commandExit": 0,
+          "cleanupExit": 0,
+          "scope": "Exact final native 7f7ff12d12→1f0f3547c8, seven measured syscall leaves on one Linux AMD64 worker. No equivalence, delta-bound, broad workload, FUSE mmap or ARM64 KVM claim. Older c5 and0edf performance sources remain separate.",
+          "sourceURL": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "receipt": "x-tools-final-performance-1f0f3547c/matched-study-terminal.json"
         }
       }
     },
@@ -167239,12 +167553,25 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
+      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
       "group": "analysis",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "findings": [
         {
-          "text": "Current control 47479134946 and candidate 47479264325 release products are built and hash-bound. Functional admission 47481759239 passed 42 unique N1 children across all seven original leaves with both installed runtimes, verified nine members per runtime/common drivers, local TestRunner and cleanup 0. These are functional diagnostics, not statistical samples; A/A stability and candidate performance remain unestablished. Older performance results are not rebound to this source.",
+          "text": "Exact final native 7f7ff12d12→1f0f3547c8 syscall study 47482720905 completed all seven primary A/A controls and conditional A/B: 700 fresh unique child rows, 24 pairs per case/phase plus warmup, 0/35 flagged contrasts each phase at .01/35. Primary A/B medians range −0.487% to +1.409%; rounded per-arm primary 95% median CIs reach 3% (ancillary 5% AA / 4% AB). This supports only the measured cohort, not equivalence or a delta bound. Exact installed products/common drivers/images and matched Xeon 8370C local placement were verified; command/cleanup 0. Broader workload, FUSE mmap and ARM64 KVM holds remain.",
+          "evidence": [
+            {
+              "label": "Exact final seven-case A/A then A/B study",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47482720905/artifacts/15917309907"
+            },
+            {
+              "label": "Qualification-visible exact native candidate",
+              "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
+            }
+          ]
+        },
+        {
+          "text": "Current control 47479134946 and candidate 47479264325 release products are built and hash-bound. Functional admission 47481759239 passed 42 unique N1 children across all seven original leaves with both installed runtimes, verified nine members per runtime/common drivers, local TestRunner and cleanup 0. These are functional diagnostics, not statistical samples; This earlier N1 admission did not itself establish A/A stability or performance; the subsequent exact matched-study result is recorded separately. Older performance results are not rebound to this source.",
           "evidence": [
             {
               "label": "Control opaque products",
@@ -168356,6 +168683,14 @@
         {
           "label": "ARM64 FUSE socketpair fixture33cases",
           "url": "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462"
+        },
+        {
+          "label": "Exact final seven-case A/A then A/B study",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47482720905/artifacts/15917309907"
+        },
+        {
+          "label": "Qualification-visible exact final native source",
+          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
         }
       ],
       "reviewWatch": {
@@ -169495,7 +169830,7 @@
               "qualificationScope": "Transfer only through exact code equivalence; no qualification of additional changed source",
               "effectiveConfigurationChange": false,
               "sourcePublished": false,
-              "scope": "Local1f0 only removes the netdevice.7 URL comment; no effective configuration change. No local SHA link or separate1f0 corpus/publication claim."
+              "scope": "Exact 1f0 removes only the netdevice.7 URL comment from 4ac, no effective configuration change. It is now reachable in the fork through authorized qualification refs, and has its own exact seven-leaf performance study; no separate full corpus execution or upstream publication approval is inferred."
             },
             "provenance": "Root terminal owning qualification/rebase review; no duplicate provider read or test run",
             "historicalCorpusFailures": [
@@ -170093,8 +170428,271 @@
             "statisticalSamples": 0,
             "rawOutputScope": "42 N1 benchmark timing rows retained solely as functional diagnostics; excluded from statistical samples."
           },
-          "scope": "Current opaque products and N1 functional identity/output/cleanup admission only. Zero statistical samples; no A/A stability or candidate performance clearance. A/A has a separate owner; independent runtime/worker and broad performance holds remain.",
+          "scope": "Current opaque products and 42-child N1 admission are qualified; the separate matchedFinalSyscallStudy records subsequent A/A then A/B timing. Independent runtime/worker and broader workload holds remain.",
           "receipt": "x-tools-final-performance-1f0f3547c/matched-products-terminal.json"
+        },
+        "matchedFinalSyscallStudy": {
+          "run": 47482720905,
+          "artifact": 15917309907,
+          "source": "94f8059d911414977469f1ac7279114c7320b3e6",
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+          "all18ProductsVerified": true,
+          "loadedImagesMatchAdmission": true,
+          "configuration": [
+            "goos: linux",
+            "goarch: amd64",
+            "cpu: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+          ],
+          "placement": {
+            "strategy": "local",
+            "hostname": "runnervmdxvd2",
+            "timingBreakdown": {
+              "child": [
+                {
+                  "name": "parseTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "fetchTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "queueTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "uploadTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "setupTime",
+                  "time": "0.804s"
+                },
+                {
+                  "name": "executionWallTime",
+                  "time": "1317.268s"
+                },
+                {
+                  "name": "processOutputsTime",
+                  "time": "0s"
+                },
+                {
+                  "name": "networkTime",
+                  "time": "0s"
+                }
+              ],
+              "name": "totalTime",
+              "time": "1318.076s"
+            }
+          },
+          "freshChildren": 700,
+          "rawRows": 700,
+          "pairsPerCasePerPhase": 24,
+          "warmupPairsPerCasePerPhase": 1,
+          "originalCounts": {
+            "Syscallbench/syscall.getpid": 282717,
+            "Syscallbench/syscall.getpidopt": 1878572,
+            "SyscallUnderSeccomp/cacheable.false": 1765923,
+            "SyscallUnderSeccomp/cacheable.true": 1846006,
+            "ForkUnderSeccomp/seccomp.none": 1326,
+            "ForkUnderSeccomp/seccomp.cacheable": 1298,
+            "ForkUnderSeccomp/seccomp.uncacheable": 1312
+          },
+          "alphaEach": 0.00028571428571428574,
+          "confidence": 0.95,
+          "allSevenPrimaryAAControlsPassed": true,
+          "ABRan": true,
+          "flagCounts": {
+            "aa": 0,
+            "ab": 0
+          },
+          "primaryEstimates": [
+            {
+              "phase": "aa",
+              "case": "Syscallbench/syscall.getpid",
+              "contrast": "A-B",
+              "a": 3.6895e-06,
+              "aCI": "1%",
+              "b": 3.7015e-06,
+              "bCI": "1%",
+              "changePercent": 0.32524732348557794,
+              "comparison": "~",
+              "statistic": "p=0.826 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "Syscallbench/syscall.getpidopt",
+              "contrast": "A-B",
+              "a": 1.0075e-06,
+              "aCI": "2%",
+              "b": 1.0035000000000002e-06,
+              "bCI": "3%",
+              "changePercent": -0.3970223325061917,
+              "comparison": "~",
+              "statistic": "p=0.890 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "SyscallUnderSeccomp/cacheable.false",
+              "contrast": "A-B",
+              "a": 1.0910000000000002e-06,
+              "aCI": "2%",
+              "b": 1.0960000000000002e-06,
+              "bCI": "2%",
+              "changePercent": 0.45829514207149646,
+              "comparison": "~",
+              "statistic": "p=0.996 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "SyscallUnderSeccomp/cacheable.true",
+              "contrast": "A-B",
+              "a": 1.031e-06,
+              "aCI": "3%",
+              "b": 1.0395e-06,
+              "bCI": "3%",
+              "changePercent": 0.8244422890397729,
+              "comparison": "~",
+              "statistic": "p=0.882 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.none",
+              "contrast": "A-B",
+              "a": 0.0008275940000000001,
+              "aCI": "1%",
+              "b": 0.0008328345,
+              "bCI": "0%",
+              "changePercent": 0.633221120501104,
+              "comparison": "~",
+              "statistic": "p=0.097 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.cacheable",
+              "contrast": "A-B",
+              "a": 0.000841173,
+              "aCI": "1%",
+              "b": 0.0008385615,
+              "bCI": "1%",
+              "changePercent": -0.3104593228741237,
+              "comparison": "~",
+              "statistic": "p=0.959 n=24"
+            },
+            {
+              "phase": "aa",
+              "case": "ForkUnderSeccomp/seccomp.uncacheable",
+              "contrast": "A-B",
+              "a": 0.0008311660000000002,
+              "aCI": "1%",
+              "b": 0.0008354055000000001,
+              "bCI": "1%",
+              "changePercent": 0.5100665811642813,
+              "comparison": "~",
+              "statistic": "p=0.273 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "Syscallbench/syscall.getpid",
+              "contrast": "A-B",
+              "a": 3.7095000000000002e-06,
+              "aCI": "1%",
+              "b": 3.7075000000000005e-06,
+              "bCI": "1%",
+              "changePercent": -0.05391562205148137,
+              "comparison": "~",
+              "statistic": "p=0.834 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "Syscallbench/syscall.getpidopt",
+              "contrast": "A-B",
+              "a": 1.0265e-06,
+              "aCI": "2%",
+              "b": 1.0215e-06,
+              "bCI": "1%",
+              "changePercent": -0.4870920603994078,
+              "comparison": "~",
+              "statistic": "p=0.740 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "SyscallUnderSeccomp/cacheable.false",
+              "contrast": "A-B",
+              "a": 1.088e-06,
+              "aCI": "1%",
+              "b": 1.0935000000000002e-06,
+              "bCI": "2%",
+              "changePercent": 0.5055147058823817,
+              "comparison": "~",
+              "statistic": "p=0.996 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "SyscallUnderSeccomp/cacheable.true",
+              "contrast": "A-B",
+              "a": 1.029e-06,
+              "aCI": "2%",
+              "b": 1.0435e-06,
+              "bCI": "3%",
+              "changePercent": 1.4091350826044735,
+              "comparison": "~",
+              "statistic": "p=0.359 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.none",
+              "contrast": "A-B",
+              "a": 0.0008509965000000001,
+              "aCI": "1%",
+              "b": 0.0008484105,
+              "bCI": "1%",
+              "changePercent": -0.3038790406306058,
+              "comparison": "~",
+              "statistic": "p=0.992 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.cacheable",
+              "contrast": "A-B",
+              "a": 0.0008450205000000001,
+              "aCI": "0%",
+              "b": 0.0008435040000000001,
+              "bCI": "1%",
+              "changePercent": -0.17946310178273972,
+              "comparison": "~",
+              "statistic": "p=0.301 n=24"
+            },
+            {
+              "phase": "ab",
+              "case": "ForkUnderSeccomp/seccomp.uncacheable",
+              "contrast": "A-B",
+              "a": 0.000833227,
+              "aCI": "0%",
+              "b": 0.0008318735000000001,
+              "bCI": "0%",
+              "changePercent": -0.16244072743680782,
+              "comparison": "~",
+              "statistic": "p=0.214 n=24"
+            }
+          ],
+          "primaryMedian95CIRoundedMax": {
+            "aa": 3.0,
+            "ab": 3.0
+          },
+          "ancillaryMedian95CIRoundedMax": {
+            "aa": 5.0,
+            "ab": 4.0
+          },
+          "precisionNote": "Reported percentages are rounded per-arm median95%CIs, not simultaneous confidence bounds on the change; rounded0% is not zero variance.",
+          "freshControlPlacement": "Actual matched cohort ran on one Xeon Platinum8370C worker with fresh co-located A/A; N1 admission used a different worker. No historical stability transferred.",
+          "commandExit": 0,
+          "cleanupExit": 0,
+          "scope": "Exact final native 7f7ff12d12→1f0f3547c8, seven measured syscall leaves on one Linux AMD64 worker. No equivalence, delta-bound, broad workload, FUSE mmap or ARM64 KVM claim. Older c5 and0edf performance sources remain separate.",
+          "sourceURL": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "receipt": "x-tools-final-performance-1f0f3547c/matched-study-terminal.json"
         }
       },
       "comparisons": [
@@ -170487,11 +171085,44 @@
               "Produce actual current opaque releases/common executable identities before existing all-seven functional admission; older performance/fixture holds remain."
             ]
           ],
-          "note": "Native candidate1f0 is text-only; no local SHA link or qualification transfer beyond exact code equivalence.",
+          "note": "Historical graph-only preflight; its later exact product, functional and matched-study milestones are recorded separately. Exact 1f0 is now reachable through authorized fork qualification refs, not a local-only404.",
           "evidence": [
             {
               "label": "Configured inputs only; zero products or measurements",
               "url": "https://github.com/tamird/gvisor/actions/runs/47478214715/artifacts/15914977098"
+            }
+          ]
+        },
+        {
+          "note": "Exact final source and measured cohort only; all independent hardware and broader workload holds remain.",
+          "title": "Exact final seven-leaf syscall timing",
+          "description": "Fresh same-source A/A controls passed before actual candidate A/B on the same worker.",
+          "columns": [
+            "Scope",
+            "Measured outcome"
+          ],
+          "rows": [
+            [
+              "Identity",
+              "7f7ff12d12 control →1f0f3547c8 candidate; exact projection 94f8059d91; matched 18 products and common driver verified."
+            ],
+            [
+              "Samples",
+              "Seven leaves; 24 pairs per case/phase plus warmup; 700 fresh unique children/rows; 35 contrasts each phase; 0 flags at .01/35."
+            ],
+            [
+              "Primary outcome",
+              "A/B medians −0.487% to +1.409%; per-arm primary 95% median CIs up to 3%; no equivalence/delta-bound claim."
+            ],
+            [
+              "Limits",
+              "Linux AMD64 measured cohort only; no actual FUSE mmap, ARM64 KVM or broader workload clearance."
+            ]
+          ],
+          "evidence": [
+            {
+              "label": "Exact final seven-case A/A then A/B study",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47482720905/artifacts/15917309907"
             }
           ]
         }
@@ -185551,5 +186182,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T05:40:34.112307+00:00"
+  "updatedAt": "2026-12-05T05:54:25.530815+00:00"
 }
