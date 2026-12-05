@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T12:59:51.622919+00:00",
+    "updatedAt": "2026-12-05T13:08:21.708928+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56106,11 +56106,11 @@
       "repo": "google/gvisor",
       "number": 16663,
       "ref": "review/buildifier-native-diff",
-      "head": "651437132bf0054f1742ab2dce694f28a9ee0dc4",
+      "head": "93203ee3c725896c1d1e329692a1da37bc1ab235",
       "title": "Use Cpplint from Bazel for source lint",
       "url": "https://github.com/google/gvisor/pull/16663",
       "group": "analysis",
-      "summary": "User-approved Cpplint source 651437132 is published. GitHub-native source checks and DCO pass; source-bound FirstPass2283 failed before agent assignment on the author's rolling 30-day 360000 compute-minute quota. The original reply and milantracy re-request were posted. Maintainer review/import and admission recovery remain; full declared-source migration is separate.",
+      "summary": "Exact patch/DCO-identical #16663 recovery93203ee3c7 on24d is published and MERGEABLE, with FirstPass4061 pending. Exact lease/head and notice verified; existing requests retained. Old pre-agent quota-only2283 remains historical; full declared-source inventory and review/import holds stay independent.",
       "evidence": [
         {
           "label": "Posted question to Ryan about the Buildkite clang-tidy target",
@@ -56319,10 +56319,14 @@
         {
           "label": "The formatter and both lint checks use Ryan’s agent-specific Bazel options",
           "url": "https://github.com/google/gvisor/pull/17612#issuecomment-6859110288"
+        },
+        {
+          "label": "Verified equivalent Cpplint recovery notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16663#issuecomment-7438427901"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-21T12:02:56.484187+00:00",
+      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
       "refinement": {
         "before": {
           "head": "54a734f173ae271dbb6aecbcc61dd3c615a09a6b"
@@ -56422,10 +56426,10 @@
       ],
       "followup": {
         "owner": "approved_rebase_queue / root",
-        "sourceHead": "651437132bf0054f1742ab2dce694f28a9ee0dc4",
+        "sourceHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
         "observedAt": "2026-11-21T06:54:13.036908+00:00",
-        "disposition": "User-approved Cpplint source 651437132 is published. GitHub-native source checks and DCO pass; source-bound FirstPass2283 failed before agent assignment on the author's rolling 30-day 360000 compute-minute quota. The original reply and milantracy re-request were posted. Maintainer review/import and admission recovery remain; full declared-source migration is separate.",
-        "nextAction": "Existing source/provider owner rechecks evidenced admission recovery or an actual source/check event. No manual retry, quota-owner outreach, source change or additional polling is implied. approved_rebase_queue retains the review/import lifecycle. The original-thread reply and supported milantracy re-request are saved alongside existing xinzhong; the generic404 was an operation mismatch, not a remaining permission or human-decision blocker. Full declared-source inventory remains separate.",
+        "disposition": "Exact patch/DCO-identical #16663 recovery93203ee3c7 on24d is published and MERGEABLE, with FirstPass4061 pending. Exact lease/head and notice verified; existing requests retained. Old pre-agent quota-only2283 remains historical; full declared-source inventory and review/import holds stay independent.",
+        "nextAction": "Root follows actual FirstPass4061/current-head review and existing import conditions. Preserve reviewer requests and full declared-source inventory hold; no re-request, manual retry or separate inventory-delivery claim.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16663",
           "https://github.com/google/gvisor/pull/17612",
@@ -56446,11 +56450,11 @@
           "https://buildkite.com/gvisor/first-pass/builds/2283#01a1fdf5-8c9a-463e-8fff-f20336d0edac"
         ],
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
-        "providerHead": "6e4ccf010975bf5e9ff6614925f6fbf38df9c5ef",
+        "providerHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due.",
+        "recheckCondition": "Changed exact-head CI/review or actual import/merge.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-11-26T00:39:54.598989+00:00",
+        "curatedAt": "2026-12-05T13:08:21.708928+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -56473,7 +56477,31 @@
               ]
             }
           }
-        ]
+        ],
+        "historicalRecoveryDispositions": [
+          {
+            "head": "651437132bf0054f1742ab2dce694f28a9ee0dc4",
+            "summary": "User-approved Cpplint source 651437132 is published. GitHub-native source checks and DCO pass; source-bound FirstPass2283 failed before agent assignment on the author's rolling 30-day 360000 compute-minute quota. The original reply and milantracy re-request were posted. Maintainer review/import and admission recovery remain; full declared-source migration is separate.",
+            "nextAction": "Existing source/provider owner rechecks evidenced admission recovery or an actual source/check event. No manual retry, quota-owner outreach, source change or additional polling is implied. approved_rebase_queue retains the review/import lifecycle. The original-thread reply and supported milantracy re-request are saved alongside existing xinzhong; the generic404 was an operation mismatch, not a remaining permission or human-decision blocker. Full declared-source inventory remains separate."
+          }
+        ],
+        "latestRecovery": {
+          "oldHead": "651437132bf0054f1742ab2dce694f28a9ee0dc4",
+          "head": "93203ee3c725896c1d1e329692a1da37bc1ab235",
+          "base": "24d414c719",
+          "equivalence": "Patch/DCO identical",
+          "reason": "Recover old pre-agent quota-only FirstPass2283",
+          "push": "Exact-old-head lease; native head verified",
+          "mergeable": "MERGEABLE",
+          "FirstPass": {
+            "build": 4061,
+            "state": "PENDING",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4061"
+          },
+          "notice": "https://github.com/gvisor/gvisor/pull/16663#issuecomment-7438427901",
+          "reviewRequests": "Existing requests preserved",
+          "scope": "No terminal CI or full declared-source inventory clearance"
+        }
       },
       "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due."
     },
@@ -91995,8 +92023,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
-      "summary": "Current-source exact423807c5c2 AMD64 full profile47517311346 terminal: 374 Bazel results,366 pass/8 fail in46m,11,503 remote cache hits/14,200 remote actions. Six failures map to existing #17861 fixture/worker categories; separate NVIDIA live-fetch network failure and netgofer proxy-exit failure retain their existing prerequisite/held scopes. ARM64 remains root-owned pending; no hardware/NoGo or full-profile clearance.",
+      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
+      "summary": "Current-source exact423807c5c2 full profiles terminal on both ISAs: each374 results,366 pass/8 fail. ARM64 ran1h0m44s,5,988 cache hits/19,705 remote actions: same six #17861 environment targets, NVIDIA live parser/checksum reachability and boot FD import EPERM. Exact isolated boot-fixture child then passed all262 ARM XML records uncached; broader profile failures and hardware/NoGo holds remain.",
       "evidence": [
         {
           "label": "Ten Buildkite controls for the launcher, shutdown and both source command results",
@@ -92745,6 +92773,10 @@
         {
           "label": "Exact current-source AMD64 full profile:366 pass/8 fail",
           "url": "https://github.com/tamird/gvisor/actions/runs/47517311346/artifacts/15933251997"
+        },
+        {
+          "label": "Exact current-source ARM64 full profile:366 pass/8 fail",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47517314419/artifacts/15933937074"
         }
       ],
       "settledReviews": [
@@ -92777,8 +92809,8 @@
         "owner": "root",
         "sourceHead": "4eb27c4081e535d69c1257998a6c94256d9812e2",
         "observedAt": "2026-11-13T17:09:10.801249+00:00",
-        "disposition": "Current-source exact423807c5c2 AMD64 full profile47517311346 terminal: 374 Bazel results,366 pass/8 fail in46m,11,503 remote cache hits/14,200 remote actions. Six failures map to existing #17861 fixture/worker categories; separate NVIDIA live-fetch network failure and netgofer proxy-exit failure retain their existing prerequisite/held scopes. ARM64 remains root-owned pending; no hardware/NoGo or full-profile clearance.",
-        "nextAction": "Root alone observes existing ARM64 profile47517314419 and follows established AMD64 failure categories/prerequisites. No duplicate observer, sensitive follow-up/probe, source publication or new decision.",
+        "disposition": "Current-source exact423807c5c2 full profiles terminal on both ISAs: each374 results,366 pass/8 fail. ARM64 ran1h0m44s,5,988 cache hits/19,705 remote actions: same six #17861 environment targets, NVIDIA live parser/checksum reachability and boot FD import EPERM. Exact isolated boot-fixture child then passed all262 ARM XML records uncached; broader profile failures and hardware/NoGo holds remain.",
+        "nextAction": "Root follows existing environment, NVIDIA prerequisites and netgofer categories from terminal profiles. Preserve isolated ARM boot-fixture proof and unchanged pending source decision; no duplicate observer, source publication or broad clearance.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43187657704/artifacts/13929386881",
           "https://github.com/tamird/gvisor/commit/cd5b2a5a2",
@@ -92829,8 +92861,8 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Terminal ARM64 owner receipt or material existing failure/prerequisite evidence.",
-        "curatedAt": "2026-12-05T12:59:51.622919+00:00",
+        "recheckCondition": "Material existing source/worker/prerequisite diagnosis or approved boot-fixture delivery; no unchanged full-profile rerun.",
+        "curatedAt": "2026-12-05T13:08:21.708928+00:00",
         "bootstrapPrerequisite": {
           "pr": 16904,
           "mergedAt": "2026-11-23T15:53:11Z",
@@ -92956,7 +92988,20 @@
             },
             "ARM64": {
               "run": 47517314419,
-              "state": "Pending at owner handoff; root sole watcher"
+              "artifact": 15933937074,
+              "state": "TERMINAL FAIL",
+              "jobDuration": "1h0m44s",
+              "BazelResults": 374,
+              "passed": 366,
+              "failed": 8,
+              "remoteCacheHits": 5988,
+              "remoteActions": 19705,
+              "failures": {
+                "existing17861": "Same six environment targets as AMD64",
+                "NVIDIAparity": "Live parser git clone exit128 and checksum reachability",
+                "boot_test": "FD import EPERM; isolated source-equivalent fixture child subsequently passed under same ARM settings"
+              },
+              "scope": "No device or internal-skip clearance"
             },
             "settings": "Normal cache and keep_going",
             "soleObserver": "root"
@@ -142895,8 +142940,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
       "group": "runtime",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
-      "summary": "Test-only boot fixture opens /dev/null for guest stdio to avoid inheriting runner streams. Exact AMD64 boot_test ran uncached and passed; independent review clear. One upstream opening/DCO decision is pending.",
+      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
+      "summary": "Test-only boot fixture opens /dev/null for guest stdio. Existing AMD64 uncached owning proof remains; isolated source-equivalent child on the exact failed ARM profile passed262 XML records, zero failure/skip, including former HostFS/gofer-monitor cases. Exact4a0a59f9e opening/DCO ask remains unchanged.",
       "evidence": [
         {
           "label": "Exact test-only source",
@@ -142905,6 +142950,10 @@
         {
           "label": "Actual uncached AMD64 boot test",
           "url": "https://github.com/tamird/gvisor/actions/runs/47489414549/artifacts/15919562800"
+        },
+        {
+          "label": "Exact failing ARM profile plus isolated boot fixture:262 cases pass, zero skips",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47523032479/artifacts/15933464868"
         }
       ],
       "followup": {
@@ -142930,7 +142979,20 @@
           "binding": "runsc/boot byte-identical",
           "diffCheck": "PASS",
           "independentReview": "CLEAR",
-          "limits": "Owning test only; no measured retry savings. Earlier source missing credential helper failed before target; no workaround added to candidate."
+          "limits": "Owning test only; no measured retry savings. Earlier source missing credential helper failed before target; no workaround added to candidate.",
+          "ARM64isolatedFailingProfile": {
+            "run": 47523032479,
+            "artifact": 15933464868,
+            "projection": "bf701e9777",
+            "source": "Source-equivalent existing4a0a59f9e fixture on exact failing423807c5c2 projection",
+            "settings": "Same ARM settings, uncached result",
+            "result": "PASS",
+            "XMLrecords": 262,
+            "XMLfailures": 0,
+            "XMLskips": 0,
+            "requiredCases": "Former TestRunRecordsHostFS and TestGoferMonitor cases all executed and passed",
+            "scope": "Isolated owning fixture proof only; no retry savings or full-profile/hardware clearance"
+          }
         }
       },
       "contributorReview": {
@@ -188423,5 +188485,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T12:59:51.622919+00:00"
+  "updatedAt": "2026-12-05T13:08:21.708928+00:00"
 }
