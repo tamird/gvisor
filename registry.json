@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T02:11:01.138801+00:00",
+    "updatedAt": "2026-12-05T02:52:53.087895+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12770,12 +12770,12 @@
       "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
       "status": "Delivered as #18220",
-      "updatedAt": "2026-12-05T01:44:42.084455+00:00",
-      "summary": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
+      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+      "summary": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
       "followup": {
         "owner": "root",
-        "nextAction": "Root follows exact51cf native CI and existing Etienne/fvoznika/relkochta requests. Reuse canonical47458881128 qualification within approved scope; no repeated source approval, notice, build, CI retry or merge.",
-        "recheckCondition": "Actual exact-head CI completion or substantive maintainer feedback.",
+        "nextAction": "Root follows existing maintainer requests and changed source/review feedback on exact51cf. Keep fulfilled approvals retired; no duplicate outreach, source refresh, CI retry or merge.",
+        "recheckCondition": "Substantive maintainer response or actual source/check change.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
         "historicalExtractionScopes": [
@@ -13429,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-05T01:44:42.084455+00:00",
-        "disposition": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
-        "stage": "Approved refreshed source delivered; native CI and maintainer review pending",
+        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
+        "disposition": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
+        "stage": "Published approved source; native checks passed; maintainer review pending",
         "historicalDependencies": [
           {
             "edge": {
@@ -13752,7 +13752,7 @@
           "failure": "Nineteen license notices directly adjacent to package declarations need blank lines",
           "state": "FAILURE",
           "sourceScope": "Actual formatting failure; not a source-body/header-policy change",
-          "disposition": "Historical old-head failure; approved blank-line correction delivered. New-head native lint is running, not yet a pass."
+          "disposition": "Historical old-head failure; exact51cf native lint now SUCCESS"
         },
         "deliveredFormattingAmendment": {
           "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
@@ -13794,18 +13794,23 @@
             "fvoznika",
             "relkochta"
           ],
-          "bothDo": "IN_PROGRESS",
+          "bothDo": "SUCCESS",
           "DoJobs": [
             "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453597",
             "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453905"
           ],
           "FirstPass": {
             "url": "https://buildkite.com/gvisor/first-pass/builds/4025",
-            "state": "PENDING"
+            "state": "SUCCESS"
           },
-          "headerAndLint": "IN_PROGRESS",
+          "headerAndLint": "SUCCESS",
           "bodyTitleUnchanged": true,
-          "observedAt": "2026-12-05T01:43:46.741173+00:00"
+          "observedAt": "2026-12-05T01:43:46.741173+00:00",
+          "fileheader": "SUCCESS",
+          "licenseCheck": "SUCCESS",
+          "Gazelle": "SUCCESS",
+          "generate": "SUCCESS",
+          "currentObservation": "Root verified exact live source; no duplicate native read"
         },
         "evidence": [
           "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
@@ -14026,7 +14031,7 @@
           ],
           "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
           "provenance": "Root exact failed merge/candidate comparison",
-          "disposition": "Historical failed merge; exact approved four-URL correction delivered. New public header check is running, not yet a pass."
+          "disposition": "Historical old-merge failure; exact51cf native fileheader now SUCCESS"
         },
         "historicalDeliveredAmendments": [
           {
@@ -39870,8 +39875,8 @@
       "url": "https://github.com/google/gvisor/pull/16770",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T02:09:24.759042+00:00",
-      "summary": "Equivalent #16770 conflict recovery delivered at signed/DCO4303b580a9. Root verified the sole range-diff delta is a checklocks comment already on upstream; TCP code/tests are unchanged. Native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS, Do/First Pass newly queued and auto-merge false. Notice verified; independent scope/performance and original review history remain.",
+      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+      "summary": "Exact #16770 signed4303b580a is MERGEABLE/REVIEW_REQUIRED; both Do, fileheader, DCO and First Pass SUCCESS. Equivalent conflict recovery and notice are verified; TCP code/tests are unchanged. Original review history and independent scope/performance gate remain, with no new qualification, source or merge action.",
       "evidence": [
         {
           "label": "112 Linux and netstack wire cases: all closing cases passed",
@@ -39965,8 +39970,8 @@
         "owner": "root",
         "sourceHead": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
         "observedAt": "2026-11-21T01:03:19.304590+00:00",
-        "disposition": "Equivalent #16770 conflict recovery delivered at signed/DCO4303b580a9. Root verified the sole range-diff delta is a checklocks comment already on upstream; TCP code/tests are unchanged. Native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS, Do/First Pass newly queued and auto-merge false. Notice verified; independent scope/performance and original review history remain.",
-        "nextAction": "Root follows exact4303 native checks and original reviewer lifecycle. Preserve existing independent scope/performance gate; no repeat qualification, source refresh, outreach or merge.",
+        "disposition": "Exact #16770 signed4303b580a is MERGEABLE/REVIEW_REQUIRED; both Do, fileheader, DCO and First Pass SUCCESS. Equivalent conflict recovery and notice are verified; TCP code/tests are unchanged. Original review history and independent scope/performance gate remain, with no new qualification, source or merge action.",
+        "nextAction": "Root follows the original reviewer lifecycle and independent scope/performance gate. Native check recovery is green on exact4303; no repeat qualification, notice, source refresh, retry or merge.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575279",
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575285",
@@ -39984,8 +39989,8 @@
           "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual exact-head native check completion, substantive original review or independent performance/scope evidence.",
-        "curatedAt": "2026-12-05T02:09:24.759042+00:00",
+        "recheckCondition": "Substantive original-review or independent scope/performance evidence.",
+        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -40066,12 +40071,14 @@
           "DCO": "SUCCESS",
           "mergeable": "MERGEABLE",
           "reviewDecision": "REVIEW_REQUIRED",
-          "Do": "Newly queued at root native read",
-          "FirstPass": "Newly queued at root native read",
+          "Do": "SUCCESS, both architectures",
+          "FirstPass": "SUCCESS",
           "autoMerge": false,
           "notice": "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400",
           "noticeVerified": true,
-          "provenance": "Root exact native source/lease/readback, no duplicate qualification"
+          "provenance": "Root exact native source/lease/readback, no duplicate qualification",
+          "fileheader": "SUCCESS",
+          "currentObservation": "Root verified exact live source; no duplicate native read"
         }
       },
       "dcoAmendment": {
@@ -137016,16 +137023,16 @@
       "group": "rbe",
       "status": "open",
       "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-      "updatedAt": "2026-12-05T01:44:42.084455+00:00",
-      "summary": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
+      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+      "summary": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
       "followup": {
         "owner": "root",
         "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-        "curatedAt": "2026-12-05T01:44:42.084455+00:00",
-        "stage": "Approved refreshed source delivered; native CI and maintainer review pending",
-        "disposition": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
-        "nextAction": "Root follows exact51cf native CI and existing Etienne/fvoznika/relkochta requests. Reuse canonical47458881128 qualification within approved scope; no repeated source approval, notice, build, CI retry or merge.",
-        "recheckCondition": "Actual exact-head CI completion or substantive maintainer feedback.",
+        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
+        "stage": "Published approved source; native checks passed; maintainer review pending",
+        "disposition": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
+        "nextAction": "Root follows existing maintainer requests and changed source/review feedback on exact51cf. Keep fulfilled approvals retired; no duplicate outreach, source refresh, CI retry or merge.",
+        "recheckCondition": "Substantive maintainer response or actual source/check change.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -137043,18 +137050,23 @@
             "fvoznika",
             "relkochta"
           ],
-          "bothDo": "IN_PROGRESS",
+          "bothDo": "SUCCESS",
           "DoJobs": [
             "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453597",
             "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453905"
           ],
           "FirstPass": {
             "url": "https://buildkite.com/gvisor/first-pass/builds/4025",
-            "state": "PENDING"
+            "state": "SUCCESS"
           },
-          "headerAndLint": "IN_PROGRESS",
+          "headerAndLint": "SUCCESS",
           "bodyTitleUnchanged": true,
-          "observedAt": "2026-12-05T01:43:46.741173+00:00"
+          "observedAt": "2026-12-05T01:43:46.741173+00:00",
+          "fileheader": "SUCCESS",
+          "licenseCheck": "SUCCESS",
+          "Gazelle": "SUCCESS",
+          "generate": "SUCCESS",
+          "currentObservation": "Root verified exact live source; no duplicate native read"
         },
         "qualificationReuse": {
           "nativeMake": {
@@ -137129,7 +137141,7 @@
           "failure": "Nineteen license notices directly adjacent to package declarations need blank lines",
           "state": "FAILURE",
           "sourceScope": "Actual formatting failure; not a source-body/header-policy change",
-          "disposition": "Historical old-head failure; approved blank-line correction delivered. New-head native lint is running, not yet a pass."
+          "disposition": "Historical old-head failure; exact51cf native lint now SUCCESS"
         },
         "deliveredFormattingAmendment": {
           "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
@@ -137189,7 +137201,7 @@
           ],
           "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
           "provenance": "Root exact failed merge/candidate comparison",
-          "disposition": "Historical failed merge; exact approved four-URL correction delivered. New public header check is running, not yet a pass."
+          "disposition": "Historical old-merge failure; exact51cf native fileheader now SUCCESS"
         },
         "historicalDeliveredAmendments": [
           {
@@ -137299,67 +137311,141 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "ref": "audit/x-tools-integrate-20261203",
-      "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+      "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
       "title": "x/tools analyzer stack (36 commits)",
-      "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T02:09:24.759042+00:00",
-      "summary": "Published downstream x/tools source remains c5b54c5e0d. Root resolved all 13 current-base conflicts locally in the 36-commit affac6f352 refresh on 7f7ff12d12. Original cached dual-ISA NoGo gates are launched; refreshed-source success/publication is not yet established. Retained old-source evidence and independent hardware/performance/final-review holds remain.",
+      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+      "summary": "Exact refreshed36-commit x/tools stack4ac1a9bc9a on7f7ff12d1 is directly readable. Prior full dual-ISA corpus passed895/899 per ISA; four compile errors were repaired and exact corrected nine-target gates passed on both ISAs. Source, Gazelle and dual-ISA functional owner gates passed (five tests plus12 subtests per gate, no skips/failures). Independent rebase review clear. FUSE, performance and ARM64 KVM remain held; no publication decision.",
       "links": [
         {
-          "label": "Open the published x/tools stack (36 commits)",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+          "label": "Read the exact refreshed 36-commit x/tools source",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
         },
         {
-          "label": "Exact immutable source comparison",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+          "label": "Immutable source comparison",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
         }
       ],
       "evidence": [
         {
-          "label": "Open the published x/tools stack (36 commits)",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+          "label": "Read the exact refreshed 36-commit x/tools source",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
         },
         {
-          "label": "Exact immutable source comparison",
-          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+          "label": "Immutable source comparison",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
         },
         {
-          "label": "AMD64 full NoGo on qualified59fb4150a",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47214019714"
+          "label": "Corrected AMD64 nine-target NoGo gate",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468854799"
         },
         {
-          "label": "ARM64 full NoGo on qualified59fb4150a",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47214019565"
+          "label": "Corrected ARM64 nine-target NoGo gate",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468856735"
         },
         {
           "label": "Source checks",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47214019708"
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468859273"
+        },
+        {
+          "label": "Gazelle",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468861256"
+        },
+        {
+          "label": "AMD64 functional owner checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47469503389"
+        },
+        {
+          "label": "ARM64 functional owner checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47469505132"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
-        "curatedAt": "2026-12-05T02:09:24.759042+00:00",
-        "stage": "Local current-base refresh resolved; owning qualification pending",
-        "nextAction": "Root consumes its existing refreshed AMD64/ARM64 NoGo gates and source review before changing the visible published fork head. Keep ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance/final-review holds; no new build/watch/PR approval from this update.",
-        "recheckCondition": "Existing exact-affac dual-ISA gates or substantive source-review/independent qualification change.",
+        "sourceHead": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
+        "stage": "Corrected source and functional qualification passed; independent holds remain",
+        "nextAction": "Root retains the exact readable4ac source and independent rebase review, and resolves existing FUSE/performance/ARM64 KVM holds through their current owners. Local1f0f differs only by a deleted YAML comment; qualification transfers only through exact code equivalence. No approval/opening question, new run or outreach from this update.",
+        "recheckCondition": "Substantive remaining FUSE/performance/ARM64 KVM or source-review milestone.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
-          "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+          "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
+          "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+          "https://github.com/tamird/gvisor/actions/runs/47468854799",
+          "https://github.com/tamird/gvisor/actions/runs/47468856735",
+          "https://github.com/tamird/gvisor/actions/runs/47468859273",
+          "https://github.com/tamird/gvisor/actions/runs/47468861256",
+          "https://github.com/tamird/gvisor/actions/runs/47469503389",
+          "https://github.com/tamird/gvisor/actions/runs/47469505132"
         ],
         "investigation": "investigation:repository-lint",
-        "sourceBase": "70cfb66098574623bbc005a5aa56a185baa9c897",
-        "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631",
+        "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+        "qualifiedSource": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
         "qualificationReuse": {
-          "AMD64": "896/896 NoGo passed at59fb4150a",
-          "ARM64": "896/896 NoGo passed at59fb4150a",
-          "finalDelta": "Comments only in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
-          "scope": "Retained old-source evidence; not fresh current-base proof"
+          "source": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+          "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "commits": 36,
+          "priorFullCorpus": {
+            "projectionPrefix": "fec734",
+            "architectures": [
+              "AMD64",
+              "ARM64"
+            ],
+            "selectedEach": 899,
+            "passedEach": 895,
+            "compileErrorsEach": 4,
+            "disposition": "Four compile errors since repaired; not a full green899/899 fresh execution claim"
+          },
+          "correctiveNoGo": {
+            "AMD64": {
+              "run": 47468854799,
+              "targetsPassed": 9,
+              "state": "SUCCESS"
+            },
+            "ARM64": {
+              "run": 47468856735,
+              "targetsPassed": 9,
+              "state": "SUCCESS"
+            },
+            "scope": "Exact corrected inputs; prior unchanged coverage retained only within matching source scope"
+          },
+          "sourceChecks": {
+            "run": 47468859273,
+            "state": "SUCCESS"
+          },
+          "Gazelle": {
+            "run": 47468861256,
+            "state": "SUCCESS"
+          },
+          "functional": {
+            "AMD64": {
+              "run": 47469503389,
+              "state": "SUCCESS",
+              "selectedTests": 5,
+              "subtests": 12,
+              "failures": 0,
+              "skips": 0
+            },
+            "ARM64": {
+              "run": 47469505132,
+              "state": "SUCCESS",
+              "selectedTests": 5,
+              "subtests": 12,
+              "failures": 0,
+              "skips": 0
+            }
+          },
+          "review": "Independent rebase review CLEAR",
+          "localCommentOnlyTip": {
+            "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+            "delta": "Delete one YAML comment in nogo.yaml; source code unchanged",
+            "verifiedDiff": "One file, one comment line deleted",
+            "qualificationScope": "Transfer only through exact code equivalence; no qualification of additional changed source"
+          },
+          "provenance": "Root terminal owning qualification/rebase review; no duplicate provider read or test run"
         },
         "publicationReady": false,
-        "remainingHolds": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied.",
+        "remainingHolds": "Existing FUSE mmap/RubyNoOp fixture and failure-cleanup limits, workload-specific performance controls, and ARM64 KVM device admission remain independent. No publication decision.",
         "historicalCurrentBaseBlockers": [
           {
             "upstreamPrefix": "7f7ff12d12",
@@ -137370,20 +137456,16 @@
           }
         ],
         "localRefresh": {
-          "head": "affac6f352c64e4523791d2d760bb89775e9e3bf",
+          "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
           "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
           "commits": 36,
           "conflictsResolved": 13,
-          "state": "Resolved locally; refreshed NoGo launched, no terminal result claimed",
-          "CIProjectionPrefix": "20670a32",
-          "AMD64": "https://github.com/tamird/gvisor/actions/runs/47464212128",
-          "ARM64": "https://github.com/tamird/gvisor/actions/runs/47464216290",
-          "route": "Original cached dual-ISA corpus",
-          "publicBranchHeadStill": "c5b54c5e0d46ecf879185128300d2374e3bef675",
-          "sourcePublished": false,
+          "state": "Corrective and functional owning gates SUCCESS; independent rebase review CLEAR",
+          "publicationAccess": "Exact commit reachable as parent of a verified qualification fork ref; no branch-ref identity asserted",
+          "localCommentOnlyHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "owner": "root"
         },
-        "disposition": "Published downstream x/tools source remains c5b54c5e0d. Root resolved all 13 current-base conflicts locally in the 36-commit affac6f352 refresh on 7f7ff12d12. Original cached dual-ISA NoGo gates are launched; refreshed-source success/publication is not yet established. Retained old-source evidence and independent hardware/performance/final-review holds remain.",
+        "disposition": "Exact refreshed36-commit x/tools stack4ac1a9bc9a on7f7ff12d1 is directly readable. Prior full dual-ISA corpus passed895/899 per ISA; four compile errors were repaired and exact corrected nine-target gates passed on both ISAs. Source, Gazelle and dual-ISA functional owner gates passed (five tests plus12 subtests per gate, no skips/failures). Independent rebase review clear. FUSE, performance and ARM64 KVM remain held; no publication decision.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -137405,7 +137487,35 @@
           "separateFromPaidBYOPilot": true,
           "userDecision": null,
           "owner": "root"
-        }
+        },
+        "historicalSourceCandidates": [
+          {
+            "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+            "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+            "ref": "audit/x-tools-integrate-20261203",
+            "summary": "Published downstream x/tools source remains c5b54c5e0d. Root resolved all 13 current-base conflicts locally in the 36-commit affac6f352 refresh on 7f7ff12d12. Original cached dual-ISA NoGo gates are launched; refreshed-source success/publication is not yet established. Retained old-source evidence and independent hardware/performance/final-review holds remain.",
+            "qualificationReuse": {
+              "AMD64": "896/896 NoGo passed at59fb4150a",
+              "ARM64": "896/896 NoGo passed at59fb4150a",
+              "finalDelta": "Comments only in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
+              "scope": "Retained old-source evidence; not fresh current-base proof"
+            },
+            "localRefresh": {
+              "head": "affac6f352c64e4523791d2d760bb89775e9e3bf",
+              "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+              "commits": 36,
+              "conflictsResolved": 13,
+              "state": "Resolved locally; refreshed NoGo launched, no terminal result claimed",
+              "CIProjectionPrefix": "20670a32",
+              "AMD64": "https://github.com/tamird/gvisor/actions/runs/47464212128",
+              "ARM64": "https://github.com/tamird/gvisor/actions/runs/47464216290",
+              "route": "Original cached dual-ISA corpus",
+              "publicBranchHeadStill": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+              "sourcePublished": false,
+              "owner": "root"
+            }
+          }
+        ]
       }
     },
     {
@@ -163516,9 +163626,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T02:09:24.759042+00:00",
+      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
       "group": "analysis",
-      "summary": "Published downstream x/tools source remains c5b54c5e0d. Root resolved all 13 current-base conflicts locally in the 36-commit affac6f352 refresh on 7f7ff12d12. Original cached dual-ISA NoGo gates are launched; refreshed-source success/publication is not yet established. Retained old-source evidence and independent hardware/performance/final-review holds remain.",
+      "summary": "Exact refreshed36-commit x/tools stack4ac1a9bc9a on7f7ff12d1 is directly readable. Prior full dual-ISA corpus passed895/899 per ISA; four compile errors were repaired and exact corrected nine-target gates passed on both ISAs. Source, Gazelle and dual-ISA functional owner gates passed (five tests plus12 subtests per gate, no skips/failures). Independent rebase review clear. FUSE, performance and ARM64 KVM remain held; no publication decision.",
       "findings": [
         {
           "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
@@ -163928,8 +164038,40 @@
           ]
         }
       ],
-      "nextStep": "Root consumes its existing refreshed AMD64/ARM64 NoGo gates and source review before changing the visible published fork head. Keep ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance/final-review holds; no new build/watch/PR approval from this update.",
+      "nextStep": "Root retains the exact readable4ac source and independent rebase review, and resolves existing FUSE/performance/ARM64 KVM holds through their current owners. Local1f0f differs only by a deleted YAML comment; qualification transfers only through exact code equivalence. No approval/opening question, new run or outreach from this update.",
       "evidence": [
+        {
+          "label": "Read the exact refreshed 36-commit x/tools source",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
+        },
+        {
+          "label": "Immutable source comparison",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
+        },
+        {
+          "label": "Corrected AMD64 nine-target NoGo gate",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468854799"
+        },
+        {
+          "label": "Corrected ARM64 nine-target NoGo gate",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468856735"
+        },
+        {
+          "label": "Source checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468859273"
+        },
+        {
+          "label": "Gazelle",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47468861256"
+        },
+        {
+          "label": "AMD64 functional owner checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47469503389"
+        },
+        {
+          "label": "ARM64 functional owner checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47469505132"
+        },
         {
           "label": "Open the published x/tools stack (36 commits)",
           "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
@@ -164543,13 +164685,13 @@
           }
         ]
       },
-      "recheckCondition": "Existing exact-affac dual-ISA gates or substantive source-review/independent qualification change.",
+      "recheckCondition": "Substantive remaining FUSE/performance/ARM64 KVM or source-review milestone.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
         "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes."
       },
-      "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+      "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -164779,14 +164921,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "Published downstream x/tools source remains c5b54c5e0d. Root resolved all 13 current-base conflicts locally in the 36-commit affac6f352 refresh on 7f7ff12d12. Original cached dual-ISA NoGo gates are launched; refreshed-source success/publication is not yet established. Retained old-source evidence and independent hardware/performance/final-review holds remain.",
-        "nextAction": "Root consumes its existing refreshed AMD64/ARM64 NoGo gates and source review before changing the visible published fork head. Keep ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance/final-review holds; no new build/watch/PR approval from this update.",
-        "recheckCondition": "Existing exact-affac dual-ISA gates or substantive source-review/independent qualification change.",
+        "disposition": "Exact refreshed36-commit x/tools stack4ac1a9bc9a on7f7ff12d1 is directly readable. Prior full dual-ISA corpus passed895/899 per ISA; four compile errors were repaired and exact corrected nine-target gates passed on both ISAs. Source, Gazelle and dual-ISA functional owner gates passed (five tests plus12 subtests per gate, no skips/failures). Independent rebase review clear. FUSE, performance and ARM64 KVM remain held; no publication decision.",
+        "nextAction": "Root retains the exact readable4ac source and independent rebase review, and resolves existing FUSE/performance/ARM64 KVM holds through their current owners. Local1f0f differs only by a deleted YAML comment; qualification transfers only through exact code equivalence. No approval/opening question, new run or outreach from this update.",
+        "recheckCondition": "Substantive remaining FUSE/performance/ARM64 KVM or source-review milestone.",
         "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-05T02:09:24.759042+00:00",
+        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -165602,19 +165744,77 @@
           }
         },
         "currentSeries": {
-          "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
-          "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+          "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675",
-          "corpus": "896/896 each architecture. Each final invocation reused all 896 remote results.",
-          "publicationReady": false,
-          "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631",
+          "compare": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
+          "immutableCompare": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
           "candidateNode": "branch:x-tools-analyzer-stack",
-          "publishedBranch": "audit/x-tools-integrate-20261203",
-          "directSource": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
-          "basePrerequisite": "MERGED #17884 exact70cfb6609",
-          "qualificationReuse": "Full dual-ISA NoGo at59fb4150a; c5b differs only by comments in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
-          "currentBaseBlocker": "All13 conflicts resolved locally in36-commit affac6f352 on7f7ff12d12; original cached dual-ISA NoGo launched; public fork remainsc5b pending refreshed proof"
+          "publicationReady": false,
+          "qualification": {
+            "source": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+            "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+            "commits": 36,
+            "priorFullCorpus": {
+              "projectionPrefix": "fec734",
+              "architectures": [
+                "AMD64",
+                "ARM64"
+              ],
+              "selectedEach": 899,
+              "passedEach": 895,
+              "compileErrorsEach": 4,
+              "disposition": "Four compile errors since repaired; not a full green899/899 fresh execution claim"
+            },
+            "correctiveNoGo": {
+              "AMD64": {
+                "run": 47468854799,
+                "targetsPassed": 9,
+                "state": "SUCCESS"
+              },
+              "ARM64": {
+                "run": 47468856735,
+                "targetsPassed": 9,
+                "state": "SUCCESS"
+              },
+              "scope": "Exact corrected inputs; prior unchanged coverage retained only within matching source scope"
+            },
+            "sourceChecks": {
+              "run": 47468859273,
+              "state": "SUCCESS"
+            },
+            "Gazelle": {
+              "run": 47468861256,
+              "state": "SUCCESS"
+            },
+            "functional": {
+              "AMD64": {
+                "run": 47469503389,
+                "state": "SUCCESS",
+                "selectedTests": 5,
+                "subtests": 12,
+                "failures": 0,
+                "skips": 0
+              },
+              "ARM64": {
+                "run": 47469505132,
+                "state": "SUCCESS",
+                "selectedTests": 5,
+                "subtests": 12,
+                "failures": 0,
+                "skips": 0
+              }
+            },
+            "review": "Independent rebase review CLEAR",
+            "localCommentOnlyTip": {
+              "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+              "delta": "Delete one YAML comment in nogo.yaml; source code unchanged",
+              "verifiedDiff": "One file, one comment line deleted",
+              "qualificationScope": "Transfer only through exact code equivalence; no qualification of additional changed source"
+            },
+            "provenance": "Root terminal owning qualification/rebase review; no duplicate provider read or test run"
+          },
+          "basePrerequisite": "#17884 merged"
         },
         "terminalSourceLandings": {
           "18013": {
@@ -165763,17 +165963,13 @@
           }
         ],
         "localRefresh": {
-          "head": "affac6f352c64e4523791d2d760bb89775e9e3bf",
+          "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
           "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
           "commits": 36,
           "conflictsResolved": 13,
-          "state": "Resolved locally; refreshed NoGo launched, no terminal result claimed",
-          "CIProjectionPrefix": "20670a32",
-          "AMD64": "https://github.com/tamird/gvisor/actions/runs/47464212128",
-          "ARM64": "https://github.com/tamird/gvisor/actions/runs/47464216290",
-          "route": "Original cached dual-ISA corpus",
-          "publicBranchHeadStill": "c5b54c5e0d46ecf879185128300d2374e3bef675",
-          "sourcePublished": false,
+          "state": "Corrective and functional owning gates SUCCESS; independent rebase review CLEAR",
+          "publicationAccess": "Exact commit reachable as parent of a verified qualification fork ref; no branch-ref identity asserted",
+          "localCommentOnlyHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "owner": "root"
         },
         "ARM64KVMFacility": {
@@ -165797,12 +165993,94 @@
           "separateFromPaidBYOPilot": true,
           "userDecision": null,
           "owner": "root"
-        }
+        },
+        "historicalSeries": [
+          {
+            "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+            "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
+            "commits": 36,
+            "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675",
+            "corpus": "896/896 each architecture. Each final invocation reused all 896 remote results.",
+            "publicationReady": false,
+            "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631",
+            "candidateNode": "branch:x-tools-analyzer-stack",
+            "publishedBranch": "audit/x-tools-integrate-20261203",
+            "directSource": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+            "basePrerequisite": "MERGED #17884 exact70cfb6609",
+            "qualificationReuse": "Full dual-ISA NoGo at59fb4150a; c5b differs only by comments in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
+            "currentBaseBlocker": "All13 conflicts resolved locally in36-commit affac6f352 on7f7ff12d12; original cached dual-ISA NoGo launched; public fork remainsc5b pending refreshed proof"
+          }
+        ]
       },
       "comparisons": [
         {
-          "title": "Published downstream x/tools stack on landed #17884",
-          "description": "Direct fork source, retained old-source qualification and current-base refresh blocker.",
+          "title": "Exact refreshed x/tools source4ac1a9bc9a",
+          "description": "Current readable source, corrected owning gates and independent holds.",
+          "columns": [
+            "Scope",
+            "Verified evidence"
+          ],
+          "rows": [
+            [
+              "36-commit source",
+              "Exact4ac on7f7ff;13 source conflicts resolved; source comparison directly reachable."
+            ],
+            [
+              "NoGo scope",
+              "Prior fec734 full corpus895/899 each ISA; four compile errors repaired. Exact corrected nine targets passed on each ISA; no claim of899 fresh executions."
+            ],
+            [
+              "Functional owner gates",
+              "Both ISAs passed five selected tests plus12 subtests per gate, zero failures or skips."
+            ],
+            [
+              "Source and review",
+              "Source/Gazelle passed; independent rebase review clear. Local1f0f deletes only a YAML comment, so reuse is limited to exact code equivalence."
+            ],
+            [
+              "Remaining holds",
+              "FUSE, workload-specific performance and ARM64 KVM remain independent; no source publication decision."
+            ]
+          ],
+          "note": "Hardware/performance qualification is not established by these source/NoGo/functional checks.",
+          "evidence": [
+            {
+              "label": "Read the exact refreshed 36-commit x/tools source",
+              "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
+            },
+            {
+              "label": "Immutable source comparison",
+              "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
+            },
+            {
+              "label": "Corrected AMD64 nine-target NoGo gate",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47468854799"
+            },
+            {
+              "label": "Corrected ARM64 nine-target NoGo gate",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47468856735"
+            },
+            {
+              "label": "Source checks",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47468859273"
+            },
+            {
+              "label": "Gazelle",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47468861256"
+            },
+            {
+              "label": "AMD64 functional owner checks",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47469503389"
+            },
+            {
+              "label": "ARM64 functional owner checks",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47469505132"
+            }
+          ]
+        },
+        {
+          "title": "Historical c5b source qualification",
+          "description": "Prior source evidence retains its original inputs and limitations; current corrected source is listed above.",
           "columns": [
             "Scope",
             "Verified evidence"
@@ -181102,5 +181380,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T02:11:01.138801+00:00"
+  "updatedAt": "2026-12-05T02:52:53.087895+00:00"
 }
