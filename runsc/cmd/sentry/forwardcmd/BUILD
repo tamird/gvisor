@@ -37,6 +37,9 @@ go_test(
     size = "small",
     srcs = ["statefile_test.go"],
     embed = [":forwardcmd"],
+    exec_properties = {
+        "test.dockerUser": "root",
+    },
     deps = [
         "//pkg/state/statefile",
         "//pkg/test/capabilitytest",
