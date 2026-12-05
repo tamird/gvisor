@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T14:53:31.556133+00:00",
+    "updatedAt": "2026-12-05T15:08:07.580861+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -144364,6 +144364,93 @@
           ]
         }
       }
+    },
+    {
+      "id": "branch:bcr-overlay-file-fallback",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+      "title": "Add an integrity-checked BCR overlay file fallback",
+      "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+      "group": "bazel",
+      "status": "Exact opening/DCO approval pending",
+      "updatedAt": "2026-12-05T15:08:07.580861+00:00",
+      "summary": "Six added lines configure a fallback for integrity-declared BCR overlay files, keeping bcr.bazel.build primary and trying its backing GitHub repository. Module metadata, patches and archives are not rewritten. Isolated hash-checked fallback, uncached-repository Linux cquery, Mac subdirectory query and independent review passed; one exact opening/DCO decision pending.",
+      "links": [
+        {
+          "label": "Distinct merged archive-mirroring work #17311",
+          "url": "https://github.com/gvisor/gvisor/pull/17311"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Exact reviewed BCR overlay fallback source",
+          "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a"
+        },
+        {
+          "label": "Original libbpf BUILD overlay download timeout, main56557 Java retry",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56557#01a245c1-f794-4fe9-b154-e217906636d6"
+        },
+        {
+          "label": "Missing-primary negative and exact-hash positive fallback",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47533598829/artifacts/15937629117"
+        },
+        {
+          "label": "Exact source Linux cquery, repository caches disabled",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47534125585/artifacts/15938436685"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "curatedAt": "2026-12-05T15:08:07.580861+00:00",
+        "stage": "Scoped checks/review complete; exact opening/DCO decision pending",
+        "nextAction": "Tamir reviews exactce5dad9337 for one standalone upstream PR and DCO. Root owns delivery after approval. Keep merged #17311 archive mirroring distinct; no compile/actual timeout reproduction or merge claim.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "qualification": {
+          "isolatedFallback": {
+            "run": 47533598829,
+            "artifact": 15937629117,
+            "negative": "Missing primary",
+            "positive": "Fallback succeeded with exact hash"
+          },
+          "LinuxCquery": {
+            "projection": "6849c89293",
+            "run": 47534125585,
+            "artifact": 15938436685,
+            "result": "Both labels passed with repository caches disabled",
+            "scope": "Analysis/download admission, not compile"
+          },
+          "MacSubdirectoryQuery": "Confirmed .bazelrc path",
+          "independentReview": "CLEAR",
+          "limits": "No compile or actual timeout reproduction claimed"
+        },
+        "sourceScope": {
+          "files": [
+            ".bazelrc",
+            "tools/bazel-downloader.cfg"
+          ],
+          "added": 6,
+          "primary": "bcr.bazel.build",
+          "fallback": "BCR backing GitHub repository for integrity-declared overlay files only",
+          "unchangedPolicy": "No module metadata/patch/archive rewrite"
+        },
+        "motivation": "Main56557 Java retry timed out downloading exact libbpf BUILD overlay; controlled fallback qualification does not reproduce that timeout.",
+        "priorArchiveMirroring": "Merged pr:17311 remains unchanged and distinct"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "title": "Open the BCR overlay file fallback?",
+        "summary": "Approve exact source and one standalone upstream PR with DCO?",
+        "body": "Open one standalone upstream PR for exact ce5dad9337f5643d3ef72a6c94b6920b4e92189a, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.",
+        "requestedAt": "2026-12-05T15:08:07.580861+00:00",
+        "approvalScope": "Exact ce5dad9337 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge"
+      }
     }
   ],
   "edges": [
@@ -189491,5 +189578,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T14:53:31.556133+00:00"
+  "updatedAt": "2026-12-05T15:08:07.580861+00:00"
 }
