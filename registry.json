@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T12:29:09.929799+00:00",
+    "updatedAt": "2026-12-05T12:59:51.622919+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83120,8 +83120,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T12:29:09.929799+00:00",
-      "summary": "Patch-equivalent #16868 recovery 148324dfb1 on 24d414c719 preserves message/DCO and stable U0 patch ID (range-diff =). Exact-lease publication and notice verified; CI pending and nybidari request retained. Prior FirstPass3983 checkout-only timeout remains historical; #14361 still waits actual merge.",
+      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
+      "summary": "Exact #16868 148324dfb1 retains DCO SUCCESS and nybidari request; fresh FirstPass4060 is pending. Fork-only combined callback/direct try-lock integration471254569a passed four focused AMD64 NoGo targets, with standalone source decisions unchanged. #14361 still waits actual merge.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -83242,6 +83242,10 @@
         {
           "label": "Verified equivalent recovery notice on new public head148324dfb1",
           "url": "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7437957459"
+        },
+        {
+          "label": "Fork-only callback plus direct try-lock integration, four focused targets passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47519852357/artifacts/15932184161"
         }
       ],
       "refinement": {
@@ -83358,7 +83362,7 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Patch-equivalent #16868 recovery 148324dfb1 on 24d414c719 preserves message/DCO and stable U0 patch ID (range-diff =). Exact-lease publication and notice verified; CI pending and nybidari request retained. Prior FirstPass3983 checkout-only timeout remains historical; #14361 still waits actual merge.",
+        "disposition": "Exact #16868 148324dfb1 retains DCO SUCCESS and nybidari request; fresh FirstPass4060 is pending. Fork-only combined callback/direct try-lock integration471254569a passed four focused AMD64 NoGo targets, with standalone source decisions unchanged. #14361 still waits actual merge.",
         "nextAction": "Root follows actual new-head CI and existing nybidari review; #14361 waits actual #16868 merge. No duplicate outreach, re-request or retry.",
         "sourceHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
@@ -83379,7 +83383,7 @@
         "mergeable": "MERGEABLE at delivered-head native read",
         "recheckCondition": "Changed exact-head CI/review or actual merge.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
-        "curatedAt": "2026-12-05T12:29:09.929799+00:00",
+        "curatedAt": "2026-12-05T12:59:51.622919+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -83574,7 +83578,7 @@
           "equivalence": "git range-diff =; stable U0 patch ID and identical message/DCO",
           "push": "HTTPS exact-old-head lease; native head verified",
           "reason": "Recover First Pass3983 checkout-only GitHub:443 timeout; no source defect inferred",
-          "CI": "PENDING",
+          "CI": "DCO SUCCESS; FirstPass4060 PENDING",
           "owner": "root"
         },
         "resolvedNoticeExecutionBlocker": {
@@ -83596,11 +83600,16 @@
         },
         "latestNativeMilestone": {
           "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
-          "checks": "PENDING",
+          "DCO": "SUCCESS",
+          "FirstPass": {
+            "build": 4060,
+            "state": "PENDING",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4060"
+          },
           "reviewRequests": [
             "nybidari"
           ],
-          "scope": "New head verified; no CI completion or admission inferred"
+          "scope": "Exact-head owner handoff; no terminal outcome inferred"
         },
         "historicalNativeMilestones": [
           {
@@ -83635,7 +83644,24 @@
             "provenance": "Root canonical terminal Buildkite log observation",
             "recordedAt": "2026-12-05T00:04:53.702748+00:00"
           }
-        ]
+        ],
+        "combinedCallbackTryLockProof": {
+          "run": 47519852357,
+          "artifact": 15932184161,
+          "forkOnlyIntegration": "471254569a",
+          "source": "Clean merged exact callback and direct try-lock changes plus known RBE overlay",
+          "architecture": "AMD64",
+          "result": "4/4 PASS",
+          "targets": [
+            "NoGo fixture",
+            "EROFS",
+            "sync",
+            "IP"
+          ],
+          "remoteCacheHits": 1904,
+          "remoteProcesses": 318,
+          "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
+        }
       },
       "dcoAmendment": {
         "oldHead": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
@@ -91969,8 +91995,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4eb27c408",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T12:01:53.109452+00:00",
-      "summary": "Current-source RBE projection 423807c5c2 on upstream 24d414c719 preserves known overlay/non-root-fix stable patch IDs. AMD64 statefile-permission and uname preflight 47517095404 passed (2,840 remote hits/29 remote processes). Full historical manifest launched on both ISAs with normal cache/keep_going; root owns sole observation. Prior historical paired 365/365 evidence and independent hardware/NoGo limits remain.",
+      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
+      "summary": "Current-source exact423807c5c2 AMD64 full profile47517311346 terminal: 374 Bazel results,366 pass/8 fail in46m,11,503 remote cache hits/14,200 remote actions. Six failures map to existing #17861 fixture/worker categories; separate NVIDIA live-fetch network failure and netgofer proxy-exit failure retain their existing prerequisite/held scopes. ARM64 remains root-owned pending; no hardware/NoGo or full-profile clearance.",
       "evidence": [
         {
           "label": "Ten Buildkite controls for the launcher, shutdown and both source command results",
@@ -92715,6 +92741,10 @@
         {
           "label": "Current-source full historical manifest ARM64, outcome pending",
           "url": "https://github.com/tamird/gvisor/actions/runs/47517314419"
+        },
+        {
+          "label": "Exact current-source AMD64 full profile:366 pass/8 fail",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47517311346/artifacts/15933251997"
         }
       ],
       "settledReviews": [
@@ -92747,8 +92777,8 @@
         "owner": "root",
         "sourceHead": "4eb27c4081e535d69c1257998a6c94256d9812e2",
         "observedAt": "2026-11-13T17:09:10.801249+00:00",
-        "disposition": "Current-source RBE projection 423807c5c2 on upstream 24d414c719 preserves known overlay/non-root-fix stable patch IDs. AMD64 statefile-permission and uname preflight 47517095404 passed (2,840 remote hits/29 remote processes). Full historical manifest launched on both ISAs with normal cache/keep_going; root owns sole observation. Prior historical paired 365/365 evidence and independent hardware/NoGo limits remain.",
-        "nextAction": "Root alone observes existing current-source full-manifest AMD64 47517311346 and ARM64 47517314419. Preserve historical results and independent hardware/NoGo/profile/manifest conditions; no duplicate observer, source publication or new decision.",
+        "disposition": "Current-source exact423807c5c2 AMD64 full profile47517311346 terminal: 374 Bazel results,366 pass/8 fail in46m,11,503 remote cache hits/14,200 remote actions. Six failures map to existing #17861 fixture/worker categories; separate NVIDIA live-fetch network failure and netgofer proxy-exit failure retain their existing prerequisite/held scopes. ARM64 remains root-owned pending; no hardware/NoGo or full-profile clearance.",
+        "nextAction": "Root alone observes existing ARM64 profile47517314419 and follows established AMD64 failure categories/prerequisites. No duplicate observer, sensitive follow-up/probe, source publication or new decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43187657704/artifacts/13929386881",
           "https://github.com/tamird/gvisor/commit/cd5b2a5a2",
@@ -92799,8 +92829,8 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Terminal result from existing root-owned full-manifest runs or material source/worker evidence.",
-        "curatedAt": "2026-12-05T12:01:53.109452+00:00",
+        "recheckCondition": "Terminal ARM64 owner receipt or material existing failure/prerequisite evidence.",
+        "curatedAt": "2026-12-05T12:59:51.622919+00:00",
         "bootstrapPrerequisite": {
           "pr": 16904,
           "mergedAt": "2026-11-23T15:53:11Z",
@@ -92907,11 +92937,26 @@
           "fullHistoricalManifest": {
             "AMD64": {
               "run": 47517311346,
-              "state": "Dispatched; outcome pending"
+              "artifact": 15933251997,
+              "state": "TERMINAL FAIL",
+              "jobDuration": "46m",
+              "BazelResults": 374,
+              "passed": 366,
+              "failed": 8,
+              "remoteCacheHits": 11503,
+              "remoteActions": 14200,
+              "failures": {
+                "existing17861": {
+                  "targets": 6,
+                  "retainedLog": "specutils and runsc/sandbox netns EPERM; three sandboxexec/docprocessor targets cgroup setup; sandboxsetup host overlayfs mismatch plus mount EINVAL"
+                },
+                "NVIDIAchecksum": "Live fetch DNS/network-unreachable; existing #17112 then674cbd9 prerequisites retained",
+                "netgofer": "Loopback proxy did not exit after UDS close; existing held investigation category, no causal inference or sensitive follow-up/probe"
+              }
             },
             "ARM64": {
               "run": 47517314419,
-              "state": "Dispatched; outcome pending"
+              "state": "Pending at owner handoff; root sole watcher"
             },
             "settings": "Normal cache and keep_going",
             "soleObserver": "root"
@@ -143174,7 +143219,7 @@
       "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
       "group": "analysis",
       "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T11:41:08.608642+00:00",
+      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
       "summary": "Direct sync try-lock success branches establish shared/exclusive analyzer ownership, removing 10 force annotations with no kernel behavior change. Same-source full NoGo corpus 47512149868 passed 899/899 after earlier targeted/native/Linux checks. Exact 2e4b76981 opening/DCO ask is unchanged, with wrappers/delayed/nested results still outside its claim.",
       "evidence": [
         {
@@ -143188,6 +143233,10 @@
         {
           "label": "Same-source full NoGo corpus 899/899 passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47512149868/artifacts/15929472874"
+        },
+        {
+          "label": "Fork-only callback plus direct try-lock integration, four focused targets passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47519852357/artifacts/15932184161"
         }
       ],
       "followup": {
@@ -143250,6 +143299,23 @@
             "source": "Same reviewed 2e4b76981 source",
             "scope": "Additional qualification on existing exact decision; no changed ask or new approval/test gate"
           }
+        },
+        "combinedCallbackTryLockProof": {
+          "run": 47519852357,
+          "artifact": 15932184161,
+          "forkOnlyIntegration": "471254569a",
+          "source": "Clean merged exact callback and direct try-lock changes plus known RBE overlay",
+          "architecture": "AMD64",
+          "result": "4/4 PASS",
+          "targets": [
+            "NoGo fixture",
+            "EROFS",
+            "sync",
+            "IP"
+          ],
+          "remoteCacheHits": 1904,
+          "remoteProcesses": 318,
+          "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
         }
       },
       "contributorReview": {
@@ -188357,5 +188423,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T12:29:09.929799+00:00"
+  "updatedAt": "2026-12-05T12:59:51.622919+00:00"
 }
