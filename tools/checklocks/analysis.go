@@ -1009,6 +1009,12 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 			if !rvPos.IsValid() {
 				continue
 			}
+			_, forced := pc.forced[pc.positionKey(rvPos)]
+			if !rv.Pos().IsValid() && fn.Syntax() != nil {
+				// A closing-brace directive applies to the implicit return.
+				_, onBrace := pc.forced[pc.positionKey(fn.Syntax().End()-1)]
+				forced = forced || onBrace
+			}
 			failed := false
 			if lff.BackingExit != nil {
 				backing := lff.BackingExit.resolveStatic(pc, ls, fn, rv)
@@ -1020,7 +1026,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					failed = true
 				}
 			}
-			if _, forced := pc.forced[pc.positionKey(rvPos)]; forced {
+			if forced {
 				for name, entry := range lff.HeldOnEntry {
 					guard := entry.Resolver.resolveStatic(pc, ls, fn, rv)
 					if !guard.valid() {
@@ -1054,7 +1060,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					// Match unconditional return states after accounting for
 					// locks transferred by the conditional contract.
 					if key, ok := rls.unlockField(lock, guard.Exclusive); known && !ok {
-						if _, forced := pc.forced[pc.positionKey(rvPos)]; !forced {
+						if !forced {
 							pc.maybeFail(rvPos, "return %t without holding lock %s (%s) %s", result, name, key, exclusiveStr(guard.Exclusive))
 							failed = true
 						}
@@ -1087,7 +1093,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					}
 				}
 				if s, ok := rls.isHeld(r, fg.Exclusive); !ok {
-					if _, ok := pc.forced[pc.positionKey(rvPos)]; !ok {
+					if !forced {
 						pc.maybeFail(rvPos, "lock %s (%s) not held %s (locks: %s)", fieldName, s, exclusiveStr(fg.Exclusive), rls.String())
 						failed = true
 					} else {

@@ -81,8 +81,7 @@ func (rw *CrossGoroutineRWMutex) RLock() {
 		RaceEnable()
 		RaceAcquire(unsafe.Pointer(&rw.readerSem))
 	}
-	return // +checklocksforce: Acquired by the reader count and writer semaphore.
-}
+} // +checklocksforce: Acquired by the reader count and writer semaphore.
 
 // RUnlock undoes a single RLock call.
 //
@@ -108,8 +107,7 @@ func (rw *CrossGoroutineRWMutex) RUnlock() {
 	if RaceEnabled {
 		RaceEnable()
 	}
-	return // +checklocksforce: The reader count was decremented.
-}
+} // +checklocksforce: The reader count was decremented.
 
 // TryLock locks rw for writing. It returns true if it succeeds and false
 // otherwise. It does not block.
@@ -160,8 +158,7 @@ func (rw *CrossGoroutineRWMutex) Lock() {
 		RaceEnable()
 		RaceAcquire(unsafe.Pointer(&rw.writerSem))
 	}
-	return // +checklocksforce: The reader count is negative and all readers have left.
-}
+} // +checklocksforce: The reader count is negative and all readers have left.
 
 // Unlock unlocks rw for writing.
 //
@@ -190,8 +187,7 @@ func (rw *CrossGoroutineRWMutex) Unlock() {
 	if RaceEnabled {
 		RaceEnable()
 	}
-	return // +checklocksforce: The reader count no longer excludes new readers.
-}
+} // +checklocksforce: The reader count no longer excludes new readers.
 
 // DowngradeLock atomically unlocks rw for writing and locks it for reading.
 //
@@ -222,8 +218,7 @@ func (rw *CrossGoroutineRWMutex) DowngradeLock() {
 	if RaceEnabled {
 		RaceEnable()
 	}
-	return // +checklocksforce: The reader count includes this goroutine as a reader.
-}
+} // +checklocksforce: The reader count includes this goroutine as a reader.
 
 // A RWMutex is a reader/writer mutual exclusion lock. The lock can be held by
 // an arbitrary number of readers or a single writer. The zero value for a

@@ -363,8 +363,8 @@ func foo(ts *testStruct) {
 ```
 
 A force on a return can assert a declared release or downgrade performed by a
-primitive. The analyzer still checks the private backing lock and any other
-locks held at that return.
+primitive. Place it on the closing brace for an implicit return. The analyzer
+still checks the private backing lock and any other locks held at that return.
 
 In general, both annotations should be highly discouraged. It should be possible
 to avoid their use by factoring functions in such a way that annotations can be
