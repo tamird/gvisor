@@ -387,18 +387,13 @@ type lockFunctionFacts struct {
 	// Exclusive indicates whether the lock must not be held exclusively. If
 	// false, then the lock must not be held in any mode.
 	ExcludedOnEntry map[string]functionGuardInfo
-
-	// Ignore means this function has local analysis ignores.
-	//
-	// This is not used outside the local package.
-	Ignore bool
 }
 
 // AFact implements analysis.Fact.AFact.
 func (*lockFunctionFacts) AFact() {}
 
 func (lff *lockFunctionFacts) hasFacts() bool {
-	return lff.Ignore || len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 ||
+	return len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 ||
 		len(lff.TryAcquires) != 0 || len(lff.ExcludedOnEntry) != 0
 }
 
@@ -1092,12 +1087,7 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 	for _, l := range d.Doc.List {
 		pc.extractAnnotations(l.Text, map[string]func(string){
 			checkLocksIgnore: func(string) {
-				// Note that this applies to all atomic
-				// analysis as well. There is no provided way
-				// to selectively ignore only lock analysis or
-				// atomic analysis, as we expect this use to be
-				// extremely rare.
-				lff.Ignore = true
+				pc.maybeFail(d.Pos(), "checklocksignore is not valid on functions")
 			},
 			checkLocksReadAny:        func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
 			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* exclusive */) },
@@ -1116,8 +1106,8 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 	// A retained lock stays out of the caller's contract. Combining it with
 	// other lock effects could describe the same lock differently to callers.
 	for _, acquire := range lff.TryAcquires {
-		if acquire.Retained != nil && (lff.Ignore || len(lff.TryAcquires) != 1 || len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0) {
-			pc.maybeFail(d.Pos(), "retained lock requires a single try-acquire contract with no other lock effects or function ignore")
+		if acquire.Retained != nil && (len(lff.TryAcquires) != 1 || len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0) {
+			pc.maybeFail(d.Pos(), "retained lock requires a single try-acquire contract with no other lock effects")
 			return
 		}
 	}

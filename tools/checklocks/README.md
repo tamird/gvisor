@@ -211,7 +211,7 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     a private implementation lock. The analyzer requires a known result,
     checks that `internal` is held exclusively on success, and exposes only
     `lock` to callers. This form cannot be combined with other acquire,
-    release, or required-lock contracts, or with a function-wide ignore.
+    release, or required-lock contracts.
 *   `+checklockstryacquireread`: A read variant of `+checklockstryacquire`.
 
 For examples of these cases see the tests.
@@ -336,22 +336,9 @@ when their arguments are evaluated.
 ## Ignoring and Forcing
 
 From time to time, it may be necessary to ignore results produced by the
-analyzer. These can be disabled on a per-field, per-function or per-line basis.
+analyzer. These can be disabled on a per-field or per-line basis.
 
 For fields, only lock suggestions may be ignored. See below for details.
-
-For functions, the `+checklocksignore` annotation can be applied. This prevents
-any local analysis from taking place. Note that the other annotations can still
-be applied to the function, which will enforce assertions in caller analysis.
-For example:
-
-```go
-// +checklocks:ts.mu
-// +checklocksignore
-func foo(ts *testStruct) {
-  ts.guardedField = 1
-}
-```
 
 For individual lines, the `+checklocksforce` annotation can be applied after the
 statement. This does not simply ignore the line, rather it *forces* the

@@ -351,8 +351,7 @@ func (r *revalidateState) add(d *dentry) {
 	r.dentries = append(r.dentries, d)
 }
 
-// reset releases all metadata locks and resets all fields to allow this
-// instance to be reused.
+// reset prepares a pooled revalidation state for reuse.
 func (r *revalidateState) reset(start *dentry, refreshStart bool) {
 	r.start = start
 	r.refreshStart = refreshStart

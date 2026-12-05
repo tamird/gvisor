@@ -54,25 +54,6 @@ func testClosureInline(tc *oneGuardStruct) {
 	tc.mu.Unlock()
 }
 
-func testClosureIgnore(tc *oneGuardStruct) {
-	// Inherit the checklocksignore.
-	x := func() {
-		tc.guardedField = 1
-		atomicGlobal.RacyStore(1)
-	}
-	x()
-
-	// Passing a closure as an argument is not an inline invocation.
-	callClosure(func() {
-		callPreconditions(tc)
-		tc.guardedField = 1
-	})
-	defer callClosure(func() {
-		callPreconditions(tc)
-		tc.guardedField = 1
-	})
-}
-
 func testAnonymousInvalid(tc *oneGuardStruct) {
 	// Invalid, as per testClosureInvalid above.
 	callAnonymous(func(tc *oneGuardStruct) {
@@ -104,14 +85,6 @@ func testAnonymousInline(tc *oneGuardStruct) {
 		tc.guardedField = 1
 	}(tc)
 	tc.mu.Unlock()
-}
-
-func testAnonymousIgnore(tc *oneGuardStruct) {
-	// Inherit the checklocksignore.
-	x := func(tc *oneGuardStruct) {
-		tc.guardedField = 1
-	}
-	x(tc)
 }
 
 func testClosureLockChanges(tc *oneGuardStruct) {

@@ -198,11 +198,6 @@ func testUnannotatedGlobalAtomics(out **int32) {
 	globalRWMu.RUnlock()
 }
 
-func testAtomicGlobalIgnore() {
-	atomicGlobal.RacyStore(1)
-	atomicGlobal = atomicbitops.FromInt32(0)
-}
-
 func testCrosspkgPrivateGuards() {
 	crosspkg.RequirePrivate() // +checklocksfail=must hold globalMu|must hold globalStruct.mu
 	crosspkg.ExcludePrivate()
