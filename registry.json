@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T05:54:25.530815+00:00",
+    "updatedAt": "2026-12-05T06:41:26.423037+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -32734,7 +32734,7 @@
       "url": "https://github.com/tamird/gvisor/commit/fa1b424ff",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
       "summary": "Bazel assembles the image, including the nine C helpers, accounts and networking tools. With the proposed rules_distroless fix and the Ubuntu signing key, the image listed all 64 installed packages on each architecture. The account and tool checks passed on native AMD64 and emulated ARM64. The runtime result covers 25 AMD64 cases. The separate 350-entry license audit covers the module configuration with rules_distroless 0.9.4.",
       "followup": {
         "owner": "root",
@@ -32760,7 +32760,18 @@
           "owner": "root"
         },
         "technicalOwner": "Image workstream owner",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "supplierReleaseGate": {
+          "owner": "root",
+          "headPrefix": "af1089c91c",
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "nativeChecks": "None listed",
+          "nativeReviewers": "None listed",
+          "existingOutreach": "SandyChapman requested loosebazooka/thesayyn on Dec1",
+          "releaseGate": "BCR latest0.9.4; wait for actual merge and containing release",
+          "nextAction": "Existing supplier review/merge then release; no duplicate outreach, patch or qualification."
+        }
       },
       "evidence": [
         {
@@ -35814,8 +35825,8 @@
       "title": "Package Clang headers with the NVIDIA parser",
       "url": "https://github.com/google/gvisor/pull/17112",
       "status": "open",
-      "summary": "Equivalent #17112 source recovery delivered at d2cf84747c with original DCO retained and factual notice posted. Native MERGEABLE/REVIEW_REQUIRED; new required checks pending. Follow actual current-head CI and existing reviewer requests; downstream declared-source proposal still awaits this merge.",
-      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
+      "summary": "Equivalent #17112 recovery d2cf84747c has DCO SUCCESS and First Pass 4045 passed after one shard retry. Follow existing reviewer requests and other current required checks; downstream declared-source proposal still awaits this merge.",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
       "evidence": [
         {
           "label": "Master configures the existing LLVM source",
@@ -35860,6 +35871,10 @@
         {
           "label": "Delivered equivalent rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17112#issuecomment-7432937221"
+        },
+        {
+          "label": "Recovered exact-head First Pass 4045 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4045"
         }
       ],
       "settledReviews": [
@@ -35906,8 +35921,8 @@
         "owner": "root",
         "sourceHead": "d2cf84747ccfd5c25b121955ef60271f8c010897",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent #17112 source recovery delivered at d2cf84747c with original DCO retained and factual notice posted. Native MERGEABLE/REVIEW_REQUIRED; new required checks pending. Follow actual current-head CI and existing reviewer requests; downstream declared-source proposal still awaits this merge.",
-        "nextAction": "Root follows actual required CI/admission on exact d2cf84747c and existing reviewer requests. Preserve downstream declared-source merge dependency; no repeated source rebase, benchmark or duplicate outreach.",
+        "disposition": "Equivalent #17112 recovery d2cf84747c has DCO SUCCESS and First Pass 4045 passed after one shard retry. Follow existing reviewer requests and other current required checks; downstream declared-source proposal still awaits this merge.",
+        "nextAction": "Root follows existing reviewer requests, other actual current-head required checks and merge. Preserve the downstream declared-source merge dependency; no duplicate rebase, benchmark, outreach or retry.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/76747cfd5",
           "https://github.com/google/gvisor/actions/runs/42241581885/job/127972940686",
@@ -35920,7 +35935,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a5-4e27-b4da-3b71ed608f5b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual published-head required CI completion, substantive review or prerequisite/merge event.",
+        "recheckCondition": "Substantive review, current required-check or merge/dependency change.",
         "historicalLifecycleDispositions": [
           {
             "head": "690adff724674719991f63142fe0ba5e07c6bc62",
@@ -35964,9 +35979,20 @@
           "nativeState": "MERGEABLE/REVIEW_REQUIRED",
           "checks": "PENDING at delivery; actual new-head admission/outcome not asserted",
           "autoMerge": false,
-          "reason": "Original First Pass 1539 rejected author quota before agent. Recent same-owner #18228–30 FirstPass successes justify observing actual recovered checks, not inferring admission from calendar or sibling success."
+          "reason": "Original First Pass 1539 rejected author quota before agent. Recent same-owner #18228–30 FirstPass successes justify observing actual recovered checks, not inferring admission from calendar or sibling success.",
+          "latestRequiredCI": {
+            "DCO": "SUCCESS",
+            "FirstPass": {
+              "build": 4045,
+              "state": "SUCCESS",
+              "scope": "Passed after one shard retry"
+            },
+            "sourceHead": "d2cf84747ccfd5c25b121955ef60271f8c010897",
+            "evidence": "https://buildkite.com/gvisor/first-pass/builds/4045",
+            "owner": "root"
+          }
         },
-        "curatedAt": "2026-12-05T05:54:25.530815+00:00"
+        "curatedAt": "2026-12-05T06:41:26.423037+00:00"
       },
       "dcoAmendment": {
         "oldHead": "76747cfd5daf8bc061c2fb5f0af3019805d8e387",
@@ -79747,7 +79773,7 @@
       "url": "https://github.com/bazel-contrib/rules_distroless/pull/294",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-02T17:00:21.324445+00:00",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
       "summary": "A Debian image installed 16 packages but reported only three to dpkg. The default and both custom templates now carry the control records for the files they install.",
       "evidence": [
         {
@@ -79772,7 +79798,18 @@
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294"
         ],
-        "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
+        "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
+        "latestSupplierGate": {
+          "owner": "root",
+          "headPrefix": "af1089c91c",
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "nativeChecks": "None listed",
+          "nativeReviewers": "None listed",
+          "existingOutreach": "SandyChapman requested loosebazooka/thesayyn on Dec1",
+          "releaseGate": "BCR latest0.9.4; wait for actual merge and containing release",
+          "nextAction": "Existing supplier review/merge then release; no duplicate outreach, patch or qualification."
+        }
       }
     },
     {
@@ -129317,10 +129354,106 @@
           "supersedes": "Earlier library-only Go archive receipt; prior accidental Linux-tool execution on Mac corrected.",
           "warnings": "NVML Cgo deprecations only",
           "limits": "Existing Bazel output only; no upload, provisioning, Linux runtime admission, enforcing profile label or device execution.",
-          "nextAction": "Root verifies supported operator-loaded enforcing profile and exact Linux runtime admission, including fresh/reused labels and invalid profile preventing execution, before device smoke."
-        }
+          "nextAction": "Root verifies supported operator-loaded enforcing profile and exact Linux runtime admission, including fresh/reused labels and invalid profile preventing execution, before device smoke.",
+          "deliveryBoundary": {
+            "inventory": "Existing gvisor-rbe-pilot-tamird read-only inventory: 0 pilot VMs, 0 storage buckets, no configured IAP SSH port 22 ingress",
+            "binary": "Static executor exists only as local Bazel output; startup still downloads a pinned supplier release",
+            "nextDependency": "Private delivery of the probe binary and supported operator-loaded enforcing profile with Linux fresh/reused-label and invalid-profile admission remain unresolved.",
+            "authority": "No provisioning, IAM/firewall/bucket/auth changes, public upload or broad permission ask."
+          }
+        },
+        "coldKernelCompileComparison": {
+          "source": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "target": "//pkg/sentry/kernel:kernel",
+          "scope": "One cold pair, same source/build options except intended executor and report marker; no independent replication or whole-CI projection",
+          "local": {
+            "run": 47487519006,
+            "artifact": 15919405592,
+            "state": "SUCCESS",
+            "BazelWallSeconds": 160.657,
+            "executionSeconds": 137.81,
+            "localNoninternal": 1101,
+            "actionCacheMisses": 1155,
+            "executed": 1155,
+            "criticalPathSeconds": 131.51,
+            "stdlibAnalysisSeconds": 56.04,
+            "stdlibCompileSeconds": 29.11
+          },
+          "RBE": {
+            "run": 47487521558,
+            "artifact": 15918789124,
+            "state": "SUCCESS",
+            "BazelWallSeconds": 227.463,
+            "executionSeconds": 195.122,
+            "remoteNoninternal": 1101,
+            "actionCacheMisses": 1155,
+            "executed": 1155,
+            "criticalPathSeconds": 186.28,
+            "stdlibAnalysisSeconds": 56.07,
+            "stdlibCompileSeconds": 9.78
+          },
+          "descriptiveWallDifferenceSeconds": 66.806,
+          "descriptiveWallDifferencePercent": 41.6,
+          "causality": "Upload/setup/queue spans overlap; do not sum them as wall time or assign causal blame. No rerun or speedup guarantee."
+        },
+        "kernelCacheReuse": {
+          "source": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "target": "//pkg/sentry/kernel:kernel",
+          "run": 47488226746,
+          "artifact": 15919377396,
+          "state": "SUCCESS",
+          "config": "RBE disabled; --experimental_remote_require_cached",
+          "remoteCacheHits": 1101,
+          "internalActions": 54,
+          "compilerExecutions": 0,
+          "BazelWallSeconds": 30.422,
+          "executionPhaseSeconds": 5.563,
+          "criticalPathSeconds": 4.272,
+          "localActionCacheMisses": 1155,
+          "scope": "Cache reuse only, not a third cold comparator. Fresh runner local action-cache misses do not negate explicit remote result-cache hits. No default-CI guarantee."
+        },
+        "recentFirstPassSample": {
+          "buildRange": "4036–4045",
+          "timedPassedBuilds": 7,
+          "medianSeconds": 1001,
+          "lastObservedWorkloadCounts": {
+            "syscalls": 4,
+            "root": 1,
+            "container": 1,
+            "unit": 1
+          },
+          "retries": {
+            "builds": 3,
+            "addedSecondsRange": [
+              310,
+              580
+            ]
+          },
+          "cacheObservation": "Remote cache hits in all eight sampled Bazel step types",
+          "scope": "Observed sample only; last observed workload is not a proven causal DAG critical path. No whole-suite timing projection or upstream issue-edit approval."
+        },
+        "declaredRuntimeCacheBoundary": {
+          "owner": "root",
+          "currentCallers": "Upstream Makefile:test_runtime uncached callers use daemon/runtime configuration outside Bazel; fsstress additionally is randomized, manual and local.",
+          "existingWork": "Merged #16401 declared only the image. Retained fork 1262c0ff5b/43e16ea836 already explored declared runtime/private daemon; test/docker absent upstream, original daemon/lifecycle 4fe9 delta +415/-55. Reuse before any duplicate implementation.",
+          "noDaemonAdmission": {
+            "run": 47487024842,
+            "artifact": 15918562795,
+            "targets": "//sandboxexec/sandbox:sandbox_test",
+            "cases": [
+              "TestCustomTmpfsMount",
+              "TestCustomBindMountWrite"
+            ],
+            "result": "Both blocked at sandbox start: /sys/fs/cgroup/cgroup.subtree_control read-only",
+            "scope": "No workload executed or conversion proposed"
+          },
+          "semanticLimit": "runsc do default memory overlay differs from the plain gofer case. A native conversion needs exact declared shared image inputs and admitted delegated-cgroup fixture, preserving isolation.",
+          "decision": "No cache-policy change, duplicate implementation or reopening of delivered image node."
+        },
+        "upstreamEditStatus": "Withdrawn; this evidence does not authorize an upstream issue edit.",
+        "measurementSummary": "One exact-source kernel cold pair: 160.657s local vs 227.463s managed (+41.6%), no whole-CI/cause claim. Independent cache-only reuse: 1101 remote hits, 0 compiler executions, 30.422s. Recent First Pass 4036–4045 sample:7 timed passes, median 1001s, last workload usually syscall shards; retries added 310–580s in 3 builds. Existing shared cache already active. Upstream issue-edit remains withdrawn; architecture/hardware and worker-policy holds remain."
       },
-      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -129719,6 +129852,22 @@
         {
           "label": "Pilot readiness/connectivity recovery source",
           "url": "https://github.com/tamird/gvisor/commit/3e9a43e155e141329e1016fc873610f32eb2e7dd"
+        },
+        {
+          "label": "Cold local kernel compile",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47487519006/artifacts/15919405592"
+        },
+        {
+          "label": "Cold managed kernel compile",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47487521558/artifacts/15918789124"
+        },
+        {
+          "label": "Cache reuse, not cold comparator",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47488226746/artifacts/15919377396"
+        },
+        {
+          "label": "No-daemon sandbox-start admission boundary",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47487024842/artifacts/15918562795"
         }
       ],
       "additionalReviews": []
@@ -138472,12 +138621,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+      "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "title": "x/tools analyzer stack (36 commits)",
-      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
+      "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
-      "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -138544,14 +138693,18 @@
         {
           "label": "Qualification-visible exact final native source",
           "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
+        },
+        {
+          "label": "Verified exact current 36-commit source",
+          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
-        "curatedAt": "2026-12-05T04:16:33.804352+00:00",
+        "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+        "curatedAt": "2026-12-05T06:41:26.423037+00:00",
         "stage": "Exact full corpus and paired FUSE fixture passed; independent runtime/performance holds",
-        "nextAction": "Root follows remaining actual FUSE mount/mmap, original workload/performance and ARM64 KVM worker conditions and the source/publication decision. Final public4ac corpus gate is complete; do not rerun899 unchanged targets or substitute4ac into the old recorder payload. No new approval card, build, outreach or source change.",
+        "nextAction": "Root follows original broader performance and ARM64 KVM source conditions and the exact source/publication decision. Physical FUSE is untested; independent FUSE mmap work is separate, not an analyzer acceptance gate. No new opening question, upstream PR, source mutation, duplicate corpus run or outreach is authorized by this metadata.",
         "recheckCondition": "Substantive remaining runtime/worker/performance or source/publication milestone.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -139337,6 +139490,37 @@
           "scope": "Exact final native 7f7ff12d12→1f0f3547c8, seven measured syscall leaves on one Linux AMD64 worker. No equivalence, delta-bound, broad workload, FUSE mmap or ARM64 KVM claim. Older c5 and0edf performance sources remain separate.",
           "sourceURL": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "receipt": "x-tools-final-performance-1f0f3547c/matched-study-terminal.json"
+        },
+        "currentBaseCompatibility": {
+          "base": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "method": "Cumulative merge-tree",
+          "state": "SUCCESS",
+          "source": "Root verified",
+          "scope": "Clean integration simulation only, not current-base execution"
+        },
+        "primarySourceReadback": {
+          "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "method": "GitHub connector exact commit response",
+          "state": "REACHABLE",
+          "commits": 36,
+          "noExistingAuthorPR": "Root native read-only search found none",
+          "publicationDecision": "Absent; held runtime/worker/broader workload conditions preserved, no approval inferred"
+        },
+        "fuseAcceptanceScope": {
+          "delta": "Equivalent min/max bounds in INIT/read/write only",
+          "ConfigureMMap": "Unchanged; returns ENOSYS",
+          "retainedArtifact": 15913738360,
+          "cases": [
+            "TestConnectionInitBlock",
+            "TestHostConnectionInit",
+            "TestHostFUSEBigWritesNotNegotiated",
+            "TestHostFUSEReadFile",
+            "TestHostFUSEWriteFile",
+            "TestFUSEReadError"
+          ],
+          "limits": "Host-backed fake-server/socketpair fixtures; physical FUSE untested. Independent mmap work is not an analyzer acceptance gate.",
+          "remainingSourceConditions": "Original broader performance and ARM64 KVM conditions preserved"
         }
       }
     },
@@ -141417,6 +141601,66 @@
         "body": "Open one upstream PR for the one-file FUSE helper change c2cdd45924, with DCO? It infers the helper result from writev and the read result from read, then removes the unused sys/types.h include. This avoids the glibc 2.28 include-cleaner misattribution of ssize_t. The qualified projection contains the same one-file diff.\n\nStrict LLVM 23/glibc 2.28 comparative diagnostics are empty (status 0, artifact 15916074463); the current focused compile/link run 47482171777 passed. Local formatting and independent review passed. The full strict LLVM replay 47482910602 passed: 382 database records cover 377 distinct workspace C/C++ sources, canonical and strict status 0. Full default-GCC lint and C++ ARM qualification are not claimed.",
         "requestedAt": "2026-12-05T05:40:34.112307+00:00",
         "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
+      }
+    },
+    {
+      "id": "branch:boot-fixture-standard-streams",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+      "title": "Give boot tests fixture-owned standard streams",
+      "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+      "group": "runtime",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "summary": "Test-only boot fixture opens /dev/null for guest stdio to avoid inheriting runner streams. Exact AMD64 boot_test ran uncached and passed; independent review clear. One upstream opening/DCO decision is pending.",
+      "evidence": [
+        {
+          "label": "Exact test-only source",
+          "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2"
+        },
+        {
+          "label": "Actual uncached AMD64 boot test",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47489414549/artifacts/15919562800"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+        "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "curatedAt": "2026-12-05T06:41:26.423037+00:00",
+        "nextAction": "Tamir reviews exact 4a0a59f9e for opening one test-only PR with DCO. No source publication until approval.",
+        "recheckCondition": "Exact contributor decision or substantive review/qualification feedback.",
+        "qualification": {
+          "run": 47489414549,
+          "target": "boot_test",
+          "architecture": "amd64",
+          "result": "PASS",
+          "testSeconds": 1.8,
+          "artifact": 15919562800,
+          "XMLentries": 262,
+          "XMLskips": 0,
+          "requiredCases": "Both HostFS modes and both gofer-monitor tests executed",
+          "TestRunner": "local",
+          "cachedResult": false,
+          "projection": "78969fad47",
+          "binding": "runsc/boot byte-identical",
+          "diffCheck": "PASS",
+          "independentReview": "CLEAR",
+          "limits": "Owning test only; no measured retry savings. Earlier source missing credential helper failed before target; no workaround added to candidate."
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+        "title": "Open the boot test standard-stream fixture fix?",
+        "summary": "Open one test-only PR with DCO?",
+        "body": "Open one test-only PR for exact 4a0a59f9e, with DCO? The boot fixture opens /dev/null for guest standard streams instead of importing the runner streams. This prevents the fixture from inheriting the runner directory seen in First Pass 4043/4044 failures. The change adds six lines and deletes seven.\n\nThe exact boot_test ran uncached on AMD64 through local TestRunner and passed in 1.8s (47489414549, artifact 15919562800; 262 XML entries, zero skips, both HostFS modes and both gofer-monitor tests executed); qualification projection 78969fad47 preserves runsc/boot bytes. Independent review found no blockers and git diff --check passed. No retry savings have been measured. The earlier qualification attempt failed before the target because its source lacked the credential helper; that failure remains historical.",
+        "requestedAt": "2026-12-05T06:41:26.423037+00:00",
+        "approvalScope": "Exact one-commit test-only source, DCO and opening one upstream PR"
       }
     }
   ],
@@ -169772,11 +170016,11 @@
           }
         },
         "currentSeries": {
-          "head": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+          "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
           "commits": 36,
-          "compare": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
-          "immutableCompare": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+          "compare": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
+          "immutableCompare": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "candidateNode": "branch:x-tools-analyzer-stack",
           "publicationReady": false,
           "qualification": {
@@ -169930,7 +170174,17 @@
             "noMissingFinalPublicCorpusGate": true
           },
           "basePrerequisite": "#17884 merged",
-          "corpus": "899PASSED perISA,899XML cases each, all899validremote test-cache hits perISA; zero errors/failures/skips"
+          "corpus": "899PASSED perISA,899XML cases each, all899validremote test-cache hits perISA; zero errors/failures/skips",
+          "exactSourceReadback": {
+            "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+            "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+            "method": "GitHub connector exact commit response",
+            "state": "REACHABLE",
+            "commits": 36,
+            "noExistingAuthorPR": "Root native read-only search found none",
+            "publicationDecision": "Absent; held runtime/worker/broader workload conditions preserved, no approval inferred"
+          },
+          "qualificationScope": "Full corpus/FUSE proofs remain bound to 4ac; exact1f differs only one deleted URL comment and has its own final seven-case performance result. No sanity-test changes."
         },
         "terminalSourceLandings": {
           "18013": {
@@ -170693,6 +170947,21 @@
           "scope": "Exact final native 7f7ff12d12→1f0f3547c8, seven measured syscall leaves on one Linux AMD64 worker. No equivalence, delta-bound, broad workload, FUSE mmap or ARM64 KVM claim. Older c5 and0edf performance sources remain separate.",
           "sourceURL": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
           "receipt": "x-tools-final-performance-1f0f3547c/matched-study-terminal.json"
+        },
+        "analyzerRemainingConditions": {
+          "delta": "Equivalent min/max bounds in INIT/read/write only",
+          "ConfigureMMap": "Unchanged; returns ENOSYS",
+          "retainedArtifact": 15913738360,
+          "cases": [
+            "TestConnectionInitBlock",
+            "TestHostConnectionInit",
+            "TestHostFUSEBigWritesNotNegotiated",
+            "TestHostFUSEReadFile",
+            "TestHostFUSEWriteFile",
+            "TestFUSEReadError"
+          ],
+          "limits": "Host-backed fake-server/socketpair fixtures; physical FUSE untested. Independent mmap work is not an analyzer acceptance gate.",
+          "remainingSourceConditions": "Original broader performance and ARM64 KVM conditions preserved"
         }
       },
       "comparisons": [
@@ -186182,5 +186451,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T05:54:25.530815+00:00"
+  "updatedAt": "2026-12-05T06:41:26.423037+00:00"
 }
