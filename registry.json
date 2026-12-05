@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+    "updatedAt": "2026-12-05T13:50:27.145932+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3566,14 +3566,14 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
-      "summary": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. DCO and First Pass 3820 passed.",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "summary": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed FirstPass4067/Pipeline56559 pending. No duplicate outreach or source decision.",
       "followup": {
         "owner": "root",
         "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved lock assertion annotation with DCO and replied to Ayush. The PR is mergeable. Ayush and Etienne are requested. DCO and First Pass 3820 passed.",
-        "nextAction": "Follow published-head CI and upstream review.",
+        "disposition": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed FirstPass4067/Pipeline56559 pending. No duplicate outreach or source decision.",
+        "nextAction": "Root follows retained Etienne review and renewed native CI on unchanged source; no duplicate request or retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
           "https://github.com/google/gvisor/pull/14343#pullrequestreview-5818560303",
@@ -3588,13 +3588,29 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "An exact-head check completes or either reviewer responds.",
-        "curatedAt": "2026-12-03T21:43:41.181231+00:00",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4",
         "currentPublishedChecks": {
           "head": "3a3b58292ea539521982d081322112a431df334e",
           "DCO": "SUCCESS",
           "firstPass": "SUCCESS",
           "firstPassURL": "https://buildkite.com/gvisor/first-pass/builds/3820"
+        },
+        "latestNativeMilestone": {
+          "head": "3a3b58292ea539521982d081322112a431df334e",
+          "AyushReview": {
+            "id": 6203391668,
+            "state": "APPROVED"
+          },
+          "Etienne": "Changes requested remains; existing Etienne request retained",
+          "FirstPass": {
+            "build": 4067,
+            "state": "PENDING"
+          },
+          "main": {
+            "build": 56559,
+            "state": "PENDING"
+          }
         }
       },
       "head": "3a3b58292ea539521982d081322112a431df334e",
@@ -120253,7 +120269,7 @@
       "url": "https://github.com/protocolbuffers/protobuf/pull/31530",
       "group": "bazel",
       "status": "open",
-      "summary": "Actual tests run 45083534057 on exact 2f8840c640 supersedes the earlier safe-for-tests gate. Sampled Linux Python and μpb jobs failed loading nonexistent //python:use_hermetic_python; the Rust job reached cargo_test line 57 and failed because cargo was unavailable. The PR changes only upb_generator/bootstrap_compiler.bzl. Ericsalo approved, and the contributor already reported these same unrelated CI failures. No diagnosis is asserted for unsampled jobs.",
+      "summary": "Actual tests run 45083534057 on exact 2f8840c640 supersedes the earlier safe-for-tests gate. Sampled Linux Python and μpb jobs failed loading nonexistent //python:use_hermetic_python; the Rust job reached cargo_test line 57 and failed because cargo was unavailable. The PR changes only upb_generator/bootstrap_compiler.bzl. Ericsalo approved, and the contributor already reported these same unrelated CI failures. No diagnosis is asserted for unsampled jobs. Tamir personally asked ericsalo at13:43 (comment7438975598); await response/landing without duplicate outreach.",
       "evidence": [
         {
           "label": "Supplier CI requires team authorization",
@@ -120296,14 +120312,14 @@
           "url": "https://github.com/protocolbuffers/protobuf/actions/runs/45083534057/job/137396894056"
         }
       ],
-      "updatedAt": "2026-12-04T01:24:03.778819+00:00",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
       "number": 31530,
       "followup": {
         "owner": "root",
         "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7",
         "observedAt": "2026-11-22T22:57:01.440210+00:00",
         "disposition": "Actual tests run 45083534057 on exact 2f8840c640 supersedes the earlier safe-for-tests gate. Sampled Linux Python and μpb jobs failed loading nonexistent //python:use_hermetic_python; the Rust job reached cargo_test line 57 and failed because cargo was unavailable. The PR changes only upb_generator/bootstrap_compiler.bzl. Ericsalo approved, and the contributor already reported these same unrelated CI failures. No diagnosis is asserted for unsampled jobs.",
-        "nextAction": "Watch maintainer CI repair followed by an exact-head test run, or PR landing. The contributor already reported the sampled failures; no duplicate ping, source change or manual retry.",
+        "nextAction": "Wait for ericsalo/provider response or actual PR landing; Tamir already asked at13:43 in comment7438975598, so no duplicate ping. Preserve sampled CI diagnosis only.",
         "evidence": [
           "https://github.com/protocolbuffers/protobuf/pull/31530",
           "https://github.com/protocolbuffers/protobuf/actions/runs/43039912432/job/130588617472",
@@ -120321,7 +120337,7 @@
           "observedAt": "2026-11-22T22:57:01.440210+00:00",
           "status": "Historical: superseded by actual tests in run45083534057 on the same exact source."
         },
-        "curatedAt": "2026-12-04T01:24:03.778819+00:00",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "actualTestRun": {
           "run": 45083534057,
           "sourceHead": "2f8840c6402bc2c5db1cef382adbaee1d89cecf7",
@@ -120360,6 +120376,13 @@
           "contributorAlreadyReportedSameFailures": true,
           "provenance": "Root verified exact source/run and these immutable job results; no new collector or provider reads by metadata writer.",
           "limits": "Observed CI configuration/tool availability failures in these three sampled jobs only. No unsampled-job diagnosis or whole-run source clearance. Prior generator/output qualification retains its original input scope."
+        },
+        "latestContributorOutreach": {
+          "comment": 7438975598,
+          "author": "tamird",
+          "timeUTC": "13:43",
+          "recipient": "ericsalo",
+          "scope": "User personally asked; no duplicate outreach"
         }
       },
       "recheckCondition": "Maintainer CI repair/test run, actual PR landing or a new source head."
@@ -136884,14 +136907,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
-      "summary": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Public #18042 a3016dd0db remains unchanged with required checks green. User-requested local comment-only cleanup0ce4a93db removes18 trailing explanations in9 files; independent review/diff clear. Exact local-delta review pending; rejected DCO-stripping operation discarded, normal signoff required.",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
-        "nextAction": "Root follows the existing ManningLucas/trantoji requests and actual native lifecycle on exact a3016dd0db. Preserve independently recorded source/qualification scope; no new decision, source change, manual retry or outreach.",
-        "recheckCondition": "Substantive maintainer review or actual current-head source/check/merge event.",
-        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
+        "nextAction": "Tamir reviews exact local comment-only delta0ce4a93db. Root then folds approved cleanup into one normally signed-off #18042 amendment and relocates dependent stack; no approval of discarded signoff-stripping operation.",
+        "recheckCondition": "Exact comment-only source review or substantive revised-source evidence.",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -137289,6 +137312,18 @@
           "state": "SUCCESS",
           "head": "a3016dd0db",
           "provenance": "Root verified terminal native evidence"
+        },
+        "commentOnlyCleanupCandidate": {
+          "head": "0ce4a93dbea3b87c81e65eeb13be121c9b79ec85",
+          "parent": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+          "files": 9,
+          "trailingCommentRemovals": 18,
+          "codeOrActiveDirectivesChanged": false,
+          "diffCheck": "PASS",
+          "independentReview": "CLEAR",
+          "sourceAccess": "Local git show0ce4a93db; no nonexistent public source link",
+          "discardedOperation": "Automatic review rejected stripping existing Signed-off-by; original preserved, no retry",
+          "owner": "root"
         }
       },
       "settledReviews": [
@@ -137340,7 +137375,17 @@
           "label": "First Pass 3076 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3076"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "url": "https://github.com/google/gvisor/pull/18042",
+        "title": "Review the comment-only #18042 cleanup?",
+        "summary": "Review exact local delta0ce4a93db for folding into the existing PR.",
+        "body": "Review exact local comment-only delta 0ce4a93dbea3b87c81e65eeb13be121c9b79ec85, whose parent is public a3016dd0db. It removes 18 trailing explanations in nine files where checklocksforce was removed. No active directive or code changes; diff check and independent review are clear.\n\n```sh\ngit show 0ce4a93db\n```\n\nAfter exact approval, root will fold this delta into one normally signed-off #18042 amendment and move the dependent approved stack onto that head. Automatic review rejected an attempted local amendment that stripped the existing Signed-off-by. The old commit is preserved; that discarded operation is not retried or proposed for approval. No source/ref mutation occurs through this tracker review.",
+        "requestedAt": "2026-12-05T13:50:27.145932+00:00",
+        "approvalScope": "Exact local comment-only delta for normal signed-off amendment of #18042; not the discarded DCO-stripping operation"
+      }
     },
     {
       "id": "pr:18044",
@@ -143805,8 +143850,8 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
-      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14429 at exact 78d95a63e0. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14429 at exact 78d95a63e0. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound. Three Darwin contexts report ERROR: Check requires approving review (not executed failures); other contexts pending in refreshed snapshot. Master production Darwin prior success and development Darwin actual failure remain distinct.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -143816,7 +143861,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "78d95a63e075dba8832e6963ee5764758cfbe017",
-        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
           "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
@@ -143830,9 +143875,21 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14429 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "nextAction": "Root follows required approving review and subsequent native CI on exact published source. Darwin approval-required errors are unexecuted gates; no retry, source change or duplicate outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
+        "nativeSnapshotMilestone": {
+          "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "DarwinContexts": {
+            "count": 3,
+            "state": "ERROR",
+            "description": "Check requires approving review",
+            "execution": "Not executed test failures"
+          },
+          "otherContexts": "Pending at snapshot",
+          "distinction": "Master production Darwin previously succeeded; development Darwin actual failure is separate",
+          "source": "Refreshed provider2026-12-05T13:46:40.231284Z, root handoff"
+        }
       }
     },
     {
@@ -143846,8 +143903,8 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
-      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14430 at exact 408495acd9. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14430 at exact 408495acd9. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound. Three Darwin contexts report ERROR: Check requires approving review (not executed failures); other contexts pending in refreshed snapshot. Master production Darwin prior success and development Darwin actual failure remain distinct.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -143857,7 +143914,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "408495acd9d13596024c4a40cd2d55ff699c2f41",
-        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
           "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
@@ -143871,9 +143928,21 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14430 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "nextAction": "Root follows required approving review and subsequent native CI on exact published source. Darwin approval-required errors are unexecuted gates; no retry, source change or duplicate outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
+        "nativeSnapshotMilestone": {
+          "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "DarwinContexts": {
+            "count": 3,
+            "state": "ERROR",
+            "description": "Check requires approving review",
+            "execution": "Not executed test failures"
+          },
+          "otherContexts": "Pending at snapshot",
+          "distinction": "Master production Darwin previously succeeded; development Darwin actual failure is separate",
+          "source": "Refreshed provider2026-12-05T13:46:40.231284Z, root handoff"
+        }
       }
     },
     {
@@ -144034,8 +144103,8 @@
       "url": "https://github.com/google/gvisor/pull/18238",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
-      "summary": "Approved test-side statefile revision da1423f958 delivered as ready #18238 at DCO-only3733d4ca1a, with exact tree,parent,author preserved. Native master base and tamird author verified. Exact approval/previous ref-denial question fulfilled; follow live CI/review without duplicate decision.",
+      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "summary": "Exact #18238 3733d4ca1a is MERGEABLE with DCO and FirstPass4066 SUCCESS. Existing Etienne/riverafernando requests remain; approved source delivery is complete, normal review next.",
       "evidence": [
         {
           "label": "Verified ready native publication",
@@ -144045,7 +144114,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
-        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
+        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18238",
           "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
@@ -144058,9 +144127,22 @@
           "verifiedBy": "Root exact native delivery readback",
           "owner": "root"
         },
-        "nextAction": "Root follows #18238 native CI/review. Exact source/DCO/publication approval consumed; no repeated ask, source update or outreach.",
+        "nextAction": "Root follows existing Etienne/riverafernando requests and actual native CI/review; no duplicate decision or outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Prior exact test-side root/nonroot four-case proof reused through identical source; no new CI outcome inferred."
+        "qualificationScope": "Prior exact test-side root/nonroot four-case proof reused through identical source; no new CI outcome inferred.",
+        "latestNativeMilestone": {
+          "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+          "DCO": "SUCCESS",
+          "FirstPass": {
+            "build": 4066,
+            "state": "SUCCESS"
+          },
+          "mergeable": "MERGEABLE",
+          "reviewRequests": [
+            "EtiennePerot",
+            "riverafernando"
+          ]
+        }
       }
     }
   ],
@@ -189155,5 +189237,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:39:58.811349+00:00"
+  "updatedAt": "2026-12-05T13:50:27.145932+00:00"
 }
