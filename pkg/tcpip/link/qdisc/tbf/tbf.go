@@ -150,7 +150,6 @@ func (d *discipline) dispatchLoop() {
 // rate bytes/sec with bursts of up to burst bytes, queueing up to queueLen
 // packets of backlog before dropping. Note that queueLen counts packets,
 // not bytes as in Linux's sch_tbf.c, for consistency with the fifo qdisc.
-//
 func New(lower stack.LinkEndpoint, clock tcpip.Clock, rate uint64, burst, queueLen uint32) (stack.QueueingDiscipline, error) {
 	if rate == 0 {
 		return nil, fmt.Errorf("qdisc=tbf requires setting qdisc-tbf-rate")
@@ -187,11 +186,11 @@ func New(lower stack.LinkEndpoint, clock tcpip.Clock, rate uint64, burst, queueL
 		clock:          clock,
 		rate:           rate,
 		burst:          burst,
+		queue:          qdisc.NewPacketBufferCircularList(int(queueLen)),
 		buffer:         buffer,
 		tokens:         buffer,
 		timeCheckpoint: clock.NowMonotonic(),
 	}
-	d.queue.Init(int(queueLen))
 	d.wg.Add(1)
 	go func() {
 		defer d.wg.Done()

@@ -69,16 +69,16 @@ type queueDispatcher struct {
 
 // New creates a new fifo queuing discipline with the n queues with maximum
 // capacity of queueLen.
-//
 func New(lower stack.LinkWriter, n int, queueLen int) stack.QueueingDiscipline {
 	d := &discipline{
 		dispatchers: make([]queueDispatcher, n),
 	}
-	// Create the required dispatchers
 	for i := range d.dispatchers {
+		d.dispatchers[i] = queueDispatcher{
+			lower: lower,
+			queue: qdisc.NewPacketBufferCircularList(queueLen),
+		}
 		qd := &d.dispatchers[i]
-		qd.lower = lower
-		qd.queue.Init(queueLen)
 
 		d.wg.Add(1)
 		go func() {
