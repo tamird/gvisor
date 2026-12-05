@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T11:16:03.931341+00:00",
+    "updatedAt": "2026-12-05T11:41:08.608642+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -101869,8 +101869,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T11:16:03.931341+00:00",
-      "summary": "Fresh Linux AMD64 systrap checkpoint round-trip 47512627253 passed 4 XML records with zero skips, both wire_to_graph_to_wire and graph_to_wire_to_graph including hop 0 dump. Source-preserving 36d1f02183/68c6e62 with fork-only Firecracker TestRunner properties 8c6bc1a49 executed remotely with a fresh result. Public 440aba98a0 is unchanged. This adds checkpoint correctness evidence only; old inaccessible checkpoint causality and independent performance/daemon-restoration, KVM and review holds remain.",
+      "updatedAt": "2026-12-05T11:41:08.608642+00:00",
+      "summary": "Exact source-preserving SaveTo 256MiB study 47513897767 matched native 820638b4ad→36d1f02183 on one Intel 6975P-C worker/CPU0 with 24 pairs+warmup per phase and verified CAS hashes. A/A passed; paired A/B time resume +0.05%[-0.55,+0.66]%, exit +0.17%[-0.33,+0.68]%, no detected change in this measured save workload. Fresh Linux AMD64 systrap cross-format restore proof remains. Public 440 is unchanged; inspector-print performance, KVM and reviewer holds remain.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -101955,6 +101955,10 @@
         {
           "label": "Fresh Linux AMD64 systrap cross-format checkpoint correctness",
           "url": "https://github.com/tamird/gvisor/actions/runs/47512627253/artifacts/15929379152"
+        },
+        {
+          "label": "Matched source-preserving SaveTo 256MiB A/A then A/B",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47513897767/artifacts/15930368378"
         }
       ],
       "settledReviews": [
@@ -102000,8 +102004,8 @@
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
         "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "Fresh Linux AMD64 systrap checkpoint round-trip 47512627253 passed 4 XML records with zero skips, both wire_to_graph_to_wire and graph_to_wire_to_graph including hop 0 dump. Source-preserving 36d1f02183/68c6e62 with fork-only Firecracker TestRunner properties 8c6bc1a49 executed remotely with a fresh result. Public 440aba98a0 is unchanged. This adds checkpoint correctness evidence only; old inaccessible checkpoint causality and independent performance/daemon-restoration, KVM and review holds remain.",
-        "nextAction": "Root follows existing review, independent performance/daemon-restoration and remaining KVM conditions. Preserve public 440 and source-specific older correctness evidence; no attribution to unavailable old files, rerun, upstream change or new decision.",
+        "disposition": "Exact source-preserving SaveTo 256MiB study 47513897767 matched native 820638b4ad→36d1f02183 on one Intel 6975P-C worker/CPU0 with 24 pairs+warmup per phase and verified CAS hashes. A/A passed; paired A/B time resume +0.05%[-0.55,+0.66]%, exit +0.17%[-0.33,+0.68]%, no detected change in this measured save workload. Fresh Linux AMD64 systrap cross-format restore proof remains. Public 440 is unchanged; inspector-print performance, KVM and reviewer holds remain.",
+        "nextAction": "Root follows remaining inspector-print performance, KVM and reviewer conditions on existing #17208. Preserve public 440 and fresh systrap restore proof. SaveTo 256MiB measurement is complete only for its exact source/workload; no rerun, source publication, old-file attribution or unmeasured-path clearance.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -102054,7 +102058,7 @@
           "https://github.com/tamird/gvisor/actions/runs/44350079319"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive remaining qualification/review evidence or natural recurrence.",
+        "recheckCondition": "Substantive remaining workload/platform/review/source evidence; no automatic rerun.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -102704,7 +102708,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-05T11:16:03.931341+00:00",
+        "curatedAt": "2026-12-05T11:41:08.608642+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -102795,6 +102799,68 @@
           "remoteProcesses": 278,
           "source": "Source-preserving qualification; public 440 unchanged",
           "limits": "Checkpoint save/restore correctness only. No attribution to old inaccessible failed checkpoint; remaining performance/daemon-restoration, KVM and review holds preserved. No upstream action/new decision."
+        },
+        "matchedSaveToStudy": {
+          "owner": "root",
+          "run": 47513897767,
+          "artifact": 15930368378,
+          "nativeBefore": "820638b4ad",
+          "nativeAfter": "36d1f02183",
+          "sourceEquivalentProjections": [
+            "29059ec22a",
+            "68c6e62ae2"
+          ],
+          "workload": "SaveTo 256MiB",
+          "sameWorker": true,
+          "CPU": "Intel 6975P-C",
+          "affinity": "CPU0",
+          "pairsPerPhase": 24,
+          "warmup": "Included in each phase",
+          "identities": "Exact CAS hashes verified; candidate binary reused from 47399747736",
+          "baselineBuild": 47513647316,
+          "cheapPreflight": 47513187867,
+          "AA": {
+            "state": "PASS",
+            "resumePaired95IntervalPercent": [
+              -0.74,
+              0.73
+            ],
+            "exitPaired95IntervalPercent": [
+              -0.81,
+              0.13
+            ]
+          },
+          "ABpairedTime": {
+            "resume": {
+              "changePercent": 0.05,
+              "paired95IntervalPercent": [
+                -0.55,
+                0.66
+              ]
+            },
+            "exit": {
+              "changePercent": 0.17,
+              "paired95IntervalPercent": [
+                -0.33,
+                0.68
+              ]
+            }
+          },
+          "benchstat": {
+            "resume": {
+              "beforeMs": 53.2,
+              "afterMs": 53.36,
+              "p": 0.69,
+              "n": 24
+            },
+            "exit": {
+              "beforeMs": 26.37,
+              "afterMs": 26.49,
+              "p": 0.419,
+              "n": 24
+            }
+          },
+          "scope": "No detected change within measured SaveTo 256MiB workload. No scope-wide speedup/equivalence, inspector-print/KVM/review clearance, old checkpoint attribution or source publication. Prior unresolved original-worker recovery evidence remains historical, not newly cleared."
         }
       },
       "refinement": {
@@ -142920,8 +142986,8 @@
       "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
       "group": "analysis",
       "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
-      "summary": "Direct sync try-lock success branches establish shared/exclusive analyzer ownership, removing 10 force annotations with no kernel behavior change. Owning fixtures/consumers and Linux tmpfs NoGo passed; focused review/format clear. One exact opening/DCO decision pending, limited to directly consumed results.",
+      "updatedAt": "2026-12-05T11:41:08.608642+00:00",
+      "summary": "Direct sync try-lock success branches establish shared/exclusive analyzer ownership, removing 10 force annotations with no kernel behavior change. Same-source full NoGo corpus 47512149868 passed 899/899 after earlier targeted/native/Linux checks. Exact 2e4b76981 opening/DCO ask is unchanged, with wrappers/delayed/nested results still outside its claim.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -142930,6 +142996,10 @@
         {
           "label": "Same-source Linux tmpfs NoGo passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47509971373/artifacts/15928911556"
+        },
+        {
+          "label": "Same-source full NoGo corpus 899/899 passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47512149868/artifacts/15929472874"
         }
       ],
       "followup": {
@@ -142980,7 +143050,18 @@
             "source": "Same native checker/consumer bytes"
           },
           "review": "Two focused reviews PASS",
-          "format": "gofmt/diff PASS"
+          "format": "gofmt/diff PASS",
+          "fullNoGoCorpus": {
+            "run": 47512149868,
+            "artifact": 15929472874,
+            "overlay": "a93323f260",
+            "result": "899/899 PASS",
+            "jobDuration": "14m32s",
+            "remoteCacheHits": 8948,
+            "remoteProcesses": 9013,
+            "source": "Same reviewed 2e4b76981 source",
+            "scope": "Additional qualification on existing exact decision; no changed ask or new approval/test gate"
+          }
         }
       },
       "contributorReview": {
@@ -174706,9 +174787,18 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-12-05T11:16:03.931341+00:00",
+      "updatedAt": "2026-12-05T11:41:08.608642+00:00",
       "summary": "Fresh source-preserving #17208 Linux AMD64 systrap run 47512627253 passed 4 XML records/zero skips with both cross-format chains and hop 0 dump. Public 440 remains unchanged. Earlier systrap/KVM unreachable recurrences and inaccessible failed checkpoints remain historical evidence without exact causal attribution. This result does not clear independent performance/daemon-restoration, KVM or review conditions.",
       "findings": [
+        {
+          "text": "Exact SaveTo 256MiB study 47513897767 used matched 820638b4ad→36d1f02183 source arms, same Intel 6975P-C worker/CPU0 and 24 pairs+warmup each phase. A/A resume [-0.74,+0.73]% and exit [-0.81,+0.13]% passed. A/B paired time resume +0.05%[-0.55,+0.66]%, exit +0.17%[-0.33,+0.68]%; benchstat 53.20→53.36ms p=.690 and 26.37→26.49ms p=.419, n24. No detected change within this save workload; existing systrap restore evidence and remaining inspector-print/KVM/reviewer holds stay separate. Public 440 unchanged, no old-checkpoint attribution or source publication.",
+          "evidence": [
+            {
+              "label": "Exact paired SaveTo study, measured workload only",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47513897767/artifacts/15930368378"
+            }
+          ]
+        },
         {
           "text": "Exact native 36d1f02183/RBE68c6e62 plus fork-only 8c6bc1a49 TestRunner Firecracker properties passed fresh remote Linux AMD64 systrap checkpoint save/restore. Four XML records, zero skips, both wire→graph→wire and graph→wire→graph including hop 0 dump; 2,369 remote cache hits/278 remote processes. New correctness evidence cannot identify the cause in unavailable old checkpoint files, and does not clear remaining performance/daemon-restoration/KVM/review holds.",
           "evidence": [
@@ -175070,6 +175160,68 @@
           "remoteProcesses": 278,
           "source": "Source-preserving qualification; public 440 unchanged",
           "limits": "Checkpoint save/restore correctness only. No attribution to old inaccessible failed checkpoint; remaining performance/daemon-restoration, KVM and review holds preserved. No upstream action/new decision."
+        },
+        "matchedSaveToStudy": {
+          "owner": "root",
+          "run": 47513897767,
+          "artifact": 15930368378,
+          "nativeBefore": "820638b4ad",
+          "nativeAfter": "36d1f02183",
+          "sourceEquivalentProjections": [
+            "29059ec22a",
+            "68c6e62ae2"
+          ],
+          "workload": "SaveTo 256MiB",
+          "sameWorker": true,
+          "CPU": "Intel 6975P-C",
+          "affinity": "CPU0",
+          "pairsPerPhase": 24,
+          "warmup": "Included in each phase",
+          "identities": "Exact CAS hashes verified; candidate binary reused from 47399747736",
+          "baselineBuild": 47513647316,
+          "cheapPreflight": 47513187867,
+          "AA": {
+            "state": "PASS",
+            "resumePaired95IntervalPercent": [
+              -0.74,
+              0.73
+            ],
+            "exitPaired95IntervalPercent": [
+              -0.81,
+              0.13
+            ]
+          },
+          "ABpairedTime": {
+            "resume": {
+              "changePercent": 0.05,
+              "paired95IntervalPercent": [
+                -0.55,
+                0.66
+              ]
+            },
+            "exit": {
+              "changePercent": 0.17,
+              "paired95IntervalPercent": [
+                -0.33,
+                0.68
+              ]
+            }
+          },
+          "benchstat": {
+            "resume": {
+              "beforeMs": 53.2,
+              "afterMs": 53.36,
+              "p": 0.69,
+              "n": 24
+            },
+            "exit": {
+              "beforeMs": 26.37,
+              "afterMs": 26.49,
+              "p": 0.419,
+              "n": 24
+            }
+          },
+          "scope": "No detected change within measured SaveTo 256MiB workload. No scope-wide speedup/equivalence, inspector-print/KVM/review clearance, old checkpoint attribution or source publication. Prior unresolved original-worker recovery evidence remains historical, not newly cleared."
         }
       }
     },
@@ -188017,5 +188169,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T11:16:03.931341+00:00"
+  "updatedAt": "2026-12-05T11:41:08.608642+00:00"
 }
