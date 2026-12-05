@@ -98,7 +98,9 @@ type TimeoutController struct {
 	//
 	// To remove an existing pendingTimer, pendingTimer.mu must also
 	// be held for that slot.
-	mu            sync.Mutex
+	mu sync.Mutex
+
+	// +checklocks:mu
 	pendingTimers map[instanceIdentity]*pendingTimer
 }
 
@@ -268,7 +270,8 @@ func (tc *TimeoutController) DeleteUntimedInstances(ctx context.Context, project
 
 // registerTimeoutLocked schedules the instance to be deleted at the specified time.
 //
-// tc.mu and tc.pendingTimers[id].mu must be held.
+// tc.pendingTimers[id].mu must be held.
+// +checklocks:tc.mu
 func (tc *TimeoutController) registerTimeoutLocked(id instanceIdentity, expiry time.Time) {
 	pt := tc.pendingTimers[id]
 	var timer *time.Timer
