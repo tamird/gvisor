@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T09:17:14.918387+00:00",
+    "updatedAt": "2026-12-05T09:29:18.686879+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -21117,7 +21117,7 @@
       "group": "rbe",
       "url": "https://github.com/tamird/gvisor/commit/674cbd9ae",
       "status": "Contributor review requested",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
       "summary": "The revised proposal includes the source archive and license record for 580.196.07, which #17540 added. The updater regenerated the source index, and removing the new catalog record made verification name the missing dependency. Fetch recreated the complete catalog byte for byte, and all 250 records passed verification. With the LLVM 0.8.26 compiler, each native AMD64 and ARM64 worker passed 26 ABI comparisons and all 35 installer checksum cases, including 580.196.07. Nine driver versions have no public source tag.\n\nOn LLVM 0.8.26, the nvproxy parity test failed to start Git on both AMD64 and ARM64. With #17112 and the proposed Bazel driver archives, both workers reached the ABI test and reported that the source index lacked 580.196.07, which #17540 added. Adding its public archive to the index gave each worker 26 passing ABI comparisons and nine skips for unpublished source tags. Each also passed all 35 installer checksum cases with the declared CA bundle.\n\nThe ABI test and driver differ now use the same ParseDriver(version) calls with Bazel-supplied headers. This removes both Git operations and gives both programs all 25 public header trees. The offline test passed for all 25 available versions and skipped nine absent source tags. The offline CLI found a new reserved2 field when comparing 615.71.09 to the unadopted 620.70.06. Without CA roots, all 34 online checksum cases failed TLS verification. On native AMD64 and ARM64 workers, all 34 passed with the declared roots. On each architecture, 25 public ABI comparisons passed and nine versions had no public source tag. The proposal's nvproxy and downloader directories match those runs byte for byte. Renaming the archive overlay to upstream/BUILD preserved all 17,893 file labels in the 25 driver archives and all 14 targets under //tools/nvidia_driver_differ/... in Bazel 9.3.1.",
       "followup": {
         "owner": "root",
@@ -21145,7 +21145,15 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "duplicatedLiveInstallerSweep": {
+          "owner": "root",
+          "evidenceSources": "Retained AMD64 and ARM64 historical source-profile logs",
+          "observedWork": "Each worker-architecture run executed the exact same 68 installer cases: 34 versions ×both installer ISAs",
+          "mechanism": "ValidateChecksum loops over both installer ISAs independently of worker architecture",
+          "conditionalFollowup": "After existing #17112→674cbd9ae7 prerequisites land, preserve one fresh live sweep in the paired profile and each architecture cacheable ABI check. Current upstream master still has one bundled parity target.",
+          "limits": "No estimated end-to-end saving, new proposal, source change or duplicated qualification."
+        }
       },
       "evidence": [
         {
@@ -129944,9 +129952,17 @@
             "limits": "Immutable profile attribution only. Do not infer causality, sum overlapping spans, or claim total speedup/whole-CI improvement."
           },
           "scope": "Both historical e381 source-presubmit architecture profiles completed 365/365 Bazel targets each. Current-source full mixed suite, device coverage and internal case skip counts remain unverified; no repeat runs implied."
+        },
+        "duplicatedLiveInstallerSweep": {
+          "owner": "root",
+          "evidenceSources": "Retained AMD64 and ARM64 historical source-profile logs",
+          "observedWork": "Each worker-architecture run executed the exact same 68 installer cases: 34 versions ×both installer ISAs",
+          "mechanism": "ValidateChecksum loops over both installer ISAs independently of worker architecture",
+          "conditionalFollowup": "After existing #17112→674cbd9ae7 prerequisites land, preserve one fresh live sweep in the paired profile and each architecture cacheable ABI check. Current upstream master still has one bundled parity target.",
+          "limits": "No estimated end-to-end saving, new proposal, source change or duplicated qualification."
         }
       },
-      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
+      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -142375,6 +142391,79 @@
         "body": "Open one upstream PR for exact 94e19f0fd, with DCO? When Bazel omits oversized stdout/stderr, the existing --logs command reads the annotated FAILED/TIMEOUT targets’ linked test logs. It adds structured log/error details per target and deduplicates repeated annotations before reading them.\n\nBazel //tools/buildkite:buildkite_test passed after deduplication. The Bazel-built CLI recovered the archived First Pass 1444 failing KVM subtest and “hop 0 statefile dump failed: exit status 128”. Read-only peer review is clear. Nested raw “unreachable” output remains available through the artifact link; it is not claimed as normalized output.",
         "requestedAt": "2026-12-05T08:57:19.616435+00:00",
         "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
+      }
+    },
+    {
+      "id": "branch:buildbuddy-filecache-scan-missing-entry",
+      "type": "branch",
+      "repo": "tamird/buildbuddy",
+      "ref": "review/filecache-scan-missing-entry",
+      "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+      "title": "filecache: skip vanished startup scan entries",
+      "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
+      "group": "analysis",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
+      "summary": "Startup scan skips expected missing-path errors and keeps indexing later valid files. Existing regression failed before the fix and full Mac Bazel target passed afterward; formatting and two independent reviews clear. One upstream opening decision is pending; shutdown-scan waiting remains separate.",
+      "evidence": [
+        {
+          "label": "Exact filecache source",
+          "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017"
+        },
+        {
+          "label": "Before fix: NotFound and zero indexed bytes",
+          "url": "https://app.buildbuddy.io/invocation/d064c1d9-6d79-4243-bf08-156e1608b6b8"
+        },
+        {
+          "label": "After fix: full target passed",
+          "url": "https://app.buildbuddy.io/invocation/f2d8d1ab-2632-4fc8-8763-dc6b1c0371af"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "78d95a63e075dba8832e6963ee5764758cfbe017",
+        "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+        "curatedAt": "2026-12-05T09:29:18.686879+00:00",
+        "nextAction": "Tamir reviews exact 78d95a63e for opening one standalone upstream BuildBuddy PR. No DCO requirement identified; opening is the only requested decision. Keep shutdown-waits-for-scan separate/open, no publication before approval.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "sourceReadback": "Exact GitHub commit endpoint resolved at the expected 78d95a63e and parent 3bd4e7e8e4",
+        "scope": {
+          "files": 2,
+          "added": 10,
+          "removed": 1,
+          "errors": "Expected missing-path errors continue; other errors reach existing diagnostics",
+          "test": "Existing eviction regression includes dangling entry before valid file"
+        },
+        "qualification": {
+          "before": {
+            "platform": "Mac",
+            "tool": "Bazel",
+            "result": "Regression failed with NotFound and zero indexed bytes",
+            "url": "https://app.buildbuddy.io/invocation/d064c1d9-6d79-4243-bf08-156e1608b6b8"
+          },
+          "after": {
+            "platform": "Mac",
+            "tool": "Bazel",
+            "result": "Full target PASS",
+            "url": "https://app.buildbuddy.io/invocation/f2d8d1ab-2632-4fc8-8763-dc6b1c0371af"
+          },
+          "format": "Pinned gofmt PASS",
+          "review": "Two focused independent reviews PASS",
+          "limits": "No Linux/Windows or production deployment claim"
+        },
+        "DCO": "No repository DCO requirement identified; no DCO decision requested"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+        "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+        "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
+        "title": "Open the BuildBuddy filecache scan fix?",
+        "summary": "Open one upstream one-commit BuildBuddy PR?",
+        "body": "Open one upstream BuildBuddy PR for exact 78d95a63e? The startup scan continues past expected missing-path errors so a vanished entry does not prevent later valid files from entering the cache. The existing eviction regression now places a dangling entry before a valid file. Two existing files change, 10 additions/1 deletion.\n\nThe Mac Bazel regression failed before the fix with NotFound and zero indexed bytes; the full target passed afterward. Pinned gofmt and two focused independent reviews passed. Shutdown waiting for the startup scan remains a separate open issue.",
+        "requestedAt": "2026-12-05T09:29:18.686879+00:00",
+        "approvalScope": "Exact source and opening one upstream one-commit BuildBuddy PR; no DCO requested"
       }
     }
   ],
@@ -159499,9 +159588,9 @@
       "title": "BuildBuddy fixes for gVisor qualification",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-10-23T16:48:35.250327+00:00",
-      "summary": "Two production observations explicitly deferred from #13781 remain uninvestigated and outside the fixture correction: a disappearing-file NotFound can abort the startup WalkDir before later files enter the LRU, and Close does not wait for the startup scan, which may still mutate files after shutdown synchronization or boot_id removal. These are recorded findings, not newly authorized fixes or established causes of the current Windows timeout.\n\nEarlier investigation evidence:\n\nBoth Linux 5.15 and 6.1 diagnostic kernels pass all seven feature checks: vhost control operations and IPv4/IPv6 CT, mark and FIB packet handling. BuildBuddy incorporated netfilter into merged PR #13810 and announced a planned deployment. Brandon accepted the vhost changes for a follow-up after his 6.18 upgrade, including the kernel upload and dependency update. Hosted deployment and affected gVisor runtime behavior remain unverified. Cleanup #13814 merged on October 16 at 12:31 UTC as 4f32b1686. Maintainer sluongng confirmed that the failing workflows were non-mandatory. The two Linux missing-key failures and separate Windows filecache timeout remain historical CI observations, with no cleanup-code regression established. The merge does not establish a worker deployment or runtime capability change.",
-      "nextStep": "Keep the observed Linux 6.18.57 netfilter qualification distinct from pool-wide deployment. Follow replacement #13826 for vhost source landing and actual deployment; obsolete #13803 is closed. The completed cleanup and attribution PRs need no further review. The two separately recorded filecache observations remain source investigation candidates.",
+      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
+      "summary": "The disappearing-entry startup scan finding now has qualified exact 78d95a63e and a pending standalone opening decision. Expected missing-path errors continue scanning; the existing regression fails before and full Mac target passes after. The separate Close/shutdown-waits-for-scan observation remains open and outside this fix. Neither finding is established as the cause of the older Windows timeout.\n\nEarlier investigation evidence:\n\nBoth Linux 5.15 and 6.1 diagnostic kernels pass all seven feature checks: vhost control operations and IPv4/IPv6 CT, mark and FIB packet handling. BuildBuddy incorporated netfilter into merged PR #13810 and announced a planned deployment. Brandon accepted the vhost changes for a follow-up after his 6.18 upgrade, including the kernel upload and dependency update. Hosted deployment and affected gVisor runtime behavior remain unverified. Cleanup #13814 merged on October 16 at 12:31 UTC as 4f32b1686. Maintainer sluongng confirmed that the failing workflows were non-mandatory. The two Linux missing-key failures and separate Windows filecache timeout remain historical CI observations, with no cleanup-code regression established. The merge does not establish a worker deployment or runtime capability change.",
+      "nextStep": "Keep the observed Linux 6.18.57 netfilter qualification distinct from pool-wide deployment. Follow replacement #13826 for vhost source landing and actual deployment; obsolete #13803 is closed. The completed cleanup and attribution PRs need no further review. Tamir reviews the exact missing-entry scan opening decision; shutdown waiting for the scan remains a separate open investigation.",
       "evidence": [
         {
           "label": "Missing hosted kernel features and recorded failures",
@@ -159739,11 +159828,19 @@
           ]
         },
         {
-          "text": "Two production observations explicitly deferred from #13781 remain uninvestigated and outside the fixture correction: a disappearing-file NotFound can abort the startup WalkDir before later files enter the LRU, and Close does not wait for the startup scan, which may still mutate files after shutdown synchronization or boot_id removal. These are recorded findings, not newly authorized fixes or established causes of the current Windows timeout.",
+          "text": "The disappearing-entry startup scan finding now has qualified exact 78d95a63e and a pending standalone opening decision. Expected missing-path errors continue scanning; the existing regression fails before and full Mac target passes after. The separate Close/shutdown-waits-for-scan observation remains open and outside this fix. Neither finding is established as the cause of the older Windows timeout.",
           "evidence": [
             {
               "label": "Separate-scope observations in existing review",
               "url": "https://github.com/buildbuddy-io/buildbuddy/pull/13781#issuecomment-6107710821"
+            },
+            {
+              "label": "Qualified scan candidate; opening pending",
+              "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017"
+            },
+            {
+              "label": "Existing target passed after correction",
+              "url": "https://app.buildbuddy.io/invocation/f2d8d1ab-2632-4fc8-8763-dc6b1c0371af"
             }
           ]
         }
@@ -159754,6 +159851,22 @@
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+      },
+      "followup": {
+        "filecacheProductionObligations": {
+          "scan": {
+            "state": "Qualified exact source, opening decision pending",
+            "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+            "candidateNode": "branch:buildbuddy-filecache-scan-missing-entry",
+            "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017"
+          },
+          "shutdownWait": {
+            "state": "OPEN, separate",
+            "finding": "Close does not wait for startup scan; scan may mutate files after shutdown synchronization or boot_id removal",
+            "origin": "https://github.com/buildbuddy-io/buildbuddy/pull/13781#issuecomment-6107710821",
+            "scope": "Not addressed or closed by this scan candidate; no new fix/publication commitment"
+          }
+        }
       }
     },
     {
@@ -187297,5 +187410,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T09:17:14.918387+00:00"
+  "updatedAt": "2026-12-05T09:29:18.686879+00:00"
 }
