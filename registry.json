@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T01:15:23.987028+00:00",
+    "updatedAt": "2026-12-05T01:21:54.622351+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -123133,20 +123133,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/hey-json-preflight-20261118",
-      "head": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
+      "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
       "title": "Correct HTTP benchmark timing and reporting",
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-25T13:17:35.233413+00:00",
-      "summary": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
+      "updatedAt": "2026-12-05T01:21:54.622351+00:00",
+      "summary": "Equivalent #17780 recovery delivered at signed e845a7bfdd on verified master ea06a4e2. All three commits range-diff = with identical added/removed lines, authors/messages/DCO; native signatures and notice verified. Missing required Do AMD64/ARM64 now actually IN_PROGRESS (47460676422), DCO SUCCESS, First Pass4020 PENDING. MERGEABLE but CHANGES_REQUESTED, kerumeto/Parth requests and both Hey prerequisites remain; #16871 hold unchanged.",
       "followup": {
         "owner": "root",
-        "sourceHead": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
-        "observedAt": "2026-12-03T15:36:17.775403+00:00",
-        "disposition": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
-        "nextAction": "Follow existing reviewer requests; both Hey prerequisites remain open. No duplicate outreach or requalification.",
-        "recheckCondition": "A reviewer responds or a check changes.",
+        "sourceHead": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+        "observedAt": "2026-12-05T01:21:00.411417+00:00",
+        "disposition": "Equivalent #17780 recovery delivered at signed e845a7bfdd on verified master ea06a4e2. All three commits range-diff = with identical added/removed lines, authors/messages/DCO; native signatures and notice verified. Missing required Do AMD64/ARM64 now actually IN_PROGRESS (47460676422), DCO SUCCESS, First Pass4020 PENDING. MERGEABLE but CHANGES_REQUESTED, kerumeto/Parth requests and both Hey prerequisites remain; #16871 hold unchanged.",
+        "nextAction": "Root follows exact e845a7bfdd required-check/First Pass completion and existing kerumeto/Parth requests in the normal sweep. Keep both Hey prerequisites and downstream #16871 hold; no duplicate outreach, qualification, timing, source refresh or manual retry.",
+        "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -123178,7 +123178,11 @@
           "https://github.com/tamird/gvisor/actions/runs/45519556332",
           "https://github.com/tamird/gvisor/actions/runs/45518521409",
           "https://buildkite.com/gvisor/first-pass/builds/2818#01a212d1-144b-4673-811c-4c4a67fc0dd2",
-          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7163355493"
+          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7163355493",
+          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
+          "https://github.com/gvisor/gvisor/actions/runs/47460676422",
+          "https://buildkite.com/gvisor/first-pass/builds/4020",
+          "https://github.com/tamird/gvisor/commit/e845a7bfddfaa63aeccbf611b04ae21964093651"
         ],
         "qualificationHistory": [
           {
@@ -123786,7 +123790,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "curatedAt": "2026-12-05T01:21:54.622351+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -123889,14 +123893,17 @@
           "url": "https://github.com/tamird/gvisor/commit/cf304b7355e0f45dbf699d318cb0be02acfc6ae8"
         },
         "publication": {
-          "url": "https://github.com/google/gvisor/pull/17780",
-          "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
-          "base": "b29c8320a862a77f4c55894d00c56eb5850c8066",
-          "approval": "User conditional LGTM; requested buffer returns and standard-library decoder implemented and independently reviewed",
-          "qualificationRun": 44379968874,
-          "bodyReadback": "exact",
-          "commits": 4,
-          "paths": 8
+          "url": "https://github.com/gvisor/gvisor/pull/17780",
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "base": "ea06a4e2ef7645efca60ae838054dbc5ab17edc8",
+          "commits": 3,
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "CHANGES_REQUESTED",
+          "DCO": "SUCCESS",
+          "signatures": "All three native verified",
+          "approval": "Standing patch-equivalent missing-required-check recovery; no substantive source change",
+          "body": "Unchanged"
         },
         "initialLifecycleObservation": {
           "checkedAt": "2026-11-18T19:37:52.780829+00:00",
@@ -123967,20 +123974,11 @@
           "unauthorizedActionsTaken": false
         },
         "firstPass": {
-          "build": 1778,
-          "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
-          "state": "FAILED",
-          "provider": "Author GitHub ID1535036 reached30-day360000compute-minute quota",
-          "providerRejectedAttempts": 17,
-          "receipt": {
-            "file": "hey-pr17780-firstpass1778-diagnosis.json",
-            "sha256": "c93903f6d426379d0077520da33df94d996ad6afff594040febebaca7f17ffd2"
-          },
-          "allAttemptsReceipt": {
-            "file": "sweep-first-pass-1778.json",
-            "sha256": "9107e006123aba2484c7e94fdcce59711441a7feebede33e0119ef8a387cac66"
-          },
-          "earlierFailure": "Syscall shard0 socket_unix_unbound_seqpacket_test_runsc_systrap_shared: Watchdog.Start not called within30s; retry provider-rejected",
+          "build": 4020,
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4020",
+          "state": "PENDING at delivery readback",
+          "scope": "No terminal or worker-allocation claim",
           "owner": "root"
         },
         "importObservation": {
@@ -124089,25 +124087,111 @@
         },
         "mergeable": "MERGEABLE",
         "currentPublishedLifecycle": {
-          "head": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
           "ref": "review/hey-json-preflight-20261118",
           "status": "open",
           "mergeable": "MERGEABLE",
-          "checkedAt": "2026-11-25T13:14:20.939616+00:00",
+          "reviewDecision": "CHANGES_REQUESTED",
+          "checkedAt": "2026-12-05T01:21:00.411417+00:00",
           "reviewRequests": [
             "parth-opensrc",
             "kerumeto"
           ],
-          "notice": "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7163355493",
+          "notice": "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
+          "noticeVerified": true,
           "firstPass": {
-            "build": 2818,
-            "url": "https://buildkite.com/gvisor/first-pass/builds/2818#01a212d1-144b-4673-811c-4c4a67fc0dd2",
-            "exit": 80,
-            "agentStarted": false,
-            "cause": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
-          }
+            "build": 4020,
+            "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4020",
+            "state": "PENDING at delivery readback",
+            "scope": "No terminal or worker-allocation claim",
+            "owner": "root"
+          },
+          "Do": {
+            "run": "https://github.com/gvisor/gvisor/actions/runs/47460676422",
+            "state": "IN_PROGRESS, both architectures"
+          },
+          "DCO": "SUCCESS"
         },
-        "heyPrerequisites": "Both remain open, per root current handoff"
+        "heyPrerequisites": "Both remain open, per root current handoff",
+        "historicalRecoveryDispositions": [
+          {
+            "head": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
+            "summary": "The HTTP benchmark PR is open at 4ef1c7dd6. The reviewer reply and review request were delivered. Historical First Pass 2818 was denied before agent allocation at the 360,000 compute-minute quota.",
+            "currentPublishedLifecycle": {
+              "head": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
+              "ref": "review/hey-json-preflight-20261118",
+              "status": "open",
+              "mergeable": "MERGEABLE",
+              "checkedAt": "2026-11-25T13:14:20.939616+00:00",
+              "reviewRequests": [
+                "parth-opensrc",
+                "kerumeto"
+              ],
+              "notice": "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7163355493",
+              "firstPass": {
+                "build": 2818,
+                "url": "https://buildkite.com/gvisor/first-pass/builds/2818#01a212d1-144b-4673-811c-4c4a67fc0dd2",
+                "exit": 80,
+                "agentStarted": false,
+                "cause": "Author with GitHub ID 1535036 has reached 30 day quota of 360000 compute-minutes"
+              }
+            },
+            "publication": {
+              "url": "https://github.com/google/gvisor/pull/17780",
+              "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
+              "base": "b29c8320a862a77f4c55894d00c56eb5850c8066",
+              "approval": "User conditional LGTM; requested buffer returns and standard-library decoder implemented and independently reviewed",
+              "qualificationRun": 44379968874,
+              "bodyReadback": "exact",
+              "commits": 4,
+              "paths": 8
+            },
+            "firstPass": {
+              "build": 1778,
+              "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
+              "state": "FAILED",
+              "provider": "Author GitHub ID1535036 reached30-day360000compute-minute quota",
+              "providerRejectedAttempts": 17,
+              "receipt": {
+                "file": "hey-pr17780-firstpass1778-diagnosis.json",
+                "sha256": "c93903f6d426379d0077520da33df94d996ad6afff594040febebaca7f17ffd2"
+              },
+              "allAttemptsReceipt": {
+                "file": "sweep-first-pass-1778.json",
+                "sha256": "9107e006123aba2484c7e94fdcce59711441a7feebede33e0119ef8a387cac66"
+              },
+              "earlierFailure": "Syscall shard0 socket_unix_unbound_seqpacket_test_runsc_systrap_shared: Watchdog.Start not called within30s; retry provider-rejected",
+              "owner": "root"
+            }
+          }
+        ],
+        "historicalRefinements": [
+          {
+            "before": {
+              "head": "cf304b7355e0f45dbf699d318cb0be02acfc6ae8",
+              "base": "b29c8320a862a77f4c55894d00c56eb5850c8066"
+            },
+            "after": {
+              "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
+              "base": "b29c8320a862a77f4c55894d00c56eb5850c8066"
+            }
+          }
+        ],
+        "latestRecovery": {
+          "old": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "base": "ea06a4e2ef7645efca60ae838054dbc5ab17edc8",
+          "trigger": "Both required Do lanes absent on old source; historical First Pass2818 denied before agent allocation by quota",
+          "equivalence": "All three =, exact added/deleted lines and stable patch IDs; authors/messages/DCO retained",
+          "rangeDiff": "1:  9e280138e9 = 1:  d2a11c5ae2 Restore Node benchmark timing boundaries\n2:  2a22e2ee9f = 2:  7427419a6a Return container output streams as buffers\n3:  4ef1c7dd6c = 3:  e845a7bfdd Read Hey benchmark results as JSON",
+          "DCO": "Preserved exact trailers; native SUCCESS",
+          "signatureVerification": "All three native verified",
+          "notice": "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
+          "reviewRequests": "Unchanged; no duplicate request",
+          "validationReuse": "Prior immutable qualification retained within exact patch scope; no new benchmark or qualification run",
+          "sourceRefHold": "No current source-ref/import hold found; both Hey prerequisites and #16871 downstream hold unchanged"
+        }
       },
       "settledReviews": [
         {
@@ -124179,18 +124263,8 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/17780#discussion_r4671115442"
         }
       ],
-      "refinement": {
-        "before": {
-          "head": "cf304b7355e0f45dbf699d318cb0be02acfc6ae8",
-          "base": "b29c8320a862a77f4c55894d00c56eb5850c8066"
-        },
-        "after": {
-          "head": "5d3c5b90a3be5a7d485f5b70240ae09dd0e00b9c",
-          "base": "b29c8320a862a77f4c55894d00c56eb5850c8066"
-        }
-      },
       "number": 17780,
-      "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait."
+      "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change."
     },
     {
       "id": "branch:tracker-proposal-ranges",
@@ -180189,5 +180263,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T01:15:23.987028+00:00"
+  "updatedAt": "2026-12-05T01:21:54.622351+00:00"
 }
