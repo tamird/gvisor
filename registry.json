@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T01:35:57.843058+00:00",
+    "updatedAt": "2026-12-05T01:44:42.084455+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12765,19 +12765,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "recovery/license-header-go-20261204",
-      "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+      "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
       "title": "Check all source license headers with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
       "status": "Delivered as #18220",
-      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
-      "summary": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
+      "updatedAt": "2026-12-05T01:44:42.084455+00:00",
+      "summary": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
       "followup": {
         "owner": "root",
-        "nextAction": "Tamir reviews exact 7b6f22d5a amendment and revised first-commit DCO via the standalone range-diff on canonical #18220. Prior approved delivery stays settled; no source push before this decision.",
-        "recheckCondition": "Exact new amendment decision or substantive changed source feedback.",
+        "nextAction": "Root follows exact51cf native CI and existing Etienne/fvoznika/relkochta requests. Reuse canonical47458881128 qualification within approved scope; no repeated source approval, notice, build, CI retry or merge.",
+        "recheckCondition": "Actual exact-head CI completion or substantive maintainer feedback.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
-        "sourceHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+        "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
         "historicalExtractionScopes": [
           {
             "head": "46f60ead2225ac7ca6273a0d0874219fbdf8d066",
@@ -13429,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
-        "disposition": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
-        "stage": "Qualified current-master refresh; exact amendment decision pending",
+        "curatedAt": "2026-12-05T01:44:42.084455+00:00",
+        "disposition": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
+        "stage": "Approved refreshed source delivered; native CI and maintainer review pending",
         "historicalDependencies": [
           {
             "edge": {
@@ -13533,57 +13533,57 @@
           }
         ],
         "commitSeries": {
-          "base": "6d172662110f89073a3d8c21308e85c537183896",
-          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+          "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "count": 7,
           "commits": [
             {
-              "head": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
-              "approvedSource": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+              "head": "290b57b79e0abfa3a733d7b5a5f2bd5b012bfc18",
+              "approvedSource": "8fbbf5d4b81abb619af8ac92923a88f31e911cb8",
               "title": "Use HTTPS in Apache license headers",
-              "url": "https://github.com/tamird/gvisor/commit/c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "url": "https://github.com/tamird/gvisor/commit/290b57b79e0abfa3a733d7b5a5f2bd5b012bfc18",
               "treeIdentical": true
             },
             {
-              "head": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
-              "approvedSource": "b45ff1113a93978977086e4604114385e0b477bf",
+              "head": "5aa77647cd3e84ae42bcf54e579f694ee2e8e1ee",
+              "approvedSource": "5085eb7a3971ed8144d049dfa2317cf36fea3f85",
               "title": "Fix malformed Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "url": "https://github.com/tamird/gvisor/commit/5aa77647cd3e84ae42bcf54e579f694ee2e8e1ee",
               "treeIdentical": true
             },
             {
-              "head": "f93bd80742082933182d16ab3a3deee18d68b4bd",
-              "approvedSource": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+              "head": "9dd40b30cb89884062a5b99192e8aa653c51435d",
+              "approvedSource": "37dee81eab702944d904fae6ce2cff88796f55a8",
               "title": "Add missing Apache license notices",
-              "url": "https://github.com/tamird/gvisor/commit/f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "url": "https://github.com/tamird/gvisor/commit/9dd40b30cb89884062a5b99192e8aa653c51435d",
               "treeIdentical": true
             },
             {
-              "head": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
-              "approvedSource": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+              "head": "369f4a27f6d3069d207ec6829faa31ef7aa9d0ac",
+              "approvedSource": "7a0535b34ea36c6f9ba2d6487bbff9efdeab994e",
               "title": "Use consistent indentation in license notices",
-              "url": "https://github.com/tamird/gvisor/commit/ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "url": "https://github.com/tamird/gvisor/commit/369f4a27f6d3069d207ec6829faa31ef7aa9d0ac",
               "treeIdentical": true
             },
             {
-              "head": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
-              "approvedSource": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+              "head": "1a722ab90b111b39712f141cf8112729e8dfcb57",
+              "approvedSource": "0743136dedea993df3f157e0745d0d53bbe9bb02",
               "title": "Use comment separators in ABI license notices",
-              "url": "https://github.com/tamird/gvisor/commit/66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+              "url": "https://github.com/tamird/gvisor/commit/1a722ab90b111b39712f141cf8112729e8dfcb57",
               "treeIdentical": true
             },
             {
-              "head": "9b433d63ccd769f2e83cbb58d58a51c9337138ba",
-              "approvedSource": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+              "head": "e333506414d09066c0f7b8870fd9478d08d38fe5",
+              "approvedSource": "cae92d9710ba524a289660d27394972f8b599ef6",
               "title": "Separate license headers from Go package docs",
-              "url": "https://github.com/tamird/gvisor/commit/9b433d63ccd769f2e83cbb58d58a51c9337138ba",
+              "url": "https://github.com/tamird/gvisor/commit/e333506414d09066c0f7b8870fd9478d08d38fe5",
               "treeIdentical": true
             },
             {
-              "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-              "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+              "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+              "approvedSource": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
               "title": "Check all source license headers with Bazel",
-              "url": "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
+              "url": "https://github.com/tamird/gvisor/commit/51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
               "treeIdentical": true
             }
           ]
@@ -13641,43 +13641,78 @@
           }
         ],
         "signedPublicationSeries": {
-          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "count": 7,
           "mapping": [
             {
-              "approved": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
-              "signedDCO": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
-              "treeIdentical": true
+              "approved": "8fbbf5d4b81abb619af8ac92923a88f31e911cb8",
+              "signedDCO": "290b57b79e0abfa3a733d7b5a5f2bd5b012bfc18",
+              "tree": "35c58dc120ad3f729fcb43010976951ba7a9b8da",
+              "parent": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "DCO trailer only"
             },
             {
-              "approved": "b45ff1113a93978977086e4604114385e0b477bf",
-              "signedDCO": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
-              "treeIdentical": true
+              "approved": "5085eb7a3971ed8144d049dfa2317cf36fea3f85",
+              "signedDCO": "5aa77647cd3e84ae42bcf54e579f694ee2e8e1ee",
+              "tree": "9b373608d5c7b87e8b0dc686696651ee0922f056",
+              "parent": "290b57b79e0abfa3a733d7b5a5f2bd5b012bfc18",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             },
             {
-              "approved": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
-              "signedDCO": "f93bd80742082933182d16ab3a3deee18d68b4bd",
-              "treeIdentical": true
+              "approved": "37dee81eab702944d904fae6ce2cff88796f55a8",
+              "signedDCO": "9dd40b30cb89884062a5b99192e8aa653c51435d",
+              "tree": "cd5e9dd170c05add8c0844a9d665c7676092ff71",
+              "parent": "5aa77647cd3e84ae42bcf54e579f694ee2e8e1ee",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             },
             {
-              "approved": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
-              "signedDCO": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
-              "treeIdentical": true
+              "approved": "7a0535b34ea36c6f9ba2d6487bbff9efdeab994e",
+              "signedDCO": "369f4a27f6d3069d207ec6829faa31ef7aa9d0ac",
+              "tree": "a0d2eb90266165ed2f2f3621dc5cc6861bd7ff4d",
+              "parent": "9dd40b30cb89884062a5b99192e8aa653c51435d",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             },
             {
-              "approved": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
-              "signedDCO": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
-              "treeIdentical": true
+              "approved": "0743136dedea993df3f157e0745d0d53bbe9bb02",
+              "signedDCO": "1a722ab90b111b39712f141cf8112729e8dfcb57",
+              "tree": "e74c35e281f1289c08481e67c8f87f698c9b5151",
+              "parent": "369f4a27f6d3069d207ec6829faa31ef7aa9d0ac",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             },
             {
-              "approved": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
-              "signedDCO": "9b433d63ccd769f2e83cbb58d58a51c9337138ba",
-              "treeIdentical": true
+              "approved": "cae92d9710ba524a289660d27394972f8b599ef6",
+              "signedDCO": "e333506414d09066c0f7b8870fd9478d08d38fe5",
+              "tree": "7585ea3abcee29896a00db6a7d196dc4439d4d23",
+              "parent": "1a722ab90b111b39712f141cf8112729e8dfcb57",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             },
             {
-              "approved": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-              "signedDCO": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-              "treeIdentical": true
+              "approved": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+              "signedDCO": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+              "tree": "a6bea6ba479487dfd4ee755cdebdc2459f1bd06f",
+              "parent": "e333506414d09066c0f7b8870fd9478d08d38fe5",
+              "treeIdentical": true,
+              "patchIdentical": true,
+              "signed": true,
+              "messageChange": "none"
             }
           ],
           "sourceAndPublicationApproved": true,
@@ -13685,7 +13720,7 @@
           "branchPresent": true,
           "pushExecuted": true,
           "allSignaturesVerified": true,
-          "firstFiveUnchanged": true
+          "change": "Changed-first-commit DCO only; all seven approved trees/patches exact"
         },
         "resolvedPushExecutionBlocker": {
           "operation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
@@ -13720,65 +13755,64 @@
           "disposition": "Historical old-head failure; approved blank-line correction delivered. New-head native lint is running, not yet a pass."
         },
         "deliveredFormattingAmendment": {
-          "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "change": "Separate nineteen-line blank-line preparation",
-          "checkerBytes": "Byte-equivalent; unchanged checker",
-          "runtimeCode": "No runtime statement change claimed",
-          "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
-          "gateScope": "Canonical lint/governance",
-          "state": "Approved and delivered; native exact head verified",
-          "soleOwner": "approved_delivery_batch",
-          "soleHandle": 46529,
-          "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
-          "publication": "Not delivered to current upstream head",
+          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
+          "deltaAgainstFailedMerge": "Only four inserted s bytes",
+          "laterSixCommits": "range-diff =",
+          "checkerDiff": "Identical",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
           "gateResult": {
-            "lintChecksPassed": 5,
-            "governanceTestsPassed": 3,
-            "headerSeconds": 0.4
+            "nativeLintChecksPassed": 5,
+            "governanceAndHeaderTestsPassed": 3
           },
-          "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
-          "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "sourceURLVerified": true,
-          "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question",
-          "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-          "approvedDCO": true,
-          "signatureVerification": "All seven native commits verified signed",
-          "preservedFirstFive": [
-            "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
-            "025279624b71e3e06c1c6e22f9cb0c789af8029f",
-            "f93bd80742082933182d16ab3a3deee18d68b4bd",
-            "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
-            "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df"
-          ],
-          "publishedAt": "2026-12-05T00:52:33.798221+00:00"
+          "review": "CLEAR",
+          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
+          "publication": "Not delivered; exact amendment decision pending",
+          "state": "Approved and delivered; native exact source/seven signatures/DCO verified",
+          "approvedSource": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "publishedHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "publishedAt": "2026-12-05T01:43:46.741173+00:00",
+          "changedFirstCommitDCO": "Added under exact approval; later six messages/DCO unchanged",
+          "allSevenTreesAndPatchesIdentical": true
         },
         "publication": {
-          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
           "base": "master",
+          "sourceBase": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
           "state": "OPEN",
           "mergeable": "MERGEABLE",
           "draft": false,
-          "allApprovedTreesIdentical": true,
-          "verifiedBy": "Native public head and all seven commit signatures/DCO; publication receipt",
-          "DCO": "SUCCESS",
           "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "allSevenSignaturesVerified": true,
+          "allApprovedTreesAndPatchesIdentical": true,
           "requests": [
             "EtiennePerot",
             "fvoznika",
             "relkochta"
           ],
-          "firstPass": "PENDING",
           "bothDo": "IN_PROGRESS",
-          "nativeOtherChecks": "IN_PROGRESS at delivery readback",
-          "bodyVerified": true,
-          "observedAt": "2026-12-05T00:52:33.798221+00:00"
+          "DoJobs": [
+            "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453597",
+            "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453905"
+          ],
+          "FirstPass": {
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4025",
+            "state": "PENDING"
+          },
+          "headerAndLint": "IN_PROGRESS",
+          "bodyTitleUnchanged": true,
+          "observedAt": "2026-12-05T01:43:46.741173+00:00"
         },
         "evidence": [
           "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
           "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-          "https://github.com/tamird/gvisor/actions/runs/47458881128"
+          "https://github.com/tamird/gvisor/actions/runs/47458881128",
+          "https://github.com/tamird/gvisor/commit/51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "https://buildkite.com/gvisor/first-pass/builds/4025"
         ],
         "historicalCommitSeries": [
           {
@@ -13829,6 +13863,62 @@
                 "treeIdentical": true
               }
             ]
+          },
+          {
+            "base": "6d172662110f89073a3d8c21308e85c537183896",
+            "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "count": 7,
+            "commits": [
+              {
+                "head": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+                "approvedSource": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+                "title": "Use HTTPS in Apache license headers",
+                "url": "https://github.com/tamird/gvisor/commit/c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+                "treeIdentical": true
+              },
+              {
+                "head": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+                "approvedSource": "b45ff1113a93978977086e4604114385e0b477bf",
+                "title": "Fix malformed Apache license notices",
+                "url": "https://github.com/tamird/gvisor/commit/025279624b71e3e06c1c6e22f9cb0c789af8029f",
+                "treeIdentical": true
+              },
+              {
+                "head": "f93bd80742082933182d16ab3a3deee18d68b4bd",
+                "approvedSource": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+                "title": "Add missing Apache license notices",
+                "url": "https://github.com/tamird/gvisor/commit/f93bd80742082933182d16ab3a3deee18d68b4bd",
+                "treeIdentical": true
+              },
+              {
+                "head": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+                "approvedSource": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+                "title": "Use consistent indentation in license notices",
+                "url": "https://github.com/tamird/gvisor/commit/ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+                "treeIdentical": true
+              },
+              {
+                "head": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+                "approvedSource": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+                "title": "Use comment separators in ABI license notices",
+                "url": "https://github.com/tamird/gvisor/commit/66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+                "treeIdentical": true
+              },
+              {
+                "head": "9b433d63ccd769f2e83cbb58d58a51c9337138ba",
+                "approvedSource": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+                "title": "Separate license headers from Go package docs",
+                "url": "https://github.com/tamird/gvisor/commit/9b433d63ccd769f2e83cbb58d58a51c9337138ba",
+                "treeIdentical": true
+              },
+              {
+                "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+                "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+                "title": "Check all source license headers with Bazel",
+                "url": "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
+                "treeIdentical": true
+              }
+            ]
           }
         ],
         "historicalSignedPublicationSeries": [
@@ -13874,6 +13964,53 @@
             "exactRejectedOperation": "git push origin e19f1e46df4ffa2600e9c9ad6aef3816c40db013:refs/heads/proposal/bazel-license-headers",
             "retry": "No push retry needed",
             "pushOverride": "Manually approved and executed; exact remote head verified"
+          },
+          {
+            "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "count": 7,
+            "mapping": [
+              {
+                "approved": "16839a837b9a8691b58cb3ab92b9141b4555e66b",
+                "signedDCO": "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+                "treeIdentical": true
+              },
+              {
+                "approved": "b45ff1113a93978977086e4604114385e0b477bf",
+                "signedDCO": "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+                "treeIdentical": true
+              },
+              {
+                "approved": "c0642d189e03c33f8cc017bbf98c257ecbbf8404",
+                "signedDCO": "f93bd80742082933182d16ab3a3deee18d68b4bd",
+                "treeIdentical": true
+              },
+              {
+                "approved": "5aaf91ef0924d45eed69e078c1bf1fafb23687fb",
+                "signedDCO": "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+                "treeIdentical": true
+              },
+              {
+                "approved": "68f76c03b16ac60579603f9efb9ef0d83022ee1d",
+                "signedDCO": "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df",
+                "treeIdentical": true
+              },
+              {
+                "approved": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+                "signedDCO": "9b433d63ccd769f2e83cbb58d58a51c9337138ba",
+                "treeIdentical": true
+              },
+              {
+                "approved": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+                "signedDCO": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+                "treeIdentical": true
+              }
+            ],
+            "sourceAndPublicationApproved": true,
+            "branch": "proposal/bazel-license-headers",
+            "branchPresent": true,
+            "pushExecuted": true,
+            "allSignaturesVerified": true,
+            "firstFiveUnchanged": true
           }
         ],
         "currentMergeHeaderFailure": {
@@ -13888,25 +14025,69 @@
             "tools/checklinkname/check_linkname_test.go"
           ],
           "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
-          "provenance": "Root exact failed merge/candidate comparison"
+          "provenance": "Root exact failed merge/candidate comparison",
+          "disposition": "Historical failed merge; exact approved four-URL correction delivered. New public header check is running, not yet a pass."
         },
-        "pendingFormattingRevision": {
-          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
-          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
-          "deltaAgainstFailedMerge": "Only four inserted s bytes",
-          "laterSixCommits": "range-diff =",
-          "checkerDiff": "Identical",
-          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
-          "gateResult": {
-            "nativeLintChecksPassed": 5,
-            "governanceAndHeaderTestsPassed": 3
-          },
-          "review": "CLEAR",
-          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
-          "publication": "Not delivered; exact amendment decision pending"
-        }
+        "historicalDeliveredAmendments": [
+          {
+            "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "change": "Separate nineteen-line blank-line preparation",
+            "checkerBytes": "Byte-equivalent; unchanged checker",
+            "runtimeCode": "No runtime statement change claimed",
+            "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
+            "gateScope": "Canonical lint/governance",
+            "state": "Approved and delivered; native exact head verified",
+            "soleOwner": "approved_delivery_batch",
+            "soleHandle": 46529,
+            "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
+            "publication": "Not delivered to current upstream head",
+            "gateResult": {
+              "lintChecksPassed": 5,
+              "governanceTestsPassed": 3,
+              "headerSeconds": 0.4
+            },
+            "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+            "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "sourceURLVerified": true,
+            "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question",
+            "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "approvedDCO": true,
+            "signatureVerification": "All seven native commits verified signed",
+            "preservedFirstFive": [
+              "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df"
+            ],
+            "publishedAt": "2026-12-05T00:52:33.798221+00:00"
+          }
+        ],
+        "historicalPublicationObservations": [
+          {
+            "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "commits": 7,
+            "base": "master",
+            "state": "OPEN",
+            "mergeable": "MERGEABLE",
+            "draft": false,
+            "allApprovedTreesIdentical": true,
+            "verifiedBy": "Native public head and all seven commit signatures/DCO; publication receipt",
+            "DCO": "SUCCESS",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "requests": [
+              "EtiennePerot",
+              "fvoznika",
+              "relkochta"
+            ],
+            "firstPass": "PENDING",
+            "bothDo": "IN_PROGRESS",
+            "nativeOtherChecks": "IN_PROGRESS at delivery readback",
+            "bodyVerified": true,
+            "observedAt": "2026-12-05T00:52:33.798221+00:00"
+          }
+        ]
       },
       "evidence": [
         {
@@ -136559,38 +136740,46 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
-      "summary": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
+      "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+      "updatedAt": "2026-12-05T01:44:42.084455+00:00",
+      "summary": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
       "followup": {
         "owner": "root",
-        "sourceHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
-        "stage": "Qualified current-master refresh; exact amendment decision pending",
-        "disposition": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
-        "nextAction": "Tamir reviews exact 7b6f22d5a amendment and revised first-commit DCO via the standalone range-diff on canonical #18220. Prior approved delivery stays settled; no source push before this decision.",
-        "recheckCondition": "Exact new amendment decision or substantive changed source feedback.",
+        "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+        "curatedAt": "2026-12-05T01:44:42.084455+00:00",
+        "stage": "Approved refreshed source delivered; native CI and maintainer review pending",
+        "disposition": "Approved #18220 refreshed amendment delivered at signed/DCO 51cfb8e937 on a4b9957762. All seven logical commits preserve approved trees/patches; only the revised first message gains DCO, later six messages remain exact. Native seven signatures, source and unchanged body/title verified. MERGEABLE, DCO SUCCESS, both Do/header/lint running and First Pass pending. Existing reviewer requests remain; no contributor decision remains.",
+        "nextAction": "Root follows exact51cf native CI and existing Etienne/fvoznika/relkochta requests. Reuse canonical47458881128 qualification within approved scope; no repeated source approval, notice, build, CI retry or merge.",
+        "recheckCondition": "Actual exact-head CI completion or substantive maintainer feedback.",
         "publication": {
-          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
           "base": "master",
+          "sourceBase": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
           "state": "OPEN",
           "mergeable": "MERGEABLE",
           "draft": false,
-          "allApprovedTreesIdentical": true,
-          "verifiedBy": "Native public head and all seven commit signatures/DCO; publication receipt",
-          "DCO": "SUCCESS",
           "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "allSevenSignaturesVerified": true,
+          "allApprovedTreesAndPatchesIdentical": true,
           "requests": [
             "EtiennePerot",
             "fvoznika",
             "relkochta"
           ],
-          "firstPass": "PENDING",
           "bothDo": "IN_PROGRESS",
-          "nativeOtherChecks": "IN_PROGRESS at delivery readback",
-          "bodyVerified": true,
-          "observedAt": "2026-12-05T00:52:33.798221+00:00"
+          "DoJobs": [
+            "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453597",
+            "https://github.com/gvisor/gvisor/actions/runs/47463183791/job/145493453905"
+          ],
+          "FirstPass": {
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4025",
+            "state": "PENDING"
+          },
+          "headerAndLint": "IN_PROGRESS",
+          "bodyTitleUnchanged": true,
+          "observedAt": "2026-12-05T01:43:46.741173+00:00"
         },
         "qualificationReuse": {
           "nativeMake": {
@@ -136654,7 +136843,9 @@
           "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
           "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
           "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-          "https://github.com/tamird/gvisor/actions/runs/47458881128"
+          "https://github.com/tamird/gvisor/actions/runs/47458881128",
+          "https://github.com/tamird/gvisor/commit/51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "https://buildkite.com/gvisor/first-pass/builds/4025"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
@@ -136666,38 +136857,27 @@
           "disposition": "Historical old-head failure; approved blank-line correction delivered. New-head native lint is running, not yet a pass."
         },
         "deliveredFormattingAmendment": {
-          "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "change": "Separate nineteen-line blank-line preparation",
-          "checkerBytes": "Byte-equivalent; unchanged checker",
-          "runtimeCode": "No runtime statement change claimed",
-          "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
-          "gateScope": "Canonical lint/governance",
-          "state": "Approved and delivered; native exact head verified",
-          "soleOwner": "approved_delivery_batch",
-          "soleHandle": 46529,
-          "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
-          "publication": "Not delivered to current upstream head",
+          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
+          "deltaAgainstFailedMerge": "Only four inserted s bytes",
+          "laterSixCommits": "range-diff =",
+          "checkerDiff": "Identical",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
           "gateResult": {
-            "lintChecksPassed": 5,
-            "governanceTestsPassed": 3,
-            "headerSeconds": 0.4
+            "nativeLintChecksPassed": 5,
+            "governanceAndHeaderTestsPassed": 3
           },
-          "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
-          "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "sourceURLVerified": true,
-          "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question",
-          "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
-          "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-          "approvedDCO": true,
-          "signatureVerification": "All seven native commits verified signed",
-          "preservedFirstFive": [
-            "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
-            "025279624b71e3e06c1c6e22f9cb0c789af8029f",
-            "f93bd80742082933182d16ab3a3deee18d68b4bd",
-            "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
-            "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df"
-          ],
-          "publishedAt": "2026-12-05T00:52:33.798221+00:00"
+          "review": "CLEAR",
+          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
+          "publication": "Not delivered; exact amendment decision pending",
+          "state": "Approved and delivered; native exact source/seven signatures/DCO verified",
+          "approvedSource": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "publishedHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "publishedAt": "2026-12-05T01:43:46.741173+00:00",
+          "changedFirstCommitDCO": "Added under exact approval; later six messages/DCO unchanged",
+          "allSevenTreesAndPatchesIdentical": true
         },
         "historicalRefinements": [
           {
@@ -136708,6 +136888,16 @@
             "after": {
               "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
               "base": "6d172662110f89073a3d8c21308e85c537183896"
+            }
+          },
+          {
+            "before": {
+              "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+              "base": "6d172662110f89073a3d8c21308e85c537183896"
+            },
+            "after": {
+              "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+              "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9"
             }
           }
         ],
@@ -136723,25 +136913,69 @@
             "tools/checklinkname/check_linkname_test.go"
           ],
           "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
-          "provenance": "Root exact failed merge/candidate comparison"
+          "provenance": "Root exact failed merge/candidate comparison",
+          "disposition": "Historical failed merge; exact approved four-URL correction delivered. New public header check is running, not yet a pass."
         },
-        "pendingFormattingRevision": {
-          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
-          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
-          "deltaAgainstFailedMerge": "Only four inserted s bytes",
-          "laterSixCommits": "range-diff =",
-          "checkerDiff": "Identical",
-          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
-          "gateResult": {
-            "nativeLintChecksPassed": 5,
-            "governanceAndHeaderTestsPassed": 3
-          },
-          "review": "CLEAR",
-          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
-          "publication": "Not delivered; exact amendment decision pending"
-        }
+        "historicalDeliveredAmendments": [
+          {
+            "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "change": "Separate nineteen-line blank-line preparation",
+            "checkerBytes": "Byte-equivalent; unchanged checker",
+            "runtimeCode": "No runtime statement change claimed",
+            "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
+            "gateScope": "Canonical lint/governance",
+            "state": "Approved and delivered; native exact head verified",
+            "soleOwner": "approved_delivery_batch",
+            "soleHandle": 46529,
+            "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
+            "publication": "Not delivered to current upstream head",
+            "gateResult": {
+              "lintChecksPassed": 5,
+              "governanceTestsPassed": 3,
+              "headerSeconds": 0.4
+            },
+            "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+            "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "sourceURLVerified": true,
+            "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question",
+            "approvedSource": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+            "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "approvedDCO": true,
+            "signatureVerification": "All seven native commits verified signed",
+            "preservedFirstFive": [
+              "c6c2e0ad2595ce3499c68bb1218fa708fc439380",
+              "025279624b71e3e06c1c6e22f9cb0c789af8029f",
+              "f93bd80742082933182d16ab3a3deee18d68b4bd",
+              "ef37c3b9ff9ed8c6c57fd7b7283caa82a4b50d92",
+              "66e2b0c7ea7e1f248db75954b7a9036ab4baf8df"
+            ],
+            "publishedAt": "2026-12-05T00:52:33.798221+00:00"
+          }
+        ],
+        "historicalPublicationObservations": [
+          {
+            "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+            "commits": 7,
+            "base": "master",
+            "state": "OPEN",
+            "mergeable": "MERGEABLE",
+            "draft": false,
+            "allApprovedTreesIdentical": true,
+            "verifiedBy": "Native public head and all seven commit signatures/DCO; publication receipt",
+            "DCO": "SUCCESS",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "requests": [
+              "EtiennePerot",
+              "fvoznika",
+              "relkochta"
+            ],
+            "firstPass": "PENDING",
+            "bothDo": "IN_PROGRESS",
+            "nativeOtherChecks": "IN_PROGRESS at delivery readback",
+            "bodyVerified": true,
+            "observedAt": "2026-12-05T00:52:33.798221+00:00"
+          }
+        ]
       },
       "providerObservationPending": true,
       "settledReviews": [
@@ -136763,31 +136997,27 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
           "note": "Tamir exact LGTM authorized amendment and DCO. Signed identical-source seven-commit publication and native head/body/commit verification complete."
-        }
-      ],
-      "refinement": {
-        "before": {
-          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-          "base": "6d172662110f89073a3d8c21308e85c537183896"
         },
-        "after": {
+        {
+          "kind": "amendment",
+          "status": "delivered",
           "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9"
+          "baseHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "url": "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "title": "Amend #18220 for the four new master notices",
+          "summary": "Approve exact 7b6f22d5a and revised first-commit DCO?",
+          "body": "Amend #18220 from 788317dd2e to exact 7b6f22d5a on current master a4b9957762? Against the failed native merge, the source differs only by four inserted s bytes in newly landed Go notice URLs, folded into the existing first HTTPS preparation. The later six commits range-diff = and the checker diff is identical.\n\nCanonical native lint and governance/header 47458881128 passed all five lint checks and all three tests. Independent review is clear. This decision covers the revised first commit and its DCO; the prior approval remains settled.",
+          "requestedAt": "2026-12-05T01:11:56.246634+00:00",
+          "reviewCommand": "git range-diff 6d17266211..788317dd2e a4b9957762..7b6f22d5a",
+          "approvalScope": "Exact amendment and revised first-commit DCO",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "at": "2026-12-05T01:44:42.084455+00:00",
+          "publishedHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
+          "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-        "baseHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-        "url": "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
-        "title": "Amend #18220 for the four new master notices",
-        "summary": "Approve exact 7b6f22d5a and revised first-commit DCO?",
-        "body": "Amend #18220 from 788317dd2e to exact 7b6f22d5a on current master a4b9957762? Against the failed native merge, the source differs only by four inserted s bytes in newly landed Go notice URLs, folded into the existing first HTTPS preparation. The later six commits range-diff = and the checker diff is identical.\n\nCanonical native lint and governance/header 47458881128 passed all five lint checks and all three tests. Independent review is clear. This decision covers the revised first commit and its DCO; the prior approval remains settled.",
-        "requestedAt": "2026-12-05T01:11:56.246634+00:00",
-        "reviewCommand": "git range-diff 6d17266211..788317dd2e a4b9957762..7b6f22d5a",
-        "approvalScope": "Exact amendment and revised first-commit DCO"
-      }
+      ]
     }
   ],
   "edges": [
@@ -180286,5 +180516,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T01:35:57.843058+00:00"
+  "updatedAt": "2026-12-05T01:44:42.084455+00:00"
 }
