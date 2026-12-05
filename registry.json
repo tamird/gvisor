@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T22:26:43.812180+00:00",
+    "updatedAt": "2026-12-05T22:33:37.567886+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -95695,13 +95695,13 @@
       "repo": "google/gvisor",
       "number": 17131,
       "ref": "research/fdbased-attached-workers-wg-go",
-      "head": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
+      "head": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
       "title": "fdbased: start packet processors when a receiver attaches",
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T19:43:10.031760+00:00",
-      "summary": "The delivered rebase remains at 5e2eb6a208. Candidate 4afaa38eff fixes the upstream receive benchmark setup in two lines; package tests, four one-iteration benchmark modes and separate NoGo passed on both architectures. Exact amendment/DCO review is pending; existing performance conditions remain.",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
       "evidence": [
         {
           "label": "Uncached owner tests and both architecture analyzers",
@@ -95798,6 +95798,10 @@
         {
           "label": "Receive benchmark amendment package/mode/NoGo qualification",
           "url": "https://github.com/tamird/gvisor/actions/runs/47560473760"
+        },
+        {
+          "label": "Verified exact amendment notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7446782063"
         }
       ],
       "settledReviews": [
@@ -95865,14 +95869,29 @@
           "at": "2026-11-06T20:55:07.008Z",
           "postedURL": "https://github.com/google/gvisor/pull/17131",
           "note": "Published as #17131 at the exact approved head."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
+          "baseHead": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
+          "url": "https://github.com/tamird/gvisor/commit/4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
+          "title": "Amend #17131 with the receive benchmark setup fix?",
+          "summary": "Approve the exact two-line amendment and DCO?",
+          "body": "Amend #17131 from 5e2eb6a208 to exact 4afaa38effc9afcb372aa8bd00d5143f240f5cd7, with DCO? The two-line setup fix covers the upstream receive benchmark missed during the rebase. Existing review is clear.\n\nPackage tests and one iteration of all four benchmark modes passed on AMD64 and ARM64 (47560282993/47560280179). Separate NoGo invocations passed on AMD64 47560478316 and ARM64 47560473760. The combined NoGo invocation rejected benchmark flags, so it was qualified separately. The existing attach-cycle performance condition stays in place.\n\n```sh\ngit range-diff 5e2eb6a208^! 4afaa38eff^!\n```",
+          "requestedAt": "2026-12-05T19:43:10.031760+00:00",
+          "approvalScope": "Exact 4afaa38eff amendment of existing #17131 and DCO only",
+          "outcome": "approved",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/17131 at f6204b22f89bd79e833fbeded34016ef2b7a6cd2."
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
-        "sourceHead": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
+        "owner": "root",
+        "sourceHead": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
         "observedAt": "2026-11-23T21:36:15.021685+00:00",
-        "disposition": "The delivered rebase remains at 5e2eb6a208. Candidate 4afaa38eff fixes the upstream receive benchmark setup in two lines; package tests, four one-iteration benchmark modes and separate NoGo passed on both architectures. Exact amendment/DCO review is pending; existing performance conditions remain.",
-        "nextAction": "Tamir reviews 4afaa38eff for the two-line benchmark amendment and DCO. Root handles delivery after approval; existing attach-cycle performance and worker-lifetime conditions remain.",
+        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
+        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/17131. Retain existing source-bound performance, hardware and review conditions.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -95887,8 +95906,8 @@
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
-        "curatedAt": "2026-12-05T19:43:10.031760+00:00",
+        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -95963,8 +95982,182 @@
             47560473760
           ],
           "NoGo": "Both PASS after splitting benchmark flags from NoGo invocation",
-          "scope": "Exact amendment/DCO decision pending; original attach-cycle performance conditions remain"
-        }
+          "scope": "Exact amendment/DCO decision pending; original attach-cycle performance conditions remain",
+          "state": "Approved two-line setup fix delivered"
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/17131 at f6204b22f89bd79e833fbeded34016ef2b7a6cd2."
+        },
+        "stage": "Approved delivery fulfilled; native CI and maintainer review",
+        "publication": {
+          "head": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
+          "approvedSource": "4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
+          "url": "https://github.com/gvisor/gvisor/pull/17131",
+          "tree": "4612da03a3de9e36fb138ea2f591de273eb59bac",
+          "parent": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "signedDCO": true,
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "sourceReceipt": "approved-dec5-amendments-terminal-receipt.json",
+          "owner": "root"
+        },
+        "latestDeliveredNative": {
+          "head": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "checks": "Initial GHA/First Pass pending or running; no failed checks at delivery read",
+          "requests": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            }
+          ],
+          "checksReadback": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106161/job/145852850435",
+              "name": "license-check",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106164/job/145852850750",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106226/job/145852850724",
+              "name": "generate",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106452/job/145852851224",
+              "name": "lint",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:30:53Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106249/job/145852850885",
+              "name": "gazelle",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:31:00Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106258/job/145852850943",
+              "name": "governance-check",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:32Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106179/job/145852850571",
+              "name": "fileheader",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:46Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106206/job/145852850628",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:50Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577104262/job/145852844548",
+              "name": "retrigger",
+              "startedAt": "2026-12-05T22:28:42Z",
+              "status": "COMPLETED",
+              "workflowName": "Re-run Pipeline after rebase"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106164/job/145852850570",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-05T22:28:46Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:42Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106226/job/145852853421",
+              "name": "build",
+              "startedAt": "2026-12-05T22:28:43Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:42Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106226/job/145852852514",
+              "name": "push",
+              "startedAt": "2026-12-05T22:28:43Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-05T22:30:17Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/4087"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:39Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-05T22:28:39Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
+        },
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7446782063"
       },
       "dcoAmendment": {
         "oldHead": "98e6e5430c348b8078a6627b227ab342f5388493",
@@ -95996,18 +96189,6 @@
         "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
         "preparedHead": "99628869e942d4c4320fc6c96d6bdf88ff10e740",
         "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
-        "baseHead": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
-        "url": "https://github.com/tamird/gvisor/commit/4afaa38effc9afcb372aa8bd00d5143f240f5cd7",
-        "title": "Amend #17131 with the receive benchmark setup fix?",
-        "summary": "Approve the exact two-line amendment and DCO?",
-        "body": "Amend #17131 from 5e2eb6a208 to exact 4afaa38effc9afcb372aa8bd00d5143f240f5cd7, with DCO? The two-line setup fix covers the upstream receive benchmark missed during the rebase. Existing review is clear.\n\nPackage tests and one iteration of all four benchmark modes passed on AMD64 and ARM64 (47560282993/47560280179). Separate NoGo invocations passed on AMD64 47560478316 and ARM64 47560473760. The combined NoGo invocation rejected benchmark flags, so it was qualified separately. The existing attach-cycle performance condition stays in place.\n\n```sh\ngit range-diff 5e2eb6a208^! 4afaa38eff^!\n```",
-        "requestedAt": "2026-12-05T19:43:10.031760+00:00",
-        "approvalScope": "Exact 4afaa38eff amendment of existing #17131 and DCO only"
       }
     },
     {
@@ -120521,13 +120702,13 @@
       "repo": "google/gvisor",
       "number": 17472,
       "ref": "proposal/legacy-state-zero-dispatch",
-      "head": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
+      "head": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
       "title": "Check for zeros during legacy checkpoint encoding",
       "url": "https://github.com/google/gvisor/pull/17472",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T19:43:10.031760+00:00",
-      "summary": "Candidate c7fa3456b7 preserves signaling-NaN payloads and signed zero, with strengthened fixtures and dual-ISA state/wire proof. Matched studies passed A/A and 24-pair A/B: UDP Save improved 3.14–3.63%; broader wire-slice encoding cost rose 0.82%, while pointer/captured-array encoding improved about 1%. Amendment, DCO and description review are pending; the published head remains b08bf67a0.",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact approved c7fa3456b7 delivered at 73cf9dbdba with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound. Float32/Complex64 NaN payload and signed-zero preservation qualified; replacement description measurements and artifact links were published and byte-verified.",
       "evidence": [
         {
           "label": "Published single-commit PR #17472",
@@ -120560,15 +120741,19 @@
         {
           "label": "Broader matched A/A and A/B state fixture results",
           "url": "https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439"
+        },
+        {
+          "label": "Verified exact amendment notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17472#issuecomment-7446781369"
         }
       ],
       "followup": {
-        "sourceHead": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
+        "sourceHead": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
         "owner": "root",
-        "nextAction": "Tamir reviews c7fa3456b7 for the amendment, DCO and measurement paragraph. Root handles delivery after approval.",
-        "mergeable": "CONFLICTING",
+        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/17472. Retain existing source-bound performance, hardware and review conditions.",
+        "mergeable": "MERGEABLE",
         "observedAt": "2026-11-20T23:27:51.953187+00:00",
-        "recheckCondition": "Exact contributor decision or substantive source/performance feedback.",
+        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17472",
           "https://github.com/tamird/gvisor/commit/6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -120593,12 +120778,12 @@
           "https://github.com/tamird/gvisor/actions/runs/44979306818"
         ],
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-05T19:43:10.031760+00:00",
-        "disposition": "Candidate c7fa3456b7 preserves signaling-NaN payloads and signed zero, with strengthened fixtures and dual-ISA state/wire proof. Matched studies passed A/A and 24-pair A/B: UDP Save improved 3.14–3.63%; broader wire-slice encoding cost rose 0.82%, while pointer/captured-array encoding improved about 1%. Amendment, DCO and description review are pending; the published head remains b08bf67a0.",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentCandidateProgress": {
           "candidatePrefix": "c7fa3456b7",
-          "state": "Qualified exact amendment/DCO/description decision pending",
+          "state": "Approved amendment and replacement measurement paragraph delivered",
           "requiredUpstreamPreservation": "Landed Float32/Complex64 NaN payload behavior retained",
           "correctness": "Prior full state/wire dual-ISA passes retained with source scope; strengthened concrete-type assertions passed again",
           "strengthenedTypeRuns": [
@@ -120642,7 +120827,7 @@
             "state": "TERMINAL: A/A and 24-pair A/B passed",
             "soleWatcher": "root"
           },
-          "scope": "Current exact fixtures/controls qualified; source/DCO/public amendment and description update still await user decision",
+          "scope": "Retained exact fixture measurements; approved source and description delivered.",
           "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
           "base": "24d414c719b49530eeae5180e89b80f753f6de4a",
           "fullStateWireRuns": [
@@ -120656,8 +120841,194 @@
           }
         },
         "proposedDescriptionMeasurement": "Two matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes. The broader fixture measured wire-slice encoding at 122.7→123.7 µs (+0.82%, reported p=0.000); pointer and captured-array encoding were about 1% faster.",
-        "stage": "Exact amendment/DCO/description review pending",
-        "previousDraftCopy": "Amend #17472 from public b08bf67a0 to exact c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7, with DCO, and replace the stale old measurement in the PR description with the current measurement paragraph below? The revision preserves Float32/Complex64 signaling-NaN payloads and signed zero, with strengthened existing concrete-type assertions. Its parent is 24d414c719.\n\nState/wire 47554680858/47554678844 and revised unit 47556671118/47556673575 passed; independent reviews are clear.\n\nReplacement measurement paragraph:\nBoth matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes (47555531058/art15947083531). The broader fixture measured wire-slice encoding +0.82% (122.7→123.7 µs, reported p=0.000), pointer and captured-array encoding about 1% faster; remaining timing results are in 47557641281/art15947894439. These are measured fixture results, not a scope-wide speedup claim.\n\nUDP evidence: https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531\nBroader evidence: https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439\n\n```sh\ngit range-diff b08bf67a0^! c7fa3456b7^!\n```\n\nApproval covers exact source, DCO, amendment of the existing PR and this measurement update; no merge or auto-merge authority."
+        "stage": "Approved delivery fulfilled; native CI and maintainer review",
+        "previousDraftCopy": "Amend #17472 from public b08bf67a0 to exact c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7, with DCO, and replace the stale old measurement in the PR description with the current measurement paragraph below? The revision preserves Float32/Complex64 signaling-NaN payloads and signed zero, with strengthened existing concrete-type assertions. Its parent is 24d414c719.\n\nState/wire 47554680858/47554678844 and revised unit 47556671118/47556673575 passed; independent reviews are clear.\n\nReplacement measurement paragraph:\nBoth matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes (47555531058/art15947083531). The broader fixture measured wire-slice encoding +0.82% (122.7→123.7 µs, reported p=0.000), pointer and captured-array encoding about 1% faster; remaining timing results are in 47557641281/art15947894439. These are measured fixture results, not a scope-wide speedup claim.\n\nUDP evidence: https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531\nBroader evidence: https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439\n\n```sh\ngit range-diff b08bf67a0^! c7fa3456b7^!\n```\n\nApproval covers exact source, DCO, amendment of the existing PR and this measurement update; no merge or auto-merge authority.",
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/17472 at 73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237."
+        },
+        "publication": {
+          "head": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
+          "approvedSource": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+          "url": "https://github.com/gvisor/gvisor/pull/17472",
+          "tree": "c16c3f7ad95a62e45c7aeb96d30786da73ba5d87",
+          "parent": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "signedDCO": true,
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "sourceReceipt": "approved-dec5-amendments-terminal-receipt.json",
+          "owner": "root"
+        },
+        "latestDeliveredNative": {
+          "head": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "checks": "Initial GHA/First Pass pending or running; no failed checks at delivery read",
+          "requests": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            },
+            {
+              "__typename": "User",
+              "login": "parth-opensrc"
+            }
+          ],
+          "checksReadback": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106695/job/145852852095",
+              "name": "license-check",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106662/job/145852852352",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106697/job/145852851991",
+              "name": "gazelle",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106738/job/145852852163",
+              "name": "generate",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106693/job/145852851968",
+              "name": "lint",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:30:58Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106721/job/145852852174",
+              "name": "governance-check",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "COMPLETED",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:38Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106731/job/145852852521",
+              "name": "fileheader",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:48Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106606/job/145852851770",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:33Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577175424/job/145853074788",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:29:30Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:49Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577103922/job/145852843702",
+              "name": "retrigger",
+              "startedAt": "2026-12-05T22:28:42Z",
+              "status": "COMPLETED",
+              "workflowName": "Re-run Pipeline after rebase"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106662/job/145852852117",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-05T22:28:47Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:42Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106738/job/145852853450",
+              "name": "build",
+              "startedAt": "2026-12-05T22:28:43Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:42Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577106738/job/145852853418",
+              "name": "push",
+              "startedAt": "2026-12-05T22:28:43Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-05T22:30:50Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/4089"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:39Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-05T22:28:39Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
+        },
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/17472#issuecomment-7446781369"
       },
       "dcoAmendment": {
         "oldHead": "6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -120682,18 +121053,23 @@
         "priorOwner": null
       },
       "recheckCondition": "Actual #17871 source/CI/maintainer event, evidence-backed measurement change or valid source-bound production/performance results.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
-        "baseHead": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
-        "url": "https://github.com/tamird/gvisor/commit/c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
-        "title": "Amend #17472 with the qualified state update?",
-        "summary": "Approve exact amendment, DCO and current description measurements?",
-        "body": "Amend #17472 from b08bf67a0 to exact c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7, with DCO, and update the description with the measurements below? The revision preserves Float32/Complex64 signaling-NaN payloads and signed zero. State/wire tests (47554680858/47554678844) and strengthened unit tests (47556671118/47556673575) passed; independent reviews are clear.\n\nReplacement measurement paragraph:\nTwo matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes. The broader fixture measured wire-slice encoding at 122.7→123.7 µs (+0.82%, reported p=0.000); pointer and captured-array encoding were about 1% faster.\n\n[UDP fixture results](https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531) and [broader fixture results](https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439).\n\n```sh\ngit range-diff b08bf67a0^! c7fa3456b7^!\n```",
-        "requestedAt": "2026-12-05T19:18:28.999513+00:00",
-        "approvalScope": "Exactc7fa3456b7 source, DCO, existing #17472 amendment and replacement measurement paragraph; no merge or auto-merge"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+          "baseHead": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
+          "url": "https://github.com/tamird/gvisor/commit/c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+          "title": "Amend #17472 with the qualified state update?",
+          "summary": "Approve exact amendment, DCO and current description measurements?",
+          "body": "Amend #17472 from b08bf67a0 to exact c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7, with DCO, and update the description with the measurements below? The revision preserves Float32/Complex64 signaling-NaN payloads and signed zero. State/wire tests (47554680858/47554678844) and strengthened unit tests (47556671118/47556673575) passed; independent reviews are clear.\n\nReplacement measurement paragraph:\nTwo matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes. The broader fixture measured wire-slice encoding at 122.7→123.7 µs (+0.82%, reported p=0.000); pointer and captured-array encoding were about 1% faster.\n\n[UDP fixture results](https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531) and [broader fixture results](https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439).\n\n```sh\ngit range-diff b08bf67a0^! c7fa3456b7^!\n```",
+          "requestedAt": "2026-12-05T19:18:28.999513+00:00",
+          "approvalScope": "Exactc7fa3456b7 source, DCO, existing #17472 amendment and replacement measurement paragraph; no merge or auto-merge",
+          "outcome": "approved",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/17472 at 73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237."
+        }
+      ]
     },
     {
       "id": "pr:bazel-contrib/bazel-gazelle:2513",
@@ -128709,11 +129085,11 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Exact BuildBuddy OCI AppArmor provider candidate f9b36948f3 passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+      "summary": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate f9b36948f3 passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
         "nextAction": "Tamir reviews branch:buildbuddy-oci-apparmor-profile; root separately prepares the reviewed operator-loaded device enforcing profile before hardware smoke.",
         "recheckCondition": "Exact supplier opening decision or reviewed enforcing device-profile readiness.",
         "evidence": [
@@ -131401,11 +131777,11 @@
           "owner": "root"
         },
         "OCIAppArmorProviderQualification": {
-          "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "candidateNode": "branch:buildbuddy-oci-apparmor-profile",
           "run": 47573016503,
           "artifact": 15954794989,
-          "state": "PASS: BEP and XML, both cases, no skips",
+          "state": "PASS: unchanged provider source; signed motivation revision",
           "review": "CLEAR",
           "supersededReportingIssue": {
             "fixtureRun": 47570390401,
@@ -131417,7 +131793,7 @@
           }
         }
       },
-      "updatedAt": "2026-12-05T22:00:10.121946+00:00",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -137861,17 +138237,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+      "head": "810adaee5e028ca587f344bdb5daa508c90d5fdd",
       "status": "open",
-      "summary": "Public #18042 a3016dd0db remains unchanged with required checks green. User-requested local comment-only cleanup0ce4a93db removes18 trailing explanations in9 files; independent review/diff clear. Exact local-delta review pending; rejected DCO-stripping operation discarded, normal signoff required.",
-      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "summary": "Exact approved 0ce4a93dbe delivered at 810adaee5e with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound. The 18 trailing comment explanations were removed; the approved pointer/global-guard stack can now be rebased onto this head.",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
-        "nextAction": "Tamir reviews exact local comment-only delta0ce4a93db. Root then folds approved cleanup into one normally signed-off #18042 amendment and relocates dependent stack; no approval of discarded signoff-stripping operation.",
-        "recheckCondition": "Exact comment-only source review or substantive revised-source evidence.",
-        "curatedAt": "2026-12-05T13:50:27.145932+00:00",
-        "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
+        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18042. Retain existing source-bound performance, hardware and review conditions.",
+        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "sourceHead": "810adaee5e028ca587f344bdb5daa508c90d5fdd",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -138009,43 +138385,39 @@
             "observedAt": "2026-12-04T22:34:16.581170+00:00",
             "source": "Fresh GitHub connector get_pr_info; no source operation",
             "laggedBaseMetadata": "7a5e5732acc1afdea4727ceca3e2c540453ee1f7"
+          },
+          {
+            "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "mergeable": "MERGEABLE",
+            "review": "REVIEW_REQUIRED",
+            "requests": [
+              "ManningLucas",
+              "trantoji"
+            ],
+            "checks": {
+              "DoAMD64": "SUCCESS",
+              "DoARM64": "SUCCESS",
+              "FirstPass": "SUCCESS",
+              "DCO": "SUCCESS",
+              "auxiliarySkipped": 2
+            },
+            "source": "Root retained exact native verification"
           }
         ],
-        "currentNativeCheckpoint": {
-          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
-          "mergeable": "MERGEABLE",
-          "review": "REVIEW_REQUIRED",
-          "requests": [
-            "ManningLucas",
-            "trantoji"
-          ],
-          "checks": {
-            "DoAMD64": "SUCCESS",
-            "DoARM64": "SUCCESS",
-            "FirstPass": "SUCCESS",
-            "DCO": "SUCCESS",
-            "auxiliarySkipped": 2
-          },
-          "source": "Root retained exact native verification"
-        },
         "publication": {
-          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
-          "approvedSource": "e6ee997065b625d15fb375652e2a7c157ce2e048",
-          "tree": "f6ee1c1a5633d2567f00f6dc8d9570d226629f75",
+          "head": "810adaee5e028ca587f344bdb5daa508c90d5fdd",
+          "approvedSource": "0ce4a93dbea3b87c81e65eeb13be121c9b79ec85",
+          "url": "https://github.com/gvisor/gvisor/pull/18042",
+          "tree": "60a70386fe33c0947a7cfa3e27bae3b8385c6a5d",
           "parent": "6d172662110f89073a3d8c21308e85c537183896",
           "signedDCO": true,
-          "patchExact": true,
-          "soleMessageChange": "Approved signoff",
-          "bodyExact": true,
-          "bodySha256": "855a8dd647c6d3a9a4203737ae210b73592d542c1603bb94503424c1d8d3cc7b",
-          "sourceReceipt": "18042-approved-amendment-delivery-20261204.json",
-          "noNewCommentOrReviewRequest": true,
-          "bodyCapabilityFallback": {
-            "connector": "Capability403 Resource not accessible by integration",
-            "CLI": "Existing verified tamird identity succeeded; no access/config change"
-          }
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "sourceReceipt": "approved-dec5-amendments-terminal-receipt.json",
+          "owner": "root"
         },
-        "stage": "Approved amendment delivered; normal native CI and maintainer review",
+        "stage": "Approved delivery fulfilled; native CI and maintainer review",
         "historicalNativeMilestones": [
           {
             "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -138279,8 +138651,192 @@
           "independentReview": "CLEAR",
           "sourceAccess": "Local git show0ce4a93db; no nonexistent public source link",
           "discardedOperation": "Automatic review rejected stripping existing Signed-off-by; original preserved, no retry",
-          "owner": "root"
-        }
+          "owner": "root",
+          "state": "Approved and folded into delivered810adaee5e",
+          "deliveredHead": "810adaee5e028ca587f344bdb5daa508c90d5fdd"
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18042 at 810adaee5e028ca587f344bdb5daa508c90d5fdd."
+        },
+        "historicalPublications": [
+          {
+            "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
+            "approvedSource": "e6ee997065b625d15fb375652e2a7c157ce2e048",
+            "tree": "f6ee1c1a5633d2567f00f6dc8d9570d226629f75",
+            "parent": "6d172662110f89073a3d8c21308e85c537183896",
+            "signedDCO": true,
+            "patchExact": true,
+            "soleMessageChange": "Approved signoff",
+            "bodyExact": true,
+            "bodySha256": "855a8dd647c6d3a9a4203737ae210b73592d542c1603bb94503424c1d8d3cc7b",
+            "sourceReceipt": "18042-approved-amendment-delivery-20261204.json",
+            "noNewCommentOrReviewRequest": true,
+            "bodyCapabilityFallback": {
+              "connector": "Capability403 Resource not accessible by integration",
+              "CLI": "Existing verified tamird identity succeeded; no access/config change"
+            }
+          }
+        ],
+        "latestDeliveredNative": {
+          "head": "810adaee5e028ca587f344bdb5daa508c90d5fdd",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "checks": "Initial GHA/First Pass pending or running; no failed checks at delivery read",
+          "requests": [
+            {
+              "__typename": "User",
+              "login": "manninglucas"
+            },
+            {
+              "__typename": "User",
+              "login": "trantoji"
+            }
+          ],
+          "checksReadback": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107624/job/145852855169",
+              "name": "license-check",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107645/job/145852855580",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107618/job/145852855286",
+              "name": "gazelle",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107803/job/145852856112",
+              "name": "generate",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107607/job/145852855522",
+              "name": "lint",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:30:31Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107613/job/145852855071",
+              "name": "governance-check",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "COMPLETED",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:57Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107654/job/145852855229",
+              "name": "fileheader",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:49Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107589/job/145852854931",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:28:45Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:50Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577103927/job/145852843736",
+              "name": "retrigger",
+              "startedAt": "2026-12-05T22:28:42Z",
+              "status": "COMPLETED",
+              "workflowName": "Re-run Pipeline after rebase"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107645/job/145852855371",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-05T22:28:48Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:43Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107803/job/145852857517",
+              "name": "build",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:43Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577107803/job/145852857416",
+              "name": "push",
+              "startedAt": "2026-12-05T22:28:44Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-05T22:30:10Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/4088"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:28:39Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-05T22:28:39Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
+        },
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7446780666"
       },
       "settledReviews": [
         {
@@ -138316,6 +138872,19 @@
           "postedURL": "https://github.com/google/gvisor/pull/18042",
           "at": "2026-12-04T23:11:50.486629+00:00",
           "note": "Tamir approved exact e6ee997 source and DCO. Signed identical-tree/parent replacement a3016dd0db delivered by exact old-head lease; title/body and source read back."
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "url": "https://github.com/google/gvisor/pull/18042",
+          "title": "Review the comment-only #18042 cleanup?",
+          "summary": "Review exact local delta0ce4a93db for folding into the existing PR.",
+          "body": "Review exact local comment-only delta 0ce4a93dbea3b87c81e65eeb13be121c9b79ec85, whose parent is public a3016dd0db. It removes 18 trailing explanations in nine files where checklocksforce was removed. No active directive or code changes; diff check and independent review are clear.\n\n```sh\ngit show 0ce4a93db\n```\n\nAfter exact approval, root will fold this delta into one normally signed-off #18042 amendment and move the dependent approved stack onto that head. Automatic review rejected an attempted local amendment that stripped the existing Signed-off-by. The old commit is preserved; that discarded operation is not retried or proposed for approval. No source/ref mutation occurs through this tracker review.",
+          "requestedAt": "2026-12-05T13:50:27.145932+00:00",
+          "approvalScope": "Exact local comment-only delta for normal signed-off amendment of #18042; not the discarded DCO-stripping operation",
+          "outcome": "approved",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18042 at 810adaee5e028ca587f344bdb5daa508c90d5fdd."
         }
       ],
       "evidence": [
@@ -138330,18 +138899,12 @@
         {
           "label": "First Pass 3076 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3076"
+        },
+        {
+          "label": "Verified exact amendment notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7446780666"
         }
-      ],
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/google/gvisor/pull/18042",
-        "title": "Review the comment-only #18042 cleanup?",
-        "summary": "Review exact local delta0ce4a93db for folding into the existing PR.",
-        "body": "Review exact local comment-only delta 0ce4a93dbea3b87c81e65eeb13be121c9b79ec85, whose parent is public a3016dd0db. It removes 18 trailing explanations in nine files where checklocksforce was removed. No active directive or code changes; diff check and independent review are clear.\n\n```sh\ngit show 0ce4a93db\n```\n\nAfter exact approval, root will fold this delta into one normally signed-off #18042 amendment and move the dependent approved stack onto that head. Automatic review rejected an attempted local amendment that stripped the existing Signed-off-by. The old commit is preserved; that discarded operation is not retried or proposed for approval. No source/ref mutation occurs through this tracker review.",
-        "requestedAt": "2026-12-05T13:50:27.145932+00:00",
-        "approvalScope": "Exact local comment-only delta for normal signed-off amendment of #18042; not the discarded DCO-stripping operation"
-      }
+      ]
     },
     {
       "id": "pr:18044",
@@ -144684,9 +145247,9 @@
       "title": "Track explicit try-acquire annotations",
       "url": "https://github.com/tamird/gvisor/commit/eeebb6f34bf46faecc157a2076265b9021fe0157",
       "group": "analysis",
-      "status": "Exact revised opening/DCO approval pending",
-      "updatedAt": "2026-12-05T14:16:03.325055+00:00",
-      "summary": "Revised explicit try-acquire sourceeeebb6f34b applies user feedback: guardSpec names success value and guard; Mutex.TryLock and RWMutex.TryLock/TryRLock body ignores removed. Two documented CrossGoroutineRWMutex ignores remain because readerCount CAS ownership is not modeled. Focused dual-ISA reports/review clean, full899 valid cached results and canonical lint passed. One exact opening/DCO ask pending.",
+      "status": "Revision requested",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact eeebb6f34b opening is held for whole-body-ignore revision; no source was pushed and no PR opened. Root will revise CAS primitives without broad body suppression.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -144733,9 +145296,9 @@
         "owner": "root",
         "sourceHead": "eeebb6f34bf46faecc157a2076265b9021fe0157",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T14:16:03.325055+00:00",
-        "nextAction": "Tamir reviews exacteeebb6f34b for source/DCO and one standalone PR opening. Root owns delivery after approval; keep two documented CAS ownership exceptions and no merge/auto-merge.",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "nextAction": "Root revises CAS primitives without broad body suppression, qualifies the exact revision and returns it for source review.",
+        "recheckCondition": "Revised source and independent qualification after whole-body-ignore feedback.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -144768,13 +145331,12 @@
           },
           "independentDeltaReview": "CLEAR"
         },
-        "stage": "User feedback applied and scoped qualification complete; exact replacement approval pending",
+        "stage": "User correction: whole-function ignore revision required",
         "latestContributorDecision": {
-          "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
           "outcome": "revision-requested",
-          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
-          "authority": "Explicit current user decision, relayed by root",
-          "scope": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
+          "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Latest user correction superseded the source LGTM before publication; no push or PR occurred. Whole-function ignores skip local lock and atomic checks including conditional-success validation, while caller facts still export."
         },
         "explicitTryAcquirePreparation": {
           "candidatePrefix": "eeebb6f34bf46faecc157a2076265b9021fe0157",
@@ -145010,20 +145572,23 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T14:01:57.304114+00:00",
           "note": "User raised substantive feedback on five surviving function-level checklocksignore annotations. Exact opening/DCO request retired; existing ownertrylock_soundness qualifies deletion and explains concrete remaining low-level exceptions. No upstream publication."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/eeebb6f34bf46faecc157a2076265b9021fe0157",
+          "title": "Open the revised explicit try-acquire checker fix?",
+          "summary": "Approve exact revised source and one standalone upstream PR with DCO?",
+          "body": "Approve exact eeebb6f34bf46faecc157a2076265b9021fe0157 and opening one standalone upstream PR with DCO? This applies the requested annotation revision: arg becomes guardSpec (success value plus guard name), and the body ignores are removed from Mutex.TryLock and RWMutex.TryLock/TryRLock. Two documented CrossGoroutineRWMutex ignores remain because readerCount CAS ownership is not modeled. Removing all five produced only those two diagnostics on each ISA.\n\nIndependent delta review is clear; all six final focused NoGo reports are clean across AMD64/ARM64. Exact full NoGo47528540255/art15935614359 passed899/899 through valid cached test results (5,201 remote actions, zero fresh test observations). Canonical Goimports, Buildifier and spelling passed in47528544618/art15936685460. Earlier exact-source evidence remains historical.\n\n```sh\ngit range-diff a75516d415^! eeebb6f34b^!\n```\n\nThis replaces the superseded asks. Approval covers this exact source, DCO and one standalone PR opening, with no merge or auto-merge authority.",
+          "requestedAt": "2026-12-05T14:16:03.325055+00:00",
+          "approvalScope": "Exact eeebb6f34b source, DCO certification and opening one standalone upstream PR; no merge or auto-merge",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Latest user correction superseded the source LGTM before publication; no push or PR occurred. Whole-function ignores skip local lock and atomic checks including conditional-success validation, while caller facts still export."
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/eeebb6f34bf46faecc157a2076265b9021fe0157",
-        "title": "Open the revised explicit try-acquire checker fix?",
-        "summary": "Approve exact revised source and one standalone upstream PR with DCO?",
-        "body": "Approve exact eeebb6f34bf46faecc157a2076265b9021fe0157 and opening one standalone upstream PR with DCO? This applies the requested annotation revision: arg becomes guardSpec (success value plus guard name), and the body ignores are removed from Mutex.TryLock and RWMutex.TryLock/TryRLock. Two documented CrossGoroutineRWMutex ignores remain because readerCount CAS ownership is not modeled. Removing all five produced only those two diagnostics on each ISA.\n\nIndependent delta review is clear; all six final focused NoGo reports are clean across AMD64/ARM64. Exact full NoGo47528540255/art15935614359 passed899/899 through valid cached test results (5,201 remote actions, zero fresh test observations). Canonical Goimports, Buildifier and spelling passed in47528544618/art15936685460. Earlier exact-source evidence remains historical.\n\n```sh\ngit range-diff a75516d415^! eeebb6f34b^!\n```\n\nThis replaces the superseded asks. Approval covers this exact source, DCO and one standalone PR opening, with no merge or auto-merge authority.",
-        "requestedAt": "2026-12-05T14:16:03.325055+00:00",
-        "approvalScope": "Exact eeebb6f34b source, DCO certification and opening one standalone upstream PR; no merge or auto-merge"
-      }
+      ]
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14429",
@@ -145345,7 +145910,7 @@
       "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
       "group": "bazel",
       "status": "Exact opening/DCO approval pending",
-      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
       "summary": "Six added lines configure a fallback for integrity-declared BCR overlay files, keeping bcr.bazel.build primary and trying its backing GitHub repository. Module metadata, patches and archives are not rewritten. Isolated hash-checked fallback, uncached-repository Linux cquery, Mac subdirectory query and independent review passed; one exact opening/DCO decision pending. Held after the Cloudflare endpoint question: the existing module mirror returned 404 for the exact libbpf overlay, while BCR and its raw backing repository returned 200; the Worker documents archives only. No opening approval.",
       "links": [
         {
@@ -145419,7 +145984,9 @@
           "officialWorker": "cda1ae69d",
           "documentedScope": "Source archives only",
           "state": "Held after user endpoint question; no opening approval",
-          "sourceChanged": false
+          "sourceChanged": false,
+          "officialArchiveHTTP": 200,
+          "rawOverlayDigest": "Matches source.json"
         }
       },
       "contributorReview": {
@@ -145439,13 +146006,13 @@
       "id": "branch:nogo-resource-cleanup",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+      "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
       "title": "Release NoGo resources before publishing recovery",
-      "url": "https://github.com/tamird/gvisor/commit/3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+      "url": "https://github.com/tamird/gvisor/commit/a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
       "group": "bazel",
-      "status": "Exact opening/DCO approval pending",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
-      "summary": "One-commit NoGo resource cleanup3304d4e466 (+4/−11) defers RUnlock/archive Close before recovery publishes, removes one ignore and closes archive on panic. Exact code owning targets passed on both ISAs; independent review clear. One exact opening/DCO decision pending.",
+      "status": "Delivered as #18240",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound.",
       "evidence": [
         {
           "label": "Exact reviewed source",
@@ -145462,11 +146029,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+        "sourceHead": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T15:57:31.289653+00:00",
-        "nextAction": "Tamir reviews exact3304d4e466 for one standalone upstream PR and DCO. Root owns delivery after approval; no merge, new harness or duplicate qualification.",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18240. Retain existing source-bound performance, hardware and review conditions.",
+        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
         "qualification": {
           "local": "check_test/check_nogo and Goimports passed before comment wording correction",
           "exactCodeOverlay": "0018187b38",
@@ -145474,20 +146041,212 @@
           "ARM64": 47537640732,
           "owningTargets": "Both passed each ISA",
           "independentReview": "Correctness/style/catch-all/docs/coverage CLEAR"
-        }
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18240 at a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5."
+        },
+        "stage": "Approved delivery fulfilled; native CI and maintainer review",
+        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
+        "publication": {
+          "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+          "approvedSource": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+          "url": "https://github.com/gvisor/gvisor/pull/18240",
+          "tree": "7c66a43b60c7f9ab61476f659315a5f7be39d37f",
+          "parent": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "signedDCO": true,
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "sourceReceipt": "approved-dec5-amendments-terminal-receipt.json",
+          "owner": "root"
+        },
+        "latestDeliveredNative": {
+          "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "checks": "Initial GHA/First Pass pending or running; no failed checks at delivery read",
+          "requests": [],
+          "checksReadback": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179929/job/145853090228",
+              "name": "assign",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Auto Assign"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179976/job/145853090743",
+              "name": "license-check",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180049/job/145853091210",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180089/job/145853091156",
+              "name": "gazelle",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853090991",
+              "name": "generate",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180060/job/145853090824",
+              "name": "governance-check",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179937/job/145853090802",
+              "name": "lint",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:38Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179925/job/145853090616",
+              "name": "close",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "Close Banned PRs"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:30:20Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180004/job/145853090559",
+              "name": "fileheader",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:36Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180017/job/145853090614",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180049/job/145853090903",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-05T22:29:37Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:32Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853092378",
+              "name": "build",
+              "startedAt": "2026-12-05T22:29:33Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:32Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853092471",
+              "name": "push",
+              "startedAt": "2026-12-05T22:29:33Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-05T22:29:32Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/4090"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:31Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-05T22:29:31Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
+        },
+        "mergeable": "MERGEABLE",
+        "canonicalPR": "pr:18240",
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18240"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
-        "title": "Open the NoGo resource cleanup?",
-        "summary": "Approve exact source and one standalone PR with DCO?",
-        "body": "Open one standalone gVisor PR for exact 3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf, with DCO? Four insertions and eleven removals defer RUnlock and archive Close before recovery publishes, remove one checklocksignore and close the archive on panic. No additional test harness.\n\nLocal check_test/check_nogo and Goimports passed before a reviewer-suggested comment wording correction. The exact unchanged code on overlay0018187b38 passed both owning targets on Linux AMD64 (47537638373/art15940138359) and ARM64 (47537640732/art15939933771). Independent correctness/style/catch-all/docs/coverage review is clear.\n\nApproval covers this exact source, DCO and one upstream PR opening; no merge or auto-merge authority.",
-        "requestedAt": "2026-12-05T15:57:31.289653+00:00",
-        "approvalScope": "Exact3304d4e466 source, DCO and opening one standalone upstream gVisor PR; no merge or auto-merge"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+          "title": "Open the NoGo resource cleanup?",
+          "summary": "Approve exact source and one standalone PR with DCO?",
+          "body": "Open one standalone gVisor PR for exact 3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf, with DCO? Four insertions and eleven removals defer RUnlock and archive Close before recovery publishes, remove one checklocksignore and close the archive on panic. No additional test harness.\n\nLocal check_test/check_nogo and Goimports passed before a reviewer-suggested comment wording correction. The exact unchanged code on overlay0018187b38 passed both owning targets on Linux AMD64 (47537638373/art15940138359) and ARM64 (47537640732/art15939933771). Independent correctness/style/catch-all/docs/coverage review is clear.\n\nApproval covers this exact source, DCO and one upstream PR opening; no merge or auto-merge authority.",
+          "requestedAt": "2026-12-05T15:57:31.289653+00:00",
+          "approvalScope": "Exact3304d4e466 source, DCO and opening one standalone upstream gVisor PR; no merge or auto-merge",
+          "outcome": "approved",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18240 at a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5."
+        }
+      ],
+      "links": [
+        {
+          "label": "Published NoGo PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18240"
+        }
+      ]
     },
     {
       "id": "branch:java21-perfdata-attach-cause",
@@ -145497,9 +146256,9 @@
       "title": "Show the Java21 perfdata attach failure cause",
       "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc",
       "group": "ci-flakes",
-      "status": "Exact opening/DCO approval pending",
-      "updatedAt": "2026-12-05T16:37:27.258669+00:00",
-      "summary": "Logging-only patch to the pinned OpenJDK test appends the immediate MonitorException cause on its existing line. Strict patch application and original/patched jtreg arms each10 starts/10 terminations passed in pinned runc CI image; independent review clear. Full modified OCI rebuild/original failing branch unexercised; one exact opening/DCO decision pending.",
+      "status": "Source approved; publication disposition held",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact 8d9f209900 source has LGTM; publication is held for the upstream-placement question. This diagnostic targets pinned jdk-21.0.3-ga; current jdk21u attach logic already changed.",
       "evidence": [
         {
           "label": "Exact reviewed logging-only source",
@@ -145520,10 +146279,10 @@
         "owner": "root",
         "sourceHead": "8d9f2099003f21913a655f5f2c1096015727c9cc",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T16:37:27.258669+00:00",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
         "investigation": "investigation:ci-flake-java-monitor-vm-start-terminate",
-        "nextAction": "Tamir reviews exact8d9f209900 for one standalone gVisor PR and DCO; root owns delivery after approval. Preserve full modified-image/original failure-branch limits and no cause-resolution claim.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "nextAction": "Retain as a pinned-version gVisor diagnostic; qualify adopting the newer upstream test before proposing an OpenJDK change or version bump. Report upstream only if the current test reproduces actionable missing evidence.",
+        "recheckCondition": "Upstream-placement disposition or qualified current-test evidence.",
         "qualification": {
           "run": 47542534716,
           "artifact": 15942361090,
@@ -145540,20 +146299,40 @@
           "independentReview": "Correctness/style/docs/test CLEAR",
           "context": "Existing normal directory hashing/context includes patch",
           "limits": "Full modified OCI image rebuild and original failing branch unexercised"
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Source LGTM received with explicit upstream-placement question. No opening authority consumed; hold publication pending disposition."
+        },
+        "sourceApproved": true,
+        "publicationReady": false,
+        "upstreamPlacement": {
+          "jdk21uCommit": "192b86714",
+          "upstreamCommit": "d75bb86ca",
+          "change": "Restructures attach and explicitly suppresses routine Could not attach",
+          "pinnedSource": "jdk-21.0.3-ga",
+          "opening": "Held; no upstream PR opened"
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc",
-        "title": "Open the Java21 perfdata attach diagnostic?",
-        "summary": "Approve exact logging-only source and one PR with DCO?",
-        "body": "Open one standalone gVisor PR for exact 8d9f2099003f21913a655f5f2c1096015727c9cc, with DCO? The small logging-only patch to the pinned OpenJDK test prints the immediate MonitorException cause on its existing line, following the natural main56559/#14343 attach timeout. It does not change the test behavior or establish the underlying failure cause.\n\nThe corrected GNU patch applied strictly. Original and patched jtreg arms each completed10 starts/10 terminations in the pinned CI image under runc (47542534716/art15942361090). Independent correctness/style/docs/test review is clear. Existing directory hashing/context includes the patch. Full modified OCI image rebuild and the original failing branch remain unexercised.\n\nApproval covers this exact source, DCO and one upstream PR opening; no merge or auto-merge authority.",
-        "requestedAt": "2026-12-05T16:37:27.258669+00:00",
-        "approvalScope": "Exact8d9f209900 source, DCO and opening one standalone gVisor PR; no merge or auto-merge"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc",
+          "title": "Open the Java21 perfdata attach diagnostic?",
+          "summary": "Approve exact logging-only source and one PR with DCO?",
+          "body": "Open one standalone gVisor PR for exact 8d9f2099003f21913a655f5f2c1096015727c9cc, with DCO? The small logging-only patch to the pinned OpenJDK test prints the immediate MonitorException cause on its existing line, following the natural main56559/#14343 attach timeout. It does not change the test behavior or establish the underlying failure cause.\n\nThe corrected GNU patch applied strictly. Original and patched jtreg arms each completed10 starts/10 terminations in the pinned CI image under runc (47542534716/art15942361090). Independent correctness/style/docs/test review is clear. Existing directory hashing/context includes the patch. Full modified OCI image rebuild and the original failing branch remain unexercised.\n\nApproval covers this exact source, DCO and one upstream PR opening; no merge or auto-merge authority.",
+          "requestedAt": "2026-12-05T16:37:27.258669+00:00",
+          "approvalScope": "Exact8d9f209900 source, DCO and opening one standalone gVisor PR; no merge or auto-merge",
+          "outcome": "approved",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "Source LGTM received with explicit upstream-placement question. No opening authority consumed; hold publication pending disposition."
+        }
+      ]
     },
     {
       "id": "pr:18188",
@@ -145606,13 +146385,13 @@
       "id": "branch:buildbuddy-oci-apparmor-profile",
       "type": "branch",
       "repo": "tamird/buildbuddy",
-      "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+      "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
       "title": "Select an enforcing OCI AppArmor profile",
-      "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022",
+      "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
       "group": "rbe",
       "status": "Exact opening decision pending",
-      "updatedAt": "2026-12-05T22:00:10.121946+00:00",
-      "summary": "Select and validate an operator-loaded enforcing OCI AppArmor profile before work admission; reuse the validated value for fresh and reused containers. Exact Linux AMD64 provider tests and both crun runtime probes passed; final reviews clear. One upstream opening decision pending.",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact signed1c60760e5e adds motivation to the commit record: Ubuntu fallback denies UID/GID setup for rootless gVisor; operator-selected enforcing OCI policy is validated and reused on exec/container reuse. Tree and qualification unchanged; one supplier opening decision remains pending.",
       "evidence": [
         {
           "label": "Exact reviewed supplier patch",
@@ -145625,14 +146404,18 @@
         {
           "label": "Both crun versions: enforcing-label and invalid-profile gates",
           "url": "https://github.com/tamird/gvisor/actions/runs/47568796040/artifacts/15953317222"
+        },
+        {
+          "label": "Exact signed motivation revision",
+          "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f9b36948f3bbc3737aea1ae6c23e545121322022",
-        "curatedAt": "2026-12-05T22:00:10.121946+00:00",
+        "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
         "parentWorkItem": "issue:17832",
-        "nextAction": "Tamir reviews opening one upstream BuildBuddy PR for this exact patch. Root owns delivery after approval.",
+        "nextAction": "Tamir reviews opening one upstream BuildBuddy PR for exact1c60760e5e. Root owns delivery after approval; device enforcing-profile gate remains.",
         "recheckCondition": "Exact contributor decision or substantive source feedback.",
         "qualification": {
           "overlay": "ed3d9ff5b3",
@@ -145650,18 +146433,246 @@
           "independentReview": "Final reviews CLEAR"
         },
         "hardwareGate": "Reviewed operator-loaded device enforcing profile remains required before KVM/GPU workloads.",
-        "DCO": "No supplier DCO requirement identified; opening-only request."
+        "DCO": "No supplier DCO requirement identified; opening-only request.",
+        "latestContributorDecision": {
+          "outcome": "revision-requested",
+          "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "User requested commit motivation; superseded by signed metadata-only1c60760e5e, exact tree,parent,author/date preserved. Earlier source was never approved or published upstream."
+        },
+        "metadataRevision": {
+          "previous": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "current": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "preserved": "Full tree,parent,author/date",
+          "change": "Commit motivation only",
+          "qualificationTransfer": "Exact same source; prior runtime/provider checks and final reviews retained"
+        }
       },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "title": "Open the OCI AppArmor profile patch?",
+          "summary": "Open one upstream BuildBuddy PR for this exact patch?",
+          "body": "Open one upstream BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022, “Select an enforcing OCI AppArmor profile”? The patch selects a preloaded operator-specified enforcing profile before admitting OCI work and reuses the validated value for fresh and reused containers.\n\nRuntime smoke passed with both crun versions. The exact Linux AMD64 provider suite passed TestRun and TestCreateExecRemove with matching Bazel BEP and XML results, no skips, and invalid-profile rejection before provider startup. Final independent reviews are clear.\n\nDevice smoke separately requires a reviewed operator-loaded device profile.",
+          "requestedAt": "2026-12-05T22:00:10.121946+00:00",
+          "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022; no DCO requested",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T22:33:37.567886+00:00",
+          "note": "User requested commit motivation; superseded by signed metadata-only1c60760e5e, exact tree,parent,author/date preserved. Earlier source was never approved or published upstream."
+        }
+      ],
+      "ref": "review/oci-enforcing-apparmor-20261205",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
-        "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022",
+        "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+        "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
         "title": "Open the OCI AppArmor profile patch?",
         "summary": "Open one upstream BuildBuddy PR for this exact patch?",
-        "body": "Open one upstream BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022, “Select an enforcing OCI AppArmor profile”? The patch selects a preloaded operator-specified enforcing profile before admitting OCI work and reuses the validated value for fresh and reused containers.\n\nRuntime smoke passed with both crun versions. The exact Linux AMD64 provider suite passed TestRun and TestCreateExecRemove with matching Bazel BEP and XML results, no skips, and invalid-profile rejection before provider startup. Final independent reviews are clear.\n\nDevice smoke separately requires a reviewed operator-loaded device profile.",
-        "requestedAt": "2026-12-05T22:00:10.121946+00:00",
-        "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022; no DCO requested"
+        "body": "Open one upstream BuildBuddy PR for exact 1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d, “Select an enforcing OCI AppArmor profile”? Ubuntu’s fallback policy denied UID/GID setup for rootless gVisor. The patch selects a preloaded operator-specified enforcing policy before admitting OCI work and reuses the validated value for fresh containers, exec and reuse.\n\nThis signed revision changes the commit motivation only; full tree, parent and author/date are preserved. Runtime smoke passed on both crun versions; exact Linux AMD64 TestRun and TestCreateExecRemove passed with matching BEP/XML, no skips and invalid-profile rejection (47573016503/art15954794989). Independent final reviews remain clear.\n\nDevice smoke separately requires a reviewed operator-loaded device enforcing profile.",
+        "requestedAt": "2026-12-05T22:33:37.567886+00:00",
+        "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact1c60760e5e; no DCO requested"
+      }
+    },
+    {
+      "id": "pr:18240",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18240,
+      "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+      "ref": "review/nogo-resource-cleanup",
+      "title": "Release NoGo resources before recording results",
+      "url": "https://github.com/google/gvisor/pull/18240",
+      "group": "bazel",
+      "status": "open",
+      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/gvisor/gvisor/pull/18240"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "publication": {
+          "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+          "approvedSource": "3304d4e466fe3a8ddb8464100b6c9dd02e11bbcf",
+          "url": "https://github.com/gvisor/gvisor/pull/18240",
+          "tree": "7c66a43b60c7f9ab61476f659315a5f7be39d37f",
+          "parent": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "signedDCO": true,
+          "state": "OPEN",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "sourceReceipt": "approved-dec5-amendments-terminal-receipt.json",
+          "owner": "root"
+        },
+        "latestDeliveredNative": {
+          "head": "a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "DCO": "SUCCESS",
+          "checks": "Initial GHA/First Pass pending or running; no failed checks at delivery read",
+          "requests": [],
+          "checksReadback": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179929/job/145853090228",
+              "name": "assign",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Auto Assign"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179976/job/145853090743",
+              "name": "license-check",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Dependency licenses"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180049/job/145853091210",
+              "name": "do-tests (amd64)",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180089/job/145853091156",
+              "name": "gazelle",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Gazelle"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853090991",
+              "name": "generate",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180060/job/145853090824",
+              "name": "governance-check",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Governance"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179937/job/145853090802",
+              "name": "lint",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Lint"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:38Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577179925/job/145853090616",
+              "name": "close",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "Close Banned PRs"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:30:20Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180004/job/145853090559",
+              "name": "fileheader",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "License header"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:36Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180017/job/145853090614",
+              "name": "notify",
+              "startedAt": "2026-12-05T22:29:34Z",
+              "status": "COMPLETED",
+              "workflowName": "Pull Request Change"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "0001-01-01T00:00:00Z",
+              "conclusion": "",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180049/job/145853090903",
+              "name": "do-tests (arm64)",
+              "startedAt": "2026-12-05T22:29:37Z",
+              "status": "IN_PROGRESS",
+              "workflowName": "Do tests"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:32Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853092378",
+              "name": "build",
+              "startedAt": "2026-12-05T22:29:33Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:32Z",
+              "conclusion": "SKIPPED",
+              "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47577180006/job/145853092471",
+              "name": "push",
+              "startedAt": "2026-12-05T22:29:33Z",
+              "status": "COMPLETED",
+              "workflowName": "Go"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "buildkite/first-pass/pr",
+              "startedAt": "2026-12-05T22:29:32Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/4090"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-05T22:29:31Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/cncf/dco2",
+              "name": "DCO",
+              "startedAt": "2026-12-05T22:29:31Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            }
+          ]
+        },
+        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18240. Retain existing source-bound performance, hardware and review conditions.",
+        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
+        "qualificationScope": "Reuse only exact approved-source owning-target evidence; full repo/hardware outcomes not inferred."
       }
     }
   ],
@@ -190912,5 +191923,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T22:26:43.812180+00:00"
+  "updatedAt": "2026-12-05T22:33:37.567886+00:00"
 }
