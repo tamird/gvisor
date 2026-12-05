@@ -172,6 +172,11 @@ go_test(
     ],
     data = ["//:release"],  # keep
     embed = [":cmd"],
+    # The permission tests must run without root privileges.
+    exec_properties = {
+        "test.dockerUser": "65534:65534",
+        "test.nonroot-workspace": "true",
+    },
     deps = [
         "//pkg/state/statefile",
         "//pkg/test/testutil",
