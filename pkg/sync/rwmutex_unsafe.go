@@ -226,6 +226,7 @@ func (rw *CrossGoroutineRWMutex) DowngradeLock() {
 //
 // A Mutex must be unlocked by the same goroutine that locked it. This
 // invariant is enforced with the 'checklocks' build tag.
+// +checklocksalias:self=m
 type RWMutex struct {
 	m CrossGoroutineRWMutex
 }
@@ -248,6 +249,7 @@ func (rw *RWMutex) TryRLock() bool {
 // It should not be used for recursive read locking; a blocked Lock call
 // excludes new readers from acquiring the lock. See the documentation on the
 // RWMutex type.
+// +checklocksacquireread:rw
 func (rw *RWMutex) RLock() {
 	noteLock(unsafe.Pointer(rw))
 	rw.m.RLock()
@@ -259,6 +261,7 @@ func (rw *RWMutex) RLock() {
 //   - rw is locked for reading.
 //   - rw was locked by this goroutine.
 //
+// +checklocksreleaseread:rw
 func (rw *RWMutex) RUnlock() {
 	rw.m.RUnlock()
 	noteUnlock(unsafe.Pointer(rw))
@@ -279,6 +282,7 @@ func (rw *RWMutex) TryLock() bool {
 
 // Lock locks rw for writing. If the lock is already locked for reading or
 // writing, Lock blocks until the lock is available.
+// +checklocksacquire:rw
 func (rw *RWMutex) Lock() {
 	noteLock(unsafe.Pointer(rw))
 	rw.m.Lock()
@@ -290,6 +294,7 @@ func (rw *RWMutex) Lock() {
 //   - rw is locked for writing.
 //   - rw was locked by this goroutine.
 //
+// +checklocksrelease:rw
 func (rw *RWMutex) Unlock() {
 	rw.m.Unlock()
 	noteUnlock(unsafe.Pointer(rw))

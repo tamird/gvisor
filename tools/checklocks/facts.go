@@ -562,6 +562,29 @@ func (ltf *lockTypeFacts) addTypeAlias(pc *passContext, ts *ast.TypeSpec, struct
 		pc.maybeFail(ts.Pos(), "alias annotation %s refers to the same lock", guardName)
 		return
 	}
+	if leftName == "self" {
+		fl, field, ok := pc.findField(structType, rightName)
+		if !ok || len(fl) != 1 || aliasPathHasPtrOrIface(fl) {
+			pc.maybeFail(ts.Pos(), "wrapper alias %s must name a direct value field", guardName)
+			return
+		}
+		wrapper := pc.pass.TypesInfo.Defs[ts.Name]
+		if !pc.validateMutex(ts.Pos(), wrapper, true) || !pc.validateMutex(ts.Pos(), field, true) {
+			return
+		}
+		if rwMutexRE.MatchString(wrapper.Type().String()) != rwMutexRE.MatchString(field.Type().String()) {
+			pc.maybeFail(ts.Pos(), "wrapper and backing lock must support the same lock modes")
+			return
+		}
+		for _, alias := range ltf.Aliases {
+			if len(alias.Right) == 0 {
+				pc.maybeFail(ts.Pos(), "wrapper may only have one backing lock")
+				return
+			}
+		}
+		ltf.Aliases = append(ltf.Aliases, typeAlias{Left: fl})
+		return
+	}
 
 	leftParts := strings.Split(leftName, ".")
 	leftFL, leftPrefixLens, leftObjs, ok := pc.resolveFieldListParts(ts.Pos(), structType, leftParts)

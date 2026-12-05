@@ -13,16 +13,19 @@ import (
 
 // CrossGoroutineMutex is equivalent to Mutex, but it need not be unlocked by a
 // the same goroutine that locked the mutex.
+// +checklocksalias:self=m
 type CrossGoroutineMutex struct {
 	m sync.Mutex
 }
 
 // Lock locks the underlying Mutex.
+// +checklocksacquire:m
 func (m *CrossGoroutineMutex) Lock() {
 	m.m.Lock()
 }
 
 // Unlock unlocks the underlying Mutex.
+// +checklocksrelease:m
 func (m *CrossGoroutineMutex) Unlock() {
 	m.m.Unlock()
 }
@@ -41,12 +44,14 @@ func (m *CrossGoroutineMutex) TryLock() bool {
 //
 // A Mutex must be unlocked by the same goroutine that locked it. This
 // invariant is enforced with the 'checklocks' build tag.
+// +checklocksalias:self=m
 type Mutex struct {
 	m CrossGoroutineMutex
 }
 
 // Lock locks m. If the lock is already in use, the calling goroutine blocks
 // until the mutex is available.
+// +checklocksacquire:m
 func (m *Mutex) Lock() {
 	noteLock(unsafe.Pointer(m))
 	m.m.Lock()
@@ -58,6 +63,7 @@ func (m *Mutex) Lock() {
 //   - m is locked.
 //   - m was locked by this goroutine.
 //
+// +checklocksrelease:m
 func (m *Mutex) Unlock() {
 	noteUnlock(unsafe.Pointer(m))
 	m.m.Unlock()

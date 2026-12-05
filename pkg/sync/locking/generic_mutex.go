@@ -22,6 +22,7 @@ import (
 )
 
 // Mutex is sync.Mutex with the correctness validator.
+// +checklocksalias:self=mu
 type Mutex struct {
 	mu sync.Mutex
 }
@@ -42,35 +43,41 @@ type lockNameIndex int
 const ()
 
 // Lock locks m.
+// +checklocksacquire:m
 func (m *Mutex) Lock() {
 	locking.AddGLock(genericMarkIndex, -1) // escapes: lockdep.
 	m.mu.Lock()
 }
 
 // NestedLock locks m knowing that another lock of the same type is held.
+// +checklocksacquire:m
 func (m *Mutex) NestedLock(i lockNameIndex) {
 	locking.AddGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 	m.mu.Lock()
 }
 
 // Unlock unlocks m.
+// +checklocksrelease:m
 func (m *Mutex) Unlock() {
 	locking.DelGLock(genericMarkIndex, -1) // escapes: lockdep.
 	m.mu.Unlock()
 }
 
 // NestedUnlock unlocks m knowing that another lock of the same type is held.
+// +checklocksrelease:m
 func (m *Mutex) NestedUnlock(i lockNameIndex) {
 	locking.DelGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 	m.mu.Unlock()
 }
 
 // LockBypass locks m without executing the validator.
+// +checklocksacquire:m
 func (m *Mutex) LockBypass() {
 	m.mu.Lock()
 }
 
 // UnlockBypass undoes a single LockBypass call.
+// +checklocksrelease:m
 func (m *Mutex) UnlockBypass() {
 	m.mu.Unlock()
 }

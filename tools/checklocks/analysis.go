@@ -715,6 +715,9 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 
 	// Update all lock state accordingly.
 	pc.postFunctionCallUpdate(call, lff, ls)
+	if len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 {
+		return
+	}
 
 	// Check if it's a method dispatch for something in the sync package.
 	// See: https://godoc.org/golang.org/x/tools/go/ssa#Function

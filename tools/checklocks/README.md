@@ -233,6 +233,11 @@ type example struct {
 The alias above means `example.inner.mu` is treated as the same lock as
 `example.mu` anywhere a value of type `example` is used.
 
+A forwarding mutex wrapper can use `+checklocksalias:self=mu` to identify its
+own lock with the direct value field `mu`. The wrapper and field must support
+the same lock modes. Annotate the forwarding methods with their lock effects
+so Checklocks can verify the calls to the backing lock.
+
 #### Anonymous Functions and Closures
 
 Anonymous functions and closures cannot be annotated.
