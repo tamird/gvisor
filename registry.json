@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+    "updatedAt": "2026-12-05T07:51:20.622839+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3748,7 +3748,7 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-11-19T00:15:13.095068+00:00",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
       "summary": "The published context-only rebase 65a54cd87 is mergeable. All 200 added and removed lines match the previous change after accounting for indentation, and the surrounding restore guard remains intact. All three Nogo targets passed using native macOS Bazel launchers, each checking Linux AMD64 and ARM64 findings. Native Linux Bazel passed all five targets uncached. All six abstract socket namespace cases passed in systrap with 142 restore invocations. Each of the three Nogo owners passed its Linux AMD64 and ARM64 checks. The initial Go transport invocation returned PASS with empty nonverbose XML. A second, uncached run of that package produced 13 passing XML records with no skips, including TestEnqueueRightsOwnership and all seven of its subcases.\n\nEarlier qualification:\n\nThe requested post-#16046 rebase is published at 048d2635a582 on master 077ee528716d, which contains 82aa7f55a. Independent review verified patch equivalence. Earlier validation, approvals and reviewer requests retain their original source identities; this rebase does not claim fresh approval or passing current-head CI.\n\nPreserved earlier source record:\n\nThe user-approved Unix-only change is delivered at a76235cf8 and PR #14338 is ready for maintainer review. Seven fresh unit, race and analyzer actions passed before delivery. The original b912f6375 source and nine residual TCP/UDP/fragmentation paths remain preserved; no contributor decision remains for this delivery. Current-head GitHub checks and review are tracked separately.\n\nEarlier observations:\n\nThe separate Unix-only proposal at a76235cf8 has passed its seven-action validation and independent reviews. The user has been asked to review that exact proposal and authorize replacing this broad draft. This live b912f6375 PR remains draft and unchanged; its proposed-update link carries the separate contributor decision.\n\nEarlier observations:\n\nA separate public proposal at a76235cf8 contains the narrowed Unix ownership scope. Its seven-action validation was accepted; the proposed-update link opens that exact source. The live b912f6375 PR remains draft and unchanged.\n\nEarlier observations:\n\nThe requested readiness audit confirms all seven original replacement PRs (#14354 and #14366–#14371) have merged, and prerequisite #14237 landed through #15208. The remaining Unix ownership scope is being separated from the broad b912f6375 patch and revalidated; unrelated residual TCP/UDP/fragmentation edits are being preserved. The live PR remains draft until the narrowed review unit is ready. No new contributor decision has been requested.\n\nEarlier observations:\n\nThe authorized October 2/3 rebase is published at b912f6375382d99e0d2bea545e816857120ec8b5 on then-current master b65c70734a1bc7df49d000b911848b3ad2a9cce0. The requested attributed comment to @EtiennePerot is verified at https://github.com/google/gvisor/pull/14338#issuecomment-5963583912. Current checks and feedback are recorded in the GitHub snapshot; mergeability does not establish review or CI completion. The independently reviewed rebase preserves the broad unlanded topic scope and newer master contracts, removing already-landed overlap. The PR remains draft; no new runtime or import-readiness claim is made.",
       "followup": {
         "disposition": "Native Linux transport, systrap restore and both architecture analyzers verified on the published rebase.",
@@ -3816,6 +3816,19 @@
             "file": "stale-two-ci-cancellation-audit.json",
             "sha256": "dcf07312216939dea8c1a21a50501fd6e6880c8e3101d95cfa0f24eb92c10cfa"
           }
+        },
+        "forkOnlyCurrentKVMAdmission": {
+          "owner": "root",
+          "nativePublicHead": "698999a443ac6d2b1a564292b78020da109a4cad",
+          "nativeChanged": false,
+          "forkSource": "303211fc3e",
+          "equivalence": "Range-diff =",
+          "projection": "912272128c",
+          "run": 47491455566,
+          "artifact": 15921065840,
+          "result": "Runner namespace reexec permission denied before the KVM case",
+          "scope": "No KVM case execution, upstream rebase notice, source change or isolation bypass.",
+          "nextAction": "Existing owner resolves supported runner admission before drawing behavior conclusions; keep upstream head unchanged."
         }
       },
       "head": "698999a443ac6d2b1a564292b78020da109a4cad",
@@ -3847,6 +3860,10 @@
         {
           "label": "Thirteen passing Linux transport records, including the seven SCM-rights subcases",
           "url": "https://github.com/tamird/gvisor/actions/runs/43108334219/artifacts/13894349383"
+        },
+        {
+          "label": "Fork-only KVM runner admission boundary",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47491455566/artifacts/15921065840"
         }
       ],
       "dcoAmendment": {
@@ -5695,10 +5712,10 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/issues/13603",
       "group": "rbe",
       "status": "Observed on shared workers",
-      "summary": "Both PacketImpact handshake targets passed uncached on Ubuntu ARM64 Firecracker workers with root and IPv6 requested. The native Linux and Netstack captures each show an IPv4 handshake and the full 11-byte payload. The previous attempt was still building when it timed out.\n\nThe shared BuildBuddy pool ran all nine docprocessor cases on an ARM64 Firecracker guest as UID 0 with IPv6 networking requested. A separate shared Linux 5.10.0 guest enforced a seccomp filter on both threads but reported the new filter count on only one. Linux 6.1 was tested under QEMU.\n\nThe earlier ARM64 Podman request was unscheduled and ran zero tests. Podman still needs its own image, nonroot storage and default networking checked. Nested KVM, 64 KiB pages and selection of a particular guest kernel each need separate evidence.",
+      "summary": "Current-source projection ccc12c16da selected 12 sentry/gofer leaves passed on the same TestRunner reporting 6.18.57 aarch64, including five original failing leaves. KVM/coretags skipped; full mixed suite remains unverified. Provider #14129 replaces closed #11090; historical ARM64 qualification retains its original source/kernel scope.",
       "repo": "buildbuddy-io/buildbuddy",
       "number": 13603,
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
       "evidence": [
         {
           "label": "ARM64 Linux and Netstack handshakes, LLVM actions and both packet captures",
@@ -5747,6 +5764,10 @@
         {
           "label": "First ARM64 attempt: build time limit, zero TestResults",
           "url": "https://github.com/tamird/gvisor/actions/runs/42547748690/artifacts/13644257975"
+        },
+        {
+          "label": "Current-source ARM64 selected posture",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47493474101/artifacts/15921028464"
         }
       ],
       "reviewWatch": {
@@ -5762,7 +5783,35 @@
       "followup": {
         "owner": "root",
         "nextAction": "Follow provider ARM64 capacity/support changes; preserve separate Podman/64KiB/KVM/kernel blockers.",
-        "recheckCondition": "Recheck on new issue feedback, provider state change, linked fix landing/release or a dependency requiring fresh qualification."
+        "recheckCondition": "Recheck on new issue feedback, provider state change, linked fix landing/release or a dependency requiring fresh qualification.",
+        "currentSourceARMPosture": {
+          "owner": "root",
+          "projection": "ccc12c16da",
+          "run": 47493474101,
+          "artifact": 15921028464,
+          "kernelFromSameTestRunner": "6.18.57 aarch64",
+          "passedSentryGoferLeaves": 12,
+          "originalFailingLeavesIncluded": 5,
+          "skipped": "KVM and coretags",
+          "scope": "Current-source selected posture only; existing full mixed suite remains unverified.",
+          "historicalAttempt": {
+            "source": "e3812508dd",
+            "run": 47492560916,
+            "result": "Stalled during 54K-target helper bootstrap, canceled before tests"
+          },
+          "providerReplacement": {
+            "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14129",
+            "replacesClosed": "https://github.com/buildbuddy-io/buildbuddy/pull/11090",
+            "actualARMKernelProbe": {
+              "run": 47492298576,
+              "artifact": 15921515652
+            }
+          },
+          "nextAction": "Use current selected results and actual worker/kernel identity; preserve unverified mixed-suite, KVM, coretags and other architecture/hardware scopes."
+        },
+        "historicalPostureSummaries": [
+          "Both PacketImpact handshake targets passed uncached on Ubuntu ARM64 Firecracker workers with root and IPv6 requested. The native Linux and Netstack captures each show an IPv4 handshake and the full 11-byte payload. The previous attempt was still building when it timed out.\n\nThe shared BuildBuddy pool ran all nine docprocessor cases on an ARM64 Firecracker guest as UID 0 with IPv6 networking requested. A separate shared Linux 5.10.0 guest enforced a seccomp filter on both threads but reported the new filter count on only one. Linux 6.1 was tested under QEMU.\n\nThe earlier ARM64 Podman request was unscheduled and ran zero tests. Podman still needs its own image, nonroot storage and default networking checked. Nested KVM, 64 KiB pages and selection of a particular guest kernel each need separate evidence."
+        ]
       }
     },
     {
@@ -16972,7 +17021,7 @@
       "url": "https://github.com/tamird/gvisor/commit/227dd552c",
       "status": "Remote ARM64 selection verified; full unit and QEMU SDK runs remain incomplete",
       "summary": "The mixed unit and non-hybrid profile selectors submit eligible ARM64 Firecracker tests while keeping independent KVM and Nogo exclusions. The original workflow ran all 23 selector tests on a remote AMD64 worker. The new case exercised a retained graph of 29 configured ARM64 actions for 15 owners. These were selection checks; the 15 workloads were not executed by this run.\n\nOn a native ARM64 Ubuntu 22.04 worker, Bazel ran the docprocessor (9 cases), Go SDK (49), and Python SDK (43) tests at 38745c527. All three test targets ran uncached and passed. Nogo analyzed the standard library and produced 10,895,578 bytes of facts.\n\nAn AMD64 worker built the ARM64 kernel and ext4 guest image at 38745c527. The image assembly action now selects tar for the worker’s architecture. Its output digests matched the Bazel build report.\n\nAt its deadline the AMD64/ARM64 unit run at d943b4a177 had attempted 656 of 668 targets: 174,566 cases passed, 52 failed and 69 skipped. Five more targets passed all 34 cases on the same source. The root build test and both AMD64 NVIDIA tests ran in a second job. A native ARM64 run executed both NVIDIA tests: 60 cases passed, and nine skipped for unavailable driver sources. Only the AMD64 and ARM64 cgroup tests still have no attempt at d943b4a177. Both passed on the corrected source in #16496.\n\nOf 357 analyzer-dependent targets, 356 built; the remaining cgroup target required local compilation. These builds do not count as test attempts. The ARM64 SDK and docprocessor guest run separately stopped before any of its 58 cases because QEMU exhausted temporary disk.\n\nRelease qualification is separate. On cb548161f5, the mixed release smoke ran 32 cases successfully and skipped one bwrap case. AMD64 ran in Firecracker and ARM64 under QEMU. The optimized releases have also passed CLI checks on both native architectures.\n\nWith the rules_go coverage change in #16507, the coordinator and Sentry built on AMD64 and ARM64. On AMD64 both the coverage and race-plus-coverage releases reported Sentry source lines and passed the KCOV syscall test. At d837256cb, the instrumented releases passed KCOV with systrap and ptrace in AMD64 Firecracker and ARM64 QEMU guests. Native ARM64 KCOV at 38745c527 remains unmeasured.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "38745c527784376e0b5d915fe5ebd85e1d1385fd",
@@ -17070,7 +17119,32 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "currentSourceARMPosture": {
+          "owner": "root",
+          "projection": "ccc12c16da",
+          "run": 47493474101,
+          "artifact": 15921028464,
+          "kernelFromSameTestRunner": "6.18.57 aarch64",
+          "passedSentryGoferLeaves": 12,
+          "originalFailingLeavesIncluded": 5,
+          "skipped": "KVM and coretags",
+          "scope": "Current-source selected posture only; existing full mixed suite remains unverified.",
+          "historicalAttempt": {
+            "source": "e3812508dd",
+            "run": 47492560916,
+            "result": "Stalled during 54K-target helper bootstrap, canceled before tests"
+          },
+          "providerReplacement": {
+            "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14129",
+            "replacesClosed": "https://github.com/buildbuddy-io/buildbuddy/pull/11090",
+            "actualARMKernelProbe": {
+              "run": 47492298576,
+              "artifact": 15921515652
+            }
+          },
+          "nextAction": "Use current selected results and actual worker/kernel identity; preserve unverified mixed-suite, KVM, coretags and other architecture/hardware scopes."
+        }
       },
       "evidence": [
         {
@@ -18784,6 +18858,10 @@
         {
           "label": "Remote selector suite: all 23 tests, original TestResult, log and XML",
           "url": "https://github.com/tamird/gvisor/actions/runs/42547915540/artifacts/13644615200"
+        },
+        {
+          "label": "Current-source ARM64 selected posture",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47493474101/artifacts/15921028464"
         }
       ],
       "links": [
@@ -97291,7 +97369,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/11090",
       "group": "buildbuddy",
       "status": "closed",
-      "updatedAt": "2026-11-07T11:53:44+00:00",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
       "summary": "Closed in favor of Tyler’s Linux 6.18 kernel work, as confirmed by bduffany. The prior ARM64 6.1 candidate and its isolated TSYNC evidence remain historical; no 6.1 delivery wait remains.",
       "evidence": [
         {
@@ -97331,7 +97409,12 @@
         "recheckCondition": "A provider replacement release or newly evidenced worker requirement.",
         "evidence": [
           "https://github.com/buildbuddy-io/buildbuddy/pull/11090#issuecomment-6863946436"
-        ]
+        ],
+        "replacement": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14129",
+          "actualARMKernelProbe": "https://github.com/tamird/gvisor/actions/runs/47492298576/artifacts/15921515652",
+          "scope": "Actual kernel from the owning TestRunner; no full mixed-suite or KVM/coretag clearance."
+        }
       }
     },
     {
@@ -129451,9 +129534,39 @@
           "decision": "No cache-policy change, duplicate implementation or reopening of delivered image node."
         },
         "upstreamEditStatus": "Withdrawn; this evidence does not authorize an upstream issue edit.",
-        "measurementSummary": "One exact-source kernel cold pair: 160.657s local vs 227.463s managed (+41.6%), no whole-CI/cause claim. Independent cache-only reuse: 1101 remote hits, 0 compiler executions, 30.422s. Recent First Pass 4036–4045 sample:7 timed passes, median 1001s, last workload usually syscall shards; retries added 310–580s in 3 builds. Existing shared cache already active. Upstream issue-edit remains withdrawn; architecture/hardware and worker-policy holds remain."
+        "measurementSummary": "One exact-source kernel cold pair: 160.657s local vs 227.463s managed (+41.6%), no whole-CI/cause claim. Independent cache-only reuse: 1101 remote hits, 0 compiler executions, 30.422s. Recent First Pass 4036–4045 sample:7 timed passes, median 1001s, last workload usually syscall shards; retries added 310–580s in 3 builds. Existing shared cache already active. Upstream issue-edit remains withdrawn; architecture/hardware and worker-policy holds remain.",
+        "privateExecutorDeliveryAdmission": {
+          "owner": "root",
+          "binary": {
+            "bytes": 370710928,
+            "sha256": "ef7df253ce1e85c530eef218aa9a26c0f367c8daca6879b7e27a20c3705edabe"
+          },
+          "diskImport": "Exact checksum disk imported READY, 1 GiB",
+          "providerBoundary": "GCE rejected mode RO combined with autoDelete",
+          "N2Host": "Actual /dev/kvm present",
+          "profile": "crun preloaded profile unconfined; no suitable enforcing profile found",
+          "cleanup": "Disposable images/buckets, Spot profile VM and boot disk removed",
+          "scope": "No access changes or device workload. Supported operator-loaded enforcing profile and Linux runtime admission still needed."
+        },
+        "qualificationBootstrapFix": {
+          "owner": "root",
+          "forkMasterOld": "b2f57ac6c1480371962859cc8b9e20c35332876d",
+          "forkMaster": "55c2e03a740b848d2ecf85adccd31458af37db7a",
+          "delivery": "Fast-forward HTTPS after normal SSH failed",
+          "mechanism": "Trusted control helper staged before exact SOURCE switch; no pre-auth Bazel build; helper Python AST unchanged",
+          "review": "YAML/bash/actionlint and independent security/correctness clear",
+          "liveProof": {
+            "sourcePrefix": "80ae26fca0",
+            "run": 47494855619,
+            "artifact": 15922041145,
+            "result": "SUCCESS",
+            "workerJobSeconds": 62,
+            "scope": "No-helper source verified the qualification bootstrap; no broader workload or cloud-policy clearance inferred"
+          },
+          "holds": "Existing source/publication and cloud go/no-go conditions remain independent"
+        }
       },
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -129868,6 +129981,10 @@
         {
           "label": "No-daemon sandbox-start admission boundary",
           "url": "https://github.com/tamird/gvisor/actions/runs/47487024842/artifacts/15918562795"
+        },
+        {
+          "label": "No-helper-source bootstrap fix qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47494855619/artifacts/15922041145"
         }
       ],
       "additionalReviews": []
@@ -141661,6 +141778,79 @@
         "body": "Open one test-only PR for exact 4a0a59f9e, with DCO? The boot fixture opens /dev/null for guest standard streams instead of importing the runner streams. This prevents the fixture from inheriting the runner directory seen in First Pass 4043/4044 failures. The change adds six lines and deletes seven.\n\nThe exact boot_test ran uncached on AMD64 through local TestRunner and passed in 1.8s (47489414549, artifact 15919562800; 262 XML entries, zero skips, both HostFS modes and both gofer-monitor tests executed); qualification projection 78969fad47 preserves runsc/boot bytes. Independent review found no blockers and git diff --check passed. No retry savings have been measured. The earlier qualification attempt failed before the target because its source lacked the credential helper; that failure remains historical.",
         "requestedAt": "2026-12-05T06:41:26.423037+00:00",
         "approvalScope": "Exact one-commit test-only source, DCO and opening one upstream PR"
+      }
+    },
+    {
+      "id": "branch:statefile-permission-testrunner",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "080965858ab1774a375e2fd9639a15537652b12f",
+      "title": "Run remote statefile permission tests as a non-root user",
+      "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
+      "group": "runtime",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
+      "summary": "Five BUILD additions give the statefile permission TestRunner non-root identity and a writable workspace. Both unprivileged cases ran uncached on each architecture with zero skips; independent review clear. One opening/DCO decision is pending.",
+      "evidence": [
+        {
+          "label": "Exact standalone source",
+          "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f"
+        },
+        {
+          "label": "Uncached AMD64 statefile permission cases",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47493928851/artifacts/15921713579"
+        },
+        {
+          "label": "Uncached ARM64 statefile permission cases",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47493926780/artifacts/15921828548"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "080965858ab1774a375e2fd9639a15537652b12f",
+        "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "curatedAt": "2026-12-05T07:51:20.622839+00:00",
+        "nextAction": "Tamir reviews exact 080965858 for opening one standalone PR with DCO. Preserve the local caller identity and independent older source-presubmit scope; no upstream publication before approval.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "scope": {
+          "files": 1,
+          "added": 5,
+          "removed": 0,
+          "target": "//runsc/cmd:statefile_output_permissions_test",
+          "dockerUser": "65534:65534",
+          "nonrootWorkspace": true,
+          "localCallerUID": "Unchanged",
+          "priorApprovedIntent": "4eb27c worker identity/workspace intent retained; old source presubmit remains independent"
+        },
+        "qualification": {
+          "amd64": {
+            "run": 47493928851,
+            "artifact": 15921713579,
+            "uncached": true,
+            "unprivilegedCasesExecuted": 2,
+            "skips": 0
+          },
+          "arm64": {
+            "run": 47493926780,
+            "artifact": 15921828548,
+            "uncached": true,
+            "unprivilegedCasesExecuted": 2,
+            "skips": 0
+          },
+          "independentReview": "CLEAR"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "080965858ab1774a375e2fd9639a15537652b12f",
+        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
+        "title": "Open the statefile TestRunner identity fix?",
+        "summary": "Open one small standalone PR with DCO?",
+        "body": "Open one standalone PR for exact 080965858, with DCO? Five added BUILD lines give //runsc/cmd:statefile_output_permissions_test a non-root remote TestRunner identity and writable workspace. The permission cases can then run on remote workers that otherwise default to root; the local caller UID is unchanged. This preserves the worker-identity/workspace intent of the earlier approved 4eb27c independently of that older source-presubmit proposal.\n\nUncached remote qualification on AMD64 and ARM64 independently executed both unprivileged cases with zero skips (47493928851/art15921713579 and 47493926780/art15921828548). Independent review found no blockers.",
+        "requestedAt": "2026-12-05T07:51:20.622839+00:00",
+        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
       }
     }
   ],
@@ -186451,5 +186641,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T06:41:26.423037+00:00"
+  "updatedAt": "2026-12-05T07:51:20.622839+00:00"
 }
