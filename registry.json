@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T01:11:56.246634+00:00",
+    "updatedAt": "2026-12-05T01:15:23.987028+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115541,14 +115541,14 @@
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-04T22:34:16.581170+00:00",
-      "summary": "Exact 52864525c3 is MERGEABLE with both Do checks, DCO and First Pass 3979 SUCCESS; main remains pending. Existing aaltinaydev request and independent #16522/17067 compiler/adapter prerequisites remain. No compiler-delivery claim.",
+      "updatedAt": "2026-12-05T01:15:23.987028+00:00",
+      "summary": "Exact #17444 52864525c has Pipeline 56503, First Pass 3979, both Do checks and DCO SUCCESS. Native reviewDecision is APPROVED, but maintainer-approval/master remains PENDING and aaltinaydev is still requested. Current mergeability is UNKNOWN; not ready. Independent compiler/export/adapter prerequisites remain.",
       "followup": {
         "owner": "root",
         "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact 52864525c3 is MERGEABLE with both Do checks, DCO and First Pass 3979 SUCCESS; main remains pending. Existing aaltinaydev request and independent #16522/17067 compiler/adapter prerequisites remain. No compiler-delivery claim.",
-        "nextAction": "Root follows remaining main check and existing aaltinaydev review; retain #16522 changes-requested/17067 adapter conflict and #17884 second-maintainer/x-tools hold. No retry or duplicate watch.",
+        "disposition": "Exact #17444 52864525c has Pipeline 56503, First Pass 3979, both Do checks and DCO SUCCESS. Native reviewDecision is APPROVED, but maintainer-approval/master remains PENDING and aaltinaydev is still requested. Current mergeability is UNKNOWN; not ready. Independent compiler/export/adapter prerequisites remain.",
+        "nextAction": "Root rechecks actual separate maintainer gate, unresolved native mergeability and existing reviewer response on normal changed feedback. Preserve independent compiler/export/adapter prerequisites; no source refresh, retry or outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -115624,10 +115624,12 @@
           "https://github.com/tamird/gvisor/actions/runs/45737005712",
           "https://github.com/tamird/gvisor/actions/runs/45737438146",
           "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
-          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806"
+          "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
+          "https://buildkite.com/gvisor/pipeline/builds/56503",
+          "https://buildkite.com/gvisor/first-pass/builds/3979"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Normal exact-head CI/review completion or an actual independent prerequisite change.",
+        "mergeable": "UNKNOWN",
+        "recheckCondition": "Actual maintainer gate or mergeability resolution, or substantive reviewer/prerequisite change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -115651,7 +115653,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T22:34:16.581170+00:00",
+        "curatedAt": "2026-12-05T01:15:23.987028+00:00",
         "mainBootstrap": {
           "build": 55988,
           "sourceHead": "53f2efd95be8bed7e53be3e681a37f7a519a7c16",
@@ -115732,19 +115734,30 @@
           "equivalence": "Expected merge tree, all added/deleted lines and rename paths proven",
           "DCO": "SUCCESS",
           "review": "APPROVED; existing aaltinaydev request retained",
-          "mergeable": "MERGEABLE",
+          "mergeable": "UNKNOWN",
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47437110246",
             "state": "SUCCESS, both architectures"
           },
           "FirstPass": {
             "build": 3979,
-            "state": "SUCCESS"
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/3979"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
           "owner": "root",
           "main": {
-            "state": "PENDING at root handoff"
+            "build": 56503,
+            "url": "https://buildkite.com/gvisor/pipeline/builds/56503",
+            "state": "SUCCESS",
+            "provenance": "Root native verified exact-head status"
+          },
+          "maintainerGate": {
+            "name": "maintainer-approval/master",
+            "state": "PENDING",
+            "reviewDecision": "APPROVED",
+            "request": "aaltinaydev remains",
+            "scope": "Native reviewDecision does not establish separate gate completion"
           }
         },
         "independentPrerequisites": {
@@ -121575,20 +121588,21 @@
       "url": "https://github.com/google/gvisor/pull/17547",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-04T22:29:48.113810+00:00",
+      "updatedAt": "2026-12-05T01:15:23.987028+00:00",
       "followup": {
         "sourceHead": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
         "owner": "root",
-        "nextAction": "Root follows main Pipeline 56500 completion and existing reviewer requests. Do/DCO/First Pass passed; retain open supplier workarounds, no full-main-green claim, retry or duplicate watcher.",
+        "nextAction": "Root checks the actual later Pipeline 56500 terminal result and classifies distinct failures once using their own evidence. No source change, manual retry, outreach or inference from sampled cancellation to all attempts.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Normal exact-head CI completion, substantive reviewer feedback or supplier issue change.",
+        "recheckCondition": "Actual Pipeline 56500 terminal result or substantive changed reviewer/supplier feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17547",
           "https://github.com/tamird/gvisor/commit/fb415d423cd04ac8d3ce8f405a052ccfc8d711b1",
           "https://github.com/tamird/gvisor/commit/fffdcea2be08028cad434ce963888381b027914a",
           "https://buildkite.com/gvisor/first-pass/builds/1593",
-          "https://buildkite.com/gvisor/first-pass/builds/1593#01a1eae2-d7b7-4bab-b0e3-92d5214adf62"
+          "https://buildkite.com/gvisor/first-pass/builds/1593#01a1eae2-d7b7-4bab-b0e3-92d5214adf62",
+          "https://buildkite.com/gvisor/pipeline/builds/56500"
         ],
         "attentionDispositions": [
           {
@@ -121620,8 +121634,8 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
-        "disposition": "Exact 9bfb734649 has both Do checks, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 remained pending at 22:23 UTC; its earlier successful upload proved hook recovery only. Existing approval/fvoznika request and open Node 67426/Python 160218 workarounds remain. Root owns normal follow-up.",
+        "curatedAt": "2026-12-05T01:15:23.987028+00:00",
+        "disposition": "Exact #17547 9bfb73464 retains both Do, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 is still STARTED. Latest canonical read found 31 Node attempts unrecovered at observation, finished/timed_out with exit -1; two sampled logs show cancellation and one Docker socket EOF on cleanup. No all-attempt or test-regression diagnosis. Existing approval/request and Node/Python supplier holds remain.",
         "latestRecovery": {
           "oldHead": "fffdcea2be08028cad434ce963888381b027914a",
           "head": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
@@ -121641,14 +121655,22 @@
           },
           "main": {
             "build": 56500,
-            "state": "PENDING at 22:23 UTC",
+            "state": "STARTED at latest root canonical read",
             "upload": {
               "job": "https://buildkite.com/gvisor/pipeline/builds/56500#01a24312-cd38-4bb8-8981-24b02b1162de",
               "state": "PASSED",
               "exit": 0,
               "jobsPresent": 221
             },
-            "fullBuildGreen": false
+            "fullBuildGreen": false,
+            "observation": {
+              "unrecoveredNodeAttempts": 31,
+              "attemptStates": "finished/timed_out",
+              "exit": -1,
+              "sampledLogs": "Two representative logs show cancellation; one Docker socket EOF during cleanup",
+              "limits": "No inference for all attempts, no demonstrated test regression, build still started",
+              "provenance": "Root canonical Buildkite reader and sampled logs"
+            }
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17547#issuecomment-7425412209",
           "owner": "root"
@@ -121693,7 +121715,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "summary": "Exact 9bfb734649 has both Do checks, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 remained pending at 22:23 UTC; its earlier successful upload proved hook recovery only. Existing approval/fvoznika request and open Node 67426/Python 160218 workarounds remain. Root owns normal follow-up."
+      "summary": "Exact #17547 9bfb73464 retains both Do, DCO and First Pass 3976 SUCCESS. Main Pipeline 56500 is still STARTED. Latest canonical read found 31 Node attempts unrecovered at observation, finished/timed_out with exit -1; two sampled logs show cancellation and one Docker socket EOF on cleanup. No all-attempt or test-regression diagnosis. Existing approval/request and Node/Python supplier holds remain."
     },
     {
       "id": "pr:17554",
@@ -180167,5 +180189,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T01:11:56.246634+00:00"
+  "updatedAt": "2026-12-05T01:15:23.987028+00:00"
 }
