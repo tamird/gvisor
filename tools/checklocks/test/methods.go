@@ -47,7 +47,6 @@ func (t *testMethods) MethodExclude() {
 	t.mu.Unlock()
 }
 
-// +checklocksignore
 func (t *testMethods) methodIgnore() {
 	t.guardedField = 2
 }

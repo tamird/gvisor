@@ -353,7 +353,6 @@ func (r *revalidateState) add(d *dentry) {
 
 // reset releases all metadata locks and resets all fields to allow this
 // instance to be reused.
-// +checklocksignore
 func (r *revalidateState) reset(start *dentry, refreshStart bool) {
 	r.start = start
 	r.refreshStart = refreshStart

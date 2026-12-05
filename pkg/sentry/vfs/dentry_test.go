@@ -172,7 +172,6 @@ func (s *dentryTestSystem) walk(rp *ResolvingPath) error {
 	return walkDirDotDot(s.ctx, rp, s.rootVD, s.childD)
 }
 
-// +checklocksignore
 func (s *dentryTestSystem) beginRename(t *testing.T) RenameHandle {
 	t.Helper()
 	handle, err := s.vfsObj.PrepareRenameDentry(s.mntns, s.renameD1.dentry(), s.renameD2.dentry())
@@ -183,12 +182,10 @@ func (s *dentryTestSystem) beginRename(t *testing.T) RenameHandle {
 	return handle
 }
 
-// +checklocksignore
 func (s *dentryTestSystem) endRename(handle *RenameHandle) {
 	s.vfsObj.AbortRenameDentry(handle, s.renameD1.dentry(), s.renameD2.dentry())
 }
 
-// +checklocksignore
 func (s *dentryTestSystem) completeRename(t *testing.T) {
 	t.Helper()
 	handle := s.beginRename(t)

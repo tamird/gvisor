@@ -18,13 +18,11 @@ type CrossGoroutineMutex struct {
 }
 
 // Lock locks the underlying Mutex.
-// +checklocksignore
 func (m *CrossGoroutineMutex) Lock() {
 	m.m.Lock()
 }
 
 // Unlock unlocks the underlying Mutex.
-// +checklocksignore
 func (m *CrossGoroutineMutex) Unlock() {
 	m.m.Unlock()
 }
@@ -49,7 +47,6 @@ type Mutex struct {
 
 // Lock locks m. If the lock is already in use, the calling goroutine blocks
 // until the mutex is available.
-// +checklocksignore
 func (m *Mutex) Lock() {
 	noteLock(unsafe.Pointer(m))
 	m.m.Lock()
@@ -61,7 +58,6 @@ func (m *Mutex) Lock() {
 //   - m is locked.
 //   - m was locked by this goroutine.
 //
-// +checklocksignore
 func (m *Mutex) Unlock() {
 	noteUnlock(unsafe.Pointer(m))
 	m.m.Unlock()

@@ -54,7 +54,6 @@ func testClosureInline(tc *oneGuardStruct) {
 	tc.mu.Unlock()
 }
 
-// +checklocksignore
 func testClosureIgnore(tc *oneGuardStruct) {
 	// Inherit the checklocksignore.
 	x := func() {
@@ -107,7 +106,6 @@ func testAnonymousInline(tc *oneGuardStruct) {
 	tc.mu.Unlock()
 }
 
-// +checklocksignore
 func testAnonymousIgnore(tc *oneGuardStruct) {
 	// Inherit the checklocksignore.
 	x := func(tc *oneGuardStruct) {

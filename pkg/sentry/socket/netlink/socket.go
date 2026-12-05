@@ -142,7 +142,6 @@ var _ transport.Credentialer = (*Socket)(nil)
 var _ inet.NetlinkSocket = (*Socket)(nil)
 
 // New creates a new Socket.
-// +checklocksignore: we don't have to hold locks during initialization.
 func New(t *kernel.Task, skType linux.SockType, protocol Protocol) (*Socket, *syserr.Error) {
 	// Datagram endpoint used to buffer kernel -> user messages.
 	ep := transport.NewConnectionless(t)
@@ -185,7 +184,6 @@ func (s *Socket) NetworkNamespace() *inet.Namespace {
 }
 
 // Release implements vfs.FileDescriptionImpl.Release.
-// +checklocksignore: we don't have to hold locks during Release.
 func (s *Socket) Release(ctx context.Context) {
 	if s.groups.Load() != 0 {
 		s.netns.NetlinkMcastTable().WithTableLocked(func() {

@@ -70,7 +70,6 @@ type queueDispatcher struct {
 // New creates a new fifo queuing discipline with the n queues with maximum
 // capacity of queueLen.
 //
-// +checklocksignore: we don't have to hold locks during initialization.
 func New(lower stack.LinkWriter, n int, queueLen int) stack.QueueingDiscipline {
 	d := &discipline{
 		dispatchers: make([]queueDispatcher, n),
