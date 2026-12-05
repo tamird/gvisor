@@ -343,6 +343,11 @@ type functionGuardInfo struct {
 	Exclusive bool
 }
 
+type tryAcquireGuard struct {
+	Guard   functionGuardInfo
+	Success bool
+}
+
 // lockFunctionFacts apply on every method.
 type lockFunctionFacts struct {
 	// HeldOnEntry tracks the names and number of parameter (including receiver)
@@ -368,6 +373,9 @@ type lockFunctionFacts struct {
 	// HeldOnExit tracks the locks that are expected to be held on exit.
 	HeldOnExit map[string]functionGuardInfo
 
+	// TryAcquires records locks held only on the declared return value.
+	TryAcquires map[string]tryAcquireGuard
+
 	// ExcludedOnEntry tracks locks that must not be held on entry.
 	//
 	// ExcludedOnEntry differs from HeldOnEntry in that it is checked only at call
@@ -386,6 +394,11 @@ type lockFunctionFacts struct {
 // AFact implements analysis.Fact.AFact.
 func (*lockFunctionFacts) AFact() {}
 
+func (lff *lockFunctionFacts) hasFacts() bool {
+	return lff.Ignore || len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 ||
+		len(lff.TryAcquires) != 0 || len(lff.ExcludedOnEntry) != 0
+}
+
 // checkGuard validates the guardName.
 func (lff *lockFunctionFacts) checkGuard(pc *passContext, d *ast.FuncDecl, guardName string, exclusive bool, allowReturn bool) (functionGuardInfo, bool) {
 	if fg, ok := lff.ExcludedOnEntry[guardName]; ok {
@@ -394,12 +407,20 @@ func (lff *lockFunctionFacts) checkGuard(pc *passContext, d *ast.FuncDecl, guard
 			return functionGuardInfo{}, false
 		}
 	}
+	return lff.resolveNewGuard(pc, d, guardName, exclusive, allowReturn)
+}
+
+func (lff *lockFunctionFacts) resolveNewGuard(pc *passContext, d *ast.FuncDecl, guardName string, exclusive, allowReturn bool) (functionGuardInfo, bool) {
 	if _, ok := lff.HeldOnEntry[guardName]; ok {
 		pc.maybeFail(d.Pos(), "annotation %s specified more than once, already required", guardName)
 		return functionGuardInfo{}, false
 	}
 	if _, ok := lff.HeldOnExit[guardName]; ok {
 		pc.maybeFail(d.Pos(), "annotation %s specified more than once, already acquired", guardName)
+		return functionGuardInfo{}, false
+	}
+	if _, ok := lff.TryAcquires[guardName]; ok {
+		pc.maybeFail(d.Pos(), "annotation %s specified more than once, already conditionally acquired", guardName)
 		return functionGuardInfo{}, false
 	}
 	res, lockObj, ok := pc.resolveFunctionGuard(d, guardName, allowReturn)
@@ -462,6 +483,27 @@ func (lff *lockFunctionFacts) addAcquires(pc *passContext, d *ast.FuncDecl, guar
 		}
 		lff.HeldOnExit[guardName] = fg
 	}
+}
+
+func (lff *lockFunctionFacts) addTryAcquire(pc *passContext, d *ast.FuncDecl, arg string, exclusive bool) {
+	value, guardName, ok := strings.Cut(arg, ":")
+	if !ok || guardName == "" || value != "true" && value != "false" {
+		pc.maybeFail(d.Pos(), "try-acquire requires a success value (true or false) followed by :lock")
+		return
+	}
+	results := pc.pass.TypesInfo.Defs[d.Name].Type().(*types.Signature).Results()
+	if results.Len() != 1 || !types.Identical(results.At(0).Type().Underlying(), types.Typ[types.Bool]) {
+		pc.maybeFail(d.Pos(), "try-acquire requires a single Boolean result")
+		return
+	}
+	fg, ok := lff.resolveNewGuard(pc, d, guardName, exclusive, false /* allowReturn */)
+	if !ok {
+		return
+	}
+	if lff.TryAcquires == nil {
+		lff.TryAcquires = make(map[string]tryAcquireGuard)
+	}
+	lff.TryAcquires[guardName] = tryAcquireGuard{Guard: fg, Success: value == "true"}
 }
 
 // addReleases adds a field to HeldOnEntry.
@@ -1047,6 +1089,8 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* exclusive */) },
 			checkLocksAcquires:       func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
 			checkLocksAcquiresRead:   func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
+			checkLocksTryAcquire:     func(arg string) { lff.addTryAcquire(pc, d, arg, true /* exclusive */) },
+			checkLocksTryAcquireRead: func(arg string) { lff.addTryAcquire(pc, d, arg, false /* exclusive */) },
 			checkLocksReleases:       func(guardName string) { lff.addReleases(pc, d, guardName, true /* exclusive */) },
 			checkLocksReleasesRead:   func(guardName string) { lff.addReleases(pc, d, guardName, false /* exclusive */) },
 			checkLocksExcludes:       func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
@@ -1055,7 +1099,7 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 	}
 
 	// Export the function facts if there is anything to save.
-	if lff.Ignore || len(lff.HeldOnEntry) > 0 || len(lff.HeldOnExit) > 0 || len(lff.ExcludedOnEntry) > 0 {
+	if lff.hasFacts() {
 		funcObj := pc.pass.TypesInfo.Defs[d.Name].(*types.Func)
 		pc.pass.ExportObjectFact(funcObj, &lff)
 	}

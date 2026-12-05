@@ -197,6 +197,14 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     to the caller's lock state.
 *   `+checklocksacquireread`: A read variant of `+checklocksacquire`.
 *   `+checklocksreleaseread`: A read variant of `+checklocksrelease`.
+*   `+checklockstryacquire:true:lock`: A function with one Boolean result
+    acquires the named lock exclusively when it returns the specified value.
+    Use `false` when that value indicates success. The caller must branch
+    immediately on the result of a direct, statically resolved call or its
+    negation to use this contract.
+    Checklocks verifies the lock state at returns whose Boolean value it can
+    determine and trusts the declaration for other returns.
+*   `+checklockstryacquireread`: A read variant of `+checklockstryacquire`.
 
 For examples of these cases see the tests.
 
