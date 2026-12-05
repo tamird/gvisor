@@ -51,6 +51,7 @@ sh_binary(
     data = [
         ":nsjoin",
         ":tcp_proxy",
+        "@iperf//:iperf3",
     ],
     visibility = ["//:sandbox"],
 )
