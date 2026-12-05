@@ -379,6 +379,10 @@ type lockFunctionFacts struct {
 	// TryAcquires records locks held only on the declared return value.
 	TryAcquires map[string]tryAcquireGuard
 
+	// BackingEntry and BackingExit are verified only in the function body.
+	BackingEntry functionGuardResolver
+	BackingExit  functionGuardResolver
+
 	// ExcludedOnEntry tracks locks that must not be held on entry.
 	//
 	// ExcludedOnEntry differs from HeldOnEntry in that it is checked only at call
@@ -1112,6 +1116,7 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 		return
 	}
 	var lff lockFunctionFacts
+	var backingName string
 	for _, l := range d.Doc.List {
 		pc.extractAnnotations(l.Text, map[string]func(string){
 			checkLocksIgnore: func(string) {
@@ -1121,6 +1126,13 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, true /* exitExclusive */) },
 			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* entryExclusive */, false /* exitExclusive */) },
 			checkLocksDowngrade:      func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, false /* exitExclusive */) },
+			checkLocksBacking: func(name string) {
+				if name == "" || backingName != "" {
+					pc.maybeFail(d.Pos(), "expected one backing lock")
+					return
+				}
+				backingName = name
+			},
 			checkLocksAcquires:       func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
 			checkLocksAcquiresRead:   func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
 			checkLocksTryAcquire:     func(guardSpec string) { lff.addTryAcquire(pc, d, guardSpec, true /* exclusive */) },
@@ -1130,6 +1142,35 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 			checkLocksExcludes:       func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
 			checkLocksExcludesWrite:  func(guardName string) { lff.addExcludes(pc, d, guardName, true /* exclusiveOnly */) },
 		})
+	}
+	if backingName != "" {
+		var guardName string
+		for name := range lff.HeldOnEntry {
+			guardName = name
+		}
+		if guardName == "" {
+			for name := range lff.HeldOnExit {
+				guardName = name
+			}
+		}
+		entry := lff.HeldOnEntry[guardName]
+		exit, hasExit := lff.HeldOnExit[guardName]
+		if guardName == backingName || len(lff.TryAcquires) != 0 ||
+			len(lff.HeldOnEntry) > 1 || len(lff.HeldOnExit) > 1 ||
+			len(lff.HeldOnExit) == 1 && !hasExit || !entry.Exclusive && !exit.Exclusive {
+			pc.maybeFail(d.Pos(), "backing lock requires one distinct public lock with a write effect")
+			return
+		}
+		backing, _, ok := pc.resolveFunctionGuard(d, backingName, false /* allowReturn */)
+		if !ok {
+			return
+		}
+		if entry.Exclusive {
+			lff.BackingEntry = backing
+		}
+		if exit.Exclusive {
+			lff.BackingExit = backing
+		}
 	}
 
 	// A retained lock stays out of the caller's contract. Combining it with

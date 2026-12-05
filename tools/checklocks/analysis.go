@@ -1010,6 +1010,30 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 				continue
 			}
 			failed := false
+			if lff.BackingExit != nil {
+				backing := lff.BackingExit.resolveStatic(pc, ls, fn, rv)
+				if !backing.valid() {
+					pc.maybeFail(rvPos, "backing lock cannot be resolved")
+					failed = true
+				} else if key, ok := rls.unlockField(backing, true /* exclusive */); !ok {
+					pc.maybeFail(rvPos, "return without holding backing lock %s exclusively", key)
+					failed = true
+				}
+			}
+			if _, forced := pc.forced[pc.positionKey(rvPos)]; forced {
+				for name, entry := range lff.HeldOnEntry {
+					guard := entry.Resolver.resolveStatic(pc, ls, fn, rv)
+					if !guard.valid() {
+						continue
+					}
+					exit, retained := lff.HeldOnExit[name]
+					if !retained {
+						rls.unlockField(guard, entry.Exclusive)
+					} else if entry.Exclusive && !exit.Exclusive {
+						rls.downgradeField(guard)
+					}
+				}
+			}
 			if len(lff.TryAcquires) > 0 {
 				result, known := ls.booleanValue(rv.Results[0])
 				for name, acquire := range lff.TryAcquires {
@@ -1182,6 +1206,14 @@ func (pc *passContext) checkFunction(call callCommon, fn *ssa.Function, lff *loc
 	}
 	for _, fv := range fn.FreeVars {
 		pc.applyTypeAliases(ls, fv)
+	}
+	if lff.BackingEntry != nil {
+		backing := lff.BackingEntry.resolveStatic(pc, ls, fn, call.Value())
+		if !backing.valid() {
+			pc.maybeFail(fn.Pos(), "backing lock cannot be resolved")
+		} else {
+			ls.lockField(backing, true /* exclusive */)
+		}
 	}
 
 	for fieldName, fg := range lff.HeldOnEntry {

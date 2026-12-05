@@ -199,6 +199,10 @@ Additional variants of the `+checklocks` annotation are supported for functions:
 *   `+checklocksreleaseread`: A read variant of `+checklocksrelease`.
 *   `+checklocksdowngrade`: The lock is held exclusively on entry and held
     for reading on return.
+*   `+checklocksbacking`: A private implementation lock that is held
+    exclusively whenever the function's declared lock is held exclusively at
+    entry or return. This applies to a single public acquire, release, or
+    downgrade contract. Callers only see the public lock.
 *   `+checklockstryacquire:true:lock`: A function with one Boolean result
     acquires the named lock exclusively when it returns the specified value.
     Use `false` when that value indicates success. The caller must branch
@@ -357,6 +361,10 @@ func foo(ts *testStruct) {
   ts.guardedField = 1 // +checklocksforce: don't care about locking.
 }
 ```
+
+A force on a return can assert a declared release or downgrade performed by a
+primitive. The analyzer still checks the private backing lock and any other
+locks held at that return.
 
 In general, both annotations should be highly discouraged. It should be possible
 to avoid their use by factoring functions in such a way that annotations can be
