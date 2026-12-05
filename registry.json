@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T04:16:33.804352+00:00",
+    "updatedAt": "2026-12-05T04:47:58.721531+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -137307,34 +137307,53 @@
       "group": "runtime",
       "status": "open",
       "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-      "updatedAt": "2026-12-03T20:46:57.570695+00:00",
-      "summary": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
+      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
+      "summary": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
       "followup": {
-        "owner": "Tamir",
+        "owner": "root",
         "sourceHead": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
         "observedAt": "2026-12-03T20:43:22.191734+00:00",
-        "curatedAt": "2026-12-03T20:46:57.570695+00:00",
-        "disposition": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
-        "nextAction": "Review the proposed APPROVE review on 4ee0c3653.",
+        "curatedAt": "2026-12-05T04:47:58.721531+00:00",
+        "disposition": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
+        "nextAction": "Wait for kerumeto to address safe test cleanup and the stack-move test request in a new head or substantive reply. No pending Tamir approval, duplicate review/comment, new CI or merge action.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
-          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797"
-        ]
+          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
+          "https://github.com/gvisor/gvisor/pull/17930#pullrequestreview-6200525367"
+        ],
+        "deliveredFollowup": {
+          "id": 6200525367,
+          "event": "COMMENTED",
+          "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
+          "url": "https://github.com/gvisor/gvisor/pull/17930#pullrequestreview-6200525367",
+          "provenance": "Root native creation-response readback verified exact source/event",
+          "scope": "Attach serialization, bounded mmap and GRO cleanup acknowledged. Request safe detach-before-close cleanup on failure and in TestDetachWhileReadable timeout, and author disposition of TestSetNICStack lacking packet delivery assertion.",
+          "delegatedAttribution": "Posted by Codex on behalf of @tamird.",
+          "sourceOrMergeApproval": false
+        },
+        "externalOwner": "kerumeto",
+        "stage": "COMMENTED follow-up delivered; author response/source revision next",
+        "recheckCondition": "Actual author source revision or substantive reply."
       },
-      "contributorReview": {
-        "kind": "review",
-        "status": "pending",
-        "title": "Approve #17930",
-        "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-        "url": "https://github.com/google/gvisor/pull/17930",
-        "requestedAt": "2026-12-03T20:43:22.191734+00:00",
-        "summary": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
-        "body": "The mmap reader now yields after one ring traversal, and flushing GRO releases the old NIC reference. I’m satisfied that the stack finishes detach before restarting the reader. LGTM.\n\nPosted by Codex on behalf of @tamird.",
-        "nativeAction": {
-          "event": "APPROVE",
-          "commit_id": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55"
+      "settledReviews": [
+        {
+          "kind": "review",
+          "status": "settled",
+          "title": "Approve #17930",
+          "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
+          "url": "https://github.com/google/gvisor/pull/17930",
+          "requestedAt": "2026-12-03T20:43:22.191734+00:00",
+          "summary": "The bounded mmap read, GRO cleanup and serialized attachment address the review. The dependent #15189 stack passed affected tests on both architectures.",
+          "body": "The mmap reader now yields after one ring traversal, and flushing GRO releases the old NIC reference. I’m satisfied that the stack finishes detach before restarting the reader. LGTM.\n\nPosted by Codex on behalf of @tamird.",
+          "nativeAction": {
+            "event": "APPROVE",
+            "commit_id": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55"
+          },
+          "outcome": "superseded",
+          "at": "2026-12-05T04:47:58.721531+00:00",
+          "note": "Earlier proposed APPROVE review withdrawn/superseded. Root posted a factual COMMENTED follow-up6200525367 at this exact head; no source or merge approval granted and no pending Tamir decision."
         }
-      }
+      ]
     },
     {
       "id": "pr:17931",
@@ -138807,6 +138826,56 @@
             "public4acPairedPackagePresent": false,
             "scope": "Public4ac has no //tools/benchmark/paired package; old payload is not valid after source-only substitution. No run requested."
           }
+        },
+        "configuredPerformanceInputs": {
+          "run": 47478214715,
+          "artifact": 15914977098,
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "projection": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "ref": "refs/heads/qualification/x-tools-final-perf-preflight-20261205",
+          "result": "PASS: configured-input preflight only",
+          "labels": {
+            "//debian:gvisor-release-tar-bz2": {
+              "ruleClass": "tar",
+              "configurationId": 1,
+              "checksum": "d40e162b380f76128ba95efff832b259e5cb24ba95d754d53871517078360105"
+            },
+            "//test/benchmarks/base:syscallbench_test": {
+              "ruleClass": "go_test",
+              "configurationId": 2,
+              "checksum": "f1ad008d5ee521a7f45d8cb4a0b82cde28ebea34c0dc2e37763b057a20c5cf40"
+            }
+          },
+          "configurations": [
+            {
+              "id": 1,
+              "checksum": "d40e162b380f76128ba95efff832b259e5cb24ba95d754d53871517078360105",
+              "platform": "[//tools/bazeldefs:linux_amd64]",
+              "cpu": "k8",
+              "stamp": "false",
+              "compilationMode": "fastbuild"
+            },
+            {
+              "id": 2,
+              "checksum": "f1ad008d5ee521a7f45d8cb4a0b82cde28ebea34c0dc2e37763b057a20c5cf40",
+              "platform": "[//tools/bazeldefs:linux_amd64]",
+              "cpu": "k8",
+              "stamp": "false",
+              "compilationMode": "fastbuild"
+            }
+          ],
+          "configurationDifference": "Only test-specific option fragment retained for go_test; shared compiler/platform/stamp options identical.",
+          "sourceBinding": "Exact source dispatch, guarded workflow checkout/preservation steps passed, and qualified ref readback; cquery artifact itself has no native source metadata.",
+          "requestSha256": "88e6d366bbc88b2415b6094a5521c2f7fcdb1b086454511f7682c6401212b8ff",
+          "artifactSha256": "1400acd63692f07aeb6e0dbf127399ad5eea0492049119667d1476eb04cf6924",
+          "productsBuilt": false,
+          "workloadsExecuted": false,
+          "measurements": 0,
+          "nextAction": "Build the canonical opaque control/candidate release archives and common candidate syscall benchmark with unchanged RBE/toolchain/config, then use actual complete hashes in the existing syscall fixture for all-leaf functional admission. Root acceptance before any full timed run.",
+          "remainingDependency": "Actual current-source release/archive/common-executable identities are not yet produced. Old70cf/c5 products remain unusable for this final pair.",
+          "scope": "GRAPH/CONFIGURATION only. No product builds, workload visits, measurements, stability or A/B result.",
+          "receipt": "x-tools-final-performance-1f0f3547c/configured-inputs-terminal.json"
         }
       }
     },
@@ -140736,6 +140805,88 @@
             "purpose": "validation"
           }
         }
+      }
+    },
+    {
+      "id": "branch:checklocks-reference-global-guards",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+      "title": "Resolve reference-valued global lock guards",
+      "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
+      "group": "analysis",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
+      "summary": "Exact one-commit pointer/interface global-guard fix65fa8c7b27 is qualified in the owning Linux AMD64 fixture and local Mac Native fixture; source checks and independent review passed. The stable-selector/named-callee mutation limit is documented. One upstream opening/DCO decision is pending.",
+      "evidence": [
+        {
+          "label": "Exact pointer/interface global-guard fix",
+          "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25"
+        },
+        {
+          "label": "Linux AMD64 owning NoGo fixture",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47478517614/artifacts/15915178186"
+        },
+        {
+          "label": "Canonical source checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47479109284"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+        "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "curatedAt": "2026-12-05T04:47:58.721531+00:00",
+        "stage": "Qualified exact source; upstream opening/DCO decision pending",
+        "nextAction": "Tamir reviews exact65fa8c7b27 for one upstream PR and DCO. Preserve the documented stable-selector and named-callee mutation limitations; no upstream publication before this exact decision.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "qualification": {
+          "LinuxAMD64NoGoFixture": {
+            "run": 47478517614,
+            "artifact": 15915178186,
+            "state": "PASS",
+            "failures": 0,
+            "skips": 0
+          },
+          "localMacNativeFixture": "PASS, root retained local evidence",
+          "sourceChecks": {
+            "run": 47479109284,
+            "checks": [
+              "Goimports",
+              "Buildifier",
+              "spelling"
+            ],
+            "state": "PASS"
+          },
+          "review": "Independent review CLEAR; stable-selector limitation and visible reassignment fixture checked",
+          "ARM64": "No qualification claimed",
+          "CxxLint": "No qualification claimed"
+        },
+        "sourceScope": {
+          "files": 5,
+          "added": 56,
+          "removed": 8,
+          "fixtures": "Existing fixtures only",
+          "limitation": "A pointer/interface guard must keep selecting the same held lock. Stores analyzed directly are tracked; ordinary named callees do not infer mutation."
+        },
+        "sourceAccess": "Exact commit is parent of verified CI-only d4ee9811; no branch ref invented",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
+          "https://github.com/tamird/gvisor/actions/runs/47478517614/artifacts/15915178186",
+          "https://github.com/tamird/gvisor/actions/runs/47479109284"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
+        "title": "Open the pointer/interface global guard fix?",
+        "summary": "Open one upstream PR for exact65fa8c7b27 with DCO?",
+        "body": "Open one upstream PR for exact 65fa8c7b27, with DCO? It resolves pointer/interface global guards through their stored values and uses matching load identity for imported guard facts. Existing fixtures cover global guards and a visible reassignment. Five files change, +56/-8.\n\nThe selected guard must keep identifying the same lock while that lock is held. Checklocks tracks analyzed stores; ordinary named callees do not model mutation. The README documents this limit.\n\nThe Linux AMD64 NoGo fixture passed with zero failures or skips, and the local Mac Native fixture passed. Canonical Goimports, Buildifier and spelling checks passed. Independent review is clear.",
+        "requestedAt": "2026-12-05T04:47:58.721531+00:00",
+        "approvalScope": "Exact source, DCO certification with normal Tamir identity, and opening one upstream PR"
       }
     }
   ],
@@ -166872,10 +167023,19 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
+      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
       "group": "analysis",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "findings": [
+        {
+          "text": "Final analyzer performance input preflight47478214715 passed graph/configuration only: Linux AMD64 canonical opaque release and syscall benchmark labels share fastbuild/stamp=false compiler options. Candidate1f0f and control7f7ff identities are guarded at checkout; no products, workload visits or measurements exist from this preflight. Current opaque release pair/common executable identities remain required before the existing seven-leaf functional admission. Older performance and fixture holds are unchanged.",
+          "evidence": [
+            {
+              "label": "Configured inputs only; zero products or measurements",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47478214715/artifacts/15914977098"
+            }
+          ]
+        },
         {
           "text": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
           "evidence": [
@@ -169514,6 +169674,56 @@
             "public4acPairedPackagePresent": false,
             "scope": "Public4ac has no //tools/benchmark/paired package; old payload is not valid after source-only substitution. No run requested."
           }
+        },
+        "configuredPerformanceInputs": {
+          "run": 47478214715,
+          "artifact": 15914977098,
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "projection": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "ref": "refs/heads/qualification/x-tools-final-perf-preflight-20261205",
+          "result": "PASS: configured-input preflight only",
+          "labels": {
+            "//debian:gvisor-release-tar-bz2": {
+              "ruleClass": "tar",
+              "configurationId": 1,
+              "checksum": "d40e162b380f76128ba95efff832b259e5cb24ba95d754d53871517078360105"
+            },
+            "//test/benchmarks/base:syscallbench_test": {
+              "ruleClass": "go_test",
+              "configurationId": 2,
+              "checksum": "f1ad008d5ee521a7f45d8cb4a0b82cde28ebea34c0dc2e37763b057a20c5cf40"
+            }
+          },
+          "configurations": [
+            {
+              "id": 1,
+              "checksum": "d40e162b380f76128ba95efff832b259e5cb24ba95d754d53871517078360105",
+              "platform": "[//tools/bazeldefs:linux_amd64]",
+              "cpu": "k8",
+              "stamp": "false",
+              "compilationMode": "fastbuild"
+            },
+            {
+              "id": 2,
+              "checksum": "f1ad008d5ee521a7f45d8cb4a0b82cde28ebea34c0dc2e37763b057a20c5cf40",
+              "platform": "[//tools/bazeldefs:linux_amd64]",
+              "cpu": "k8",
+              "stamp": "false",
+              "compilationMode": "fastbuild"
+            }
+          ],
+          "configurationDifference": "Only test-specific option fragment retained for go_test; shared compiler/platform/stamp options identical.",
+          "sourceBinding": "Exact source dispatch, guarded workflow checkout/preservation steps passed, and qualified ref readback; cquery artifact itself has no native source metadata.",
+          "requestSha256": "88e6d366bbc88b2415b6094a5521c2f7fcdb1b086454511f7682c6401212b8ff",
+          "artifactSha256": "1400acd63692f07aeb6e0dbf127399ad5eea0492049119667d1476eb04cf6924",
+          "productsBuilt": false,
+          "workloadsExecuted": false,
+          "measurements": 0,
+          "nextAction": "Build the canonical opaque control/candidate release archives and common candidate syscall benchmark with unchanged RBE/toolchain/config, then use actual complete hashes in the existing syscall fixture for all-leaf functional admission. Root acceptance before any full timed run.",
+          "remainingDependency": "Actual current-source release/archive/common-executable identities are not yet produced. Old70cf/c5 products remain unusable for this final pair.",
+          "scope": "GRAPH/CONFIGURATION only. No product builds, workload visits, measurements, stability or A/B result.",
+          "receipt": "x-tools-final-performance-1f0f3547c/configured-inputs-terminal.json"
         }
       },
       "comparisons": [
@@ -169882,6 +170092,35 @@
             {
               "label": "Same strict LLVM23 finding",
               "url": "https://github.com/tamird/gvisor/actions/runs/47470569977"
+            }
+          ]
+        },
+        {
+          "title": "Final performance configured-input preflight",
+          "description": "Admission of labels/options, not runtime or timing evidence.",
+          "columns": [
+            "Scope",
+            "Verified evidence"
+          ],
+          "rows": [
+            [
+              "Configured inputs",
+              "Linux AMD64 release tar.bz2 and syscallbench_test; shared fastbuild/stamp=false compiler/platform options."
+            ],
+            [
+              "What ran",
+              "Graph/configuration inspection only: zero product builds, workload visits or measurements; no stability/A/B claim."
+            ],
+            [
+              "Next dependency",
+              "Produce actual current opaque releases/common executable identities before existing all-seven functional admission; older performance/fixture holds remain."
+            ]
+          ],
+          "note": "Native candidate1f0 is text-only; no local SHA link or qualification transfer beyond exact code equivalence.",
+          "evidence": [
+            {
+              "label": "Configured inputs only; zero products or measurements",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47478214715/artifacts/15914977098"
             }
           ]
         }
@@ -184941,5 +185180,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T04:16:33.804352+00:00"
+  "updatedAt": "2026-12-05T04:47:58.721531+00:00"
 }
