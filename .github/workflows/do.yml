@@ -43,4 +43,7 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
         fi
 
-    - run: make do-tests
+    # Exercise the host setup even when remote smoke results are cached.
+    - run: >-
+        bazel test -c opt --keep_going --nocache_test_results
+        --strategy=TestRunner=local //test/runsc_do:smoke_tests
