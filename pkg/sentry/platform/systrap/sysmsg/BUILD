@@ -73,7 +73,8 @@ genrule(
         ":sysmsg_lib",
     ],
     outs = ["sighandler.built-in.bin.o"],
-    cmd = "$(LD) " +
+    # The stub has its own entry point and does not use the C runtime.
+    cmd = "$(LD) -nostdlib " +
           "-pie -z noexecstack -T $(location pie.lds.S) " +
           "$(location :sysrestorer) $(location :sighandler) " +
           "$(location :syshandler) $(location :sysmsg_lib) " +
