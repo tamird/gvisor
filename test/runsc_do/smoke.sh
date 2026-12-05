@@ -31,7 +31,7 @@ for variant in "$@"; do
       ;;
     root)
       if [[ ${RUNSC_DO_PRIVATE_ROUTE:-} != 1 ]]; then
-        sudo "$runsc" do true
+        sudo "$runsc" do true 2>&1 | cat
         continue
       fi
       # A Firecracker guest with external networking disabled has no default
