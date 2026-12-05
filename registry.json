@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T23:13:27.981525+00:00",
+    "updatedAt": "2026-12-05T23:20:34.588645+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129085,12 +129085,12 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+      "summary": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier source is delivered as BuildBuddy #14431. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
-        "nextAction": "Tamir reviews branch:buildbuddy-oci-apparmor-profile; root separately prepares the reviewed operator-loaded device enforcing profile before hardware smoke.",
+        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier source is delivered as BuildBuddy #14431. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+        "nextAction": "Root follows BuildBuddy #14431 review and separately prepares the reviewed operator-loaded device enforcing profile before hardware smoke.",
         "recheckCondition": "Exact supplier opening decision or reviewed enforcing device-profile readiness.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
@@ -131781,7 +131781,7 @@
           "candidateNode": "branch:buildbuddy-oci-apparmor-profile",
           "run": 47573016503,
           "artifact": 15954794989,
-          "state": "PASS: unchanged provider source; signed motivation revision",
+          "state": "Qualified exact source delivered as BuildBuddy #14431",
           "review": "CLEAR",
           "supersededReportingIssue": {
             "fixtureRun": 47570390401,
@@ -131790,10 +131790,12 @@
             "reproduction": 47572238354,
             "correctedOwnership": 47572607002,
             "resolution": "Hand XML to runner ownership; final provider suite reports both BEP and XML success"
-          }
+          },
+          "publishedPR": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+          "nativeLifecycle": "pr:buildbuddy-io/buildbuddy:14431"
         }
       },
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -145831,13 +145833,13 @@
       "id": "branch:bcr-overlay-file-fallback",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+      "head": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
       "title": "Add an integrity-checked BCR overlay file fallback",
-      "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+      "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
       "group": "bazel",
-      "status": "Exact opening/DCO approval pending",
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Six added lines configure a fallback for integrity-declared BCR overlay files, keeping bcr.bazel.build primary and trying its backing GitHub repository. Module metadata, patches and archives are not rewritten. Isolated hash-checked fallback, uncached-repository Linux cquery, Mac subdirectory query and independent review passed; one exact opening/DCO decision pending. Held after the Cloudflare endpoint question: the existing module mirror returned 404 for the exact libbpf overlay, while BCR and its raw backing repository returned 200; the Worker documents archives only. No opening approval.",
+      "status": "Exact revised opening/DCO decision pending",
+      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+      "summary": "Exact signed 3b26eb3b6 preserves the qualified BCR fallback tree and parent, adding ordered-fallback motivation and official Bazel references to the commit record. Existing archive mirror returns 404 for the libbpf overlay while BCR/raw return 200 and raw digest matches source.json; official archive URL returns 200. One exact opening/DCO decision remains pending.",
       "links": [
         {
           "label": "Distinct merged archive-mirroring work #17311",
@@ -145860,15 +145862,19 @@
         {
           "label": "Exact source Linux cquery, repository caches disabled",
           "url": "https://github.com/tamird/gvisor/actions/runs/47534125585/artifacts/15938436685"
+        },
+        {
+          "label": "Exact signed ordered-fallback revision",
+          "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "sourceHead": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T22:26:43.812180+00:00",
-        "stage": "Held for user source decision after Cloudflare endpoint question",
-        "nextAction": "Root follows the existing exact ce5dad933 opening decision, distinguishing archive mirror coverage from overlay files. No opening approval has been given.",
+        "curatedAt": "2026-12-05T23:20:34.588645+00:00",
+        "stage": "Message-only source revision; exact opening/DCO decision pending",
+        "nextAction": "Tamir reviews exact 3b26eb3b6 for one upstream PR and DCO. Root delivers only after exact approval; archive mirror and overlay fallback remain distinct.",
         "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
         "qualification": {
           "isolatedFallback": {
@@ -145913,19 +145919,49 @@
           "sourceChanged": false,
           "officialArchiveHTTP": 200,
           "rawOverlayDigest": "Matches source.json"
+        },
+        "latestContributorDecision": {
+          "outcome": "revision-requested",
+          "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "at": "2026-12-05T23:20:34.588645+00:00",
+          "note": "Superseded by signed message-only 3b26eb3b6: tree and parent identical. No opening authorization was given."
+        },
+        "messageRevision": {
+          "prior": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "current": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+          "preserved": "Tree and parent identical; existing qualification reused",
+          "record": "Explains ordered fallback; cites official downloader_config and Bazel paired-rewrite example",
+          "openingApproval": false
         }
       },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "title": "Open the BCR overlay file fallback?",
+          "summary": "Approve exact source and one standalone upstream PR with DCO?",
+          "body": "Open one standalone upstream PR for exact ce5dad9337f5643d3ef72a6c94b6920b4e92189a, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.",
+          "requestedAt": "2026-12-05T15:08:07.580861+00:00",
+          "approvalScope": "Exact ce5dad9337 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T23:20:34.588645+00:00",
+          "note": "Superseded by signed message-only 3b26eb3b6: tree and parent identical. No opening authorization was given."
+        }
+      ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "head": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
         "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+        "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
         "title": "Open the BCR overlay file fallback?",
         "summary": "Approve exact source and one standalone upstream PR with DCO?",
-        "body": "Open one standalone upstream PR for exact ce5dad9337f5643d3ef72a6c94b6920b4e92189a, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.",
-        "requestedAt": "2026-12-05T15:08:07.580861+00:00",
-        "approvalScope": "Exact ce5dad9337 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge"
+        "body": "Open one standalone upstream PR for exact 3b26eb3b6df7902fdbdd79cfdd194696840f27c8, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.\n\nThis signed revision changes the commit explanation only; tree and parent are identical. The explanation cites official Bazel downloader_config and Bazel’s paired rewrite example.",
+        "requestedAt": "2026-12-05T23:20:34.588645+00:00",
+        "approvalScope": "Exact 3b26eb3b6 source, DCO and opening one standalone upstream PR; no merge authority"
       }
     },
     {
@@ -146315,9 +146351,9 @@
       "title": "Select an enforcing OCI AppArmor profile",
       "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
       "group": "rbe",
-      "status": "Exact opening decision pending",
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Exact signed1c60760e5e adds motivation to the commit record: Ubuntu fallback denies UID/GID setup for rootless gVisor; operator-selected enforcing OCI policy is validated and reused on exec/container reuse. Tree and qualification unchanged; one supplier opening decision remains pending.",
+      "status": "Delivered as BuildBuddy #14431",
+      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+      "summary": "Exact approved 1c60760e5e delivered as BuildBuddy #14431 with valid signature; no DCO requirement identified. Native MERGEABLE/REVIEW_REQUIRED. Three Darwin contexts require approving review before execution; other contexts pending. Provider/crun evidence and reviewed operator-loaded device-profile gate remain separate.",
       "evidence": [
         {
           "label": "Exact reviewed supplier patch",
@@ -146339,10 +146375,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "curatedAt": "2026-12-05T23:20:34.588645+00:00",
         "parentWorkItem": "issue:17832",
-        "nextAction": "Tamir reviews opening one upstream BuildBuddy PR for exact1c60760e5e. Root owns delivery after approval; device enforcing-profile gate remains.",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "nextAction": "Root follows exact BuildBuddy #14431 native CI and maintainer review. Hardware smoke separately needs a reviewed operator-loaded device enforcing profile.",
+        "recheckCondition": "Changed native review/check, supplier landing or device-policy readiness.",
         "qualification": {
           "overlay": "ed3d9ff5b3",
           "run": 47573016503,
@@ -146361,10 +146397,10 @@
         "hardwareGate": "Reviewed operator-loaded device enforcing profile remains required before KVM/GPU workloads.",
         "DCO": "No supplier DCO requirement identified; opening-only request.",
         "latestContributorDecision": {
-          "outcome": "revision-requested",
-          "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
-          "at": "2026-12-05T22:33:37.567886+00:00",
-          "note": "User requested commit motivation; superseded by signed metadata-only1c60760e5e, exact tree,parent,author/date preserved. Earlier source was never approved or published upstream."
+          "outcome": "approved",
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "at": "2026-12-05T23:20:34.588645+00:00",
+          "note": "Tamir exact LGTM consumed by verified upstream opening https://github.com/buildbuddy-io/buildbuddy/pull/14431 at unchanged exact head."
         },
         "metadataRevision": {
           "previous": "f9b36948f3bbc3737aea1ae6c23e545121322022",
@@ -146372,6 +146408,141 @@
           "preserved": "Full tree,parent,author/date",
           "change": "Commit motivation only",
           "qualificationTransfer": "Exact same source; prior runtime/provider checks and final reviews retained"
+        },
+        "stage": "Approved opening delivered; native PR lifecycle",
+        "canonicalPR": "pr:buildbuddy-io/buildbuddy:14431",
+        "publishedPR": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "approvedSource": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "tree": "06832a5c36f83bbab7f8afcb47f5f6ecb2f7f733",
+          "parent": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+          "state": "OPEN",
+          "readyForReview": true,
+          "signed": true,
+          "DCO": "No requirement in current upstream docs/contributing.md or checked-in contribution/workflow metadata; no signoff added",
+          "owner": "root"
+        },
+        "nativePublicationReadback": {
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "checks": [
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_amd64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.io"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_arm64)",
+              "startedAt": "2026-12-05T23:16:40Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.io"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.dev"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Baremetal tests",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/17c31354-e88d-4603-9a32-afa963524936?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Baremetal tests (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/396220b8-1fa7-4d38-bdcb-0a3a0da4c6d7?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_amd64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/0bcf5536-0267-4f71-9c0b-f7966c65279b?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_amd64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/e9dcfde2-2961-46c6-9743-6978fde9dc4f?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_arm64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/88cb6157-1c24-4b83-bdd6-ce451268a6f0?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/2ba6d6ea-d76c-4a65-ad04-128d5cbd0030?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Check style",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/9eef8381-7f70-4532-9e98-066163cfc396?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Check style (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/1002ade3-d787-4d7f-82fb-2b07699d3cf6?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Code review",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/a445671b-c5fa-4bec-b3fb-6f835c826e5d?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/b3b6dc2e-e7af-44fe-b264-609ca820880e?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/4c902844-2372-419f-a58d-9c03a49585c6?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (linux_arm64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/f436dcbf-39d1-4d3e-ad73-371cd4a316ed?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (linux_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/00e640aa-f788-4128-adb9-57aad15ab2a8?queued=true"
+            }
+          ],
+          "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         }
       },
       "settledReviews": [
@@ -146388,20 +146559,29 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T22:33:37.567886+00:00",
           "note": "User requested commit motivation; superseded by signed metadata-only1c60760e5e, exact tree,parent,author/date preserved. Earlier source was never approved or published upstream."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "title": "Open the OCI AppArmor profile patch?",
+          "summary": "Open one upstream BuildBuddy PR for this exact patch?",
+          "body": "Open one upstream BuildBuddy PR for exact 1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d, “Select an enforcing OCI AppArmor profile”? Ubuntu’s fallback policy denied UID/GID setup for rootless gVisor. The patch selects a preloaded operator-specified enforcing policy before admitting OCI work and reuses the validated value for fresh containers, exec and reuse.\n\nThis signed revision changes the commit motivation only; full tree, parent and author/date are preserved. Runtime smoke passed on both crun versions; exact Linux AMD64 TestRun and TestCreateExecRemove passed with matching BEP/XML, no skips and invalid-profile rejection (47573016503/art15954794989). Independent final reviews remain clear.\n\nDevice smoke separately requires a reviewed operator-loaded device enforcing profile.",
+          "requestedAt": "2026-12-05T22:33:37.567886+00:00",
+          "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact1c60760e5e; no DCO requested",
+          "outcome": "approved",
+          "at": "2026-12-05T23:20:34.588645+00:00",
+          "note": "Tamir exact LGTM consumed by verified upstream opening https://github.com/buildbuddy-io/buildbuddy/pull/14431 at unchanged exact head."
         }
       ],
       "ref": "review/oci-enforcing-apparmor-20261205",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "url": "https://github.com/tamird/buildbuddy/commit/1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "title": "Open the OCI AppArmor profile patch?",
-        "summary": "Open one upstream BuildBuddy PR for this exact patch?",
-        "body": "Open one upstream BuildBuddy PR for exact 1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d, “Select an enforcing OCI AppArmor profile”? Ubuntu’s fallback policy denied UID/GID setup for rootless gVisor. The patch selects a preloaded operator-specified enforcing policy before admitting OCI work and reuses the validated value for fresh containers, exec and reuse.\n\nThis signed revision changes the commit motivation only; full tree, parent and author/date are preserved. Runtime smoke passed on both crun versions; exact Linux AMD64 TestRun and TestCreateExecRemove passed with matching BEP/XML, no skips and invalid-profile rejection (47573016503/art15954794989). Independent final reviews remain clear.\n\nDevice smoke separately requires a reviewed operator-loaded device enforcing profile.",
-        "requestedAt": "2026-12-05T22:33:37.567886+00:00",
-        "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact1c60760e5e; no DCO requested"
-      }
+      "links": [
+        {
+          "label": "Published supplier PR",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+        }
+      ]
     },
     {
       "id": "pr:18240",
@@ -146599,6 +146779,166 @@
         "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18240. Retain existing source-bound performance, hardware and review conditions.",
         "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
         "qualificationScope": "Reuse only exact approved-source owning-target evidence; full repo/hardware outcomes not inferred."
+      }
+    },
+    {
+      "id": "pr:buildbuddy-io/buildbuddy:14431",
+      "type": "pr",
+      "repo": "buildbuddy-io/buildbuddy",
+      "number": 14431,
+      "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+      "ref": "review/oci-enforcing-apparmor-20261205",
+      "title": "Select an enforcing OCI AppArmor profile",
+      "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+      "group": "rbe",
+      "status": "open",
+      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+      "summary": "Exact approved 1c60760e5e delivered as BuildBuddy #14431 with valid signature; no DCO requirement identified. Native MERGEABLE/REVIEW_REQUIRED. Three Darwin contexts require approving review before execution; other contexts pending. Provider/crun evidence and reviewed operator-loaded device-profile gate remain separate.",
+      "evidence": [
+        {
+          "label": "Verified exact supplier publication",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+        "curatedAt": "2026-12-05T23:20:34.588645+00:00",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "approvedSource": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "tree": "06832a5c36f83bbab7f8afcb47f5f6ecb2f7f733",
+          "parent": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+          "state": "OPEN",
+          "readyForReview": true,
+          "signed": true,
+          "DCO": "No requirement in current upstream docs/contributing.md or checked-in contribution/workflow metadata; no signoff added",
+          "owner": "root"
+        },
+        "nativePublicationReadback": {
+          "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "mergeable": "MERGEABLE",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "checks": [
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_amd64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.io"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_arm64)",
+              "startedAt": "2026-12-05T23:16:40Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.io"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (darwin_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "ERROR",
+              "targetUrl": "https://app.buildbuddy.dev"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Baremetal tests",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/17c31354-e88d-4603-9a32-afa963524936?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Baremetal tests (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/396220b8-1fa7-4d38-bdcb-0a3a0da4c6d7?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_amd64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/0bcf5536-0267-4f71-9c0b-f7966c65279b?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_amd64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/e9dcfde2-2961-46c6-9743-6978fde9dc4f?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_arm64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/88cb6157-1c24-4b83-bdd6-ce451268a6f0?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Build public release artifacts (linux_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/2ba6d6ea-d76c-4a65-ad04-128d5cbd0030?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Check style",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/9eef8381-7f70-4532-9e98-066163cfc396?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Check style (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/1002ade3-d787-4d7f-82fb-2b07699d3cf6?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Code review",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/a445671b-c5fa-4bec-b3fb-6f835c826e5d?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/b3b6dc2e-e7af-44fe-b264-609ca820880e?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/4c902844-2372-419f-a58d-9c03a49585c6?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (linux_arm64)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.io/invocation/f436dcbf-39d1-4d3e-ad73-371cd4a316ed?queued=true"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Test (linux_arm64) (dev)",
+              "startedAt": "2026-12-05T23:16:41Z",
+              "state": "PENDING",
+              "targetUrl": "https://buildbuddy.buildbuddy.dev/invocation/00e640aa-f788-4128-adb9-57aad15ab2a8?queued=true"
+            }
+          ],
+          "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
+        },
+        "nextAction": "Root follows exact BuildBuddy #14431 native CI and maintainer review. Hardware smoke separately needs a reviewed operator-loaded device enforcing profile.",
+        "recheckCondition": "Changed native review/check, supplier landing or device-policy readiness.",
+        "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance."
       }
     }
   ],
@@ -169291,8 +169631,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
-      "summary": "Add annotations where actual callers establish a locking invariant. Check analyzer coverage and any effect on lock order or runtime behavior rather than adding locks solely to silence a diagnostic.",
+      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+      "summary": "Add annotations where actual callers establish a locking invariant. Check analyzer coverage and any effect on lock order or runtime behavior rather than adding locks solely to silence a diagnostic. Root is auditing global removal of all 43 function-level checklocksignore directives, independently of the narrower pending try-acquire decision.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -169716,6 +170056,23 @@
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+      },
+      "followup": {
+        "globalFunctionIgnoreRemoval": {
+          "owner": "root",
+          "state": "Active technical follow-up requested by Tamir; no new contributor decision",
+          "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
+          "preflightProjection": "cb9966c831",
+          "run": 47581586266,
+          "removedFunctionDocs": 43,
+          "breakdown": {
+            "sync": 31,
+            "otherProductionAndProductionTests": 8,
+            "oldAnalyzerFixtures": 4
+          },
+          "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
+          "nextAction": "Root diagnoses resulting contract/body gaps and qualifies a reviewable revision. Preserve narrower exact try-acquire source/opening decision."
+        }
       }
     },
     {
@@ -191849,5 +192206,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T23:13:27.981525+00:00"
+  "updatedAt": "2026-12-05T23:20:34.588645+00:00"
 }
