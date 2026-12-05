@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T21:11:50.862330+00:00",
+    "updatedAt": "2026-12-05T22:00:10.121946+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -128709,13 +128709,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision. The hosted AMD64 OCI runtime probe passed enforcing-profile and invalid-profile gates; executor integration and pilot-specific policy remain prerequisites for device smoke.",
+      "summary": "Exact BuildBuddy OCI AppArmor provider candidate f9b36948f3 passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision.",
-        "nextAction": "Root follows a supported narrowly scoped worker policy: pinned BuildBuddy v2.329.0 does not select a named OCI AppArmor profile. No broad host policy toggle, policy/capability change or new user decision. Matrix remains held.",
-        "recheckCondition": "Supported scoped policy path and later authorized fresh workload/placement/teardown evidence.",
+        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate f9b36948f3 passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier opening decision is linked. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+        "nextAction": "Tamir reviews branch:buildbuddy-oci-apparmor-profile; root separately prepares the reviewed operator-loaded device enforcing profile before hardware smoke.",
+        "recheckCondition": "Exact supplier opening decision or reviewed enforcing device-profile readiness.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -128755,7 +128755,7 @@
           "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
           "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354"
         ],
-        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
+        "curatedAt": "2026-12-05T22:00:10.121946+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -131115,11 +131115,11 @@
           "supersedes": "Earlier library-only Go archive receipt; prior accidental Linux-tool execution on Mac corrected.",
           "warnings": "NVML Cgo deprecations only",
           "limits": "Existing Bazel output only; no upload, provisioning, Linux runtime admission, enforcing profile label or device execution.",
-          "nextAction": "Root verifies supported operator-loaded enforcing profile and exact Linux runtime admission, including fresh/reused labels and invalid profile preventing execution, before device smoke.",
+          "nextAction": "Root follows the exact supplier opening decision and reviewed operator-loaded device enforcing profile before hardware smoke.",
           "deliveryBoundary": {
             "inventory": "Existing gvisor-rbe-pilot-tamird read-only inventory: 0 pilot VMs, 0 storage buckets, no configured IAP SSH port 22 ingress",
-            "binary": "Static executor exists only as local Bazel output; startup still downloads a pinned supplier release",
-            "nextDependency": "Private delivery of the probe binary and supported operator-loaded enforcing profile with Linux fresh/reused-label and invalid-profile admission remain unresolved.",
+            "binary": "Static executor private disk transport was proven; see privateSpotPayloadProof.",
+            "nextDependency": "Private disk transport proven by privateSpotPayloadProof. Remaining hardware dependency is a reviewed operator-loaded device enforcing profile and actual device admission.",
             "authority": "No provisioning, IAM/firewall/bucket/auth changes, public upload or broad permission ask."
           }
         },
@@ -131397,11 +131397,27 @@
           "cleanup": "Runtime state empty",
           "policy": "Preexisting enforcing Docker host profile; no profile changes, devices or cloud resources",
           "scope": "OCI runtime semantics only; no executor-integrated labels or gVisor/device workload proof",
-          "remaining": "Privately delivered e6dabacadf executor label integration and reviewed pilot-specific enforcing profile before KVM/GPU",
+          "remaining": "Exact provider Linux admission now passed; reviewed operator-loaded device enforcing profile and actual KVM/GPU smoke remain.",
           "owner": "root"
+        },
+        "OCIAppArmorProviderQualification": {
+          "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+          "candidateNode": "branch:buildbuddy-oci-apparmor-profile",
+          "run": 47573016503,
+          "artifact": 15954794989,
+          "state": "PASS: BEP and XML, both cases, no skips",
+          "review": "CLEAR",
+          "supersededReportingIssue": {
+            "fixtureRun": 47570390401,
+            "artifact": 15954089336,
+            "scope": "Go fixtures passed; same Bazel attempt PASSED then FAILED_TO_BUILD because XML was missing",
+            "reproduction": 47572238354,
+            "correctedOwnership": 47572607002,
+            "resolution": "Hand XML to runner ownership; final provider suite reports both BEP and XML success"
+          }
         }
       },
-      "updatedAt": "2026-12-05T21:11:50.862330+00:00",
+      "updatedAt": "2026-12-05T22:00:10.121946+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -131836,6 +131852,14 @@
         {
           "label": "OCI enforcing-profile admission:runtime semantics only",
           "url": "https://github.com/tamird/gvisor/actions/runs/47568796040/artifacts/15953317222"
+        },
+        {
+          "label": "Exact OCI AppArmor supplier opening candidate",
+          "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022"
+        },
+        {
+          "label": "Exact Linux provider admission: BEP and XML pass",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47573016503/artifacts/15954794989"
         }
       ],
       "additionalReviews": []
@@ -145499,6 +145523,68 @@
         "recheckCondition": "Substantive native review/source/check or landing event."
       },
       "ref": "ci/source-runtime-bzip2-only-20261203"
+    },
+    {
+      "id": "branch:buildbuddy-oci-apparmor-profile",
+      "type": "branch",
+      "repo": "tamird/buildbuddy",
+      "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+      "title": "Select an enforcing OCI AppArmor profile",
+      "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022",
+      "group": "rbe",
+      "status": "Exact opening decision pending",
+      "updatedAt": "2026-12-05T22:00:10.121946+00:00",
+      "summary": "Select and validate an operator-loaded enforcing OCI AppArmor profile before work admission; reuse the validated value for fresh and reused containers. Exact Linux AMD64 provider tests and both crun runtime probes passed; final reviews clear. One upstream opening decision pending.",
+      "evidence": [
+        {
+          "label": "Exact reviewed supplier patch",
+          "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022"
+        },
+        {
+          "label": "Exact provider suite: BEP and XML passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47573016503/artifacts/15954794989"
+        },
+        {
+          "label": "Both crun versions: enforcing-label and invalid-profile gates",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47568796040/artifacts/15953317222"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+        "curatedAt": "2026-12-05T22:00:10.121946+00:00",
+        "parentWorkItem": "issue:17832",
+        "nextAction": "Tamir reviews opening one upstream BuildBuddy PR for this exact patch. Root owns delivery after approval.",
+        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "qualification": {
+          "overlay": "ed3d9ff5b3",
+          "run": 47573016503,
+          "artifact": 15954794989,
+          "platform": "Linux AMD64",
+          "cases": [
+            "TestRun",
+            "TestCreateExecRemove"
+          ],
+          "BEP": "PASS",
+          "XML": "PASS, no skips",
+          "labels": "Effective docker-default labels for fresh and reused execution",
+          "negative": "Invalid profile rejected before provider startup",
+          "independentReview": "Final reviews CLEAR"
+        },
+        "hardwareGate": "Reviewed operator-loaded device enforcing profile remains required before KVM/GPU workloads.",
+        "DCO": "No supplier DCO requirement identified; opening-only request."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "f9b36948f3bbc3737aea1ae6c23e545121322022",
+        "url": "https://github.com/tamird/buildbuddy/commit/f9b36948f3bbc3737aea1ae6c23e545121322022",
+        "title": "Open the OCI AppArmor profile patch?",
+        "summary": "Open one upstream BuildBuddy PR for this exact patch?",
+        "body": "Open one upstream BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022, “Select an enforcing OCI AppArmor profile”? The patch selects a preloaded operator-specified enforcing profile before admitting OCI work and reuses the validated value for fresh and reused containers.\n\nRuntime smoke passed with both crun versions. The exact Linux AMD64 provider suite passed TestRun and TestCreateExecRemove with matching Bazel BEP and XML results, no skips, and invalid-profile rejection before provider startup. Final independent reviews are clear.\n\nDevice smoke separately requires a reviewed operator-loaded device profile.",
+        "requestedAt": "2026-12-05T22:00:10.121946+00:00",
+        "approvalScope": "Open one upstream one-commit BuildBuddy PR for exact f9b36948f3bbc3737aea1ae6c23e545121322022; no DCO requested"
+      }
     }
   ],
   "edges": [
@@ -190748,5 +190834,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T21:11:50.862330+00:00"
+  "updatedAt": "2026-12-05T22:00:10.121946+00:00"
 }
