@@ -1,8 +1,24 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("//tools:defs.bzl", "go_library")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
+)
+
+sh_binary(
+    name = "syscall_comparison_host_docker",
+    srcs = ["host_docker.sh"],
+    data = [
+        "//:release",
+        "//images:benchmark_alpine_load",
+        "//images/benchmarks/syscallbench:syscallbench_load",
+        "//test/benchmarks/harness/reload_docker",
+        "@startup_baseline_release//:baseline-release.tar.bz2",
+    ],
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+    visibility = ["//:sandbox"],
 )
 
 go_library(

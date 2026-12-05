@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//test/benchmarks:defs.bzl", "benchmark_test")
 load("//tools:defs.bzl", "go_library")
 
@@ -5,6 +6,40 @@ package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
 )
+
+[
+    sh_test(
+        name = "syscall_group_" + mode + "_test",
+        timeout = "eternal",
+        srcs = ["//tools/benchmark/paired:test.sh"],
+        args = [
+            "--syscall",
+            "$(rootpath //test/benchmarks/harness:syscall_comparison_host_docker)",
+            "$(rootpath //tools/benchmark/paired:syscall_group.py)",
+            "$(rootpath //tools/benchmark/paired:products.json)",
+            "$(rootpath //tools/benchmark/paired)",
+            "$(rootpath //tools/benchmark/paired:products.json)",
+            "$(rootpath @org_golang_x_perf//cmd/benchstat:benchstat)",
+            "$(rootpath :syscallbench_test)",
+            mode,
+        ],
+        data = [
+            ":syscallbench_test",
+            "//test/benchmarks/harness:syscall_comparison_host_docker",
+            "//tools/benchmark/paired",
+            "//tools/benchmark/paired:products.json",
+            "//tools/benchmark/paired:syscall_group.py",
+            "@org_golang_x_perf//cmd/benchstat",
+        ],
+        local = True,
+        tags = ["manual"],
+        target_compatible_with = ["@platforms//cpu:x86_64"],
+    )
+    for mode in [
+        "preflight",
+        "matched",
+    ]
+]
 
 go_library(
     name = "base",

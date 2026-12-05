@@ -515,6 +515,27 @@ use_repo(go_sdk, "go_sdk")
 
 go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
 go_deps.from_file(go_mod = "//:go.mod")
+go_deps.module(
+    path = "github.com/aclements/go-moremath",
+    sum = "h1:xlwdaKcTNVW4PtpQb8aKA4Pjy0CdJHEqvFbAnvR5m2g=",
+    version = "v0.0.0-20210112150236-f10218a38794",
+)
+go_deps.module(
+    path = "golang.org/x/perf",
+    sum = "h1:eIwwPvTmcIzTN2qXPzVy5oOvSX7f6C8S4JG9nSRf+pI=",
+    version = "v0.0.0-20261117185222-4febdb082b2c",
+)
+use_repo(go_deps, "com_github_aclements_go_moremath", "org_golang_x_perf")
+
+http_archive(
+    name = "startup_baseline_release",
+    build_file_content = 'exports_files(["baseline-release.tar.bz2"], visibility = ["//visibility:public"])',
+    sha256 = "dd19bb32ae40d6199b27b4205afd40bd1667bdc89b3139e49aa5f2c89cb27b65",
+    strip_prefix = "_temp/bazel-qualification/artifacts",
+    type = "zip",
+    urls = ["https://api.github.com/repos/tamird/gvisor/actions/artifacts/15914543994/zip"],
+)
+
 use_repo(
     go_deps,
     "co_honnef_go_tools",
