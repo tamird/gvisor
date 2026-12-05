@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T00:04:53.702748+00:00",
+    "updatedAt": "2026-12-05T00:33:55.724653+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12770,12 +12770,12 @@
       "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
       "status": "Delivered as #18220",
-      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
-      "summary": "Approved six-commit license series is delivered as #18220 at exact signed e19f1e46df. Root verified OPEN/MERGEABLE, ready-for-review on master, with all six approved trees identical. Source, DCO and both execution overrides are complete; no decision remains. Follow canonical PR #18220 through normal CI and maintainer review.",
+      "updatedAt": "2026-12-05T00:33:55.724653+00:00",
+      "summary": "Published #18220 e19f1e46df has the demonstrated native Goimports failure. Exact 1a2fa00005 correction is now qualified and review-clear: nineteen blank lines in a separate prep before the identical checker, unchanged first five signed commits. Canonical 47453383970 passed all five lint checks and three governance tests (header 0.4s). One canonical #18220 exact amendment decision is pending; no upstream source edit yet.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow canonical #18220 for normal native CI and reviewers. All source/DCO/publication decisions are complete; no repeat approval, push or PR creation.",
-        "recheckCondition": "Canonical #18220 native CI/review/source/landing event.",
+        "nextAction": "Tamir reviews exact 1a2fa00005 amendment on canonical #18220 using the standalone range-diff. Source approval includes DCO under the standing grant; do not ask again separately or edit upstream before approval.",
+        "recheckCondition": "Exact amendment decision or substantive new source feedback.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
         "historicalExtractionScopes": [
@@ -13429,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
-        "disposition": "Approved six-commit license series is delivered as #18220 at exact signed e19f1e46df. Root verified OPEN/MERGEABLE, ready-for-review on master, with all six approved trees identical. Source, DCO and both execution overrides are complete; no decision remains. Follow canonical PR #18220 through normal CI and maintainer review.",
-        "stage": "Delivered; canonical upstream PR lifecycle",
+        "curatedAt": "2026-12-05T00:33:55.724653+00:00",
+        "disposition": "Published #18220 e19f1e46df has the demonstrated native Goimports failure. Exact 1a2fa00005 correction is now qualified and review-clear: nineteen blank lines in a separate prep before the identical checker, unchanged first five signed commits. Canonical 47453383970 passed all five lint checks and three governance tests (header 0.4s). One canonical #18220 exact amendment decision is pending; no upstream source edit yet.",
+        "stage": "Qualified formatting correction; exact canonical PR amendment decision pending",
         "historicalDependencies": [
           {
             "edge": {
@@ -13698,7 +13698,37 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220"
         },
         "publishedPR": "https://github.com/gvisor/gvisor/pull/18220",
-        "canonicalPR": "pr:18220"
+        "canonicalPR": "pr:18220",
+        "nativeLintFailure": {
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "run": "https://github.com/gvisor/gvisor/actions/runs/47448598026",
+          "tool": "Goimports",
+          "failure": "Nineteen license notices directly adjacent to package declarations need blank lines",
+          "state": "FAILURE",
+          "sourceScope": "Actual formatting failure; not a source-body/header-policy change"
+        },
+        "pendingFormattingRevision": {
+          "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+          "change": "Separate nineteen-line blank-line preparation",
+          "checkerBytes": "Byte-equivalent; unchanged checker",
+          "runtimeCode": "No runtime statement change claimed",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
+          "gateScope": "Canonical lint/governance",
+          "state": "Canonical gate SUCCESS; independent review CLEAR; exact amendment decision ready",
+          "soleOwner": "approved_delivery_batch",
+          "soleHandle": 46529,
+          "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
+          "publication": "Not delivered to current upstream head",
+          "gateResult": {
+            "lintChecksPassed": 5,
+            "governanceTestsPassed": 3,
+            "headerSeconds": 0.4
+          },
+          "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+          "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+          "sourceURLVerified": true,
+          "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question"
+        }
       },
       "evidence": [
         {
@@ -125078,13 +125108,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Device pilot remains unqualified: prior attempt built no device tests and completed teardown. Worker-free exact db6d1d9989 build 47450304307 now failed after vDSO was resolved: sighandler_object genrule LD expands to clang++, pulling Scrt1.o/.note.ABI-tag and causing undefined main/overlapping .crblob. No VMs started. Pilot-only cd385296f4 is pushed, declaring -nostdlib; focused worker-free link/ELF preflight 47451458656 is live under root 60690 before any staging/full repeat/device retry; no user decision or full-matrix permission exercised.",
+      "summary": "Worker-free cd385 both-target build passed (2869 cache hits / 13 remote). Second Spot window never dispatched after pinned executor download timeout and cleaned up; af7470da80 retries only timeouts with unchanged checksums/build inputs. Third native pilot 42a736ac / child 394bb2dd built and ran 2 fresh remote OCI tests on exact KVM/GPU workers/pools; both exit 1 at rootless /proc/self/exe permission denied before workload. Inventories are empty; matrix held. Root isolates OCI denial without broader privilege, no new hardware run or user decision.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Device pilot remains unqualified: prior attempt built no device tests and completed teardown. Worker-free exact db6d1d9989 build 47450304307 now failed after vDSO was resolved: sighandler_object genrule LD expands to clang++, pulling Scrt1.o/.note.ABI-tag and causing undefined main/overlapping .crblob. No VMs started. Pilot-only cd385296f4 is pushed, declaring -nostdlib; focused worker-free link/ELF preflight 47451458656 is live under root 60690 before any staging/full repeat/device retry; no user decision or full-matrix permission exercised.",
-        "nextAction": "Root alone consumes focused RBE link/cross-tool ELF preflight 47451458656 via handle 60690 on published cd385296f4. Both-device build proof remains required afterward; no staging or full repeated build yet. Do not retry devices, provision VMs or run the held matrix until build passes. No duplicate CI/cloud watcher or new user question.",
-        "recheckCondition": "Root reports focused link/ELF preflight 47451458656, then terminal passing worker-free both-device build and later fresh device evidence/teardown.",
+        "disposition": "Worker-free cd385 both-target build passed (2869 cache hits / 13 remote). Second Spot window never dispatched after pinned executor download timeout and cleaned up; af7470da80 retries only timeouts with unchanged checksums/build inputs. Third native pilot 42a736ac / child 394bb2dd built and ran 2 fresh remote OCI tests on exact KVM/GPU workers/pools; both exit 1 at rootless /proc/self/exe permission denied before workload. Inventories are empty; matrix held. Root isolates OCI denial without broader privilege, no new hardware run or user decision.",
+        "nextAction": "Root isolates the observed OCI/rootless namespace re-exec failure without broadening worker privilege, using retained execution/config evidence. Both intended placements are verified but workloads failed; no new hardware run from this handoff, duplicate observer, collector or user timing/spend question.",
+        "recheckCondition": "Root establishes the responsible OCI permission mechanism and in-scope correction before any later authorized hardware run.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125116,9 +125146,12 @@
           "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
           "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
           "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
-          "https://github.com/tamird/gvisor/actions/runs/47449037270"
+          "https://github.com/tamird/gvisor/actions/runs/47449037270",
+          "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
+          "https://app.buildbuddy.io/invocation/394bb2dd-702b-4938-80f8-07f1cbe0431c",
+          "https://github.com/tamird/gvisor/actions/runs/47451934964"
         ],
-        "curatedAt": "2026-12-05T00:04:53.702748+00:00",
+        "curatedAt": "2026-12-05T00:33:55.724653+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125618,7 +125651,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
-            "manualDevicePilot": "One authorized native Device pilot failed at a build prerequisite; no device tests executed. Teardown completed; full matrix remains held.",
+            "manualDevicePilot": "Two fresh remote tests actually built and executed on intended OCI worker pools, both failed namespace re-exec before workload. Cleanup verified; device functionality/full matrix unqualified.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
             "newPR": false,
             "issueEdit": false
@@ -125707,9 +125740,9 @@
             },
             "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded",
             "NATCount": 0,
-            "inventoryScope": "Last terminal Spot teardown and empty inventories retained; no VMs started for worker-free build"
+            "inventoryScope": "Root verified all instances/disks/routers empty after third window"
           },
-          "nextRequirements": "Root consumes the focused link/cross-tool ELF preflight for published pilot-only cd385296f4, then requires both exact device binaries to build without provisioned Spot VMs. No device retry or worker window before a passing build; fresh device placement/skips/pass and teardown remain required afterward.",
+          "nextRequirements": "Root isolates the existing OCI/rootless re-exec denial using actual logs/configuration without broadening worker privilege. No new hardware run is authorized from this handoff; no user timing/spending/capability question.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -125762,7 +125795,7 @@
             "provenance": "Root verified pilot infrastructure/quota/price milestone; no duplicate cloud reads by tracker owner.",
             "recordedAt": "2026-12-04T18:02:01.683453+00:00"
           },
-          "bootstrapRegistrationVerified": false,
+          "bootstrapRegistrationVerified": true,
           "startupAdmission": {
             "executorAndCrun": "Checksum-pinned",
             "installerAndHostNATReview": "Verified; independent review passed",
@@ -125844,43 +125877,37 @@
             "provenance": "Root verified exact source and actual-project plan results; no duplicate Terraform operation."
           },
           "currentWorkerApply": {
-            "owner": "root",
-            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "window": "Third Spot window",
             "state": "Terminal teardown verified",
-            "zone": "us-central1-a",
-            "actualPlanCreates": {
-              "count": 4,
-              "privateSpotVMs": 2,
-              "NAT": 1,
-              "router": 1
-            },
-            "bootDisks": "Auto-delete",
-            "maxTTLSeconds": 7200,
-            "startupReadiness": {
-              "gvisor-gpu": "2026-12-04T23:37:40Z",
-              "gvisor-kvm": "2026-12-04T23:37:55Z"
-            },
-            "actualDeviceWorkload": "Both device targets failed to build; zero tests executed",
-            "placement": "Not established because build prerequisite failed",
-            "teardown": {
-              "TerraformDestroyed": 4,
-              "resources": [
-                "Both Spot VMs",
-                "NAT",
-                "Cloud Router"
-              ],
-              "subsequentInventories": {
-                "instances": 0,
-                "disks": 0,
-                "routers": 0
+            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
+            "registeredWorkers": 2,
+            "placements": [
+              {
+                "test": "TestKVMBoot",
+                "GCEWorker": "gvisor-rbe-pilot-kvm",
+                "pool": "gvisor-kvm",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
               },
-              "owner": "root",
-              "provenance": "Root terminal apply and three subsequent empty native inventories"
+              {
+                "test": "TestCUDAVectorAdd",
+                "GCEWorker": "gvisor-rbe-pilot-gpu",
+                "pool": "gvisor-gpu",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              }
+            ],
+            "teardown": {
+              "instances": 0,
+              "disks": 0,
+              "routers": 0,
+              "provenance": "Root native inventories verified empty"
             },
-            "scope": "No matrix permission exercised; no device functionality claim; retained $10 Spot-only scope",
-            "recordedAt": "2026-12-04T23:42:52.764951+00:00",
-            "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch",
-            "inventory": "Confirmed empty instances/disks/routers after terminal 4-resource teardown"
+            "actualDeviceWorkload": "Both fresh remote tests exited 1 before workload on rootless /proc/self/exe re-exec",
+            "owner": "root",
+            "scope": "No successful KVM boot/CUDA workload or full matrix claim; no new hardware run authorized by this handoff"
           },
           "bootstrapReadiness": {
             "rootMarkersObserved": true,
@@ -125888,39 +125915,44 @@
             "scope": "Startup readiness is not completed device-test coverage"
           },
           "nativeDevicePilot": {
-            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
-            "ref": "qualification/rbe-device-pilot-20261204",
-            "action": "Device pilot",
-            "API": "Native ExecuteWorkflow",
-            "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+            "window": "Third Spot window",
+            "invocation": "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
+            "child": "https://app.buildbuddy.io/invocation/394bb2dd-702b-4938-80f8-07f1cbe0431c",
             "state": "COMPLETE/FAILED",
-            "owner": "root",
-            "soleHandle": 44976,
+            "built": true,
+            "testsExecuted": 2,
+            "freshRemoteTests": 2,
+            "placements": [
+              {
+                "test": "TestKVMBoot",
+                "GCEWorker": "gvisor-rbe-pilot-kvm",
+                "pool": "gvisor-kvm",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              },
+              {
+                "test": "TestCUDAVectorAdd",
+                "GCEWorker": "gvisor-rbe-pilot-gpu",
+                "pool": "gvisor-gpu",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              }
+            ],
+            "placementVerifiedFrom": "Exact BuildBuddy ExecuteResponse, root verified",
+            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
+            "buildInputLineage": "Unchanged inputs from passing cd385 worker-free build, per root verification",
+            "failure": {
+              "component": "runsc rootless namespace re-exec",
+              "path": "/proc/self/exe",
+              "error": "permission denied",
+              "beforeWorkload": true
+            },
+            "successfulDeviceWorkloads": 0,
             "fullMatrixRun": false,
-            "resultBoundary": "No actual fresh placement, skips/pass or successful teardown claim yet",
-            "child": "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
-            "deviceTargets": {
-              "KVM": "FAILED TO BUILD",
-              "CUDA": "FAILED TO BUILD"
-            },
-            "testsExecuted": 0,
-            "actualDevicePlacementVerified": false,
-            "terminalProvenance": "Root sole-owner terminal BuildBuddy observation",
-            "buildFailure": {
-              "target": "//vdso:vdso.so",
-              "action": "C++ compile",
-              "reason": "Absolute undeclared GCC13 headers",
-              "headers": [
-                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
-                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h"
-              ],
-              "scope": "Build failed before device tests; no KVM/CUDA runtime qualification"
-            },
-            "preservedReuse": {
-              "remoteCacheHits": 2538,
-              "remoteActions": 30,
-              "scope": "Child observed reuse; unrelated cached work preserved, no speedup/full-matrix claim"
-            }
+            "owner": "root",
+            "provenance": "Root actual native invocation/child and exact execution-response evidence"
           },
           "nextWorkerFreePreflight": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47449037270",
@@ -125940,28 +125972,16 @@
             "path": ".bazelrc",
             "scope": "Central buildbuddy config declares LLVM; worker-free vDSO pass retained",
             "signing": "Normal signer failed on SSH agent; operation-scoped unsigned and HTTPS authorized fallback succeeded",
-            "progress": "Declared LLVM resolved vDSO; both-device build remains blocked at owning freestanding sighandler link rule"
+            "progress": "Hermetic vDSO and freestanding sighandler link resolved; exact both-target build passed. Runtime remains blocked before workload at rootless namespace re-exec."
           },
           "nextBothTargetPrebuild": {
-            "run": "https://github.com/tamird/gvisor/actions/runs/47450304307",
-            "source": "db6d1d9989356c9144737f0394033f530017cbda",
-            "scope": "Both exact device binaries, build only with no VMs",
-            "state": "TERMINAL FAILURE",
-            "owner": "root",
-            "soleHandle": 47735,
-            "gate": "No new VM until terminal build proof",
-            "provenance": "Root sole-owner terminal observation",
-            "dedicatedPilotVMsStarted": false,
-            "buildFailure": {
-              "target": "//pkg/sentry/platform/systrap/sysmsg:sighandler_object",
-              "rule": "Existing genrule",
-              "mechanism": "LD expands to clang++, which links Scrt1.o and .note.ABI-tag",
-              "diagnostics": [
-                "Undefined main",
-                "Overlapping .crblob"
-              ],
-              "scope": "Freestanding link incompatibility after vDSO resolved; no device test or hardware execution"
-            }
+            "source": "cd385296f4a04159bf239c88e687ef15c628fbcd",
+            "run": "https://github.com/tamird/gvisor/actions/runs/47451934964",
+            "state": "SUCCESS",
+            "remoteCacheHits": 2869,
+            "remoteActions": 13,
+            "scope": "Exact both-device-binary worker-free build; no device runtime claim",
+            "provenance": "Root terminal observation"
           },
           "freestandingLinkCandidate": {
             "head": "cd385296f4a04159bf239c88e687ef15c628fbcd",
@@ -125974,10 +125994,25 @@
             "run": "https://github.com/tamird/gvisor/actions/runs/47451458656",
             "source": "cd385296f4a04159bf239c88e687ef15c628fbcd",
             "scope": "Worker-free RBE link plus cross-tool ELF extractor",
-            "state": "Live at root handoff",
+            "state": "SUCCESS",
             "owner": "root",
             "soleHandle": 60690,
             "gate": "No new VM, staging or full repeated build yet"
+          },
+          "executorDownloadCorrection": {
+            "head": "af7470da80de471e47dce6c71427a272610faf09",
+            "change": "Retry download timeout only, preserving the same pinned checksums",
+            "validation": "Bash and Python syntax checked",
+            "buildInputs": "Unchanged, per root verification",
+            "scope": "Bootstrap correction, not a new device workload proof"
+          },
+          "actualDevicePlacementVerified": true,
+          "runtimePermissionBoundary": {
+            "observed": "runsc rootless re-exec /proc/self/exe: permission denied before workload",
+            "mechanism": "Root investigating; do not infer exact kernel/OCI cause",
+            "privilegeExpansion": false,
+            "newHardwareRunFromThisHandoff": false,
+            "owner": "root"
           }
         },
         "historicalDevicePilotMilestones": [
@@ -127227,7 +127262,7 @@
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         },
         "pilotCoordination": {
-          "status": "Timing delegated; previous pilot teardown complete; worker-free freestanding-link recovery active",
+          "status": "Timing delegated; actual device routing verified; runtime denial investigation/cleanup complete",
           "requestedWindowMinutes": 10,
           "requiredResponse": "Date/time with timezone",
           "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
@@ -127256,12 +127291,12 @@
         ],
         "dispatchAccess": {
           "route": "Official native BuildBuddy ExecuteWorkflow API",
-          "state": "Native dispatch succeeded; workload later failed at build, access resolved",
+          "state": "Native workflow dispatch and expected test placement verified; runtime failed before workloads",
           "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
           "ref": "qualification/rbe-device-pilot-20261204",
           "preflight": "Existing authorized key reached linked repository; nonexistent action returned NotFound after resolution. Root verified action filtering precedes dispatch: zero preflight runs/spend.",
-          "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
-          "stateObserved": "COMPLETE/FAILED, zero tests",
+          "invocation": "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
+          "stateObserved": "COMPLETE/FAILED",
           "decisionRemaining": false,
           "owner": "root",
           "noCredentialValuesRecorded": true
@@ -127299,10 +127334,117 @@
               "verifiedAt": "Approximately 2026-12-04 19:23Z",
               "owner": "root"
             }
+          },
+          {
+            "window": "Second Spot window",
+            "GPU": "CDI installed; checksum-pinned executor GitHub download timed out",
+            "KVM": "Ready",
+            "dispatch": false,
+            "TerraformDestroyed": 4,
+            "scope": "No workload dispatch; root terminal teardown"
+          },
+          {
+            "owner": "root",
+            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "state": "Terminal teardown verified",
+            "zone": "us-central1-a",
+            "actualPlanCreates": {
+              "count": 4,
+              "privateSpotVMs": 2,
+              "NAT": 1,
+              "router": 1
+            },
+            "bootDisks": "Auto-delete",
+            "maxTTLSeconds": 7200,
+            "startupReadiness": {
+              "gvisor-gpu": "2026-12-04T23:37:40Z",
+              "gvisor-kvm": "2026-12-04T23:37:55Z"
+            },
+            "actualDeviceWorkload": "Both device targets failed to build; zero tests executed",
+            "placement": "Not established because build prerequisite failed",
+            "teardown": {
+              "TerraformDestroyed": 4,
+              "resources": [
+                "Both Spot VMs",
+                "NAT",
+                "Cloud Router"
+              ],
+              "subsequentInventories": {
+                "instances": 0,
+                "disks": 0,
+                "routers": 0
+              },
+              "owner": "root",
+              "provenance": "Root terminal apply and three subsequent empty native inventories"
+            },
+            "scope": "No matrix permission exercised; no device functionality claim; retained $10 Spot-only scope",
+            "recordedAt": "2026-12-04T23:42:52.764951+00:00",
+            "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch",
+            "inventory": "Confirmed empty instances/disks/routers after terminal 4-resource teardown"
+          }
+        ],
+        "historicalNativeDevicePilots": [
+          {
+            "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
+            "ref": "qualification/rbe-device-pilot-20261204",
+            "action": "Device pilot",
+            "API": "Native ExecuteWorkflow",
+            "invocation": "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
+            "state": "COMPLETE/FAILED",
+            "owner": "root",
+            "soleHandle": 44976,
+            "fullMatrixRun": false,
+            "resultBoundary": "No actual fresh placement, skips/pass or successful teardown claim yet",
+            "child": "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
+            "deviceTargets": {
+              "KVM": "FAILED TO BUILD",
+              "CUDA": "FAILED TO BUILD"
+            },
+            "testsExecuted": 0,
+            "actualDevicePlacementVerified": false,
+            "terminalProvenance": "Root sole-owner terminal BuildBuddy observation",
+            "buildFailure": {
+              "target": "//vdso:vdso.so",
+              "action": "C++ compile",
+              "reason": "Absolute undeclared GCC13 headers",
+              "headers": [
+                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+                "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h"
+              ],
+              "scope": "Build failed before device tests; no KVM/CUDA runtime qualification"
+            },
+            "preservedReuse": {
+              "remoteCacheHits": 2538,
+              "remoteActions": 30,
+              "scope": "Child observed reuse; unrelated cached work preserved, no speedup/full-matrix claim"
+            }
+          }
+        ],
+        "historicalBothTargetPrebuilds": [
+          {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47450304307",
+            "source": "db6d1d9989356c9144737f0394033f530017cbda",
+            "scope": "Both exact device binaries, build only with no VMs",
+            "state": "TERMINAL FAILURE",
+            "owner": "root",
+            "soleHandle": 47735,
+            "gate": "No new VM until terminal build proof",
+            "provenance": "Root sole-owner terminal observation",
+            "dedicatedPilotVMsStarted": false,
+            "buildFailure": {
+              "target": "//pkg/sentry/platform/systrap/sysmsg:sighandler_object",
+              "rule": "Existing genrule",
+              "mechanism": "LD expands to clang++, which links Scrt1.o and .note.ABI-tag",
+              "diagnostics": [
+                "Undefined main",
+                "Overlapping .crblob"
+              ],
+              "scope": "Freestanding link incompatibility after vDSO resolved; no device test or hardware execution"
+            }
           }
         ]
       },
-      "updatedAt": "2026-12-05T00:04:53.702748+00:00",
+      "updatedAt": "2026-12-05T00:33:55.724653+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -136074,16 +136216,16 @@
       "group": "rbe",
       "status": "open",
       "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
-      "updatedAt": "2026-12-04T23:42:52.764951+00:00",
-      "summary": "Exact signed e19f1e46df six-commit license PR is OPEN/MERGEABLE and ready-for-review on master. Every source tree matches the approved series; publication and all execution decisions are complete. Native CI and reviewer lifecycle remain; no all-green or merge claim.",
+      "updatedAt": "2026-12-05T00:33:55.724653+00:00",
+      "summary": "Published #18220 e19f1e46df has the demonstrated native Goimports failure. Exact 1a2fa00005 correction is now qualified and review-clear: nineteen blank lines in a separate prep before the identical checker, unchanged first five signed commits. Canonical 47453383970 passed all five lint checks and three governance tests (header 0.4s). One canonical #18220 exact amendment decision is pending; no upstream source edit yet.",
       "followup": {
         "owner": "root",
         "sourceHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
-        "curatedAt": "2026-12-04T23:42:52.764951+00:00",
-        "stage": "Published; normal native CI/review",
-        "disposition": "Approved six-commit source/DCO delivered as #18220 and independently verified by root.",
-        "nextAction": "Root follows normal #18220 exact-head native CI and actual reviewer requests. No duplicate outreach, execution override, source approval or source operation.",
-        "recheckCondition": "Actual native CI/review/source/landing event.",
+        "curatedAt": "2026-12-05T00:33:55.724653+00:00",
+        "stage": "Qualified formatting correction; exact canonical PR amendment decision pending",
+        "disposition": "Published #18220 e19f1e46df has the demonstrated native Goimports failure. Exact 1a2fa00005 correction is now qualified and review-clear: nineteen blank lines in a separate prep before the identical checker, unchanged first five signed commits. Canonical 47453383970 passed all five lint checks and three governance tests (header 0.4s). One canonical #18220 exact amendment decision is pending; no upstream source edit yet.",
+        "nextAction": "Tamir reviews exact 1a2fa00005 amendment on canonical #18220 using the standalone range-diff. Source approval includes DCO under the standing grant; do not ask again separately or edit upstream before approval.",
+        "recheckCondition": "Exact amendment decision or substantive new source feedback.",
         "publication": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
           "commits": 6,
@@ -136154,9 +136296,62 @@
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18220",
           "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013"
-        ]
+        ],
+        "nativeLintFailure": {
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "run": "https://github.com/gvisor/gvisor/actions/runs/47448598026",
+          "tool": "Goimports",
+          "failure": "Nineteen license notices directly adjacent to package declarations need blank lines",
+          "state": "FAILURE",
+          "sourceScope": "Actual formatting failure; not a source-body/header-policy change"
+        },
+        "pendingFormattingRevision": {
+          "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+          "change": "Separate nineteen-line blank-line preparation",
+          "checkerBytes": "Byte-equivalent; unchanged checker",
+          "runtimeCode": "No runtime statement change claimed",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47453383970",
+          "gateScope": "Canonical lint/governance",
+          "state": "Canonical gate SUCCESS; independent review CLEAR; exact amendment decision ready",
+          "soleOwner": "approved_delivery_batch",
+          "soleHandle": 46529,
+          "review": "CLEAR: all nineteen old/new blobs differ by exactly one blank line before package; no directives or other changes. First five SHAs unchanged; final checker raw binary diff identical.",
+          "publication": "Not delivered to current upstream head",
+          "gateResult": {
+            "lintChecksPassed": 5,
+            "governanceTestsPassed": 3,
+            "headerSeconds": 0.4
+          },
+          "formattingPreparation": "07f1b0f3cf7bd60e954c3fc216b60ffb9fa7e96c",
+          "sourceCommitURL": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+          "sourceURLVerified": true,
+          "DCOApprovalScope": "Standing source approval also authorizes new DCO/signing; no separate DCO question"
+        }
       },
-      "providerObservationPending": true
+      "providerObservationPending": true,
+      "refinement": {
+        "before": {
+          "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+          "base": "6d172662110f89073a3d8c21308e85c537183896"
+        },
+        "after": {
+          "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+          "base": "6d172662110f89073a3d8c21308e85c537183896"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+        "baseHead": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
+        "url": "https://github.com/tamird/gvisor/commit/1a2fa00005c6f6bff1fb2ad499dce08037ebab77",
+        "title": "Amend #18220 with the blank-line preparation",
+        "summary": "Approve exact 1a2fa00005 to fix the native Goimports failure with nineteen blank lines before the identical checker?",
+        "body": "Amend #18220 from e19f1e46df to exact 1a2fa00005? The new separate preparation inserts one blank line before package in nineteen files. The first five signed commits are unchanged; the final checker diff is byte-identical. No statements, directives or policy changes are added.\n\nCanonical lint/governance 47453383970 passed all five lint checks and three governance tests (header 0.4s). Independent exact old/new-blob review is clear. Your source approval includes DCO under the standing grant; no separate DCO question. No upstream edit before approval.",
+        "requestedAt": "2026-12-05T00:33:55.724653+00:00",
+        "reviewCommand": "git range-diff 6d17266211..e19f1e46df 6d17266211..1a2fa00005",
+        "approvalScope": "Exact source amendment and DCO/signing under standing authority"
+      }
     }
   ],
   "edges": [
@@ -179655,5 +179850,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T00:04:53.702748+00:00"
+  "updatedAt": "2026-12-05T00:33:55.724653+00:00"
 }
