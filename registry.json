@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T09:38:01.699228+00:00",
+    "updatedAt": "2026-12-05T09:50:32.253549+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139201,7 +139201,7 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "updatedAt": "2026-12-05T09:50:32.253549+00:00",
       "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.",
       "links": [
         {
@@ -139273,6 +139273,10 @@
         {
           "label": "Verified exact current 36-commit source",
           "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
+        },
+        {
+          "label": "Graph benchmark functional admission, no contrast",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47505565457/artifacts/15926238701"
         }
       ],
       "followup": {
@@ -140097,6 +140101,30 @@
           ],
           "limits": "Host-backed fake-server/socketpair fixtures; physical FUSE untested. Independent mmap work is not an analyzer acceptance gate.",
           "remainingSourceConditions": "Original broader performance and ARM64 KVM conditions preserved"
+        },
+        "graphBenchmarkAdmission": {
+          "owner": "root",
+          "native": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "RBEProjection": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "run": 47505565457,
+          "artifact": 15926238701,
+          "state": "PASS",
+          "architecture": "amd64",
+          "actualBenchmarkRows": [
+            "BenchmarkGraphSave",
+            "BenchmarkGraphLoad"
+          ],
+          "iterationsEach": 1,
+          "remoteCacheHits": 28,
+          "remoteProcesses": 5,
+          "pkgStateSourceChanges": 0,
+          "scope": "Actual one-iteration functional benchmark admission only, no measured contrast or A/A/A-B statistics. Zero pkg/state changes in the exact projection; no inference of equivalence, approval or hold retirement.",
+          "supersededPreparation": {
+            "run": 47505351643,
+            "result": "Bare source undefined buildbuddy config; stopped before build",
+            "disposition": "Superseded by established RBE projection, retained as failed preparation"
+          },
+          "nextAction": "Root follows remaining source/performance/worker conditions on substantive evidence; graph admission alone does not authorize further work or clear holds."
         }
       }
     },
@@ -168828,10 +168856,19 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T05:54:25.530815+00:00",
+      "updatedAt": "2026-12-05T09:50:32.253549+00:00",
       "group": "analysis",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "findings": [
+        {
+          "text": "Exact 1f0 graph benchmark admission 47505565457 passed on AMD64 through projection ac6e2a3b27: actual BenchmarkGraphSave and BenchmarkGraphLoad each emitted 1x rows, with 28 remote cache hits/five remote processes. There are zero pkg/state source changes in this projection. This is functional admission only: no measured contrast, source approval or hold retirement. Bare-source 47505351643 stopped before build on undefined buildbuddy config and remains superseded preparation evidence.",
+          "evidence": [
+            {
+              "label": "Exact graph benchmark admission, 1x rows only",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47505565457/artifacts/15926238701"
+            }
+          ]
+        },
         {
           "text": "Exact final native 7f7ff12d12→1f0f3547c8 syscall study 47482720905 completed all seven primary A/A controls and conditional A/B: 700 fresh unique child rows, 24 pairs per case/phase plus warmup, 0/35 flagged contrasts each phase at .01/35. Primary A/B medians range −0.487% to +1.409%; rounded per-arm primary 95% median CIs reach 3% (ancillary 5% AA / 4% AB). This supports only the measured cohort, not equivalence or a delta bound. Exact installed products/common drivers/images and matched Xeon 8370C local placement were verified; command/cleanup 0. Broader workload, FUSE mmap and ARM64 KVM holds remain.",
           "evidence": [
@@ -171993,6 +172030,30 @@
           ],
           "limits": "Host-backed fake-server/socketpair fixtures; physical FUSE untested. Independent mmap work is not an analyzer acceptance gate.",
           "remainingSourceConditions": "Original broader performance and ARM64 KVM conditions preserved"
+        },
+        "graphBenchmarkAdmission": {
+          "owner": "root",
+          "native": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "RBEProjection": "ac6e2a3b27fa0b31a2cecbe0e6902a9e9b67accb",
+          "run": 47505565457,
+          "artifact": 15926238701,
+          "state": "PASS",
+          "architecture": "amd64",
+          "actualBenchmarkRows": [
+            "BenchmarkGraphSave",
+            "BenchmarkGraphLoad"
+          ],
+          "iterationsEach": 1,
+          "remoteCacheHits": 28,
+          "remoteProcesses": 5,
+          "pkgStateSourceChanges": 0,
+          "scope": "Actual one-iteration functional benchmark admission only, no measured contrast or A/A/A-B statistics. Zero pkg/state changes in the exact projection; no inference of equivalence, approval or hold retirement.",
+          "supersededPreparation": {
+            "run": 47505351643,
+            "result": "Bare source undefined buildbuddy config; stopped before build",
+            "disposition": "Superseded by established RBE projection, retained as failed preparation"
+          },
+          "nextAction": "Root follows remaining source/performance/worker conditions on substantive evidence; graph admission alone does not authorize further work or clear holds."
         }
       },
       "comparisons": [
@@ -187482,5 +187543,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T09:38:01.699228+00:00"
+  "updatedAt": "2026-12-05T09:50:32.253549+00:00"
 }
