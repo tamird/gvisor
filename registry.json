@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T17:02:18.654909+00:00",
+    "updatedAt": "2026-12-05T18:07:54.348075+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19740,8 +19740,8 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T17:02:18.654909+00:00",
-      "summary": "Publicf11f74a unchanged. Old4b3af1c2 same-source lossy control completed24x30s pairs: all50 visits entered SACK, paired−0.258%[-2.451,+1.961]%. Unpublished equivalent2751529b7f current-base source passed six owning targets each ISA and both proxy builds. Root alone watches current same-worker A/A with gated A/B; no performance/source-publication conclusion yet.",
+      "updatedAt": "2026-12-05T18:07:54.348075+00:00",
+      "summary": "Unpublished2751529b7f remains held for throughput signal/paired uncertainty: A/B benchstat−2.99% p=.040, paired−1.489% CI[-5.025,+1.042]%, all100 transfers exercised SACK. One-visit profiles do not support speculative scoreboard optimization. Exact remote PacketImpact native/Netstack RACK passed; root owns full suite47551731925, old XML wrapper superseded.",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -19836,6 +19836,22 @@
         {
           "label": "Current proxy product build succeeded",
           "url": "https://github.com/tamird/gvisor/actions/runs/47544213450/artifacts/15942951489"
+        },
+        {
+          "label": "Current exact proxies:matched A/A then A/B throughput signal",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47544562012/artifacts/15944689795"
+        },
+        {
+          "label": "Exact cached-proxy one-visit CPU profiles,not optimization proof",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47550242228/artifacts/15945801738"
+        },
+        {
+          "label": "PacketImpact wire assertions passed; target XML reporting failed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47547655950/artifacts/15943439947"
+        },
+        {
+          "label": "Exact candidate remote native/Netstack RACK passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47551345269/artifacts/15945779118"
         }
       ],
       "refinement": {
@@ -19862,10 +19878,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Publicf11f74a unchanged. Old4b3af1c2 same-source lossy control completed24x30s pairs: all50 visits entered SACK, paired−0.258%[-2.451,+1.961]%. Unpublished equivalent2751529b7f current-base source passed six owning targets each ISA and both proxy builds. Root alone watches current same-worker A/A with gated A/B; no performance/source-publication conclusion yet.",
+        "disposition": "Unpublished2751529b7f remains held for throughput signal/paired uncertainty: A/B benchstat−2.99% p=.040, paired−1.489% CI[-5.025,+1.042]%, all100 transfers exercised SACK. One-visit profiles do not support speculative scoreboard optimization. Exact remote PacketImpact native/Netstack RACK passed; root owns full suite47551731925, old XML wrapper superseded.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
         "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Root alone observes existing current-source same-worker study47544562012:24x30s A/A, A/B only after predeclared±5%/zero gate and SACK every visit. Preserve source-scoped old control, real upstream drift, unpublished candidate and independent source/performance holds; no duplicate watch or publication/DCO ask.",
+        "nextAction": "Root retains2751529b7f throughput/paired-uncertainty hold and alone observes full existing PacketImpact suite47551731925. Exact remote native/Netstack RACK passed; old reporting wrapper47548120799 superseded with cancellation acknowledged. No unchanged benchmark retry, source approval or delivery.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -19906,9 +19922,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Root terminal current-source matched-study evidence or substantive source/workload feedback.",
+        "recheckCondition": "Original PacketImpact owner terminal reporting result or substantive source/performance diagnosis.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-05T17:02:18.654909+00:00",
+        "curatedAt": "2026-12-05T18:07:54.348075+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "candidate": {
           "head": "d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
@@ -20031,14 +20047,137 @@
           ],
           "matchedStudy": {
             "run": 47544562012,
-            "state": "Running at root handoff",
-            "soleWatcher": "root",
-            "identity": "Exact CAS proxy digests",
-            "firstPhase": "24x30s same-source",
-            "conditionalSecondPhase": "24x30s A/B only if same-source interval is contained in[-5,+5]% and includes zero",
-            "SACK": "Required on every visit"
+            "artifact": 15944689795,
+            "state": "TERMINAL; candidate held for throughput signal/paired uncertainty",
+            "identities": "Both exact proxy SHA and source identities verified",
+            "pairsPerPhase": 24,
+            "AA": {
+              "benchstatMbps": [
+                20.05,
+                20.1
+              ],
+              "reportedArmUncertaintyPercent": [
+                2,
+                1
+              ],
+              "p": 0.686,
+              "n": 24,
+              "pairedBoverA_95IntervalPercent": [
+                -1.515,
+                1.471
+              ],
+              "gate": "PASS"
+            },
+            "AB": {
+              "benchstatMbps": [
+                20.1,
+                19.5
+              ],
+              "reportedArmUncertaintyPercent": [
+                3,
+                2
+              ],
+              "changePercent": -2.99,
+              "p": 0.04,
+              "n": 24,
+              "pairedMedianBoverA_Percent": -1.489,
+              "paired95IntervalPercent": [
+                -5.025,
+                1.042
+              ]
+            },
+            "CPUtimeReported": {
+              "A": "39.33m",
+              "B": "38.50m",
+              "changePercent": -2.12,
+              "p": 0.046,
+              "units": "Original reported notation retained"
+            },
+            "SACK": "All100 transfers across both phases exercised recovery",
+            "descriptiveAlignedCounters": {
+              "retransmitsPer1000sent": [
+                5.227,
+                5.216
+              ],
+              "SACKentriesPer1000sent": [
+                4.406,
+                4.528
+              ],
+              "attribution": "None established"
+            },
+            "scope": "Current-source matched result, no equivalence/delivery or unchanged benchmark retry; throughput signal and paired uncertainty retain hold"
           },
           "scope": "Current functional/products admitted, remaining same-worker current-source calibration and conditional A/B. No publication/DCO decision yet"
+        },
+        "currentPacketImpact": {
+          "projection": "f52b8f8e2c",
+          "admissionHistory": [
+            {
+              "run": 47545594743,
+              "state": "No DUTs launched"
+            },
+            {
+              "run": 47546364417,
+              "state": "CAS logs show both fork/exec EACCES"
+            }
+          ],
+          "recoveredExecution": {
+            "run": 47547655950,
+            "artifact": 15943439947,
+            "staging": "Root-owned _main inputs and writable directories",
+            "assertions": "Every native/Netstack RACK case passed, including TestRACKRepeatedSACKAfterRTO",
+            "overallTargetResult": "Exit6: XML could not be written under Bazel private cache tree; not target PASS"
+          },
+          "reportingOnlyRetry": {
+            "run": 47548120799,
+            "state": "Superseded; cancellation acknowledged by original owner",
+            "soleWatcher": "root"
+          },
+          "scope": "No premature target pass/approval, source or host-policy change; no duplicate observer/rerun",
+          "permanentWorkerReusePoint": {
+            "route": "3f166fe971",
+            "historicalRun": 45653119622,
+            "settings": "Test-only root/Firecracker/IPv6, same two targets without sudo staging",
+            "Netstack": "PASS",
+            "native": "Assertions executed; failed unrelated TestRepeatedZeroWindowProbeThreshold Reno/CUBIC",
+            "scope": "Historical route reuse point for permanent worker qualification; not current-source target PASS or a new run request"
+          },
+          "currentRemoteRoute": {
+            "projection": "3aa8f667b3",
+            "source": "Exact candidate plus Bazel bootstrap and previous two-line PacketImpact route",
+            "run": 47551345269,
+            "artifact": 15945779118,
+            "state": "PASS",
+            "BEPstrategy": "remote for native and Netstack RACK",
+            "TestRACKRepeatedSACKAfterRTO": "PASS in both native and Netstack"
+          },
+          "fullExistingSuite": {
+            "run": 47551731925,
+            "state": "Live at owner handoff",
+            "soleWatcher": "root"
+          }
+        },
+        "currentCPUprofile": {
+          "run": 47550242228,
+          "artifact": 15945801738,
+          "products": "Exact cached baseline/candidate proxies",
+          "workload": "Same10ms/1%loss",
+          "visitsEach": 1,
+          "SACKrecoveries": [
+            234,
+            249
+          ],
+          "totalSampledCPUms": [
+            790,
+            750
+          ],
+          "SetPipeSampledMs": [
+            10,
+            10
+          ],
+          "candidateNewAccountingHelper": "Not sampled",
+          "interpretation": "Does not support speculative scoreboard optimization; no attribution of throughput result",
+          "scope": "One profile visit per arm, not new timing qualification"
         }
       },
       "outreachReviewClock": {
@@ -160476,7 +160615,7 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T17:02:18.654909+00:00",
+      "updatedAt": "2026-12-05T18:07:54.348075+00:00",
       "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
       "findings": [
         {
@@ -160747,7 +160886,7 @@
         "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
         "owner": "root",
-        "curatedAt": "2026-12-05T17:02:18.654909+00:00",
+        "curatedAt": "2026-12-05T18:07:54.348075+00:00",
         "nativeScheduleEvidence": {
           "workflow": "Refresh work map",
           "cron": "7,17,27,37,47,57 * * * *",
@@ -160767,9 +160906,11 @@
           "scope": "Missed recorded dispatch intervals despite ten-minute cron; provider reason unverified; no new scheduler"
         },
         "latestGuardFallback": {
-          "run": 47544772960,
+          "run": 47550968883,
+          "url": "https://github.com/tamird/gvisor/actions/runs/47550968883",
           "state": "SUCCESS",
-          "scope": "Single assigned snapshot-only fallback; all outreach skipped",
+          "providerCheckedAt": "2026-12-05T18:02:08.340969+00:00",
+          "scope": "Single due17:58:27 snapshot-only fallback; snapshot/Pages success, all outreach skipped",
           "owner": "approved_rebase_queue"
         },
         "scheduleDeliveryObservation": {
@@ -189979,5 +190120,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T17:02:18.654909+00:00"
+  "updatedAt": "2026-12-05T18:07:54.348075+00:00"
 }
