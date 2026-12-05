@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+    "updatedAt": "2026-12-05T08:57:19.616435+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142098,6 +142098,62 @@
         "requestedAt": "2026-12-05T07:51:20.622839+00:00",
         "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
       }
+    },
+    {
+      "id": "branch:buildkite-truncated-test-output",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/buildkite-truncated-test-output",
+      "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+      "title": "Recover Bazel test output omitted by CI",
+      "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+      "group": "analysis",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T08:57:19.616435+00:00",
+      "summary": "The existing --logs reader recovers annotated failed-target test logs only after Bazel omits oversized output, with structured per-target logs/errors and annotation deduplication. Owning Bazel tests and real archived First Pass 1444 recovery passed; peer review clear. One opening/DCO decision is pending.",
+      "evidence": [
+        {
+          "label": "Exact reviewed reader change",
+          "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59"
+        },
+        {
+          "label": "Archived First Pass 1444 used for actual CLI recovery",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/1444"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "curatedAt": "2026-12-05T08:57:19.616435+00:00",
+        "nextAction": "Tamir reviews exact 94e19f0fd for opening one upstream PR with DCO. Keep the existing --logs interface and artifact-read scope; no upstream publication before approval.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "scope": {
+          "files": 2,
+          "added": 43,
+          "removed": 2,
+          "behavior": "Only on the existing Bazel oversized-output marker, read annotated FAILED/TIMEOUT test artifacts; structured per-target log or log_error, repeated annotation entries deduplicated",
+          "interface": "Existing --logs, no new flag/general fetch mode"
+        },
+        "qualification": {
+          "owningBazelTest": "//tools/buildkite:buildkite_test PASS after deduplication",
+          "endToEnd": "Bazel-built CLI recovered exact failing KVM subtest and hop 0 statefile dump failed exit 128 from archived First Pass 1444",
+          "peerReview": "Read-only review clear; duplicate logging corrected in existing merge/fixture",
+          "limit": "Nested raw unreachable continuation remains available through the linked artifact, not claimed normalized."
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+        "title": "Open the Buildkite test log recovery fix?",
+        "summary": "Open one upstream PR with DCO for exact 94e19f0fd?",
+        "body": "Open one upstream PR for exact 94e19f0fd, with DCO? When Bazel omits oversized stdout/stderr, the existing --logs command reads the annotated FAILED/TIMEOUT targets’ linked test logs. It adds structured log/error details per target and deduplicates repeated annotations before reading them.\n\nBazel //tools/buildkite:buildkite_test passed after deduplication. The Bazel-built CLI recovered the archived First Pass 1444 failing KVM subtest and “hop 0 statefile dump failed: exit status 128”. Read-only peer review is clear. Nested raw “unreachable” output remains available through the artifact link; it is not claimed as normalized output.",
+        "requestedAt": "2026-12-05T08:57:19.616435+00:00",
+        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
+      }
     }
   ],
   "edges": [
@@ -186977,5 +187033,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T08:47:12.777078+00:00"
+  "updatedAt": "2026-12-05T08:57:19.616435+00:00"
 }
