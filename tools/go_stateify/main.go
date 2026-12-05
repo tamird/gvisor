@@ -516,7 +516,6 @@ func main() {
 					// implementations to be order-dependent.
 					if generateSaverLoader {
 						used.add("context", packageImport{path: "context"})
-						fmt.Fprintf(outputFile, "// +checklocksignore\n")
 						fmt.Fprintf(outputFile, "func (%s *%s) StateSave(stateSinkObject %sSink) {\n", recv, ts.Name.Name, statePrefix)
 						fmt.Fprintf(outputFile, "	%s.beforeSave()\n", recv)
 						scanFields(x, scanFunctions{zerovalue: emitZeroCheck})
@@ -543,7 +542,6 @@ func main() {
 					//
 					// N.B. See the comment above for the save method.
 					if generateSaverLoader {
-						fmt.Fprintf(outputFile, "// +checklocksignore\n")
 						fmt.Fprintf(outputFile, "func (%s *%s) StateLoad(ctx context.Context, stateSourceObject %sSource) {\n", recv, ts.Name.Name, statePrefix)
 						scanFields(x, scanFunctions{normal: emitLoad, wait: emitLoadWait})
 						scanFields(x, scanFunctions{value: emitLoadValue})
@@ -559,7 +557,6 @@ func main() {
 						// Generate the methods called by LoadValueTo and
 						// AfterLoadTo.
 						if hasValues {
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateLoadValue(ctx context.Context, stateSlot int, stateValue any) {\n", recv, ts.Name.Name)
 							fmt.Fprintf(outputFile, "	switch stateSlot {\n")
 							scanFields(x, scanFunctions{value: emitLoadValueCase})
@@ -567,7 +564,6 @@ func main() {
 							fmt.Fprintf(outputFile, "}\n\n")
 						}
 						if hasAfterLoad {
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateAfterLoad(ctx context.Context) {\n", recv, ts.Name.Name)
 							fmt.Fprintf(outputFile, "	%s.afterLoad(ctx)\n", recv)
 							fmt.Fprintf(outputFile, "}\n\n")
@@ -619,11 +615,9 @@ func main() {
 						fmt.Fprintf(outputFile, "}\n\n")
 						if generateSaverLoader {
 							used.add("context", packageImport{path: "context"})
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateSave(stateSinkObject %sSink) {\n", recv, ts.Name.Name, statePrefix)
 							fmt.Fprintf(outputFile, "	(*%s)(%s).StateSave(stateSinkObject)\n", typeName, recv)
 							fmt.Fprintf(outputFile, "}\n\n")
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateLoad(ctx context.Context, stateSourceObject %sSource) {\n", recv, ts.Name.Name, statePrefix)
 							fmt.Fprintf(outputFile, "	(*%s)(%s).StateLoad(ctx, stateSourceObject)\n", typeName, recv)
 							fmt.Fprintf(outputFile, "}\n\n")
