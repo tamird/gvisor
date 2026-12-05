@@ -17,6 +17,7 @@ package tests
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/gob"
 	"fmt"
 	"io"
@@ -24,6 +25,7 @@ import (
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/state"
+	"gvisor.dev/gvisor/pkg/state/pretty"
 )
 
 // buildPtrObject builds a benchmark object.
@@ -236,6 +238,37 @@ func BenchmarkGraphLoad(b *testing.B) {
 		if _, err := state.Load(context.Background(), &r, &root); err != nil {
 			b.Fatalf("load failed: %v", err)
 		}
+	}
+}
+
+// BenchmarkGraphPrint measures output formatting of the same large graph used
+// by the save and load benchmarks.
+func BenchmarkGraphPrint(b *testing.B) {
+	prev := state.GraphEngineEnabled()
+	state.EnableGraphEngine(true)
+	defer state.EnableGraphEngine(prev)
+
+	var graph bytes.Buffer
+	root := randomGraph(1, graphOptions{nodes: benchGraphNodes, all: true})
+	if _, err := state.Save(context.Background(), &graph, root); err != nil {
+		b.Fatal(err)
+	}
+	fmt.Printf("input-sha256: %x\n", sha256.Sum256(graph.Bytes()))
+	for _, mode := range []struct {
+		name  string
+		print func(io.Writer, io.Reader) error
+	}{
+		{name: "text", print: pretty.PrintText},
+		{name: "html", print: pretty.PrintHTML},
+	} {
+		b.Run(mode.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				if err := mode.print(io.Discard, bytes.NewReader(graph.Bytes())); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
 	}
 }
 
