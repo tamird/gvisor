@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T00:55:59.018756+00:00",
+    "updatedAt": "2026-12-05T01:11:56.246634+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12770,12 +12770,12 @@
       "url": "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
       "group": "rbe",
       "status": "Delivered as #18220",
-      "updatedAt": "2026-12-05T00:55:59.018756+00:00",
-      "summary": "Approved #18220 blank-line amendment delivered at signed/DCO 788317dd2e: seven commits, first five signed SHAs unchanged, separate nineteen-blank-line prep and identical checker patch. Native head/body/all signatures verified, MERGEABLE, DCO SUCCESS; Do and other checks running, First Pass pending. Existing Etienne/fvoznika/relkochta requests preserved; no contributor decision remains.",
+      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
+      "summary": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow changed native CI and existing maintainer requests on exact 788317dd2e. Reuse qualified source evidence; no duplicate outreach, source approval, CI dispatch or rerun.",
-        "recheckCondition": "Exact-head CI completion or substantive new maintainer feedback.",
+        "nextAction": "Tamir reviews exact 7b6f22d5a amendment and revised first-commit DCO via the standalone range-diff on canonical #18220. Prior approved delivery stays settled; no source push before this decision.",
+        "recheckCondition": "Exact new amendment decision or substantive changed source feedback.",
         "observedAt": "2026-11-17T19:58:25.300858+00:00",
         "sourceHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
         "historicalExtractionScopes": [
@@ -13429,9 +13429,9 @@
             "owner": "root"
           }
         ],
-        "curatedAt": "2026-12-05T00:55:59.018756+00:00",
-        "disposition": "Approved #18220 blank-line amendment delivered at signed/DCO 788317dd2e: seven commits, first five signed SHAs unchanged, separate nineteen-blank-line prep and identical checker patch. Native head/body/all signatures verified, MERGEABLE, DCO SUCCESS; Do and other checks running, First Pass pending. Existing Etienne/fvoznika/relkochta requests preserved; no contributor decision remains.",
-        "stage": "Published approved amendment; native CI and maintainer review pending",
+        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
+        "disposition": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
+        "stage": "Qualified current-master refresh; exact amendment decision pending",
         "historicalDependencies": [
           {
             "edge": {
@@ -13776,7 +13776,9 @@
           "observedAt": "2026-12-05T00:52:33.798221+00:00"
         },
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f"
+          "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "https://github.com/tamird/gvisor/actions/runs/47458881128"
         ],
         "historicalCommitSeries": [
           {
@@ -13873,7 +13875,38 @@
             "retry": "No push retry needed",
             "pushOverride": "Manually approved and executed; exact remote head verified"
           }
-        ]
+        ],
+        "currentMergeHeaderFailure": {
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "run": "https://github.com/gvisor/gvisor/actions/runs/47457437629",
+          "job": "https://github.com/gvisor/gvisor/actions/runs/47457437629/job/145474353551",
+          "mergeSource": "895062b348",
+          "files": [
+            "runsc/cmd/sandboxsetup/cpu_dma_latency_amd64_test.go",
+            "runsc/specutils/regular_file.go",
+            "runsc/specutils/regular_file_test.go",
+            "tools/checklinkname/check_linkname_test.go"
+          ],
+          "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
+          "provenance": "Root exact failed merge/candidate comparison"
+        },
+        "pendingFormattingRevision": {
+          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
+          "deltaAgainstFailedMerge": "Only four inserted s bytes",
+          "laterSixCommits": "range-diff =",
+          "checkerDiff": "Identical",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
+          "gateResult": {
+            "nativeLintChecksPassed": 5,
+            "governanceAndHeaderTestsPassed": 3
+          },
+          "review": "CLEAR",
+          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
+          "publication": "Not delivered; exact amendment decision pending"
+        }
       },
       "evidence": [
         {
@@ -125253,13 +125286,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision.",
+      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision.",
-        "nextAction": "Root evaluates a supported narrowly scoped worker policy for the confirmed AppArmor boundary. No broad host policy toggle, privilege change, new user decision or matrix execution from this handoff.",
-        "recheckCondition": "Root establishes an in-scope supported worker policy and later authorized fresh workload/placement/teardown evidence.",
+        "disposition": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision. Pinned executor v2.329.0 has literal empty ApparmorProfile/TODO; Ubuntu requires a specific application profile. Current release cannot select one through OCI. Root owns supported scoped policy assessment; no new decision.",
+        "nextAction": "Root follows a supported narrowly scoped worker policy: pinned BuildBuddy v2.329.0 does not select a named OCI AppArmor profile. No broad host policy toggle, policy/capability change or new user decision. Matrix remains held.",
+        "recheckCondition": "Supported scoped policy path and later authorized fresh workload/placement/teardown evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125299,7 +125332,7 @@
           "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
           "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354"
         ],
-        "curatedAt": "2026-12-05T00:49:47.641258+00:00",
+        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125890,7 +125923,7 @@
             "NATCount": 0,
             "inventoryScope": "Root verified empty Terraform state and instance/disk/router inventories after diagnostic window"
           },
-          "nextRequirements": "Root evaluates a supported narrowly scoped worker policy for the confirmed AppArmor boundary. No broad host policy toggle, privilege change, new user decision or matrix execution from this handoff.",
+          "nextRequirements": "Root follows a supported narrowly scoped worker policy: pinned BuildBuddy v2.329.0 does not select a named OCI AppArmor profile. No broad host policy toggle, policy/capability change or new user decision. Matrix remains held.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -126122,7 +126155,16 @@
             "currentOCIImplementation": "Existing BuildBuddy OCI code does not select an AppArmor profile, per root inspection",
             "privilegeExpansion": false,
             "policyChange": false,
-            "owner": "root"
+            "owner": "root",
+            "namedProfileSelection": {
+              "executorVersion": "v2.329.0",
+              "OCIField": "ApparmorProfile: \"\"",
+              "implementation": "Literal empty profile with TODO; no named OCI AppArmor profile selection in this release",
+              "source": "https://github.com/buildbuddy-io/buildbuddy/blob/v2.329.0/enterprise/server/remote_execution/containers/ociruntime/ociruntime.go#L1297-L1298",
+              "UbuntuRequirement": "Specific application profile needed for restricted unprivileged user namespaces",
+              "documentation": "https://documentation.ubuntu.com/security/security-features/privilege-restriction/apparmor/",
+              "provenance": "Root pinned implementation and official Ubuntu documentation inspection"
+            }
           }
         },
         "historicalDevicePilotMilestones": [
@@ -127627,7 +127669,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-05T00:49:47.641258+00:00",
+      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -136399,16 +136441,16 @@
       "group": "rbe",
       "status": "open",
       "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-      "updatedAt": "2026-12-05T00:55:59.018756+00:00",
-      "summary": "Approved #18220 blank-line amendment delivered at signed/DCO 788317dd2e: seven commits, first five signed SHAs unchanged, separate nineteen-blank-line prep and identical checker patch. Native head/body/all signatures verified, MERGEABLE, DCO SUCCESS; Do and other checks running, First Pass pending. Existing Etienne/fvoznika/relkochta requests preserved; no contributor decision remains.",
+      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
+      "summary": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
       "followup": {
         "owner": "root",
         "sourceHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
-        "curatedAt": "2026-12-05T00:55:59.018756+00:00",
-        "stage": "Published approved amendment; native CI and maintainer review pending",
-        "disposition": "Approved #18220 blank-line amendment delivered at signed/DCO 788317dd2e: seven commits, first five signed SHAs unchanged, separate nineteen-blank-line prep and identical checker patch. Native head/body/all signatures verified, MERGEABLE, DCO SUCCESS; Do and other checks running, First Pass pending. Existing Etienne/fvoznika/relkochta requests preserved; no contributor decision remains.",
-        "nextAction": "Follow changed native CI and existing maintainer requests on exact 788317dd2e. Reuse qualified source evidence; no duplicate outreach, source approval, CI dispatch or rerun.",
-        "recheckCondition": "Exact-head CI completion or substantive new maintainer feedback.",
+        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
+        "stage": "Qualified current-master refresh; exact amendment decision pending",
+        "disposition": "Published #18220 788317dd2e remains unchanged. Its native merge header check failed on four newly landed master notices. Exact refreshed 7b6f22d5a on a4b9957762 changes only four s bytes versus the failed merge, folded into the first HTTPS preparation; later six commits range-diff = and checker diff identical. Canonical 47458881128 passed all five lint checks and all three governance/header tests; independent review clear. One canonical exact amendment/DCO decision is pending.",
+        "nextAction": "Tamir reviews exact 7b6f22d5a amendment and revised first-commit DCO via the standalone range-diff on canonical #18220. Prior approved delivery stays settled; no source push before this decision.",
+        "recheckCondition": "Exact new amendment decision or substantive changed source feedback.",
         "publication": {
           "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
           "commits": 7,
@@ -136491,7 +136533,9 @@
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18220",
           "https://github.com/tamird/gvisor/commit/e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
-          "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f"
+          "https://github.com/tamird/gvisor/commit/788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "https://github.com/tamird/gvisor/actions/runs/47458881128"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
@@ -136547,7 +136591,38 @@
               "base": "6d172662110f89073a3d8c21308e85c537183896"
             }
           }
-        ]
+        ],
+        "currentMergeHeaderFailure": {
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "run": "https://github.com/gvisor/gvisor/actions/runs/47457437629",
+          "job": "https://github.com/gvisor/gvisor/actions/runs/47457437629/job/145474353551",
+          "mergeSource": "895062b348",
+          "files": [
+            "runsc/cmd/sandboxsetup/cpu_dma_latency_amd64_test.go",
+            "runsc/specutils/regular_file.go",
+            "runsc/specutils/regular_file_test.go",
+            "tools/checklinkname/check_linkname_test.go"
+          ],
+          "diagnosis": "New master Go notices retain HTTP URLs; proposed refreshed merge differs by only four inserted s bytes",
+          "provenance": "Root exact failed merge/candidate comparison"
+        },
+        "pendingFormattingRevision": {
+          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9",
+          "publicHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "change": "Refresh on current master and fold four newly landed notice HTTPS corrections into the existing first preparation",
+          "deltaAgainstFailedMerge": "Only four inserted s bytes",
+          "laterSixCommits": "range-diff =",
+          "checkerDiff": "Identical",
+          "gate": "https://github.com/tamird/gvisor/actions/runs/47458881128",
+          "gateResult": {
+            "nativeLintChecksPassed": 5,
+            "governanceAndHeaderTestsPassed": 3
+          },
+          "review": "CLEAR",
+          "DCOApprovalScope": "Revised first commit DCO; prior settled approval preserved",
+          "publication": "Not delivered; exact amendment decision pending"
+        }
       },
       "providerObservationPending": true,
       "settledReviews": [
@@ -136570,7 +136645,30 @@
           "publishedHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
           "note": "Tamir exact LGTM authorized amendment and DCO. Signed identical-source seven-commit publication and native head/body/commit verification complete."
         }
-      ]
+      ],
+      "refinement": {
+        "before": {
+          "head": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+          "base": "6d172662110f89073a3d8c21308e85c537183896"
+        },
+        "after": {
+          "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+          "base": "a4b9957762171091a4c5ce9fd823d2fe8e67ffc9"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+        "baseHead": "788317dd2e2f1bd500f132ef4050e41800a36a3f",
+        "url": "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
+        "title": "Amend #18220 for the four new master notices",
+        "summary": "Approve exact 7b6f22d5a and revised first-commit DCO?",
+        "body": "Amend #18220 from 788317dd2e to exact 7b6f22d5a on current master a4b9957762? Against the failed native merge, the source differs only by four inserted s bytes in newly landed Go notice URLs, folded into the existing first HTTPS preparation. The later six commits range-diff = and the checker diff is identical.\n\nCanonical native lint and governance/header 47458881128 passed all five lint checks and all three tests. Independent review is clear. This decision covers the revised first commit and its DCO; the prior approval remains settled.",
+        "requestedAt": "2026-12-05T01:11:56.246634+00:00",
+        "reviewCommand": "git range-diff 6d17266211..788317dd2e a4b9957762..7b6f22d5a",
+        "approvalScope": "Exact amendment and revised first-commit DCO"
+      }
     }
   ],
   "edges": [
@@ -180069,5 +180167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T00:55:59.018756+00:00"
+  "updatedAt": "2026-12-05T01:11:56.246634+00:00"
 }
