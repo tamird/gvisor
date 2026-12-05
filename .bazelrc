@@ -93,3 +93,7 @@ build:source-presubmit-arm64 --config=aarch64
 build:source-presubmit-arm64 --host_platform=//tools/bazeldefs:linux_arm64
 build:source-presubmit-arm64 --extra_execution_platforms=//tools/bazeldefs:linux_arm64
 build:source-presubmit-arm64 --remote_default_exec_properties=Arch=arm64
+
+# Fork qualification supplies credentials through the existing helper.
+build:buildbuddy --remote_executor=grpcs://remote.buildbuddy.io
+build:buildbuddy --remote_cache=grpcs://remote.buildbuddy.io
