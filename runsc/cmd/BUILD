@@ -126,6 +126,12 @@ go_test(
         "//runsc",  # keep
     ],
     embed = [":cmd"],
+    exec_properties = {
+        "test.dockerUser": "root",
+        "test.network": "off",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     deps = [
         "//pkg/abi/linux",
         "//pkg/control/server",
