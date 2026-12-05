@@ -11,7 +11,8 @@ supplier=e5554a6b849e03d8745be7692702324bda27a3a0
 work="$RUNNER_TEMP/qualification"
 src="$work/buildbuddy"
 sudo git init --quiet "$src"
-sudo git -C "$src" fetch --no-tags --depth=2 https://github.com/tamird/buildbuddy.git "$supplier"
+sudo git -C "$src" remote add origin https://github.com/tamird/buildbuddy.git
+sudo git -C "$src" fetch --no-tags --depth=2 origin "$supplier"
 sudo git -C "$src" checkout --quiet --detach FETCH_HEAD
 test "$(sudo git -C "$src" rev-parse HEAD)" = "$supplier"
 test "$(sudo git -C "$src" show -s --format=%P HEAD)" = e6dabacadfb05b00ab505fdb2abfc2acf09d7d9b
@@ -26,7 +27,8 @@ chmod 700 "$bazel"
 
 (
   cd "$src"
-  timeout 35m sudo "$bazel" test --strategy=TestRunner=local --nocache_test_results \
+  timeout 35m sudo "$bazel" test --config=tests-docker --bes_backend= \
+    --strategy=TestRunner=local --nocache_test_results \
     --test_sharding_strategy=disabled --test_timeout=120 --test_output=all \
     --test_filter='^(TestRun|TestCreateExecRemove)$' \
     --build_event_json_file="$RESULT_DIR/provider-events.json" \
