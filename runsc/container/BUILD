@@ -78,6 +78,12 @@ go_test(
         "//test/cmd/test_app",
     ],
     embed = [":container"],
+    exec_properties = {
+        "test.dockerUser": "root",
+        "test.network": "off",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     shard_count = most_shards,
     tags = ["requires-kvm"],
     deps = [
