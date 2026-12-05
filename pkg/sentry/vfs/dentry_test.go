@@ -172,9 +172,11 @@ func (s *dentryTestSystem) walk(rp *ResolvingPath) error {
 	return walkDirDotDot(s.ctx, rp, s.rootVD, s.childD)
 }
 
+// +checklocksacquire:s.renameD1.vfsd.mu
+// +checklocksacquire:s.renameD2.vfsd.mu
 func (s *dentryTestSystem) beginRename(t *testing.T) RenameHandle {
 	t.Helper()
-	handle, err := s.vfsObj.PrepareRenameDentry(s.mntns, s.renameD1.dentry(), s.renameD2.dentry())
+	handle, err := s.vfsObj.PrepareRenameDentry(s.mntns, &s.renameD1.vfsd, &s.renameD2.vfsd)
 	if err != nil {
 		t.Fatalf("PrepareRenameDentry failed: %v", err)
 	}
@@ -182,8 +184,10 @@ func (s *dentryTestSystem) beginRename(t *testing.T) RenameHandle {
 	return handle
 }
 
+// +checklocksrelease:s.renameD1.vfsd.mu
+// +checklocksrelease:s.renameD2.vfsd.mu
 func (s *dentryTestSystem) endRename(handle *RenameHandle) {
-	s.vfsObj.AbortRenameDentry(handle, s.renameD1.dentry(), s.renameD2.dentry())
+	s.vfsObj.AbortRenameDentry(handle, &s.renameD1.vfsd, &s.renameD2.vfsd)
 }
 
 func (s *dentryTestSystem) completeRename(t *testing.T) {
