@@ -236,6 +236,8 @@ jobs:
           for target in "${targets[@]}"; do
             [[ "$target" == //* || "$target" == @*//* ]]
           done
+          # Stage the control checkout's helper before checkout of the tested source.
+          install -m 700 tools/buildbuddy/credential_helper.py "$RUNNER_TEMP/buildbuddy-credential-helper"
           git fetch --depth=1 --no-tags --no-write-fetch-head origin "$SOURCE"
           git checkout --detach "$SOURCE"
           test "$(git rev-parse HEAD)" = "$SOURCE"
@@ -245,10 +247,6 @@ jobs:
           BAZEL_INSTALL_DIR: ${{ runner.temp }}/bazel-qualification
           BAZEL_INSTALL_ADD_PATH: 'false'
         run: *install_bazel
-      - name: Build the credential helper
-        run: |
-          set -euo pipefail
-          "$RUNNER_TEMP/bazel-qualification/bazel" build --announce_rc=false //tools/buildbuddy:credential_helper
       - name: Run Bazel correctness targets
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
@@ -264,7 +262,7 @@ jobs:
           umask 077
           printf '%s' "$BUILDBUDDY_API_KEY" > "$BUILDBUDDY_API_KEY_FILE"
           unset BUILDBUDDY_API_KEY
-          helper=$(realpath bazel-bin/tools/buildbuddy/credential_helper)
+          helper="$RUNNER_TEMP/buildbuddy-credential-helper"
           test -x "$helper"
           read -r -a targets <<< "$TARGETS"
           python3 - <<'PY' > "$results/bazel-options"
