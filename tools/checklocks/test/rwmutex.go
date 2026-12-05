@@ -113,6 +113,13 @@ func (tc *oneReadGuardStruct) conflictingInternalLock() bool { // +checklocksfai
 	return false
 }
 
+// +checklocksacquire:tc.mu
+// +checklocksbacking:tc.internal
+func (tc *oneReadGuardStruct) missingBackingLock() {
+	tc.mu.Lock()
+	return // +checklocksfail=without holding backing lock
+}
+
 func testRWAccessInvalidWrite(tc *oneReadGuardStruct) {
 	tc.guardedField = 2 // +checklocksfail
 	tc.mu.RLock()
