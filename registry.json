@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T23:47:16.513187+00:00",
+    "updatedAt": "2026-12-05T23:53:40.782492+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145841,13 +145841,13 @@
       "id": "branch:bcr-overlay-file-fallback",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+      "head": "0f0be0db6a0e639de4bc755f297cedfd18a01787",
       "title": "Add an integrity-checked BCR overlay file fallback",
-      "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+      "url": "https://github.com/tamird/gvisor/commit/0f0be0db6a0e639de4bc755f297cedfd18a01787",
       "group": "bazel",
       "status": "Exact revised opening/DCO decision pending",
-      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
-      "summary": "Exact signed 3b26eb3b6 preserves the qualified BCR fallback tree and parent, adding ordered-fallback motivation and official Bazel references to the commit record. Existing archive mirror returns 404 for the libbpf overlay while BCR/raw return 200 and raw digest matches source.json; official archive URL returns 200. One exact opening/DCO decision remains pending.",
+      "updatedAt": "2026-12-05T23:53:40.782492+00:00",
+      "summary": "Exact 0f0be0db6a places bazel_downloader.cfg at the repository root and updates .bazelrc. Rewrite rules are unchanged; the commit cites official sequential-rewrite documentation and omits the reverse-order example. Cold exact cquery passed eBPF/libbpf with repository caches disabled. Original integrity/fall-through and archive-versus-overlay evidence remain scoped; one opening/DCO decision pending.",
       "links": [
         {
           "label": "Distinct merged archive-mirroring work #17311",
@@ -145874,16 +145874,24 @@
         {
           "label": "Exact signed ordered-fallback revision",
           "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8"
+        },
+        {
+          "label": "Exact root-config and documentation revision",
+          "url": "https://github.com/tamird/gvisor/commit/0f0be0db6a0e639de4bc755f297cedfd18a01787"
+        },
+        {
+          "label": "Cold exact uncached-repository cquery passed both labels",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47584507753/artifacts/15959774186"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+        "sourceHead": "0f0be0db6a0e639de4bc755f297cedfd18a01787",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T23:20:34.588645+00:00",
-        "stage": "Message-only source revision; exact opening/DCO decision pending",
-        "nextAction": "Tamir reviews exact 3b26eb3b6 for one upstream PR and DCO. Root delivers only after exact approval; archive mirror and overlay fallback remain distinct.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T23:53:40.782492+00:00",
+        "stage": "Root config/documentation revision qualified; exact opening/DCO decision pending",
+        "nextAction": "Tamir reviews exact 0f0be0db6a for one upstream PR with DCO. Root owns delivery after exact approval.",
+        "recheckCondition": "Exact contributor decision or substantive source feedback.",
         "qualification": {
           "isolatedFallback": {
             "run": 47533598829,
@@ -145905,7 +145913,7 @@
         "sourceScope": {
           "files": [
             ".bazelrc",
-            "tools/bazel-downloader.cfg"
+            "bazel_downloader.cfg"
           ],
           "added": 6,
           "primary": "bcr.bazel.build",
@@ -145940,6 +145948,33 @@
           "preserved": "Tree and parent identical; existing qualification reused",
           "record": "Explains ordered fallback; cites official downloader_config and Bazel paired-rewrite example",
           "openingApproval": false
+        },
+        "historicalMessageRevision": {
+          "prior": "ce5dad9337f5643d3ef72a6c94b6920b4e92189a",
+          "current": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+          "preserved": "Tree and parent identical; existing qualification reused",
+          "record": "Explains ordered fallback; cites official downloader_config and Bazel paired-rewrite example",
+          "openingApproval": false
+        },
+        "rootConfigRevision": {
+          "previous": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+          "current": "0f0be0db6a0e639de4bc755f297cedfd18a01787",
+          "config": "bazel_downloader.cfg at repository root",
+          "caller": ".bazelrc updated",
+          "rules": "Unchanged",
+          "documentation": "Official sequential rewrite docs only; reverse-order Bazel example omitted",
+          "coldExactCquery": {
+            "run": 47584507753,
+            "artifact": 15959774186,
+            "labels": [
+              "eBPF",
+              "libbpf"
+            ],
+            "repositoryCaches": "Disabled",
+            "result": "PASS both labels"
+          },
+          "retainedEvidence": "Original fall-through integrity and mirror-scope controls",
+          "scope": "Download/analysis admission, not compile or actual timeout reproduction"
         }
       },
       "settledReviews": [
@@ -145957,19 +145992,34 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T23:20:34.588645+00:00",
           "note": "Superseded by signed message-only 3b26eb3b6: tree and parent identical. No opening authorization was given."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+          "title": "Open the BCR overlay file fallback?",
+          "summary": "Approve exact source and one standalone upstream PR with DCO?",
+          "body": "Open one standalone upstream PR for exact 3b26eb3b6df7902fdbdd79cfdd194696840f27c8, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.\n\nThis signed revision changes the commit explanation only; tree and parent are identical. The explanation cites official Bazel downloader_config and Bazel’s paired rewrite example.",
+          "requestedAt": "2026-12-05T23:20:34.588645+00:00",
+          "approvalScope": "Exact 3b26eb3b6 source, DCO and opening one standalone upstream PR; no merge authority",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T23:53:40.782492+00:00",
+          "note": "User requested root-level config and corrected documentation reference; superseded by exact 0f0be0db6a. No opening approval."
         }
       ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+        "head": "0f0be0db6a0e639de4bc755f297cedfd18a01787",
         "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/3b26eb3b6df7902fdbdd79cfdd194696840f27c8",
+        "url": "https://github.com/tamird/gvisor/commit/0f0be0db6a0e639de4bc755f297cedfd18a01787",
         "title": "Open the BCR overlay file fallback?",
-        "summary": "Approve exact source and one standalone upstream PR with DCO?",
-        "body": "Open one standalone upstream PR for exact 3b26eb3b6df7902fdbdd79cfdd194696840f27c8, with DCO? Six added lines in .bazelrc and tools/bazel-downloader.cfg enable --downloader_config. bcr.bazel.build remains primary; only integrity-declared overlay files can fall back to BCR’s backing GitHub repository. Module metadata, patches and archives are not rewritten. Merged #17311 archive mirroring is separate.\n\nMain56557’s Java retry timed out fetching the libbpf BUILD overlay. Isolated missing-primary/positive-fallback controls verified the exact hash (47533598829/art15937629117). Exact projection6849c89293 passed Linux cquery for both labels with repository caches disabled (47534125585/art15938436685); Mac subdirectory bazel query confirmed the .bazelrc path. Independent review is clear. These are download/analysis checks, not a compile or reproduction of the actual timeout.\n\nApproval covers the exact source, DCO and one upstream PR opening, with no merge or auto-merge authority.\n\nThis signed revision changes the commit explanation only; tree and parent are identical. The explanation cites official Bazel downloader_config and Bazel’s paired rewrite example.",
-        "requestedAt": "2026-12-05T23:20:34.588645+00:00",
-        "approvalScope": "Exact 3b26eb3b6 source, DCO and opening one standalone upstream PR; no merge authority"
+        "summary": "Approve this exact source, DCO and one standalone upstream PR?",
+        "body": "Open one standalone upstream PR for exact 0f0be0db6a0e639de4bc755f297cedfd18a01787, with DCO? The downloader config now lives at repository-root bazel_downloader.cfg and .bazelrc points to it. The rewrite rules are unchanged: bcr.bazel.build stays primary, and integrity-declared overlay files can fall back to BCR’s backing GitHub repository. The commit cites official sequential rewrite documentation and omits the reverse-order Bazel example.\n\nCold exact cquery passed both eBPF and libbpf labels with repository caches disabled (47584507753/art15959774186). Original missing-primary/fall-through integrity controls and mirror-scope evidence remain applicable. The archive mirror returned 404 for the exact libbpf overlay, while BCR/raw returned 200 and the raw digest matched source.json; the official archive URL returned 200. These are download/analysis checks, not a compile or reproduction of the original timeout.",
+        "requestedAt": "2026-12-05T23:53:40.782492+00:00",
+        "approvalScope": "Exact 0f0be0db6a source, DCO and opening one standalone upstream PR; no merge authority"
       }
     },
     {
@@ -192247,5 +192297,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T23:47:16.513187+00:00"
+  "updatedAt": "2026-12-05T23:53:40.782492+00:00"
 }
