@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T09:50:32.253549+00:00",
+    "updatedAt": "2026-12-05T10:09:23.016724+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -78454,13 +78454,13 @@
       "repo": "google/gvisor",
       "number": 16803,
       "ref": "proposals/make-race-target-mode",
-      "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
+      "head": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
       "title": "Exercise the race-instrumented Sentry in the smoke test",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-17T19:27:27.069527+00:00",
-      "summary": "The Make race smoke test staged the ordinary Sentry and overlaid the race launcher. Stage a matched race release so the guest kernel also runs with the race detector. Select race mode on the Go binaries, keeping it out of host build tools.",
+      "updatedAt": "2026-12-05T10:09:23.016724+00:00",
+      "summary": "Equivalent #16803 recovery 00a9ebfda0 is MERGEABLE/APPROVED with existing DCO exact and green; fvoznika still requested. The same U0 patch ID 67f4640d is retained on 24d414c71. First Pass 4052 is pending and both Do 47507607905 lanes live at root verification; retrigger succeeded. Reviewer notice is posted. Prior race-smoke evidence keeps its original source identity; no new approval or CI pass is inferred.",
       "evidence": [
         {
           "label": "Native AMD64 Make smoke tests booted both guests, checked all eight files per release, and matched both installed launchers and Sentries to their explicitly built binaries",
@@ -78513,6 +78513,14 @@
         {
           "label": "Measured Sentry and Make exit statuses posted to Lucas",
           "url": "https://github.com/google/gvisor/pull/16803#discussion_r4457969052"
+        },
+        {
+          "label": "Exact equivalent recovery notice delivered",
+          "url": "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7436202633"
+        },
+        {
+          "label": "New exact-head First Pass 4052 pending",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4052"
         }
       ],
       "settledReviews": [
@@ -78551,10 +78559,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "d6deb3c8b96837af609b38a557590162bbbd979e",
+        "sourceHead": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Inspected the complete live conversation. Prior review body, state and submission time are unchanged; only its provider association and updated time differ. This is informational and does not establish a newly submitted human approval. GitHub aggregate review remains REVIEW_REQUIRED.",
-        "nextAction": "Follow maintainer review/reapproval and a current-source import after the identical-tree DCO replacement. The assisted approval text is unchanged and the earlier GORACE concern was already answered; no new source fix or reply is requested. Old export #16918 is closed, so do not continue waiting for it to land. Preserve the prior race-smoke evidence on its actual revision.\n\nRequired first-pass CI (source d6deb3c8b96837af609b38a557590162bbbd979e; observed 2026-11-17T19:29:29.454062+00:00): build 1494 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "Equivalent #16803 recovery 00a9ebfda0 is MERGEABLE/APPROVED with existing DCO exact and green; fvoznika still requested. The same U0 patch ID 67f4640d is retained on 24d414c71. First Pass 4052 is pending and both Do 47507607905 lanes live at root verification; retrigger succeeded. Reviewer notice is posted. Prior race-smoke evidence keeps its original source identity; no new approval or CI pass is inferred.",
+        "nextAction": "Root owns exact new-head First Pass 4052/Do terminal CI and follows the existing fvoznika request. Preserve earlier race-smoke source scopes and answered GORACE concern; old #16918 export is closed. No duplicate notice/request, source refresh, qualification or retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16803",
           "https://github.com/tamird/gvisor/commit/c58f36d4e",
@@ -78596,183 +78604,216 @@
           "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New substantive feedback or an edited review body; source/import head or status change; a new maintainer approval/reapproval decision.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
-        "attentionDispositions": [
+        "recheckCondition": "Root-owned actual current-head CI terminal, substantive review or import/dependency event.",
+        "historicalRecoveryDispositions": [
           {
-            "reason": "author-feedback",
-            "title": "Unchanged prior review association inspected after DCO amendment",
-            "nextAction": "Follow maintainer review/reapproval and a current-source import after the identical-tree DCO replacement. The assisted approval text is unchanged and the earlier GORACE concern was already answered; no new source fix or reply is requested. Old export #16918 is closed, so do not continue waiting for it to land. Preserve the prior race-smoke evidence on its actual revision.",
-            "evidence": [
-              "https://github.com/google/gvisor/pull/16803#pullrequestreview-5758240148"
-            ],
-            "binding": {
-              "reviewDecision": "REVIEW_REQUIRED",
-              "approvedHead": null,
-              "approvedAt": null,
-              "headCommittedAt": "2026-11-17T18:43:45Z",
-              "headIntroducedAt": "2026-11-17T18:43:52Z",
-              "headHistoryComplete": true,
-              "threads": {
-                "unresolved": 1,
-                "total": 1,
-                "complete": true
-              },
-              "feedback": {
-                "complete": true,
-                "items": [
-                  {
-                    "kind": "comment",
-                    "id": "IC_kwDOB9IlXs8AAAABlBQNsw",
-                    "url": "https://github.com/google/gvisor/pull/16803#issuecomment-6779309491",
-                    "body": "@manninglucas, could you check what CL 1013170437 needs to land? The public export (#16918) is still open. The internal checks passed.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 16803:c58f36d4e068c2b0aa31a207fabbb37e25b60472:manninglucas -->",
-                    "createdAt": "2026-11-10T21:08:30Z",
-                    "updatedAt": "2026-11-10T21:08:30Z",
-                    "author": {
-                      "login": "tamird",
-                      "__typename": "User"
-                    }
+            "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
+            "summary": "The Make race smoke test staged the ordinary Sentry and overlaid the race launcher. Stage a matched race release so the guest kernel also runs with the race detector. Select race mode on the Go binaries, keeping it out of host build tools.",
+            "nextAction": "Follow maintainer review/reapproval and a current-source import after the identical-tree DCO replacement. The assisted approval text is unchanged and the earlier GORACE concern was already answered; no new source fix or reply is requested. Old export #16918 is closed, so do not continue waiting for it to land. Preserve the prior race-smoke evidence on its actual revision.\n\nRequired first-pass CI (source d6deb3c8b96837af609b38a557590162bbbd979e; observed 2026-11-17T19:29:29.454062+00:00): build 1494 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+            "attentionDispositions": [
+              {
+                "reason": "author-feedback",
+                "title": "Unchanged prior review association inspected after DCO amendment",
+                "nextAction": "Follow maintainer review/reapproval and a current-source import after the identical-tree DCO replacement. The assisted approval text is unchanged and the earlier GORACE concern was already answered; no new source fix or reply is requested. Old export #16918 is closed, so do not continue waiting for it to land. Preserve the prior race-smoke evidence on its actual revision.",
+                "evidence": [
+                  "https://github.com/google/gvisor/pull/16803#pullrequestreview-5758240148"
+                ],
+                "binding": {
+                  "reviewDecision": "REVIEW_REQUIRED",
+                  "approvedHead": null,
+                  "approvedAt": null,
+                  "headCommittedAt": "2026-11-17T18:43:45Z",
+                  "headIntroducedAt": "2026-11-17T18:43:52Z",
+                  "headHistoryComplete": true,
+                  "threads": {
+                    "unresolved": 1,
+                    "total": 1,
+                    "complete": true
                   },
-                  {
-                    "kind": "review",
-                    "id": "PRR_kwDOB9IlXs8AAAABVmOIog",
-                    "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5744330914",
-                    "body": "Staging `//:release-race` cleanly gets `gvisor_sentry-race` into `RUNTIME_DIR/gvisor-bin/` without instrumenting host/exec Go build tools via `--config=race`.\n\n1. **`make smoke-race-tests` still exits `0` when the Sentry hits a data race (`Makefile:258`):** Go's race runtime defaults to `halt_on_error=0`, so `gvisor_sentry` logs `WARNING: DATA RACE` and finishes servicing `containerManager.Wait` (`ws = 0`); `runsc do` then `SIGKILL`s the sandbox in `defer ct.Destroy()` (`runsc/cmd/do.go:522`, `runsc/sandbox/sandbox.go:1919-1924`) and exits `0` (`runsc/cli/cli.go:329`). Setting `GORACE=halt_on_error=1` on the `smoke-race-tests` invocation makes `gvisor_sentry` abort immediately with code `66` (forwarded via `--TESTONLY-unsafe-nonroot=true` in `sandboxProcessEnv`), which propagates out of `runsc` and fails the target.\n\n---\n[🤖] This review is part of an experimental auto-review process to help speed up gVisor review velocity. It is a work in progress. Assisted-By: Claude",
-                    "state": "COMMENTED",
-                    "submittedAt": "2026-11-02T22:28:35Z",
-                    "updatedAt": "2026-11-02T22:28:35Z",
-                    "authorAssociation": "CONTRIBUTOR",
-                    "author": {
-                      "login": "manninglucas",
-                      "__typename": "User"
-                    },
-                    "commit": {
-                      "oid": "3e0709a90beefbc5dcbccfb6aa7115fab90b607b"
-                    }
+                  "feedback": {
+                    "complete": true,
+                    "items": [
+                      {
+                        "kind": "comment",
+                        "id": "IC_kwDOB9IlXs8AAAABlBQNsw",
+                        "url": "https://github.com/google/gvisor/pull/16803#issuecomment-6779309491",
+                        "body": "@manninglucas, could you check what CL 1013170437 needs to land? The public export (#16918) is still open. The internal checks passed.\n\nPosted by Codex on behalf of @tamird.\n\n<!-- gvisor-review-outreach 16803:c58f36d4e068c2b0aa31a207fabbb37e25b60472:manninglucas -->",
+                        "createdAt": "2026-11-10T21:08:30Z",
+                        "updatedAt": "2026-11-10T21:08:30Z",
+                        "author": {
+                          "login": "tamird",
+                          "__typename": "User"
+                        }
+                      },
+                      {
+                        "kind": "review",
+                        "id": "PRR_kwDOB9IlXs8AAAABVmOIog",
+                        "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5744330914",
+                        "body": "Staging `//:release-race` cleanly gets `gvisor_sentry-race` into `RUNTIME_DIR/gvisor-bin/` without instrumenting host/exec Go build tools via `--config=race`.\n\n1. **`make smoke-race-tests` still exits `0` when the Sentry hits a data race (`Makefile:258`):** Go's race runtime defaults to `halt_on_error=0`, so `gvisor_sentry` logs `WARNING: DATA RACE` and finishes servicing `containerManager.Wait` (`ws = 0`); `runsc do` then `SIGKILL`s the sandbox in `defer ct.Destroy()` (`runsc/cmd/do.go:522`, `runsc/sandbox/sandbox.go:1919-1924`) and exits `0` (`runsc/cli/cli.go:329`). Setting `GORACE=halt_on_error=1` on the `smoke-race-tests` invocation makes `gvisor_sentry` abort immediately with code `66` (forwarded via `--TESTONLY-unsafe-nonroot=true` in `sandboxProcessEnv`), which propagates out of `runsc` and fails the target.\n\n---\n[🤖] This review is part of an experimental auto-review process to help speed up gVisor review velocity. It is a work in progress. Assisted-By: Claude",
+                        "state": "COMMENTED",
+                        "submittedAt": "2026-11-02T22:28:35Z",
+                        "updatedAt": "2026-11-02T22:28:35Z",
+                        "authorAssociation": "CONTRIBUTOR",
+                        "author": {
+                          "login": "manninglucas",
+                          "__typename": "User"
+                        },
+                        "commit": {
+                          "oid": "3e0709a90beefbc5dcbccfb6aa7115fab90b607b"
+                        }
+                      },
+                      {
+                        "kind": "review",
+                        "id": "PRR_kwDOB9IlXs8AAAABVxvzGg",
+                        "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5756416794",
+                        "body": "",
+                        "state": "COMMENTED",
+                        "submittedAt": "2026-11-03T17:06:31Z",
+                        "updatedAt": "2026-11-03T17:06:31Z",
+                        "authorAssociation": "CONTRIBUTOR",
+                        "author": {
+                          "login": "tamird",
+                          "__typename": "User"
+                        },
+                        "commit": {
+                          "oid": "c58f36d4e068c2b0aa31a207fabbb37e25b60472"
+                        }
+                      },
+                      {
+                        "kind": "review",
+                        "id": "PRR_kwDOB9IlXs8AAAABVzfFlA",
+                        "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5758240148",
+                        "body": "LGTM. `smoke-race-tests` now sets `GORACE=halt_on_error=1`. Because `--TESTONLY-unsafe-nonroot` keeps the parent environment, the setting reaches `gvisor_sentry-race`, so a race in the Sentry fails the target instead of passing silently. The rest of the PR is unchanged since the last review.\r\n\r\n---\r\n[🤖] This review is part of an experimental auto-review process to help speed up gVisor review velocity. It is a work in progress. Assisted-By: Claude Opus",
+                        "state": "APPROVED",
+                        "submittedAt": "2026-11-03T19:24:10Z",
+                        "updatedAt": "2026-11-17T18:43:50Z",
+                        "authorAssociation": "CONTRIBUTOR",
+                        "author": {
+                          "login": "manninglucas",
+                          "__typename": "User"
+                        },
+                        "commit": {
+                          "oid": "d6deb3c8b96837af609b38a557590162bbbd979e"
+                        }
+                      },
+                      {
+                        "kind": "inline",
+                        "threadId": "PRRT_kwDOB9IlXs6y5JRQ",
+                        "isResolved": false,
+                        "isOutdated": true,
+                        "path": "Makefile",
+                        "line": null,
+                        "id": "PRRC_kwDOB9IlXs8AAAABCSePLQ",
+                        "url": "https://github.com/google/gvisor/pull/16803#discussion_r4448554797",
+                        "body": "Without `GORACE=halt_on_error=1`, `smoke-race-tests` still exits `0` when `gvisor_sentry` detects a data race: Go's race runtime defaults to `halt_on_error=0`, so `gvisor_sentry` logs `WARNING: DATA RACE`, lets `true` exit `0`, and returns `ws = 0` from `containerManager.Wait`; `runsc do` then `SIGKILL`s the sandbox in `defer ct.Destroy()` (`runsc/cmd/do.go:522`, `runsc/sandbox/sandbox.go:1919-1924`) and exits with the container's status (`0`).\n\nPrefixing this command with `GORACE=halt_on_error=1` (forwarded into `gvisor_sentry` by `sandboxProcessEnv` because `--TESTONLY-unsafe-nonroot=true` is set, matching `Makefile:311`) makes `gvisor_sentry` exit `66` immediately on the first race so `Sandbox.Wait` propagates exit `66`:\n```suggestion\n\t@GORACE=halt_on_error=1 $(RUNTIME_BIN) --alsologtostderr --network none --debug --TESTONLY-unsafe-nonroot=true --rootless do true\n```",
+                        "createdAt": "2026-11-02T22:28:35Z",
+                        "updatedAt": "2026-11-02T22:28:35Z",
+                        "author": {
+                          "login": "manninglucas",
+                          "__typename": "User"
+                        }
+                      },
+                      {
+                        "kind": "inline",
+                        "threadId": "PRRT_kwDOB9IlXs6y5JRQ",
+                        "isResolved": false,
+                        "isOutdated": true,
+                        "path": "Makefile",
+                        "line": null,
+                        "id": "PRRC_kwDOB9IlXs8AAAABCbc1nA",
+                        "url": "https://github.com/google/gvisor/pull/16803#discussion_r4457969052",
+                        "body": "The race smoke target runs the matched launcher and Sentry with GORACE=halt_on_error=1. With an injected race, the child exited 66 and make exited 2.\n\nPosted by Codex on behalf of @tamird.",
+                        "createdAt": "2026-11-03T17:06:31Z",
+                        "updatedAt": "2026-11-03T17:06:31Z",
+                        "author": {
+                          "login": "tamird",
+                          "__typename": "User"
+                        }
+                      }
+                    ]
                   },
-                  {
-                    "kind": "review",
-                    "id": "PRR_kwDOB9IlXs8AAAABVxvzGg",
-                    "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5756416794",
-                    "body": "",
-                    "state": "COMMENTED",
-                    "submittedAt": "2026-11-03T17:06:31Z",
-                    "updatedAt": "2026-11-03T17:06:31Z",
-                    "authorAssociation": "CONTRIBUTOR",
-                    "author": {
-                      "login": "tamird",
-                      "__typename": "User"
-                    },
-                    "commit": {
-                      "oid": "c58f36d4e068c2b0aa31a207fabbb37e25b60472"
-                    }
-                  },
-                  {
-                    "kind": "review",
-                    "id": "PRR_kwDOB9IlXs8AAAABVzfFlA",
-                    "url": "https://github.com/google/gvisor/pull/16803#pullrequestreview-5758240148",
-                    "body": "LGTM. `smoke-race-tests` now sets `GORACE=halt_on_error=1`. Because `--TESTONLY-unsafe-nonroot` keeps the parent environment, the setting reaches `gvisor_sentry-race`, so a race in the Sentry fails the target instead of passing silently. The rest of the PR is unchanged since the last review.\r\n\r\n---\r\n[🤖] This review is part of an experimental auto-review process to help speed up gVisor review velocity. It is a work in progress. Assisted-By: Claude Opus",
-                    "state": "APPROVED",
-                    "submittedAt": "2026-11-03T19:24:10Z",
-                    "updatedAt": "2026-11-17T18:43:50Z",
-                    "authorAssociation": "CONTRIBUTOR",
-                    "author": {
-                      "login": "manninglucas",
-                      "__typename": "User"
-                    },
-                    "commit": {
-                      "oid": "d6deb3c8b96837af609b38a557590162bbbd979e"
-                    }
-                  },
-                  {
-                    "kind": "inline",
-                    "threadId": "PRRT_kwDOB9IlXs6y5JRQ",
-                    "isResolved": false,
-                    "isOutdated": true,
-                    "path": "Makefile",
-                    "line": null,
-                    "id": "PRRC_kwDOB9IlXs8AAAABCSePLQ",
-                    "url": "https://github.com/google/gvisor/pull/16803#discussion_r4448554797",
-                    "body": "Without `GORACE=halt_on_error=1`, `smoke-race-tests` still exits `0` when `gvisor_sentry` detects a data race: Go's race runtime defaults to `halt_on_error=0`, so `gvisor_sentry` logs `WARNING: DATA RACE`, lets `true` exit `0`, and returns `ws = 0` from `containerManager.Wait`; `runsc do` then `SIGKILL`s the sandbox in `defer ct.Destroy()` (`runsc/cmd/do.go:522`, `runsc/sandbox/sandbox.go:1919-1924`) and exits with the container's status (`0`).\n\nPrefixing this command with `GORACE=halt_on_error=1` (forwarded into `gvisor_sentry` by `sandboxProcessEnv` because `--TESTONLY-unsafe-nonroot=true` is set, matching `Makefile:311`) makes `gvisor_sentry` exit `66` immediately on the first race so `Sandbox.Wait` propagates exit `66`:\n```suggestion\n\t@GORACE=halt_on_error=1 $(RUNTIME_BIN) --alsologtostderr --network none --debug --TESTONLY-unsafe-nonroot=true --rootless do true\n```",
-                    "createdAt": "2026-11-02T22:28:35Z",
-                    "updatedAt": "2026-11-02T22:28:35Z",
-                    "author": {
-                      "login": "manninglucas",
-                      "__typename": "User"
-                    }
-                  },
-                  {
-                    "kind": "inline",
-                    "threadId": "PRRT_kwDOB9IlXs6y5JRQ",
-                    "isResolved": false,
-                    "isOutdated": true,
-                    "path": "Makefile",
-                    "line": null,
-                    "id": "PRRC_kwDOB9IlXs8AAAABCbc1nA",
-                    "url": "https://github.com/google/gvisor/pull/16803#discussion_r4457969052",
-                    "body": "The race smoke target runs the matched launcher and Sentry with GORACE=halt_on_error=1. With an injected race, the child exited 66 and make exited 2.\n\nPosted by Codex on behalf of @tamird.",
-                    "createdAt": "2026-11-03T17:06:31Z",
-                    "updatedAt": "2026-11-03T17:06:31Z",
-                    "author": {
-                      "login": "tamird",
-                      "__typename": "User"
-                    }
-                  }
-                ]
-              },
-              "sourceHead": "d6deb3c8b96837af609b38a557590162bbbd979e"
-            }
-          },
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1494: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9950-4c2c-9a4d-9e77980ee976",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9951-4ae8-a4ae-972a716fd4d3",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9952-4556-95fe-3be298843c9c",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9953-4263-80e5-afee8037b02e",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9954-4c57-aabf-b2c9f0fcadc7",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9954-408d-a365-a589b42952a9",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9955-4dd0-9d8f-c9ba140647ff",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9956-452c-8e79-bf55e1f43590",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9956-48e6-82f3-9ba7668d50b3",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-4b17-8717-2306a4f2f66d",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-40c8-ab9a-1695c445895c",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-49d1-aec3-af00d7e55662",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-4431-b626-2894dbeeecf2",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9958-49f0-9ad5-52a268520ef6",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9958-4d94-8430-76a89621f7d9",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-45d7-b7ec-e5b1b9db045b",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4f77-8a6f-18779e5225c2",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4cc3-9fa5-4bf0ac71cfbd",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-413c-b98e-1abfbd3fe268",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4ded-9144-e929378c00a4",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4261-a75f-ec47e0fb2ec5",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-475a-b3a9-525b3b9a40fa",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4bee-91c8-0f0344b5072f",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-47e0-82a9-491250e14641",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4242-bbff-444b159b15f4",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4a1d-a327-3c02c4cad909",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-40dd-920a-5dc8a04aa6d0",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-4ee0-8ef6-0456bbf123eb",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-449f-8cdf-a318c830eff7",
-              "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e"
-            ],
-            "binding": {
-              "sourceHead": "d6deb3c8b96837af609b38a557590162bbbd979e",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxyJ4pw",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1494",
-                  "kind": "status"
+                  "sourceHead": "d6deb3c8b96837af609b38a557590162bbbd979e"
                 }
-              ]
-            }
+              },
+              {
+                "reason": "author-public-checks",
+                "action": "ci-infrastructure-retry",
+                "title": "First Pass 1494: existing exact-source daily-quota admission diagnosis",
+                "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
+                "evidence": [
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9950-4c2c-9a4d-9e77980ee976",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9951-4ae8-a4ae-972a716fd4d3",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9952-4556-95fe-3be298843c9c",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9953-4263-80e5-afee8037b02e",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9954-4c57-aabf-b2c9f0fcadc7",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9954-408d-a365-a589b42952a9",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9955-4dd0-9d8f-c9ba140647ff",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9956-452c-8e79-bf55e1f43590",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9956-48e6-82f3-9ba7668d50b3",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-4b17-8717-2306a4f2f66d",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-40c8-ab9a-1695c445895c",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-49d1-aec3-af00d7e55662",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9957-4431-b626-2894dbeeecf2",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9958-49f0-9ad5-52a268520ef6",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9958-4d94-8430-76a89621f7d9",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-45d7-b7ec-e5b1b9db045b",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4f77-8a6f-18779e5225c2",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4cc3-9fa5-4bf0ac71cfbd",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-413c-b98e-1abfbd3fe268",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4ded-9144-e929378c00a4",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-4261-a75f-ec47e0fb2ec5",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-9959-475a-b3a9-525b3b9a40fa",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4bee-91c8-0f0344b5072f",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-47e0-82a9-491250e14641",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4242-bbff-444b159b15f4",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995a-4a1d-a327-3c02c4cad909",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-40dd-920a-5dc8a04aa6d0",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-4ee0-8ef6-0456bbf123eb",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-449f-8cdf-a318c830eff7",
+                  "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e"
+                ],
+                "binding": {
+                  "sourceHead": "d6deb3c8b96837af609b38a557590162bbbd979e",
+                  "checks": [
+                    {
+                      "id": "SC_kwDOB9IlXs8AAAANxyJ4pw",
+                      "name": "buildkite/first-pass/pr",
+                      "state": "FAILURE",
+                      "url": "https://buildkite.com/gvisor/first-pass/builds/1494",
+                      "kind": "status"
+                    }
+                  ]
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "curatedAt": "2026-12-05T10:09:23.016724+00:00",
+        "deliveredEquivalentRecovery": {
+          "oldHead": "d6deb3c8b96837af609b38a557590162bbbd979e",
+          "head": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "equivalence": "Stable U0 patch ID identical 67f4640d",
+          "DCO": "Existing exact trailer retained, native SUCCESS",
+          "native": "MERGEABLE/APPROVED retained",
+          "requests": [
+            "fvoznika"
+          ],
+          "FirstPass": {
+            "build": 4052,
+            "state": "PENDING at source-bound root verification",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4052"
+          },
+          "Do": {
+            "run": 47507607905,
+            "bothLanes": "Live at source-bound root verification"
+          },
+          "retrigger": "SUCCESS",
+          "notice": "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7436202633",
+          "noticeAuthor": "tamird",
+          "oldAdmission": "First Pass 1494 quota-only before-agent failure remains scoped to old d6deb3c8b9, no source cause or new-head admission inference",
+          "CIowner": "root"
+        }
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
@@ -139201,8 +139242,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T09:50:32.253549+00:00",
-      "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.",
+      "updatedAt": "2026-12-05T10:09:23.016724+00:00",
+      "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.\n\nExact graph study 47506990995 passed same-worker A/A gates then A/B on immutable 7f7ff12d→1f0 source arms. Paired ns/op Save −1.64%[-5.57,+2.47], Load −1.98%[-7.50,+3.88], 24 measured pairs/phase; encoded size always 9,454,794 bytes. No detectable difference/equivalence or scope-wide performance/ARM KVM clearance; source approval and existing holds remain unchanged.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -139277,6 +139318,10 @@
         {
           "label": "Graph benchmark functional admission, no contrast",
           "url": "https://github.com/tamird/gvisor/actions/runs/47505565457/artifacts/15926238701"
+        },
+        {
+          "label": "Exact same-worker graph A/A then A/B",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47506990995/artifacts/15927616241"
         }
       ],
       "followup": {
@@ -140125,6 +140170,67 @@
             "disposition": "Superseded by established RBE projection, retained as failed preparation"
           },
           "nextAction": "Root follows remaining source/performance/worker conditions on substantive evidence; graph admission alone does not authorize further work or clear holds."
+        },
+        "graphBenchmarkMatchedStudy": {
+          "owner": "root",
+          "run": 47506990995,
+          "artifact": 15927616241,
+          "nativeBefore": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "nativeAfter": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "state": "PASS",
+          "placement": {
+            "sameWorker": true,
+            "architecture": "amd64",
+            "CPU": "AMD EPYC 9V45",
+            "affinity": "CPU0",
+            "GOMAXPROCS": 1
+          },
+          "identities": "Immutable source-arm binary hashes verified",
+          "samples": "24 measured pairs plus warmups in each phase",
+          "AA": {
+            "predeclaredGatePercent": 5,
+            "gate": "PASS, both paired intervals inside ±5%",
+            "Save": {
+              "changePercent": 1.12,
+              "paired95IntervalPercent": [
+                -1.99,
+                4.33
+              ]
+            },
+            "Load": {
+              "changePercent": -0.36,
+              "paired95IntervalPercent": [
+                -3.08,
+                2.43
+              ]
+            }
+          },
+          "ABnsPerOp": {
+            "Save": {
+              "changePercent": -1.64,
+              "paired95IntervalPercent": [
+                -5.57,
+                2.47
+              ]
+            },
+            "Load": {
+              "changePercent": -1.98,
+              "paired95IntervalPercent": [
+                -7.5,
+                3.88
+              ]
+            }
+          },
+          "encodedGraphBytes": 9454794,
+          "encodedGraphSizeScope": "Always 9,454,794 bytes in the observed study",
+          "allocationContrasts": "Also include zero; no claim of identical allocation counts",
+          "interpretation": "No detectable difference in these graph operations; no equivalence, scope-wide performance, ARM KVM or source/publication approval clearance. Existing decisions and holds unchanged.",
+          "supersededPreparation": {
+            "run": 47506755880,
+            "result": "CPU-model-only admission rejected; zero samples",
+            "disposition": "Superseded by actual same-worker A/A then A/B, no unchanged timing rerun"
+          },
+          "nextAction": "Root follows remaining source/performance/worker conditions on substantive feedback; no further rerun or source approval is inferred."
         }
       }
     },
@@ -187543,5 +187649,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T09:50:32.253549+00:00"
+  "updatedAt": "2026-12-05T10:09:23.016724+00:00"
 }
