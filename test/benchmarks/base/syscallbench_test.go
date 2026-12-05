@@ -62,7 +62,8 @@ func BenchmarkSyscallbench(b *testing.B) {
 			defer container.CleanUp(ctx)
 			if err := container.Spawn(
 				ctx, dockerutil.RunOpts{
-					Image: "benchmarks/syscallbench",
+					Image:      "benchmarks/syscallbench",
+					CpusetCpus: harness.ServerCPUSet(),
 				},
 				"sleep", "24h",
 			); err != nil {
