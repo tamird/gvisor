@@ -41,11 +41,21 @@ def install_binary(path, repository, tag, asset, sha256):
     url = f"https://github.com/{repository}/releases/download/{tag}/{asset}"
     with TemporaryDirectory(dir=path.parent) as directory:
         binary = Path(directory) / path.name
-        digest = hashlib.sha256()
-        with urlopen(url, timeout=30) as response, binary.open("wb") as output:
-            while chunk := response.read(1024 * 1024):
-                digest.update(chunk)
-                output.write(chunk)
+        for attempt in range(1, 4):
+            digest = hashlib.sha256()
+            try:
+                with urlopen(url, timeout=30) as response, binary.open("wb") as output:
+                    while chunk := response.read(1024 * 1024):
+                        digest.update(chunk)
+                        output.write(chunk)
+                break
+            except (TimeoutError, URLError) as err:
+                if attempt == 3 or (
+                    isinstance(err, URLError) and not isinstance(err.reason, TimeoutError)
+                ):
+                    raise
+                print(f"Download timed out for {asset}; retrying", flush=True)
+                time.sleep(3)
         if digest.hexdigest() != sha256:
             raise SystemExit(f"SHA-256 mismatch for {asset}")
         binary.chmod(0o755)
