@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T16:37:27.258669+00:00",
+    "updatedAt": "2026-12-05T17:02:18.654909+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19740,8 +19740,8 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T16:37:27.258669+00:00",
-      "summary": "Publicf11f74a remains unchanged. Existing canonical stock TCP benchmark now passed netem/lossy recovery admission at10ms/1%loss:65 SACKRecovery entries/75 retransmits in8s. First30s control showed SACK but adapter lacked goos/goarch; corrected same-baseline control remains root-owned in flight. Historical loss-free control retained; no timing/candidate claim.",
+      "updatedAt": "2026-12-05T17:02:18.654909+00:00",
+      "summary": "Publicf11f74a unchanged. Old4b3af1c2 same-source lossy control completed24x30s pairs: all50 visits entered SACK, paired−0.258%[-2.451,+1.961]%. Unpublished equivalent2751529b7f current-base source passed six owning targets each ISA and both proxy builds. Root alone watches current same-worker A/A with gated A/B; no performance/source-publication conclusion yet.",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -19816,6 +19816,26 @@
         {
           "label": "Lossy canonical TCP admission:65 SACK entries/75 retransmits",
           "url": "https://github.com/tamird/gvisor/actions/runs/47540327039/artifacts/15940829869"
+        },
+        {
+          "label": "Old-baseline lossy same-source24-pair control",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47541466629/artifacts/15942299989"
+        },
+        {
+          "label": "Current candidate six AMD64 owning targets passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47543599948/artifacts/15942189636"
+        },
+        {
+          "label": "Current candidate six ARM64 owning targets passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47543602658/artifacts/15942850819"
+        },
+        {
+          "label": "Current proxy product build succeeded",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47544210321/artifacts/15943240909"
+        },
+        {
+          "label": "Current proxy product build succeeded",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47544213450/artifacts/15942951489"
         }
       ],
       "refinement": {
@@ -19842,10 +19862,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Publicf11f74a remains unchanged. Existing canonical stock TCP benchmark now passed netem/lossy recovery admission at10ms/1%loss:65 SACKRecovery entries/75 retransmits in8s. First30s control showed SACK but adapter lacked goos/goarch; corrected same-baseline control remains root-owned in flight. Historical loss-free control retained; no timing/candidate claim.",
+        "disposition": "Publicf11f74a unchanged. Old4b3af1c2 same-source lossy control completed24x30s pairs: all50 visits entered SACK, paired−0.258%[-2.451,+1.961]%. Unpublished equivalent2751529b7f current-base source passed six owning targets each ISA and both proxy builds. Root alone watches current same-worker A/A with gated A/B; no performance/source-publication conclusion yet.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
         "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Root alone observes existing corrected same-baseline lossy control47541466629 before full same-source A/A. Retain original loss-free/component evidence and independent source/performance holds; no extra watcher, unchanged retry or candidate expansion.",
+        "nextAction": "Root alone observes existing current-source same-worker study47544562012:24x30s A/A, A/B only after predeclared±5%/zero gate and SACK every visit. Preserve source-scoped old control, real upstream drift, unpublished candidate and independent source/performance holds; no duplicate watch or publication/DCO ask.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -19886,9 +19906,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Root terminal control/A/A evidence or material source/workload change.",
+        "recheckCondition": "Root terminal current-source matched-study evidence or substantive source/workload feedback.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-05T16:37:27.258669+00:00",
+        "curatedAt": "2026-12-05T17:02:18.654909+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "candidate": {
           "head": "d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
@@ -19947,10 +19967,78 @@
           },
           "correctedAdapterRun": {
             "run": 47541466629,
-            "state": "In flight at owner handoff",
+            "state": "Completed old-baseline same-source control; exact result in completedLossyBaselineAA",
             "source": "Same baseline/projection; metadata+reap correction only"
           },
           "scope": "Root sole watcher; no A/A result, timing precision, source approval or publication inferred"
+        },
+        "completedLossyBaselineAA": {
+          "nativeBaseline": "4b3af1c2a1eaf79480ce2c6aa59dbf3ac623624d",
+          "run": 47541466629,
+          "artifact": 15942299989,
+          "matchedPairs": 24,
+          "transferSeconds": 30,
+          "visitsWithWarmup": 50,
+          "SACKRecoveryEachVisit": [
+            216,
+            247
+          ],
+          "benchstat": {
+            "A_Mbps": 20.0,
+            "B_Mbps": 20.15,
+            "perArmUncertaintyPercent": 2,
+            "p": 0.81
+          },
+          "pairedMedianBoverA_Percent": -0.258,
+          "bootstrap95IntervalPercent": [
+            -2.451,
+            1.961
+          ],
+          "scope": "Old same-source baseline control only; not current-master calibration, equivalence or candidate comparison"
+        },
+        "currentMasterPreparation": {
+          "localCandidate": "2751529b7fef2c9c386d98c1564a5ecd5a011285",
+          "base": "24d414c719",
+          "rangeDiff": "git range-diff d015e4c53^! 2751529b7f^!: =",
+          "publication": "Unpublished; local SHA text only",
+          "sourceDrift": "Upstream delayed-ACK/code and no-probe benchmark changes are real; old baseline calibration stays source-scoped",
+          "functional": {
+            "projection": "f52b8f8e2c",
+            "AMD64": {
+              "run": 47543599948,
+              "artifact": 15942189636,
+              "owningTargetsPassed": 6
+            },
+            "ARM64": {
+              "run": 47543602658,
+              "artifact": 15942850819,
+              "owningTargetsPassed": 6
+            }
+          },
+          "proxyProducts": [
+            {
+              "projection": "304958659",
+              "run": 47544210321,
+              "artifact": 15943240909,
+              "state": "SUCCESS"
+            },
+            {
+              "projection": "0afaec0b4",
+              "run": 47544213450,
+              "artifact": 15942951489,
+              "state": "SUCCESS"
+            }
+          ],
+          "matchedStudy": {
+            "run": 47544562012,
+            "state": "Running at root handoff",
+            "soleWatcher": "root",
+            "identity": "Exact CAS proxy digests",
+            "firstPhase": "24x30s same-source",
+            "conditionalSecondPhase": "24x30s A/B only if same-source interval is contained in[-5,+5]% and includes zero",
+            "SACK": "Required on every visit"
+          },
+          "scope": "Current functional/products admitted, remaining same-worker current-source calibration and conditional A/B. No publication/DCO decision yet"
         }
       },
       "outreachReviewClock": {
@@ -160388,7 +160476,7 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-05T17:02:18.654909+00:00",
       "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
       "findings": [
         {
@@ -160659,7 +160747,7 @@
         "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
         "owner": "root",
-        "curatedAt": "2026-12-05T04:16:33.804352+00:00",
+        "curatedAt": "2026-12-05T17:02:18.654909+00:00",
         "nativeScheduleEvidence": {
           "workflow": "Refresh work map",
           "cron": "7,17,27,37,47,57 * * * *",
@@ -160679,13 +160767,10 @@
           "scope": "Missed recorded dispatch intervals despite ten-minute cron; provider reason unverified; no new scheduler"
         },
         "latestGuardFallback": {
-          "run": 47477014153,
+          "run": 47544772960,
           "state": "SUCCESS",
-          "seconds": 201,
-          "outreachSkipped": true,
-          "guard": "2026-12-05T04:07:52Z",
-          "sourceObservationAt": "2026-12-05T04:11:30.099781+00:00",
-          "singleOwner": true
+          "scope": "Single assigned snapshot-only fallback; all outreach skipped",
+          "owner": "approved_rebase_queue"
         },
         "scheduleDeliveryObservation": {
           "workflow": 378998679,
@@ -160702,6 +160787,33 @@
           ],
           "finding": "No failed step among observed scheduled runs explains the missing run creation; provider delivery/cadence limitation remains external and its cause unverified.",
           "policy": "Existing single guarded fallback only; no new scheduler/watcher."
+        },
+        "observedNativeDeliveryWindow": {
+          "workflow": 378998679,
+          "activeDefaultMaster": true,
+          "workflowUnchangedSince": "8f7e9867b4,Nov17",
+          "cronMinutes": [
+            7,
+            17,
+            27,
+            37,
+            47,
+            57
+          ],
+          "eventWindowUTC": [
+            "2026-12-04T16:55:00Z",
+            "2026-12-05T16:55:00Z"
+          ],
+          "nativeScheduleRuns": [
+            47408704103,
+            47464969759,
+            47509627433
+          ],
+          "nativeScheduleOutcomes": "All SUCCESS",
+          "nominalScheduleTimes": 144,
+          "workflowDispatchRuns": 20,
+          "interpretation": "Observed delivery gaps only; cause unverified, no automatic one-hour SLA",
+          "source": "Root public REST created-event-window audit; no duplicate collector"
         }
       },
       "healthHistory": [
@@ -189867,5 +189979,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T16:37:27.258669+00:00"
+  "updatedAt": "2026-12-05T17:02:18.654909+00:00"
 }
