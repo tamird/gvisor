@@ -26,11 +26,18 @@ py_test(
     deps = [":credential_helper_lib"],
 )
 
+_DO_VARIANTS = {
+    "root": "root",
+    "rootless": "nobody",
+    "rootless_network_none": "nobody",
+}
+
 [
     sh_test(
-        name = "do_" + user + "_worker_test",
-        srcs = ["do_worker_probe.sh"],
-        args = [user],
+        name = "do_" + variant + "_test",
+        srcs = ["do_smoke.sh"],
+        args = [variant, user],
+        data = ["//:release"],
         exec_properties = {
             "test.dockerUser": user,
             "test.workload-isolation-type": "firecracker",
@@ -39,5 +46,5 @@ py_test(
         } if user == "root" else {}),
         tags = ["manual"],
     )
-    for user in ["nobody", "root"]
+    for variant, user in _DO_VARIANTS.items()
 ]

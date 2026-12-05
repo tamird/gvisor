@@ -17,26 +17,33 @@ set -euo pipefail
 
 id
 uname -m
-test "$(id -un)" = "$1"
+test "$(id -un)" = "$2"
+runsc="$TEST_SRCDIR/$TEST_WORKSPACE/release/runsc"
 case "$1" in
-  nobody)
-    unshare --user --map-root-user --mount --net true
+  rootless)
+    exec "$runsc" --alsologtostderr --rootless do true
+    ;;
+  rootless_network_none)
+    exec "$runsc" --alsologtostderr --rootless --network=none do true
     ;;
   root)
     export PATH="/usr/sbin:/sbin:$PATH"
     unshare --mount --net -- bash -euc '
+      # Exercise runsc do network setup on a guest-only default route.
       ip link add smoke0 type veth peer name smoke1
       ip addr add 192.0.2.2/24 dev smoke0
       ip link set dev smoke0 up
       ip link set dev smoke1 up
       ip route add default via 192.0.2.1 dev smoke0
-      ip route list default
-      ip netns add smoke-probe
-      trap "ip netns delete smoke-probe" EXIT
-      ip link set smoke1 netns smoke-probe
-      iptables -t nat -S
-    '
-    test -z "$(ip route list default)"
-    test -z "$(ip netns list)"
+      "$1" --alsologtostderr --debug do true
+      test -z "$(ip netns list)"
+      nat_rules=$(iptables -t nat -S)
+      case "$nat_rules" in
+        *runsc-*)
+          echo "runsc do left a NAT rule" >&2
+          exit 1
+          ;;
+      esac
+    ' runsc-do "$runsc"
     ;;
 esac
