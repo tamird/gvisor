@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T14:01:57.304114+00:00",
+    "updatedAt": "2026-12-05T14:16:03.325055+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143687,13 +143687,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-direct-trylock",
-      "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+      "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
       "title": "Track explicit try-acquire annotations",
-      "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+      "url": "https://github.com/tamird/gvisor/commit/eeebb6f34bf46faecc157a2076265b9021fe0157",
       "group": "analysis",
-      "status": "Revision requested",
-      "updatedAt": "2026-12-05T14:01:57.304114+00:00",
-      "summary": "Exacta75516d415 opening/DCO request is retired as revision-requested after substantive feedback on five surviving function-level checklocksignore annotations. trylock_soundness owns deletion qualification and concrete remaining-exception explanation; root owns readback. Historical evidence retained; no upstream publication.",
+      "status": "Exact revised opening/DCO approval pending",
+      "updatedAt": "2026-12-05T14:16:03.325055+00:00",
+      "summary": "Revised explicit try-acquire sourceeeebb6f34b applies user feedback: guardSpec names success value and guard; Mutex.TryLock and RWMutex.TryLock/TryRLock body ignores removed. Two documented CrossGoroutineRWMutex ignores remain because readerCount CAS ownership is not modeled. Focused dual-ISA reports/review clean, full899 valid cached results and canonical lint passed. One exact opening/DCO ask pending.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143726,53 +143726,56 @@
         {
           "label": "Exact canonical Goimports/Buildifier/spelling all passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47527368995/artifacts/15935572978"
+        },
+        {
+          "label": "Exact full899 valid cached test results,zero fresh test observations",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47528540255/artifacts/15935614359"
+        },
+        {
+          "label": "Exact canonical Goimports/Buildifier/spelling passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47528544618/artifacts/15936685460"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+        "sourceHead": "eeebb6f34bf46faecc157a2076265b9021fe0157",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T14:01:57.304114+00:00",
-        "nextAction": "trylock_soundness qualifies deletion of surviving function-level ignores and explains concrete low-level exceptions; root owns readback. No upstream publication or new approval ask until revised source/evidence is ready.",
-        "recheckCondition": "Owner revised-source qualification and explanation after user feedback.",
+        "curatedAt": "2026-12-05T14:16:03.325055+00:00",
+        "nextAction": "Tamir reviews exacteeebb6f34b for source/DCO and one standalone PR opening. Root owns delivery after approval; keep two documented CAS ownership exceptions and no merge/auto-merge.",
+        "recheckCondition": "Exact contributor decision or substantive source feedback.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
           "arbitraryNames": true,
           "boundMethods": "Rejected",
           "removedForces": 10,
-          "runtime": "No runtime behavior delta"
+          "runtime": "No runtime behavior delta",
+          "guardSpec": "Success value and guard name",
+          "remainingCrossGoroutineIgnores": 2
         },
         "qualification": {
-          "focused": {
-            "run": 47525386435,
-            "artifact": 15935018898,
-            "state": "PASS",
-            "targetsPassed": 5
-          },
+          "focused": "Six final NoGo reports clean across AMD64/ARM64",
           "fullNoGo": {
-            "run": 47526077572,
-            "artifact": 15935876635,
-            "state": "PASS",
+            "run": 47528540255,
+            "artifact": 15935614359,
             "targetsPassed": 899,
-            "executed": 894,
-            "validCached": 5
+            "resultReuse": "All valid cached test results",
+            "remoteActions": 5201,
+            "freshTestObservations": 0
           },
-          "independentReview": "CLEAR: ordering and SSA receiver issues resolved",
-          "format": "gofmt/whitespace PASS",
           "canonicalSourceChecks": {
-            "projection": "d0f8dc788",
-            "run": 47527368995,
-            "artifact": 15935572978,
+            "run": 47528544618,
+            "artifact": 15936685460,
             "checks": [
               "Goimports",
               "Buildifier",
               "spelling"
             ],
             "state": "PASS"
-          }
+          },
+          "independentDeltaReview": "CLEAR"
         },
-        "stage": "Substantive user feedback; exact opening/DCO ask retired",
+        "stage": "User feedback applied and scoped qualification complete; exact replacement approval pending",
         "latestContributorDecision": {
           "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
           "outcome": "revision-requested",
@@ -143781,35 +143784,29 @@
           "scope": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
         },
         "explicitTryAcquirePreparation": {
-          "candidatePrefix": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-          "state": "All scoped qualification/review complete; exact opening/DCO decision pending",
-          "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
-          "focusedQualification": {
-            "run": 47525386435,
-            "artifact": 15935018898,
-            "state": "PASS",
-            "targetsPassed": 5
-          },
-          "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker",
-          "independentDeltaReview": "CLEAR: ordering and SSA receiver issues resolved",
-          "fullNoGo": {
-            "run": 47526077572,
-            "artifact": 15935876635,
-            "state": "PASS",
-            "targetsPassed": 899,
-            "executed": 894,
-            "validCached": 5
-          },
-          "sourceChecks": {
-            "projection": "d0f8dc788",
-            "run": 47527368995,
-            "artifact": 15935572978,
-            "checks": [
-              "Goimports",
-              "Buildifier",
-              "spelling"
-            ],
-            "state": "PASS"
+          "candidatePrefix": "eeebb6f34bf46faecc157a2076265b9021fe0157",
+          "state": "Scoped checks/review complete; exact opening/DCO request pending",
+          "qualification": {
+            "focused": "Six final NoGo reports clean across AMD64/ARM64",
+            "fullNoGo": {
+              "run": 47528540255,
+              "artifact": 15935614359,
+              "targetsPassed": 899,
+              "resultReuse": "All valid cached test results",
+              "remoteActions": 5201,
+              "freshTestObservations": 0
+            },
+            "canonicalSourceChecks": {
+              "run": 47528544618,
+              "artifact": 15936685460,
+              "checks": [
+                "Goimports",
+                "Buildifier",
+                "spelling"
+              ],
+              "state": "PASS"
+            },
+            "independentDeltaReview": "CLEAR"
           }
         },
         "supersededMethodInference": {
@@ -143901,14 +143898,94 @@
           "approvalScope": "Exact revised source review only; standalone opening/DCO action after canonical source checks and exact review, no upstream publication authority inferred"
         },
         "survivingIgnoreRevision": {
-          "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-          "issue": "Five surviving function-level checklocksignore annotations",
-          "state": "Under revision; old opening/DCO ask retired",
-          "owner": "trylock_soundness",
-          "root": "Owns readback",
-          "next": "Qualify deletion and explain concrete remaining low-level exceptions",
-          "scope": "Historical source/qualification retained; no replacement decision or upstream publication yet"
-        }
+          "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
+          "state": "User feedback applied; exact replacement opening/DCO request pending",
+          "removedBodyIgnores": [
+            "Mutex.TryLock",
+            "RWMutex.TryLock",
+            "RWMutex.TryRLock"
+          ],
+          "remainingBodyIgnores": 2,
+          "remainingType": "CrossGoroutineRWMutex",
+          "reason": "readerCount CAS ownership not modeled",
+          "negativeProof": "All-five removal produced only these two diagnostics on each ISA",
+          "review": "Independent delta review CLEAR"
+        },
+        "historicalExplicitAnnotationCandidates": [
+          {
+            "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+            "qualification": {
+              "focused": {
+                "run": 47525386435,
+                "artifact": 15935018898,
+                "state": "PASS",
+                "targetsPassed": 5
+              },
+              "fullNoGo": {
+                "run": 47526077572,
+                "artifact": 15935876635,
+                "state": "PASS",
+                "targetsPassed": 899,
+                "executed": 894,
+                "validCached": 5
+              },
+              "independentReview": "CLEAR: ordering and SSA receiver issues resolved",
+              "format": "gofmt/whitespace PASS",
+              "canonicalSourceChecks": {
+                "projection": "d0f8dc788",
+                "run": 47527368995,
+                "artifact": 15935572978,
+                "checks": [
+                  "Goimports",
+                  "Buildifier",
+                  "spelling"
+                ],
+                "state": "PASS"
+              }
+            },
+            "preparation": {
+              "candidatePrefix": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+              "state": "All scoped qualification/review complete; exact opening/DCO decision pending",
+              "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
+              "focusedQualification": {
+                "run": 47525386435,
+                "artifact": 15935018898,
+                "state": "PASS",
+                "targetsPassed": 5
+              },
+              "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker",
+              "independentDeltaReview": "CLEAR: ordering and SSA receiver issues resolved",
+              "fullNoGo": {
+                "run": 47526077572,
+                "artifact": 15935876635,
+                "state": "PASS",
+                "targetsPassed": 899,
+                "executed": 894,
+                "validCached": 5
+              },
+              "sourceChecks": {
+                "projection": "d0f8dc788",
+                "run": 47527368995,
+                "artifact": 15935572978,
+                "checks": [
+                  "Goimports",
+                  "Buildifier",
+                  "spelling"
+                ],
+                "state": "PASS"
+              }
+            },
+            "revision": {
+              "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+              "issue": "Five surviving function-level checklocksignore annotations",
+              "state": "Under revision; old opening/DCO ask retired",
+              "owner": "trylock_soundness",
+              "root": "Owns readback",
+              "next": "Qualify deletion and explain concrete remaining low-level exceptions",
+              "scope": "Historical source/qualification retained; no replacement decision or upstream publication yet"
+            }
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -143941,7 +144018,19 @@
           "at": "2026-12-05T14:01:57.304114+00:00",
           "note": "User raised substantive feedback on five surviving function-level checklocksignore annotations. Exact opening/DCO request retired; existing ownertrylock_soundness qualifies deletion and explains concrete remaining low-level exceptions. No upstream publication."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "eeebb6f34bf46faecc157a2076265b9021fe0157",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/eeebb6f34bf46faecc157a2076265b9021fe0157",
+        "title": "Open the revised explicit try-acquire checker fix?",
+        "summary": "Approve exact revised source and one standalone upstream PR with DCO?",
+        "body": "Approve exact eeebb6f34bf46faecc157a2076265b9021fe0157 and opening one standalone upstream PR with DCO? This applies the requested annotation revision: arg becomes guardSpec (success value plus guard name), and the body ignores are removed from Mutex.TryLock and RWMutex.TryLock/TryRLock. Two documented CrossGoroutineRWMutex ignores remain because readerCount CAS ownership is not modeled. Removing all five produced only those two diagnostics on each ISA.\n\nIndependent delta review is clear; all six final focused NoGo reports are clean across AMD64/ARM64. Exact full NoGo47528540255/art15935614359 passed899/899 through valid cached test results (5,201 remote actions, zero fresh test observations). Canonical Goimports, Buildifier and spelling passed in47528544618/art15936685460. Earlier exact-source evidence remains historical.\n\n```sh\ngit range-diff a75516d415^! eeebb6f34b^!\n```\n\nThis replaces the superseded asks. Approval covers this exact source, DCO and one standalone PR opening, with no merge or auto-merge authority.",
+        "requestedAt": "2026-12-05T14:16:03.325055+00:00",
+        "approvalScope": "Exact eeebb6f34b source, DCO certification and opening one standalone upstream PR; no merge or auto-merge"
+      }
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14429",
@@ -189341,5 +189430,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T14:01:57.304114+00:00"
+  "updatedAt": "2026-12-05T14:16:03.325055+00:00"
 }
