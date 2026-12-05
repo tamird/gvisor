@@ -42,6 +42,57 @@ func testRWAccessValidWrite(tc *oneReadGuardStruct) {
 	tc.mu.Unlock()
 }
 
+// +checklocksexclude:tc.mu
+// +checklockstryacquireread:false:tc.mu
+func (tc *oneReadGuardStruct) readUnavailable(ready bool) bool {
+	if !ready {
+		return true
+	}
+	tc.mu.RLock()
+	return false
+}
+
+func testConditionalRead(tc *oneReadGuardStruct, ready bool) {
+	if tc.readUnavailable(ready) {
+		_ = tc.guardedField // +checklocksfail
+	} else {
+		_ = tc.guardedField
+		tc.guardedField = 1 // +checklocksfail
+		tc.mu.RUnlock()
+	}
+}
+
+// +checklockstryacquire:true:tc.mu
+// +checklocksexclude:tc.mu
+func (tc *oneReadGuardStruct) reserveWrite(ready bool) bool {
+	if !ready {
+		return false
+	}
+	tc.mu.Lock()
+	return true
+}
+
+func testConditionalWrite(tc *oneReadGuardStruct, ready bool) {
+	if !tc.reserveWrite(ready) {
+		return
+	}
+	tc.guardedField = 1
+	tc.mu.Unlock()
+}
+
+func testBoundConditionalWrite(tc *oneReadGuardStruct, ready bool) {
+	reserve := tc.reserveWrite
+	if reserve(ready) {
+		tc.guardedField = 1 // +checklocksfail
+		tc.mu.Unlock()      // +checklocksfail
+	}
+}
+
+// +checklockstryacquire:true:tc.mu
+func (tc *oneReadGuardStruct) badConditionalWrite() bool {
+	return true // +checklocksfail=without holding lock
+}
+
 func testRWAccessInvalidWrite(tc *oneReadGuardStruct) {
 	tc.guardedField = 2 // +checklocksfail
 	tc.mu.RLock()
