@@ -18,6 +18,8 @@ Used by tools/gen_compile_commands.py to avoid compiling the whole test suite
 to generate compile_commands.json for clangd.
 """
 
+load("@rules_cc//cc:find_cc_toolchain.bzl", "CC_TOOLCHAIN_TYPE")
+load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 
 # Source extensions that end up in the compile commands database.
@@ -25,6 +27,13 @@ _CC_SRC_EXTENSIONS = (".c", ".cc", ".cpp", ".cxx", ".c++", ".S", ".s", ".inc")
 
 def _cc_compile_inputs_impl(target, ctx):
     inputs = []
+
+    if cc_common.CcToolchainInfo in target:
+        inputs.append(target[cc_common.CcToolchainInfo].all_files)
+
+    # Propagate files from the rule's selected toolchain.
+    if CC_TOOLCHAIN_TYPE in ctx.rule.toolchains:
+        inputs.append(ctx.rule.toolchains[CC_TOOLCHAIN_TYPE][OutputGroupInfo].cc_compile_inputs)
 
     # Transitively covers every header the target may include, generated ones
     # included, plus the _virtual_includes symlink trees that -I flags name.
@@ -46,4 +55,5 @@ def _cc_compile_inputs_impl(target, ctx):
 cc_compile_inputs = aspect(
     implementation = _cc_compile_inputs_impl,
     attr_aspects = ["deps"],
+    toolchains_aspects = [str(CC_TOOLCHAIN_TYPE)],
 )
