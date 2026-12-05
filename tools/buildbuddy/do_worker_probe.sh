@@ -24,9 +24,15 @@ case "$1" in
     ;;
   root)
     unshare --mount --net true
-    iptables --version
-    routes=$(ip route list default)
-    printf 'Default routes: %s\n' "$routes"
-    test -n "$routes"
+    export PATH="/usr/sbin:/sbin:$PATH"
+    missing=0
+    iptables --version || missing=1
+    if routes=$(ip route list default); then
+      printf 'Default routes: %s\n' "$routes"
+      test -n "$routes" || missing=1
+    else
+      missing=1
+    fi
+    test "$missing" = 0
     ;;
 esac
