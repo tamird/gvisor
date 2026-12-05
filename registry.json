@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T01:44:42.084455+00:00",
+    "updatedAt": "2026-12-05T01:49:30.914522+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129982,9 +129982,9 @@
       "title": "Include fields and methods in linkname signatures",
       "url": "https://github.com/google/gvisor/pull/17884",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-04T18:41:04.650902+00:00",
-      "summary": "Exact 70cfb6609 remains OPEN/MERGEABLE: both Do checks, First Pass 3780, main 56358 and DCO passed; approval gate and two existing reviewer requests remain. ARM64 KVM is independently held: Google Arm VMs exclude nested virtualization, this Mac is Apple M1 and the existing ARM GitHub worker lacks /dev/kvm. AWS c7g.metal is only a listed candidate without access/cost clearance; no provision or new user decision.",
+      "status": "merged",
+      "updatedAt": "2026-12-05T01:49:30.914522+00:00",
+      "summary": "Native #17884 is MERGED at exact prerequisite head70cfb6609; root verified CI and maintainer gates green. Its source-delivery prerequisite for the downstream x/tools stack is resolved. Hardware/performance/final-review work remains independent on the downstream candidate/investigation.",
       "evidence": [
         {
           "label": "Published source",
@@ -129999,9 +129999,9 @@
         "owner": "root",
         "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "observedAt": "2026-12-03T16:22:52.632651+00:00",
-        "disposition": "Exact 70cfb6609 remains OPEN/MERGEABLE: both Do checks, First Pass 3780, main 56358 and DCO passed; approval gate and two existing reviewer requests remain. ARM64 KVM is independently held: Google Arm VMs exclude nested virtualization, this Mac is Apple M1 and the existing ARM GitHub worker lacks /dev/kvm. AWS c7g.metal is only a listed candidate without access/cost clearance; no provision or new user decision.",
-        "nextAction": "Await the existing two reviewer requests/approval gate. Preserve independent ARM64 KVM and other performance/fixture limits; AMD64/GPU pilot does not satisfy ARM64 KVM. No duplicate outreach or new cloud decision.",
-        "recheckCondition": "Substantive reviewer/native check change or actual supported ARM64 KVM worker evidence.",
+        "disposition": "Native #17884 is MERGED at exact prerequisite head70cfb6609; root verified CI and maintainer gates green. Its source-delivery prerequisite for the downstream x/tools stack is resolved. Hardware/performance/final-review work remains independent on the downstream candidate/investigation.",
+        "nextAction": "No open-PR recovery or reviewer action. Root owns existing downstream x/tools current-base refresh and independent qualification in branch:x-tools-analyzer-stack / investigation:repository-lint.",
+        "recheckCondition": "Downstream source integration or independent qualification changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17884",
           "https://buildkite.com/gvisor/first-pass/builds/2458",
@@ -130013,7 +130013,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3780",
           "https://buildkite.com/gvisor/pipeline/builds/56358"
         ],
-        "curatedAt": "2026-12-04T22:21:10.953939+00:00",
+        "curatedAt": "2026-12-05T01:49:30.914522+00:00",
         "mainDockerFailure": {
           "build": 56035,
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -130084,7 +130084,7 @@
           "nextAction": "Root follows existing ci-flake-dind-bridge integration/evidence conditions and real PR lifecycle events. Do not retry blindly, transfer quota causes to56035 or edit checklinkname source from this failure.",
           "sourceHead": "0c7e69e359dbfc284a7d109ad007395086a70cd4"
         },
-        "stage": "Awaiting maintainer review",
+        "stage": "Landed; downstream stack remains separate",
         "actionableComment": {
           "kind": "review",
           "head": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -130103,20 +130103,9 @@
         },
         "publishedReply": "https://github.com/gvisor/gvisor/pull/17884#discussion_r4753812182",
         "currentNativeGate": {
-          "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
-          "state": "OPEN",
-          "mergeable": "MERGEABLE",
-          "approvalGate": "Pending",
-          "existingReviewRequests": 2,
-          "checks": {
-            "DoAMD64": "SUCCESS",
-            "DoARM64": "SUCCESS",
-            "FirstPass 3780": "SUCCESS",
-            "main 56358": "SUCCESS",
-            "DCO": "SUCCESS"
-          },
-          "provenance": "Root verified native exact-head checkpoint; no duplicate provider collection.",
-          "recordedAt": "2026-12-04T18:41:04.650902+00:00"
+          "state": "Merged; CI/maintainer green",
+          "head": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "provenance": "Root native read"
         },
         "ARM64KVMFacility": {
           "status": "Independent hold; no supported available worker established",
@@ -130135,11 +130124,40 @@
           "provenance": "Root retained provider documentation and host/worker observations."
         },
         "currentReviewCheckpoint": {
-          "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
-          "gate": "Still waiting for second maintainer",
-          "independentHold": "x/tools hold preserved",
-          "provenance": "Root current normal handoff"
-        }
+          "head": "70cfb66098574623bbc005a5aa56a185baa9c897",
+          "state": "MERGED",
+          "CI": "Green, root native verified",
+          "maintainerGate": "Green, root native verified",
+          "provenance": "Root fresh native status; ahead of retained provider snapshot"
+        },
+        "historicalLifecycleDispositions": [
+          {
+            "head": "70cfb66098574623bbc005a5aa56a185baa9c897",
+            "summary": "Exact 70cfb6609 remains OPEN/MERGEABLE: both Do checks, First Pass 3780, main 56358 and DCO passed; approval gate and two existing reviewer requests remain. ARM64 KVM is independently held: Google Arm VMs exclude nested virtualization, this Mac is Apple M1 and the existing ARM GitHub worker lacks /dev/kvm. AWS c7g.metal is only a listed candidate without access/cost clearance; no provision or new user decision.",
+            "currentReviewCheckpoint": {
+              "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
+              "gate": "Still waiting for second maintainer",
+              "independentHold": "x/tools hold preserved",
+              "provenance": "Root current normal handoff"
+            },
+            "currentNativeGate": {
+              "sourceHead": "70cfb66098574623bbc005a5aa56a185baa9c897",
+              "state": "OPEN",
+              "mergeable": "MERGEABLE",
+              "approvalGate": "Pending",
+              "existingReviewRequests": 2,
+              "checks": {
+                "DoAMD64": "SUCCESS",
+                "DoARM64": "SUCCESS",
+                "FirstPass 3780": "SUCCESS",
+                "main 56358": "SUCCESS",
+                "DCO": "SUCCESS"
+              },
+              "provenance": "Root verified native exact-head checkpoint; no duplicate provider collection.",
+              "recordedAt": "2026-12-04T18:41:04.650902+00:00"
+            }
+          }
+        ]
       },
       "settledReviews": [
         {
@@ -137018,6 +137036,81 @@
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
       ]
+    },
+    {
+      "id": "branch:x-tools-analyzer-stack",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/gvisor",
+      "ref": "audit/x-tools-integrate-20261203",
+      "head": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+      "title": "x/tools analyzer stack (36 commits)",
+      "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+      "status": "Agent work",
+      "updatedAt": "2026-12-05T01:49:30.914522+00:00",
+      "summary": "Published downstream source candidate c5b54c5e0d on landed #17884 exact70cfb6609. Both architectures passed896 NoGo targets at59fb4150a; the final source differs only by comments in three files. Current-base integration has13 real source conflicts, so root must refresh before current-base qualification. Independent hardware/performance/final-review holds remain; no PR-opening decision.",
+      "links": [
+        {
+          "label": "Open the published x/tools stack (36 commits)",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+        },
+        {
+          "label": "Exact immutable source comparison",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Open the published x/tools stack (36 commits)",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+        },
+        {
+          "label": "Exact immutable source comparison",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+        },
+        {
+          "label": "AMD64 full NoGo on qualified59fb4150a",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019714"
+        },
+        {
+          "label": "ARM64 full NoGo on qualified59fb4150a",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019565"
+        },
+        {
+          "label": "Source checks",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47214019708"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
+        "curatedAt": "2026-12-05T01:49:30.914522+00:00",
+        "stage": "Published fork stack; current-base source refresh required",
+        "nextAction": "Root refreshes this existing 36-commit stack after the coordinator checkout is released, resolving 13 real source conflicts against verified upstream7f7ff12d12, before current-base qualification. Preserve separate final review, ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance holds. No PR opening or new approval request.",
+        "recheckCondition": "Reviewed current-base refresh and owning qualification, or substantive independent hardware/performance/final-review evidence.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+          "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+        ],
+        "investigation": "investigation:repository-lint",
+        "sourceBase": "70cfb66098574623bbc005a5aa56a185baa9c897",
+        "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631",
+        "qualificationReuse": {
+          "AMD64": "896/896 NoGo passed at59fb4150a",
+          "ARM64": "896/896 NoGo passed at59fb4150a",
+          "finalDelta": "Comments only in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
+          "scope": "Retained old-source evidence; not fresh current-base proof"
+        },
+        "currentBaseBlocker": {
+          "upstreamPrefix": "7f7ff12d12",
+          "sourceConflicts": 13,
+          "verifiedBy": "Root dry integration",
+          "owner": "root",
+          "checkoutDependency": "Coordinator checkout release before source refresh"
+        },
+        "publicationReady": false,
+        "remainingHolds": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied."
+      }
     }
   ],
   "edges": [
@@ -141076,12 +141169,11 @@
     {
       "from": "pr:17884",
       "to": "investigation:repository-lint",
-      "type": "depends_on",
-      "reason": "The analyzer series retains exact base 0c7e69e359 from open #17884. Its landing remains a source-delivery prerequisite; endpoint/static qualification does not complete behavioral or performance obligations.",
+      "type": "includes",
+      "reason": "Landed #17884 exact70cfb6609 is the retained historical base, no longer a pending source-delivery prerequisite. Current-base source conflicts and independent qualification holds remain.",
       "evidence": [
         "https://github.com/gvisor/gvisor/pull/17884",
-        "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78",
-        "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...26090b334cf9c5f4657ec33aef64efc6fa86ef82"
+        "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
       ]
     },
     {
@@ -141260,6 +141352,27 @@
       "from": "branch:state-map-fixture-inventory",
       "to": "pr:18189",
       "type": "includes"
+    },
+    {
+      "from": "pr:17884",
+      "to": "branch:x-tools-analyzer-stack",
+      "type": "includes",
+      "label": "Landed analyzer base",
+      "reason": "Exact70cfb6609 prerequisite is merged; this is historical source lineage, not a pending gate.",
+      "evidence": [
+        "https://github.com/gvisor/gvisor/pull/17884"
+      ]
+    },
+    {
+      "from": "branch:x-tools-analyzer-stack",
+      "to": "investigation:repository-lint",
+      "type": "includes",
+      "label": "Visible downstream x/tools source",
+      "reason": "One named candidate exposes the existing currentSeries; qualification and independent holds remain owned by this investigation.",
+      "evidence": [
+        "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+        "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
+      ]
     }
   ],
   "investigations": [
@@ -162997,9 +163110,9 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-04T01:39:05.892329+00:00",
+      "updatedAt": "2026-12-05T01:49:30.914522+00:00",
       "group": "analysis",
-      "summary": "Current-source seven-case syscall A/A and A/B completed: 700 unique children, zero of 35 flagged contrasts in either phase at .01/35. Primary candidate medians range −1.955% to +2.328%, with reported A/B uncertainty up to 6%. This supports only the measured cohort. Both-architecture NoGo/source gates remain passed; RubyNoOp FUSE/failure cleanup and all independent holds remain open.",
+      "summary": "Published x/tools stack c5b54c5e0d (36 commits) is visible as a named downstream candidate with a direct fork comparison. #17884 exact70cfb6609 is merged. Root verified13 source conflicts against current upstream7f7ff12d12 and owns refresh after checkout release, before current-base qualification. Dual-ISA896 NoGo results are retained from59fb4150a with comment-only final delta; independent hardware/performance/final-review holds remain.",
       "findings": [
         {
           "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
@@ -163409,8 +163522,12 @@
           ]
         }
       ],
-      "nextStep": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied.",
+      "nextStep": "Root refreshes this existing 36-commit stack after the coordinator checkout is released, resolving 13 real source conflicts against verified upstream7f7ff12d12, before current-base qualification. Preserve separate final review, ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance holds. No PR opening or new approval request.",
       "evidence": [
+        {
+          "label": "Open the published x/tools stack (36 commits)",
+          "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+        },
         {
           "label": "Current 36-commit analyzer series",
           "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
@@ -164020,7 +164137,7 @@
           }
         ]
       },
-      "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. The current-source seven-case syscall cohort is complete; all independent conditions remain.",
+      "recheckCondition": "Reviewed current-base refresh/qualification or independent ARM64 KVM, FUSE mmap, RubyNoOp, workload-control or final-review evidence. #17884 prerequisite is resolved.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Root owns final source review, controlled performance and FUSE mmap. The two arm64 KVM mount variants can run when an arm64 worker exposes /dev/kvm.",
@@ -164256,9 +164373,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45853685673"
         ],
         "owner": "root",
-        "disposition": "Current-source seven-case syscall A/A and A/B completed: 700 unique children, zero of 35 flagged contrasts in either phase at .01/35. Primary candidate medians range −1.955% to +2.328%, with reported A/B uncertainty up to 6%. This supports only the measured cohort. Both-architecture NoGo/source gates remain passed; RubyNoOp FUSE/failure cleanup and all independent holds remain open.",
-        "nextAction": "The original seven-case current-source syscall cohort is complete. Root follows final source review and remaining independent qualification, including FUSE mmap, RubyNoOp fixture/failure cleanup and the two ARM64 KVM mount variants requiring /dev/kvm. Keep the existing Size/Usage/Mutex and other workload-specific controls/holds; no new timing or privilege expansion is implied.",
-        "recheckCondition": "A KVM-capable arm64 worker is admitted, final review completes, or a controlled performance, FUSE mmap or #17884 prerequisite changes. RubyNoOp requires compatible unchanged-permission fixture evidence or a concrete original cleanup diagnosis. The current-source seven-case syscall cohort is complete; all independent conditions remain.",
+        "disposition": "Published x/tools stack c5b54c5e0d (36 commits) is visible as a named downstream candidate with a direct fork comparison. #17884 exact70cfb6609 is merged. Root verified13 source conflicts against current upstream7f7ff12d12 and owns refresh after checkout release, before current-base qualification. Dual-ISA896 NoGo results are retained from59fb4150a with comment-only final delta; independent hardware/performance/final-review holds remain.",
+        "nextAction": "Root refreshes this existing 36-commit stack after the coordinator checkout is released, resolving 13 real source conflicts against verified upstream7f7ff12d12, before current-base qualification. Preserve separate final review, ARM64 KVM, FUSE mmap, RubyNoOp fixture/failure-cleanup and workload-specific performance holds. No PR opening or new approval request.",
+        "recheckCondition": "Reviewed current-base refresh/qualification or independent ARM64 KVM, FUSE mmap, RubyNoOp, workload-control or final-review evidence. #17884 prerequisite is resolved.",
         "sourceHead": "c5b54c5e0d46ecf879185128300d2374e3bef675",
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
@@ -165085,7 +165202,13 @@
           "compare": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675",
           "corpus": "896/896 each architecture. Each final invocation reused all 896 remote results.",
           "publicationReady": false,
-          "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631"
+          "qualifiedSource": "59fb4150af8e02b4333f6ae8f6161c28480c4631",
+          "candidateNode": "branch:x-tools-analyzer-stack",
+          "publishedBranch": "audit/x-tools-integrate-20261203",
+          "directSource": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203",
+          "basePrerequisite": "MERGED #17884 exact70cfb6609",
+          "qualificationReuse": "Full dual-ISA NoGo at59fb4150a; c5b differs only by comments in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
+          "currentBaseBlocker": "Root verified13 real source conflicts against7f7ff12d12; refresh before current-base qualification"
         },
         "terminalSourceLandings": {
           "18013": {
@@ -165219,17 +165342,34 @@
             },
             "disposition": "Historical earlier-source evidence only. Superseded as the active current-source milestone by run 47240960748; do not pool old-source samples or infer an active old watcher."
           }
+        ],
+        "historicalDependencies": [
+          {
+            "from": "pr:17884",
+            "to": "investigation:repository-lint",
+            "type": "depends_on",
+            "reason": "The analyzer series retains exact base 0c7e69e359 from open #17884. Its landing remains a source-delivery prerequisite; endpoint/static qualification does not complete behavioral or performance obligations.",
+            "evidence": [
+              "https://github.com/gvisor/gvisor/pull/17884",
+              "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...0edf29aac22811b7ef84d6da461c54edb5af8d78",
+              "https://github.com/tamird/gvisor/compare/0c7e69e359dbfc284a7d109ad007395086a70cd4...26090b334cf9c5f4657ec33aef64efc6fa86ef82"
+            ]
+          }
         ]
       },
       "comparisons": [
         {
-          "title": "Analyzer series on #17884",
-          "description": "Current-source qualification and remaining gates.",
+          "title": "Published downstream x/tools stack on landed #17884",
+          "description": "Direct fork source, retained old-source qualification and current-base refresh blocker.",
           "columns": [
             "Scope",
             "Verified evidence"
           ],
           "rows": [
+            [
+              "Current-base blocker",
+              "Root dry integration against7f7ff12d12 found13 real source conflicts. Refresh after coordinator checkout release, then qualify current base. #17884 is merged."
+            ],
             [
               "36 commits on #17884",
               "The first commit registers all diagnostic passes. Each of the next 35 commits enables a check and migrates its callers."
@@ -165257,6 +165397,10 @@
           ],
           "note": "The current source differs from an automatic transplant in 65 previously reviewed paths plus the calibrated-clock comment.",
           "evidence": [
+            {
+              "label": "Open the published x/tools stack (36 commits)",
+              "url": "https://github.com/tamird/gvisor/compare/70cfb6609...audit/x-tools-integrate-20261203"
+            },
             {
               "label": "Current 36-commit analyzer series",
               "url": "https://github.com/tamird/gvisor/compare/70cfb66098574623bbc005a5aa56a185baa9c897...c5b54c5e0d46ecf879185128300d2374e3bef675"
@@ -180516,5 +180660,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T01:44:42.084455+00:00"
+  "updatedAt": "2026-12-05T01:49:30.914522+00:00"
 }
