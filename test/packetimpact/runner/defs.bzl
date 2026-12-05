@@ -1,6 +1,6 @@
 """Defines rules for packetimpact test targets."""
 
-load("//tools:defs.bzl", "go_test")
+load("//tools:defs.bzl", "go_test", "requires_cap_sys_admin")
 
 def _packetimpact_test_impl(ctx):
     test_runner = ctx.executable.test_runner
@@ -138,6 +138,7 @@ def packetimpact_go_test(name, expect_native_failure = False, expect_netstack_fa
         num_duts: how many DUTs are needed for the test
         **kwargs: all the other args, forwarded to packetimpact_native_test and packetimpact_netstack_test
     """
+    kwargs.setdefault("exec_properties", requires_cap_sys_admin(ipv6 = True))
     testbench_binary = name + "_test"
     packetimpact_native_test(
         name = name,
