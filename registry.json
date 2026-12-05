@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+    "updatedAt": "2026-12-05T13:27:26.336464+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142795,8 +142795,8 @@
       "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits.",
+      "updatedAt": "2026-12-05T13:27:26.336464+00:00",
+      "summary": "Exact65fa8c7b2 approval retained for stacking on #18042. Stack preparation4b49e7627b has root-owned full NoGo47524630449 pending; no standalone publication or new source/ref mutation here.",
       "evidence": [
         {
           "label": "Exact pointer/interface global-guard fix",
@@ -142815,9 +142815,9 @@
         "owner": "root",
         "sourceHead": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "curatedAt": "2026-12-05T13:27:26.336464+00:00",
         "stage": "Exact approval recorded; root owns delivery",
-        "nextAction": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits.",
+        "nextAction": "Root completes existing4b49e7627b stack on #18042 and owns full NoGo47524630449. Retain65fa exact approval and stacking condition; no standalone opening or duplicate observer.",
         "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "qualification": {
           "LinuxAMD64NoGoFixture": {
@@ -142860,6 +142860,17 @@
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
           "scope": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits."
+        },
+        "stackPreparation": {
+          "candidatePrefix": "4b49e7627b",
+          "targetPR": 18042,
+          "approvedOriginal": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+          "fullNoGo": {
+            "run": 47524630449,
+            "state": "Pending at root handoff",
+            "soleObserver": "root"
+          },
+          "scope": "Existing approved source stacked on unused-annotations change; no standalone publication and no source/ref mutation in tracker operation"
         }
       },
       "settledReviews": [
@@ -143108,13 +143119,13 @@
       "id": "branch:statefile-permission-testrunner",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "080965858ab1774a375e2fd9639a15537652b12f",
-      "title": "Run remote statefile permission tests as a non-root user",
-      "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
+      "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+      "title": "Test statefile output permissions with effective DAC capabilities dropped",
+      "url": "https://github.com/tamird/gvisor/commit/da1423f95819ddad3353f9789000393f989b7d8b",
       "group": "runtime",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858.",
+      "status": "Revised source approval pending",
+      "updatedAt": "2026-12-05T13:27:26.336464+00:00",
+      "summary": "Revised test-side source da1423f958 uses canonical DropEffective for both DAC capabilities with an EACCES witness, consolidates four permission cases in existing forwardcmd (+24/−143), and leaves CLI smoke. Root/nonroot uncached qualification each passed four XML cases without skips. Exact source/DCO/publication ask pending; proposed additional review-ref push was rejected before execution and is not retried.",
       "evidence": [
         {
           "label": "Exact standalone source",
@@ -143127,15 +143138,23 @@
         {
           "label": "Uncached ARM64 statefile permission cases",
           "url": "https://github.com/tamird/gvisor/actions/runs/47493926780/artifacts/15921828548"
+        },
+        {
+          "label": "Uncached root statefile permission test:four pass/no skips",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47524632861/artifacts/15934298127"
+        },
+        {
+          "label": "Uncached nonroot statefile permission test:four pass/no skips",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47524632250/artifacts/15934577802"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "080965858ab1774a375e2fd9639a15537652b12f",
-        "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858.",
-        "recheckCondition": "Root-owned revised source and scoped validation/review before any new exact decision.",
+        "sourceHead": "da1423f95819ddad3353f9789000393f989b7d8b",
+        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "curatedAt": "2026-12-05T13:27:26.336464+00:00",
+        "nextAction": "Tamir reviews exact da1423f958 for revised source/DCO/fork-ref and one upstream PR. Root owns delivery after approval. Preserve rejected additional-ref operation without retry/reroute.",
+        "recheckCondition": "Exact contributor decision or substantive revised-source feedback.",
         "scope": {
           "files": 1,
           "added": 5,
@@ -143163,13 +143182,41 @@
           },
           "independentReview": "CLEAR"
         },
-        "stage": "Source revision requested; prior opening question retired",
+        "stage": "Test-side replacement qualified; exact source/DCO/publication decision pending",
         "latestContributorDecision": {
           "head": "080965858ab1774a375e2fd9639a15537652b12f",
           "outcome": "revision-requested",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
           "scope": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
+        },
+        "revisedTestSideQualification": {
+          "root": {
+            "run": 47524632861,
+            "artifact": 15934298127,
+            "XMLcases": 4,
+            "failures": 0,
+            "skips": 0,
+            "uncached": true
+          },
+          "nonroot": {
+            "run": 47524632250,
+            "artifact": 15934577802,
+            "XMLcases": 4,
+            "failures": 0,
+            "skips": 0,
+            "uncached": true
+          },
+          "test": "TestStatefileOutputPermissions executed in both",
+          "review": "Independent correctness/style/simplicity CLEAR"
+        },
+        "sourceAccess": "Exact GitHub commit endpoint verified readable through qualification ancestry; additional proposed review ref not published",
+        "rejectedAdditionalRef": {
+          "ref": "review/statefile-test-dac",
+          "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+          "executed": false,
+          "reason": "Automatic review: substantive publication without explicit exact-revision approval",
+          "disposition": "No retry/reroute; revised source/DCO/publication decision now explicit"
         }
       },
       "settledReviews": [
@@ -143188,7 +143235,19 @@
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/da1423f95819ddad3353f9789000393f989b7d8b",
+        "title": "Open the test-side statefile permission fix?",
+        "summary": "Approve revised source, DCO and one upstream PR?",
+        "body": "Approve exact da1423f958, DCO, publishing its fork review ref and opening one upstream PR? The test uses canonical DropEffective for both DAC capabilities and checks an EACCES witness. Four permission cases move into the existing forwardcmd target (+24/−143); CLI smoke remains. This replaces the held BUILD-only080965858 proposal.\n\nUncached root and nonroot TestRunners each executed TestStatefileOutputPermissions: four XML cases, zero failures/skips. Independent correctness/style/simplicity review is clear. Root run47524632861/art15934298127; nonroot47524632250/art15934577802.\n\nAutomatic review rejected the proposed additional review/statefile-test-dac ref push as substantive publication without exact-revision approval. It was not retried or rerouted. The commit is readable through the existing qualification ancestry; no additional source/ref mutation is performed here.\n\n```sh\ngit range-diff 080965858^! da1423f958^!\n```",
+        "requestedAt": "2026-12-05T13:27:26.336464+00:00",
+        "approvalScope": "Exact revised source, DCO certification, fork review/statefile-test-dac publication and opening one upstream PR"
+      }
     },
     {
       "id": "branch:buildkite-truncated-test-output",
@@ -188929,5 +188988,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:20:11.928033+00:00"
+  "updatedAt": "2026-12-05T13:27:26.336464+00:00"
 }
