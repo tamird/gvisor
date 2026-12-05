@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T19:43:10.031760+00:00",
+    "updatedAt": "2026-12-05T20:05:06.603220+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -74290,8 +74290,8 @@
       "url": "https://github.com/google/gvisor/pull/16853",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T15:07:48.586022+00:00",
-      "summary": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held.",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "Public c4934d7dd is CONFLICTING against 24d414c719 in graph_encode_unsafe.go. Private bc6b6695c applies cleanly and is functionally qualified; its changed hunk preserves the upstream zeroTargets pool-cap check. Existing performance instability remains a hold.",
       "evidence": [
         {
           "label": "16 paired checkpoint encodes, 288 small-graph observations, and native restore",
@@ -74310,10 +74310,10 @@
       "followup": {
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
         "owner": "root",
-        "nextAction": "Identify a different measurement environment and establish same-source stability before comparing revisions.",
-        "mergeable": "MERGEABLE",
+        "nextAction": "Root rechecks after a stable changed measurement environment or source/base change. Retain bc6b6695c and the upstream pool-cap guard; preserve the performance hold and source review boundary.",
+        "mergeable": "CONFLICTING",
         "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "recheckCondition": "A different measurement environment becomes available.",
+        "recheckCondition": "Stable changed measurement environment or substantive source/base change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16853",
           "https://github.com/tamird/gvisor/commit/d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
@@ -74322,8 +74322,28 @@
           "https://github.com/tamird/gvisor/actions/runs/47140875695"
         ],
         "candidateHead": "bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
-        "curatedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held."
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
+        "disposition": "Public c4934d7dd is CONFLICTING against 24d414c719 in graph_encode_unsafe.go. Private bc6b6695c applies cleanly and is functionally qualified; its changed hunk preserves the upstream zeroTargets pool-cap check. Existing performance instability remains a hold.",
+        "retainedPerformanceHold": {
+          "priorDisposition": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held.",
+          "observation": "Same-source A/A drift exceeded0.5% on all three workload shapes",
+          "state": "Held; existing source-bound evidence retained"
+        },
+        "currentConflictObservation": {
+          "head": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
+          "master": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "native": "CONFLICTING",
+          "mergeTree": "Conflict reproduced in graph_encode_unsafe.go",
+          "provenance": "Root native and explicit merge-tree audit"
+        },
+        "qualifiedCurrentBaseCandidate": {
+          "prefix": "bc6b6695c",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "apply": "Clean",
+          "functional": "Already qualified",
+          "rangeDiff": "Changed hunk preserves upstream zeroTargets pool cap check",
+          "scope": "Retained private candidate; existing performance hold and source-publication boundary unchanged"
+        }
       },
       "dcoAmendment": {
         "oldHead": "d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
@@ -122858,8 +122878,8 @@
       "group": "bazel",
       "status": "open",
       "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
-      "updatedAt": "2026-12-03T18:48:02.009Z",
-      "summary": "Published cfa7b6982 awaits review; both Do checks, DCO and First Pass 3800 succeeded. Hey prerequisites remain open; no requalification.",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "Exact #16871 cfa7b69821 remains OPEN/MERGEABLE with First Pass and DCO green. The topic changed lines match e1deabd4f; only newer-master MariaDB context differs. Utility placement remains gated on both prerequisite landings.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -122875,8 +122895,8 @@
         "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
         "observedAt": "2026-12-03T18:48:02.009Z",
         "mergeable": "MERGEABLE",
-        "disposition": "Published cfa7b6982 awaits review; both Do checks, DCO and First Pass 3800 succeeded. Hey prerequisites remain open; no requalification.",
-        "nextAction": "Follow existing review on exact cfa7b6982; preserve open Hey prerequisites and existing qualification.",
+        "disposition": "Exact #16871 cfa7b69821 remains OPEN/MERGEABLE with First Pass and DCO green. The topic changed lines match e1deabd4f; only newer-master MariaDB context differs. Utility placement remains gated on both prerequisite landings.",
+        "nextAction": "Root follows existing review and actual landing on cfa7b69821; preserve utility placement gate and existing qualification.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
@@ -122919,7 +122939,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-04T21:27:49.700217+00:00",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "latestNativeCheckpoint": {
           "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
           "DoAMD64": "SUCCESS",
@@ -122930,6 +122950,16 @@
             "state": "SUCCESS"
           },
           "review": "Pending"
+        },
+        "currentHeyPrerequisite": {
+          "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+          "state": "OPEN/unmerged",
+          "mergeable": "MERGEABLE",
+          "FirstPass": "SUCCESS",
+          "DCO": "SUCCESS",
+          "sourceEquivalence": "Range-diff versus e1deabd4f differs only newer-master MariaDB context in tools/images.mk; topic changed lines identical",
+          "provenance": "Root native and paired-diff verification",
+          "scope": "Landing remains required; existing qualification unchanged"
         }
       },
       "evidence": [
@@ -126292,14 +126322,14 @@
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
-      "summary": "Exact #17780 e845a7bfdd is MERGEABLE. Kerumeto earlier CHANGES_REQUESTED asked for the helper rename; current source contains runHTTPBenchmark and delegated reply 4671115442 already answered it. Kerumeto and parth-opensrc are requested. Recheck at a new review/check event; both Hey prerequisites and downstream #16871 hold remain independent.",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "Exact #17780 e845a7bfdd remains OPEN/MERGEABLE with First Pass and DCO green. Its patch matches recorded 4ef1c7dd6. Kerumeto’s old 5c8a182619 changes-requested review remains; kerumeto/parth-opensrc are already requested. Utility placement still waits for both prerequisite landings.",
       "followup": {
         "owner": "root",
         "sourceHead": "e845a7bfddfaa63aeccbf611b04ae21964093651",
         "observedAt": "2026-12-05T01:21:00.411417+00:00",
-        "disposition": "Exact #17780 e845a7bfdd is MERGEABLE. Kerumeto earlier CHANGES_REQUESTED asked for the helper rename; current source contains runHTTPBenchmark and delegated reply 4671115442 already answered it. Kerumeto and parth-opensrc are requested. Recheck at a new review/check event; both Hey prerequisites and downstream #16871 hold remain independent.",
-        "nextAction": "Root follows new native review/check events and the already pending kerumeto/parth-opensrc requests. The requested helper rename and delegated reply are delivered; no duplicate outreach, benchmark, source refresh or qualification. Preserve Hey prerequisites/downstream #16871 hold.",
+        "disposition": "Exact #17780 e845a7bfdd remains OPEN/MERGEABLE with First Pass and DCO green. Its patch matches recorded 4ef1c7dd6. Kerumeto’s old 5c8a182619 changes-requested review remains; kerumeto/parth-opensrc are already requested. Utility placement still waits for both prerequisite landings.",
+        "nextAction": "Root follows existing kerumeto/parth-opensrc requests and actual landing. Preserve delivered helper-rename/reply evidence and utility placement gate.",
         "recheckCondition": "Actual new review/check/source or prerequisite/merge event.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
@@ -126944,7 +126974,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-12-05T09:05:09.159846+00:00",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -127370,6 +127400,26 @@
           "mergeable": "MERGEABLE",
           "source": "Root retained native verification",
           "scope": "No new CI conclusion beyond already recorded evidence; earlier FirstPass4020 pending text remains historical, not an asserted current state."
+        },
+        "currentHeyPrerequisite": {
+          "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "state": "OPEN/unmerged",
+          "mergeable": "MERGEABLE",
+          "FirstPass": "SUCCESS",
+          "DCO": "SUCCESS",
+          "sourceEquivalence": "Range-diff identical to recorded4ef1c7dd6",
+          "provenance": "Root native and paired-diff verification",
+          "scope": "Landing remains required; existing qualification unchanged",
+          "review": {
+            "state": "CHANGES_REQUESTED",
+            "reviewer": "kerumeto",
+            "oldReviewSourcePrefix": "5c8a182619",
+            "requests": [
+              "kerumeto",
+              "parth-opensrc"
+            ],
+            "scope": "Existing requests already pending; helper rename/reply evidence retained"
+          }
         }
       },
       "settledReviews": [
@@ -139868,19 +139918,19 @@
       "title": "Build only the archive installed by source CI",
       "url": "https://github.com/tamird/gvisor/commit/2b6647d61990c525e62f432095e733667d1f5d56",
       "group": "bazel",
-      "status": "Prepared proposal",
-      "updatedAt": "2026-12-04T14:56:17.388867+00:00",
-      "summary": "Approved archive-only fix published as #18188 at DCO-only f3712d4fe4. Native MERGEABLE, DCO passed; EtiennePerot/relkochta requests already pending. Actual clean AMD64 Docker caller evidence retained; no measured cost-savings claim.",
+      "status": "Delivered as #18188",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "The approved archive-only change is delivered in #18188 at f3712d4fe4. This standalone proposal alias is retired; the native PR owns review and landing.",
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
-        "disposition": "Approved archive-only fix published as #18188 at DCO-only f3712d4fe4. Native MERGEABLE, DCO passed; EtiennePerot/relkochta requests already pending. Actual clean AMD64 Docker caller evidence retained; no measured cost-savings claim.",
-        "nextAction": "Follow #18188 native CI and existing reviewer requests; no duplicate PR, request, merge or auto-merge action.",
-        "recheckCondition": "Exact-source CI/review/landing event or the independently recorded blocker changes.",
+        "disposition": "The approved archive-only change is delivered in #18188 at f3712d4fe4. This standalone proposal alias is retired; the native PR owns review and landing.",
+        "nextAction": "Follow canonical #18188 native review and landing with the existing reviewer requests.",
+        "recheckCondition": "Actual native #18188 CI/review or terminal lifecycle event.",
         "qualificationRun": 47223386899,
         "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
         "observedAt": "2026-12-03T23:17:27.578377+00:00",
-        "curatedAt": "2026-12-04T14:56:17.388867+00:00",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "publishedPR": "https://github.com/gvisor/gvisor/pull/18188",
         "publication": {
           "head": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
@@ -139888,7 +139938,8 @@
           "sameTreeAndParent": true,
           "DCOOnly": true,
           "qualification": "https://github.com/tamird/gvisor/actions/runs/47223386899"
-        }
+        },
+        "canonicalPR": "pr:18188"
       },
       "evidence": [
         {
@@ -139919,6 +139970,13 @@
           "outcome": "approved",
           "settledAt": "2026-12-04T14:56:17.388867+00:00",
           "disposition": "User approved publication; signed DCO-only source and new PR18188 verified."
+        }
+      ],
+      "inactive": true,
+      "links": [
+        {
+          "label": "Canonical published PR #18188",
+          "url": "https://github.com/gvisor/gvisor/pull/18188"
         }
       ]
     },
@@ -145274,6 +145332,53 @@
         "requestedAt": "2026-12-05T16:37:27.258669+00:00",
         "approvalScope": "Exact8d9f209900 source, DCO and opening one standalone gVisor PR; no merge or auto-merge"
       }
+    },
+    {
+      "id": "pr:18188",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18188,
+      "head": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
+      "title": "Build only the archive installed by source CI",
+      "url": "https://github.com/google/gvisor/pull/18188",
+      "group": "bazel",
+      "status": "open",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "Exact #18188 f3712d4fe4 is MERGEABLE with First Pass and DCO passed. Existing EtiennePerot/relkochta requests remain; source delivery is complete.",
+      "evidence": [
+        {
+          "label": "Verified native archive-only PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18188"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
+        "publication": {
+          "head": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
+          "oldHead": "2b6647d61990c525e62f432095e733667d1f5d56",
+          "sameTreeAndParent": true,
+          "DCOOnly": true,
+          "qualification": "https://github.com/tamird/gvisor/actions/runs/47223386899"
+        },
+        "latestNativeMilestone": {
+          "head": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
+          "mergeable": "MERGEABLE",
+          "FirstPass": "SUCCESS",
+          "DCO": "SUCCESS",
+          "reviewRequests": [
+            "EtiennePerot",
+            "relkochta"
+          ],
+          "provenance": "Root verified native publication/lifecycle"
+        },
+        "qualificationRun": 47223386899,
+        "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
+        "nextAction": "Root follows the existing EtiennePerot/relkochta requests and actual native source/check/landing changes.",
+        "recheckCondition": "Substantive native review/source/check or landing event."
+      },
+      "ref": "ci/source-runtime-bzip2-only-20261203"
     }
   ],
   "edges": [
@@ -160993,7 +161098,7 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T18:07:54.348075+00:00",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
       "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
       "findings": [
         {
@@ -161264,7 +161369,7 @@
         "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
         "owner": "root",
-        "curatedAt": "2026-12-05T18:07:54.348075+00:00",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "nativeScheduleEvidence": {
           "workflow": "Refresh work map",
           "cron": "7,17,27,37,47,57 * * * *",
@@ -161284,11 +161389,10 @@
           "scope": "Missed recorded dispatch intervals despite ten-minute cron; provider reason unverified; no new scheduler"
         },
         "latestGuardFallback": {
-          "run": 47550968883,
-          "url": "https://github.com/tamird/gvisor/actions/runs/47550968883",
+          "run": 47562595031,
           "state": "SUCCESS",
-          "providerCheckedAt": "2026-12-05T18:02:08.340969+00:00",
-          "scope": "Single due17:58:27 snapshot-only fallback; snapshot/Pages success, all outreach skipped",
+          "providerCheckedAt": "2026-12-05T20:01:05.239828+00:00",
+          "scope": "Single due19:56:27 snapshot-only fallback; all outreach skipped",
           "owner": "approved_rebase_queue"
         },
         "scheduleDeliveryObservation": {
@@ -189141,15 +189245,15 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-27T13:46:22.675005+00:00",
-      "summary": "The local utility-image candidate de5d7ebfb depends on two open PRs. #17780 is at 4ef1c7dd6. #16871 is at e1deabd4f and its rebased checks passed. The candidate still contains the earlier #16871 patch.",
-      "nextStep": "Replay the utility-image change when both prerequisites land, then validate the affected callers.",
+      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "summary": "Utility-image candidate de5d7ebfb still waits for both #17780 and #16871 to land. Current open heads e845a7bfdd and cfa7b69821 are mergeable with First Pass/DCO green; paired diffs preserve the recorded topic changes. Candidate and prior evidence are unchanged.",
+      "nextStep": "Wait for both prerequisite PRs to land, then recheck the existing utility placement candidate against the landed sources. Preserve current evidence and approval conditions.",
       "followup": {
         "owner": "root",
-        "disposition": "The local utility-image candidate de5d7ebfb depends on two open PRs. #17780 is at 4ef1c7dd6. #16871 is at e1deabd4f and its rebased checks passed. The candidate still contains the earlier #16871 patch.",
-        "nextAction": "Replay the utility-image change when both prerequisites land, then validate the affected callers.",
-        "recheckCondition": "A prerequisite lands or its patch changes.",
-        "curatedAt": "2026-12-03T15:36:17.775403+00:00",
+        "disposition": "Utility-image candidate de5d7ebfb still waits for both #17780 and #16871 to land. Current open heads e845a7bfdd and cfa7b69821 are mergeable with First Pass/DCO green; paired diffs preserve the recorded topic changes. Candidate and prior evidence are unchanged.",
+        "nextAction": "Wait for both prerequisite PRs to land, then recheck the existing utility placement candidate against the landed sources. Preserve current evidence and approval conditions.",
+        "recheckCondition": "Actual prerequisite landing or substantive source/review change.",
+        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "evidence": [
           "https://github.com/rakyll/hey/pull/348",
           "https://github.com/tamird/gvisor/actions/runs/45999324087",
@@ -189215,6 +189319,38 @@
         "sourcePrerequisites": [
           {
             "number": 17780,
+            "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+            "state": "OPEN/unmerged",
+            "role": "Shared HTTP caller/timer/strict JSON source",
+            "mergeable": "MERGEABLE",
+            "FirstPass": "SUCCESS",
+            "DCO": "SUCCESS",
+            "sourceEquivalence": "Range-diff identical to recorded4ef1c7dd6"
+          },
+          {
+            "number": 16871,
+            "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
+            "replayed": "d4f093dfec493b75a24e4bc61e88fe1b15f159ac",
+            "state": "OPEN/unmerged",
+            "role": "Pinned pure/static Hey binary and packaging route",
+            "admission": "Passed",
+            "replayedFrom": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
+            "mergeable": "MERGEABLE",
+            "FirstPass": "SUCCESS",
+            "DCO": "SUCCESS",
+            "historicalFirstPass": 3773,
+            "sourceEquivalence": "Same topic changed lines; only MariaDB context changed"
+          }
+        ],
+        "independentSupplier": {
+          "pr": "rakyll/hey#348",
+          "head": "5f17b673523e57b344c91c8d8b59b97b5ec2f984",
+          "prerequisite": false,
+          "adopted": false
+        },
+        "historicalPrerequisiteObservation": [
+          {
+            "number": 17780,
             "head": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
             "state": "OPEN/unmerged",
             "role": "Shared HTTP caller/timer/strict JSON source"
@@ -189229,13 +189365,7 @@
             "admission": "Passed",
             "replayedFrom": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76"
           }
-        ],
-        "independentSupplier": {
-          "pr": "rakyll/hey#348",
-          "head": "5f17b673523e57b344c91c8d8b59b97b5ec2f984",
-          "prerequisite": false,
-          "adopted": false
-        }
+        ]
       },
       "evidence": [
         {
@@ -190498,5 +190628,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T19:43:10.031760+00:00"
+  "updatedAt": "2026-12-05T20:05:06.603220+00:00"
 }
