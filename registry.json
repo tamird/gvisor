@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T00:33:55.724653+00:00",
+    "updatedAt": "2026-12-05T00:49:47.641258+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -125108,13 +125108,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Worker-free cd385 both-target build passed (2869 cache hits / 13 remote). Second Spot window never dispatched after pinned executor download timeout and cleaned up; af7470da80 retries only timeouts with unchanged checksums/build inputs. Third native pilot 42a736ac / child 394bb2dd built and ran 2 fresh remote OCI tests on exact KVM/GPU workers/pools; both exit 1 at rootless /proc/self/exe permission denied before workload. Inventories are empty; matrix held. Root isolates OCI denial without broader privilege, no new hardware run or user decision.",
+      "summary": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Worker-free cd385 both-target build passed (2869 cache hits / 13 remote). Second Spot window never dispatched after pinned executor download timeout and cleaned up; af7470da80 retries only timeouts with unchanged checksums/build inputs. Third native pilot 42a736ac / child 394bb2dd built and ran 2 fresh remote OCI tests on exact KVM/GPU workers/pools; both exit 1 at rootless /proc/self/exe permission denied before workload. Inventories are empty; matrix held. Root isolates OCI denial without broader privilege, no new hardware run or user decision.",
-        "nextAction": "Root isolates the observed OCI/rootless namespace re-exec failure without broadening worker privilege, using retained execution/config evidence. Both intended placements are verified but workloads failed; no new hardware run from this handoff, duplicate observer, collector or user timing/spend question.",
-        "recheckCondition": "Root establishes the responsible OCI permission mechanism and in-scope correction before any later authorized hardware run.",
+        "disposition": "Diagnostic-only 1bb6e44989 pilot 773e3a6b / child 291737ed failed both designated cases before workload. Both hosts report apparmor_restrict_unprivileged_userns=1; matched-time AppArmor unprivileged_userns audits deny setgid/setuid and /proc/self/exe execution with EACCES. Root confirmed the cause against native case output. OCI policy/tests unchanged; Terraform state and instance/disk/router inventories empty. Matrix held; root evaluates a supported narrow worker policy, no broad toggle or new user decision.",
+        "nextAction": "Root evaluates a supported narrowly scoped worker policy for the confirmed AppArmor boundary. No broad host policy toggle, privilege change, new user decision or matrix execution from this handoff.",
+        "recheckCondition": "Root establishes an in-scope supported worker policy and later authorized fresh workload/placement/teardown evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -125149,9 +125149,12 @@
           "https://github.com/tamird/gvisor/actions/runs/47449037270",
           "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
           "https://app.buildbuddy.io/invocation/394bb2dd-702b-4938-80f8-07f1cbe0431c",
-          "https://github.com/tamird/gvisor/actions/runs/47451934964"
+          "https://github.com/tamird/gvisor/actions/runs/47451934964",
+          "https://app.buildbuddy.io/invocation/773e3a6b-5127-45d9-b4ce-2be4290440fe",
+          "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
+          "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354"
         ],
-        "curatedAt": "2026-12-05T00:33:55.724653+00:00",
+        "curatedAt": "2026-12-05T00:49:47.641258+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -125651,7 +125654,7 @@
           "owner": "root",
           "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
-            "manualDevicePilot": "Two fresh remote tests actually built and executed on intended OCI worker pools, both failed namespace re-exec before workload. Cleanup verified; device functionality/full matrix unqualified.",
+            "manualDevicePilot": "Actual device routing remains historically verified; diagnostic cases failed before workload under unchanged OCI policy. Time-matched AppArmor audits establish the permission mechanism, not a hardware or toolchain result.",
             "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
             "newPR": false,
             "issueEdit": false
@@ -125740,9 +125743,9 @@
             },
             "retainedSecrets": "Enabled versions retained for the next coordinated bounded window; no key values recorded",
             "NATCount": 0,
-            "inventoryScope": "Root verified all instances/disks/routers empty after third window"
+            "inventoryScope": "Root verified empty Terraform state and instance/disk/router inventories after diagnostic window"
           },
-          "nextRequirements": "Root isolates the existing OCI/rootless re-exec denial using actual logs/configuration without broadening worker privilege. No new hardware run is authorized from this handoff; no user timing/spending/capability question.",
+          "nextRequirements": "Root evaluates a supported narrowly scoped worker policy for the confirmed AppArmor boundary. No broad host policy toggle, privilege change, new user decision or matrix execution from this handoff.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -125877,37 +125880,18 @@
             "provenance": "Root verified exact source and actual-project plan results; no duplicate Terraform operation."
           },
           "currentWorkerApply": {
-            "window": "Third Spot window",
+            "window": "Diagnostic-only Spot window",
             "state": "Terminal teardown verified",
-            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
-            "registeredWorkers": 2,
-            "placements": [
-              {
-                "test": "TestKVMBoot",
-                "GCEWorker": "gvisor-rbe-pilot-kvm",
-                "pool": "gvisor-kvm",
-                "isolation": "OCI",
-                "cached": false,
-                "exit": 1
-              },
-              {
-                "test": "TestCUDAVectorAdd",
-                "GCEWorker": "gvisor-rbe-pilot-gpu",
-                "pool": "gvisor-gpu",
-                "isolation": "OCI",
-                "cached": false,
-                "exit": 1
-              }
-            ],
+            "source": "1bb6e44989b739e675d2c5e8bf5e73da812a1354",
             "teardown": {
+              "TerraformState": "empty",
               "instances": 0,
               "disks": 0,
               "routers": 0,
-              "provenance": "Root native inventories verified empty"
+              "provenance": "Root confirmed terminal Terraform state and native provider inventories"
             },
-            "actualDeviceWorkload": "Both fresh remote tests exited 1 before workload on rootless /proc/self/exe re-exec",
             "owner": "root",
-            "scope": "No successful KVM boot/CUDA workload or full matrix claim; no new hardware run authorized by this handoff"
+            "scope": "Audit diagnosis only; no successful KVM/CUDA workload or full matrix result"
           },
           "bootstrapReadiness": {
             "rootMarkersObserved": true,
@@ -125915,44 +125899,21 @@
             "scope": "Startup readiness is not completed device-test coverage"
           },
           "nativeDevicePilot": {
-            "window": "Third Spot window",
-            "invocation": "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
-            "child": "https://app.buildbuddy.io/invocation/394bb2dd-702b-4938-80f8-07f1cbe0431c",
+            "window": "Diagnostic-only Spot window",
+            "source": "1bb6e44989b739e675d2c5e8bf5e73da812a1354",
+            "invocation": "https://app.buildbuddy.io/invocation/773e3a6b-5127-45d9-b4ce-2be4290440fe",
+            "child": "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
             "state": "COMPLETE/FAILED",
-            "built": true,
-            "testsExecuted": 2,
-            "freshRemoteTests": 2,
-            "placements": [
-              {
-                "test": "TestKVMBoot",
-                "GCEWorker": "gvisor-rbe-pilot-kvm",
-                "pool": "gvisor-kvm",
-                "isolation": "OCI",
-                "cached": false,
-                "exit": 1
-              },
-              {
-                "test": "TestCUDAVectorAdd",
-                "GCEWorker": "gvisor-rbe-pilot-gpu",
-                "pool": "gvisor-gpu",
-                "isolation": "OCI",
-                "cached": false,
-                "exit": 1
-              }
+            "tests": [
+              "TestKVMBoot",
+              "TestCUDAVectorAdd"
             ],
-            "placementVerifiedFrom": "Exact BuildBuddy ExecuteResponse, root verified",
-            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
-            "buildInputLineage": "Unchanged inputs from passing cd385 worker-free build, per root verification",
-            "failure": {
-              "component": "runsc rootless namespace re-exec",
-              "path": "/proc/self/exe",
-              "error": "permission denied",
-              "beforeWorkload": true
-            },
+            "result": "Both designated cases report /proc/self/exe EACCES before workload; root verified native bb view",
+            "policy": "Unchanged OCI policy and tests; selected kernel-audit logging only",
             "successfulDeviceWorkloads": 0,
             "fullMatrixRun": false,
             "owner": "root",
-            "provenance": "Root actual native invocation/child and exact execution-response evidence"
+            "provenance": "Root terminal native case readback and time-matched kernel serial audits; no new cached/action-placement claim"
           },
           "nextWorkerFreePreflight": {
             "run": "https://github.com/tamird/gvisor/actions/runs/47449037270",
@@ -126008,10 +125969,14 @@
           },
           "actualDevicePlacementVerified": true,
           "runtimePermissionBoundary": {
-            "observed": "runsc rootless re-exec /proc/self/exe: permission denied before workload",
-            "mechanism": "Root investigating; do not infer exact kernel/OCI cause",
+            "observed": "runsc rootless namespace re-exec /proc/self/exe: EACCES before workload",
+            "mechanism": "Confirmed AppArmor unprivileged_userns profile denial",
+            "hostSetting": "Both Spot workers report apparmor_restrict_unprivileged_userns=1",
+            "audit": "Kernel serial audit denies setgid/setuid capabilities and exec /proc/self/exe (disconnected path), matched to both task times",
+            "confirmation": "Root correlated native bb view for both designated cases with captured kernel audit",
+            "currentOCIImplementation": "Existing BuildBuddy OCI code does not select an AppArmor profile, per root inspection",
             "privilegeExpansion": false,
-            "newHardwareRunFromThisHandoff": false,
+            "policyChange": false,
             "owner": "root"
           }
         },
@@ -127262,7 +127227,7 @@
           "recordedAt": "2026-12-04T20:02:05.812668+00:00"
         },
         "pilotCoordination": {
-          "status": "Timing delegated; actual device routing verified; runtime denial investigation/cleanup complete",
+          "status": "Timing delegated; AppArmor cause confirmed; diagnostic worker teardown verified; narrow policy assessment owned by root",
           "requestedWindowMinutes": 10,
           "requiredResponse": "Date/time with timezone",
           "workflowAction": "Manual click only after both workers verified ready and root supplies a fresh link",
@@ -127295,7 +127260,7 @@
           "source": "3e9a43e155e141329e1016fc873610f32eb2e7dd",
           "ref": "qualification/rbe-device-pilot-20261204",
           "preflight": "Existing authorized key reached linked repository; nonexistent action returned NotFound after resolution. Root verified action filtering precedes dispatch: zero preflight runs/spend.",
-          "invocation": "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
+          "invocation": "https://app.buildbuddy.io/invocation/773e3a6b-5127-45d9-b4ce-2be4290440fe",
           "stateObserved": "COMPLETE/FAILED",
           "decisionRemaining": false,
           "owner": "root",
@@ -127381,6 +127346,39 @@
             "recordedAt": "2026-12-04T23:42:52.764951+00:00",
             "provenance": "Root actual plan/worker/readiness and native dispatch receipt; no duplicate cloud/CI watch",
             "inventory": "Confirmed empty instances/disks/routers after terminal 4-resource teardown"
+          },
+          {
+            "window": "Third Spot window",
+            "state": "Terminal teardown verified",
+            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
+            "registeredWorkers": 2,
+            "placements": [
+              {
+                "test": "TestKVMBoot",
+                "GCEWorker": "gvisor-rbe-pilot-kvm",
+                "pool": "gvisor-kvm",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              },
+              {
+                "test": "TestCUDAVectorAdd",
+                "GCEWorker": "gvisor-rbe-pilot-gpu",
+                "pool": "gvisor-gpu",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              }
+            ],
+            "teardown": {
+              "instances": 0,
+              "disks": 0,
+              "routers": 0,
+              "provenance": "Root native inventories verified empty"
+            },
+            "actualDeviceWorkload": "Both fresh remote tests exited 1 before workload on rootless /proc/self/exe re-exec",
+            "owner": "root",
+            "scope": "No successful KVM boot/CUDA workload or full matrix claim; no new hardware run authorized by this handoff"
           }
         ],
         "historicalNativeDevicePilots": [
@@ -127418,6 +127416,46 @@
               "remoteActions": 30,
               "scope": "Child observed reuse; unrelated cached work preserved, no speedup/full-matrix claim"
             }
+          },
+          {
+            "window": "Third Spot window",
+            "invocation": "https://app.buildbuddy.io/invocation/42a736ac-61b9-40e6-ad1d-a609af76c392",
+            "child": "https://app.buildbuddy.io/invocation/394bb2dd-702b-4938-80f8-07f1cbe0431c",
+            "state": "COMPLETE/FAILED",
+            "built": true,
+            "testsExecuted": 2,
+            "freshRemoteTests": 2,
+            "placements": [
+              {
+                "test": "TestKVMBoot",
+                "GCEWorker": "gvisor-rbe-pilot-kvm",
+                "pool": "gvisor-kvm",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              },
+              {
+                "test": "TestCUDAVectorAdd",
+                "GCEWorker": "gvisor-rbe-pilot-gpu",
+                "pool": "gvisor-gpu",
+                "isolation": "OCI",
+                "cached": false,
+                "exit": 1
+              }
+            ],
+            "placementVerifiedFrom": "Exact BuildBuddy ExecuteResponse, root verified",
+            "bootstrapCorrection": "af7470da80de471e47dce6c71427a272610faf09",
+            "buildInputLineage": "Unchanged inputs from passing cd385 worker-free build, per root verification",
+            "failure": {
+              "component": "runsc rootless namespace re-exec",
+              "path": "/proc/self/exe",
+              "error": "permission denied",
+              "beforeWorkload": true
+            },
+            "successfulDeviceWorkloads": 0,
+            "fullMatrixRun": false,
+            "owner": "root",
+            "provenance": "Root actual native invocation/child and exact execution-response evidence"
           }
         ],
         "historicalBothTargetPrebuilds": [
@@ -127444,7 +127482,7 @@
           }
         ]
       },
-      "updatedAt": "2026-12-05T00:33:55.724653+00:00",
+      "updatedAt": "2026-12-05T00:49:47.641258+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -179850,5 +179888,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T00:33:55.724653+00:00"
+  "updatedAt": "2026-12-05T00:49:47.641258+00:00"
 }
