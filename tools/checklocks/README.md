@@ -92,6 +92,9 @@ These semantics are enforceable on `sync.Mutex`, `sync.RWMutex` and
 automatically detected and enforced. If an access is read-only, then the lock
 need only be held as a read lock, in the case of an `sync.RWMutex`.
 
+When an `if` condition directly tests `TryLock` or `TryRLock`, checklocks
+tracks the lock on the branch where the call succeeds.
+
 The locks must be resolvable within the scope of the declaration. This means the
 lock must refer to one of:
 

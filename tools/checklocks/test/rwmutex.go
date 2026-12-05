@@ -42,6 +42,24 @@ func testRWAccessValidWrite(tc *oneReadGuardStruct) {
 	tc.mu.Unlock()
 }
 
+func testTryReadLock(tc *oneReadGuardStruct) {
+	if tc.mu.TryRLock() {
+		_ = tc.guardedField
+		tc.guardedField = 2 // +checklocksfail
+		tc.mu.RUnlock()
+	} else {
+		_ = tc.guardedField // +checklocksfail
+	}
+}
+
+func testTryWriteLock(tc *oneReadGuardStruct) {
+	if !tc.mu.TryLock() {
+		return
+	}
+	tc.guardedField = 2
+	tc.mu.Unlock()
+}
+
 func testRWAccessInvalidWrite(tc *oneReadGuardStruct) {
 	tc.guardedField = 2 // +checklocksfail
 	tc.mu.RLock()

@@ -625,6 +625,43 @@ func exclusiveStr(exclusive bool) string {
 	return "non-exclusively"
 }
 
+// directTryLock identifies the success edge when a branch immediately tests
+// a sync mutex's try-lock result. Intervening instructions can change the lock
+// state, so do not infer a lock for a result tested later.
+func directTryLock(branch *ssa.If) (*ssa.BasicBlock, resolvedValue, bool) {
+	block := branch.Block()
+	index := len(block.Instrs) - 2
+	condition := branch.Cond
+	success := block.Succs[0]
+	if negated, ok := condition.(*ssa.UnOp); ok && negated.Op == token.NOT {
+		if index < 0 || block.Instrs[index] != negated {
+			return nil, resolvedValue{}, false
+		}
+		index--
+		condition = negated.X
+		success = block.Succs[1]
+	}
+	call, ok := condition.(*ssa.Call)
+	if !ok || index < 0 || block.Instrs[index] != call {
+		return nil, resolvedValue{}, false
+	}
+	callee := call.Common().StaticCallee()
+	if callee == nil {
+		return nil, resolvedValue{}, false
+	}
+	method, ok := callee.Object().(*types.Func)
+	if !ok || method.Pkg() == nil || !mutexRE.MatchString(method.FullName()) ||
+		(method.Pkg().Path() != "sync" && method.Pkg().Path() != "gvisor.dev/gvisor/pkg/sync") {
+		return nil, resolvedValue{}, false
+	}
+	switch method.Name() {
+	case "TryLock", "TryRLock":
+		return success, makeResolvedValue(call.Common().Args[0], nil), method.Name() == "TryLock"
+	default:
+		return nil, resolvedValue{}, false
+	}
+}
+
 // checkFunctionCall checks preconditions for function calls, and tracks the
 // lock state by recording relevant calls to sync functions. Atomic field
 // referrers are checked by checkFieldAccess using the lock state at the field
@@ -1007,7 +1044,11 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	// A captured Boolean may make an inline closure's branch impossible,
 	// such as an idempotent unlock called explicitly and again by defer.
 	successors := block.Succs
+	var trySuccess *ssa.BasicBlock
+	var tryMutex resolvedValue
+	var tryExclusive bool
 	if branch, ok := block.Instrs[len(block.Instrs)-1].(*ssa.If); ok {
+		trySuccess, tryMutex, tryExclusive = directTryLock(branch)
 		if value, known := ls.booleanValue(branch.Cond); known {
 			if value {
 				successors = successors[:1]
@@ -1023,7 +1064,12 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		// above. Note that checkBasicBlock will recursively analyze
 		// the lock state to ensure that Releases and Acquires are
 		// respected.
-		if pls := pc.checkBasicBlock(fn, succ, lff, ls, seen, rg, implicitPos, inline); pls != nil {
+		successorState := ls
+		if succ == trySuccess {
+			successorState = ls.fork()
+			successorState.lockField(tryMutex, tryExclusive)
+		}
+		if pls := pc.checkBasicBlock(fn, succ, lff, successorState, seen, rg, implicitPos, inline); pls != nil {
 			if rls != nil && !rls.hasSameLocks(pls) {
 				if _, ok := pc.forced[pc.positionKey(fn.Pos())]; !ok && !lff.Ignore {
 					pc.maybeFail(fn.Pos(), "incompatible return states (first: %s, second: %s)", rls.String(), pls.String())
