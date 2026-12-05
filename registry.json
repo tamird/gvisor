@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T18:07:54.348075+00:00",
+    "updatedAt": "2026-12-05T18:27:25.355916+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19740,8 +19740,8 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T18:07:54.348075+00:00",
-      "summary": "Unpublished2751529b7f remains held for throughput signal/paired uncertainty: A/B benchstat−2.99% p=.040, paired−1.489% CI[-5.025,+1.042]%, all100 transfers exercised SACK. One-visit profiles do not support speculative scoreboard optimization. Exact remote PacketImpact native/Netstack RACK passed; root owns full suite47551731925, old XML wrapper superseded.",
+      "updatedAt": "2026-12-05T18:27:25.355916+00:00",
+      "summary": "Exact15634 RACK passed remotely both ISAs; full suites81/82 AMD64 and80/82 ARM64 reached native assertions. AMD TCP assertion reproduced without SACK delta. ARM IPv6 baseline isolate passed, but exact full-suite-source isolate47553721268 is root-owned pending; failure remains configuration-sensitive/unresolved. Standalone worker policy/diagnosis dependencies and275 throughput hold stay separate.",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -19852,6 +19852,26 @@
         {
           "label": "Exact candidate remote native/Netstack RACK passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47551345269/artifacts/15945779118"
+        },
+        {
+          "label": "Exact ARM64 RACK remote pass",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47551887938/artifacts/15946416705"
+        },
+        {
+          "label": "AMD64 full remote PacketImpact81/82",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47551731925/artifacts/15946755009"
+        },
+        {
+          "label": "ARM64 full remote PacketImpact80/82",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47552613609/artifacts/15946492921"
+        },
+        {
+          "label": "Native TCP assertion without SACK delta",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47552832030/artifacts/15946063384"
+        },
+        {
+          "label": "Isolated ARM native IPv6 baseline passed; exact-source comparison pending",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47553307908/artifacts/15946707524"
         }
       ],
       "refinement": {
@@ -19878,10 +19898,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Unpublished2751529b7f remains held for throughput signal/paired uncertainty: A/B benchstat−2.99% p=.040, paired−1.489% CI[-5.025,+1.042]%, all100 transfers exercised SACK. One-visit profiles do not support speculative scoreboard optimization. Exact remote PacketImpact native/Netstack RACK passed; root owns full suite47551731925, old XML wrapper superseded.",
+        "disposition": "Exact15634 RACK passed remotely both ISAs; full suites81/82 AMD64 and80/82 ARM64 reached native assertions. AMD TCP assertion reproduced without SACK delta. ARM IPv6 baseline isolate passed, but exact full-suite-source isolate47553721268 is root-owned pending; failure remains configuration-sensitive/unresolved. Standalone worker policy/diagnosis dependencies and275 throughput hold stay separate.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
         "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Root retains2751529b7f throughput/paired-uncertainty hold and alone observes full existing PacketImpact suite47551731925. Exact remote native/Netstack RACK passed; old reporting wrapper47548120799 superseded with cancellation acknowledged. No unchanged benchmark retry, source approval or delivery.",
+        "nextAction": "Root alone observes exact full-suite-source isolated ARM target47553721268 before resolving native IPv6 diagnosis. Preserve baseline47553307908 isolated PASS, #17861 policy dependency for standalone0c81717d14, and separate15634 throughput hold. No suite rerun, duplicate watch, user ask or publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -19924,7 +19944,7 @@
         "mergeable": "CONFLICTING",
         "recheckCondition": "Original PacketImpact owner terminal reporting result or substantive source/performance diagnosis.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-05T18:07:54.348075+00:00",
+        "curatedAt": "2026-12-05T18:27:25.355916+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "candidate": {
           "head": "d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
@@ -20149,12 +20169,64 @@
             "artifact": 15945779118,
             "state": "PASS",
             "BEPstrategy": "remote for native and Netstack RACK",
-            "TestRACKRepeatedSACKAfterRTO": "PASS in both native and Netstack"
+            "TestRACKRepeatedSACKAfterRTO": "PASS in both native and Netstack",
+            "ARM64RACK": {
+              "run": 47551887938,
+              "artifact": 15946416705,
+              "result": "PASS",
+              "scope": "Both exact RACK tests ran remotely on ARM64; AMD64 counterpart already retained"
+            }
           },
           "fullExistingSuite": {
-            "run": 47551731925,
-            "state": "Live at owner handoff",
-            "soleWatcher": "root"
+            "AMD64": {
+              "run": 47551731925,
+              "artifact": 15946755009,
+              "passed": 81,
+              "total": 82,
+              "BEP": "All remote",
+              "soleFailure": "tcp_unacc_seq_ack_native_test: native TestEstablishedUnaccSeqAck assertions"
+            },
+            "ARM64": {
+              "run": 47552613609,
+              "artifact": 15946492921,
+              "passed": 80,
+              "total": 82,
+              "BEP": "All remote",
+              "failures": "Native TCP assertion plus ARM-only IPv6 reassembly timeout assertion"
+            },
+            "nativeTCPBaseline": {
+              "run": 47552832030,
+              "artifact": 15946063384,
+              "result": "Same assertion reproduced on AMD64 without SACK delta"
+            },
+            "ARMIPv6Baseline": {
+              "run": 47553307908,
+              "artifact": 15946707524,
+              "state": "PASS isolated native baseline",
+              "testSeconds": 71.4,
+              "launcher": "Same native Bazel launcher digest in full and isolated",
+              "fullRunObservation": "Complete-fragment cases succeeded; timeout ICMP missed in two cases",
+              "scope": "Unresolved/configuration-sensitive; not proven unrelated source"
+            },
+            "scope": "Full suites reached native assertions, not worker setup. AMD native TCP assertion reproduced without SACK delta; ARM IPv6 remains unresolved/configuration-sensitive until exact full-suite-source comparison, not proven unrelated source.",
+            "exactFullSuiteSourceIsolatedComparison": {
+              "run": 47553721268,
+              "state": "Running at root handoff",
+              "soleWatcher": "root",
+              "scope": "One same isolated target on exact full-suite source; no suite rerun"
+            }
+          },
+          "standaloneWorkerCandidate": {
+            "localSource": "0c81717d14",
+            "qualification": "c567895cc3",
+            "sharedHelper": "#17861",
+            "Buildifier": "PASS",
+            "independentReview": "Correctness/style/docs/general CLEAR",
+            "dependencies": [
+              "#17861 policy agreement",
+              "ARM native baseline diagnosis"
+            ],
+            "decision": "No user ask yet; no publication"
           }
         },
         "currentCPUprofile": {
@@ -132493,19 +132565,19 @@
       "repo": "google/gvisor",
       "number": 17861,
       "group": "analysis",
-      "head": "6707b53611b69dfd664366174a41c5d10636e649",
+      "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
       "title": "Declare unit test capability requirements",
       "url": "https://github.com/google/gvisor/pull/17861",
       "status": "open",
-      "updatedAt": "2026-12-04T15:03:02.817502+00:00",
-      "summary": "Current conflict is only tools/defs.bzl: topic exports requires_cap_sys_admin while upstream removed go_imports. Milan explicitly requires prior agreement on #17832 before action; the architecture objection remains. No source push, route assertion change or new qualification was performed.",
+      "updatedAt": "2026-12-05T18:27:25.355916+00:00",
+      "summary": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "6707b53611b69dfd664366174a41c5d10636e649",
+        "sourceHead": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
         "mergeable": "MERGEABLE",
-        "disposition": "Current conflict is only tools/defs.bzl: topic exports requires_cap_sys_admin while upstream removed go_imports. Milan explicitly requires prior agreement on #17832 before action; the architecture objection remains. No source push, route assertion change or new qualification was performed.",
-        "nextAction": "Wait for the existing #17832 architecture agreement or explicit maintainer scope clarification before touching the held PR; preserve route-source boundaries and existing Trantoji request.",
-        "recheckCondition": "Actual source-bound CI/reviewer response, quota availability or prerequisite/lifecycle change.",
+        "disposition": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
+        "nextAction": "Root owns capability prerequisite source/review. Follow Milan’s existing #17832 policy agreement and retained Trantoji request; patch-equivalent rebase resolves conflict only, no duplicate branch/rebase/outreach or merge.",
+        "recheckCondition": "Substantive maintainer policy/source feedback or actual native CI/review change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17861",
           "https://buildkite.com/gvisor/first-pass/builds/2301#01a20034-61d8-4402-8dfe-b2c59fb8e7a3",
@@ -132542,7 +132614,7 @@
           }
         ],
         "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "curatedAt": "2026-12-04T15:03:02.817502+00:00",
+        "curatedAt": "2026-12-05T18:27:25.355916+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
           "base": "3e9bbb3cc75e4dd3d074541d5e43b5adbc4dfcfc",
@@ -132588,12 +132660,9 @@
         ],
         "duplicateReapprovalOutreach": "Native requests already exist; no repeat sender",
         "currentConflictAssessment": {
-          "head": "6707b53611b69dfd664366174a41c5d10636e649",
-          "upstreamHead": "736381004b35065838d2c620fa2c0dc97773fe6c",
-          "conflictPath": "tools/defs.bzl",
-          "readAt": "2026-12-04T14:56:17.388867+00:00",
-          "owner": "approved_rebase_queue",
-          "scope": "Necessary current conflict integration queued separately. Existing substantive objections, imports, performance and source/publication boundaries remain; no age-only refresh."
+          "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+          "state": "Resolved by patch-unchanged rebase; native MERGEABLE",
+          "policy": "Milan #17832 CHANGES_REQUESTED remains; rebase does not settle architecture policy"
         },
         "architectureHold": {
           "reviewer": "milantracy",
@@ -132601,6 +132670,44 @@
           "conflictPath": "tools/defs.bzl",
           "overlap": "Import/export union only: requires_cap_sys_admin addition versus upstream go_imports removal. Topic worker architecture remains substantively held.",
           "noSourcePush": true
+        },
+        "historicalConflictAssessments": [
+          {
+            "head": "6707b53611b69dfd664366174a41c5d10636e649",
+            "upstreamHead": "736381004b35065838d2c620fa2c0dc97773fe6c",
+            "conflictPath": "tools/defs.bzl",
+            "readAt": "2026-12-04T14:56:17.388867+00:00",
+            "owner": "approved_rebase_queue",
+            "scope": "Necessary current conflict integration queued separately. Existing substantive objections, imports, performance and source/publication boundaries remain; no age-only refresh."
+          }
+        ],
+        "latestEquivalentRebase": {
+          "oldHead": "6707b53611b69dfd664366174a41c5d10636e649",
+          "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+          "patch": "Unchanged",
+          "DCO": "Retained",
+          "push": "Exact-old-head lease, root verified delivery",
+          "notice": "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7442932236",
+          "nativeReadback": {
+            "author": "tamird",
+            "base": "master",
+            "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+            "state": "OPEN",
+            "draft": false,
+            "mergeable": true,
+            "reviewRequests": [
+              "trantoji"
+            ],
+            "verifiedBy": "Tracker owner narrow native PR read",
+            "recordedAt": "2026-12-05T18:24:10.983Z"
+          },
+          "owner": "root"
+        },
+        "sourceAheadOfSnapshot": {
+          "sourceHead": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+          "retainedProviderHead": "6707b53611b69dfd664366174a41c5d10636e649",
+          "nativeVerifiedAt": "2026-12-05T18:24:10.983Z",
+          "scope": "Curated source/native read ahead of unchanged canonical snapshot observations"
         }
       },
       "evidence": [
@@ -132615,6 +132722,10 @@
         {
           "label": "Exact-head pre-agent quota receipt",
           "url": "https://buildkite.com/gvisor/first-pass/builds/2984#01a215cd-8c5f-4dbc-8386-2ac8d1b8e9d7"
+        },
+        {
+          "label": "Verified patch-equivalent17861 rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7442932236"
         }
       ]
     },
@@ -190120,5 +190231,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T18:07:54.348075+00:00"
+  "updatedAt": "2026-12-05T18:27:25.355916+00:00"
 }
