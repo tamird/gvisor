@@ -228,6 +228,28 @@ func rootSliceLength(spec *wire.Type, root *wire.Struct, field string) int64 {
 // Report each raw region consumed so subsequent object references keep their IDs.
 type AfterGraph func(frame int, root string, sliceLength int64, reportRaw func(int64) error) error
 
+// readGraph reads one frame into the contiguous buffer required by the decoder.
+// Grow only after filling the current buffer so a large length in a truncated
+// stream cannot cause an allocation proportional to the declared length.
+func readGraph(r io.Reader, length int) ([]byte, error) {
+	data := make([]byte, min(length, 4096))
+	for offset := 0; ; {
+		if _, err := io.ReadFull(r, data[offset:]); err != nil {
+			if offset != 0 && err == io.EOF {
+				err = io.ErrUnexpectedEOF
+			}
+			return nil, err
+		}
+		if len(data) == length {
+			return data, nil
+		}
+		offset = len(data)
+		next := make([]byte, min(length, 2*offset))
+		copy(next, data)
+		data = next
+	}
+}
+
 // printStream is the basic print implementation.
 func (p *printer) printStream(w io.Writer, r io.Reader, sliceRoot, sliceField string, after AfterGraph) (err error) {
 	wr := wire.Reader{Reader: r}
@@ -283,16 +305,9 @@ func (p *printer) printStream(w io.Writer, r io.Reader, sliceRoot, sliceField st
 			if hdr.Length > 4<<30 {
 				return fmt.Errorf("invalid object graph length %d", hdr.Length)
 			}
-			// A truncated input shouldn't allocate its declared full length.
-			data, err := io.ReadAll(io.LimitReader(r, int64(hdr.Length)))
-			if uint64(len(data)) != hdr.Length {
-				if err != nil {
-					return err
-				}
-				if len(data) == 0 {
-					return io.EOF
-				}
-				return io.ErrUnexpectedEOF
+			data, err := readGraph(r, int(hdr.Length))
+			if err != nil {
+				return err
 			}
 			root, length, err := state.PrintGraphRoot(w, data, graph, p.html, sliceRoot, sliceField)
 			if err != nil {
