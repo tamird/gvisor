@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+    "updatedAt": "2026-12-05T13:53:18.881352+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143687,13 +143687,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-direct-trylock",
-      "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
-      "title": "checklocks: track direct try-lock branches",
-      "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
+      "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+      "title": "Track explicit try-acquire annotations",
+      "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
       "group": "analysis",
-      "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
-      "summary": "Explicit try-acquire candidatea75516d415 passed all five focused NoGo targets; independent review confirms annotation ordering and SSA receiver corrections. Full NoGo47526077572 remains root-owned ongoing. Old2e is revision-requested; no new source question until terminal.",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T13:53:18.881352+00:00",
+      "summary": "Exact explicit try-acquire sourcea75516d415 uses annotations instead of guessing method names. Five focused targets and all899 NoGo targets pass (894 executed/5 valid cached); corrected ordering/SSA receiver review clear. Ten forces removed, no runtime delta. Source review pending; canonical source checks and opening/DCO remain separate.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143714,87 +143714,51 @@
         {
           "label": "Explicit try-acquire correction:five focused NoGo targets passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47525386435/artifacts/15935018898"
+        },
+        {
+          "label": "Exact explicit try-acquire source",
+          "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed"
+        },
+        {
+          "label": "Full NoGo899/899 PASS:894 executed/5 valid cached",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47526077572/artifacts/15935876635"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+        "sourceHead": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
-        "nextAction": "Root alone observes full NoGo47526077572 for a75516d415. Preserve existing qualification and no new proposal until terminal/review-ready source.",
-        "recheckCondition": "Terminal full-corpus owner receipt or substantive reviewed source change.",
+        "curatedAt": "2026-12-05T13:53:18.881352+00:00",
+        "nextAction": "Tamir reviews exacta75516d415. Root completes outstanding canonical source checks separately; standalone opening/DCO is a later action after checks and exact review, not inferred here.",
+        "recheckCondition": "Exact source review or canonical source-check terminal evidence.",
         "scope": {
-          "files": 6,
-          "added": 78,
-          "removed": 11,
-          "annotationRemovals": {
-            "EROFS": 2,
-            "sync": 1,
-            "multicast": 7
-          },
-          "runtime": "No kernel behavior change",
-          "methods": [
-            "sync.Mutex.TryLock",
-            "sync.RWMutex.TryLock",
-            "sync.RWMutex.TryRLock"
-          ],
-          "proof": "Only success edge from directly consumed result, exclusive/shared mode preserved",
-          "excluded": [
-            "Forwarded bool wrappers",
-            "Delayed results",
-            "Nested results"
-          ]
+          "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
+          "calls": "Supported immediate SSA branch from static calls",
+          "arbitraryNames": true,
+          "boundMethods": "Rejected",
+          "removedForces": 10,
+          "runtime": "No runtime behavior delta"
         },
         "qualification": {
-          "fixture": "Positive/negative direct/negated/read/write cases PASS",
-          "nativeNoGoConsumers": [
-            "Owning fixture",
-            "EROFS",
-            "TCP",
-            "sync",
-            "multicast"
-          ],
-          "LinuxTmpfs": {
-            "overlay": "a93323f260",
-            "run": 47509971373,
-            "artifact": 15928911556,
-            "result": "1/1 PASS",
-            "remoteHits": 1810,
-            "remoteProcesses": 340,
-            "source": "Same native checker/consumer bytes"
+          "focused": {
+            "run": 47525386435,
+            "artifact": 15935018898,
+            "state": "PASS",
+            "targetsPassed": 5
           },
-          "review": "Two focused reviews PASS",
-          "format": "gofmt/diff PASS",
-          "fullNoGoCorpus": {
-            "run": 47512149868,
-            "artifact": 15929472874,
-            "overlay": "a93323f260",
-            "result": "899/899 PASS",
-            "jobDuration": "14m32s",
-            "remoteCacheHits": 8948,
-            "remoteProcesses": 9013,
-            "source": "Same reviewed 2e4b76981 source",
-            "scope": "Additional qualification on existing exact decision; no changed ask or new approval/test gate"
-          }
+          "fullNoGo": {
+            "run": 47526077572,
+            "artifact": 15935876635,
+            "state": "PASS",
+            "targetsPassed": 899,
+            "executed": 894,
+            "validCached": 5
+          },
+          "independentReview": "CLEAR: ordering and SSA receiver issues resolved",
+          "format": "gofmt/whitespace PASS",
+          "canonicalSourceChecks": "Pending"
         },
-        "combinedCallbackTryLockProof": {
-          "run": 47519852357,
-          "artifact": 15932184161,
-          "forkOnlyIntegration": "471254569a",
-          "source": "Clean merged exact callback and direct try-lock changes plus known RBE overlay",
-          "architecture": "AMD64",
-          "result": "4/4 PASS",
-          "targets": [
-            "NoGo fixture",
-            "EROFS",
-            "sync",
-            "IP"
-          ],
-          "remoteCacheHits": 1904,
-          "remoteProcesses": 318,
-          "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
-        },
-        "stage": "Source revision requested; prior opening question retired",
+        "stage": "Explicit annotation source qualified for exact source review; canonical source checks pending",
         "latestContributorDecision": {
           "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
           "outcome": "revision-requested",
@@ -143803,8 +143767,8 @@
           "scope": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
         },
         "explicitTryAcquirePreparation": {
-          "candidatePrefix": "a75516d415",
-          "state": "Five focused targets/review passed; full corpus ongoing, no publication decision yet",
+          "candidatePrefix": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "state": "Exact source review ready; canonical source checks outstanding",
           "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
           "focusedQualification": {
             "run": 47525386435,
@@ -143813,13 +143777,93 @@
             "targetsPassed": 5
           },
           "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker",
-          "independentDeltaReview": "CLEAR: annotation ordering and SSA receiver issues resolved",
+          "independentDeltaReview": "CLEAR: ordering and SSA receiver issues resolved",
           "fullNoGo": {
             "run": 47526077572,
-            "state": "Ongoing at root handoff",
-            "soleObserver": "root"
+            "artifact": 15935876635,
+            "state": "PASS",
+            "targetsPassed": 899,
+            "executed": 894,
+            "validCached": 5
+          },
+          "sourceChecks": "gofmt/whitespace PASS; canonical source checks pending"
+        },
+        "supersededMethodInference": {
+          "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+          "scope": {
+            "files": 6,
+            "added": 78,
+            "removed": 11,
+            "annotationRemovals": {
+              "EROFS": 2,
+              "sync": 1,
+              "multicast": 7
+            },
+            "runtime": "No kernel behavior change",
+            "methods": [
+              "sync.Mutex.TryLock",
+              "sync.RWMutex.TryLock",
+              "sync.RWMutex.TryRLock"
+            ],
+            "proof": "Only success edge from directly consumed result, exclusive/shared mode preserved",
+            "excluded": [
+              "Forwarded bool wrappers",
+              "Delayed results",
+              "Nested results"
+            ]
+          },
+          "qualification": {
+            "fixture": "Positive/negative direct/negated/read/write cases PASS",
+            "nativeNoGoConsumers": [
+              "Owning fixture",
+              "EROFS",
+              "TCP",
+              "sync",
+              "multicast"
+            ],
+            "LinuxTmpfs": {
+              "overlay": "a93323f260",
+              "run": 47509971373,
+              "artifact": 15928911556,
+              "result": "1/1 PASS",
+              "remoteHits": 1810,
+              "remoteProcesses": 340,
+              "source": "Same native checker/consumer bytes"
+            },
+            "review": "Two focused reviews PASS",
+            "format": "gofmt/diff PASS",
+            "fullNoGoCorpus": {
+              "run": 47512149868,
+              "artifact": 15929472874,
+              "overlay": "a93323f260",
+              "result": "899/899 PASS",
+              "jobDuration": "14m32s",
+              "remoteCacheHits": 8948,
+              "remoteProcesses": 9013,
+              "source": "Same reviewed 2e4b76981 source",
+              "scope": "Additional qualification on existing exact decision; no changed ask or new approval/test gate"
+            }
+          },
+          "state": "Revision requested; superseded by explicit annotation source",
+          "combinedCallbackTryLockProof": {
+            "run": 47519852357,
+            "artifact": 15932184161,
+            "forkOnlyIntegration": "471254569a",
+            "source": "Clean merged exact callback and direct try-lock changes plus known RBE overlay",
+            "architecture": "AMD64",
+            "result": "4/4 PASS",
+            "targets": [
+              "NoGo fixture",
+              "EROFS",
+              "sync",
+              "IP"
+            ],
+            "remoteCacheHits": 1904,
+            "remoteProcesses": 318,
+            "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
           }
-        }
+        },
+        "publicationReady": false
       },
       "settledReviews": [
         {
@@ -143837,7 +143881,19 @@
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+        "title": "Review the explicit try-acquire checker source?",
+        "summary": "Review exacta75516d415; opening/DCO follows only after canonical source checks.",
+        "body": "Review exact a75516d415789c26a00ef8df4e8a4b7710cc15ed, the explicit try-acquire checker revision. An annotation declares the success Boolean and shared/exclusive acquisition; it applies on the supported immediate SSA branch from a static call. Names can be arbitrary: the checker does not infer behavior from method names, and bound-method adapters are rejected. Ten force annotations are removed. Production changes are checker semantics and annotations/forces, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections; gofmt/whitespace checks passed.\n\nThis exact source review supersedes the old method-name proposal. Canonical source checks remain outstanding and separate. A standalone opening/DCO action follows only after those checks and exact review; this card does not authorize an upstream opening or merge.",
+        "requestedAt": "2026-12-05T13:53:18.881352+00:00",
+        "approvalScope": "Exact revised source review only; standalone opening/DCO action after canonical source checks and exact review, no upstream publication authority inferred"
+      }
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14429",
@@ -189237,5 +189293,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:50:27.145932+00:00"
+  "updatedAt": "2026-12-05T13:53:18.881352+00:00"
 }
