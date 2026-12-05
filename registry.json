@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+    "updatedAt": "2026-12-05T03:09:31.694699+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -4433,7 +4433,7 @@
       "status": "merged",
       "summary": "This PR selected Linux 6.18 headers using a backport. BCR llvm 0.8.27 includes the upstream API. #17641 upgrades gVisor and removes both local LLVM patches.",
       "head": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
-      "updatedAt": "2026-11-13T17:04:18.636367+00:00",
+      "updatedAt": "2026-12-05T03:09:31.694699+00:00",
       "followup": {
         "owner": "Complete",
         "sourceHead": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
@@ -4445,7 +4445,15 @@
           "https://github.com/google/gvisor/pull/16236#issuecomment-6383595195",
           "https://registry.bazel.build/modules/llvm/0.8.27",
           "https://github.com/google/gvisor/pull/17641"
-        ]
+        ],
+        "downstreamPrerequisite": {
+          "dependent": "branch:bazel-clang-tidy-llvm",
+          "state": "Satisfied; UAPI source merged",
+          "sourceHead": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
+          "provenance": "Existing merged record and root native verification",
+          "scope": "Does not satisfy compiler/export/adapter or independent GNU/validation holds"
+        },
+        "curatedAt": "2026-12-05T03:09:31.694699+00:00"
       },
       "number": 16236,
       "evidence": [
@@ -5117,14 +5125,14 @@
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
       "status": "Contributor review requested",
-      "summary": "Run clang-tidy directly on configured C/C++ compile actions. The revised rule excludes the four assembly inputs and preserves the configured sources, owners and flags for the remaining actions.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "summary": "UAPI #16236 exactb842 is merged and satisfied; #16522/#17067/#17444 remain open with independent compiler/export/adapter holds. Shared all_files5b579aab native caller materialized377 maintained sources in13m14s and emitted the sole ssize_t warning. LLVM22 trace and strict23 agree on physical typedef attribution; no missing include or version fix established. Default GNU remains separate.",
+      "updatedAt": "2026-12-05T03:09:31.694699+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
         "observedAt": "2026-11-24T20:55:31.712040+00:00",
-        "disposition": "Both complete selections passed, covering 380 configured C/C++ units on AMD64 and 379 on ARM64. In each selection two focused actions already had outputs. The full invocations supplied the other 378 and 377. The reporter incorrectly required the focused actions to execute again.",
-        "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
+        "disposition": "UAPI #16236 exactb842 is merged and satisfied; #16522/#17067/#17444 remain open with independent compiler/export/adapter holds. Shared all_files5b579aab native caller materialized377 maintained sources in13m14s and emitted the sole ssize_t warning. LLVM22 trace and strict23 agree on physical typedef attribution; no missing include or version fix established. Default GNU remains separate.",
+        "nextAction": "Root follows the still-open compiler/export/adapter prerequisites and investigates the source-bound physical typedef diagnostic through the existing owner. Preserve the existing exact source review/publication conditions and separate default GNU issue; no speculative include/version source change, rerun or outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -5132,7 +5140,10 @@
           "https://github.com/tamird/gvisor/actions/runs/42923279810/artifacts/13812582816",
           "https://github.com/tamird/gvisor/actions/runs/42915366560/artifacts/13810936299",
           "https://github.com/tamird/gvisor/actions/runs/41593214329/artifacts/13211346681",
-          "https://app.buildbuddy.io/invocation/65a0825c-34d6-4e58-8bd8-a3eaee9d289e"
+          "https://app.buildbuddy.io/invocation/65a0825c-34d6-4e58-8bd8-a3eaee9d289e",
+          "https://github.com/tamird/gvisor/actions/runs/47466912384",
+          "https://github.com/tamird/gvisor/actions/runs/47469855489",
+          "https://github.com/tamird/gvisor/actions/runs/47470569977"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -5146,7 +5157,70 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Actual prerequisite landing, source-bound warning diagnosis/correction or independent default GNU/source-review change.",
+        "historicalDependencyDispositions": [
+          {
+            "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
+            "summary": "Run clang-tidy directly on configured C/C++ compile actions. The revised rule excludes the four assembly inputs and preserves the configured sources, owners and flags for the remaining actions."
+          }
+        ],
+        "UAPIPrerequisite": {
+          "PR": "pr:16236",
+          "head": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
+          "state": "MERGED; satisfied",
+          "evidence": "https://github.com/gvisor/gvisor/pull/16236"
+        },
+        "remainingPrerequisites": [
+          {
+            "id": "pr:16522",
+            "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
+            "state": "OPEN per root native verification",
+            "scope": "Independent source/export/adapter/review conditions retained"
+          },
+          {
+            "id": "pr:17067",
+            "head": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
+            "state": "OPEN per root native verification",
+            "scope": "Independent source/export/adapter/review conditions retained"
+          },
+          {
+            "id": "pr:17444",
+            "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
+            "state": "OPEN per root native verification",
+            "scope": "Independent source/export/adapter/review conditions retained"
+          }
+        ],
+        "historicalUAPIDependencies": [
+          {
+            "from": "pr:16236",
+            "to": "branch:bazel-clang-tidy-llvm",
+            "type": "depends_on",
+            "reason": "The full lint qualification uses the selected target-architecture UAPI headers.",
+            "evidence": "https://github.com/tamird/gvisor/commit/e312033b85f31626dacbece4fb65db81adaca947"
+          }
+        ],
+        "sharedCompilerDatabaseEvidence": {
+          "source": "5b579aab5ea83cb25b1c3be145fa1863fe74b742",
+          "selection": "all_files",
+          "nativeCaller": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47466912384",
+            "maintainedCAndCxxSources": 377,
+            "inputMaterialization": "13m14s native input materialization",
+            "inputMaterializationSeconds": 794,
+            "diagnostic": "Sole ssize_t warning",
+            "scope": "Actual maintained native caller; input materialization is not remote execution time or a speedup projection"
+          },
+          "physicalTypedefAttribution": {
+            "LLVM22Trace": "https://github.com/tamird/gvisor/actions/runs/47469855489",
+            "strictLLVM23": "https://github.com/tamird/gvisor/actions/runs/47470569977",
+            "finding": "Same strict finding is attributed to the physical typedef; changing22to23 did not remove it",
+            "missingIncludeEstablished": false
+          },
+          "defaultGNU": "Separate unresolved issue; no default GNU repair/qualification inferred",
+          "owner": "root",
+          "provenance": "Root exact native caller and compiler trace evidence; no duplicate reads/builds"
+        },
+        "curatedAt": "2026-12-05T03:09:31.694699+00:00"
       },
       "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
       "refinement": {
@@ -139551,9 +139625,9 @@
     {
       "from": "pr:16236",
       "to": "branch:bazel-clang-tidy-llvm",
-      "type": "depends_on",
-      "reason": "The full lint qualification uses the selected target-architecture UAPI headers.",
-      "evidence": "https://github.com/tamird/gvisor/commit/e312033b85f31626dacbece4fb65db81adaca947"
+      "type": "includes",
+      "reason": "Satisfied: #16236 exactb8420d7dc is merged and supplies the selected target-architecture UAPI headers. Retained qualification lineage, not an active gate; compiler/export/adapter and independent GNU issues remain.",
+      "evidence": "https://github.com/gvisor/gvisor/pull/16236"
     },
     {
       "from": "pr:16204",
@@ -139786,7 +139860,7 @@
       "from": "pr:16313",
       "to": "branch:bazel-clang-tidy-llvm",
       "type": "depends_on",
-      "reason": "Satisfied: #16313 exported the Benchmark umbrella headers and merged at d88e105cf6. The independent compiler and UAPI prerequisites remain open.",
+      "reason": "Satisfied: #16313 exported Benchmark umbrella headers and merged atd88e105cf6. UAPI #16236 is also merged. Independent compiler/export/adapter prerequisites and source/publication conditions remain.",
       "evidence": [
         "https://github.com/google/gvisor/pull/16313",
         "https://github.com/google/gvisor/commit/d88e105cf6cf967939c0beb5b4798537144fd084"
@@ -163626,10 +163700,27 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
+      "updatedAt": "2026-12-05T03:09:31.694699+00:00",
       "group": "analysis",
       "summary": "Exact refreshed36-commit x/tools stack4ac1a9bc9a on7f7ff12d1 is directly readable. Prior full dual-ISA corpus passed895/899 per ISA; four compile errors were repaired and exact corrected nine-target gates passed on both ISAs. Source, Gazelle and dual-ISA functional owner gates passed (five tests plus12 subtests per gate, no skips/failures). Independent rebase review clear. FUSE, performance and ARM64 KVM remain held; no publication decision.",
       "findings": [
+        {
+          "text": "Shared database all_files5b579aab actual native caller selected377 maintained C/C++ sources; native input materialization took13m14s and the sole finding was the ssize_t warning. LLVM22 trace and the same strict23 finding attribute it to the physical typedef. No missing include is established and these versions are not a fix for this finding. The default GNU issue remains separate; no source edit or rerun follows from this evidence.",
+          "evidence": [
+            {
+              "label": "Actual377-source native caller",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47466912384"
+            },
+            {
+              "label": "LLVM22 physical typedef trace",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47469855489"
+            },
+            {
+              "label": "Same strict LLVM23 finding",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47470569977"
+            }
+          ]
+        },
         {
           "text": "Both architectures passed all 896 NoGo targets. Goimports, Buildifier and spelling passed. Final c5b54c5e0 changes comments for the loader lock, calibrated clock and descriptor fields. The three edited Go files have identical non-comment tokens to the qualified source. The corrected fsutil uint64 loop bound was exercised on both architectures.",
           "evidence": [
@@ -164928,7 +165019,7 @@
         "technicalOwner": "graph_validation",
         "base": "70cfb66098574623bbc005a5aa56a185baa9c897",
         "implementationOwner": "analysis_delivery",
-        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
+        "curatedAt": "2026-12-05T03:09:31.694699+00:00",
         "routeAttribution": {
           "state": "AMD attribution complete",
           "parent": "0c7e69e359dbfc284a7d109ad007395086a70cd4",
@@ -166010,7 +166101,28 @@
             "qualificationReuse": "Full dual-ISA NoGo at59fb4150a; c5b differs only by comments in pkg/lisafs/fd.go, pkg/sentry/time/calibrated_clock.go and runsc/boot/loader.go",
             "currentBaseBlocker": "All13 conflicts resolved locally in36-commit affac6f352 on7f7ff12d12; original cached dual-ISA NoGo launched; public fork remainsc5b pending refreshed proof"
           }
-        ]
+        ],
+        "sharedCompilerDatabaseEvidence": {
+          "source": "5b579aab5ea83cb25b1c3be145fa1863fe74b742",
+          "selection": "all_files",
+          "nativeCaller": {
+            "run": "https://github.com/tamird/gvisor/actions/runs/47466912384",
+            "maintainedCAndCxxSources": 377,
+            "inputMaterialization": "13m14s native input materialization",
+            "inputMaterializationSeconds": 794,
+            "diagnostic": "Sole ssize_t warning",
+            "scope": "Actual maintained native caller; input materialization is not remote execution time or a speedup projection"
+          },
+          "physicalTypedefAttribution": {
+            "LLVM22Trace": "https://github.com/tamird/gvisor/actions/runs/47469855489",
+            "strictLLVM23": "https://github.com/tamird/gvisor/actions/runs/47470569977",
+            "finding": "Same strict finding is attributed to the physical typedef; changing22to23 did not remove it",
+            "missingIncludeEstablished": false
+          },
+          "defaultGNU": "Separate unresolved issue; no default GNU repair/qualification inferred",
+          "owner": "root",
+          "provenance": "Root exact native caller and compiler trace evidence; no duplicate reads/builds"
+        }
       },
       "comparisons": [
         {
@@ -166321,6 +166433,43 @@
             {
               "label": "AMD original-parent route control",
               "url": "https://github.com/tamird/gvisor/actions/runs/45697572977/artifacts/15061632675"
+            }
+          ]
+        },
+        {
+          "title": "Shared compiler database native caller",
+          "description": "Exact5b579aab all_files input and physical diagnostic scope.",
+          "columns": [
+            "Scope",
+            "Verified evidence"
+          ],
+          "rows": [
+            [
+              "Native inputs",
+              "377 maintained C/C++ sources;13m14s native input materialization. Not an RBE execution or speedup measurement."
+            ],
+            [
+              "Compiler attribution",
+              "LLVM22 trace and strict23 show the same ssize_t finding at the physical typedef. No missing include established; version change not a fix for this finding."
+            ],
+            [
+              "Independent gates",
+              "Default GNU issue remains separate; UAPI16236 landed but16522/17067/17444 remain open. Existing source/publication holds preserved."
+            ]
+          ],
+          "note": "Source-bound diagnosis only; no general compiler migration or GNU compatibility claim.",
+          "evidence": [
+            {
+              "label": "Actual377-source native caller",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47466912384"
+            },
+            {
+              "label": "LLVM22 physical typedef trace",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47469855489"
+            },
+            {
+              "label": "Same strict LLVM23 finding",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47470569977"
             }
           ]
         }
@@ -181380,5 +181529,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T02:52:53.087895+00:00"
+  "updatedAt": "2026-12-05T03:09:31.694699+00:00"
 }
