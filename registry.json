@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T15:57:31.289653+00:00",
+    "updatedAt": "2026-12-05T16:37:27.258669+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19740,8 +19740,8 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-26T11:54:16.015819+00:00",
-      "summary": "Public f11f74a remains unchanged; private d015e4c53 retains accepted static reviews and functional/source checks. Root retained the completed broad loss-free control: 200 full 64 MiB transfers, zero SACK recoveries and four retransmits in one transfer. No candidate comparison will run on this fixture. The eight-pair sparse-ACK microbenchmark is a separate historical component result; broad recovery-path performance and source approval remain separate.",
+      "updatedAt": "2026-12-05T16:37:27.258669+00:00",
+      "summary": "Publicf11f74a remains unchanged. Existing canonical stock TCP benchmark now passed netem/lossy recovery admission at10ms/1%loss:65 SACKRecovery entries/75 retransmits in8s. First30s control showed SACK but adapter lacked goos/goarch; corrected same-baseline control remains root-owned in flight. Historical loss-free control retained; no timing/candidate claim.",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -19812,6 +19812,10 @@
         {
           "label": "Native TCP packet and RACK cases with both architecture Nogo checks",
           "url": "https://github.com/tamird/gvisor/actions/runs/42486225408/artifacts/13620332045"
+        },
+        {
+          "label": "Lossy canonical TCP admission:65 SACK entries/75 retransmits",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47540327039/artifacts/15940829869"
         }
       ],
       "refinement": {
@@ -19838,10 +19842,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Public f11f74a remains unchanged; private d015e4c53 retains accepted static reviews and functional/source checks. Root retained the completed broad loss-free control: 200 full 64 MiB transfers, zero SACK recoveries and four retransmits in one transfer. No candidate comparison will run on this fixture. The eight-pair sparse-ACK microbenchmark is a separate historical component result; broad recovery-path performance and source approval remain separate.",
+        "disposition": "Publicf11f74a remains unchanged. Existing canonical stock TCP benchmark now passed netem/lossy recovery admission at10ms/1%loss:65 SACKRecovery entries/75 retransmits in8s. First30s control showed SACK but adapter lacked goos/goarch; corrected same-baseline control remains root-owned in flight. Historical loss-free control retained; no timing/candidate claim.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
         "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Retain the completed broad loss-free A/A control and its uncertainty; no candidate comparison on this fixture and no unchanged rerun. Reopen recovery-path performance only when an existing representative workload demonstrates recovery during functional admission with adequate precision. Keep source approval and the historical eight-pair sparse-ACK component result separate.",
+        "nextAction": "Root alone observes existing corrected same-baseline lossy control47541466629 before full same-source A/A. Retain original loss-free/component evidence and independent source/performance holds; no extra watcher, unchanged retry or candidate expansion.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -19882,9 +19886,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "An existing representative workload with demonstrated recovery and adequate precision, or an actual source/review decision; no unchanged control or candidate run.",
+        "recheckCondition": "Root terminal control/A/A evidence or material source/workload change.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-11-26T11:54:16.015819+00:00",
+        "curatedAt": "2026-12-05T16:37:27.258669+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "candidate": {
           "head": "d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
@@ -19917,6 +19921,36 @@
           "transfersWithRetransmits": 1,
           "candidateComparison": "Not proceeding on this fixture",
           "reopenCondition": "Existing representative workload demonstrates recovery in functional admission and has adequate precision."
+        },
+        "lossyRecoveryAdmission": {
+          "parent": "4b3af1c2a1eaf79480ce2c6aa59dbf3ac623624d",
+          "projection": "e6a80640ce",
+          "source": "Unchanged canonical stock TCP benchmark plus known RBE/pinned BCR iperf3",
+          "capabilityRun": 47539820654,
+          "netem": "PASS",
+          "admissionRun": 47540327039,
+          "artifact": 15940829869,
+          "durationSeconds": 8,
+          "configuredLatencyMs": 10,
+          "lossPercent": 1,
+          "SACKRecoveryEntries": 65,
+          "retransmits": 75,
+          "scope": "Recovery-path admission only, supersedes loss-free fixture as admission; no timing or candidate comparison claim"
+        },
+        "currentLossyControl": {
+          "owner": "root",
+          "firstThirtySecondRun": {
+            "run": 47541051065,
+            "artifact": 15941980312,
+            "state": "Transfer showed SACK; paired adapter rejected missing goos/goarch",
+            "acceptedTimingSamples": 0
+          },
+          "correctedAdapterRun": {
+            "run": 47541466629,
+            "state": "In flight at owner handoff",
+            "source": "Same baseline/projection; metadata+reap correction only"
+          },
+          "scope": "Root sole watcher; no A/A result, timing precision, source approval or publication inferred"
         }
       },
       "outreachReviewClock": {
@@ -144569,6 +144603,72 @@
         "requestedAt": "2026-12-05T15:57:31.289653+00:00",
         "approvalScope": "Exact3304d4e466 source, DCO and opening one standalone upstream gVisor PR; no merge or auto-merge"
       }
+    },
+    {
+      "id": "branch:java21-perfdata-attach-cause",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+      "title": "Show the Java21 perfdata attach failure cause",
+      "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc",
+      "group": "ci-flakes",
+      "status": "Exact opening/DCO approval pending",
+      "updatedAt": "2026-12-05T16:37:27.258669+00:00",
+      "summary": "Logging-only patch to the pinned OpenJDK test appends the immediate MonitorException cause on its existing line. Strict patch application and original/patched jtreg arms each10 starts/10 terminations passed in pinned runc CI image; independent review clear. Full modified OCI rebuild/original failing branch unexercised; one exact opening/DCO decision pending.",
+      "evidence": [
+        {
+          "label": "Exact reviewed logging-only source",
+          "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc"
+        },
+        {
+          "label": "Pinned-image original/patched jtreg validation",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47542534716/artifacts/15942361090"
+        }
+      ],
+      "links": [
+        {
+          "label": "Natural Java21 attach recurrence",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56559#01a24670-713c-471f-b736-826b3e571622"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "curatedAt": "2026-12-05T16:37:27.258669+00:00",
+        "investigation": "investigation:ci-flake-java-monitor-vm-start-terminate",
+        "nextAction": "Tamir reviews exact8d9f209900 for one standalone gVisor PR and DCO; root owns delivery after approval. Preserve full modified-image/original failure-branch limits and no cause-resolution claim.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "qualification": {
+          "run": 47542534716,
+          "artifact": 15942361090,
+          "patch": "Corrected GNU patch applied strictly",
+          "originalJtreg": {
+            "starts": 10,
+            "terminations": 10
+          },
+          "patchedJtreg": {
+            "starts": 10,
+            "terminations": 10
+          },
+          "runtime": "Pinned CI image under runc",
+          "independentReview": "Correctness/style/docs/test CLEAR",
+          "context": "Existing normal directory hashing/context includes patch",
+          "limits": "Full modified OCI image rebuild and original failing branch unexercised"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/8d9f2099003f21913a655f5f2c1096015727c9cc",
+        "title": "Open the Java21 perfdata attach diagnostic?",
+        "summary": "Approve exact logging-only source and one PR with DCO?",
+        "body": "Open one standalone gVisor PR for exact 8d9f2099003f21913a655f5f2c1096015727c9cc, with DCO? The small logging-only patch to the pinned OpenJDK test prints the immediate MonitorException cause on its existing line, following the natural main56559/#14343 attach timeout. It does not change the test behavior or establish the underlying failure cause.\n\nThe corrected GNU patch applied strictly. Original and patched jtreg arms each completed10 starts/10 terminations in the pinned CI image under runc (47542534716/art15942361090). Independent correctness/style/docs/test review is clear. Existing directory hashing/context includes the patch. Full modified OCI image rebuild and the original failing branch remain unexercised.\n\nApproval covers this exact source, DCO and one upstream PR opening; no merge or auto-merge authority.",
+        "requestedAt": "2026-12-05T16:37:27.258669+00:00",
+        "approvalScope": "Exact8d9f209900 source, DCO and opening one standalone gVisor PR; no merge or auto-merge"
+      }
     }
   ],
   "edges": [
@@ -183701,9 +183801,18 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-13T02:04:52+00:00",
-      "summary": "In build #54744 the listener received all ten process IDs, but all 30 attempts to attach to PID 1381 failed. It recognized nine starts and timed out after 600 seconds waiting for the tenth. The same shard passed on retry.",
+      "updatedAt": "2026-12-05T16:37:27.258669+00:00",
+      "summary": "Main56559 exact3a3b58292 naturally repeated Java21 MonitorVmStartTerminate attach failures to PID1322 and600s timeout; shard passed on retry. Pinned test logging hides the nested perfdata attach reason. Exact logging-only8d9 candidate passed both original/patched jtreg arms; actual failure cause remains unresolved.",
       "findings": [
+        {
+          "text": "Java21 shard1/8 main56559 exact3a3b58292 repeatedly could not attach to PID1322 and timed out600s, then passed on retry. Pinned JDK test prints only exception.toString, losing the immediate wrapped IOException/IllegalArgumentException cause. Public artifact cannot identify the cause; preserve targeted first-attach cause/child-perfdata retention next action and separate56560 terminated jobs.",
+          "evidence": [
+            {
+              "label": "Natural main56559 MonitorVmStartTerminate recurrence",
+              "url": "https://buildkite.com/gvisor/pipeline/builds/56559#01a24670-713c-471f-b736-826b3e571622"
+            }
+          ]
+        },
         {
           "text": "The listener discarded the start after attachment failed. The log does not show the underlying exception or the state of that child’s perfdata file.",
           "evidence": [
@@ -183756,6 +183865,43 @@
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
         "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding."
+      },
+      "followup": {
+        "latestNaturalRecurrence": {
+          "build": 56559,
+          "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
+          "Java": 21,
+          "shard": "1/8",
+          "job": "https://buildkite.com/gvisor/pipeline/builds/56559#01a24670-713c-471f-b736-826b3e571622",
+          "test": "MonitorVmStartTerminate.java",
+          "failure": "600s timeout; repeated attach failures to PID1322",
+          "retry": "Passed",
+          "sourceDiagnosis": "Pinned jdk-21.0.3-ga lines204–207 log exception.toString only; PerfDataBuffer wraps IOException or IllegalArgumentException as Could not attach, hiding nested cause",
+          "cause": "Public artifact cannot disambiguate underlying attach failure",
+          "separateObservation": "Do not conflate independent56560 terminated jobs"
+        },
+        "diagnosticPreparationHistory": [
+          {
+            "localSource": "73e5ec83a67f1e06236909c72150dd30a99b8950",
+            "overlay": "d858bcc7bd",
+            "contextRun": 47541731145,
+            "state": "Zero-fuzz JDK patch application and //images:source_contexts passed; superseded by exact reviewed8d9 source"
+          }
+        ],
+        "diagnosticCandidate": {
+          "head": "8d9f2099003f21913a655f5f2c1096015727c9cc",
+          "qualificationChild": "d4fdb59025",
+          "state": "Exact source/opening/DCO decision pending",
+          "testRun": 47542534716,
+          "artifact": 15942361090,
+          "result": "Original/patched jtreg arms each10 starts/10 terminations in pinned CI image under runc",
+          "limits": "Full modified OCI image rebuild and original failing branch unexercised"
+        },
+        "owner": "root",
+        "curatedAt": "2026-12-05T16:37:27.258669+00:00",
+        "disposition": "Main56559 exact3a3b58292 naturally repeated Java21 MonitorVmStartTerminate attach failures to PID1322 and600s timeout; shard passed on retry. Pinned test logging hides the nested perfdata attach reason. Exact logging-only8d9 candidate passed both original/patched jtreg arms; actual failure cause remains unresolved.",
+        "nextAction": "Capture the nested exception and the child’s perfdata file state on the first failed attachment in a failing batch.",
+        "recheckCondition": "Exact diagnostic source decision, changed native feedback or natural failed-attachment evidence."
       }
     },
     {
@@ -189721,5 +189867,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T15:57:31.289653+00:00"
+  "updatedAt": "2026-12-05T16:37:27.258669+00:00"
 }
