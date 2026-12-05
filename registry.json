@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:08:21.708928+00:00",
+    "updatedAt": "2026-12-05T13:17:19.875292+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142789,8 +142789,8 @@
       "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
-      "summary": "Exact one-commit pointer/interface global-guard fix65fa8c7b27 is qualified in the owning Linux AMD64 fixture and local Mac Native fixture; source checks and independent review passed. The stable-selector/named-callee mutation limit is documented. One upstream opening/DCO decision is pending.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits.",
       "evidence": [
         {
           "label": "Exact pointer/interface global-guard fix",
@@ -142809,10 +142809,10 @@
         "owner": "root",
         "sourceHead": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T04:47:58.721531+00:00",
-        "stage": "Qualified exact source; upstream opening/DCO decision pending",
-        "nextAction": "Tamir reviews exact65fa8c7b27 for one upstream PR and DCO. Preserve the documented stable-selector and named-callee mutation limitations; no upstream publication before this exact decision.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "stage": "Exact approval recorded; root owns delivery",
+        "nextAction": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "qualification": {
           "LinuxAMD64NoGoFixture": {
             "run": 47478517614,
@@ -142847,20 +142847,32 @@
           "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
           "https://github.com/tamird/gvisor/actions/runs/47478517614/artifacts/15915178186",
           "https://github.com/tamird/gvisor/actions/runs/47479109284"
-        ]
+        ],
+        "latestContributorDecision": {
+          "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits."
+        }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
-        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
-        "title": "Open the pointer/interface global guard fix?",
-        "summary": "Open one upstream PR for exact65fa8c7b27 with DCO?",
-        "body": "Open one upstream PR for exact 65fa8c7b27, with DCO? It resolves pointer/interface global guards through their stored values and uses matching load identity for imported guard facts. Existing fixtures cover global guards and a visible reassignment. Five files change, +56/-8.\n\nThe selected guard must keep identifying the same lock while that lock is held. Checklocks tracks analyzed stores; ordinary named callees do not model mutation. The README documents this limit.\n\nThe Linux AMD64 NoGo fixture passed with zero failures or skips, and the local Mac Native fixture passed. Canonical Goimports, Buildifier and spelling checks passed. Independent review is clear.",
-        "requestedAt": "2026-12-05T04:47:58.721531+00:00",
-        "approvalScope": "Exact source, DCO certification with normal Tamir identity, and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+          "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
+          "title": "Open the pointer/interface global guard fix?",
+          "summary": "Open one upstream PR for exact65fa8c7b27 with DCO?",
+          "body": "Open one upstream PR for exact 65fa8c7b27, with DCO? It resolves pointer/interface global guards through their stored values and uses matching load identity for imported guard facts. Existing fixtures cover global guards and a visible reassignment. Five files change, +56/-8.\n\nThe selected guard must keep identifying the same lock while that lock is held. Checklocks tracks analyzed stores; ordinary named callees do not model mutation. The README documents this limit.\n\nThe Linux AMD64 NoGo fixture passed with zero failures or skips, and the local Mac Native fixture passed. Canonical Goimports, Buildifier and spelling checks passed. Independent review is clear.",
+          "requestedAt": "2026-12-05T04:47:58.721531+00:00",
+          "approvalScope": "Exact source, DCO certification with normal Tamir identity, and opening one upstream PR",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact source approved, with requested stacking on the unused-annotations change. Root owns composition/delivery; no standalone publication. Preserve stable-selector/named-callee limits."
+        }
+      ]
     },
     {
       "id": "branch:fuse-helper-result-types",
@@ -142871,8 +142883,8 @@
       "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
-      "summary": "One-file helper cleanup infers read/writev result types and removes sys/types.h. Focused strict LLVM 23/glibc 2.28 diagnostics and compile/link checks pass; full 377-source canonical/strict LLVM replay passed. One standalone opening/DCO decision is pending.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits.",
       "evidence": [
         {
           "label": "Exact native one-file source",
@@ -142891,9 +142903,9 @@
         "owner": "root",
         "sourceHead": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T05:40:34.112307+00:00",
-        "nextAction": "Tamir reviews exact c2cdd45924 for opening one commit with DCO. Retain full default-GCC and C++ ARM limits. No upstream action before approval.",
-        "recheckCondition": "Exact contributor decision or root-owned qualification terminal.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "qualification": {
           "strictComparative": {
             "artifact": 15916074463,
@@ -142916,20 +142928,33 @@
             "scope": "5b shared DB plus changed FUSE diagnostic projection; no full default-GCC/C++ ARM claim"
           }
         },
-        "sourceAccess": "Exact native fork review/fuse-reply-result-type-current verified reachable by root; qualification projection has the same one-file diff."
+        "sourceAccess": "Exact native fork review/fuse-reply-result-type-current verified reachable by root; qualification projection has the same one-file diff.",
+        "stage": "Exact approval recorded; root owns delivery",
+        "latestContributorDecision": {
+          "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits."
+        }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
-        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
-        "title": "Open the FUSE helper result-type cleanup?",
-        "summary": "Open the one-file FUSE helper cleanup with DCO?",
-        "body": "Open one upstream PR for the one-file FUSE helper change c2cdd45924, with DCO? It infers the helper result from writev and the read result from read, then removes the unused sys/types.h include. This avoids the glibc 2.28 include-cleaner misattribution of ssize_t. The qualified projection contains the same one-file diff.\n\nStrict LLVM 23/glibc 2.28 comparative diagnostics are empty (status 0, artifact 15916074463); the current focused compile/link run 47482171777 passed. Local formatting and independent review passed. The full strict LLVM replay 47482910602 passed: 382 database records cover 377 distinct workspace C/C++ sources, canonical and strict status 0. Full default-GCC lint and C++ ARM qualification are not claimed.",
-        "requestedAt": "2026-12-05T05:40:34.112307+00:00",
-        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+          "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+          "title": "Open the FUSE helper result-type cleanup?",
+          "summary": "Open the one-file FUSE helper cleanup with DCO?",
+          "body": "Open one upstream PR for the one-file FUSE helper change c2cdd45924, with DCO? It infers the helper result from writev and the read result from read, then removes the unused sys/types.h include. This avoids the glibc 2.28 include-cleaner misattribution of ssize_t. The qualified projection contains the same one-file diff.\n\nStrict LLVM 23/glibc 2.28 comparative diagnostics are empty (status 0, artifact 15916074463); the current focused compile/link run 47482171777 passed. Local formatting and independent review passed. The full strict LLVM replay 47482910602 passed: 382 database records cover 377 distinct workspace C/C++ sources, canonical and strict status 0. Full default-GCC lint and C++ ARM qualification are not claimed.",
+          "requestedAt": "2026-12-05T05:40:34.112307+00:00",
+          "approvalScope": "Exact one-commit source, DCO and opening one upstream PR",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits."
+        }
+      ]
     },
     {
       "id": "branch:boot-fixture-standard-streams",
@@ -142940,8 +142965,8 @@
       "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
       "group": "runtime",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
-      "summary": "Test-only boot fixture opens /dev/null for guest stdio. Existing AMD64 uncached owning proof remains; isolated source-equivalent child on the exact failed ARM profile passed262 XML records, zero failure/skip, including former HostFS/gofer-monitor cases. Exact4a0a59f9e opening/DCO ask remains unchanged.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim.",
       "evidence": [
         {
           "label": "Exact test-only source",
@@ -142960,9 +142985,9 @@
         "owner": "root",
         "sourceHead": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T06:41:26.423037+00:00",
-        "nextAction": "Tamir reviews exact 4a0a59f9e for opening one test-only PR with DCO. No source publication until approval.",
-        "recheckCondition": "Exact contributor decision or substantive review/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "qualification": {
           "run": 47489414549,
           "target": "boot_test",
@@ -142993,20 +143018,33 @@
             "requiredCases": "Former TestRunRecordsHostFS and TestGoferMonitor cases all executed and passed",
             "scope": "Isolated owning fixture proof only; no retry savings or full-profile/hardware clearance"
           }
+        },
+        "stage": "Exact approval recorded; root owns delivery",
+        "latestContributorDecision": {
+          "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim."
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
-        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
-        "title": "Open the boot test standard-stream fixture fix?",
-        "summary": "Open one test-only PR with DCO?",
-        "body": "Open one test-only PR for exact 4a0a59f9e, with DCO? The boot fixture opens /dev/null for guest standard streams instead of importing the runner streams. This prevents the fixture from inheriting the runner directory seen in First Pass 4043/4044 failures. The change adds six lines and deletes seven.\n\nThe exact boot_test ran uncached on AMD64 through local TestRunner and passed in 1.8s (47489414549, artifact 15919562800; 262 XML entries, zero skips, both HostFS modes and both gofer-monitor tests executed); qualification projection 78969fad47 preserves runsc/boot bytes. Independent review found no blockers and git diff --check passed. No retry savings have been measured. The earlier qualification attempt failed before the target because its source lacked the credential helper; that failure remains historical.",
-        "requestedAt": "2026-12-05T06:41:26.423037+00:00",
-        "approvalScope": "Exact one-commit test-only source, DCO and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+          "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+          "title": "Open the boot test standard-stream fixture fix?",
+          "summary": "Open one test-only PR with DCO?",
+          "body": "Open one test-only PR for exact 4a0a59f9e, with DCO? The boot fixture opens /dev/null for guest standard streams instead of importing the runner streams. This prevents the fixture from inheriting the runner directory seen in First Pass 4043/4044 failures. The change adds six lines and deletes seven.\n\nThe exact boot_test ran uncached on AMD64 through local TestRunner and passed in 1.8s (47489414549, artifact 15919562800; 262 XML entries, zero skips, both HostFS modes and both gofer-monitor tests executed); qualification projection 78969fad47 preserves runsc/boot bytes. Independent review found no blockers and git diff --check passed. No retry savings have been measured. The earlier qualification attempt failed before the target because its source lacked the credential helper; that failure remains historical.",
+          "requestedAt": "2026-12-05T06:41:26.423037+00:00",
+          "approvalScope": "Exact one-commit test-only source, DCO and opening one upstream PR",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim."
+        }
+      ]
     },
     {
       "id": "branch:statefile-permission-testrunner",
@@ -143017,8 +143055,8 @@
       "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
       "group": "runtime",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T07:51:20.622839+00:00",
-      "summary": "Five BUILD additions give the statefile permission TestRunner non-root identity and a writable workspace. Both unprivileged cases ran uncached on each architecture with zero skips; independent review clear. One opening/DCO decision is pending.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858.",
       "evidence": [
         {
           "label": "Exact standalone source",
@@ -143037,9 +143075,9 @@
         "owner": "root",
         "sourceHead": "080965858ab1774a375e2fd9639a15537652b12f",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T07:51:20.622839+00:00",
-        "nextAction": "Tamir reviews exact 080965858 for opening one standalone PR with DCO. Preserve the local caller identity and independent older source-presubmit scope; no upstream publication before approval.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858.",
+        "recheckCondition": "Root-owned revised source and scoped validation/review before any new exact decision.",
         "scope": {
           "files": 1,
           "added": 5,
@@ -143066,20 +143104,33 @@
             "skips": 0
           },
           "independentReview": "CLEAR"
+        },
+        "stage": "Source revision requested; prior opening question retired",
+        "latestContributorDecision": {
+          "head": "080965858ab1774a375e2fd9639a15537652b12f",
+          "outcome": "revision-requested",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "080965858ab1774a375e2fd9639a15537652b12f",
-        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
-        "title": "Open the statefile TestRunner identity fix?",
-        "summary": "Open one small standalone PR with DCO?",
-        "body": "Open one standalone PR for exact 080965858, with DCO? Five added BUILD lines give //runsc/cmd:statefile_output_permissions_test a non-root remote TestRunner identity and writable workspace. The permission cases can then run on remote workers that otherwise default to root; the local caller UID is unchanged. This preserves the worker-identity/workspace intent of the earlier approved 4eb27c independently of that older source-presubmit proposal.\n\nUncached remote qualification on AMD64 and ARM64 independently executed both unprivileged cases with zero skips (47493928851/art15921713579 and 47493926780/art15921828548). Independent review found no blockers.",
-        "requestedAt": "2026-12-05T07:51:20.622839+00:00",
-        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "080965858ab1774a375e2fd9639a15537652b12f",
+          "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+          "url": "https://github.com/tamird/gvisor/commit/080965858ab1774a375e2fd9639a15537652b12f",
+          "title": "Open the statefile TestRunner identity fix?",
+          "summary": "Open one small standalone PR with DCO?",
+          "body": "Open one standalone PR for exact 080965858, with DCO? Five added BUILD lines give //runsc/cmd:statefile_output_permissions_test a non-root remote TestRunner identity and writable workspace. The permission cases can then run on remote workers that otherwise default to root; the local caller UID is unchanged. This preserves the worker-identity/workspace intent of the earlier approved 4eb27c independently of that older source-presubmit proposal.\n\nUncached remote qualification on AMD64 and ARM64 independently executed both unprivileged cases with zero skips (47493928851/art15921713579 and 47493926780/art15921828548). Independent review found no blockers.",
+          "requestedAt": "2026-12-05T07:51:20.622839+00:00",
+          "approvalScope": "Exact one-commit source, DCO and opening one upstream PR",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
+        }
+      ]
     },
     {
       "id": "branch:buildkite-truncated-test-output",
@@ -143091,8 +143142,8 @@
       "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T08:57:19.616435+00:00",
-      "summary": "The existing --logs reader recovers annotated failed-target test logs only after Bazel omits oversized output, with structured per-target logs/errors and annotation deduplication. Owning Bazel tests and real archived First Pass 1444 recovery passed; peer review clear. One opening/DCO decision is pending.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit.",
       "evidence": [
         {
           "label": "Exact reviewed reader change",
@@ -143107,9 +143158,9 @@
         "owner": "root",
         "sourceHead": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T08:57:19.616435+00:00",
-        "nextAction": "Tamir reviews exact 94e19f0fd for opening one upstream PR with DCO. Keep the existing --logs interface and artifact-read scope; no upstream publication before approval.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "scope": {
           "files": 2,
           "added": 43,
@@ -143122,20 +143173,33 @@
           "endToEnd": "Bazel-built CLI recovered exact failing KVM subtest and hop 0 statefile dump failed exit 128 from archived First Pass 1444",
           "peerReview": "Read-only review clear; duplicate logging corrected in existing merge/fixture",
           "limit": "Nested raw unreachable continuation remains available through the linked artifact, not claimed normalized."
+        },
+        "stage": "Exact approval recorded; root owns delivery",
+        "latestContributorDecision": {
+          "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit."
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
-        "title": "Open the Buildkite test log recovery fix?",
-        "summary": "Open one upstream PR with DCO for exact 94e19f0fd?",
-        "body": "Open one upstream PR for exact 94e19f0fd, with DCO? When Bazel omits oversized stdout/stderr, the existing --logs command reads the annotated FAILED/TIMEOUT targets’ linked test logs. It adds structured log/error details per target and deduplicates repeated annotations before reading them.\n\nBazel //tools/buildkite:buildkite_test passed after deduplication. The Bazel-built CLI recovered the archived First Pass 1444 failing KVM subtest and “hop 0 statefile dump failed: exit status 128”. Read-only peer review is clear. Nested raw “unreachable” output remains available through the artifact link; it is not claimed as normalized output.",
-        "requestedAt": "2026-12-05T08:57:19.616435+00:00",
-        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+          "title": "Open the Buildkite test log recovery fix?",
+          "summary": "Open one upstream PR with DCO for exact 94e19f0fd?",
+          "body": "Open one upstream PR for exact 94e19f0fd, with DCO? When Bazel omits oversized stdout/stderr, the existing --logs command reads the annotated FAILED/TIMEOUT targets’ linked test logs. It adds structured log/error details per target and deduplicates repeated annotations before reading them.\n\nBazel //tools/buildkite:buildkite_test passed after deduplication. The Bazel-built CLI recovered the archived First Pass 1444 failing KVM subtest and “hop 0 statefile dump failed: exit status 128”. Read-only peer review is clear. Nested raw “unreachable” output remains available through the artifact link; it is not claimed as normalized output.",
+          "requestedAt": "2026-12-05T08:57:19.616435+00:00",
+          "approvalScope": "Exact one-commit source, DCO and opening one upstream PR",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit."
+        }
+      ]
     },
     {
       "id": "branch:buildbuddy-filecache-scan-missing-entry",
@@ -143147,8 +143211,8 @@
       "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T09:29:18.686879+00:00",
-      "summary": "Startup scan skips expected missing-path errors and keeps indexing later valid files. Existing regression failed before the fix and full Mac Bazel target passed afterward; formatting and two independent reviews clear. One upstream opening decision is pending; shutdown-scan waiting remains separate.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested.",
       "evidence": [
         {
           "label": "Exact filecache source",
@@ -143167,9 +143231,9 @@
         "owner": "root",
         "sourceHead": "78d95a63e075dba8832e6963ee5764758cfbe017",
         "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "curatedAt": "2026-12-05T09:29:18.686879+00:00",
-        "nextAction": "Tamir reviews exact 78d95a63e for opening one standalone upstream BuildBuddy PR. No DCO requirement identified; opening is the only requested decision. Keep shutdown-waits-for-scan separate/open, no publication before approval.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "sourceReadback": "Exact GitHub commit endpoint resolved at the expected 78d95a63e and parent 3bd4e7e8e4",
         "scope": {
           "files": 2,
@@ -143195,20 +143259,33 @@
           "review": "Two focused independent reviews PASS",
           "limits": "No Linux/Windows or production deployment claim"
         },
-        "DCO": "No repository DCO requirement identified; no DCO decision requested"
+        "DCO": "No repository DCO requirement identified; no DCO decision requested",
+        "stage": "Exact approval recorded; root owns delivery",
+        "latestContributorDecision": {
+          "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested."
+        }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
-        "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
-        "title": "Open the BuildBuddy filecache scan fix?",
-        "summary": "Open one upstream one-commit BuildBuddy PR?",
-        "body": "Open one upstream BuildBuddy PR for exact 78d95a63e? The startup scan continues past expected missing-path errors so a vanished entry does not prevent later valid files from entering the cache. The existing eviction regression now places a dangling entry before a valid file. Two existing files change, 10 additions/1 deletion.\n\nThe Mac Bazel regression failed before the fix with NotFound and zero indexed bytes; the full target passed afterward. Pinned gofmt and two focused independent reviews passed. Shutdown waiting for the startup scan remains a separate open issue.",
-        "requestedAt": "2026-12-05T09:29:18.686879+00:00",
-        "approvalScope": "Exact source and opening one upstream one-commit BuildBuddy PR; no DCO requested"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+          "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
+          "title": "Open the BuildBuddy filecache scan fix?",
+          "summary": "Open one upstream one-commit BuildBuddy PR?",
+          "body": "Open one upstream BuildBuddy PR for exact 78d95a63e? The startup scan continues past expected missing-path errors so a vanished entry does not prevent later valid files from entering the cache. The existing eviction regression now places a dangling entry before a valid file. Two existing files change, 10 additions/1 deletion.\n\nThe Mac Bazel regression failed before the fix with NotFound and zero indexed bytes; the full target passed afterward. Pinned gofmt and two focused independent reviews passed. Shutdown waiting for the startup scan remains a separate open issue.",
+          "requestedAt": "2026-12-05T09:29:18.686879+00:00",
+          "approvalScope": "Exact source and opening one upstream one-commit BuildBuddy PR; no DCO requested",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested."
+        }
+      ]
     },
     {
       "id": "branch:buildbuddy-filecache-join-startup-scan",
@@ -143220,8 +143297,8 @@
       "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
       "group": "analysis",
       "status": "Exact opening decision pending",
-      "updatedAt": "2026-12-05T09:38:01.699228+00:00",
-      "summary": "Recovery-mode Close joins startup scan before filesystem sync/boot-ID removal; cancellation finishes the in-flight filesystem operation, legacy disabled mode stays asynchronous. Full macOS target/format/review passed; deterministic overlap test absent. Independent opening-only decision, separate from 78d95a63e.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested.",
       "evidence": [
         {
           "label": "Exact independent shutdown-scan source",
@@ -143236,9 +143313,9 @@
         "owner": "root",
         "sourceHead": "408495acd9d13596024c4a40cd2d55ff699c2f41",
         "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "curatedAt": "2026-12-05T09:38:01.699228+00:00",
-        "nextAction": "Tamir reviews exact 408495acd for one independent upstream BuildBuddy PR. Opening only, no DCO request; preserve the 78d95a63e decision and do not bundle these commits.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested.",
+        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
         "scope": {
           "files": 1,
           "added": 12,
@@ -143256,20 +143333,33 @@
           "review": "Focused independent reviewers PASS",
           "limits": "No dedicated deterministic overlap test, Linux/Windows or production deployment claim"
         },
-        "DCO": "No repository DCO requirement identified; opening-only request"
+        "DCO": "No repository DCO requirement identified; opening-only request",
+        "stage": "Exact approval recorded; root owns delivery",
+        "latestContributorDecision": {
+          "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "outcome": "approved",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested."
+        }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
-        "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
-        "title": "Open the BuildBuddy shutdown scan fix?",
-        "summary": "Open one independent upstream one-commit PR?",
-        "body": "Open one independent upstream BuildBuddy PR for exact 408495acd? With unclean-shutdown recovery enabled, Close joins the startup scan before syncing the filesystem and removing the boot ID. Cancellation stops the walk after the current in-flight filesystem operation. The disabled legacy mode keeps its asynchronous scan and post-Close stat fallback. One existing file changes, +12/−1.\n\nThe full macOS Bazel target passed; gofmt/diff checks and focused independent reviewers passed. There is no dedicated deterministic overlap test. This is a separate one-commit PR from the pending 78d95a63e missing-entry scan fix.",
-        "requestedAt": "2026-12-05T09:38:01.699228+00:00",
-        "approvalScope": "Open one independent upstream one-commit BuildBuddy PR for exact source, no DCO requested; do not bundle with 78d95a63e"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "baseHead": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
+          "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "title": "Open the BuildBuddy shutdown scan fix?",
+          "summary": "Open one independent upstream one-commit PR?",
+          "body": "Open one independent upstream BuildBuddy PR for exact 408495acd? With unclean-shutdown recovery enabled, Close joins the startup scan before syncing the filesystem and removing the boot ID. Cancellation stops the walk after the current in-flight filesystem operation. The disabled legacy mode keeps its asynchronous scan and post-Close stat fallback. One existing file changes, +12/−1.\n\nThe full macOS Bazel target passed; gofmt/diff checks and focused independent reviewers passed. There is no dedicated deterministic overlap test. This is a separate one-commit PR from the pending 78d95a63e missing-entry scan fix.",
+          "requestedAt": "2026-12-05T09:38:01.699228+00:00",
+          "approvalScope": "Open one independent upstream one-commit BuildBuddy PR for exact source, no DCO requested; do not bundle with 78d95a63e",
+          "outcome": "approved",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested."
+        }
+      ]
     },
     {
       "id": "branch:checklocks-direct-trylock",
@@ -143281,8 +143371,8 @@
       "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
       "group": "analysis",
       "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
-      "summary": "Direct sync try-lock success branches establish shared/exclusive analyzer ownership, removing 10 force annotations with no kernel behavior change. Same-source full NoGo corpus 47512149868 passed 899/899 after earlier targeted/native/Linux checks. Exact 2e4b76981 opening/DCO ask is unchanged, with wrappers/delayed/nested results still outside its claim.",
+      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+      "summary": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143305,9 +143395,9 @@
         "owner": "root",
         "sourceHead": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T10:49:50.331334+00:00",
-        "nextAction": "Tamir reviews exact 2e4b76981 for one upstream PR with DCO. Keep forwarded wrappers/delayed/nested results outside the claim; no upstream opening before approval.",
-        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
+        "nextAction": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981.",
+        "recheckCondition": "Root-owned revised source and scoped validation/review before any new exact decision.",
         "scope": {
           "files": 6,
           "added": 78,
@@ -143378,20 +143468,33 @@
           "remoteCacheHits": 1904,
           "remoteProcesses": 318,
           "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
+        },
+        "stage": "Source revision requested; prior opening question retired",
+        "latestContributorDecision": {
+          "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+          "outcome": "revision-requested",
+          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
+          "authority": "Explicit current user decision, relayed by root",
+          "scope": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
-        "title": "Open the direct try-lock checker fix?",
-        "summary": "Open one upstream PR with DCO?",
-        "body": "Open one upstream PR for exact 2e4b76981, with DCO? Checklocks tracks a directly consumed Mutex/RWMutex TryLock or TryRLock result on its successful branch, with exclusive or shared ownership as appropriate. This removes 10 force annotations: 2 EROFS, 1 sync and 7 multicast. Kernel behavior is unchanged.\n\nPositive/negative fixtures cover direct, negated, read and write cases. Native owning NoGo fixture/EROFS/TCP/sync/multicast checks passed. Linux-only tmpfs NoGo passed on the same-source a93323f260 overlay (47509971373, 1/1; 1,810 remote hits/340 remote processes). Two focused reviews and gofmt/diff checks passed. Forwarded bool wrappers, delayed and nested results are outside the claim.",
-        "requestedAt": "2026-12-05T10:49:50.331334+00:00",
-        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
+          "title": "Open the direct try-lock checker fix?",
+          "summary": "Open one upstream PR with DCO?",
+          "body": "Open one upstream PR for exact 2e4b76981, with DCO? Checklocks tracks a directly consumed Mutex/RWMutex TryLock or TryRLock result on its successful branch, with exclusive or shared ownership as appropriate. This removes 10 force annotations: 2 EROFS, 1 sync and 7 multicast. Kernel behavior is unchanged.\n\nPositive/negative fixtures cover direct, negated, read and write cases. Native owning NoGo fixture/EROFS/TCP/sync/multicast checks passed. Linux-only tmpfs NoGo passed on the same-source a93323f260 overlay (47509971373, 1/1; 1,810 remote hits/340 remote processes). Two focused reviews and gofmt/diff checks passed. Forwarded bool wrappers, delayed and nested results are outside the claim.",
+          "requestedAt": "2026-12-05T10:49:50.331334+00:00",
+          "approvalScope": "Exact one-commit source, DCO and opening one upstream PR",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T13:17:19.875292+00:00",
+          "note": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
+        }
+      ]
     }
   ],
   "edges": [
@@ -188485,5 +188588,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:08:21.708928+00:00"
+  "updatedAt": "2026-12-05T13:17:19.875292+00:00"
 }
