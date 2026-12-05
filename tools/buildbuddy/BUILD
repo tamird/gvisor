@@ -34,7 +34,9 @@ py_test(
         exec_properties = {
             "test.dockerUser": user,
             "test.workload-isolation-type": "firecracker",
-        },
+        } | ({
+            "test.container-image": "docker://docker.io/istio/base@sha256:cab6852ff5ae39349136f41af6ee892a228c8fb9634ec25e7550bd9b517a7a93",
+        } if user == "root" else {}),
         tags = ["manual"],
     )
     for user in ["nobody", "root"]
