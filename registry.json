@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T10:23:10.489115+00:00",
+    "updatedAt": "2026-12-05T10:49:50.331334+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -76986,8 +76986,8 @@
       "url": "https://github.com/google/gvisor/pull/16844",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T10:23:10.489115+00:00",
-      "summary": "Equivalent #16844 recovery 12a05ca112 is MERGEABLE/REVIEW_REQUIRED with unchanged author/message/trailer, DCO SUCCESS and retained Lucas/trantoji requests. Both Do 47508113631 architecture jobs passed (AMD 7m32s, ARM 6m24s). First Pass 4053 started with no failed records at the scoped root read; it is not a terminal pass. Rebase notice is delivered. Original futex tests/analyzers retain their tested source identity.",
+      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
+      "summary": "Exact #16844 12a05ca112 First Pass 4053 passed; initial root/cgroup failures both have retry: passed and remain history. Both Do architectures and DCO are green, all required gates green at root 10:41Z verification. Native review remains required with existing Lucas/trantoji requests; no new approval, outreach or source-cause inference.",
       "evidence": [
         {
           "label": "All 37 futex cases and AMD64 and ARM64 analyzer results",
@@ -77044,8 +77044,8 @@
         "owner": "root",
         "sourceHead": "12a05ca11269b0a90db364d2dc75cffa03e4e6f1",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent #16844 recovery 12a05ca112 is MERGEABLE/REVIEW_REQUIRED with unchanged author/message/trailer, DCO SUCCESS and retained Lucas/trantoji requests. Both Do 47508113631 architecture jobs passed (AMD 7m32s, ARM 6m24s). First Pass 4053 started with no failed records at the scoped root read; it is not a terminal pass. Rebase notice is delivered. Original futex tests/analyzers retain their tested source identity.",
-        "nextAction": "Root owns actual First Pass 4053 terminal verification and follows existing Lucas/trantoji review. Keep prior futex test/analyzer evidence on its original source; no duplicate request, source change, rerun or outreach.",
+        "disposition": "Exact #16844 12a05ca112 First Pass 4053 passed; initial root/cgroup failures both have retry: passed and remain history. Both Do architectures and DCO are green, all required gates green at root 10:41Z verification. Native review remains required with existing Lucas/trantoji requests; no new approval, outreach or source-cause inference.",
+        "nextAction": "Root follows existing Lucas/trantoji review on exact 12a with required gates green. Keep original retry failures and source qualification scopes; no duplicate request, rerun or source change.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f94ef5459",
           "https://github.com/tamird/gvisor/actions/runs/42845639897/artifacts/13779167816",
@@ -77056,7 +77056,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1505#01a1ead5-b7a4-4d98-ab13-548f1f78e08f"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Root-owned First Pass terminal, substantive review, source or dependency/merge change.",
+        "recheckCondition": "Substantive maintainer review, source/dependency or actual new check event.",
         "historicalRecoveryDispositions": [
           {
             "head": "296133edf1ddc046c06785c44596de2a4a93ee76",
@@ -77088,7 +77088,7 @@
             ]
           }
         ],
-        "curatedAt": "2026-12-05T10:23:10.489115+00:00",
+        "curatedAt": "2026-12-05T10:49:50.331334+00:00",
         "deliveredEquivalentRecovery": {
           "oldHead": "296133edf1ddc046c06785c44596de2a4a93ee76",
           "head": "12a05ca11269b0a90db364d2dc75cffa03e4e6f1",
@@ -77104,7 +77104,12 @@
           "oldAdmission": "Quota-only First Pass 1505 remains tied to old 296133edf1",
           "notice": "https://github.com/gvisor/gvisor/pull/16844#issuecomment-7436272034",
           "noticeAuthor": "tamird",
-          "CIowner": "root"
+          "CIowner": "root",
+          "FirstPass": {
+            "build": 4053,
+            "state": "SUCCESS",
+            "retryHistoryRetained": true
+          }
         },
         "sourceBoundCurrentCI": {
           "head": "12a05ca11269b0a90db364d2dc75cffa03e4e6f1",
@@ -77116,9 +77121,31 @@
           },
           "FirstPass": {
             "build": 4053,
-            "observation": "Started, zero failed records at scoped root read",
-            "terminal": "Not established",
-            "owner": "root"
+            "observation": "Original root and cgroup job records both retry: passed",
+            "terminal": "Passed, verified 10:41Z by root",
+            "owner": "root",
+            "history": [
+              {
+                "build": 4053,
+                "observation": "Started, zero failed records at scoped root read",
+                "terminal": "Not established",
+                "owner": "root"
+              }
+            ],
+            "state": "SUCCESS",
+            "retryHistory": [
+              {
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4053#01a245b3-bfb5-4d4f-815e-aefd096a9dd9",
+                "failure": "KVM checkpoint same exit 128",
+                "retry": "passed"
+              },
+              {
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4053#01a245b3-bfba-4d80-a286-d693da59b06b",
+                "failure": "DockerSuppressedDirectFS cleanup original cgroup.procs ENOENT",
+                "retry": "passed"
+              }
+            ],
+            "scope": "All required gates green at root verification; initial failures remain retry history, no source cause or flake elimination claim"
           },
           "scope": "Do terminal is source-bound; First Pass remains an in-flight observation, no source/regression or overall pass inference"
         }
@@ -78513,8 +78540,8 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T10:23:10.489115+00:00",
-      "summary": "Exact #16803 recovery 00a9ebfda0 retains MERGEABLE/APPROVED, green DCO and fvoznika request. Both Do 47507607905 architecture jobs passed (AMD 9m32s, ARM 5m47s). First Pass 4052 had a container cgroupv2 shard 3 checkpoint-dump exit 128 at systrap wire_to_graph_to_wire hop 0; provider retry was pending at scoped read. Cause/source attribution and overall build outcome remain unestablished. Root owns terminal CI.",
+      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
+      "summary": "Exact #16803 00a9ebfda0 retains approval/fvoznika request and passed Do/DCO, but First Pass 4052 is terminal FAILURE. Three cgroup-v2 failed records include systrap checkpoint exit 128, shard 8 TestMultiContainerGoferKilled and KVM checkpoint exit 128/unreachable. Cause/source attribution remains unestablished; no new source fix or rerun inferred.",
       "evidence": [
         {
           "label": "Native AMD64 Make smoke tests booted both guests, checked all eight files per release, and matched both installed launchers and Sentries to their explicitly built binaries",
@@ -78623,8 +78650,8 @@
         "owner": "root",
         "sourceHead": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact #16803 recovery 00a9ebfda0 retains MERGEABLE/APPROVED, green DCO and fvoznika request. Both Do 47507607905 architecture jobs passed (AMD 9m32s, ARM 5m47s). First Pass 4052 had a container cgroupv2 shard 3 checkpoint-dump exit 128 at systrap wire_to_graph_to_wire hop 0; provider retry was pending at scoped read. Cause/source attribution and overall build outcome remain unestablished. Root owns terminal CI.",
-        "nextAction": "Root owns provider-retry/First Pass 4052 terminal verification and existing fvoznika review. Preserve approval, source qualification scopes and delivered notice; no source fix, rerun, repeated request or outreach based on this partial failure.",
+        "disposition": "Exact #16803 00a9ebfda0 retains approval/fvoznika request and passed Do/DCO, but First Pass 4052 is terminal FAILURE. Three cgroup-v2 failed records include systrap checkpoint exit 128, shard 8 TestMultiContainerGoferKilled and KVM checkpoint exit 128/unreachable. Cause/source attribution remains unestablished; no new source fix or rerun inferred.",
+        "nextAction": "Root follows the existing checkpoint/test-failure investigation or substantive new source/review evidence on exact 00a. Preserve approval/request and source scopes; no manual rerun, source-cause inference or duplicate outreach.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16803",
           "https://github.com/tamird/gvisor/commit/c58f36d4e",
@@ -78666,7 +78693,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual provider retry/build terminal or substantive exact-head review/source change.",
+        "recheckCondition": "Substantive failure/provider/source evidence or actual new review/check event.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -78850,7 +78877,7 @@
             ]
           }
         ],
-        "curatedAt": "2026-12-05T10:23:10.489115+00:00",
+        "curatedAt": "2026-12-05T10:49:50.331334+00:00",
         "deliveredEquivalentRecovery": {
           "oldHead": "d6deb3c8b96837af609b38a557590162bbbd979e",
           "head": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
@@ -78863,7 +78890,7 @@
           ],
           "FirstPass": {
             "build": 4052,
-            "state": "Observed failed attempt; provider retry pending, no terminal conclusion",
+            "state": "FAILURE",
             "url": "https://buildkite.com/gvisor/first-pass/builds/4052"
           },
           "Do": {
@@ -78886,13 +78913,43 @@
           },
           "FirstPass": {
             "build": 4052,
-            "observation": "Container cgroupv2 shard 3 failed attempt, provider retry pending at scoped root read",
+            "observation": "All 3 cgroup-v2 failed attempts retained",
             "test": "TestCheckpointRestoreCrossEngineChained/systrap/wire_to_graph_to_wire",
             "error": "hop 0 statefile dump exit 128",
             "job": "https://buildkite.com/gvisor/first-pass/builds/4052#01a245ac-3ceb-4d10-9608-4b823f028c2e",
-            "terminal": "Not established; root owns actual retry/build terminal",
+            "terminal": "Confirmed terminal failure by root",
             "relatedInvestigation": "investigation:ci-flake-checkpoint-dump",
-            "attribution": "Cause/source attribution unestablished; no source/regression claim"
+            "attribution": "Cause/source attribution unestablished; no source/regression inference or rerun",
+            "history": [
+              {
+                "build": 4052,
+                "observation": "Container cgroupv2 shard 3 failed attempt, provider retry pending at scoped root read",
+                "test": "TestCheckpointRestoreCrossEngineChained/systrap/wire_to_graph_to_wire",
+                "error": "hop 0 statefile dump exit 128",
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4052#01a245ac-3ceb-4d10-9608-4b823f028c2e",
+                "terminal": "Not established; root owns actual retry/build terminal",
+                "relatedInvestigation": "investigation:ci-flake-checkpoint-dump",
+                "attribution": "Cause/source attribution unestablished; no source/regression claim"
+              }
+            ],
+            "state": "FAILURE",
+            "failedJobRecords": [
+              {
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4052#01a245ac-3ceb-4d10-9608-4b823f028c2e",
+                "test": "TestCheckpointRestoreCrossEngineChained/systrap/wire_to_graph_to_wire",
+                "error": "hop 0 statefile dump exit 128"
+              },
+              {
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4052#01a245b4-d9bd-4a62-ab31-96e1139a81e2",
+                "test": "TestMultiContainerGoferKilled",
+                "scope": "shard 8"
+              },
+              {
+                "job": "https://buildkite.com/gvisor/first-pass/builds/4052#01a245ba-5b79-43ac-8b1d-6560e8f24e94",
+                "test": "KVM checkpoint",
+                "error": "exit 128/unreachable"
+              }
+            ]
           },
           "owner": "root"
         }
@@ -139324,7 +139381,7 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T10:09:23.016724+00:00",
+      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
       "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.\n\nExact graph study 47506990995 passed same-worker A/A gates then A/B on immutable 7f7ff12d→1f0 source arms. Paired ns/op Save −1.64%[-5.57,+2.47], Load −1.98%[-7.50,+3.88], 24 measured pairs/phase; encoded size always 9,454,794 bytes. No detectable difference/equivalence or scope-wide performance/ARM KVM clearance; source approval and existing holds remain unchanged.",
       "links": [
         {
@@ -140312,7 +140369,30 @@
             "result": "CPU-model-only admission rejected; zero samples",
             "disposition": "Superseded by actual same-worker A/A then A/B, no unchanged timing rerun"
           },
-          "nextAction": "Root follows remaining source/performance/worker conditions on substantive feedback; no further rerun or source approval is inferred."
+          "nextAction": "Root follows remaining source/performance/worker conditions on substantive feedback; no further rerun or source approval is inferred.",
+          "benchstatReporting": {
+            "revision": "12ea2d0c58",
+            "retainedDataRun": 47506990995,
+            "nsPerOp": {
+              "Save": {
+                "comparison": "~",
+                "p": 0.959,
+                "n": 24
+              },
+              "Load": {
+                "comparison": "~",
+                "p": 0.736,
+                "n": 24
+              }
+            },
+            "GraphLoadBPerOp": {
+              "method": "Unpaired median benchstat",
+              "changePercent": -0.26,
+              "p": 0.002
+            },
+            "matchedAllocationCI": "Includes zero",
+            "interpretation": "Reporting methods differ; no allocation conclusion beyond the method, no replacement of matched intervals or broader approval/hold retirement"
+          }
         }
       }
     },
@@ -142741,6 +142821,92 @@
         "body": "Open one independent upstream BuildBuddy PR for exact 408495acd? With unclean-shutdown recovery enabled, Close joins the startup scan before syncing the filesystem and removing the boot ID. Cancellation stops the walk after the current in-flight filesystem operation. The disabled legacy mode keeps its asynchronous scan and post-Close stat fallback. One existing file changes, +12/−1.\n\nThe full macOS Bazel target passed; gofmt/diff checks and focused independent reviewers passed. There is no dedicated deterministic overlap test. This is a separate one-commit PR from the pending 78d95a63e missing-entry scan fix.",
         "requestedAt": "2026-12-05T09:38:01.699228+00:00",
         "approvalScope": "Open one independent upstream one-commit BuildBuddy PR for exact source, no DCO requested; do not bundle with 78d95a63e"
+      }
+    },
+    {
+      "id": "branch:checklocks-direct-trylock",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/checklocks-direct-trylock",
+      "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+      "title": "checklocks: track direct try-lock branches",
+      "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
+      "group": "analysis",
+      "status": "Exact opening/DCO decision pending",
+      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
+      "summary": "Direct sync try-lock success branches establish shared/exclusive analyzer ownership, removing 10 force annotations with no kernel behavior change. Owning fixtures/consumers and Linux tmpfs NoGo passed; focused review/format clear. One exact opening/DCO decision pending, limited to directly consumed results.",
+      "evidence": [
+        {
+          "label": "Exact direct try-lock source",
+          "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18"
+        },
+        {
+          "label": "Same-source Linux tmpfs NoGo passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47509971373/artifacts/15928911556"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "curatedAt": "2026-12-05T10:49:50.331334+00:00",
+        "nextAction": "Tamir reviews exact 2e4b76981 for one upstream PR with DCO. Keep forwarded wrappers/delayed/nested results outside the claim; no upstream opening before approval.",
+        "recheckCondition": "Exact contributor decision or substantive source/qualification feedback.",
+        "scope": {
+          "files": 6,
+          "added": 78,
+          "removed": 11,
+          "annotationRemovals": {
+            "EROFS": 2,
+            "sync": 1,
+            "multicast": 7
+          },
+          "runtime": "No kernel behavior change",
+          "methods": [
+            "sync.Mutex.TryLock",
+            "sync.RWMutex.TryLock",
+            "sync.RWMutex.TryRLock"
+          ],
+          "proof": "Only success edge from directly consumed result, exclusive/shared mode preserved",
+          "excluded": [
+            "Forwarded bool wrappers",
+            "Delayed results",
+            "Nested results"
+          ]
+        },
+        "qualification": {
+          "fixture": "Positive/negative direct/negated/read/write cases PASS",
+          "nativeNoGoConsumers": [
+            "Owning fixture",
+            "EROFS",
+            "TCP",
+            "sync",
+            "multicast"
+          ],
+          "LinuxTmpfs": {
+            "overlay": "a93323f260",
+            "run": 47509971373,
+            "artifact": 15928911556,
+            "result": "1/1 PASS",
+            "remoteHits": 1810,
+            "remoteProcesses": 340,
+            "source": "Same native checker/consumer bytes"
+          },
+          "review": "Two focused reviews PASS",
+          "format": "gofmt/diff PASS"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
+        "title": "Open the direct try-lock checker fix?",
+        "summary": "Open one upstream PR with DCO?",
+        "body": "Open one upstream PR for exact 2e4b76981, with DCO? Checklocks tracks a directly consumed Mutex/RWMutex TryLock or TryRLock result on its successful branch, with exclusive or shared ownership as appropriate. This removes 10 force annotations: 2 EROFS, 1 sync and 7 multicast. Kernel behavior is unchanged.\n\nPositive/negative fixtures cover direct, negated, read and write cases. Native owning NoGo fixture/EROFS/TCP/sync/multicast checks passed. Linux-only tmpfs NoGo passed on the same-source a93323f260 overlay (47509971373, 1/1; 1,810 remote hits/340 remote processes). Two focused reviews and gofmt/diff checks passed. Forwarded bool wrappers, delayed and nested results are outside the claim.",
+        "requestedAt": "2026-12-05T10:49:50.331334+00:00",
+        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
       }
     }
   ],
@@ -187731,5 +187897,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T10:23:10.489115+00:00"
+  "updatedAt": "2026-12-05T10:49:50.331334+00:00"
 }
