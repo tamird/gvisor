@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T12:01:53.109452+00:00",
+    "updatedAt": "2026-12-05T12:16:06.056299+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -101911,8 +101911,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T12:01:53.109452+00:00",
-      "summary": "SaveTo 256MiB matched study found no detected change in its measured workload; fresh Linux AMD64 systrap cross-format restore proof remains. Generic graph-print control 47516067962 rejected HTML A/A +1.43% [0.26,+2.62]% despite text -0.25% [-1.49,+1.00]%; no A/B samples. Public 440 unchanged; print precision/cause, KVM and reviewer holds remain.",
+      "updatedAt": "2026-12-05T12:16:06.056299+00:00",
+      "summary": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -102005,6 +102005,10 @@
         {
           "label": "Generic graph print identical-binary A/A gate rejected; no A/B samples",
           "url": "https://github.com/tamird/gvisor/actions/runs/47516067962/artifacts/15931310735"
+        },
+        {
+          "label": "Fresh-process graph print A/A passed; matched A/B regression and allocation bytes",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47517958076/artifacts/15931648020"
         }
       ],
       "settledReviews": [
@@ -102050,8 +102054,8 @@
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
         "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "SaveTo 256MiB matched study found no detected change in its measured workload; fresh Linux AMD64 systrap cross-format restore proof remains. Generic graph-print control 47516067962 rejected HTML A/A +1.43% [0.26,+2.62]% despite text -0.25% [-1.49,+1.00]%; no A/B samples. Public 440 unchanged; print precision/cause, KVM and reviewer holds remain.",
-        "nextAction": "Root follows graph-print control bias/cause and remaining KVM/reviewer conditions. No unchanged rerun, threshold relaxation or A/B claim. Preserve public 440 and completed SaveTo/systrap evidence.",
+        "disposition": "Fresh-process text/HTML print controls passed, then 24 matched A/B pairs per mode measured text +5.71% [4.08,+7.37]% (0.927→0.993s) and HTML +4.29% [3.13,+5.47]% (1.139→1.187s). Both modes allocated about 13.0 MB/op more; ReadAll growth is a possible explanation, not proven cause. Public 440 stays held. SaveTo/systrap evidence and prior print control history remain separate.",
+        "nextAction": "Root isolates read-path cost while retaining the truncated-input memory bound and correctness. Keep public source on hold; no unchanged rerun. Preserve prior SaveTo/systrap evidence, earlier print control history and independent KVM/review conditions.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -102104,7 +102108,7 @@
           "https://github.com/tamird/gvisor/actions/runs/44350079319"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Material changed print-control diagnosis or remaining platform/review/source evidence; no automatic rerun.",
+        "recheckCondition": "Changed read-path implementation/diagnosis with bounded-input correctness and scoped performance evidence; no automatic rerun.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -102754,7 +102758,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-05T12:01:53.109452+00:00",
+        "curatedAt": "2026-12-05T12:16:06.056299+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -102934,6 +102938,59 @@
           "ABsamples": 0,
           "diagnosis": "HTML bias present in both visit-order groups and halves; launcher/input checks pass, cause unknown.",
           "scope": "No A/B timing claim, threshold relaxation, unchanged rerun, KVM/source publication/review change. SaveTo and systrap evidence preserved."
+        },
+        "isolatedProcessGraphPrintStudy": {
+          "owner": "root",
+          "run": 47517958076,
+          "artifact": 15931648020,
+          "method": "Each text/HTML mode in a fresh process; old driver always ran text before HTML in one process.",
+          "executables": {
+            "A": "695579776368",
+            "B": "5e43f727d249"
+          },
+          "input": "Identical retained graph",
+          "preflights": "Both remote preflights passed",
+          "AA": {
+            "state": "PASS both modes",
+            "textPercent": -0.34,
+            "text95IntervalPercent": [
+              -1.81,
+              1.15
+            ],
+            "HTMLPercent": 0.02,
+            "HTML95IntervalPercent": [
+              -1.08,
+              1.13
+            ]
+          },
+          "AB": {
+            "pairsPerMode": 24,
+            "textPercent": 5.71,
+            "text95IntervalPercent": [
+              4.08,
+              7.37
+            ],
+            "textMedianSeconds": [
+              0.927,
+              0.993
+            ],
+            "HTMLPercent": 4.29,
+            "HTML95IntervalPercent": [
+              3.13,
+              5.47
+            ],
+            "HTMLMedianSeconds": [
+              1.139,
+              1.187
+            ]
+          },
+          "verification": "CPU0, exact executable hashes, correct mode and zero failed visits verified",
+          "allocatedBytesPerOpMedianIncrease": {
+            "text": 12984092,
+            "HTML": 12984620
+          },
+          "allocationInterpretation": "About 13.0 MB/op more allocated bytes in both modes, consistent with ReadAll growth; causation unproven.",
+          "scope": "Measured print regression; prior unchanged-process A/A failure retained separately. No source publication, unchanged rerun, KVM or reviewer clearance."
         }
       },
       "refinement": {
@@ -188242,5 +188299,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T12:01:53.109452+00:00"
+  "updatedAt": "2026-12-05T12:16:06.056299+00:00"
 }
