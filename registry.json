@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:53:18.881352+00:00",
+    "updatedAt": "2026-12-05T13:57:24.902566+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143692,8 +143692,8 @@
       "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:53:18.881352+00:00",
-      "summary": "Exact explicit try-acquire sourcea75516d415 uses annotations instead of guessing method names. Five focused targets and all899 NoGo targets pass (894 executed/5 valid cached); corrected ordering/SSA receiver review clear. Ten forces removed, no runtime delta. Source review pending; canonical source checks and opening/DCO remain separate.",
+      "updatedAt": "2026-12-05T13:57:24.902566+00:00",
+      "summary": "Exact explicit try-acquire sourcea75516d415 is ready for one standalone opening/DCO decision: focused5 and full899 NoGo passed, canonical Goimports/Buildifier/spelling passed, independent correction review clear. Old method-name design superseded; no merge authority.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143722,15 +143722,19 @@
         {
           "label": "Full NoGo899/899 PASS:894 executed/5 valid cached",
           "url": "https://github.com/tamird/gvisor/actions/runs/47526077572/artifacts/15935876635"
+        },
+        {
+          "label": "Exact canonical Goimports/Buildifier/spelling all passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47527368995/artifacts/15935572978"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:53:18.881352+00:00",
-        "nextAction": "Tamir reviews exacta75516d415. Root completes outstanding canonical source checks separately; standalone opening/DCO is a later action after checks and exact review, not inferred here.",
-        "recheckCondition": "Exact source review or canonical source-check terminal evidence.",
+        "curatedAt": "2026-12-05T13:57:24.902566+00:00",
+        "nextAction": "Tamir reviews the single exacta75516d415 source/opening/DCO decision. Root owns delivery after approval; no merge or auto-merge.",
+        "recheckCondition": "Exact contributor decision or substantive source feedback.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -143756,9 +143760,19 @@
           },
           "independentReview": "CLEAR: ordering and SSA receiver issues resolved",
           "format": "gofmt/whitespace PASS",
-          "canonicalSourceChecks": "Pending"
+          "canonicalSourceChecks": {
+            "projection": "d0f8dc788",
+            "run": 47527368995,
+            "artifact": 15935572978,
+            "checks": [
+              "Goimports",
+              "Buildifier",
+              "spelling"
+            ],
+            "state": "PASS"
+          }
         },
-        "stage": "Explicit annotation source qualified for exact source review; canonical source checks pending",
+        "stage": "Ready for exact source/opening/DCO approval",
         "latestContributorDecision": {
           "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
           "outcome": "revision-requested",
@@ -143768,7 +143782,7 @@
         },
         "explicitTryAcquirePreparation": {
           "candidatePrefix": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-          "state": "Exact source review ready; canonical source checks outstanding",
+          "state": "All scoped qualification/review complete; exact opening/DCO decision pending",
           "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
           "focusedQualification": {
             "run": 47525386435,
@@ -143786,7 +143800,17 @@
             "executed": 894,
             "validCached": 5
           },
-          "sourceChecks": "gofmt/whitespace PASS; canonical source checks pending"
+          "sourceChecks": {
+            "projection": "d0f8dc788",
+            "run": 47527368995,
+            "artifact": 15935572978,
+            "checks": [
+              "Goimports",
+              "Buildifier",
+              "spelling"
+            ],
+            "state": "PASS"
+          }
         },
         "supersededMethodInference": {
           "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
@@ -143863,7 +143887,19 @@
             "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
           }
         },
-        "publicationReady": false
+        "publicationReady": false,
+        "priorSourceOnlyRequest": {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "title": "Review the explicit try-acquire checker source?",
+          "summary": "Review exacta75516d415; opening/DCO follows only after canonical source checks.",
+          "body": "Review exact a75516d415789c26a00ef8df4e8a4b7710cc15ed, the explicit try-acquire checker revision. An annotation declares the success Boolean and shared/exclusive acquisition; it applies on the supported immediate SSA branch from a static call. Names can be arbitrary: the checker does not infer behavior from method names, and bound-method adapters are rejected. Ten force annotations are removed. Production changes are checker semantics and annotations/forces, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections; gofmt/whitespace checks passed.\n\nThis exact source review supersedes the old method-name proposal. Canonical source checks remain outstanding and separate. A standalone opening/DCO action follows only after those checks and exact review; this card does not authorize an upstream opening or merge.",
+          "requestedAt": "2026-12-05T13:53:18.881352+00:00",
+          "approvalScope": "Exact revised source review only; standalone opening/DCO action after canonical source checks and exact review, no upstream publication authority inferred"
+        }
       },
       "settledReviews": [
         {
@@ -143888,11 +143924,11 @@
         "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
         "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
         "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-        "title": "Review the explicit try-acquire checker source?",
-        "summary": "Review exacta75516d415; opening/DCO follows only after canonical source checks.",
-        "body": "Review exact a75516d415789c26a00ef8df4e8a4b7710cc15ed, the explicit try-acquire checker revision. An annotation declares the success Boolean and shared/exclusive acquisition; it applies on the supported immediate SSA branch from a static call. Names can be arbitrary: the checker does not infer behavior from method names, and bound-method adapters are rejected. Ten force annotations are removed. Production changes are checker semantics and annotations/forces, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections; gofmt/whitespace checks passed.\n\nThis exact source review supersedes the old method-name proposal. Canonical source checks remain outstanding and separate. A standalone opening/DCO action follows only after those checks and exact review; this card does not authorize an upstream opening or merge.",
-        "requestedAt": "2026-12-05T13:53:18.881352+00:00",
-        "approvalScope": "Exact revised source review only; standalone opening/DCO action after canonical source checks and exact review, no upstream publication authority inferred"
+        "title": "Open the explicit try-acquire checker fix?",
+        "summary": "Approve exact source and one standalone upstream PR with DCO?",
+        "body": "Approve exact a75516d415789c26a00ef8df4e8a4b7710cc15ed and opening one standalone upstream PR with DCO? An explicit annotation declares the success Boolean and shared/exclusive acquisition on the supported immediate SSA branch from a static call. Names can be arbitrary; behavior is not guessed from method names, and bound-method adapters are rejected. Ten force annotations are removed, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections. Canonical Goimports, Buildifier and spelling all passed on exact projectiond0f8dc788 in47527368995/art15935572978; gofmt/whitespace checks also passed.\n\nThis is the single exact revised-source/opening/DCO decision, superseding the old method-name design. No merge or auto-merge authority is requested.",
+        "requestedAt": "2026-12-05T13:57:24.902566+00:00",
+        "approvalScope": "Exact a75516d415 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge authority"
       }
     },
     {
@@ -189293,5 +189329,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:53:18.881352+00:00"
+  "updatedAt": "2026-12-05T13:57:24.902566+00:00"
 }
