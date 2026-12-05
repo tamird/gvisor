@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:57:24.902566+00:00",
+    "updatedAt": "2026-12-05T14:01:57.304114+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143691,9 +143691,9 @@
       "title": "Track explicit try-acquire annotations",
       "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
       "group": "analysis",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:57:24.902566+00:00",
-      "summary": "Exact explicit try-acquire sourcea75516d415 is ready for one standalone opening/DCO decision: focused5 and full899 NoGo passed, canonical Goimports/Buildifier/spelling passed, independent correction review clear. Old method-name design superseded; no merge authority.",
+      "status": "Revision requested",
+      "updatedAt": "2026-12-05T14:01:57.304114+00:00",
+      "summary": "Exacta75516d415 opening/DCO request is retired as revision-requested after substantive feedback on five surviving function-level checklocksignore annotations. trylock_soundness owns deletion qualification and concrete remaining-exception explanation; root owns readback. Historical evidence retained; no upstream publication.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143732,9 +143732,9 @@
         "owner": "root",
         "sourceHead": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:57:24.902566+00:00",
-        "nextAction": "Tamir reviews the single exacta75516d415 source/opening/DCO decision. Root owns delivery after approval; no merge or auto-merge.",
-        "recheckCondition": "Exact contributor decision or substantive source feedback.",
+        "curatedAt": "2026-12-05T14:01:57.304114+00:00",
+        "nextAction": "trylock_soundness qualifies deletion of surviving function-level ignores and explains concrete low-level exceptions; root owns readback. No upstream publication or new approval ask until revised source/evidence is ready.",
+        "recheckCondition": "Owner revised-source qualification and explanation after user feedback.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -143772,7 +143772,7 @@
             "state": "PASS"
           }
         },
-        "stage": "Ready for exact source/opening/DCO approval",
+        "stage": "Substantive user feedback; exact opening/DCO ask retired",
         "latestContributorDecision": {
           "head": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
           "outcome": "revision-requested",
@@ -143899,6 +143899,15 @@
           "body": "Review exact a75516d415789c26a00ef8df4e8a4b7710cc15ed, the explicit try-acquire checker revision. An annotation declares the success Boolean and shared/exclusive acquisition; it applies on the supported immediate SSA branch from a static call. Names can be arbitrary: the checker does not infer behavior from method names, and bound-method adapters are rejected. Ten force annotations are removed. Production changes are checker semantics and annotations/forces, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections; gofmt/whitespace checks passed.\n\nThis exact source review supersedes the old method-name proposal. Canonical source checks remain outstanding and separate. A standalone opening/DCO action follows only after those checks and exact review; this card does not authorize an upstream opening or merge.",
           "requestedAt": "2026-12-05T13:53:18.881352+00:00",
           "approvalScope": "Exact revised source review only; standalone opening/DCO action after canonical source checks and exact review, no upstream publication authority inferred"
+        },
+        "survivingIgnoreRevision": {
+          "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "issue": "Five surviving function-level checklocksignore annotations",
+          "state": "Under revision; old opening/DCO ask retired",
+          "owner": "trylock_soundness",
+          "root": "Owns readback",
+          "next": "Qualify deletion and explain concrete remaining low-level exceptions",
+          "scope": "Historical source/qualification retained; no replacement decision or upstream publication yet"
         }
       },
       "settledReviews": [
@@ -143916,20 +143925,23 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
+          "title": "Open the explicit try-acquire checker fix?",
+          "summary": "Approve exact source and one standalone upstream PR with DCO?",
+          "body": "Approve exact a75516d415789c26a00ef8df4e8a4b7710cc15ed and opening one standalone upstream PR with DCO? An explicit annotation declares the success Boolean and shared/exclusive acquisition on the supported immediate SSA branch from a static call. Names can be arbitrary; behavior is not guessed from method names, and bound-method adapters are rejected. Ten force annotations are removed, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections. Canonical Goimports, Buildifier and spelling all passed on exact projectiond0f8dc788 in47527368995/art15935572978; gofmt/whitespace checks also passed.\n\nThis is the single exact revised-source/opening/DCO decision, superseding the old method-name design. No merge or auto-merge authority is requested.",
+          "requestedAt": "2026-12-05T13:57:24.902566+00:00",
+          "approvalScope": "Exact a75516d415 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge authority",
+          "outcome": "revision-requested",
+          "at": "2026-12-05T14:01:57.304114+00:00",
+          "note": "User raised substantive feedback on five surviving function-level checklocksignore annotations. Exact opening/DCO request retired; existing ownertrylock_soundness qualifies deletion and explains concrete remaining low-level exceptions. No upstream publication."
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/a75516d415789c26a00ef8df4e8a4b7710cc15ed",
-        "title": "Open the explicit try-acquire checker fix?",
-        "summary": "Approve exact source and one standalone upstream PR with DCO?",
-        "body": "Approve exact a75516d415789c26a00ef8df4e8a4b7710cc15ed and opening one standalone upstream PR with DCO? An explicit annotation declares the success Boolean and shared/exclusive acquisition on the supported immediate SSA branch from a static call. Names can be arbitrary; behavior is not guessed from method names, and bound-method adapters are rejected. Ten force annotations are removed, with no runtime behavior delta.\n\nFive focused NoGo targets passed (47525386435/art15935018898). Full NoGo47526077572/art15935876635 passed899/899:894 executed and5 valid cached. Independent review confirmed annotation ordering and SSA receiver corrections. Canonical Goimports, Buildifier and spelling all passed on exact projectiond0f8dc788 in47527368995/art15935572978; gofmt/whitespace checks also passed.\n\nThis is the single exact revised-source/opening/DCO decision, superseding the old method-name design. No merge or auto-merge authority is requested.",
-        "requestedAt": "2026-12-05T13:57:24.902566+00:00",
-        "approvalScope": "Exact a75516d415 source, DCO certification and opening one standalone upstream PR; no merge or auto-merge authority"
-      }
+      ]
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14429",
@@ -189329,5 +189341,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:57:24.902566+00:00"
+  "updatedAt": "2026-12-05T14:01:57.304114+00:00"
 }
