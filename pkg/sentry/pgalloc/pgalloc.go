@@ -1414,6 +1414,8 @@ MainLoop:
 }
 
 // Preconditions: f.mu must be locked; it may be unlocked and reacquired.
+//
+// +checklocks:f.mu
 func (f *MemoryFile) releaseLocked(fr memmap.FileRange, huge bool) {
 	defer func() {
 		maseg := f.memAcct.LowerBoundSegmentSplitBefore(fr.Start)

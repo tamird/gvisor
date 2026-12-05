@@ -22,9 +22,17 @@ import (
 
 // oneReadGuardStruct has one read-guarded field.
 type oneReadGuardStruct struct {
-	mu sync.RWMutex
+	mu       sync.RWMutex
+	internal sync.Mutex
 	// +checklocks:mu
 	guardedField int
+}
+
+// +checklocksacquire:tc.mu
+// +checklocksbacking:tc.internal
+func (tc *oneReadGuardStruct) missingBackingLock() {
+	tc.mu.Lock()
+	return // +checklocksfail=without holding backing lock
 }
 
 func testRWAccessValidRead(tc *oneReadGuardStruct) {

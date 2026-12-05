@@ -22,20 +22,34 @@ import (
 // consistent for both lockTwoPipes(x, y) and lockTwoPipes(y, x), such that
 // concurrent calls cannot deadlock.
 //
-// Returns the two pipes in order (first locked pipe, second locked pipe).
-// The caller should unlock the second pipe first.
+// Reports whether y was locked first.
 //
 // Preconditions: x != y.
+//
 // +checklocksacquire:x.mu
 // +checklocksacquire:y.mu
-func lockTwoPipes(x, y *Pipe) (*Pipe, *Pipe) {
+func lockTwoPipes(x, y *Pipe) (yFirst bool) {
 	// Lock the two pipes in order of increasing address.
 	if uintptr(unsafe.Pointer(x)) < uintptr(unsafe.Pointer(y)) {
 		x.mu.Lock()
 		y.mu.NestedLock(pipeLockPipe)
-		return x, y
+		return false
 	}
 	y.mu.Lock()
 	x.mu.NestedLock(pipeLockPipe)
-	return y, x
+	return true
+}
+
+// unlockTwoPipes releases the pipes in reverse acquisition order.
+//
+// +checklocksrelease:x.mu
+// +checklocksrelease:y.mu
+func unlockTwoPipes(x, y *Pipe, yFirst bool) {
+	if yFirst {
+		x.mu.NestedUnlock(pipeLockPipe)
+		y.mu.Unlock()
+		return
+	}
+	y.mu.NestedUnlock(pipeLockPipe)
+	x.mu.Unlock()
 }

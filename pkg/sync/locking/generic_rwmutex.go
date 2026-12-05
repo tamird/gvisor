@@ -22,6 +22,7 @@ import (
 )
 
 // RWMutex is sync.RWMutex with the correctness validator.
+// +checklocksalias:self=mu
 type RWMutex struct {
 	mu sync.RWMutex
 }
@@ -40,75 +41,75 @@ type lockNameIndex int
 const ()
 
 // Lock locks m.
-// +checklocksignore
+// +checklocksacquire:m
 func (m *RWMutex) Lock() {
 	locking.AddGLock(genericMarkIndex, -1) // escapes: lockdep.
 	m.mu.Lock()
 }
 
 // NestedLock locks m knowing that another lock of the same type is held.
-// +checklocksignore
+// +checklocksacquire:m
 func (m *RWMutex) NestedLock(i lockNameIndex) {
 	locking.AddGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 	m.mu.Lock()
 }
 
 // Unlock unlocks m.
-// +checklocksignore
+// +checklocksrelease:m
 func (m *RWMutex) Unlock() {
 	m.mu.Unlock()
 	locking.DelGLock(genericMarkIndex, -1) // escapes: lockdep.
 }
 
 // NestedUnlock unlocks m knowing that another lock of the same type is held.
-// +checklocksignore
+// +checklocksrelease:m
 func (m *RWMutex) NestedUnlock(i lockNameIndex) {
 	m.mu.Unlock()
 	locking.DelGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 }
 
 // RLock locks m for reading.
-// +checklocksignore
+// +checklocksacquireread:m
 func (m *RWMutex) RLock() {
 	locking.AddGLock(genericMarkIndex, -1) // escapes: lockdep.
 	m.mu.RLock()
 }
 
 // NestedRLock locks m for reading knowing that another lock of the same type is held.
-// +checklocksignore
+// +checklocksacquireread:m
 func (m *RWMutex) NestedRLock(i lockNameIndex) {
 	locking.AddGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 	m.mu.RLock()
 }
 
 // RUnlock undoes a single RLock call.
-// +checklocksignore
+// +checklocksreleaseread:m
 func (m *RWMutex) RUnlock() {
 	m.mu.RUnlock()
 	locking.DelGLock(genericMarkIndex, -1) // escapes: lockdep.
 }
 
 // NestedRUnlock undoes a single NestedRLock call.
-// +checklocksignore
+// +checklocksreleaseread:m
 func (m *RWMutex) NestedRUnlock(i lockNameIndex) {
 	m.mu.RUnlock()
 	locking.DelGLock(genericMarkIndex, int(i)) // escapes: lockdep.
 }
 
 // RLockBypass locks m for reading without executing the validator.
-// +checklocksignore
+// +checklocksacquireread:m
 func (m *RWMutex) RLockBypass() {
 	m.mu.RLock()
 }
 
 // RUnlockBypass undoes a single RLockBypass call.
-// +checklocksignore
+// +checklocksreleaseread:m
 func (m *RWMutex) RUnlockBypass() {
 	m.mu.RUnlock()
 }
 
 // DowngradeLock atomically unlocks rw for writing and locks it for reading.
-// +checklocksignore
+// +checklocksdowngrade:m
 func (m *RWMutex) DowngradeLock() {
 	m.mu.DowngradeLock()
 }

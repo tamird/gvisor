@@ -18,10 +18,8 @@ package qdisc
 import "gvisor.dev/gvisor/pkg/tcpip/stack"
 
 // PacketBufferCircularList is a slice-backed circular list. All operations are
-// O(1) unless otherwise noted. It only allocates once, during the call to
-// Init().
-//
-// Users should call Init() before using PacketBufferCircularList.
+// O(1) unless otherwise noted. Use NewPacketBufferCircularList to allocate
+// the backing slice.
 //
 // +stateify savable
 type PacketBufferCircularList struct {
@@ -30,9 +28,9 @@ type PacketBufferCircularList struct {
 	size int
 }
 
-// Init initializes the list with the given size.
-func (pl *PacketBufferCircularList) Init(size int) {
-	pl.pbs = make([]*stack.PacketBuffer, size)
+// NewPacketBufferCircularList creates an empty list with the given capacity.
+func NewPacketBufferCircularList(capacity int) PacketBufferCircularList {
+	return PacketBufferCircularList{pbs: make([]*stack.PacketBuffer, capacity)}
 }
 
 // Length returns the number of elements in the list.
