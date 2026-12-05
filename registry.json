@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:17:19.875292+00:00",
+    "updatedAt": "2026-12-05T13:20:11.928033+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -136850,7 +136850,7 @@
       "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
       "status": "open",
       "summary": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
-      "updatedAt": "2026-12-05T09:05:09.159846+00:00",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Exact #18042 a3016dd0db is MERGEABLE/REVIEW_REQUIRED. Both Do architecture jobs, First Pass and DCO are SUCCESS; two auxiliary jobs are skipped. ManningLucas and trantoji are already requested. Source/DCO delivery is complete; follow review without duplicate request, source amendment or CI retry.",
@@ -137248,7 +137248,13 @@
             },
             "milestoneProvenance": "Root exact native and canonical First Pass check"
           }
-        ]
+        ],
+        "latestFulfilledFirstPass": {
+          "build": 3992,
+          "state": "SUCCESS",
+          "head": "a3016dd0db",
+          "provenance": "Root verified terminal native evidence"
+        }
       },
       "settledReviews": [
         {
@@ -142878,13 +142884,13 @@
       "id": "branch:fuse-helper-result-types",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+      "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
       "title": "Infer the FUSE helper syscall result types",
-      "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+      "url": "https://github.com/tamird/gvisor/commit/d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
       "group": "analysis",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits.",
+      "status": "Delivered as #18237",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
           "label": "Exact native one-file source",
@@ -142901,11 +142907,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+        "sourceHead": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18237 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "qualification": {
           "strictComparative": {
             "artifact": 15916074463,
@@ -142929,13 +142935,33 @@
           }
         },
         "sourceAccess": "Exact native fork review/fuse-reply-result-type-current verified reachable by root; qualification projection has the same one-file diff.",
-        "stage": "Exact approval recorded; root owns delivery",
+        "stage": "Approved opening fulfilled; native PR owns lifecycle",
         "latestContributorDecision": {
           "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
           "outcome": "approved",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
-          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits."
+          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits.",
+          "delivery": {
+            "url": "https://github.com/gvisor/gvisor/pull/18237",
+            "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+            "state": "Fulfilled"
+          }
+        },
+        "canonicalPR": "pr:18237",
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18237",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18237",
+          "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+          "approvedSource": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         }
       },
       "settledReviews": [
@@ -142954,19 +142980,25 @@
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "Exact source/opening and DCO approved; root coordinates delivery. Preserve full default-GCC/C++ ARM limits."
         }
+      ],
+      "links": [
+        {
+          "label": "Published native PR #18237",
+          "url": "https://github.com/gvisor/gvisor/pull/18237"
+        }
       ]
     },
     {
       "id": "branch:boot-fixture-standard-streams",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+      "head": "e30c98f090d29e1d897c430048a53584e19f2907",
       "title": "Give boot tests fixture-owned standard streams",
-      "url": "https://github.com/tamird/gvisor/commit/4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+      "url": "https://github.com/tamird/gvisor/commit/e30c98f090d29e1d897c430048a53584e19f2907",
       "group": "runtime",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim.",
+      "status": "Delivered as #18235",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
           "label": "Exact test-only source",
@@ -142983,11 +143015,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+        "sourceHead": "e30c98f090d29e1d897c430048a53584e19f2907",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18235 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "qualification": {
           "run": 47489414549,
           "target": "boot_test",
@@ -143019,13 +143051,33 @@
             "scope": "Isolated owning fixture proof only; no retry savings or full-profile/hardware clearance"
           }
         },
-        "stage": "Exact approval recorded; root owns delivery",
+        "stage": "Approved opening fulfilled; native PR owns lifecycle",
         "latestContributorDecision": {
           "head": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
           "outcome": "approved",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
-          "scope": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim."
+          "scope": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim.",
+          "delivery": {
+            "url": "https://github.com/gvisor/gvisor/pull/18235",
+            "head": "e30c98f090d29e1d897c430048a53584e19f2907",
+            "state": "Fulfilled"
+          }
+        },
+        "canonicalPR": "pr:18235",
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18235",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18235",
+          "head": "e30c98f090d29e1d897c430048a53584e19f2907",
+          "approvedSource": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         }
       },
       "settledReviews": [
@@ -143043,6 +143095,12 @@
           "outcome": "approved",
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "Exact test-only source/opening and DCO approved; root coordinates delivery. Preserve owning AMD64/ARM64 evidence and no measured retry-savings claim."
+        }
+      ],
+      "links": [
+        {
+          "label": "Published native PR #18235",
+          "url": "https://github.com/gvisor/gvisor/pull/18235"
         }
       ]
     },
@@ -143137,13 +143195,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/buildkite-truncated-test-output",
-      "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+      "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
       "title": "Recover Bazel test output omitted by CI",
-      "url": "https://github.com/tamird/gvisor/commit/94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+      "url": "https://github.com/tamird/gvisor/commit/f637287999c6af411f8ddd7a0d93fa76be7d4a12",
       "group": "analysis",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit.",
+      "status": "Delivered as #18236",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18236 at exact f637287999. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
           "label": "Exact reviewed reader change",
@@ -143156,11 +143214,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+        "sourceHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18236 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "scope": {
           "files": 2,
           "added": 43,
@@ -143174,13 +143232,33 @@
           "peerReview": "Read-only review clear; duplicate logging corrected in existing merge/fixture",
           "limit": "Nested raw unreachable continuation remains available through the linked artifact, not claimed normalized."
         },
-        "stage": "Exact approval recorded; root owns delivery",
+        "stage": "Approved opening fulfilled; native PR owns lifecycle",
         "latestContributorDecision": {
           "head": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
           "outcome": "approved",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
-          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit."
+          "scope": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit.",
+          "delivery": {
+            "url": "https://github.com/gvisor/gvisor/pull/18236",
+            "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+            "state": "Fulfilled"
+          }
+        },
+        "canonicalPR": "pr:18236",
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18236",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18236",
+          "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+          "approvedSource": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         }
       },
       "settledReviews": [
@@ -143199,6 +143277,12 @@
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "Exact source/opening and DCO approved; root coordinates delivery. Preserve existing --logs/artifact scope and nested-raw-output limit."
         }
+      ],
+      "links": [
+        {
+          "label": "Published native PR #18236",
+          "url": "https://github.com/gvisor/gvisor/pull/18236"
+        }
       ]
     },
     {
@@ -143210,9 +143294,9 @@
       "title": "filecache: skip vanished startup scan entries",
       "url": "https://github.com/tamird/buildbuddy/commit/78d95a63e075dba8832e6963ee5764758cfbe017",
       "group": "analysis",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested.",
+      "status": "Delivered as #14429",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14429 at exact 78d95a63e0. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
           "label": "Exact filecache source",
@@ -143231,9 +143315,9 @@
         "owner": "root",
         "sourceHead": "78d95a63e075dba8832e6963ee5764758cfbe017",
         "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14429 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "sourceReadback": "Exact GitHub commit endpoint resolved at the expected 78d95a63e and parent 3bd4e7e8e4",
         "scope": {
           "files": 2,
@@ -143260,13 +143344,33 @@
           "limits": "No Linux/Windows or production deployment claim"
         },
         "DCO": "No repository DCO requirement identified; no DCO decision requested",
-        "stage": "Exact approval recorded; root owns delivery",
+        "stage": "Approved opening fulfilled; native PR owns lifecycle",
         "latestContributorDecision": {
           "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
           "outcome": "approved",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
-          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested."
+          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested.",
+          "delivery": {
+            "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
+            "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+            "state": "Fulfilled"
+          }
+        },
+        "canonicalPR": "pr:buildbuddy-io/buildbuddy:14429",
+        "publishedPR": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
+          "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "approvedSource": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Exact approved native head, no DCO required",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         }
       },
       "settledReviews": [
@@ -143285,6 +143389,12 @@
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the shutdown fix; no DCO requested."
         }
+      ],
+      "links": [
+        {
+          "label": "Published native PR #14429",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429"
+        }
       ]
     },
     {
@@ -143296,9 +143406,9 @@
       "title": "filecache: join startup scan on shutdown",
       "url": "https://github.com/tamird/buildbuddy/commit/408495acd9d13596024c4a40cd2d55ff699c2f41",
       "group": "analysis",
-      "status": "Exact opening decision pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested.",
+      "status": "Delivered as #14430",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14430 at exact 408495acd9. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
           "label": "Exact independent shutdown-scan source",
@@ -143313,9 +143423,9 @@
         "owner": "root",
         "sourceHead": "408495acd9d13596024c4a40cd2d55ff699c2f41",
         "sourceBase": "3bd4e7e8e48126704c0cc2639c1f5b06a12dc907",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14430 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "scope": {
           "files": 1,
           "added": 12,
@@ -143334,13 +143444,33 @@
           "limits": "No dedicated deterministic overlap test, Linux/Windows or production deployment claim"
         },
         "DCO": "No repository DCO requirement identified; opening-only request",
-        "stage": "Exact approval recorded; root owns delivery",
+        "stage": "Approved opening fulfilled; native PR owns lifecycle",
         "latestContributorDecision": {
           "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
           "outcome": "approved",
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
-          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested."
+          "scope": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested.",
+          "delivery": {
+            "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
+            "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+            "state": "Fulfilled"
+          }
+        },
+        "canonicalPR": "pr:buildbuddy-io/buildbuddy:14430",
+        "publishedPR": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
+          "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "approvedSource": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Exact approved native head, no DCO required",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         }
       },
       "settledReviews": [
@@ -143358,6 +143488,12 @@
           "outcome": "approved",
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "Exact opening-only approval recorded. Root coordinates delivery of this independent BuildBuddy PR, separately from the missing-entry fix; no DCO requested."
+        }
+      ],
+      "links": [
+        {
+          "label": "Published native PR #14430",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430"
         }
       ]
     },
@@ -143495,6 +143631,211 @@
           "note": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
         }
       ]
+    },
+    {
+      "id": "pr:buildbuddy-io/buildbuddy:14429",
+      "type": "pr",
+      "repo": "buildbuddy-io/buildbuddy",
+      "number": 14429,
+      "ref": "review/filecache-scan-missing-entry",
+      "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+      "title": "filecache: skip vanished startup scan entries",
+      "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
+      "group": "analysis",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14429 at exact 78d95a63e0. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "78d95a63e075dba8832e6963ee5764758cfbe017",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
+          "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "approvedSource": "78d95a63e075dba8832e6963ee5764758cfbe017",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Exact approved native head, no DCO required",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
+        },
+        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14429 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+      }
+    },
+    {
+      "id": "pr:buildbuddy-io/buildbuddy:14430",
+      "type": "pr",
+      "repo": "buildbuddy-io/buildbuddy",
+      "number": 14430,
+      "ref": "review/filecache-join-startup-scan",
+      "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+      "title": "filecache: join startup scan on shutdown",
+      "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
+      "group": "analysis",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14430 at exact 408495acd9. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "publication": {
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14430",
+          "head": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "approvedSource": "408495acd9d13596024c4a40cd2d55ff699c2f41",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Exact approved native head, no DCO required",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
+        },
+        "nextAction": "Root follows https://github.com/buildbuddy-io/buildbuddy/pull/14430 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+      }
+    },
+    {
+      "id": "pr:18235",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18235,
+      "ref": "",
+      "head": "e30c98f090d29e1d897c430048a53584e19f2907",
+      "title": "Give boot tests fixture-owned standard streams",
+      "url": "https://github.com/google/gvisor/pull/18235",
+      "group": "runtime",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/gvisor/gvisor/pull/18235"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e30c98f090d29e1d897c430048a53584e19f2907",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18235",
+          "head": "e30c98f090d29e1d897c430048a53584e19f2907",
+          "approvedSource": "4a0a59f9e9b1e7353d5d224ecf63419965299fc2",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
+        },
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18235 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+      }
+    },
+    {
+      "id": "pr:18236",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18236,
+      "ref": "review/buildkite-truncated-test-output",
+      "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+      "title": "Recover Bazel test output omitted by CI",
+      "url": "https://github.com/google/gvisor/pull/18236",
+      "group": "analysis",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18236 at exact f637287999. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/gvisor/gvisor/pull/18236"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18236",
+          "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+          "approvedSource": "94e19f0fd5574c34e3fbe2236cb2d79505448c59",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
+        },
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18236 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+      }
+    },
+    {
+      "id": "pr:18237",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18237,
+      "ref": "",
+      "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+      "title": "Infer the FUSE helper syscall result types",
+      "url": "https://github.com/google/gvisor/pull/18237",
+      "group": "analysis",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "evidence": [
+        {
+          "label": "Verified native publication",
+          "url": "https://github.com/gvisor/gvisor/pull/18237"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18237",
+          "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+          "approvedSource": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+          "base": "master",
+          "commits": 1,
+          "state": "OPEN",
+          "readyForReview": true,
+          "verification": "Root verified native title/head/author/base/readiness; exact tree,parent,author preserved",
+          "metadata": "Sign-off-only, DCO trailer verified",
+          "owner": "root",
+          "recordedAt": "2026-12-05T13:20:11.928033+00:00"
+        },
+        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18237 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+      }
     }
   ],
   "edges": [
@@ -188588,5 +188929,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:17:19.875292+00:00"
+  "updatedAt": "2026-12-05T13:20:11.928033+00:00"
 }
