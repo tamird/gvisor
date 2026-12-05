@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+    "updatedAt": "2026-12-05T13:39:58.811349+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56110,7 +56110,7 @@
       "title": "Use Cpplint from Bazel for source lint",
       "url": "https://github.com/google/gvisor/pull/16663",
       "group": "analysis",
-      "summary": "Exact patch/DCO-identical #16663 recovery93203ee3c7 on24d is published and MERGEABLE, with FirstPass4061 pending. Exact lease/head and notice verified; existing requests retained. Old pre-agent quota-only2283 remains historical; full declared-source inventory and review/import holds stay independent.",
+      "summary": "Exact #16663 93203ee3c7 recovered FirstPass4061 SUCCESS after equivalent rebase. Existing reviewers and independent full declared-source inventory/import holds remain. Old quota-only2283 failure stays historical; no duplicate outreach.",
       "evidence": [
         {
           "label": "Posted question to Ryan about the Buildkite clang-tidy target",
@@ -56326,7 +56326,7 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-05T13:08:21.708928+00:00",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
       "refinement": {
         "before": {
           "head": "54a734f173ae271dbb6aecbcc61dd3c615a09a6b"
@@ -56428,8 +56428,8 @@
         "owner": "approved_rebase_queue / root",
         "sourceHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
         "observedAt": "2026-11-21T06:54:13.036908+00:00",
-        "disposition": "Exact patch/DCO-identical #16663 recovery93203ee3c7 on24d is published and MERGEABLE, with FirstPass4061 pending. Exact lease/head and notice verified; existing requests retained. Old pre-agent quota-only2283 remains historical; full declared-source inventory and review/import holds stay independent.",
-        "nextAction": "Root follows actual FirstPass4061/current-head review and existing import conditions. Preserve reviewer requests and full declared-source inventory hold; no re-request, manual retry or separate inventory-delivery claim.",
+        "disposition": "Exact #16663 93203ee3c7 recovered FirstPass4061 SUCCESS after equivalent rebase. Existing reviewers and independent full declared-source inventory/import holds remain. Old quota-only2283 failure stays historical; no duplicate outreach.",
+        "nextAction": "Root follows retained reviewers/import and independent full declared-source inventory hold. Recovered FirstPass4061 is green; no retry or repeated rebase.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16663",
           "https://github.com/google/gvisor/pull/17612",
@@ -56454,7 +56454,7 @@
         "mergeable": "MERGEABLE",
         "recheckCondition": "Changed exact-head CI/review or actual import/merge.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-05T13:08:21.708928+00:00",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -56495,12 +56495,21 @@
           "mergeable": "MERGEABLE",
           "FirstPass": {
             "build": 4061,
-            "state": "PENDING",
+            "state": "SUCCESS",
             "url": "https://buildkite.com/gvisor/first-pass/builds/4061"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/16663#issuecomment-7438427901",
           "reviewRequests": "Existing requests preserved",
           "scope": "No terminal CI or full declared-source inventory clearance"
+        },
+        "latestNativeMilestone": {
+          "head": "93203ee3c725896c1d1e329692a1da37bc1ab235",
+          "FirstPass": {
+            "build": 4061,
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4061",
+            "provenance": "Root native exact-head verification"
+          }
         }
       },
       "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due."
@@ -83148,8 +83157,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T12:59:51.622919+00:00",
-      "summary": "Exact #16868 148324dfb1 retains DCO SUCCESS and nybidari request; fresh FirstPass4060 is pending. Fork-only combined callback/direct try-lock integration471254569a passed four focused AMD64 NoGo targets, with standalone source decisions unchanged. #14361 still waits actual merge.",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "summary": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -83390,8 +83399,8 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Exact #16868 148324dfb1 retains DCO SUCCESS and nybidari request; fresh FirstPass4060 is pending. Fork-only combined callback/direct try-lock integration471254569a passed four focused AMD64 NoGo targets, with standalone source decisions unchanged. #14361 still waits actual merge.",
-        "nextAction": "Root follows actual new-head CI and existing nybidari review; #14361 waits actual #16868 merge. No duplicate outreach, re-request or retry.",
+        "disposition": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
+        "nextAction": "Root follows existing nybidari review and actual integration/merge; recovered FirstPass4060 is green. No retry or repeated rebase.",
         "sourceHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
@@ -83411,7 +83420,7 @@
         "mergeable": "MERGEABLE at delivered-head native read",
         "recheckCondition": "Changed exact-head CI/review or actual merge.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
-        "curatedAt": "2026-12-05T12:59:51.622919+00:00",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -83606,7 +83615,7 @@
           "equivalence": "git range-diff =; stable U0 patch ID and identical message/DCO",
           "push": "HTTPS exact-old-head lease; native head verified",
           "reason": "Recover First Pass3983 checkout-only GitHub:443 timeout; no source defect inferred",
-          "CI": "DCO SUCCESS; FirstPass4060 PENDING",
+          "CI": "DCO SUCCESS; FirstPass4060 SUCCESS",
           "owner": "root"
         },
         "resolvedNoticeExecutionBlocker": {
@@ -83631,8 +83640,9 @@
           "DCO": "SUCCESS",
           "FirstPass": {
             "build": 4060,
-            "state": "PENDING",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/4060"
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/4060",
+            "provenance": "Root native exact-head verification"
           },
           "reviewRequests": [
             "nybidari"
@@ -127921,7 +127931,7 @@
           "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
           "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354"
         ],
-        "curatedAt": "2026-12-05T01:11:56.246634+00:00",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -130522,9 +130532,34 @@
           "interpretation": "Pinned crun already descends from this change; device mapping is not a substitute for the reviewed enforcing profile/effective-policy verification",
           "nextCondition": "Reviewed operator-loaded enforcing profile and actual effective-policy verification remain required",
           "scope": "Mechanism note only; no provisioning, privilege/policy change, device workload, new decision or new qualification claim"
+        },
+        "currentProfileConcurrencyDiagnostic": {
+          "source": "423807c5c2",
+          "jobs": "Default HOST_CPUS*4",
+          "remoteProcessingPeak": 16,
+          "meanRemoteProcessing": {
+            "AMD64": 11.36,
+            "ARM64": 11.13
+          },
+          "BazelElapsedSeconds": {
+            "AMD64": 2743.5,
+            "ARM64": 3625.2
+          },
+          "actionCriticalPathSeconds": {
+            "AMD64": 373.91,
+            "ARM64": 439.36
+          },
+          "largestSingleAction": "Go stdlib analysis about123s on both",
+          "comparisonBoundary": {
+            "differentWorkloadRun": 47512149868,
+            "jobs": 50,
+            "peakProcessEvents": 48,
+            "scope": "Separate NoGo workload; not a speedup comparison"
+          },
+          "scope": "Reported processing/concurrency and elapsed/critical-path diagnostics only; no causal or whole-CI speedup inference, source/issue edit or unchanged rerun."
         }
       },
-      "updatedAt": "2026-12-05T11:16:03.931341+00:00",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -139769,8 +139804,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
-      "summary": "The exact 36-commit analyzer source 1f0f3547c is reachable on the fork. Relative to 4ac, it deletes only the netdevice.7 URL comment; no sanity-test changes or effective configuration change. The full dual-ISA 899 corpus and FUSE 33 results retain their exact 4ac source binding; the final seven-case timing is exact 1f0. Current 08aafddbfb cumulative merge-tree succeeds. The FUSE production delta is equivalent min/max bounds in INIT/read/write; ConfigureMMap is unchanged and returns ENOSYS. Physical FUSE remains untested, while independent mmap work is not an analyzer acceptance gate. Original broader performance and ARM64 KVM source conditions remain; no upstream publication decision or approval is inferred.\n\nExact graph study 47506990995 passed same-worker A/A gates then A/B on immutable 7f7ff12d→1f0 source arms. Paired ns/op Save −1.64%[-5.57,+2.47], Load −1.98%[-7.50,+3.88], 24 measured pairs/phase; encoded size always 9,454,794 bytes. No detectable difference/equivalence or scope-wide performance/ARM KVM clearance; source approval and existing holds remain unchanged.",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "summary": "Exact36-commit x/tools analyzer source series1f0f3547c is ready for source review: audit/register first, then enable each analyzer while removing matching temporary NoGo exclusions with fixes; no sanity changes. ARM64 KVM and broader performance remain independent agent gates. Source review does not authorize upstream opening or merge.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -139854,10 +139889,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-05T06:41:26.423037+00:00",
-        "stage": "Exact full corpus and paired FUSE fixture passed; independent runtime/performance holds",
-        "nextAction": "Root follows original broader performance and ARM64 KVM source conditions and the exact source/publication decision. Physical FUSE is untested; independent FUSE mmap work is separate, not an analyzer acceptance gate. No new opening question, upstream PR, source mutation, duplicate corpus run or outreach is authorized by this metadata.",
-        "recheckCondition": "Substantive remaining runtime/worker/performance or source/publication milestone.",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
+        "stage": "Exact36-commit source review requested; independent qualification gates retained",
+        "nextAction": "Tamir reviews exact1f0f3547c 36-commit source series. Root continues outstanding ARM64 KVM and broader performance qualification as independent agent gates; upstream opening remains a separate action after qualification.",
+        "recheckCondition": "Exact source-review decision or material independent qualification evidence.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -140782,6 +140817,18 @@
             "interpretation": "Reporting methods differ; no allocation conclusion beyond the method, no replacement of matched intervals or broader approval/hold retirement"
           }
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+        "baseHead": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+        "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+        "title": "Review the exact x/tools analyzer source series?",
+        "summary": "Source review of the exact36-commit series; publication stays separate.",
+        "body": "Review this exact 36-commit source series; upstream opening remains a separate action after qualification.\n\nSource comparison: https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79\n\nThe series audits/registers the analyzers first. Each enabling commit removes its matching temporary NoGo exclusion with the required fixes. It makes no sanity-test changes. Existing dual-ISA899-target and33-case FUSE artifacts, exact seven-case syscall measurements and graph benchmark evidence remain source-bound.\n\nOutstanding ARM64 KVM and broader performance qualification remain independent agent gates. Reviewing this source does not grant upstream publication or merge, or claim those gates are green.",
+        "requestedAt": "2026-12-05T13:39:58.811349+00:00",
+        "approvalScope": "Review this exact 36-commit source series; upstream opening remains a separate action after qualification."
       }
     },
     {
@@ -142795,8 +142842,8 @@
       "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
       "group": "analysis",
       "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:27:26.336464+00:00",
-      "summary": "Exact65fa8c7b2 approval retained for stacking on #18042. Stack preparation4b49e7627b has root-owned full NoGo47524630449 pending; no standalone publication or new source/ref mutation here.",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "summary": "Approved65fa global-guard source stacked on #18042 as4b49e7627b passed all897 NoGo targets. Whole-stack check found no additional unused suppression diagnostics; owning fixture covers saved interface value and rejection after reassignment. No standalone publication; approved stacking condition remains.",
       "evidence": [
         {
           "label": "Exact pointer/interface global-guard fix",
@@ -142809,16 +142856,20 @@
         {
           "label": "Canonical source checks",
           "url": "https://github.com/tamird/gvisor/actions/runs/47479109284"
+        },
+        {
+          "label": "Approved global-guard stack:all897 NoGo targets pass",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47524630449/artifacts/15935118141"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:27:26.336464+00:00",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "stage": "Exact approval recorded; root owns delivery",
-        "nextAction": "Root completes existing4b49e7627b stack on #18042 and owns full NoGo47524630449. Retain65fa exact approval and stacking condition; no standalone opening or duplicate observer.",
-        "recheckCondition": "Root delivery/composition receipt or substantive source change; no repeated source approval question.",
+        "nextAction": "Root owns delivery of approved4b49e7627b stack on #18042. Exact897-target qualification complete; no standalone publication or repeated source decision.",
+        "recheckCondition": "Root stack delivery or substantive exact-source feedback.",
         "qualification": {
           "LinuxAMD64NoGoFixture": {
             "run": 47478517614,
@@ -142867,10 +142918,15 @@
           "approvedOriginal": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
           "fullNoGo": {
             "run": 47524630449,
-            "state": "Pending at root handoff",
-            "soleObserver": "root"
+            "artifact": 15935118141,
+            "state": "PASS",
+            "targetsPassed": 897,
+            "remoteCacheHits": 10162,
+            "remoteActions": 7783
           },
-          "scope": "Existing approved source stacked on unused-annotations change; no standalone publication and no source/ref mutation in tracker operation"
+          "scope": "Existing approved source stacked on unused-annotations change; no standalone publication and no source/ref mutation in tracker operation",
+          "wholeStackUnusedCheck": "No additional unused suppression diagnostics",
+          "owningFixture": "Interface global guarded access uses saved value, then rejects access after global reassignment"
         }
       },
       "settledReviews": [
@@ -143591,8 +143647,8 @@
       "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
       "group": "analysis",
       "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
-      "summary": "Explicit try-acquire candidatea75516d415 corrects independent-review annotation-ordering/method-adapter findings. Focused fork47525386435 is root-watched; candidate is not publication-ready and has no new approval ask. Old2e method-name inference remains revision-requested.",
+      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "summary": "Explicit try-acquire candidatea75516d415 passed all five focused NoGo targets; independent review confirms annotation ordering and SSA receiver corrections. Full NoGo47526077572 remains root-owned ongoing. Old2e is revision-requested; no new source question until terminal.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143609,15 +143665,19 @@
         {
           "label": "Fork-only callback plus direct try-lock integration, four focused targets passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47519852357/artifacts/15932184161"
+        },
+        {
+          "label": "Explicit try-acquire correction:five focused NoGo targets passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47525386435/artifacts/15935018898"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
-        "nextAction": "Root observes existing focused qualification47525386435 of corrected explicit try-acquire candidatea75516d415. No proposal ask until actual revised source is ready; prior2e method-name inference remains revision-requested.",
-        "recheckCondition": "Root-owned revised source and scoped validation/review before any new exact decision.",
+        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
+        "nextAction": "Root alone observes full NoGo47526077572 for a75516d415. Preserve existing qualification and no new proposal until terminal/review-ready source.",
+        "recheckCondition": "Terminal full-corpus owner receipt or substantive reviewed source change.",
         "scope": {
           "files": 6,
           "added": 78,
@@ -143699,14 +143759,21 @@
         },
         "explicitTryAcquirePreparation": {
           "candidatePrefix": "a75516d415",
-          "state": "Not publication-ready; focused qualification pending",
+          "state": "Five focused targets/review passed; full corpus ongoing, no publication decision yet",
           "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
           "focusedQualification": {
             "run": 47525386435,
-            "state": "Pending at root handoff",
-            "soleObserver": "root"
+            "artifact": 15935018898,
+            "state": "PASS",
+            "targetsPassed": 5
           },
-          "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker"
+          "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker",
+          "independentDeltaReview": "CLEAR: annotation ordering and SSA receiver issues resolved",
+          "fullNoGo": {
+            "run": 47526077572,
+            "state": "Ongoing at root handoff",
+            "soleObserver": "root"
+          }
         }
       },
       "settledReviews": [
@@ -189088,5 +189155,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:31:54.904673+00:00"
+  "updatedAt": "2026-12-05T13:39:58.811349+00:00"
 }
