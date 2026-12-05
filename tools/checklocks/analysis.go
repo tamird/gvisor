@@ -127,21 +127,16 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 	allowNonAtomicRead := ar == mixedAtomic || ar == readOnlyMixedAtomic
 	switch x := inst.(type) {
 	case *ssa.Call, *ssa.Defer, *ssa.Go:
-		if _, immediate := x.(*ssa.Call); !immediate {
-			// Values combining atomic and mutex requirements need their locks
-			// checked at execution, not argument evaluation. Conservatively
-			// reject deferred and goroutine calls for those values.
-			if ar != readWriteAtomic && ar != nonAtomic {
-				break
-			}
-			// Honor force annotations as for other unsupported uses below.
-			if _, ok := pc.forced[pc.positionKey(inst.Pos())]; ok {
-				return
-			}
+		_, immediate := x.(*ssa.Call)
+		// Values combining atomic and mutex requirements need their locks
+		// checked at execution, not argument evaluation. Conservatively
+		// reject deferred and goroutine calls for those values.
+		if !immediate && ar != readWriteAtomic && ar != nonAtomic {
+			break
 		}
 		call := x.(ssa.CallInstruction).Common()
 		if call.IsInvoke() {
-			if ar != nonAtomic {
+			if ar != nonAtomic && (immediate || !pc.forceAt(inst.Pos())) {
 				// This is an illegal interface dispatch.
 				pc.maybeFail(inst.Pos(), "dynamic dispatch with atomic-only field")
 			}
@@ -149,7 +144,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 		}
 		fn, ok := call.Value.(*ssa.Function)
 		if !ok {
-			if ar != nonAtomic {
+			if ar != nonAtomic && (immediate || !pc.forceAt(inst.Pos())) {
 				// This is an illegal call to a non-static function.
 				pc.maybeFail(inst.Pos(), "dispatch to non-static function with atomic-only field")
 			}
@@ -161,7 +156,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 		}
 		pkg := functionPackage(fn)
 		if pkg == nil {
-			if ar != nonAtomic {
+			if ar != nonAtomic && (immediate || !pc.forceAt(inst.Pos())) {
 				// This is a call to some shared wrapper function.
 				pc.maybeFail(inst.Pos(), "dispatch to shared function or wrapper")
 			}
@@ -172,7 +167,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 			return
 		}
 		if path := pkg.Path(); path != "sync/atomic" && path != "gvisor.dev/gvisor/pkg/atomicbitops" {
-			if ar != nonAtomic {
+			if ar != nonAtomic && (immediate || !pc.forceAt(inst.Pos())) {
 				// This is an illegal call to a non-atomic package function.
 				pc.maybeFail(inst.Pos(), "dispatch to non-atomic function with atomic-only field")
 			}
@@ -191,7 +186,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 				return
 			}
 			// We are *not* expecting an atomic dispatch.
-			if _, ok := pc.forced[pc.positionKey(inst.Pos())]; !ok {
+			if !pc.forceAt(inst.Pos()) {
 				pc.maybeFail(inst.Pos(), "unexpected call to atomic function")
 			}
 		}
@@ -200,7 +195,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 			// reads under the lock, but writes must remain atomic for
 			// concurrent lock-free readers.
 			if ar != nonAtomic && (!allowNonAtomicRead || fn.Name() != "RacyLoad") {
-				if _, ok := pc.forced[pc.positionKey(inst.Pos())]; !ok {
+				if !pc.forceAt(inst.Pos()) {
 					pc.maybeFail(inst.Pos(), "non-atomic operation %s on atomic-only field", fn.Name())
 				}
 			}
@@ -209,7 +204,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 		if (ar == readOnlyAtomic || ar == readOnlyMixedAtomic) &&
 			!strings.HasPrefix(fn.Name(), "Load") {
 			// We are not allowing any writes in this context.
-			if _, ok := pc.forced[pc.positionKey(inst.Pos())]; !ok {
+			if !pc.forceAt(inst.Pos()) {
 				pc.maybeFail(inst.Pos(), "unexpected call to atomic write function, is a lock missing?")
 			}
 			return
@@ -229,7 +224,7 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 	}
 	if ar != nonAtomic {
 		// This is something else entirely.
-		if _, ok := pc.forced[pc.positionKey(inst.Pos())]; !ok {
+		if !pc.forceAt(inst.Pos()) {
 			pc.maybeFail(inst.Pos(), "illegal use of atomic-only field by %T instruction", inst)
 		}
 		return
@@ -384,7 +379,7 @@ func (pc *passContext) checkGuards(inst almostInst, value, from ssa.Value, acces
 			guardsHeld[s] = exclusive
 			continue
 		}
-		if _, ok := pc.forced[pc.positionKey(inst.Pos())]; ok {
+		if pc.forceAt(inst.Pos()) {
 			// Mark this as locked, since it has been forced. All
 			// forces are treated as an exclusive lock.
 			s, _ := ls.lockField(r, true /* exclusive */)
@@ -610,7 +605,7 @@ func (pc *passContext) postFunctionCallUpdate(call callCommon, lff *lockFunction
 			continue
 		}
 		if s, ok := ls.unlockField(r, fg.Exclusive); !ok && !lff.Ignore {
-			if _, ok := pc.forced[pc.positionKey(call.Pos())]; !ok && !lff.Ignore {
+			if !lff.Ignore && !pc.forceAt(call.Pos()) {
 				pc.reportFailure(call.Pos(), fieldName, "attempt to release %s (%s), but not held (locks: %s)", fieldName, s, ls)
 			}
 		}
@@ -628,7 +623,7 @@ func (pc *passContext) postFunctionCallUpdate(call callCommon, lff *lockFunction
 			continue
 		}
 		if s, ok := ls.lockField(r, fg.Exclusive); !ok && !lff.Ignore {
-			if _, ok := pc.forced[pc.positionKey(call.Pos())]; !ok && !lff.Ignore {
+			if !lff.Ignore && !pc.forceAt(call.Pos()) {
 				pc.reportFailure(call.Pos(), fieldName, "attempt to acquire %s (%s), but already held (locks: %s)", fieldName, s, ls)
 			}
 		}
@@ -698,8 +693,6 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 	}
 
 	callPos := call.Pos()
-	posKey := pc.positionKey(callPos)
-	_, forced := pc.forced[posKey]
 	callValue := call.Value()
 	resolve := func(fg functionGuardInfo) resolvedValue {
 		return fg.Resolver.resolveCall(pc, ls, args, callValue)
@@ -716,7 +709,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			continue
 		}
 		if s, ok := ls.isHeld(r, fg.Exclusive); ok {
-			if !forced && !lff.Ignore {
+			if !lff.Ignore && !pc.forceAt(callPos) {
 				if fg.Exclusive {
 					pc.reportFailure(callPos, fieldName, "must not hold %s exclusively (%s) to call %s, but held (locks: %s)", fieldName, s, fn.Name(), ls)
 				} else {
@@ -734,7 +727,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			continue
 		}
 		if s, ok := ls.isHeld(r, fg.Exclusive); !ok {
-			if !forced && !lff.Ignore {
+			if !lff.Ignore && !pc.forceAt(callPos) {
 				pc.reportFailure(callPos, fieldName, "must hold %s %s (%s) to call %s, but not held (locks: %s)", fieldName, exclusiveStr(fg.Exclusive), s, fn.Name(), ls)
 			} else {
 				// Force the lock to be acquired.
@@ -776,7 +769,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 		}
 		return
 	}
-	if s, ok := update(makeResolvedValue(args[0], nil)); !ok && !lff.Ignore && !forced {
+	if s, ok := update(makeResolvedValue(args[0], nil)); !ok && !lff.Ignore && !pc.forceAt(callPos) {
 		pc.maybeFail(callPos, "%s %s (locks: %s)", s, failure, ls)
 	}
 }
@@ -1091,7 +1084,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					continue
 				}
 				if s, ok := rls.isHeld(r, fg.Exclusive); !ok {
-					if _, ok := pc.forced[pc.positionKey(rvPos)]; !ok && !lff.Ignore {
+					if !lff.Ignore && !pc.forceAt(rvPos) {
 						pc.reportFailure(rvPos, fieldName, "lock %s (%s) not held %s (locks: %s)", fieldName, s, exclusiveStr(fg.Exclusive), rls)
 						failed = true
 					} else {
@@ -1137,7 +1130,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		}
 		if pls := pc.checkBasicBlock(fn, succ, lff, successorState, seen, rg, implicitPos, inline); pls != nil {
 			if rls != nil && !rls.hasSameLocks(pls) {
-				if _, ok := pc.forced[pc.positionKey(fn.Pos())]; !ok && !lff.Ignore {
+				if !lff.Ignore && !pc.forceAt(fn.Pos()) {
 					pc.maybeFail(fn.Pos(), "incompatible return states (first: %s, second: %s)", rls, pls)
 				}
 			}

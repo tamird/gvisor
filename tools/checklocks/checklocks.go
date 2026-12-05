@@ -76,8 +76,8 @@ type objectObservations struct {
 type passContext struct {
 	pass             *analysis.Pass
 	failures         map[positionKey]*failData
-	exemptions       map[positionKey]struct{}
-	forced           map[positionKey]struct{}
+	exemptions       map[positionKey]token.Pos
+	forced           map[positionKey]token.Pos
 	functions        map[*ssa.Function]struct{}
 	escapedFunctions map[*ssa.Function]struct{}
 	callbackSlots    map[*ssa.Function]int
@@ -150,8 +150,8 @@ func run(pass *analysis.Pass) (any, error) {
 	pc := &passContext{
 		pass:             pass,
 		failures:         make(map[positionKey]*failData),
-		exemptions:       make(map[positionKey]struct{}),
-		forced:           make(map[positionKey]struct{}),
+		exemptions:       make(map[positionKey]token.Pos),
+		forced:           make(map[positionKey]token.Pos),
 		functions:        make(map[*ssa.Function]struct{}),
 		escapedFunctions: make(map[*ssa.Function]struct{}),
 	}
@@ -227,6 +227,16 @@ func run(pass *analysis.Pass) (any, error) {
 
 	// Check for expected failures.
 	pc.checkFailures()
+	for _, pos := range pc.exemptions {
+		if pos.IsValid() {
+			pc.pass.Reportf(pos, "unused line checklocksignore")
+		}
+	}
+	for _, pos := range pc.forced {
+		if pos.IsValid() {
+			pc.pass.Reportf(pos, "unused line checklocksforce")
+		}
+	}
 
 	return nil, nil
 }
