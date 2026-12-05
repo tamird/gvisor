@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
   java-common \
   make \
   openjdk-21-jdk \
+  patch \
   unzip \
   zip
 
@@ -19,6 +20,10 @@ RUN set -ex \
  && tar -zxzf /tmp/jdk.tar.gz \
  && mv jdk21u-jdk-21.0.3-ga /root/jdk \
  && rm -f /tmp/jdk.tar.gz
+
+COPY monitor-attach-cause.patch /tmp/monitor-attach-cause.patch
+RUN patch -d /root/jdk -p1 --fuzz=0 --no-backup-if-mismatch < /tmp/monitor-attach-cause.patch \
+ && rm -f /tmp/monitor-attach-cause.patch
 
 # Install jtreg 7.4 and add to PATH.
 #

@@ -1,0 +1,11 @@
+--- a/test/jdk/sun/jvmstat/monitor/MonitoredVm/MonitorVmStartTerminate.java
++++ b/test/jdk/sun/jvmstat/monitor/MonitoredVm/MonitorVmStartTerminate.java
+@@ -204,6 +204,7 @@
+                 } catch (MonitorException e) {
+                     // Process probably not running or not ours, e.g.
+                     // sun.jvmstat.monitor.MonitorException: Could not attach to PID
+-                    System.out.println("hasMainArgs(" + id + "): " + e);
++                    System.out.println("hasMainArgs(" + id + "): " + e
++                                       + "; cause: " + e.getCause());
+                 }
+             }
