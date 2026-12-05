@@ -156,6 +156,21 @@ subprocess.run(
     timeout=30,
 )
 
+# Retain namespace denials through the disposable worker's serial console.
+userns_policy = Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns")
+if userns_policy.is_file():
+    print(f"{pool}: AppArmor user namespace policy={userns_policy.read_text().strip()}", flush=True)
+subprocess.run(
+    [
+        "systemd-run", "--unit=gvisor-rbe-kernel-audit",
+        "--property=StandardOutput=tty", "--property=TTYPath=/dev/ttyS0",
+        "journalctl", "--dmesg", "--follow", "--output=cat",
+        "--grep", r'(apparmor="DENIED"|SECCOMP).*comm="runsc"',
+    ],
+    check=True,
+    timeout=30,
+)
+
 deadline = time.monotonic() + 180
 readiness = Request(
     "http://127.0.0.1:8080/readyz",
