@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T18:27:25.355916+00:00",
+    "updatedAt": "2026-12-05T19:18:28.999513+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19740,8 +19740,8 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T18:27:25.355916+00:00",
-      "summary": "Exact15634 RACK passed remotely both ISAs; full suites81/82 AMD64 and80/82 ARM64 reached native assertions. AMD TCP assertion reproduced without SACK delta. ARM IPv6 baseline isolate passed, but exact full-suite-source isolate47553721268 is root-owned pending; failure remains configuration-sensitive/unresolved. Standalone worker policy/diagnosis dependencies and275 throughput hold stay separate.",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
+      "summary": "Exact15634 RACK remote proof remains. Full PacketImpact81/82 AMD64 and80/82 ARM64: native TCP assertion reproduced without SACK delta; ARM baseline/exact-source isolates passed71.4s, so full-suite IPv6 remains environment/suite-sensitive, not82/82. Standalone worker waits policy/native-TCP diagnosis;275 throughput hold separate.",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -19872,6 +19872,10 @@
         {
           "label": "Isolated ARM native IPv6 baseline passed; exact-source comparison pending",
           "url": "https://github.com/tamird/gvisor/actions/runs/47553307908/artifacts/15946707524"
+        },
+        {
+          "label": "Exact full-suite-source ARM native IPv6 isolate passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47553721268/artifacts/15947155899"
         }
       ],
       "refinement": {
@@ -19898,10 +19902,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Exact15634 RACK passed remotely both ISAs; full suites81/82 AMD64 and80/82 ARM64 reached native assertions. AMD TCP assertion reproduced without SACK delta. ARM IPv6 baseline isolate passed, but exact full-suite-source isolate47553721268 is root-owned pending; failure remains configuration-sensitive/unresolved. Standalone worker policy/diagnosis dependencies and275 throughput hold stay separate.",
+        "disposition": "Exact15634 RACK remote proof remains. Full PacketImpact81/82 AMD64 and80/82 ARM64: native TCP assertion reproduced without SACK delta; ARM baseline/exact-source isolates passed71.4s, so full-suite IPv6 remains environment/suite-sensitive, not82/82. Standalone worker waits policy/native-TCP diagnosis;275 throughput hold separate.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
         "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Root alone observes exact full-suite-source isolated ARM target47553721268 before resolving native IPv6 diagnosis. Preserve baseline47553307908 isolated PASS, #17861 policy dependency for standalone0c81717d14, and separate15634 throughput hold. No suite rerun, duplicate watch, user ask or publication.",
+        "nextAction": "Root follows #17861 policy and independently reproduced native TCP assertion for standalone0c81717d14. ARM isolated baseline/exact-source both PASS, full-suite IPv6 remains environment/suite-sensitive. Keep15634 throughput hold separate; no new card, suite rerun or publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -19944,7 +19948,7 @@
         "mergeable": "CONFLICTING",
         "recheckCondition": "Original PacketImpact owner terminal reporting result or substantive source/performance diagnosis.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-05T18:27:25.355916+00:00",
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "candidate": {
           "head": "d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
@@ -20208,12 +20212,14 @@
               "fullRunObservation": "Complete-fragment cases succeeded; timeout ICMP missed in two cases",
               "scope": "Unresolved/configuration-sensitive; not proven unrelated source"
             },
-            "scope": "Full suites reached native assertions, not worker setup. AMD native TCP assertion reproduced without SACK delta; ARM IPv6 remains unresolved/configuration-sensitive until exact full-suite-source comparison, not proven unrelated source.",
+            "scope": "Native TCP assertion independently reproduced without SACK delta. ARM native IPv6 baseline and exact-source isolates both passed; full-suite failure environment/suite-sensitive, no full-suite green or precise cause claim.",
             "exactFullSuiteSourceIsolatedComparison": {
               "run": 47553721268,
-              "state": "Running at root handoff",
-              "soleWatcher": "root",
-              "scope": "One same isolated target on exact full-suite source; no suite rerun"
+              "artifact": 15947155899,
+              "state": "PASS",
+              "testSeconds": 71.4,
+              "comparison": "Matches isolated native baseline",
+              "scope": "Full-suite IPv6 failure remains environment/suite-sensitive; no82/82 claim or repeat matrix"
             }
           },
           "standaloneWorkerCandidate": {
@@ -20224,7 +20230,7 @@
             "independentReview": "Correctness/style/docs/general CLEAR",
             "dependencies": [
               "#17861 policy agreement",
-              "ARM native baseline diagnosis"
+              "Independently reproduced native TCP assertion diagnosis"
             ],
             "decision": "No user ask yet; no publication"
           }
@@ -89963,8 +89969,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
-      "summary": "GitHub reports a3ca22afe conflicting with master at e74889c01. Resolution 5026ce516 is retained. #16522 remains open with changes requested at c125b0e27; #17446 has landed.",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
+      "summary": "Publica3ca22afe remains unchanged. Privatee41a383df2 differs only by comment from builtb723ac8171; both architecture builds and three real remote Firecracker systrap signal targets passed, reviews clear. AMD blob5824→6016 stays two pages; ARM2944→2944 stays one page, digests differ both. Same-path syscallbench and existing compiler/export/adapter/publication holds remain.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -90073,6 +90079,22 @@
         {
           "label": "User-posted dependency statement; obsolete reply draft retired",
           "url": "https://github.com/google/gvisor/pull/17067#issuecomment-7139245011"
+        },
+        {
+          "label": "Private candidate owning build/signal evidence",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47555883218"
+        },
+        {
+          "label": "Private candidate owning build/signal evidence",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47555878408"
+        },
+        {
+          "label": "Private candidate owning build/signal evidence",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47556673178"
+        },
+        {
+          "label": "Private candidate owning build/signal evidence",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47556910490"
         }
       ],
       "settledReviews": [
@@ -90112,11 +90134,11 @@
         }
       ],
       "followup": {
-        "owner": "root / approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
         "observedAt": "2026-11-24T20:55:31.712040+00:00",
-        "disposition": "GitHub reports a3ca22afe conflicting with master at e74889c01. Resolution 5026ce516 is retained. #16522 remains open with changes requested at c125b0e27; #17446 has landed.",
-        "nextAction": "Reassess the prepared resolution 5026ce516 when #16522 or its export advances. Internal adapter review and performance qualification remain open.",
+        "disposition": "Publica3ca22afe remains unchanged. Privatee41a383df2 differs only by comment from builtb723ac8171; both architecture builds and three real remote Firecracker systrap signal targets passed, reviews clear. AMD blob5824→6016 stays two pages; ARM2944→2944 stays one page, digests differ both. Same-path syscallbench and existing compiler/export/adapter/publication holds remain.",
+        "nextAction": "Root owns remaining same-path syscallbench for e41a383df2/b723 code and current compiler/export/adapter prerequisites. Preserve landed ARM64 layout/gen_stub extraction and source/publication holds; no duplicate builds, signal tests or decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -90157,10 +90179,10 @@
           "https://github.com/google/gvisor/pull/17067#issuecomment-7139245011",
           "https://github.com/google/gvisor/commit/e597012bfea79de2a377822696c3c22a3cc7dbeb"
         ],
-        "recheckCondition": "#16522 or its export advances, or the public source or conflict changes.",
+        "recheckCondition": "Scoped performance/prerequisite or substantive source-review evidence.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
-        "curatedAt": "2026-12-03T21:28:39.124323+00:00",
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "actionableComment": {
           "kind": "review",
           "commentId": "PRR_kwDOB9IlXs8AAAABZMfcOw",
@@ -90185,6 +90207,47 @@
           "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
           "includesLandedBootstrapFix": "909c3dce2edc3a9ff9525168d9c71e17a91f7321",
           "decision": "Existing prepared replacement already includes the bootstrap fix; no duplicate hook rebase. Existing source/performance/prerequisite holds remain."
+        },
+        "currentCandidateProgress": {
+          "candidatePrefix": "e41a383df2",
+          "builtPrefix": "b723ac8171",
+          "difference": "Comment-only; identical built code scope",
+          "requiredUpstreamPreservation": [
+            "Landed ARM64 runtime page layout",
+            "gen_stub ELF extraction"
+          ],
+          "architectureBuildRuns": [
+            47555883218,
+            47555878408
+          ],
+          "architectureBuilds": "Both PASS",
+          "realSignalProof": {
+            "runs": [
+              47556673178,
+              47556910490
+            ],
+            "targets": 3,
+            "execution": "Real Firecracker remote systrap signal targets",
+            "state": "PASS"
+          },
+          "independentReview": "CLEAR",
+          "blobSizes": {
+            "AMD64": {
+              "before": 5824,
+              "after": 6016,
+              "pagesBefore": 2,
+              "pagesAfter": 2
+            },
+            "ARM64": {
+              "before": 2944,
+              "after": 2944,
+              "pagesBefore": 1,
+              "pagesAfter": 1
+            },
+            "digests": "Differ on both architectures"
+          },
+          "remaining": "Same-path syscallbench; preserve existing compiler/export/adapter and publication holds",
+          "scope": "Build/signal correctness and blob layout only; same pages do not establish performance equivalence or source publication approval"
         }
       },
       "dcoAmendment": {
@@ -95496,13 +95559,13 @@
       "repo": "google/gvisor",
       "number": 17131,
       "ref": "research/fdbased-attached-workers-wg-go",
-      "head": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
+      "head": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
       "title": "fdbased: start packet processors when a receiver attaches",
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
-      "summary": "GitHub reports 32fd9c26a conflicting with master at e74889c01. Resolution 99628869e passed functional tests, but the attach-cycle slowdown remains unresolved. #17929 and #17930 are open at ca5a8d73b and 4ee0c3653; their worker-lifetime changes overlap this PR.",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
+      "summary": "Equivalent #17131 rebase5e2eb6a208 is delivered and MERGEABLE with exact changed lines/DCO and original reviewer request preserved; notice verified. Initial CI was pending at delivery. Prior attach-cycle performance and overlapping worker-lifetime conditions remain independent.",
       "evidence": [
         {
           "label": "Uncached owner tests and both architecture analyzers",
@@ -95575,6 +95638,10 @@
         {
           "label": "Native AMD64 and ARM64 packet rings: UDP delivery and close before attachment",
           "url": "https://github.com/tamird/gvisor/actions/runs/42159641713/artifacts/13476880632"
+        },
+        {
+          "label": "Verified equivalent17131 rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7443236189"
         }
       ],
       "settledReviews": [
@@ -95646,10 +95713,10 @@
       ],
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
+        "sourceHead": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
         "observedAt": "2026-11-23T21:36:15.021685+00:00",
-        "disposition": "GitHub reports 32fd9c26a conflicting with master at e74889c01. Resolution 99628869e passed functional tests, but the attach-cycle slowdown remains unresolved. #17929 and #17930 are open at ca5a8d73b and 4ee0c3653; their worker-lifetime changes overlap this PR.",
-        "nextAction": "Reassess the residual change when #17929 or #17930 changes or lands. Retain 99628869e and the measured 4.51% four-FD/two-processor attach-cycle slowdown.",
+        "disposition": "Equivalent #17131 rebase5e2eb6a208 is delivered and MERGEABLE with exact changed lines/DCO and original reviewer request preserved; notice verified. Initial CI was pending at delivery. Prior attach-cycle performance and overlapping worker-lifetime conditions remain independent.",
+        "nextAction": "Root follows current exact-head CI/original reviewer request on5e2eb6a208. Preserve attach-cycle slowdown and overlapping17929/17930 conditions; no duplicate outreach, source expansion or merge.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -95663,9 +95730,9 @@
           "https://github.com/gvisor/gvisor/pull/17929",
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes.",
-        "curatedAt": "2026-12-03T21:28:39.124323+00:00",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "Changed exact-head CI/review or substantive overlapping source/performance evidence.",
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -95692,13 +95759,9 @@
         "providerHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
         "implementationOwner": "approved_rebase_queue",
         "currentConflictObservation": {
-          "head": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
-          "basePrefix": "d6f0d47621",
-          "state": "dirty",
-          "source": "Root verified master git ref and explicit-base merge-tree; PR API base d09b876ee was stale. Metadata does not advance observation clocks.",
-          "conflictingPaths": [
-            "endpoint_test.go"
-          ]
+          "head": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
+          "state": "Conflict resolved; verified MERGEABLE",
+          "method": "Exact changed lines and DCO preserved through delivered rebase"
         },
         "candidate": {
           "head": "99628869e942d4c4320fc6c96d6bdf88ff10e740",
@@ -95707,6 +95770,27 @@
           "integrationDelta": "Compile-only upstream benchmark constructor adaptation; production topic preserved",
           "performanceAccepted": false,
           "upstreamPublished": false
+        },
+        "historicalConflictObservations": [
+          {
+            "head": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
+            "basePrefix": "d6f0d47621",
+            "state": "dirty",
+            "source": "Root verified master git ref and explicit-base merge-tree; PR API base d09b876ee was stale. Metadata does not advance observation clocks.",
+            "conflictingPaths": [
+              "endpoint_test.go"
+            ]
+          }
+        ],
+        "latestEquivalentRebase": {
+          "oldHead": "32fd9c26abba8ceb7d68c6aacfd565bda81f839a",
+          "head": "5e2eb6a2082ab7b8b7aae76465daaf44ed93f778",
+          "mergeable": "MERGEABLE",
+          "DCO": "Retained",
+          "notice": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7443236189",
+          "reviewRequests": "Original request retained",
+          "initialCI": "Pending at root delivery read; follow current exact-head observations",
+          "scope": "Equivalent rebase only; prior attach-cycle performance and overlapping worker-lifetime conditions unchanged"
         }
       },
       "dcoAmendment": {
@@ -114118,7 +114202,7 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-25T15:19:00.232145+00:00",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
       "summary": "Public #17286 remains at f069808da; private 2d81758a1054 retains affected functional/source qualification. Timing-path admission proved an actual DelayedACKs counter increment. Same-source control 45719158653 had no adjusted flags, but Setup’s early/late baseline median moved +9.2% and the delayed-ACK late interval reached ±15%. Candidate timing is held; simulated timing does not establish end-to-end latency.",
       "evidence": [
         {
@@ -114155,7 +114239,7 @@
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Public #17286 remains at f069808da; private 2d81758a1054 retains affected functional/source qualification. Timing-path admission proved an actual DelayedACKs counter increment. Same-source control 45719158653 had no adjusted flags, but Setup’s early/late baseline median moved +9.2% and the delayed-ACK late interval reached ±15%. Candidate timing is held; simulated timing does not establish end-to-end latency.",
-        "nextAction": "Hold candidate timing pending materially different measurement evidence or contributor disposition. Root has completed review of the retained control and fixture: the fixture measures manual-clock Advance that triggers a real ACK, with no established noise cause. Do not reassess identical files, rerun, expand scope or claim end-to-end latency.",
+        "nextAction": "Root reconciles landed timer/delayed-ACK changes before current-source qualification. Preserve existing timing-path uncertainty/performance and publication holds; no merely age-based rebase or unchanged timing repeat.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114196,7 +114280,16 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-11-25T23:16:23.995648+00:00"
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
+        "currentConflictRequirements": {
+          "state": "Substantive source reconciliation remains",
+          "preserve": [
+            "Landed timer changes",
+            "Landed delayed-ACK changes"
+          ],
+          "owner": "root",
+          "scope": "Not a mere base-age rebase; no new source publication or qualification claimed"
+        }
       },
       "settledReviews": [
         {
@@ -120248,8 +120341,8 @@
       "url": "https://github.com/google/gvisor/pull/17472",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
-      "summary": "Public b08bf67 remains conflicting and unchanged. Private conflict recovery 56c7c9ff77e5f7644292094cae6a9e67f5fe1a60 preserves upstream signaling-NaN fixes/tests and the zero-dispatch topic. Both architectures passed 15 state targets (five Go, ten Nogo), with 11,810 XML records, 85 intentional wire-slice skips and zero failures each; all five source checks passed. Both independent correctness and performance/style reviews found no blockers. This is not publication approval or performance qualification: seven component A/A results remain inconclusive and four broad controls remain unqualified.",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
+      "summary": "Qualifiedc7fa3456b7 preserves signaling-NaN payloads/signed zero, strengthened fixtures and dual-ISA state/wire proof. Both same-worker studies passed A/A and 24-pair A/B: UDP Save3.14–3.63% faster, wire bytes unchanged; broader wire-slice encode+0.82%, pointer/captured-array encode about1% faster. Exact amendment/DCO/description review pending; publicb08 unchanged.",
       "evidence": [
         {
           "label": "Published single-commit PR #17472",
@@ -120258,15 +120351,39 @@
         {
           "label": "Native AMD64 ordinary and race tests",
           "url": "https://github.com/tamird/gvisor/actions/runs/43009693434/artifacts/13850012545"
+        },
+        {
+          "label": "Concrete-type assertions passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47556671118"
+        },
+        {
+          "label": "Concrete-type assertions passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47556673575"
+        },
+        {
+          "label": "UDP state Save/Load component results",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531"
+        },
+        {
+          "label": "Broader matrix two A/A failures,controlled calibration separate",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47557198200/artifacts/15948392832"
+        },
+        {
+          "label": "Exact qualified state amendment source",
+          "url": "https://github.com/tamird/gvisor/commit/c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7"
+        },
+        {
+          "label": "Broader matched A/A and A/B state fixture results",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439"
         }
       ],
       "followup": {
         "sourceHead": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
-        "owner": "approved_rebase_queue / root",
-        "nextAction": "Follow the delivered benchmark prerequisite #17871 at dd4cd790d4915f47e66b03dd02c2c5f8a40e9c6f, currently GitHub APPROVED, through its own CI/maintainer lifecycle. Production b08 and private56c remain separate: original 38 component rows and four checkpoint/restore controls, inconclusive A/A results and source/publication gates remain. No benchmark opening decision remains and no new timing follows from delivery.",
+        "owner": "root",
+        "nextAction": "Tamir reviews exactc7fa3456b7 amendment/DCO and replacement measurement paragraph. Root owns existing PR delivery after approval; preserve explicit wire-slice regression and measured-fixture scope, no merge/auto-merge.",
         "mergeable": "CONFLICTING",
         "observedAt": "2026-11-20T23:27:51.953187+00:00",
-        "recheckCondition": "Actual #17871 source/CI/maintainer event, evidence-backed measurement change or valid source-bound production/performance results.",
+        "recheckCondition": "Exact contributor decision or substantive source/performance feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17472",
           "https://github.com/tamird/gvisor/commit/6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -120291,9 +120408,70 @@
           "https://github.com/tamird/gvisor/actions/runs/44979306818"
         ],
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-11-26T00:39:54.598989+00:00",
-        "disposition": "Public b08bf67 remains conflicting and unchanged. Private conflict recovery 56c7c9ff77e5f7644292094cae6a9e67f5fe1a60 preserves upstream signaling-NaN fixes/tests and the zero-dispatch topic. Both architectures passed 15 state targets (five Go, ten Nogo), with 11,810 XML records, 85 intentional wire-slice skips and zero failures each; all five source checks passed. Both independent correctness and performance/style reviews found no blockers. This is not publication approval or performance qualification: seven component A/A results remain inconclusive and four broad controls remain unqualified.",
-        "base": "eb263e1f414d0bceaf10decea6c73e2c77332112"
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
+        "disposition": "Qualifiedc7fa3456b7 preserves signaling-NaN payloads/signed zero, strengthened fixtures and dual-ISA state/wire proof. Both same-worker studies passed A/A and 24-pair A/B: UDP Save3.14–3.63% faster, wire bytes unchanged; broader wire-slice encode+0.82%, pointer/captured-array encode about1% faster. Exact amendment/DCO/description review pending; publicb08 unchanged.",
+        "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
+        "currentCandidateProgress": {
+          "candidatePrefix": "c7fa3456b7",
+          "state": "Qualified exact amendment/DCO/description decision pending",
+          "requiredUpstreamPreservation": "Landed Float32/Complex64 NaN payload behavior retained",
+          "correctness": "Prior full state/wire dual-ISA passes retained with source scope; strengthened concrete-type assertions passed again",
+          "strengthenedTypeRuns": [
+            47556671118,
+            47556673575
+          ],
+          "independentReview": "CLEAR",
+          "UDPcomponent": {
+            "run": 47555531058,
+            "artifact": 15947083531,
+            "AA": "Stable",
+            "SaveImprovementPercentRange": [
+              3.14,
+              3.63
+            ],
+            "sizes": [
+              1,
+              8,
+              32
+            ],
+            "Load": "Benchstat no significant changes, not equivalence",
+            "wireBytes": "Unchanged",
+            "ABpairs": 24
+          },
+          "broaderMatrix": {
+            "run": 47557641281,
+            "artifact": 15947894439,
+            "AA": "PASS",
+            "ABpairs": 24,
+            "wireSliceEncoding": {
+              "changePercent": 0.82,
+              "beforeUs": 122.7,
+              "afterUs": 123.7,
+              "reportedP": "0.000"
+            },
+            "pointerAndCapturedArrayEncoding": "About1% faster",
+            "otherTiming": "Linked full artifact; no omitted scope-wide inference"
+          },
+          "controlledCalibration": {
+            "run": 47557641281,
+            "state": "TERMINAL: A/A and 24-pair A/B passed",
+            "soleWatcher": "root"
+          },
+          "scope": "Current exact fixtures/controls qualified; source/DCO/public amendment and description update still await user decision",
+          "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "fullStateWireRuns": [
+            47554680858,
+            47554678844
+          ],
+          "historicalBroaderAA": {
+            "run": 47557198200,
+            "artifact": 15948392832,
+            "state": "A/A failed in two cases"
+          }
+        },
+        "proposedDescriptionMeasurement": "Both matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes (47555531058/art15947083531). The broader fixture measured wire-slice encoding +0.82% (122.7→123.7 µs, reported p=0.000), pointer and captured-array encoding about 1% faster; remaining timing results are in 47557641281/art15947894439. These are measured fixture results, not a scope-wide speedup claim.",
+        "stage": "Exact amendment/DCO/description review pending"
       },
       "dcoAmendment": {
         "oldHead": "6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -120317,7 +120495,19 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Actual #17871 source/CI/maintainer event, evidence-backed measurement change or valid source-bound production/performance results."
+      "recheckCondition": "Actual #17871 source/CI/maintainer event, evidence-backed measurement change or valid source-bound production/performance results.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+        "baseHead": "b08bf67a0996f2732d82ad5b35949048cc2139f0",
+        "url": "https://github.com/tamird/gvisor/commit/c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7",
+        "title": "Amend #17472 with the qualified state update?",
+        "summary": "Approve exact amendment, DCO and current description measurements?",
+        "body": "Amend #17472 from public b08bf67a0 to exact c7fa3456b7e2ca25b4a760e7f1e574c7ea388aa7, with DCO, and replace the stale old measurement in the PR description with the current measurement paragraph below? The revision preserves Float32/Complex64 signaling-NaN payloads and signed zero, with strengthened existing concrete-type assertions. Its parent is 24d414c719.\n\nState/wire 47554680858/47554678844 and revised unit 47556671118/47556673575 passed; independent reviews are clear.\n\nReplacement measurement paragraph:\nBoth matched same-worker studies passed A/A and 24-pair A/B. UDP Save was 3.14–3.63% faster at 1/8/32, with unchanged wire bytes (47555531058/art15947083531). The broader fixture measured wire-slice encoding +0.82% (122.7→123.7 µs, reported p=0.000), pointer and captured-array encoding about 1% faster; remaining timing results are in 47557641281/art15947894439. These are measured fixture results, not a scope-wide speedup claim.\n\nUDP evidence: https://github.com/tamird/gvisor/actions/runs/47555531058/artifacts/15947083531\nBroader evidence: https://github.com/tamird/gvisor/actions/runs/47557641281/artifacts/15947894439\n\n```sh\ngit range-diff b08bf67a0^! c7fa3456b7^!\n```\n\nApproval covers exact source, DCO, amendment of the existing PR and this measurement update; no merge or auto-merge authority.",
+        "requestedAt": "2026-12-05T19:18:28.999513+00:00",
+        "approvalScope": "Exactc7fa3456b7 source, DCO, existing #17472 amendment and replacement measurement paragraph; no merge or auto-merge"
+      }
     },
     {
       "id": "pr:bazel-contrib/bazel-gazelle:2513",
@@ -132569,7 +132759,7 @@
       "title": "Declare unit test capability requirements",
       "url": "https://github.com/google/gvisor/pull/17861",
       "status": "open",
-      "updatedAt": "2026-12-05T18:27:25.355916+00:00",
+      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
       "summary": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
       "followup": {
         "owner": "approved_rebase_queue",
@@ -132614,7 +132804,7 @@
           }
         ],
         "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "curatedAt": "2026-12-05T18:27:25.355916+00:00",
+        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
           "base": "3e9bbb3cc75e4dd3d074541d5e43b5adbc4dfcfc",
@@ -132708,6 +132898,15 @@
           "retainedProviderHead": "6707b53611b69dfd664366174a41c5d10636e649",
           "nativeVerifiedAt": "2026-12-05T18:24:10.983Z",
           "scope": "Curated source/native read ahead of unchanged canonical snapshot observations"
+        },
+        "latestNativeCheckMilestone": {
+          "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+          "checks": "No non-green checks at root read",
+          "reviewRequests": [
+            "trantoji"
+          ],
+          "Milan": "CHANGES_REQUESTED remains, #17832 policy hold",
+          "scope": "Native check observation does not release policy/merge hold"
         }
       },
       "evidence": [
@@ -190231,5 +190430,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T18:27:25.355916+00:00"
+  "updatedAt": "2026-12-05T19:18:28.999513+00:00"
 }
