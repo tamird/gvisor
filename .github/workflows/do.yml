@@ -43,4 +43,4 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
         fi
 
-    - run: make do-tests
+    - run: bazel test -c opt --keep_going --strategy=TestRunner=local //test/runsc_do:smoke_tests

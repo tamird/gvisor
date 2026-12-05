@@ -355,9 +355,7 @@ endif
 .PHONY: moby-tests
 
 do-tests: $(RUNTIME_BIN)
-	@$(RUNTIME_BIN) --rootless do true
-	@$(RUNTIME_BIN) --rootless -network=none do true
-	@sudo $(RUNTIME_BIN) do true
+	@RUNSC_DO_BINARY="$(RUNTIME_BIN)" test/runsc_do/smoke.sh rootless rootless_network_none root
 .PHONY: do-tests
 
 arm-qemu-smoke-test: BAZEL_OPTIONS=--config=aarch64
