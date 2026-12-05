@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T01:21:54.622351+00:00",
+    "updatedAt": "2026-12-05T01:35:57.843058+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -30778,14 +30778,14 @@
       "url": "https://github.com/google/gvisor/pull/16098",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T15:24:11.600227+00:00",
-      "summary": "Reviewed equivalent conflict recovery edabb5f29d and factual rebase notice delivered. Owning dual-ISA qualification passed; native DCO passed and fresh CI is pending. Existing private compiler/import/performance limits remain.",
+      "updatedAt": "2026-12-05T01:35:57.843058+00:00",
+      "summary": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; mergeability is UNKNOWN. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "edabb5f29d03c3e09aae0c922d85d294d32397b5",
         "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "disposition": "Reviewed equivalent conflict recovery edabb5f29d and factual rebase notice delivered. Owning dual-ISA qualification passed; native DCO passed and fresh CI is pending. Existing private compiler/import/performance limits remain.",
-        "nextAction": "Follow exact-head First Pass/native checks and existing reviewer requests. Preserve source-specific import/private compiler/platform/performance limits; no duplicate source update, reviewer request, merge or auto-merge action.",
+        "disposition": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; mergeability is UNKNOWN. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
+        "nextAction": "Root follows kerumeto review and actual native mergeability resolution. Preserve private compiler/import/performance limits and existing qualified scope; no source refresh, duplicate outreach or requalification.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16098",
           "https://github.com/tamird/gvisor/commit/66eb27741",
@@ -30816,10 +30816,11 @@
           "https://github.com/tamird/gvisor/actions/runs/45744607237",
           "https://github.com/tamird/gvisor/actions/runs/45744609960",
           "https://github.com/gvisor/gvisor/pull/16098#issuecomment-7181438732",
-          "https://buildkite.com/gvisor/first-pass/builds/2987#01a215d3-7acc-43cd-aa6f-f6c4b2cf71fb"
+          "https://buildkite.com/gvisor/first-pass/builds/2987#01a215d3-7acc-43cd-aa6f-f6c4b2cf71fb",
+          "https://buildkite.com/gvisor/first-pass/builds/3941"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head terminal native CI/review/landing event or the independent source-specific blocker changes.",
+        "mergeable": "UNKNOWN",
+        "recheckCondition": "Substantive reviewer/compiler/import feedback or actual mergeability resolution.",
         "preparedRevision": {
           "head": "f09702e855ccb3a0da8708479b3563d56da82768",
           "base": "b29c8320a862a77f4c55894d00c56eb5850c8066",
@@ -30841,7 +30842,7 @@
           ],
           "publication": "Final metadata-only certification revision published 06b8ee2c46ca4f71c261da86f7b1905032e8b08f; qualified prepared tree unchanged"
         },
-        "curatedAt": "2026-12-04T15:24:11.600227+00:00",
+        "curatedAt": "2026-12-05T01:35:57.843058+00:00",
         "publicationConditionHistory": [
           {
             "policyCommit": "9ad3ba91c673248c8e522cbca3c37087375b3b25",
@@ -31364,6 +31365,22 @@
             "mergeable": true,
             "mergeable_state": "blocked",
             "qualification": "Actual service mergeability; blocking review/check requirements remain separate."
+          },
+          "checksScope": "Historical checks captured at delivery; latest source-bound milestone below",
+          "currentNativeMilestone": {
+            "head": "edabb5f29d03c3e09aae0c922d85d294d32397b5",
+            "Do": "SUCCESS, both architectures",
+            "DoRun": "https://github.com/gvisor/gvisor/actions/runs/47363857781",
+            "DCO": "SUCCESS",
+            "FirstPass": {
+              "build": 3941,
+              "state": "SUCCESS",
+              "url": "https://buildkite.com/gvisor/first-pass/builds/3941"
+            },
+            "reviewDecision": "REVIEW_REQUIRED",
+            "request": "kerumeto remains",
+            "mergeable": "UNKNOWN",
+            "provenance": "Root exact-head native read; reused without duplicate collection"
           }
         },
         "historicalAttentionDispositions": [
@@ -123138,15 +123155,15 @@
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T01:21:54.622351+00:00",
-      "summary": "Equivalent #17780 recovery delivered at signed e845a7bfdd on verified master ea06a4e2. All three commits range-diff = with identical added/removed lines, authors/messages/DCO; native signatures and notice verified. Missing required Do AMD64/ARM64 now actually IN_PROGRESS (47460676422), DCO SUCCESS, First Pass4020 PENDING. MERGEABLE but CHANGES_REQUESTED, kerumeto/Parth requests and both Hey prerequisites remain; #16871 hold unchanged.",
+      "updatedAt": "2026-12-05T01:35:57.843058+00:00",
+      "summary": "Exact #17780 e845a7bfdd now has both required Do lanes and DCO SUCCESS; First Pass4020 remains PENDING at root native read around01:33Z. Native MERGEABLE, historical CHANGES_REQUESTED and kerumeto/Parth requests remain. Equivalent rebase and notice are verified; both Hey prerequisites and downstream #16871 hold remain unchanged.",
       "followup": {
         "owner": "root",
         "sourceHead": "e845a7bfddfaa63aeccbf611b04ae21964093651",
         "observedAt": "2026-12-05T01:21:00.411417+00:00",
-        "disposition": "Equivalent #17780 recovery delivered at signed e845a7bfdd on verified master ea06a4e2. All three commits range-diff = with identical added/removed lines, authors/messages/DCO; native signatures and notice verified. Missing required Do AMD64/ARM64 now actually IN_PROGRESS (47460676422), DCO SUCCESS, First Pass4020 PENDING. MERGEABLE but CHANGES_REQUESTED, kerumeto/Parth requests and both Hey prerequisites remain; #16871 hold unchanged.",
-        "nextAction": "Root follows exact e845a7bfdd required-check/First Pass completion and existing kerumeto/Parth requests in the normal sweep. Keep both Hey prerequisites and downstream #16871 hold; no duplicate outreach, qualification, timing, source refresh or manual retry.",
-        "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change.",
+        "disposition": "Exact #17780 e845a7bfdd now has both required Do lanes and DCO SUCCESS; First Pass4020 remains PENDING at root native read around01:33Z. Native MERGEABLE, historical CHANGES_REQUESTED and kerumeto/Parth requests remain. Equivalent rebase and notice are verified; both Hey prerequisites and downstream #16871 hold remain unchanged.",
+        "nextAction": "Root follows actual First Pass4020 completion and existing reviewer requests in normal native sweep. Keep both Hey prerequisites/#16871 hold; no duplicate notices, benchmarks, requalification, source refresh or retry.",
+        "recheckCondition": "Actual exact-head First Pass completion, substantive reviewer feedback or Hey prerequisite change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -123790,7 +123807,7 @@
           "artifact": 14444468589,
           "scope": "Functional integration; no throughput accuracy, Sentry runtime or statistical performance claim."
         },
-        "curatedAt": "2026-12-05T01:21:54.622351+00:00",
+        "curatedAt": "2026-12-05T01:35:57.843058+00:00",
         "submissionPolicy": {
           "decision": "Upstream CONTRIBUTING now explicitly permits multiple commits per PR and maintainer squash merge; the tested/published four-commit topic is consistent with that convention.",
           "policyCommit": "63ba875326b7f99528df0d1447e37e2d034e88fb",
@@ -123977,7 +123994,7 @@
           "build": 4020,
           "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4020",
-          "state": "PENDING at delivery readback",
+          "state": "PENDING at root native read approximately 01:33 UTC",
           "scope": "No terminal or worker-allocation claim",
           "owner": "root"
         },
@@ -124091,7 +124108,7 @@
           "ref": "review/hey-json-preflight-20261118",
           "status": "open",
           "mergeable": "MERGEABLE",
-          "reviewDecision": "CHANGES_REQUESTED",
+          "reviewDecision": "CHANGES_REQUESTED, historical reviewer state",
           "checkedAt": "2026-12-05T01:21:00.411417+00:00",
           "reviewRequests": [
             "parth-opensrc",
@@ -124103,15 +124120,16 @@
             "build": 4020,
             "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
             "url": "https://buildkite.com/gvisor/first-pass/builds/4020",
-            "state": "PENDING at delivery readback",
+            "state": "PENDING at root native read approximately 01:33 UTC",
             "scope": "No terminal or worker-allocation claim",
             "owner": "root"
           },
           "Do": {
             "run": "https://github.com/gvisor/gvisor/actions/runs/47460676422",
-            "state": "IN_PROGRESS, both architectures"
+            "state": "SUCCESS, both architectures"
           },
-          "DCO": "SUCCESS"
+          "DCO": "SUCCESS",
+          "latestObservation": "Root native read approximately 2026-12-05 01:33 UTC; reused"
         },
         "heyPrerequisites": "Both remain open, per root current handoff",
         "historicalRecoveryDispositions": [
@@ -124190,7 +124208,12 @@
           "notice": "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
           "reviewRequests": "Unchanged; no duplicate request",
           "validationReuse": "Prior immutable qualification retained within exact patch scope; no new benchmark or qualification run",
-          "sourceRefHold": "No current source-ref/import hold found; both Hey prerequisites and #16871 downstream hold unchanged"
+          "sourceRefHold": "No current source-ref/import hold found; both Hey prerequisites and #16871 downstream hold unchanged",
+          "currentChecks": {
+            "Do": "SUCCESS, both architectures",
+            "DCO": "SUCCESS",
+            "FirstPass": "4020 PENDING at approximately 01:33 UTC root read"
+          }
         }
       },
       "settledReviews": [
@@ -180263,5 +180286,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T01:21:54.622351+00:00"
+  "updatedAt": "2026-12-05T01:35:57.843058+00:00"
 }
