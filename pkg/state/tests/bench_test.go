@@ -21,6 +21,8 @@ import (
 	"encoding/gob"
 	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 
@@ -248,12 +250,27 @@ func BenchmarkGraphPrint(b *testing.B) {
 	state.EnableGraphEngine(true)
 	defer state.EnableGraphEngine(prev)
 
-	var graph bytes.Buffer
-	root := randomGraph(1, graphOptions{nodes: benchGraphNodes, all: true})
-	if _, err := state.Save(context.Background(), &graph, root); err != nil {
-		b.Fatal(err)
+	var data []byte
+	if path := os.Getenv("GVISOR_GRAPH_PRINT_INPUT"); path != "" {
+		var err error
+		data, err = os.ReadFile(path)
+		if err != nil {
+			b.Fatal(err)
+		}
+	} else {
+		var graph bytes.Buffer
+		root := randomGraph(1, graphOptions{nodes: benchGraphNodes, all: true})
+		if _, err := state.Save(context.Background(), &graph, root); err != nil {
+			b.Fatal(err)
+		}
+		data = graph.Bytes()
+		if dir := os.Getenv("TEST_UNDECLARED_OUTPUTS_DIR"); dir != "" {
+			if err := os.WriteFile(filepath.Join(dir, "graph-print-input"), data, 0600); err != nil {
+				b.Fatal(err)
+			}
+		}
 	}
-	fmt.Printf("input-sha256: %x\n", sha256.Sum256(graph.Bytes()))
+	fmt.Printf("input-sha256: %x\n", sha256.Sum256(data))
 	for _, mode := range []struct {
 		name  string
 		print func(io.Writer, io.Reader) error
@@ -264,7 +281,7 @@ func BenchmarkGraphPrint(b *testing.B) {
 		b.Run(mode.name, func(b *testing.B) {
 			b.ReportAllocs()
 			for b.Loop() {
-				if err := mode.print(io.Discard, bytes.NewReader(graph.Bytes())); err != nil {
+				if err := mode.print(io.Discard, bytes.NewReader(data)); err != nil {
 					b.Fatal(err)
 				}
 			}
