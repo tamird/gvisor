@@ -23,16 +23,20 @@ case "$1" in
     unshare --user --map-root-user --mount --net true
     ;;
   root)
-    unshare --mount --net true
     export PATH="/usr/sbin:/sbin:$PATH"
-    missing=0
-    iptables --version || missing=1
-    if routes=$(ip route list default); then
-      printf 'Default routes: %s\n' "$routes"
-      test -n "$routes" || missing=1
-    else
-      missing=1
-    fi
-    test "$missing" = 0
+    unshare --mount --net -- bash -euc '
+      ip link add smoke0 type veth peer name smoke1
+      ip addr add 192.0.2.2/24 dev smoke0
+      ip link set dev smoke0 up
+      ip link set dev smoke1 up
+      ip route add default via 192.0.2.1 dev smoke0
+      ip route list default
+      ip netns add smoke-probe
+      trap "ip netns delete smoke-probe" EXIT
+      ip link set smoke1 netns smoke-probe
+      iptables -t nat -S
+    '
+    test -z "$(ip route list default)"
+    test -z "$(ip netns list)"
     ;;
 esac
