@@ -7,6 +7,8 @@ package(
     licenses = ["notice"],
 )
 
+exports_files(["runtimes/java21/monitor-attach-cause.patch"])
+
 # Include the complete contexts, including files owned by nested packages.
 # tools/images.mk remains responsible for architecture selection and hashing.
 filegroup(
