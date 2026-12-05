@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T13:27:26.336464+00:00",
+    "updatedAt": "2026-12-05T13:31:54.904673+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143119,13 +143119,13 @@
       "id": "branch:statefile-permission-testrunner",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+      "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
       "title": "Test statefile output permissions with effective DAC capabilities dropped",
-      "url": "https://github.com/tamird/gvisor/commit/da1423f95819ddad3353f9789000393f989b7d8b",
+      "url": "https://github.com/tamird/gvisor/commit/3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
       "group": "runtime",
-      "status": "Revised source approval pending",
-      "updatedAt": "2026-12-05T13:27:26.336464+00:00",
-      "summary": "Revised test-side source da1423f958 uses canonical DropEffective for both DAC capabilities with an EACCES witness, consolidates four permission cases in existing forwardcmd (+24/−143), and leaves CLI smoke. Root/nonroot uncached qualification each passed four XML cases without skips. Exact source/DCO/publication ask pending; proposed additional review-ref push was rejected before execution and is not retried.",
+      "status": "Delivered as #18238",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Approved test-side statefile revision da1423f958 delivered as ready #18238 at DCO-only3733d4ca1a, with exact tree,parent,author preserved. Native master base and tamird author verified. Exact approval/previous ref-denial question fulfilled; follow live CI/review without duplicate decision.",
       "evidence": [
         {
           "label": "Exact standalone source",
@@ -143150,11 +143150,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "da1423f95819ddad3353f9789000393f989b7d8b",
+        "sourceHead": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:27:26.336464+00:00",
-        "nextAction": "Tamir reviews exact da1423f958 for revised source/DCO/fork-ref and one upstream PR. Root owns delivery after approval. Preserve rejected additional-ref operation without retry/reroute.",
-        "recheckCondition": "Exact contributor decision or substantive revised-source feedback.",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
+        "nextAction": "Root follows #18238 native CI/review. Exact source/DCO/publication approval consumed; no repeated ask, source update or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
         "scope": {
           "files": 1,
           "added": 5,
@@ -143182,13 +143182,13 @@
           },
           "independentReview": "CLEAR"
         },
-        "stage": "Test-side replacement qualified; exact source/DCO/publication decision pending",
+        "stage": "Exact approval consumed; ready native PR owns lifecycle",
         "latestContributorDecision": {
-          "head": "080965858ab1774a375e2fd9639a15537652b12f",
-          "outcome": "revision-requested",
-          "recordedAt": "2026-12-05T13:17:19.875292+00:00",
-          "authority": "Explicit current user decision, relayed by root",
-          "scope": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
+          "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+          "outcome": "approved",
+          "publication": "https://github.com/gvisor/gvisor/pull/18238",
+          "publicHead": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+          "recordedAt": "2026-12-05T13:31:54.904673+00:00"
         },
         "revisedTestSideQualification": {
           "root": {
@@ -143216,7 +143216,22 @@
           "head": "da1423f95819ddad3353f9789000393f989b7d8b",
           "executed": false,
           "reason": "Automatic review: substantive publication without explicit exact-revision approval",
-          "disposition": "No retry/reroute; revised source/DCO/publication decision now explicit"
+          "disposition": "Resolved by subsequent explicit exact revision approval; authorized push succeeded",
+          "resolved": true
+        },
+        "canonicalPR": "pr:18238",
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18238",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18238",
+          "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+          "approvedSource": "da1423f95819ddad3353f9789000393f989b7d8b",
+          "base": "master",
+          "state": "OPEN",
+          "readyForReview": true,
+          "author": "tamird",
+          "metadata": "DCO-only, tree,parent,author preserved",
+          "verifiedBy": "Root exact native delivery readback",
+          "owner": "root"
         }
       },
       "settledReviews": [
@@ -143234,20 +143249,30 @@
           "outcome": "revision-requested",
           "at": "2026-12-05T13:17:19.875292+00:00",
           "note": "User prefers the fix inside the test. Existing BUILD-only proposal is held for revision; root owns replacement and its qualification. No publication of080965858."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "da1423f95819ddad3353f9789000393f989b7d8b",
+          "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+          "url": "https://github.com/tamird/gvisor/commit/da1423f95819ddad3353f9789000393f989b7d8b",
+          "title": "Open the test-side statefile permission fix?",
+          "summary": "Approve revised source, DCO and one upstream PR?",
+          "body": "Approve exact da1423f958, DCO, publishing its fork review ref and opening one upstream PR? The test uses canonical DropEffective for both DAC capabilities and checks an EACCES witness. Four permission cases move into the existing forwardcmd target (+24/−143); CLI smoke remains. This replaces the held BUILD-only080965858 proposal.\n\nUncached root and nonroot TestRunners each executed TestStatefileOutputPermissions: four XML cases, zero failures/skips. Independent correctness/style/simplicity review is clear. Root run47524632861/art15934298127; nonroot47524632250/art15934577802.\n\nAutomatic review rejected the proposed additional review/statefile-test-dac ref push as substantive publication without exact-revision approval. It was not retried or rerouted. The commit is readable through the existing qualification ancestry; no additional source/ref mutation is performed here.\n\n```sh\ngit range-diff 080965858^! da1423f958^!\n```",
+          "requestedAt": "2026-12-05T13:27:26.336464+00:00",
+          "approvalScope": "Exact revised source, DCO certification, fork review/statefile-test-dac publication and opening one upstream PR",
+          "outcome": "approved",
+          "at": "2026-12-05T13:31:54.904673+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18238",
+          "note": "User exact da1423f95 LGTM consumed; DCO-only3733d4ca1a published as ready #18238 with identical tree,parent,author. Prior additional-ref denial resolved by explicit exact approval; push succeeded."
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "da1423f95819ddad3353f9789000393f989b7d8b",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/commit/da1423f95819ddad3353f9789000393f989b7d8b",
-        "title": "Open the test-side statefile permission fix?",
-        "summary": "Approve revised source, DCO and one upstream PR?",
-        "body": "Approve exact da1423f958, DCO, publishing its fork review ref and opening one upstream PR? The test uses canonical DropEffective for both DAC capabilities and checks an EACCES witness. Four permission cases move into the existing forwardcmd target (+24/−143); CLI smoke remains. This replaces the held BUILD-only080965858 proposal.\n\nUncached root and nonroot TestRunners each executed TestStatefileOutputPermissions: four XML cases, zero failures/skips. Independent correctness/style/simplicity review is clear. Root run47524632861/art15934298127; nonroot47524632250/art15934577802.\n\nAutomatic review rejected the proposed additional review/statefile-test-dac ref push as substantive publication without exact-revision approval. It was not retried or rerouted. The commit is readable through the existing qualification ancestry; no additional source/ref mutation is performed here.\n\n```sh\ngit range-diff 080965858^! da1423f958^!\n```",
-        "requestedAt": "2026-12-05T13:27:26.336464+00:00",
-        "approvalScope": "Exact revised source, DCO certification, fork review/statefile-test-dac publication and opening one upstream PR"
-      }
+      "links": [
+        {
+          "label": "Published native PR #18238",
+          "url": "https://github.com/gvisor/gvisor/pull/18238"
+        }
+      ]
     },
     {
       "id": "branch:buildkite-truncated-test-output",
@@ -143566,8 +143591,8 @@
       "url": "https://github.com/tamird/gvisor/commit/2e4b76981111d8c602b312b4237d88f70ca4fd18",
       "group": "analysis",
       "status": "Exact opening/DCO decision pending",
-      "updatedAt": "2026-12-05T13:17:19.875292+00:00",
-      "summary": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981.",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Explicit try-acquire candidatea75516d415 corrects independent-review annotation-ordering/method-adapter findings. Focused fork47525386435 is root-watched; candidate is not publication-ready and has no new approval ask. Old2e method-name inference remains revision-requested.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -143590,8 +143615,8 @@
         "owner": "root",
         "sourceHead": "2e4b76981111d8c602b312b4237d88f70ca4fd18",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "curatedAt": "2026-12-05T13:17:19.875292+00:00",
-        "nextAction": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981.",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
+        "nextAction": "Root observes existing focused qualification47525386435 of corrected explicit try-acquire candidatea75516d415. No proposal ask until actual revised source is ready; prior2e method-name inference remains revision-requested.",
         "recheckCondition": "Root-owned revised source and scoped validation/review before any new exact decision.",
         "scope": {
           "files": 6,
@@ -143671,6 +143696,17 @@
           "recordedAt": "2026-12-05T13:17:19.875292+00:00",
           "authority": "Explicit current user decision, relayed by root",
           "scope": "User requests an explicit Clang-like try-acquire annotation instead of method-name inference. Exact predecessor opening ask retired; root owns revised design/source and qualification. No publication of2e4b76981."
+        },
+        "explicitTryAcquirePreparation": {
+          "candidatePrefix": "a75516d415",
+          "state": "Not publication-ready; focused qualification pending",
+          "reviewFindings": "Independent review identified annotation ordering and method adapters; both corrected in this revision",
+          "focusedQualification": {
+            "run": 47525386435,
+            "state": "Pending at root handoff",
+            "soleObserver": "root"
+          },
+          "scope": "Requested explicit annotation design; no new contributor decision or source/ref mutation by tracker"
         }
       },
       "settledReviews": [
@@ -143784,8 +143820,8 @@
       "url": "https://github.com/google/gvisor/pull/18235",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
-      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass was pending at owner read.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -143795,7 +143831,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e30c98f090d29e1d897c430048a53584e19f2907",
-        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18235",
           "head": "e30c98f090d29e1d897c430048a53584e19f2907",
@@ -143811,7 +143847,15 @@
         },
         "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18235 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
+        "latestNativeMilestone": {
+          "head": "e30c98f090d29e1d897c430048a53584e19f2907",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "FirstPass": "PENDING at owner handoff",
+          "provenance": "Root native exact-head readback; no mirrored observation"
+        }
       }
     },
     {
@@ -143825,8 +143869,8 @@
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
-      "summary": "Approved source delivered as google/gvisor#18236 at exact f637287999. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Approved source delivered as google/gvisor#18236 at exact f637287999. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass was pending at owner read.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -143836,7 +143880,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
-        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18236",
           "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
@@ -143852,7 +143896,15 @@
         },
         "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18236 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
+        "latestNativeMilestone": {
+          "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "FirstPass": "PENDING at owner handoff",
+          "provenance": "Root native exact-head readback; no mirrored observation"
+        }
       }
     },
     {
@@ -143866,8 +143918,8 @@
       "url": "https://github.com/google/gvisor/pull/18237",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
-      "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass was pending at owner read.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -143877,7 +143929,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
-        "curatedAt": "2026-12-05T13:20:11.928033+00:00",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18237",
           "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
@@ -143893,7 +143945,55 @@
         },
         "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18237 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
         "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
-        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery."
+        "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
+        "latestNativeMilestone": {
+          "head": "d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
+          "DoAMD64": "SUCCESS",
+          "DoARM64": "SUCCESS",
+          "DCO": "SUCCESS",
+          "FirstPass": "PENDING at owner handoff",
+          "provenance": "Root native exact-head readback; no mirrored observation"
+        }
+      }
+    },
+    {
+      "id": "pr:18238",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18238,
+      "ref": "review/statefile-test-dac",
+      "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+      "title": "Test statefile output permissions with effective DAC capabilities dropped",
+      "url": "https://github.com/google/gvisor/pull/18238",
+      "group": "runtime",
+      "status": "open",
+      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "summary": "Approved test-side statefile revision da1423f958 delivered as ready #18238 at DCO-only3733d4ca1a, with exact tree,parent,author preserved. Native master base and tamird author verified. Exact approval/previous ref-denial question fulfilled; follow live CI/review without duplicate decision.",
+      "evidence": [
+        {
+          "label": "Verified ready native publication",
+          "url": "https://github.com/gvisor/gvisor/pull/18238"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+        "curatedAt": "2026-12-05T13:31:54.904673+00:00",
+        "publication": {
+          "url": "https://github.com/gvisor/gvisor/pull/18238",
+          "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
+          "approvedSource": "da1423f95819ddad3353f9789000393f989b7d8b",
+          "base": "master",
+          "state": "OPEN",
+          "readyForReview": true,
+          "author": "tamird",
+          "metadata": "DCO-only, tree,parent,author preserved",
+          "verifiedBy": "Root exact native delivery readback",
+          "owner": "root"
+        },
+        "nextAction": "Root follows #18238 native CI/review. Exact source/DCO/publication approval consumed; no repeated ask, source update or outreach.",
+        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "qualificationScope": "Prior exact test-side root/nonroot four-case proof reused through identical source; no new CI outcome inferred."
       }
     }
   ],
@@ -188988,5 +189088,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T13:27:26.336464+00:00"
+  "updatedAt": "2026-12-05T13:31:54.904673+00:00"
 }
