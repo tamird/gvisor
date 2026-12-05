@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T14:22:43.745552+00:00",
+    "updatedAt": "2026-12-05T14:53:31.556133+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7877,14 +7877,14 @@
       "url": "https://github.com/google/gvisor/pull/15189",
       "group": "runtime",
       "status": "open",
-      "summary": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested. First Pass 3816 passed.",
+      "summary": "Exact #15189 bfb081f010 received Ayush APPROVED review6203433735 with no body. Native MERGEABLE, but distinct maintainer-approval/master remains PENDING; nybidari/trantoji requests retained. #17929 and #17931 remain open/unmerged on their known exact heads. Follow existing review/dependency conditions, no source or merge action.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-03T21:01:55.105391+00:00",
+      "updatedAt": "2026-12-05T14:53:31.556133+00:00",
       "followup": {
-        "disposition": "Published bfb081f010 directly on #17931 at 351abb289b and notified the reviewers. All 12 integration targets passed on each architecture (nine executed on amd64 and all 12 on arm64). GitHub reports the PR mergeable with three reviews requested. First Pass 3816 passed.",
+        "disposition": "Exact #15189 bfb081f010 received Ayush APPROVED review6203433735 with no body. Native MERGEABLE, but distinct maintainer-approval/master remains PENDING; nybidari/trantoji requests retained. #17929 and #17931 remain open/unmerged on their known exact heads. Follow existing review/dependency conditions, no source or merge action.",
         "owner": "root",
-        "nextAction": "Follow public CI and the three requested reviews. Refresh the stack when a prerequisite changes or lands.",
+        "nextAction": "Root follows the distinct pending maintainer-approval/master gate, existing nybidari/trantoji requests, and actual #17929/#17931 source/merge changes. No duplicate outreach, rebase or merge.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -7918,10 +7918,10 @@
           "https://github.com/tamird/gvisor/actions/runs/47190756814"
         ],
         "sourceHead": "bfb081f010c4af63728319e0487ef666f898dc71",
-        "mergeable": true,
+        "mergeable": "MERGEABLE",
         "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "recheckCondition": "A check, review or prerequisite head changes.",
-        "curatedAt": "2026-12-03T21:01:55.105391+00:00",
+        "recheckCondition": "New substantive exact-head review/check or actual prerequisite source/merge event.",
+        "curatedAt": "2026-12-05T14:53:31.556133+00:00",
         "candidate": {
           "head": "bfb081f010c4af63728319e0487ef666f898dc71",
           "base": "351abb289b324e919afe067bd93565b0b5781171",
@@ -8233,6 +8233,29 @@
           "FirstPass": 3816,
           "state": "passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3816"
+        },
+        "latestNativeReviewMilestone": {
+          "head": "bfb081f010c4af63728319e0487ef666f898dc71",
+          "approval": {
+            "reviewer": "ayushr2",
+            "id": 6203433735,
+            "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6203433735",
+            "state": "APPROVED",
+            "body": "No review body"
+          },
+          "mergeable": "MERGEABLE",
+          "maintainerApprovalMaster": "PENDING",
+          "reviewRequests": [
+            "nybidari",
+            "trantoji"
+          ],
+          "dependencies": {
+            "17929": "OPEN, unmerged, known exact source retained",
+            "17931": "OPEN, unmerged, known exact source retained"
+          },
+          "owner": "root",
+          "observationSource": "Verified refreshed provider2026-12-05T14:50:21.827608Z and root native handoff",
+          "scope": "Native exact-head approval is distinct from pending maintainer gate; no merge readiness or prerequisite landing inferred"
         }
       },
       "head": "bfb081f010c4af63728319e0487ef666f898dc71",
@@ -8272,6 +8295,10 @@
         {
           "label": "Passing First Pass on bfb081f010",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3816"
+        },
+        {
+          "label": "Ayush exact-head15189 approval, no body",
+          "url": "https://github.com/gvisor/gvisor/pull/15189#pullrequestreview-6203433735"
         }
       ],
       "outreachReviewClock": {
@@ -189464,5 +189491,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T14:22:43.745552+00:00"
+  "updatedAt": "2026-12-05T14:53:31.556133+00:00"
 }
