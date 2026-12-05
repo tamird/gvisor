@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-05T04:47:58.721531+00:00",
+    "updatedAt": "2026-12-05T05:40:34.112307+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129266,9 +129266,18 @@
               "scope": "Freestanding link incompatibility after vDSO resolved; no device test or hardware execution"
             }
           }
-        ]
+        ],
+        "manualMatrixRoutingGap": {
+          "submittedSource": "1bb6e44989b739e675d2c5e8bf5e73da812a1354",
+          "scope": "Follow-on matrix coverage/routing, not an additional smoke-test blocker or a green matrix claim",
+          "finding": "The submitted buildbuddy.yaml selects two manual AMD64 device smoke labels. General //... does not select maintained manual test/gpu workloads; ordinary runsc_kvm variants need capability-based TestRunner routing. Regular GPU targets retain their Docker/CDI worker contract.",
+          "localFollowup": "ac722e8036 (unpublished local source; no hyperlink)",
+          "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
+          "limits": "Analysis only: no actions executed, source push, hardware smoke or workflow dispatch. ARM64 aquery likewise found8/8 KVM TestRunner actions retain Arch=arm64 plus Pool and0/8 systrap actions have Pool. No ARM worker or tests were admitted; GPU matrix gaps remain independent.",
+          "owner": "root"
+        }
       },
-      "updatedAt": "2026-12-05T01:11:56.246634+00:00",
+      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -138424,7 +138433,7 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
+      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "links": [
         {
@@ -138876,6 +138885,144 @@
           "remainingDependency": "Actual current-source release/archive/common-executable identities are not yet produced. Old70cf/c5 products remain unusable for this final pair.",
           "scope": "GRAPH/CONFIGURATION only. No product builds, workload visits, measurements, stability or A/B result.",
           "receipt": "x-tools-final-performance-1f0f3547c/configured-inputs-terminal.json"
+        },
+        "matchedCurrentPerformanceProducts": {
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "control": {
+            "source": "0be8d8b7bed89bb59393cc42c777e91190c06e47",
+            "run": 47479134946,
+            "artifact": 15914543994,
+            "archiveSha256": "b0b7e29b51249d920b88497b83627b27c8a27da36ce2efb8cdf472a31c0a683f",
+            "archiveBytes": 40458832,
+            "members": {
+              "runsc": "c85bfc764854388a1417a21aae76ffe7ce2c8a9c053b734da917652467e86988",
+              "containerd-shim-runsc-v1": "ed1bfe62330221544e77ed74d2dffe31a1f21aeeca65a1a574a966bd96372af0",
+              "gvisor-bin/checkpointgofer": "8efb08b14cb187f42cd2b0b308ff256c91b7d06bd8c3f18e23d827bc269aa3c9",
+              "gvisor-bin/runsc-metric-server": "e01299a68de27fc3befce6ce00e7ed5cee6455177fb0d68cf6eac5248b741b68",
+              "gvisor-bin/runsc-netgofer": "b3b9ad363080aeaa28b0c0a723e1958f9270e2470dd188f92a17bea09eb963f7",
+              "gvisor-bin/runsc-fd-parking": "c367c27ce0da4ce8529c9ba0b091eda0e159e966062137e963d451c37d25880a",
+              "gvisor-bin/gvisor-sentry-prewarmer": "8308bb041743dcd48fd5a60ee50f6cefb53721926d5b8a2b7befd1347e6d659b",
+              "gvisor-bin/gvisor-proc-umounter": "f8bcc91a9ea695c817cab5e401f93d02b791717385c95ac5d4d9b4d2ff42f7ab",
+              "gvisor-bin/gvisor_sentry": "4f2cdc28e1e819cacb05853472847a48234f7df742458e6cea7eeadd898da341"
+            }
+          },
+          "candidate": {
+            "source": "f951050f07d53ca2c4a12a11bd406cf1f30eecf7",
+            "run": 47479264325,
+            "artifact": 15915720271,
+            "archiveSha256": "104373bb52ced8cd18dbb45e6567b593f923135c0d6a2674aa90285a2bce6529",
+            "archiveBytes": 40488585,
+            "members": {
+              "runsc": "b2a74e230d17a66cae41aa76d1ac477ee5b949874e86437194dcd5262997b8a4",
+              "containerd-shim-runsc-v1": "22889c968858d1ad82ae3b13b73723703008ec452f0325429845d84c29b55323",
+              "gvisor-bin/checkpointgofer": "8cafc4fdedc1ba725850a48faa45be402244d822f270f9361b324374c56920ad",
+              "gvisor-bin/runsc-metric-server": "4ca0639ae0ace900a538f9e00177a5905ab6ee806e71c55b53f6eaa1b38a7573",
+              "gvisor-bin/runsc-netgofer": "6d9bb7c21fe9b90a92261c3d9be5ffa3e58c938242a9328f262d0f79c360e419",
+              "gvisor-bin/runsc-fd-parking": "c367c27ce0da4ce8529c9ba0b091eda0e159e966062137e963d451c37d25880a",
+              "gvisor-bin/gvisor-sentry-prewarmer": "8308bb041743dcd48fd5a60ee50f6cefb53721926d5b8a2b7befd1347e6d659b",
+              "gvisor-bin/gvisor-proc-umounter": "f8bcc91a9ea695c817cab5e401f93d02b791717385c95ac5d4d9b4d2ff42f7ab",
+              "gvisor-bin/gvisor_sentry": "75109104eaa44a816a08934a3dd15aac3b25ffe282b6617111763b2b08734927"
+            }
+          },
+          "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+          "commonCSha256": "bce2dbbe3676e50ea1e3e4bb90175a71b8a33a52663fa1cf38c0be8567a6857c",
+          "functionalAdmission": {
+            "source": "94f8059d911414977469f1ac7279114c7320b3e6",
+            "run": 47481759239,
+            "artifact": 15916447157,
+            "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+            "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+            "result": "PASS: functional admission only",
+            "allInstalledProductHashesVerified": true,
+            "installedFilesPerRuntime": 9,
+            "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+            "commonCSha256": "bce2dbbe3676e50ea1e3e4bb90175a71b8a33a52663fa1cf38c0be8567a6857c",
+            "freshChildren": 42,
+            "uniquePIDs": 42,
+            "rows": 42,
+            "iterationsPerRow": 1,
+            "cases": [
+              "Syscallbench/syscall.getpid",
+              "Syscallbench/syscall.getpidopt",
+              "SyscallUnderSeccomp/cacheable.false",
+              "SyscallUnderSeccomp/cacheable.true",
+              "ForkUnderSeccomp/seccomp.none",
+              "ForkUnderSeccomp/seccomp.cacheable",
+              "ForkUnderSeccomp/seccomp.uncacheable"
+            ],
+            "bothRuntimeCommandsVerified": true,
+            "runtimeProbes": [
+              "runc",
+              "benchmark-baseline",
+              "benchmark-candidate"
+            ],
+            "loadedImages": [
+              [
+                "sha256:b92841763c5c2140a20eeb2a44e94ebb0e80fd51d9d6b5895ea72fa999525d68",
+                "amd64"
+              ],
+              [
+                "sha256:b3912f506d92ab0350d4497c11d9919b0f9bd14dc83c7a253b483b85930ab76b",
+                "amd64"
+              ]
+            ],
+            "placement": {
+              "strategy": "local",
+              "hostname": "ip-10-0-131-198",
+              "timingBreakdown": {
+                "child": [
+                  {
+                    "name": "parseTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "fetchTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "queueTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "uploadTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "setupTime",
+                    "time": "3.077s"
+                  },
+                  {
+                    "name": "executionWallTime",
+                    "time": "24.820s"
+                  },
+                  {
+                    "name": "processOutputsTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "networkTime",
+                    "time": "0s"
+                  }
+                ],
+                "name": "totalTime",
+                "time": "27.901s"
+              }
+            },
+            "commandExit": 0,
+            "cleanupExit": 0,
+            "AAorABRun": false,
+            "limits": "N1 functional/output/identity/cleanup admission only; no timing estimates, A/A stability or candidate performance clearance. Independent holds unchanged.",
+            "outerXML": {
+              "testcases": 0,
+              "note": "Benchmark child output leaves empty testsuites; actual coverage is the 42 validated raw benchmark rows and paired JSON, not XML cases."
+            },
+            "skipEvidence": "All42 expected N1 rows present, successful child exits, exact seven-leaf inventory and no --- SKIP markers.",
+            "statisticalSamples": 0,
+            "rawOutputScope": "42 N1 benchmark timing rows retained solely as functional diagnostics; excluded from statistical samples."
+          },
+          "scope": "Current opaque products and N1 functional identity/output/cleanup admission only. Zero statistical samples; no A/A stability or candidate performance clearance. A/A has a separate owner; independent runtime/worker and broad performance holds remain.",
+          "receipt": "x-tools-final-performance-1f0f3547c/matched-products-terminal.json"
         }
       }
     },
@@ -140887,6 +141034,75 @@
         "body": "Open one upstream PR for exact 65fa8c7b27, with DCO? It resolves pointer/interface global guards through their stored values and uses matching load identity for imported guard facts. Existing fixtures cover global guards and a visible reassignment. Five files change, +56/-8.\n\nThe selected guard must keep identifying the same lock while that lock is held. Checklocks tracks analyzed stores; ordinary named callees do not model mutation. The README documents this limit.\n\nThe Linux AMD64 NoGo fixture passed with zero failures or skips, and the local Mac Native fixture passed. Canonical Goimports, Buildifier and spelling checks passed. Independent review is clear.",
         "requestedAt": "2026-12-05T04:47:58.721531+00:00",
         "approvalScope": "Exact source, DCO certification with normal Tamir identity, and opening one upstream PR"
+      }
+    },
+    {
+      "id": "branch:fuse-helper-result-types",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+      "title": "Infer the FUSE helper syscall result types",
+      "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+      "group": "analysis",
+      "status": "Exact source review pending",
+      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
+      "summary": "One-file helper cleanup infers read/writev result types and removes sys/types.h. Focused strict LLVM 23/glibc 2.28 diagnostics and compile/link checks pass; full 377-source canonical/strict LLVM replay passed. One standalone opening/DCO decision is pending.",
+      "evidence": [
+        {
+          "label": "Exact native one-file source",
+          "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19"
+        },
+        {
+          "label": "Current focused compile/link qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47482171777"
+        },
+        {
+          "label": "Full 377-source LLVM replay passed",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47482910602/artifacts/15917900464"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+        "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "curatedAt": "2026-12-05T05:40:34.112307+00:00",
+        "nextAction": "Tamir reviews exact c2cdd45924 for opening one commit with DCO. Retain full default-GCC and C++ ARM limits. No upstream action before approval.",
+        "recheckCondition": "Exact contributor decision or root-owned qualification terminal.",
+        "qualification": {
+          "strictComparative": {
+            "artifact": 15916074463,
+            "status": 0,
+            "diagnostics": "empty",
+            "LLVM": 23,
+            "glibc": "2.28"
+          },
+          "currentFocusedRun": 47482171777,
+          "localFormat": "PASS",
+          "independentReview": "CLEAR",
+          "fullStrictRepositoryReplay": {
+            "run": 47482910602,
+            "state": "PASS",
+            "artifact": 15917900464,
+            "canonicalStatus": 0,
+            "strictStatus": 0,
+            "databaseRecords": 382,
+            "distinctWorkspaceSources": 377,
+            "scope": "5b shared DB plus changed FUSE diagnostic projection; no full default-GCC/C++ ARM claim"
+          }
+        },
+        "sourceAccess": "Exact native fork review/fuse-reply-result-type-current verified reachable by root; qualification projection has the same one-file diff."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+        "baseHead": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
+        "url": "https://github.com/tamird/gvisor/commit/c2cdd45924c5e39fd0a1b45a4e1406103ca80b19",
+        "title": "Open the FUSE helper result-type cleanup?",
+        "summary": "Open the one-file FUSE helper cleanup with DCO?",
+        "body": "Open one upstream PR for the one-file FUSE helper change c2cdd45924, with DCO? It infers the helper result from writev and the read result from read, then removes the unused sys/types.h include. This avoids the glibc 2.28 include-cleaner misattribution of ssize_t. The qualified projection contains the same one-file diff.\n\nStrict LLVM 23/glibc 2.28 comparative diagnostics are empty (status 0, artifact 15916074463); the current focused compile/link run 47482171777 passed. Local formatting and independent review passed. The full strict LLVM replay 47482910602 passed: 382 database records cover 377 distinct workspace C/C++ sources, canonical and strict status 0. Full default-GCC lint and C++ ARM qualification are not claimed.",
+        "requestedAt": "2026-12-05T05:40:34.112307+00:00",
+        "approvalScope": "Exact one-commit source, DCO and opening one upstream PR"
       }
     }
   ],
@@ -167023,10 +167239,27 @@
       "title": "Audit and enable x/tools analysis passes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
+      "updatedAt": "2026-12-05T05:40:34.112307+00:00",
       "group": "analysis",
       "summary": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
       "findings": [
+        {
+          "text": "Current control 47479134946 and candidate 47479264325 release products are built and hash-bound. Functional admission 47481759239 passed 42 unique N1 children across all seven original leaves with both installed runtimes, verified nine members per runtime/common drivers, local TestRunner and cleanup 0. These are functional diagnostics, not statistical samples; A/A stability and candidate performance remain unestablished. Older performance results are not rebound to this source.",
+          "evidence": [
+            {
+              "label": "Control opaque products",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47479134946"
+            },
+            {
+              "label": "Candidate opaque products",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47479264325"
+            },
+            {
+              "label": "Seven-leaf functional admission only",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47481759239/artifacts/15916447157"
+            }
+          ]
+        },
         {
           "text": "Final analyzer performance input preflight47478214715 passed graph/configuration only: Linux AMD64 canonical opaque release and syscall benchmark labels share fastbuild/stamp=false compiler options. Candidate1f0f and control7f7ff identities are guarded at checkout; no products, workload visits or measurements exist from this preflight. Current opaque release pair/common executable identities remain required before the existing seven-leaf functional admission. Older performance and fixture holds are unchanged.",
           "evidence": [
@@ -169724,6 +169957,144 @@
           "remainingDependency": "Actual current-source release/archive/common-executable identities are not yet produced. Old70cf/c5 products remain unusable for this final pair.",
           "scope": "GRAPH/CONFIGURATION only. No product builds, workload visits, measurements, stability or A/B result.",
           "receipt": "x-tools-final-performance-1f0f3547c/configured-inputs-terminal.json"
+        },
+        "matchedCurrentPerformanceProducts": {
+          "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+          "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+          "control": {
+            "source": "0be8d8b7bed89bb59393cc42c777e91190c06e47",
+            "run": 47479134946,
+            "artifact": 15914543994,
+            "archiveSha256": "b0b7e29b51249d920b88497b83627b27c8a27da36ce2efb8cdf472a31c0a683f",
+            "archiveBytes": 40458832,
+            "members": {
+              "runsc": "c85bfc764854388a1417a21aae76ffe7ce2c8a9c053b734da917652467e86988",
+              "containerd-shim-runsc-v1": "ed1bfe62330221544e77ed74d2dffe31a1f21aeeca65a1a574a966bd96372af0",
+              "gvisor-bin/checkpointgofer": "8efb08b14cb187f42cd2b0b308ff256c91b7d06bd8c3f18e23d827bc269aa3c9",
+              "gvisor-bin/runsc-metric-server": "e01299a68de27fc3befce6ce00e7ed5cee6455177fb0d68cf6eac5248b741b68",
+              "gvisor-bin/runsc-netgofer": "b3b9ad363080aeaa28b0c0a723e1958f9270e2470dd188f92a17bea09eb963f7",
+              "gvisor-bin/runsc-fd-parking": "c367c27ce0da4ce8529c9ba0b091eda0e159e966062137e963d451c37d25880a",
+              "gvisor-bin/gvisor-sentry-prewarmer": "8308bb041743dcd48fd5a60ee50f6cefb53721926d5b8a2b7befd1347e6d659b",
+              "gvisor-bin/gvisor-proc-umounter": "f8bcc91a9ea695c817cab5e401f93d02b791717385c95ac5d4d9b4d2ff42f7ab",
+              "gvisor-bin/gvisor_sentry": "4f2cdc28e1e819cacb05853472847a48234f7df742458e6cea7eeadd898da341"
+            }
+          },
+          "candidate": {
+            "source": "f951050f07d53ca2c4a12a11bd406cf1f30eecf7",
+            "run": 47479264325,
+            "artifact": 15915720271,
+            "archiveSha256": "104373bb52ced8cd18dbb45e6567b593f923135c0d6a2674aa90285a2bce6529",
+            "archiveBytes": 40488585,
+            "members": {
+              "runsc": "b2a74e230d17a66cae41aa76d1ac477ee5b949874e86437194dcd5262997b8a4",
+              "containerd-shim-runsc-v1": "22889c968858d1ad82ae3b13b73723703008ec452f0325429845d84c29b55323",
+              "gvisor-bin/checkpointgofer": "8cafc4fdedc1ba725850a48faa45be402244d822f270f9361b324374c56920ad",
+              "gvisor-bin/runsc-metric-server": "4ca0639ae0ace900a538f9e00177a5905ab6ee806e71c55b53f6eaa1b38a7573",
+              "gvisor-bin/runsc-netgofer": "6d9bb7c21fe9b90a92261c3d9be5ffa3e58c938242a9328f262d0f79c360e419",
+              "gvisor-bin/runsc-fd-parking": "c367c27ce0da4ce8529c9ba0b091eda0e159e966062137e963d451c37d25880a",
+              "gvisor-bin/gvisor-sentry-prewarmer": "8308bb041743dcd48fd5a60ee50f6cefb53721926d5b8a2b7befd1347e6d659b",
+              "gvisor-bin/gvisor-proc-umounter": "f8bcc91a9ea695c817cab5e401f93d02b791717385c95ac5d4d9b4d2ff42f7ab",
+              "gvisor-bin/gvisor_sentry": "75109104eaa44a816a08934a3dd15aac3b25ffe282b6617111763b2b08734927"
+            }
+          },
+          "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+          "commonCSha256": "bce2dbbe3676e50ea1e3e4bb90175a71b8a33a52663fa1cf38c0be8567a6857c",
+          "functionalAdmission": {
+            "source": "94f8059d911414977469f1ac7279114c7320b3e6",
+            "run": 47481759239,
+            "artifact": 15916447157,
+            "nativeControl": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+            "nativeCandidate": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+            "result": "PASS: functional admission only",
+            "allInstalledProductHashesVerified": true,
+            "installedFilesPerRuntime": 9,
+            "commonGoSha256": "281733832f3a71aca6950ab526a36431c408b004b3e847474dd6a43cccf6fff0",
+            "commonCSha256": "bce2dbbe3676e50ea1e3e4bb90175a71b8a33a52663fa1cf38c0be8567a6857c",
+            "freshChildren": 42,
+            "uniquePIDs": 42,
+            "rows": 42,
+            "iterationsPerRow": 1,
+            "cases": [
+              "Syscallbench/syscall.getpid",
+              "Syscallbench/syscall.getpidopt",
+              "SyscallUnderSeccomp/cacheable.false",
+              "SyscallUnderSeccomp/cacheable.true",
+              "ForkUnderSeccomp/seccomp.none",
+              "ForkUnderSeccomp/seccomp.cacheable",
+              "ForkUnderSeccomp/seccomp.uncacheable"
+            ],
+            "bothRuntimeCommandsVerified": true,
+            "runtimeProbes": [
+              "runc",
+              "benchmark-baseline",
+              "benchmark-candidate"
+            ],
+            "loadedImages": [
+              [
+                "sha256:b92841763c5c2140a20eeb2a44e94ebb0e80fd51d9d6b5895ea72fa999525d68",
+                "amd64"
+              ],
+              [
+                "sha256:b3912f506d92ab0350d4497c11d9919b0f9bd14dc83c7a253b483b85930ab76b",
+                "amd64"
+              ]
+            ],
+            "placement": {
+              "strategy": "local",
+              "hostname": "ip-10-0-131-198",
+              "timingBreakdown": {
+                "child": [
+                  {
+                    "name": "parseTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "fetchTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "queueTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "uploadTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "setupTime",
+                    "time": "3.077s"
+                  },
+                  {
+                    "name": "executionWallTime",
+                    "time": "24.820s"
+                  },
+                  {
+                    "name": "processOutputsTime",
+                    "time": "0s"
+                  },
+                  {
+                    "name": "networkTime",
+                    "time": "0s"
+                  }
+                ],
+                "name": "totalTime",
+                "time": "27.901s"
+              }
+            },
+            "commandExit": 0,
+            "cleanupExit": 0,
+            "AAorABRun": false,
+            "limits": "N1 functional/output/identity/cleanup admission only; no timing estimates, A/A stability or candidate performance clearance. Independent holds unchanged.",
+            "outerXML": {
+              "testcases": 0,
+              "note": "Benchmark child output leaves empty testsuites; actual coverage is the 42 validated raw benchmark rows and paired JSON, not XML cases."
+            },
+            "skipEvidence": "All42 expected N1 rows present, successful child exits, exact seven-leaf inventory and no --- SKIP markers.",
+            "statisticalSamples": 0,
+            "rawOutputScope": "42 N1 benchmark timing rows retained solely as functional diagnostics; excluded from statistical samples."
+          },
+          "scope": "Current opaque products and N1 functional identity/output/cleanup admission only. Zero statistical samples; no A/A stability or candidate performance clearance. A/A has a separate owner; independent runtime/worker and broad performance holds remain.",
+          "receipt": "x-tools-final-performance-1f0f3547c/matched-products-terminal.json"
         }
       },
       "comparisons": [
@@ -185180,5 +185551,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T04:47:58.721531+00:00"
+  "updatedAt": "2026-12-05T05:40:34.112307+00:00"
 }
