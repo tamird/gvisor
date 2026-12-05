@@ -436,6 +436,8 @@ func main() {
 						return predeclared[basic], fmt.Sprintf("(*%s)(&%s.%s)", basic, recv, name)
 					}
 					hasValues := false
+					// Checkpoint ownership covers these direct field accesses.
+					const stateFieldAccess = " // +checklocksignore: Serialization owns the field.\n"
 					emitLoadValue := func(name, typName string) {
 						fmt.Fprintf(outputFile, "	stateSourceObject.LoadValueTo(%d, (*%s)(nil), %s)\n", fields[name], typName, recv)
 						hasValues = true
@@ -446,13 +448,13 @@ func main() {
 					}
 					emitLoad := func(name string, typ ast.Expr) {
 						if suffix, arg := typedField(name, typ); suffix != "" {
-							fmt.Fprintf(outputFile, "	stateSourceObject.Load%s(%d, %s)\n", suffix, fields[name], arg)
+							fmt.Fprintf(outputFile, "	stateSourceObject.Load%s(%d, %s)"+stateFieldAccess, suffix, fields[name], arg)
 							return
 						}
-						fmt.Fprintf(outputFile, "	stateSourceObject.Load(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSourceObject.Load(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitLoadWait := func(name string, _ ast.Expr) {
-						fmt.Fprintf(outputFile, "	stateSourceObject.LoadWait(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSourceObject.LoadWait(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitComputeValue := func(name, typName string) {
 						used.requireType(typName, f, simpleMethods[method{ts.Name.Name, "save" + camelCased(name)}], simpleMethods[method{ts.Name.Name, "load" + camelCased(name)}])
@@ -466,10 +468,10 @@ func main() {
 					}
 					emitSave := func(name string, typ ast.Expr, wait bool) {
 						if suffix, arg := typedField(name, typ); suffix != "" && !wait {
-							fmt.Fprintf(outputFile, "	stateSinkObject.Save%s(%d, %s)\n", suffix, fields[name], arg)
+							fmt.Fprintf(outputFile, "	stateSinkObject.Save%s(%d, %s)"+stateFieldAccess, suffix, fields[name], arg)
 							return
 						}
-						fmt.Fprintf(outputFile, "	stateSinkObject.Save(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSinkObject.Save(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitZeroCheck := func(name string) {
 						fmt.Fprintf(outputFile, "	if !%sIsZeroValue(&%s.%s) { %sFailf(\"%s is %%#v, expected zero\", &%s.%s) }\n", statePrefix, recv, name, statePrefix, name, recv, name)
