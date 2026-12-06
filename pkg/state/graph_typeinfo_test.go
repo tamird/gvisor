@@ -170,6 +170,7 @@ func TestIsDirect(t *testing.T) {
 		reflect.TypeFor[directTestStruct](),
 		reflect.TypeFor[struct{ a [1]*int }](),
 		reflect.TypeFor[[1]directTestStruct](),
+		//nolint:fieldalignment // The trailing zero-size field distinguishes non-direct from direct layout.
 		reflect.TypeFor[struct {
 			p *int
 			z struct{}

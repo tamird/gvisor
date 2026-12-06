@@ -810,6 +810,7 @@ func (x *mapDirectHookNode) StateLoadValue(_ context.Context, slot int, v any) {
 	}
 }
 
+//nolint:fieldalignment // The first shared field exercises root aliases at zero byte offset.
 type mapDirectHookRoot struct {
 	shared int
 	dep    *int

@@ -53,6 +53,7 @@ func pagesPerHugePage() uint64 {
 
 // MemoryFile is a memmap.File whose pages may be allocated to arbitrary
 // users.
+//nolint:fieldalignment // Keep chunks last to preserve MapInternal's documented cache-line layout.
 type MemoryFile struct {
 	memmap.DefaultMemoryType
 	memmap.NoBufferedIOFallback

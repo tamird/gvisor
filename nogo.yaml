@@ -117,39 +117,39 @@ analyzers:
     internal:
       exclude:
         # CPU offsets, including self at zero, are fixed by hardware entry assembly.
-        - '^pkg/ring0/defs\.go:63:10$'
+        - '^pkg/ring0/defs\.go:64:10$'
         # CPUArchState offsets are fixed by entry_amd64.s.
-        - '^pkg/ring0/defs_amd64\.go:148:19$'
+        - '^pkg/ring0/defs_amd64\.go:150:19$'
         # kernelEntry offsets are fixed by entry_amd64.s and bluepill_amd64.s.
-        - '^pkg/ring0/defs_amd64\.go:106:18$'
+        - '^pkg/ring0/defs_amd64\.go:107:18$'
         # Preserve fastPathState's documented hot-field cache-line partitions.
-        - '^pkg/sentry/platform/systrap/metrics\.go:197:20$'
+        - '^pkg/sentry/platform/systrap/metrics\.go:198:20$'
         # SIOCETHTOOL requires the ifreq name before its data pointer.
-        - '^runsc/sandbox/network_unsafe\.go:31:12$'
+        - '^runsc/sandbox/network_unsafe\.go:32:12$'
         # KVM_SET_DEVICE_ATTR requires flags/group/attr/addr at offsets 0/4/8/16.
         # https://docs.kernel.org/virt/kvm/api.html#kvm-set-device-attr-kvm-get-device-attr
-        - '^pkg/sentry/platform/kvm/machine_amd64_unsafe\.go:132:8$'
+        - '^pkg/sentry/platform/kvm/machine_amd64_unsafe\.go:133:8$'
         # eface mirrors the runtime interface layout read by kernelAddr.
-        - '^pkg/ring0/kernel_unsafe\.go:22:12$'
+        - '^pkg/ring0/kernel_unsafe\.go:23:12$'
         # Keep chunks last to preserve MapInternal's documented cache-line layout.
-        - '^pkg/sentry/pgalloc/pgalloc\.go:56:17$'
+        - '^pkg/sentry/pgalloc/pgalloc\.go:57:17$'
         # Reader and Writer keep pool at the allocation base for SetFinalizer.
-        - '^pkg/compressio/compressio\.go:436:13$'
-        - '^pkg/compressio/compressio\.go:735:13$'
+        - '^pkg/compressio/compressio\.go:437:13$'
+        - '^pkg/compressio/compressio\.go:737:13$'
         # maptype mirrors Go's internal/abi.MapType prefix used by MapKeyHasher.
-        - '^pkg/sync/runtime_unsafe\.go:110:[0-9]+$'
+        - '^pkg/sync/runtime_unsafe\.go:111:[0-9]+$'
         # These fixtures test declaration-order binary encoding and padding.
-        - '^pkg/binary/binary_test\.go:(73|156):[0-9]+$'
+        - '^pkg/binary/binary_test\.go:(74|158):[0-9]+$'
         # The trailing zero-size field distinguishes non-direct from direct layout.
-        - '^pkg/state/graph_typeinfo_test\.go:173:[0-9]+$'
+        - '^pkg/state/graph_typeinfo_test\.go:174:[0-9]+$'
         # Keep the embedded ring entry at a nonzero container offset in this fixture.
-        - '^pkg/ilist/ring_test\.go:21:[0-9]+$'
+        - '^pkg/ilist/ring_test\.go:22:[0-9]+$'
         # Type1 exercises non-packed multi-field and padding marshal layouts.
-        - '^tools/go_marshal/test/test\.go:27:[0-9]+$'
+        - '^tools/go_marshal/test/test\.go:28:[0-9]+$'
         # The first shared field exercises root aliases at zero byte offset.
-        - '^pkg/state/graph_decode_callbacks_test\.go:813:[0-9]+$'
+        - '^pkg/state/graph_decode_callbacks_test\.go:814:[0-9]+$'
         # These AIO structs separate caller and async-goroutine state by cache line.
-        - '^pkg/sentry/pgalloc/save_restore\.go:(651|1343|1448):[0-9]+$'
+        - '^pkg/sentry/pgalloc/save_restore\.go:(652|1345|1451):[0-9]+$'
     generated:
       exclude:
         # Shard padding separates mutation and lookup data into cache lines.

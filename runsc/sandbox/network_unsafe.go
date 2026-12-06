@@ -28,6 +28,7 @@ type ethtoolValue struct {
 	val uint32
 }
 
+//nolint:fieldalignment // SIOCETHTOOL requires the ifreq name before its data pointer.
 type ifreq struct {
 	ifrName [unix.IFNAMSIZ]byte
 	ifrData *ethtoolValue
