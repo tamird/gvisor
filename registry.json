@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T12:59:34.135897+00:00",
+    "updatedAt": "2026-12-06T13:10:19.388502+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114621,8 +114621,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T12:59:34.135897+00:00",
-      "summary": "Public head f069808da is conflicted. Fork 8bf3b74b3 merges cleanly with cc70dfc371 and passes AMD64 delayed-ACK, ACK timing and RACK tests. Connection setup used 150 versus 163 allocations. A 24-pair benchmark detected no throughput difference: upload 1.988 vs 1.986 GB/s (p=.911), download 2.332 vs 2.446 GB/s (p=.690). The intervals leave smaller effects unresolved.",
+      "updatedAt": "2026-12-06T13:10:19.388502+00:00",
+      "summary": "Public head f069808da is conflicted. Standalone a9c579685 covers the landed delayed-ACK timer in both fresh initialization and restoration. Exact tcp_test and the AMD64 delayed ACK, ACK timing and RACK targets passed. Independent review found no runtime blocker. The allocation optimization is a separate patch.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114675,14 +114675,26 @@
         {
           "label": "Reconstructed exact release file checksums",
           "url": "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
+        },
+        {
+          "label": "Exact standalone TCP package tests passed",
+          "url": "https://app.buildbuddy.io/invocation/3030889f-f206-4989-9cbf-8670144d38f7"
+        },
+        {
+          "label": "Exact standalone delayed-ACK, ACK timing and RACK passed",
+          "url": "https://app.buildbuddy.io/invocation/40ac3bb1-4da8-4f44-964f-fe63fc0666c6"
+        },
+        {
+          "label": "Separate optimization with simplified test fixtures",
+          "url": "https://github.com/tamird/gvisor/commit/1e44ad455"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public head f069808da is conflicted. Fork 8bf3b74b3 merges cleanly with cc70dfc371 and passes AMD64 delayed-ACK, ACK timing and RACK tests. Connection setup used 150 versus 163 allocations. A 24-pair benchmark detected no throughput difference: upload 1.988 vs 1.986 GB/s (p=.911), download 2.332 vs 2.446 GB/s (p=.690). The intervals leave smaller effects unresolved.",
-        "nextAction": "Review the substantive delayed-ACK reconciliation and the separately measured timer callback change before requesting approval to update the PR.",
+        "disposition": "Public head f069808da is conflicted. Standalone a9c579685 covers the landed delayed-ACK timer in both fresh initialization and restoration. Exact tcp_test and the AMD64 delayed ACK, ACK timing and RACK targets passed. Independent review found no runtime blocker. The allocation optimization is a separate patch.",
+        "nextAction": "Tamir reviews the exact amendment. Root rechecks the public head and current master before any approved delivery.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114709,7 +114721,7 @@
           "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Independent review completes or the exact source changes.",
+        "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114735,12 +114747,12 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T12:59:34.135897+00:00",
+        "curatedAt": "2026-12-06T13:10:19.388502+00:00",
         "currentConflictRequirements": {
           "state": "Public conflict reconciled on fork; substantive source review remains",
           "owner": "root"
         },
-        "candidateHead": "8bf3b74b3167b3d4d9fc543852da6c67ef32ac47",
+        "candidateHead": "a9c579685e406aefe866f702d738ff647aeb848e",
         "iperfSameSourceControl": {
           "run": "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b",
           "report": "https://app.buildbuddy.io/invocation/32fb133b-bb5b-4bdf-a6c1-a00cedde3a29",
@@ -114754,7 +114766,8 @@
           "protocolResult": "One same-worker diagnostic compared adaptive and fixed counts. Process time fell from 136.27s to 75.42s. Fixed-count upload and download retained 37.06s and 33.30s of timed transfer, respectively. Observed aggregate CPU steal was 8.22% and 9.62% in these two visits. This establishes a feasible run budget, not stability.",
           "fixedControl": "https://app.buildbuddy.io/invocation/4c28ee4f-c952-48bc-a3eb-fbb3106f69ea",
           "fixedControlProtocol": "80 million KiB per direction, one warmup pair, 24 retained pairs, 110-minute outer deadline."
-        }
+        },
+        "optimizationHead": "1e44ad455e5245591c35f09f48619b890833aa90"
       },
       "settledReviews": [
         {
@@ -114823,7 +114836,18 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Independent review completes or the exact source changes."
+      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "title": "Update #17286 to account for the delayed-ACK timer?",
+        "head": "a9c579685e406aefe866f702d738ff647aeb848e",
+        "baseHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
+        "url": "https://github.com/tamird/gvisor/commit/a9c579685",
+        "requestedAt": "2026-12-06T13:10:19.388502+00:00",
+        "summary": "One commit clears the conflict and applies the timer wakeup fix to delayed ACK.",
+        "body": "The new delayed-ACK timer now uses the same wakeup handling on setup and restore. TCP package tests and the AMD64 delayed-ACK, ACK timing and RACK suites passed. Independent source review found no runtime blocker. The keepalive packetimpact regression ran on the earlier revision. The PR description will include COMPATIBILITY:SYNTHETIC because no affected real-world application has been identified. Approval includes DCO.\n\n`git range-diff f069808da^! a9c579685^!`"
+      }
     },
     {
       "id": "pr:17287",
@@ -145630,15 +145654,19 @@
         {
           "label": "Exact source-only try-acquire series",
           "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...9d3bc8bf7"
+        },
+        {
+          "label": "ARM64 recovery for the 168 unfinished targets",
+          "url": "https://app.buildbuddy.io/invocation/7470b3dc-7d82-4869-905a-2d36b0989641"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
         "sourceBase": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
-        "curatedAt": "2026-12-06T12:59:34.135897+00:00",
-        "nextAction": "Collect the existing full ARM64 analyzer result. The source-only comparison matches the qualified patch. The bulk TCP same-source control showed early/late drift, so candidate timing awaits a better-controlled worker.",
-        "recheckCondition": "ARM64 analyzer reaches a terminal result, prerequisite source changes, or a better-controlled worker is available.",
+        "curatedAt": "2026-12-06T13:10:19.388502+00:00",
+        "nextAction": "Collect the existing recovery for the 168 missing ARM64 targets. The retained log passed the other 731 before runner memory pressure and timeout. The bulk TCP timing hold still requires a better-controlled worker.",
+        "recheckCondition": "The 168-target ARM64 recovery completes, prerequisite source changes, or a better-controlled worker is available.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -193117,5 +193145,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T12:59:34.135897+00:00"
+  "updatedAt": "2026-12-06T13:10:19.388502+00:00"
 }
