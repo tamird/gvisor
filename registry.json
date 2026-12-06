@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:32:11.113775+00:00",
+    "updatedAt": "2026-12-06T13:39:12.629019+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -131603,7 +131603,7 @@
         "manualMatrixRoutingGap": {
           "submittedSource": "7dc3be9e22c41a9224d2d042649d8de701041322",
           "scope": "Follow-on matrix coverage/routing, not an additional smoke-test blocker or a green matrix claim",
-          "finding": "The analyzed KVM syscall routing patch is on the active fork pilot branch, which uses Ubuntu 24.04 in both manual actions. Ordinary KVM syscall tests request the private pool; compile actions did not request it in the exact AMD64 graph. Maintained manual GPU coverage and an ARM64 KVM worker remain open.",
+          "finding": "The exact pilot branch routes the sampled KVM TestRunner actions to the private pool on AMD64 and ARM64. Systrap and shared C++ compile actions omit that pool. Manual GPU coverage and an ARM64 KVM executor remain separate requirements.",
           "localFollowup": "Published to the fork pilot branch in 7dc3be9e22.",
           "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
           "limits": "Action-graph analysis only. No managed action or device workload executed and no VM provisioned.",
@@ -132457,6 +132457,10 @@
         {
           "label": "Exact AMD64 KVM and systrap action graph",
           "url": "https://app.buildbuddy.io/invocation/906461d0-3a4c-448b-8063-de20cd912931"
+        },
+        {
+          "label": "Exact ARM64 KVM and systrap action graph",
+          "url": "https://app.buildbuddy.io/invocation/188c0a4f-7efa-4268-98ec-1b1b63741da8"
         }
       ],
       "additionalReviews": []
@@ -145583,13 +145587,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-try-acquire",
-      "head": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
+      "head": "6905313cf9bd2f321d269f83addfb115a9c0fe5a",
       "title": "Track explicit try-acquire annotations",
-      "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...9d3bc8bf7",
+      "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...6905313cf",
       "group": "analysis",
       "status": "Held for prerequisite layering",
-      "updatedAt": "2026-12-06T13:22:27.557875+00:00",
-      "summary": "All 899 NoGo targets passed on each ISA for the analyzer layer. ARM64 results span three disjoint runs. Independent review found two uncovered soundness gaps: unsupported conditional calls can lose the lock effect, and the success edge ignores a rejected acquisition.",
+      "updatedAt": "2026-12-06T13:39:12.629019+00:00",
+      "summary": "The checker reports unsupported direct calls and duplicate acquisitions on a success edge. The five focused targets passed on each ISA, including the existing fixture extended for both diagnostics. The source-only patch matches the tested overlay. The full corpus and function-suppression prerequisite remain open.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -145678,15 +145682,31 @@
         {
           "label": "Pinned driver vDSO compiler preflight",
           "url": "https://app.buildbuddy.io/invocation/1b4aeb60-b1af-4a8f-84b4-84343d6a7fbe"
+        },
+        {
+          "label": "Corrected source-only try-acquire patch",
+          "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...6905313cf"
+        },
+        {
+          "label": "Five focused targets passed on each architecture",
+          "url": "https://app.buildbuddy.io/invocation/4daa5a53-3dbe-4f6b-9a3b-38d5a57156c4"
+        },
+        {
+          "label": "Full AMD64 analyzer corpus",
+          "url": "https://app.buildbuddy.io/invocation/2edc9f6f-660d-46f2-9d81-0af2a75ebef5"
+        },
+        {
+          "label": "Full ARM64 analyzer corpus",
+          "url": "https://app.buildbuddy.io/invocation/5064a5f1-f142-4773-a676-35ef18105c7d"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
+        "sourceHead": "6905313cf9bd2f321d269f83addfb115a9c0fe5a",
         "sourceBase": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
-        "curatedAt": "2026-12-06T13:22:27.557875+00:00",
-        "nextAction": "Report unsupported direct conditional acquisitions and rejected success-edge lock updates. Extend the existing fixture for those cases and qualify the revised analyzer.",
-        "recheckCondition": "Revised scoped analyzer and fixtures pass, or the function-suppression prerequisite changes.",
+        "curatedAt": "2026-12-06T13:39:12.629019+00:00",
+        "nextAction": "Collect exact full-corpus results on AMD64 and ARM64. Keep the publication dependency on function-level suppression removal.",
+        "recheckCondition": "Both existing full-corpus runs finish or the prerequisite source changes.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -145969,7 +145989,8 @@
           "corpus": "https://app.buildbuddy.io/invocation/76447046-6321-49cd-8984-d4d8ccb76b2c",
           "tmpfs": "https://app.buildbuddy.io/invocation/6607aaf8-e5b3-48a2-a4c2-86f7cab10706",
           "nextAction": "Collect the existing corpus and tmpfs runs. Keep try-acquire behind suppression removal and the RWMutex audit."
-        }
+        },
+        "disposition": "The checker reports unsupported direct calls and duplicate acquisitions on a success edge. The five focused targets passed on each ISA, including the existing fixture extended for both diagnostics. The source-only patch matches the tested overlay. The full corpus and function-suppression prerequisite remain open."
       },
       "settledReviews": [
         {
@@ -193160,5 +193181,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:32:11.113775+00:00"
+  "updatedAt": "2026-12-06T13:39:12.629019+00:00"
 }
