@@ -345,7 +345,7 @@ def feedback_evidence(value: object) -> object:
 
 
 def reviewer_handoff(prs: list[dict], previous: dict) -> list[dict]:
-    """Put human feedback before routine checks, without treating replies as resolution."""
+    """Queue review feedback for triage without treating replies as resolution."""
     nodes, branches = registry_source_indexes()
     prior = {(pr.get("repo", REPO), pr["number"]): pr for source in previous.get("prs", [])
              for pr in (source, *source.get("imports", []))}
@@ -389,13 +389,22 @@ def reviewer_handoff(prs: list[dict], previous: dict) -> list[dict]:
             if closed and item["kind"] not in {"comment", "review"}:
                 continue
             author = item.get("author") or {}
-            if author.get("__typename") != "User" or author.get("login") == OWNER or not item.get("body", "").strip():
+            bot_review = author.get("__typename") == "Bot" and item["kind"] in {"review", "inline"}
+            if (not (author.get("__typename") == "User" or bot_review)
+                    or author.get("login") == OWNER or not item.get("body", "").strip()):
                 continue
+            if bot_review:
+                if closed or item.get("isResolved"):
+                    continue
+                if (item["kind"] == "inline" and (last := latest.get(item["threadId"]))
+                        and (last.get("author") or {}).get("login") == OWNER
+                        and last["createdAt"] >= item.get("updatedAt", item["createdAt"])):
+                    continue
             changed = any(item.get(field) != old.get(item["id"], {}).get(field)
                           for field in ("body", "state", "updatedAt"))
             prior_record = pending.get((*key, item["id"]))
             awaiting_author = False
-            if item["kind"] == "inline":
+            if item["kind"] == "inline" and not bot_review:
                 last = latest[item["threadId"]]
                 if last["id"] == item["id"] and not item["isResolved"]:
                     awaiting_author = not triaged
@@ -431,7 +440,10 @@ def reviewer_handoff(prs: list[dict], previous: dict) -> list[dict]:
             last_scan = previous.get("checkedAt")
             fresh = changed and (key in prior or bool(last_scan and item.get("updatedAt")
                     and datetime.fromisoformat(item["updatedAt"]) > datetime.fromisoformat(last_scan)))
-            inspect = (current_discussion and not awaiting_author and not claimed and top_level_triage(item, prior_record or {}, fresh)
+            triage = top_level_triage(item, prior_record or {}, fresh) or (
+                bot_review and item["kind"] == "inline" and (fresh or bool((prior_record or {}).get("needsTriage")))
+            )
+            inspect = (current_discussion and not awaiting_author and not claimed and triage
                        and not any(reply.get("kind") == "reply" and reply.get("url") == item["url"]
                                    and (reply.get("postedURL") or reply.get("outcome") in {"posted", "answered-separately"})
                                    and reply.get("at")
@@ -446,7 +458,8 @@ def reviewer_handoff(prs: list[dict], previous: dict) -> list[dict]:
                          and pr.get("feedback", {}).get("complete") and prior_record["head"] == pr["head"] and not changed)}
             records.append({"repo": key[0], "number": key[1], "head": pr["head"], "sourceNumber": source["number"],
                             "owner": "Agent" if inspect or awaiting_author and not claimed else worker, **claim, "kind": item["kind"], "id": item["id"],
-                            **({"needsTriage": inspect} if item["kind"] in {"comment", "review"} else {}),
+                            **({"needsTriage": inspect} if bot_review or item["kind"] in {"comment", "review"} else {}),
+                            **({"automated": True} if bot_review else {}),
                             **({"rebaseRequested": True} if is_rebase else {}),
                             **({"createdAt": item["createdAt"]} if item.get("createdAt") else {}),
                             "url": item["url"], "author": author["login"], "updatedAt": item.get("updatedAt"),
@@ -456,7 +469,8 @@ def reviewer_handoff(prs: list[dict], previous: dict) -> list[dict]:
         if not pr.get("feedback", {}).get("complete"):
             visible = {item["id"] for item in items}
             for identity, record in pending.items():
-                if identity[:2] != key or identity[2] in visible or closed and not record.get("needsTriage"):
+                if (identity[:2] != key or identity[2] in visible
+                        or closed and (record.get("automated") or not record.get("needsTriage"))):
                     continue
                 retained = {**record, "head": pr["head"], "newOrChanged": False, "feedbackComplete": False}
                 if record.get("needsTriage") and not current_discussion:
@@ -1973,7 +1987,8 @@ def worker_handoff(snapshot: dict, incoming: list[dict]) -> dict:
             continue
         # Only a new or untriaged closing message survives a supplier PR closure.
         if source["status"] == "closed":
-            if row.get("needsTriage") and row["number"] == source["number"] and row["head"] == source["head"]:
+            if (row.get("needsTriage") and not row.get("automated")
+                    and row["number"] == source["number"] and row["head"] == source["head"]):
                 pending.append(row)
             continue
         imports = import_lineage(source) if row.get("needsTriage") else source.get("imports", [])
@@ -1981,7 +1996,8 @@ def worker_handoff(snapshot: dict, incoming: list[dict]) -> dict:
                    and pr.get("status") in {"open", "draft"} for pr in (source, *imports)):
             continue
         pending.append(row)
-    pending.sort(key=lambda row: (bool(row.get("claimed")), not row["awaitingAuthor"], not row.get("overdue"),
+    pending.sort(key=lambda row: (bool(row.get("claimed")), bool(row.get("automated")),
+                                  not row["awaitingAuthor"], not row.get("overdue"),
                                   row.get("updatedAt") or "", row["url"]))
     unclaimed = [row for row in pending if not row.get("claimed")]
     cleanup = snapshot.get("branchCleanup")

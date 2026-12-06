@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T05:18:46.981474+00:00",
+    "updatedAt": "2026-12-06T05:32:23.969180+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T05:18:46.981474+00:00",
+    "registryDate": "2026-12-06T05:32:23.969180+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -147192,21 +147192,46 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
-      "summary": "Open and mergeable. Focused BuildBuddy regression passed. Upstream Buildkite is pending.",
+      "updatedAt": "2026-12-06T05:32:23.969180+00:00",
+      "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. The local amendment passed the focused native regression.",
       "evidence": [
         {
           "label": "Focused regression",
           "url": "https://app.buildbuddy.io/invocation/31366551-5001-418a-bb80-0db00385d119"
+        },
+        {
+          "label": "CodeRabbit review",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967"
+        },
+        {
+          "label": "Amendment validation",
+          "url": "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
+        },
+        {
+          "label": "Inline finding",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "542ecd15b69ba1d11394af8411e1cc6597ce451e",
-        "stage": "Published; upstream CI and review",
-        "nextAction": "Check the native Buildkite result and respond to upstream review.",
-        "recheckCondition": "Buildkite completes, upstream review arrives, or the head changes.",
-        "curatedAt": "2026-12-06T04:57:26.663308+00:00"
+        "stage": "Verified automation feedback, revision ready",
+        "nextAction": "Publish the exact amended head after source approval.",
+        "recheckCondition": "Publication decision or new source review feedback.",
+        "curatedAt": "2026-12-06T05:32:23.969180+00:00",
+        "observedAt": "2026-12-06T05:32:23.969180+00:00",
+        "evidence": [
+          "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
+          "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
+          "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
+        ]
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Amend rules_go #4821 to 00d3ae584",
+        "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. Focused BuildBuddy validation passed.",
+        "body": "Approve amending #4821 to 00d3ae5845cbab032d9bf7a520daeb16ab3e7391?\n\ngit -C ~/code/rules_go range-diff 542ecd15b^! 00d3ae584^!\n\nhttps://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
       }
     },
     {
@@ -147220,21 +147245,41 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4822",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
-      "summary": "Open and mergeable. Focused BuildBuddy regression passed. Upstream Buildkite is pending.",
+      "updatedAt": "2026-12-06T05:32:23.969180+00:00",
+      "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. The local amendment passed the focused native regression.",
       "evidence": [
         {
           "label": "Focused regression",
           "url": "https://app.buildbuddy.io/invocation/9b826d33-6b49-401a-a06e-a0caf280c033"
+        },
+        {
+          "label": "CodeRabbit review",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4822#pullrequestreview-6208635351"
+        },
+        {
+          "label": "Amendment validation",
+          "url": "https://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "240de5af268ecd12451f3b67c1efec841357d9e7",
-        "stage": "Published; upstream CI and review",
-        "nextAction": "Check the native Buildkite result and respond to upstream review.",
-        "recheckCondition": "Buildkite completes, upstream review arrives, or the head changes.",
-        "curatedAt": "2026-12-06T04:57:26.663308+00:00"
+        "stage": "Verified automation feedback, revision ready",
+        "nextAction": "Publish the exact amended head after source approval.",
+        "recheckCondition": "Publication decision or new source review feedback.",
+        "curatedAt": "2026-12-06T05:32:23.969180+00:00",
+        "observedAt": "2026-12-06T05:32:23.969180+00:00",
+        "evidence": [
+          "https://github.com/bazel-contrib/rules_go/pull/4822#pullrequestreview-6208635351",
+          "https://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
+        ]
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Amend rules_go #4822 to 9de6cd6c4",
+        "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. Focused BuildBuddy validation passed.",
+        "body": "Approve amending #4822 to 9de6cd6c4be8e4dff1c7d6c8b4435c674cc7a276?\n\ngit -C ~/code/rules_go range-diff 240de5af2^! 9de6cd6c4^!\n\nhttps://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
       }
     }
   ],
@@ -192561,5 +192606,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T05:18:46.981474+00:00"
+  "updatedAt": "2026-12-06T05:32:23.969180+00:00"
 }

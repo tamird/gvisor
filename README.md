@@ -600,7 +600,8 @@ An owner can record its exact URL on the current head after reading the
 latest edit. An existing posted reply, routine re-review notices, and simple
 acknowledgements stay out of this queue. Dismissed reviews clear. This does
 not backfill every historical top-level message. An assigned `actionableComment`
-continues to use the existing explicit assignment mechanism.
+continues to use the existing explicit assignment mechanism. Automated review
+bodies and inline findings go to agent triage behind human feedback.
 
 After each repository completes, the log also emits `reviewerHandoffProvisional`
 with `requiresLiveRecheck`. If later collection or validation fails, recheck

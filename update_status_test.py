@@ -1644,10 +1644,21 @@ class CollectorHistoryTest(unittest.TestCase):
                              ("Agent", True, True))
             previous = {"prs": [copy.deepcopy(pr)], "reviewerHandoff": first}
             self.assertFalse(updater.reviewer_handoff([pr], previous)[0]["newOrChanged"])
-            bot = {**finding, "id": "bot", "createdAt": LATER,
-                   "author": {"login": "review-bot", "__typename": "Bot"}}
-            pr["feedback"]["items"].append(bot)
-            self.assertTrue(updater.reviewer_handoff([pr], previous)[0]["awaitingAuthor"])
+            bot = {**finding, "id": "bot", "threadId": "bot-thread", "createdAt": LATER, "updatedAt": LATER,
+                   "url": pr["url"] + "#discussion_r2", "author": {"login": "review-bot", "__typename": "Bot"}}
+            bot_review = {**bot, "id": "bot-review", "kind": "review", "state": "COMMENTED"}
+            pr["feedback"]["items"].extend((bot, bot_review))
+            handoff = updater.reviewer_handoff([pr], previous)
+            self.assertEqual([item["id"] for item in handoff if item["awaitingAuthor"]], ["finding"])
+            self.assertEqual({item["id"] for item in handoff if item.get("needsTriage")}, {"bot", "bot-review"})
+            recorded = {"prs": [copy.deepcopy(pr)], "reviewerHandoff": handoff}
+            self.assertEqual({item["id"] for item in updater.reviewer_handoff([pr], recorded)
+                              if item.get("needsTriage")}, {"bot", "bot-review"})
+            bot_reply = {**bot, "id": "bot-reply", "author": {"login": "tamird", "__typename": "User"}}
+            pr["feedback"]["items"].append(bot_reply)
+            self.assertEqual({item["id"] for item in updater.reviewer_handoff([pr], recorded)
+                              if item.get("needsTriage")}, {"bot-review"})
+            pr["feedback"]["items"] = [finding]
             binding = {field: pr.get(field) for field in (
                 "reviewDecision", "approvedHead", "approvedAt", "headCommittedAt", "headIntroducedAt",
                 "headHistoryComplete", "threads", "feedback")}
@@ -1790,6 +1801,13 @@ class CollectorHistoryTest(unittest.TestCase):
             return {"prs": [copy.deepcopy(pr)], "reviewerHandoff": updater.reviewer_handoff([pr], previous)}
 
         with mock.patch.object(updater, "REGISTRY", {"nodes": [node]}):
+            bot = {**comment, "id": "bot-review", "kind": "review", "state": "COMMENTED",
+                   "author": {"login": "review-bot", "__typename": "Bot"}}
+            open_pr = {**pr, "status": "open", "feedback": {"complete": True, "items": [bot]}}
+            before["reviewerHandoff"] = updater.reviewer_handoff([open_pr], before)
+            self.assertEqual([item["id"] for item in before["reviewerHandoff"]], ["bot-review"])
+            partial = {**pr, "feedback": {"complete": False, "items": [comment]}}
+            self.assertEqual([item["id"] for item in updater.reviewer_handoff([partial], before)], [comment["id"]])
             for prior in (before, refresh(before)):
                 work = updater.worker_handoff(refresh(prior), [])
                 self.assertEqual((work["nextWork"]["id"], work["unclaimed"]), (comment["id"], 1))
@@ -1813,10 +1831,17 @@ class CollectorHistoryTest(unittest.TestCase):
             def advance(previous: dict) -> dict:
                 return {"prs": [copy.deepcopy(pr)], "reviewerHandoff": updater.reviewer_handoff([pr], previous)}
 
-            first = advance(old)
-            row = updater.worker_handoff(first, [])["nextWork"]
+            bot = {**message, "id": "bot-review", "kind": "review", "state": "COMMENTED", "updatedAt": OLD,
+                   "author": {"login": "review-bot", "__typename": "Bot"}}
+            pr["feedback"]["items"].append(bot)
+            bot_and_human = advance(old)
+            self.assertEqual({item["id"] for item in bot_and_human["reviewerHandoff"] if item.get("needsTriage")},
+                             {message["id"], "bot-review"})
+            row = updater.worker_handoff(bot_and_human, [])["nextWork"]
             self.assertEqual((row["id"], row["owner"], row["needsTriage"], row["awaitingAuthor"]),
                              (message["id"], "Agent", True, False))
+            pr["feedback"]["items"].pop()
+            first = advance(old)
             del first["reviewerHandoff"][0]["needsTriage"]  # A published snapshot from before this change.
             self.assertEqual(updater.worker_handoff(advance(first), [])["nextWork"]["id"], message["id"])
             pr["feedback"]["items"].append({**message, "id": "unrelated", "body": "Other changes landed.",
