@@ -533,6 +533,7 @@ func (vfs *VirtualFilesystem) propagateUmount(mnts []*Mount) []*Mount {
 	processed := make(map[*Mount]int)
 
 	// Iterate through the mounts from the leafs back to the root.
+	//nolint:slicesbackward // Indexing keeps the mountMu checks in the locked function.
 	for i := len(mnts) - 1; i >= 0; i-- {
 		mnt := mnts[i]
 		// If a mount has already been visited we know all its peers and followers
