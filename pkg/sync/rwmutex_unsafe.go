@@ -28,11 +28,14 @@ type CrossGoroutineRWMutex struct {
 	// We use CrossGoroutineMutex rather than Mutex because the lock
 	// annotation instrumentation in Mutex will trigger false positives in
 	// the race detector when called inside of RaceDisable.
-	w           CrossGoroutineMutex
-	writerSem   uint32 // semaphore for writers to wait for completing readers
-	readerSem   uint32 // semaphore for readers to wait for completing writers
-	readerCount int32  // number of pending readers
-	readerWait  int32  // number of departing readers
+	w         CrossGoroutineMutex
+	writerSem uint32 // semaphore for writers to wait for completing readers
+	readerSem uint32 // semaphore for readers to wait for completing writers
+	// TODO: Migrate these counters with the RWMutex lock contracts.
+	//nolint:atomictypes
+	readerCount int32 // number of pending readers
+	//nolint:atomictypes
+	readerWait int32 // number of departing readers
 }
 
 const rwmutexMaxReaders = 1 << 30
