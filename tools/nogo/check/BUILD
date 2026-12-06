@@ -39,7 +39,6 @@ go_library(
         "@org_golang_x_tools//go/analysis/passes/cgocall:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/directive:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/errorsas:go_default_library",
-        "@org_golang_x_tools//go/analysis/passes/fieldalignment:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/httpresponse:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/inline:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/loopclosure:go_default_library",
@@ -66,6 +65,7 @@ go_test(
     embed = [":check"],
     deps = [
         "//pkg/zip",
+        "//tools/nogo/checklayout",
         "//tools/nogo/facts",
         "//tools/nogo/flags",
         "@org_golang_x_tools//go/analysis:go_default_library",

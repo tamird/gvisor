@@ -50,6 +50,7 @@ nogo(
     go_mod = "//:go.mod",
     visibility = ["//visibility:public"],
     deps = [
+        "//tools/nogo/checklayout",
         "@org_golang_x_tools//go/analysis/passes/appends",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/atomicalign",
@@ -57,7 +58,6 @@ nogo(
         "@org_golang_x_tools//go/analysis/passes/copylock",
         "@org_golang_x_tools//go/analysis/passes/deepequalerrors",
         "@org_golang_x_tools//go/analysis/passes/defers",
-        "@org_golang_x_tools//go/analysis/passes/fieldalignment",
         "@org_golang_x_tools//go/analysis/passes/framepointer",
         "@org_golang_x_tools//go/analysis/passes/gofix",
         "@org_golang_x_tools//go/analysis/passes/hostport",
