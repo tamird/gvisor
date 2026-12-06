@@ -27,3 +27,25 @@ actions:
           bazel test --config=buildbuddy --config="$platform" \
             --keep_going --build_tests_only \
             --strategy=TestRunner=remote "${options[@]}" "${targets[@]}"
+
+  - name: Bazel benchmark repeatability
+    container_image: ubuntu-24.04
+    timeout: 20m
+    steps:
+      - run: |
+          set -euo pipefail
+          target=${QUALIFICATION_TARGET:?Set QUALIFICATION_TARGET}
+          [[ "$target" == //* ]]
+          repetitions=${QUALIFICATION_REPETITIONS:-12}
+          [[ "$repetitions" == 1 || "$repetitions" == 12 ]]
+          allowed=$(awk '$1 == "Cpus_allowed_list:" { print $2 }' /proc/self/status)
+          cpu=${allowed%%[-,]*}
+          [[ "$cpu" =~ ^[0-9]+$ ]]
+          taskset -c "$cpu" taskset -pc 0
+          # Reuse remote build outputs and run fresh benchmark processes on one runner CPU.
+          bazel test --config=buildbuddy --config=x86_64 \
+            --test_strategy=standalone --local_test_jobs=1 --nocache_test_results \
+            --test_output=all --runs_per_test="$repetitions" \
+            "--run_under=taskset -c $cpu" --test_arg='-test.run=^$' \
+            "--test_arg=-test.bench=${QUALIFICATION_BENCHMARK:?Set QUALIFICATION_BENCHMARK}" \
+            --test_arg=-test.benchtime=5x "$target"
