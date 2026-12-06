@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T11:12:36.083051+00:00",
+    "updatedAt": "2026-12-06T11:15:07.244269+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -170350,8 +170350,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T11:03:50.593331+00:00",
-      "summary": "The function-wide Checklocks suppression removal now has a fork revision with the original checkpoint scan. A single unlock carries a line-level exception for the synchronous callback. The focused pgalloc analyzer and correctness tests passed, and independent review verified the original scanner behavior. Earlier disk-backed timing results remain evidence for the superseded scanner rewrite.",
+      "updatedAt": "2026-12-06T11:15:07.244269+00:00",
+      "summary": "The function-wide Checklocks suppression removal at ac83a7d66 keeps the original checkpoint scan with one line-level exception. Focused pgalloc tests and independent review passed. VFS, overlay, pipe, sync and locking suites passed on both architectures. Three systrap mount and pivot-root targets passed on AMD64.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170732,7 +170732,7 @@
           ]
         }
       ],
-      "nextStep": "Review and qualify the remaining changes in the function-wide suppression removal independently of the restored checkpoint scan. Keep RWMutex and try-acquire sequencing intact. Replace the one checkpoint exception after Checklocks can express the synchronous callback entry state.",
+      "nextStep": "Qualify the remaining runtime changes for performance using relevant existing workloads after stable same-source controls. Keep the RWMutex and try-acquire work sequenced after function-wide suppression removal.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170817,9 +170817,21 @@
         {
           "label": "Ext4 same-source checkpoint control",
           "url": "https://app.buildbuddy.io/invocation/3a4e6d99-4cec-4b46-a13c-332b40ab337a"
+        },
+        {
+          "label": "AMD64 Go runtime suites",
+          "url": "https://app.buildbuddy.io/invocation/3ea90cd0-c71c-4560-bfe7-0f1cf1bee4f2"
+        },
+        {
+          "label": "ARM64 Go runtime suites",
+          "url": "https://app.buildbuddy.io/invocation/759ea8fb-47b1-4038-89fc-bb99cc4776d8"
+        },
+        {
+          "label": "AMD64 systrap mount and pivot-root",
+          "url": "https://app.buildbuddy.io/invocation/9dae6da7-a49c-45ab-b25b-a38e7ed4c401"
         }
       ],
-      "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
+      "recheckCondition": "A source-bound performance result, a diagnosed control limitation, or new source or reviewer feedback.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
@@ -193020,5 +193032,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T11:12:36.083051+00:00"
+  "updatedAt": "2026-12-06T11:15:07.244269+00:00"
 }
