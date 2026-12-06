@@ -208,15 +208,15 @@ func (nvp *nvproxy) getClientsWithLock(ctx context.Context, clientH1, clientH2 n
 		client1.objsMu.Lock()
 		client2.objsMu.Lock()
 		unlock = func() {
-			client2.objsMu.Unlock()
-			client1.objsMu.Unlock()
+			client2.objsMu.Unlock() // +checklocksignore: The caller owns both locks until calling unlock.
+			client1.objsMu.Unlock() // +checklocksignore
 		}
 	} else {
 		client2.objsMu.Lock()
 		client1.objsMu.Lock()
 		unlock = func() {
-			client1.objsMu.Unlock()
-			client2.objsMu.Unlock()
+			client1.objsMu.Unlock() // +checklocksignore: The caller owns both locks until calling unlock.
+			client2.objsMu.Unlock() // +checklocksignore
 		}
 	}
 	if client1.released || client2.released {
