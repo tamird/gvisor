@@ -41,7 +41,7 @@ actions:
           allowed=$(awk '$1 == "Cpus_allowed_list:" { print $2 }' /proc/self/status)
           cpu=${allowed%%[-,]*}
           [[ "$cpu" =~ ^[0-9]+$ ]]
-          taskset -c "$cpu" taskset -pc 0
+          taskset -c "$cpu" sh -c 'taskset -pc $$'
           # Reuse remote build outputs and run fresh benchmark processes on one runner CPU.
           bazel test --config=buildbuddy --config=x86_64 \
             --test_strategy=standalone --local_test_jobs=1 --nocache_test_results \
