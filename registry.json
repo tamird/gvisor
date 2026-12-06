@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T03:17:22.177602+00:00",
+    "updatedAt": "2026-12-06T03:29:04.776426+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129097,13 +129097,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Patched executor 1c60760e5 is staged as a private GCE image. Terraform verified both Spot configurations. The exact-provider rootless test is running. Both boot images need an enforcing AppArmor profile before device tests.",
+      "summary": "Patched executor 1c60760e5 is staged in GCE. Both Spot configurations are planned. The hosted OCI fixture failed during proto compilation; the exact proto target passed on BuildBuddy. The native fixture build is separating compilation from execution on an AppArmor-capable host.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-06T03:17:22.177602+00:00",
-        "disposition": "Patched executor 1c60760e5 is staged as a private GCE image. Terraform verified both Spot configurations. The exact-provider rootless test is running. Both boot images need an enforcing AppArmor profile before device tests.",
-        "nextAction": "Use the rootless result to qualify the enforcing profile before provisioning either worker. For ARM64, identify a smaller ARM Linux host or M3+ Linux guest, verify /dev/kvm and 48-bit VA support, and run the existing KVM boot test.",
-        "recheckCondition": "Provider test completes or an eligible ARM64 host becomes available.",
+        "observedAt": "2026-12-06T03:29:04.776426+00:00",
+        "disposition": "Patched executor 1c60760e5 is staged in GCE. Both Spot configurations are planned. The hosted OCI fixture failed during proto compilation; the exact proto target passed on BuildBuddy. The native fixture build is separating compilation from execution on an AppArmor-capable host.",
+        "nextAction": "Verify native fixture artifacts, then execute on a host with Docker and enforcing AppArmor. The default managed runner lacks both. Qualify the enforcing profile before spending on the device smoke. For ARM64, verify /dev/kvm and 48-bit VA support on a smaller physical ARM host or M3+ guest.",
+        "recheckCondition": "Native fixture build completes or an eligible ARM64 host becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -132282,6 +132282,26 @@
         {
           "label": "Corrected runner: all 25 affected Bazel 9.3.3 NoGo targets pass",
           "url": "https://app.buildbuddy.io/invocation/36f18dc2-008a-4015-b710-1c9a5a87c9ae"
+        },
+        {
+          "label": "Bazel 9.3.3 full NoGo: 899/899 pass on corrected native runner",
+          "url": "https://app.buildbuddy.io/invocation/37c2376b-1ca5-42ca-8c46-aab85d0fdfef"
+        },
+        {
+          "label": "Bazel 9.3.3 upstream First Pass remains failed",
+          "url": "https://github.com/gvisor/gvisor/pull/18242"
+        },
+        {
+          "label": "Default BuildBuddy runner capability preflight",
+          "url": "https://app.buildbuddy.io/invocation/1490cab6-2222-422c-82a1-84a045758a1c"
+        },
+        {
+          "label": "Exact supplier proto target passed natively",
+          "url": "https://app.buildbuddy.io/invocation/d8976fb9-4f49-4133-ad47-d10a98de2c0b"
+        },
+        {
+          "label": "Native OCI fixture artifact build",
+          "url": "https://app.buildbuddy.io/invocation/26dfbcf2-e224-40d3-919b-acea9580076f"
         }
       ],
       "additionalReviews": []
@@ -192420,5 +192440,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T03:17:22.177602+00:00"
+  "updatedAt": "2026-12-06T03:29:04.776426+00:00"
 }
