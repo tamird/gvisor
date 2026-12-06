@@ -23,6 +23,7 @@ import (
 	"runtime"
 	"slices"
 	"testing"
+	"time"
 
 	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/errors/linuxerr"
@@ -468,6 +469,8 @@ func BenchmarkSaveToDiskBacked(b *testing.B) {
 		{file: "tempdir", dir: dir, percent: 100},
 	} {
 		b.Run(fmt.Sprintf("file=%s/written=%dpct", bc.file, bc.percent), func(b *testing.B) {
+			runtime.LockOSThread()
+			defer runtime.UnlockOSThread()
 			for i := 0; i < b.N; i++ {
 				b.StopTimer()
 				file := openSaveTestFile(b, bc.dir)
@@ -487,11 +490,24 @@ func BenchmarkSaveToDiskBacked(b *testing.B) {
 				for page := 0; page < pages; page += 100 / bc.percent {
 					writeMappedPage(f, fr, page, 1)
 				}
+				var before, after unix.Rusage
+				if err := unix.Getrusage(unix.RUSAGE_THREAD, &before); err != nil {
+					b.Fatal(err)
+				}
 				b.StartTimer()
+				start := time.Now()
 				if err := f.SaveTo(context.Background(), io.Discard, &SaveOpts{}); err != nil {
 					b.Fatalf("SaveTo: %v", err)
 				}
+				wall := time.Since(start)
 				b.StopTimer()
+				if err := unix.Getrusage(unix.RUSAGE_THREAD, &after); err != nil {
+					b.Fatal(err)
+				}
+				cpu := after.Utime.Nano() - before.Utime.Nano() + after.Stime.Nano() - before.Stime.Nano()
+				fmt.Printf("checkpoint-probe %s wall=%s cpu=%s voluntary=%d involuntary=%d minor=%d major=%d\n",
+					b.Name(), wall, time.Duration(cpu), after.Nvcsw-before.Nvcsw, after.Nivcsw-before.Nivcsw,
+					after.Minflt-before.Minflt, after.Majflt-before.Majflt)
 				f.DecRef(fr)
 				f.Destroy()
 			}
