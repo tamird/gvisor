@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T07:44:58.508099+00:00",
+    "updatedAt": "2026-12-06T08:01:29.157149+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8520,30 +8520,36 @@
       "id": "branch:rbe-filtered-test-selection",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-filtered-test-selection",
+      "ref": "qualification/native-rbe-suite-selection",
       "title": "Combine the KVM-filtered test lanes",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-filtered-test-selection",
+      "url": "https://github.com/tamird/gvisor/compare/b9dbdeccb...714677266",
       "group": "rbe",
-      "status": "extraction needed",
-      "summary": "Upstream delivery needs smaller Bazel-native extraction units. The reviewed architecture keeps qualify.sh and the Python selector as temporary fork comparison tooling; durable behavior should use configured test owners and native suites. These existing component branches remain evidence/comparison inputs, not independently ready upstream PRs. The individual source cuts still need implementation and review.\n\nPublished source b9dbdeccb keeps posture, startup and continuous-benchmark KVM filtering local to canonical selection. Fifty configured owners and their commands, worker properties and multiplicities match under neutral, unit and syscall filters; 24 KVM labels are reported as loading-only omissions. A conflicting inherited build-scope filter is rejected before execution. One actual qualifier invocation passes 11 posture/startup/workflow owners remotely and uncached. Startup logs show one benchmark iteration per mode; nonverbose posture logs support owner-level PASS only. Continuous benchmarks remain analysis-only. All 211 original hosted artifacts were recovered and independently verified after local scratch loss; no workload was repeated. Integrated as the current qualification head. No upstream PR is proposed.",
+      "status": "fork caller qualified",
+      "summary": "Bazel suites select the same 50 hosted runtime owners and exclude the same 24 KVM owners. Standalone and combined qualification configured the same 53 targets including workflow checks. The fork driver now uses those suites and drops the shell and Python KVM selector. The caller check was analysis-only; prior evidence covers 11 executed posture, startup and workflow targets.",
       "followup": {
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "rbe-filtered-test-selection",
-          "head": "b9dbdeccb7178d82ddb2395997cad4758f72b60d",
-          "observedAt": "2026-11-17T19:58:24.544946+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
         "owner": "root",
-        "nextAction": "Extract the existing Combine the KVM-filtered test lanes work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544946+00:00"
+        "sourceHead": "7146772666bedcbed732216a731456b49b75b2d8",
+        "curatedAt": "2026-12-06T08:01:29.157149+00:00",
+        "stage": "Fork implementation and caller analysis complete",
+        "nextAction": "Extract the two Bazel source files for upstream review once the declared Docker owners are available.",
+        "recheckCondition": "Declared Docker owner prerequisites land or change."
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-06T08:01:29.157149+00:00",
+      "head": "7146772666bedcbed732216a731456b49b75b2d8",
+      "evidence": [
+        {
+          "label": "Prior selector and execution evidence",
+          "url": "https://github.com/tamird/gvisor/tree/rbe-filtered-test-selection"
+        },
+        {
+          "label": "Bazel suite membership",
+          "url": "https://app.buildbuddy.io/invocation/916954ed-3203-42dc-9a73-d4f838fb3be0"
+        },
+        {
+          "label": "Standalone and combined caller analysis",
+          "url": "https://app.buildbuddy.io/invocation/498c7e35-2219-4a8d-8adf-39b44b481090"
+        }
+      ]
     },
     {
       "id": "branch:rbe-cgroup-profile-setting",
@@ -141351,7 +141357,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T07:44:58.508099+00:00",
+      "updatedAt": "2026-12-06T08:01:29.157149+00:00",
       "summary": "The 48-commit review range includes native asmdecl, modernize, fieldalignment, inline, checkimports, and checkaligned. The integrated BuildBuddy projection passed all 899 targets per architecture with native validation enabled. The source-only review branch omits the fork RBE and supplier overlays and incorporates comment-only review feedback. Required rules_go changes and checkconst's remaining standard-library inputs are tracked independently.",
       "links": [
         {
@@ -141627,14 +141633,22 @@
         {
           "label": "Dual-architecture native source rehost follow-up",
           "url": "https://app.buildbuddy.io/invocation/7ecc0467-60f1-4d9b-ba49-9ec79e454be3"
+        },
+        {
+          "label": "Standalone rules_go SDK archive prototype",
+          "url": "https://github.com/tamird/rules_go/commit/797a0ad65"
+        },
+        {
+          "label": "Native checkconst normal and race validation",
+          "url": "https://app.buildbuddy.io/invocation/e4dddbc5-f48f-4d02-931c-105938486044"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
-        "curatedAt": "2026-12-06T07:44:58.508099+00:00",
+        "curatedAt": "2026-12-06T08:01:29.157149+00:00",
         "stage": "Integrated analyzer phase qualified; source review range updated",
-        "nextAction": "Follow rules_go prerequisites and keep remaining analyzer migration and publication boundaries explicit. Checkconst still needs complete internal/abi metadata, and native Checklocks requires disposition of the previously filtered findings.",
+        "nextAction": "Follow rules_go prerequisites and validate the separately extracted SDK archive supplier 797a0ad65. The fork checkconst integration passed amd64 normal and race validation; native Checklocks still needs disposition of the previously filtered findings.",
         "recheckCondition": "Supplier PR review or landing, or a validated change to one of the remaining analyzer boundaries.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -192755,5 +192769,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T07:44:58.508099+00:00"
+  "updatedAt": "2026-12-06T08:01:29.157149+00:00"
 }
