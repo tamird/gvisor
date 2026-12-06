@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:07:17.955Z",
+    "updatedAt": "2026-12-06T23:13:20.671Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90108,8 +90108,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-06T19:01:33.004Z",
-      "summary": "The retained A/A artifact confirms identical benchmark commands and input bytes. Docker and the observed Sentry process were both placed on CPUs 2–3. Optimized getpid pair medians varied from +5.23% in the first time block to −8.70% in the third, and both order strata had negative medians. The run cannot establish a stable baseline.",
+      "updatedAt": "2026-12-06T23:13:20.671Z",
+      "summary": "Approved head a3ca22afe conflicts with master 4db828fa1. The old shell rule was deleted by this PR and changed upstream to support runtime ARM64 page sizes. Upstream also consolidated blob and offset generation into one ELF consumer.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -90279,9 +90279,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "observedAt": "2026-11-24T20:55:31.712040+00:00",
-        "disposition": "Private e41a383df2 retains build, signal and review evidence. CPU-pinned A/A 47560037367 failed optimized-getpid stability: median −3.315%, interval [−8.069,−1.230]%. No A/B ran. Performance and existing source/prerequisite holds remain; recheck with a genuinely quiet environment or a demonstrated confound controlled.",
-        "nextAction": "Keep the A/B hold until same-source calibration passes on a quieter worker. Verify placement in the measured visits and retain an independent correctness gate for the rebased build.",
+        "observedAt": "2026-12-06T23:13:20.671Z",
+        "disposition": "The native conflict is verified. A straight rebase could lose runtime ARM64 layout handling or the consolidated ELF consumer. The revised BUILD must preserve both. Performance remains held on stable same-source timing.",
+        "nextAction": "Port the C toolchain rule onto the current ELF consumer and runtime layout. Build both ISAs before source review. Reuse earlier benchmark evidence only for unchanged inputs.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -90323,7 +90323,7 @@
           "https://github.com/google/gvisor/commit/e597012bfea79de2a377822696c3c22a3cc7dbeb",
           "https://github.com/tamird/gvisor/actions/runs/47560037367/artifacts/15949463285"
         ],
-        "recheckCondition": "Quieter worker availability, changed benchmark admission, or reviewer guidance.",
+        "recheckCondition": "Current-base candidate passes both ISA build gates, or a changed prerequisite affects the port.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -193850,5 +193850,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:07:17.955Z"
+  "updatedAt": "2026-12-06T23:13:20.671Z"
 }
