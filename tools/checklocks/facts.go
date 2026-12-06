@@ -1065,10 +1065,16 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 			checkLocksIgnore: func(string) {
 				pc.maybeFail(d.Pos(), "checklocksignore is not valid on functions")
 			},
-			checkLocksReadAny:        func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
-			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, true /* exitExclusive */) },
-			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* entryExclusive */, false /* exitExclusive */) },
-			checkLocksDowngrade:      func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, false /* exitExclusive */) },
+			checkLocksReadAny: func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
+			checkLocksAnnotation: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, true /* exitExclusive */)
+			},
+			checkLocksAnnotationRead: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, false /* entryExclusive */, false /* exitExclusive */)
+			},
+			checkLocksDowngrade: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, false /* exitExclusive */)
+			},
 			checkLocksBacking: func(name string) {
 				if name == "" || backingName != "" {
 					pc.maybeFail(d.Pos(), "expected one backing lock")
@@ -1076,12 +1082,12 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 				}
 				backingName = name
 			},
-			checkLocksAcquires:       func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
-			checkLocksAcquiresRead:   func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
-			checkLocksReleases:       func(guardName string) { lff.addReleases(pc, d, guardName, true /* exclusive */) },
-			checkLocksReleasesRead:   func(guardName string) { lff.addReleases(pc, d, guardName, false /* exclusive */) },
-			checkLocksExcludes:       func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
-			checkLocksExcludesWrite:  func(guardName string) { lff.addExcludes(pc, d, guardName, true /* exclusiveOnly */) },
+			checkLocksAcquires:      func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
+			checkLocksAcquiresRead:  func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
+			checkLocksReleases:      func(guardName string) { lff.addReleases(pc, d, guardName, true /* exclusive */) },
+			checkLocksReleasesRead:  func(guardName string) { lff.addReleases(pc, d, guardName, false /* exclusive */) },
+			checkLocksExcludes:      func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
+			checkLocksExcludesWrite: func(guardName string) { lff.addExcludes(pc, d, guardName, true /* exclusiveOnly */) },
 		})
 	}
 	if backingName != "" {
