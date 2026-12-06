@@ -432,6 +432,7 @@ TEXT ·start(SB),NOSPLIT|NOFRAME,$0
 	// thus pushes and pops values on the stack until calling into Go
 	// (startGo) because we aren't usually a typical Go assembly frame.
 	PUSHQ $0x0  // Previous frame pointer.
+	//nolint:framepointer // The hardware entry path constructs the vCPU frame.
 	MOVQ SP, BP // Set frame pointer.
 	PUSHQ AX    // Save CPU.
 
@@ -522,6 +523,7 @@ sysenter_skip_gs:
 	// 	cpu         (sp+8)
 	// 	vcpu.Switch (sp+0)
 	//
+	//nolint:framepointer // Restore the saved vCPU base pointer.
 	MOVQ CPU_REGISTERS+PTRACE_RBP(AX), BP // Original base pointer.
 	MOVQ $Syscall, 32(SP)                 // Output vector.
 	RET
@@ -688,6 +690,7 @@ exception_skip_gs:
 	MOVQ 0(SP), BX                        // Load vector.
 	MOVQ 8(SP), CX                        // Load error code.
 	MOVQ CPU_REGISTERS+PTRACE_RSP(AX), SP // Original stack (kernel version).
+	//nolint:framepointer // Restore the saved vCPU base pointer.
 	MOVQ CPU_REGISTERS+PTRACE_RBP(AX), BP // Original base pointer.
 	MOVQ CX, CPU_ERROR_CODE(AX)           // Set error code.
 	MOVQ $1, CPU_ERROR_TYPE(AX)           // Set error type to user.

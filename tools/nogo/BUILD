@@ -49,6 +49,7 @@ nogo(
         "//tools/checkimports",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/copylock",
+        "@org_golang_x_tools//go/analysis/passes/framepointer",
         "@org_golang_x_tools//go/analysis/passes/lostcancel",
         "@org_golang_x_tools//go/analysis/passes/nilness",
         "@org_golang_x_tools//go/analysis/passes/stdmethods",

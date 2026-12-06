@@ -41,9 +41,7 @@ bazel_dep(name = "cel-spec", version = "0.25.1")
 governance = use_extension("//governance/tools/maintainers:repositories.bzl", "governance")
 use_repo(governance, "governance_areas")
 
-# TODO(https://github.com/bazel-contrib/rules_go/commit/e3e6e2df4,
-# https://github.com/bazel-contrib/rules_go/commit/e5a457da8): Restore the
-# version override when a release includes both fixes.
+# Fork qualification of the NoGo supplier integration.
 archive_override(
     module_name = "rules_go",
     patch_strip = 1,
@@ -51,9 +49,9 @@ archive_override(
         "//tools:rules_cgo.patch",
         "//tools:rules_go_export.patch",
     ],
-    sha256 = "67457c1586e5c178a9bef568d8186efc81c631884b678d6af844872dcdf96aed",
-    strip_prefix = "rules_go-e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
-    urls = ["https://github.com/bazel-contrib/rules_go/archive/e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6.tar.gz"],
+    sha256 = "d2b5f08988e3949e6bd921900a7d6d645d804225120f6ec7a89b38dc0d8cabdd",
+    strip_prefix = "rules_go-37342a6aa6a19134307983a9cdcf17594110210d",
+    urls = ["https://github.com/tamird/rules_go/archive/37342a6aa6a19134307983a9cdcf17594110210d.tar.gz"],
 )
 
 single_version_override(
