@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:21:12Z",
+    "updatedAt": "2026-12-06T18:26:17Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147935,27 +147935,18 @@
       "head": "53a3e775d03565e1ce857da966467ec170fd711d",
       "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d",
       "title": "Run nilness through rules_go NoGo",
-      "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T18:15:23.648Z",
-      "summary": "Move nilness to native NoGo with existing file exceptions and a positionless-only filter.",
+      "status": "Agent work",
+      "updatedAt": "2026-12-06T18:26:17Z",
+      "summary": "Superseded file-level review. The pinned nilness analyzer reports only at valid source positions. Locate the still-active KVM and BigQuery diagnostics and annotate those source sites only.",
       "followup": {
         "owner": "root",
-        "nextAction": "Integrate the reviewed change into the native cutover.",
-        "recheckCondition": "Contributor decision or prerequisite change.",
+        "nextAction": "Read the diagnostic results and prepare narrowly scoped inline annotations for any remaining findings.",
+        "recheckCondition": "Terminal diagnostic run.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
+          "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905",
+          "https://app.buildbuddy.io/invocation/8deff0bd-7355-44c1-acce-edf680b99344",
+          "https://github.com/golang/tools/blob/611c7a41a/go/analysis/passes/nilness/nilness.go#L51-L60"
         ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "53a3e775d03565e1ce857da966467ec170fd711d",
-        "baseHead": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
-        "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d",
-        "requestedAt": "2026-12-06T18:15:23.648Z",
-        "title": "Run nilness through rules_go NoGo",
-        "summary": "Include nilness in the native NoGo cutover?",
-        "body": "Buildifier, five focused tests, AMD64 KVM and BigQuery builds, ARM64 linewriter and sync builds, and two independent reviews passed. The final delta from the tested source updates comments."
       }
     }
   ],
@@ -193374,5 +193365,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:21:12Z"
+  "updatedAt": "2026-12-06T18:26:17Z"
 }
