@@ -164,28 +164,6 @@ analyzers:
         - '^sandboxexec/sandbox/sandbox_bench_test\.go:(74|107|124|146):[0-9]+$'
         - '^test/benchmarks/base/startup_test\.go:(42|170|212):[0-9]+$'
         - '^test/benchmarks/media/ffmpeg_test\.go:42:[0-9]+$'
-  waitgroupgo:
-    internal:
-      exclude:
-        # The pinned compiler keeps an escaping callback plus WaitGroup.Go's wrapper.
-        - '^pkg/sentry/kernel/aio\.go:29:2$'
-  slicesbackward:
-    internal:
-      exclude:
-        # Reverse indexing keeps mountMu checks in the locked function.
-        - '^pkg/sentry/vfs/propagation\.go:536:6$'
-  rangeint:
-    internal:
-      exclude:
-        # Indexed loops preserve checklocks' TryLock path analysis in LockUser.
-        - '^pkg/tcpip/transport/tcp/endpoint\.go:(690|710):[0-9]+$'
-  stditerators:
-    internal:
-      exclude:
-        # Indexing keeps guarded calls in the annotated function for checklocks.
-        - '^pkg/state/graph_typeinfo_unsafe\.go:334:[0-9]+$'
-        # Indexing keeps Register's guarded accesses in its locked function.
-        - '^pkg/urpc/urpc\.go:241:[0-9]+$'
   directive:
     generated:
       exclude:

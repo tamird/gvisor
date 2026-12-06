@@ -331,6 +331,7 @@ func (b *typeInfoBuilder) get(t reflect.Type) *typeInfo {
 // +checklocks:typeInfosMu
 func (b *typeInfoBuilder) plainFields(t reflect.Type) bool {
 	var off uintptr
+	//nolint:stditerators // Indexing keeps guarded calls in the annotated function.
 	for i := range t.NumField() {
 		f := t.Field(i)
 		if f.Offset != off {

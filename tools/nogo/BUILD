@@ -43,6 +43,10 @@ bzl_library(
 
 nogo(
     name = "source_analyzers",
+    analyzer_suites = {
+        "@org_golang_x_tools//go/analysis/passes/modernize": "Suite",
+    },
+    config = "config.json",
     visibility = ["//visibility:public"],
     deps = [
         "@org_golang_x_tools//go/analysis/passes/appends",

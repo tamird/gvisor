@@ -16,7 +16,6 @@
 // indeed kill the process on violation.
 
 //go:build amd64
-// +build amd64
 
 package main
 

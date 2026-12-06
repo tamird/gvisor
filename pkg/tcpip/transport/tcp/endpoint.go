@@ -687,6 +687,7 @@ func (e *Endpoint) isOwnedByUser() bool {
 // +checklocksacquire:e.mu
 func (e *Endpoint) LockUser() {
 	const iterations = 5
+	//nolint:rangeint // Checklocks models the indexed loop’s TryLock paths.
 	for i := 0; i < iterations; i++ {
 		// Try first if the sock is locked then check if it's owned
 		// by another user goroutine if not then we spin, otherwise
@@ -707,6 +708,7 @@ func (e *Endpoint) LockUser() {
 		return
 	}
 
+	//nolint:rangeint // Checklocks models the indexed loop’s TryLock paths.
 	for i := 0; i < iterations; i++ {
 		// Try first if the sock is locked then check if it's owned
 		// by another user goroutine if not then we spin, otherwise
