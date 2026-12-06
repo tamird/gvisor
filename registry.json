@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T16:36:45.251230+00:00",
+    "updatedAt": "2026-12-06T16:47:32.714812+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147784,31 +147784,20 @@
       "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope rules_go environment settings to child commands",
-      "status": "awaiting contributor review",
-      "head": "227eaff73f295d05a887cf580fbf471689e35498",
-      "url": "https://github.com/tamird/rules_go/commit/227eaff73",
-      "updatedAt": "2026-12-06T15:19:32.265481+00:00",
-      "summary": "One formatted commit scopes builder overrides to subprocesses. Six Linux Bazel regression targets and the real launcher passed before a whitespace-only formatter change.",
+      "status": "qualifying",
+      "head": "784e0c87052e6dd0d310d815aaf3db82466e4b97",
+      "url": "https://github.com/tamird/rules_go/commit/784e0c870",
+      "updatedAt": "2026-12-06T16:47:32.714812+00:00",
+      "summary": "Revised command construction and captured environment reads. All five focused tests passed.",
       "followup": {
         "owner": "root",
-        "nextAction": "Open the standalone rules_go PR on contributor approval.",
-        "recheckCondition": "Contributor decision or upstream integration change.",
+        "nextAction": "Finish the source audit and check GOROOT compatibility before requesting review.",
+        "recheckCondition": "Environment-read and compatibility audit completes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e8ba44e7-c242-4768-945d-a400903e6309"
         ]
       },
-      "ref": "review/child-command-environments",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "227eaff73f295d05a887cf580fbf471689e35498",
-        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
-        "url": "https://github.com/tamird/rules_go/commit/227eaff73",
-        "requestedAt": "2026-12-06T15:19:32.265481+00:00",
-        "title": "Scope builder environment settings to child commands",
-        "summary": "Open the separate rules_go PR?",
-        "body": "Pass Go root, toolchain, compiler and linker settings directly to child commands. Six Linux Bazel regression targets and the launcher passed. The launcher retained GOTOOLCHAIN=local with a conflicting inherited value."
-      }
+      "ref": "review/child-command-environments-next"
     },
     {
       "id": "branch:nogo-runtime-template-facts",
@@ -147817,11 +147806,11 @@
       "repo": "tamird/gvisor",
       "ref": "review/nogo-runtime-template-facts",
       "title": "Render runtime templates from the SDK fact bundle",
-      "status": "awaiting contributor review",
-      "head": "f14fbdedb0fb75cdc50843d0378d80e30d461668",
-      "url": "https://github.com/tamird/gvisor/commit/f14fbdedb",
-      "updatedAt": "2026-12-06T15:44:38.799285+00:00",
-      "summary": "The renderer reads the target SDK fact bundle. Changes to the consuming package no longer rerun analysis for its templates.",
+      "status": "published",
+      "head": "d1b824d5397ad0570ee3e0c4fccc0f9513e68e6d",
+      "url": "https://github.com/gvisor/gvisor/pull/18254",
+      "updatedAt": "2026-12-06T16:47:32.714812+00:00",
+      "summary": "Published as #18254. GitHub verified the DCO-only head is mergeable and DCO is green.",
       "evidence": [
         {
           "label": "Final owning tests, Go and Starlark lint and both output manifests",
@@ -147834,19 +147823,8 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Open the renderer prerequisite PR on approval.",
-        "recheckCondition": "Contributor decision or upstream dependency change."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "f14fbdedb0fb75cdc50843d0378d80e30d461668",
-        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "url": "https://github.com/tamird/gvisor/commit/f14fbdedb",
-        "requestedAt": "2026-12-06T15:44:38.799285+00:00",
-        "title": "Render runtime templates from the SDK fact bundle",
-        "summary": "Open the standalone renderer prerequisite?",
-        "body": "Use the existing target SDK fact bundle directly. All six generated files match master byte-for-byte on each architecture. The five owning tests and Go and Starlark lint passed. C++ lint and spelling passed on the preceding revision, whose C++ inputs are unchanged. Independent review is clear."
+        "nextAction": "Follow the published PR through CI and review.",
+        "recheckCondition": "A required check or review changes."
       }
     },
     {
@@ -147854,13 +147832,13 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-sync-atomic-counters",
+      "ref": "review/checklocks-sync-typed-atomics",
       "title": "Mark the Gate and SeqCount counters as atomic",
-      "status": "awaiting contributor review",
-      "head": "729e06fca7c8b9ee83892dc284efa889dd1bb511",
-      "url": "https://github.com/tamird/gvisor/commit/729e06fca",
-      "updatedAt": "2026-12-06T15:58:39.361534+00:00",
-      "summary": "Add field annotations to Gate.userCount and SeqCount.epoch. The native diagnostics for both counters disappear while the unrelated closingG reports still fire.",
+      "status": "qualifying",
+      "head": "2661b33d36d5a9fc8e0034f8acbc7fe8cb03ff9f",
+      "url": "https://github.com/tamird/gvisor/commit/2661b33d3",
+      "updatedAt": "2026-12-06T16:47:32.714812+00:00",
+      "summary": "Revised to use atomic.Int32 and atomic.Uint32. The sync tests passed.",
       "evidence": [
         {
           "label": "Native analyzer comparison on both architectures",
@@ -147877,19 +147855,8 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Open the standalone annotation PR after contributor review.",
-        "recheckCondition": "Contributor decision or package source changes."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "729e06fca7c8b9ee83892dc284efa889dd1bb511",
-        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "url": "https://github.com/tamird/gvisor/commit/729e06fca",
-        "requestedAt": "2026-12-06T15:58:39.361534+00:00",
-        "title": "Mark the Gate and SeqCount counters as atomic",
-        "summary": "Open the two-field Checklocks annotation PR?",
-        "body": "Both fields already use only raw sync/atomic operations. Native Checklocks stops reporting the counter accesses on both target architectures and continues reporting closingG. The sync package test, existing NoGo, formatting and independent review passed."
+        "nextAction": "Verify Checklocks coverage on both architectures and inspect generated code before source review.",
+        "recheckCondition": "Cross-architecture validation completes."
       }
     }
   ],
@@ -193308,5 +193275,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T16:36:45.251230+00:00"
+  "updatedAt": "2026-12-06T16:47:32.714812+00:00"
 }
