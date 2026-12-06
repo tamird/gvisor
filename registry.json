@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T05:32:23.969180+00:00",
+    "updatedAt": "2026-12-06T05:50:12.461261+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T05:32:23.969180+00:00",
+    "registryDate": "2026-12-06T05:50:12.461261+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -125,8 +125,8 @@
     },
     "sourceApprovalAuthorization": {
       "principal": "tamird",
-      "scope": "LGTM means code approval and DCO approval for the reviewed change. Native review re-request is always allowed within authorized work.",
-      "recordedAt": "2026-12-01T12:08:03.497370+00:00",
+      "scope": "LGTM means code approval and DCO approval for the reviewed change. Native review re-request is always allowed within authorized work. Tamir authorizes all source pushes to forked repositories without per-push approval.",
+      "recordedAt": "2026-12-06T05:50:12.461261+00:00",
       "boundaries": "Preserve exact source/publication/merge and sensitive-work holds; no merge or unrelated outreach authority."
     },
     "nativeScheduleObservation": {
@@ -141351,8 +141351,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T05:18:46.981474+00:00",
-      "summary": "Native fieldalignment produced reports for 898 of 899 legacy targets on each architecture. A focused native and legacy test passed for the remaining sanity target after separating output paths. The template-rendering simplification is ready for review.",
+      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
+      "summary": "The template-rendering precursor is open as #18247. The first native analyzer migration moves framepointer, atomicalign, reflectvaluecompare, and scannererr to rules_go. Dual-architecture validation is running.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -141409,6 +141409,18 @@
         {
           "label": "vDSO template on both architectures",
           "url": "https://app.buildbuddy.io/invocation/cf75be1c-7c1f-4d0a-8507-0de28ab5f367"
+        },
+        {
+          "label": "Template-rendering precursor",
+          "url": "https://github.com/gvisor/gvisor/pull/18247"
+        },
+        {
+          "label": "Native analyzer corpus on AMD64",
+          "url": "https://app.buildbuddy.io/invocation/362d25d8-b7c7-4546-a865-c7767512fd96"
+        },
+        {
+          "label": "Native analyzer corpus on ARM64",
+          "url": "https://app.buildbuddy.io/invocation/698d21cd-3390-4d56-8c1c-81925649645b"
         }
       ],
       "evidence": [
@@ -141508,10 +141520,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-06T05:18:46.981474+00:00",
+        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
         "stage": "Rework source analysis around rules_go NoGo",
-        "nextAction": "Root uses the retained layout reports to separate code changes from source-level layout exceptions. Check both rules_go supplier PRs for feedback.",
-        "recheckCondition": "Native source migration candidate or supplier CI/review feedback.",
+        "nextAction": "Verify the native four-analyzer corpus, then move the remaining analyzer groups while preserving their diagnostics.",
+        "recheckCondition": "Native architecture runs complete or supplier review arrives.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142448,13 +142460,6 @@
           "result": "StartupEmpty: 132.5 vs 133.7 ms, p=0.207, n=24 per arm. Same exact candidate runtime and 50 distinct processes; cleanup passed.",
           "scope": "Same-source AMD64 empty startup only. Before/after timing, broader startup workloads, and ARM64 KVM remain open."
         }
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Open gVisor PR: Run only checkconst when rendering Go templates",
-        "summary": "Template rendering reads only checkconst facts. This one-file patch removes the extra Staticcheck runs from rendering. All six production outputs matched byte for byte on AMD64 and ARM64. Independent review is clear.",
-        "body": "Approve publishing the one-commit PR for deac4a97f8721bccf51cb380ed43f39a1da87518? Review the local commit with git -C ~/code/gvisor show deac4a97f8721bccf51cb380ed43f39a1da87518. Render comparisons: https://app.buildbuddy.io/invocation/caa55c26-f5c2-4d90-b9da-ffe6a9926cdf and https://app.buildbuddy.io/invocation/cf75be1c-7c1f-4d0a-8507-0de28ab5f367."
       }
     },
     {
@@ -147187,13 +147192,13 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
       "ref": "proposal/nogo-analyzer-suites",
-      "head": "542ecd15b69ba1d11394af8411e1cc6597ce451e",
+      "head": "00d3ae5845cbab032d9bf7a520daeb16ab3e7391",
       "title": "Register analyzer suites in nogo",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T05:32:23.969180+00:00",
-      "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. The local amendment passed the focused native regression.",
+      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
+      "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. The validated amendment is published.",
       "evidence": [
         {
           "label": "Focused regression",
@@ -147214,24 +147219,17 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "542ecd15b69ba1d11394af8411e1cc6597ce451e",
-        "stage": "Verified automation feedback, revision ready",
-        "nextAction": "Publish the exact amended head after source approval.",
-        "recheckCondition": "Publication decision or new source review feedback.",
-        "curatedAt": "2026-12-06T05:32:23.969180+00:00",
-        "observedAt": "2026-12-06T05:32:23.969180+00:00",
+        "sourceHead": "00d3ae5845cbab032d9bf7a520daeb16ab3e7391",
+        "stage": "Amendment published",
+        "nextAction": "Check upstream Buildkite and read further review on this head.",
+        "recheckCondition": "Native CI completes or review feedback arrives on this head.",
+        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
+        "observedAt": "2026-12-06T05:50:12.461261+00:00",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
         ]
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Amend rules_go #4821 to 00d3ae584",
-        "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. Focused BuildBuddy validation passed.",
-        "body": "Approve amending #4821 to 00d3ae5845cbab032d9bf7a520daeb16ab3e7391?\n\ngit -C ~/code/rules_go range-diff 542ecd15b^! 00d3ae584^!\n\nhttps://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
       }
     },
     {
@@ -147240,13 +147238,13 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4822,
       "ref": "proposal/nogo-non-go-sources",
-      "head": "240de5af268ecd12451f3b67c1efec841357d9e7",
+      "head": "9de6cd6c4be8e4dff1c7d6c8b4435c674cc7a276",
       "title": "Pass non-Go sources to nogo analyzers",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4822",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T05:32:23.969180+00:00",
-      "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. The local amendment passed the focused native regression.",
+      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
+      "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. The validated amendment is published.",
       "evidence": [
         {
           "label": "Focused regression",
@@ -147263,23 +147261,45 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "240de5af268ecd12451f3b67c1efec841357d9e7",
-        "stage": "Verified automation feedback, revision ready",
-        "nextAction": "Publish the exact amended head after source approval.",
-        "recheckCondition": "Publication decision or new source review feedback.",
-        "curatedAt": "2026-12-06T05:32:23.969180+00:00",
-        "observedAt": "2026-12-06T05:32:23.969180+00:00",
+        "sourceHead": "9de6cd6c4be8e4dff1c7d6c8b4435c674cc7a276",
+        "stage": "Amendment published",
+        "nextAction": "Check upstream Buildkite and read further review on this head.",
+        "recheckCondition": "Native CI completes or review feedback arrives on this head.",
+        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
+        "observedAt": "2026-12-06T05:50:12.461261+00:00",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4822#pullrequestreview-6208635351",
           "https://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
         ]
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Amend rules_go #4822 to 9de6cd6c4",
-        "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. Focused BuildBuddy validation passed.",
-        "body": "Approve amending #4822 to 9de6cd6c4be8e4dff1c7d6c8b4435c674cc7a276?\n\ngit -C ~/code/rules_go range-diff 240de5af2^! 9de6cd6c4^!\n\nhttps://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
+      }
+    },
+    {
+      "id": "pr:18247",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18247,
+      "ref": "proposal/nogo-render-checkconst",
+      "head": "3512c53df6df335a75bd9c61eadea2861119d193",
+      "title": "Run only checkconst when rendering Go templates",
+      "url": "https://github.com/google/gvisor/pull/18247",
+      "group": "analysis",
+      "status": "open",
+      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
+      "summary": "Open and mergeable. DCO passed. All six rendered files matched on both architectures. Upstream checks are running.",
+      "evidence": [
+        {
+          "label": "Verified production render outputs",
+          "url": "https://github.com/gvisor/gvisor/pull/18247#issuecomment-7452541146"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "3512c53df6df335a75bd9c61eadea2861119d193",
+        "observedAt": "2026-12-06T05:50:12.461261+00:00",
+        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
+        "stage": "Published; upstream CI and review",
+        "nextAction": "Check upstream CI and respond to review.",
+        "recheckCondition": "Required checks complete or new feedback arrives."
       }
     }
   ],
@@ -192606,5 +192626,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T05:32:23.969180+00:00"
+  "updatedAt": "2026-12-06T05:50:12.461261+00:00"
 }
