@@ -51,9 +51,9 @@ func (d *dentry) canBeCopiedUp() bool {
 //
 // Preconditions: filesystem.renameMu must be locked.
 //
-// +checklocksread:d.fs.renameMu
-func (d *dentry) copyUpLocked(ctx context.Context) error {
-	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, false /* skipData */, false /* mayUnlockRenameMu */)
+// +checklocksread:fs.renameMu
+func (fs *filesystem) copyUpLocked(ctx context.Context, d *dentry) error {
+	return fs.copyUpMaybeSyntheticMountpointLocked(ctx, d, false /* forSyntheticMountpoint */, false /* skipData */, false /* mayUnlockRenameMu */)
 }
 
 // copyUpForTruncateLocked is copyUpLocked for an open with O_TRUNC, which
@@ -62,9 +62,9 @@ func (d *dentry) copyUpLocked(ctx context.Context) error {
 //
 // Preconditions: filesystem.renameMu must be locked.
 //
-// +checklocksread:d.fs.renameMu
-func (d *dentry) copyUpForTruncateLocked(ctx context.Context) error {
-	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, true /* skipData */, false /* mayUnlockRenameMu */)
+// +checklocksread:fs.renameMu
+func (fs *filesystem) copyUpForTruncateLocked(ctx context.Context, d *dentry) error {
+	return fs.copyUpMaybeSyntheticMountpointLocked(ctx, d, false /* forSyntheticMountpoint */, true /* skipData */, false /* mayUnlockRenameMu */)
 }
 
 // copyUpForWriteLocked is copyUpLocked for a write operation. It may
@@ -74,16 +74,17 @@ func (d *dentry) copyUpForTruncateLocked(ctx context.Context) error {
 // Preconditions: filesystem.renameMu must be locked for reading, and the
 // caller must hold a reference on d.
 //
-// +checklocksread:d.fs.renameMu
-// +checklocksexcludewrite:d.fs.renameMu
-func (d *dentry) copyUpForWriteLocked(ctx context.Context) error {
-	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, false /* skipData */, true /* mayUnlockRenameMu */)
+// +checklocksread:fs.renameMu
+// +checklocksexcludewrite:fs.renameMu
+func (fs *filesystem) copyUpForWriteLocked(ctx context.Context, d *dentry) error {
+	return fs.copyUpMaybeSyntheticMountpointLocked(ctx, d, false /* forSyntheticMountpoint */, false /* skipData */, true /* mayUnlockRenameMu */)
 }
 
-// Preconditions: renameMu must be held in shared mode if mayUnlockRenameMu.
+// Preconditions: d belongs to fs. Hold fs.renameMu in shared mode if
+// mayUnlockRenameMu is true.
 //
-// +checklocksread:d.fs.renameMu
-func (d *dentry) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, forSyntheticMountpoint, skipData, mayUnlockRenameMu bool) error {
+// +checklocksread:fs.renameMu
+func (fs *filesystem) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, d *dentry, forSyntheticMountpoint, skipData, mayUnlockRenameMu bool) error {
 	// Fast path.
 	if d.isCopiedUp() {
 		return nil
@@ -103,7 +104,7 @@ func (d *dentry) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, forSy
 		// d is a filesystem root with no upper layer.
 		return linuxerr.EROFS
 	}
-	if err := parent.copyUpMaybeSyntheticMountpointLocked(ctx, forSyntheticMountpoint, false /* skipData */, false /* mayUnlockRenameMu */); err != nil {
+	if err := fs.copyUpMaybeSyntheticMountpointLocked(ctx, parent, forSyntheticMountpoint, false /* skipData */, false /* mayUnlockRenameMu */); err != nil {
 		return err
 	}
 
@@ -113,11 +114,11 @@ func (d *dentry) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, forSy
 	defer func() {
 		d.copyMu.Unlock()
 		if renameMuUnlocked {
-			d.fs.renameMu.NestedRLock(d.fs.renameLockIndex())
+			fs.renameMu.NestedRLock(fs.renameLockIndex())
 		}
 	}()
 	if d.upperVD.Ok() {
-		// Raced with another call to d.copyUpLocked().
+		// Another caller copied up d while we waited for copyMu.
 		return nil
 	}
 	if d.vfsd.IsDead() {
@@ -194,7 +195,7 @@ func (d *dentry) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, forSy
 		if !skipData {
 			// While copying data, free renameMu.
 			if mayUnlockRenameMu {
-				d.fs.renameMu.NestedRUnlock(d.fs.renameLockIndex())
+				fs.renameMu.NestedRUnlock(fs.renameLockIndex())
 				renameMuUnlocked = true
 			}
 			if _, err := vfs.CopyRegularFileData(ctx, newFD, oldFD); err != nil {
@@ -570,8 +571,10 @@ func (d *dentry) copyXattrsLocked(ctx context.Context) error {
 //   - filesystem.renameMu must be locked.
 //   - d.dirMu must be locked.
 //   - d.isDir().
-func (d *dentry) copyUpDescendantsLocked(ctx context.Context, ds **[]*dentry) error {
-	return d.copyUpDescendantsAtDepthLocked(ctx, ds, 0)
+//
+// +checklocksread:fs.renameMu
+func (fs *filesystem) copyUpDescendantsLocked(ctx context.Context, d *dentry, ds **[]*dentry) error {
+	return fs.copyUpDescendantsAtDepthLocked(ctx, d, ds, 0)
 }
 
 // copyUpDescendantsAtDepthLocked implements copyUpDescendantsLocked. depth is
@@ -579,7 +582,9 @@ func (d *dentry) copyUpDescendantsLocked(ctx context.Context, ds **[]*dentry) er
 // being copied up, so it is 0 for that directory itself.
 //
 // Preconditions: Same as copyUpDescendantsLocked.
-func (d *dentry) copyUpDescendantsAtDepthLocked(ctx context.Context, ds **[]*dentry, depth int) error {
+//
+// +checklocksread:fs.renameMu
+func (fs *filesystem) copyUpDescendantsAtDepthLocked(ctx context.Context, d *dentry, ds **[]*dentry, depth int) error {
 	dirents, err := d.getDirentsLocked(ctx)
 	if err != nil {
 		return err
@@ -592,7 +597,7 @@ func (d *dentry) copyUpDescendantsAtDepthLocked(ctx context.Context, ds **[]*den
 		if err != nil {
 			return err
 		}
-		if err := child.copyUpLocked(ctx); err != nil {
+		if err := fs.copyUpLocked(ctx, child); err != nil {
 			return err
 		}
 		if child.isDir() {
@@ -607,11 +612,11 @@ func (d *dentry) copyUpDescendantsAtDepthLocked(ctx context.Context, ds **[]*den
 			if depth == 0 {
 				dirIdx := child.dirLockIndex(dirLockD1Child)
 				child.dirMu.NestedLock(dirIdx)
-				err = child.copyUpDescendantsAtDepthLocked(ctx, ds, depth+1)
+				err = fs.copyUpDescendantsAtDepthLocked(ctx, child, ds, depth+1)
 				child.dirMu.NestedUnlock(dirIdx)
 			} else {
 				child.dirMu.LockBypass()
-				err = child.copyUpDescendantsAtDepthLocked(ctx, ds, depth+1)
+				err = fs.copyUpDescendantsAtDepthLocked(ctx, child, ds, depth+1)
 				child.dirMu.UnlockBypass()
 			}
 			if err != nil {
