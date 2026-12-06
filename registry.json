@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:05:16.577Z",
+    "updatedAt": "2026-12-06T21:16:06.527Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141546,13 +141546,17 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "0422bcea061066a6a00472ce13bcc16a6e69ee5d",
+      "head": "004add9051faca9c751bd0bd57757536e65738d6",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...0422bcea0",
+      "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T21:05:16.577Z",
+      "updatedAt": "2026-12-06T21:16:06.527Z",
       "summary": "The initial rules_go NoGo migration includes the SlimVM and KVM nilness annotations. The separate unsafeptr cutover removes broad path and test exclusions. Both corpus architectures reported no unsafeptr findings, the residual SlimVM and AMD64 plugin checks passed, and the final State IPC comments passed native NoGo and functional tests on both architectures.",
       "links": [
+        {
+          "label": "Focused native asmdecl qualification",
+          "url": "https://app.buildbuddy.io/invocation/bd82b7b6-6cc3-4429-980c-92ef66c29ad0"
+        },
         {
           "label": "Hermetic dual-architecture unsafeptr diagnostic",
           "url": "https://app.buildbuddy.io/invocation/93361442-3f48-436f-bdb5-aeeac33eaeb0"
@@ -141990,11 +141994,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0422bcea061066a6a00472ce13bcc16a6e69ee5d",
-        "curatedAt": "2026-12-06T21:05:16.577Z",
+        "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
+        "curatedAt": "2026-12-06T21:16:06.527Z",
         "stage": "Native driver migration",
-        "nextAction": "Assemble the first native NoGo PR after the supporting PRs land. Stack the unsafeptr source cleanup and migration behind it. Keep the State IPC cursor refactor separate until representative timing can resolve a small change.",
-        "recheckCondition": "Required prerequisite landing, new review feedback, or materially improved State IPC measurement conditions.",
+        "nextAction": "Check the active dual-architecture asmdecl qualification. Publish the initial native NoGo PR when its supporting PRs land. Keep the State IPC cursor refactor separate until representative timing can resolve a small change.",
+        "recheckCondition": "Assembly qualification completes, a prerequisite lands, or new review feedback arrives.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142964,7 +142968,8 @@
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
-        "observedAt": "2026-12-06T21:05:16.577Z"
+        "observedAt": "2026-12-06T21:05:16.577Z",
+        "ref": "review/nogo-native-asmdecl"
       },
       "ref": "review/nogo-rules-go-cutover-slimvm"
     },
@@ -148140,16 +148145,16 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "d4855a8d99c4dc77ee2d04b1db59b44b29005085",
-        "observedAt": "2026-12-06T20:20:13.891Z",
-        "curatedAt": "2026-12-06T20:20:13.891Z",
-        "nextAction": "Review local ed7d1797b in ~/code/rules-go-review-env. The combined command to create and push a new fork review branch was rejected by automatic review as an unapproved PR amendment. The public head remains d4855a8d9.",
-        "recheckCondition": "Approval of the exact local amendment, a new public review, or native CI completes.",
-        "stage": "Validated local amendment"
+        "sourceHead": "c5bf1874cdeea45ce1660331d2b12882442e8497",
+        "observedAt": "2026-12-06T21:16:06.527Z",
+        "curatedAt": "2026-12-06T21:16:06.527Z",
+        "nextAction": "Check native CI and new reviewer feedback on the amended head.",
+        "recheckCondition": "Native CI completes or a new review arrives.",
+        "stage": "Awaiting CI and review"
       },
-      "head": "d4855a8d99c4dc77ee2d04b1db59b44b29005085",
-      "updatedAt": "2026-12-06T20:24:50.266Z",
-      "summary": "The approved GOROOT validation is published. The response-file reproducer preserved the existing report. The new finding has a reply, no inline threads are open, and native CI is pending."
+      "head": "c5bf1874cdeea45ce1660331d2b12882442e8497",
+      "updatedAt": "2026-12-06T21:16:06.527Z",
+      "summary": "The approved amendment centralizes GOTOOLCHAIN in workspaceCommand and caps caller-owned environment slices before appending."
     }
   ],
   "edges": [
@@ -193569,5 +193574,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:05:16.577Z"
+  "updatedAt": "2026-12-06T21:16:06.527Z"
 }
