@@ -226,8 +226,12 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{modernize.BLoopAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.FmtAppendfAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.SlicesDeleteAnalyzer})
+	// importcomment still needs the module metadata from go.mod.
 	for _, a := range modernize.Suite {
-		register(allAnalyzers, &plainAnalyzer{a})
+		if a.Name == "importcomment" {
+			register(allAnalyzers, &plainAnalyzer{a})
+			break
+		}
 	}
 	register(allAnalyzers, checkescape.Analyzer)
 	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
