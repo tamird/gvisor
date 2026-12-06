@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:12:54.891201+00:00",
+    "updatedAt": "2026-12-06T17:19:56.682030+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147789,31 +147789,20 @@
       "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope builder environment settings to child commands",
-      "status": "awaiting contributor review",
-      "head": "600236b95c6fbb7908cd4bdc289aae0594d4338e",
-      "url": "https://github.com/tamird/rules_go/commit/600236b95",
-      "updatedAt": "2026-12-06T17:12:54.891201+00:00",
-      "summary": "Use child-specific overrides and a captured builder environment. Keep Windows environment-name matching and the launcher's working-directory behavior.",
+      "status": "qualifying",
+      "head": "3b00dd0d1cbc415dc67acd9274c06ba482662835",
+      "url": "https://github.com/tamird/rules_go/commit/3b00dd0d1",
+      "updatedAt": "2026-12-06T17:19:56.682030+00:00",
+      "summary": "Removed the string-only environment lookup and centralized Go root setup. The revised commit is qualifying.",
       "followup": {
         "owner": "root",
-        "nextAction": "Open the standalone rules_go PR after contributor approval.",
-        "recheckCondition": "Contributor decision or a change in upstream integration.",
+        "nextAction": "Verify the revised builder environment against the existing unit and integration targets.",
+        "recheckCondition": "Revision qualification finishes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/dc537f00-a054-46e6-b0db-f2e34ce36cfd"
+          "https://app.buildbuddy.io/invocation/5330e0d7-4a1e-4be9-a678-03539beac9ca"
         ]
       },
-      "ref": "review/child-command-environments-next",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "600236b95c6fbb7908cd4bdc289aae0594d4338e",
-        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
-        "url": "https://github.com/tamird/rules_go/commit/600236b95",
-        "requestedAt": "2026-12-06T17:12:54.891201+00:00",
-        "title": "Scope builder environment settings to child commands",
-        "summary": "Open a standalone rules_go PR?",
-        "body": "Nine Linux Bazel tests passed, including path mapping, stdlib, cgo and NoGo. The launcher built. Both reviewers confirmed their Windows lookup and working-directory findings were fixed. Windows runtime behavior was source-reviewed."
-      }
+      "ref": "review/child-command-environments-next"
     },
     {
       "id": "branch:nogo-runtime-template-facts",
@@ -193295,5 +193284,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:12:54.891201+00:00"
+  "updatedAt": "2026-12-06T17:19:56.682030+00:00"
 }
