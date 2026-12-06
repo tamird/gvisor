@@ -82,7 +82,7 @@ TEXT ·Sigreturn(SB),NOSPLIT,$0-8
 // retjmp is the return sequence from callWithSignalFrame. It is used to set
 // RIP on a signal frame.
 TEXT ·retjmp(SB),NOSPLIT,$0-0
-	//nolint:asmdecl // Restore the saved frame before signal return.
+	//nolint:asmdecl,framepointer // Restore the saved frame before signal return.
 	MOVQ 8(SP), BP
 	ADDQ    $0x10,SP
 	RET
