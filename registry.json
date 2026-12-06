@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:59:42.365Z",
+    "updatedAt": "2026-12-06T22:01:10.844Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147914,8 +147914,8 @@
       "head": "768998768263ac4ba515424dc301d6a3a904b2f1",
       "title": "Expose target SDK archives through NoGo analyzer flags",
       "url": "https://github.com/tamird/rules_go/commit/768998768",
-      "status": "Revised after feedback",
-      "updatedAt": "2026-12-06T21:59:42.365Z",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T22:01:10.844Z",
       "summary": "SDK flag has a separate append; the existing configured analyzer fixture opens internal/abi.a.",
       "evidence": [
         {
@@ -147930,24 +147930,35 @@
       "followup": {
         "owner": "root",
         "sourceHead": "768998768263ac4ba515424dc301d6a3a904b2f1",
-        "curatedAt": "2026-12-06T21:59:42.365Z",
-        "stage": "Qualification",
-        "nextAction": "Collect the exact revised fixture result and prepare the next source decision.",
-        "recheckCondition": "Terminal qualification or follow-up feedback.",
+        "curatedAt": "2026-12-06T22:01:10.844Z",
+        "stage": "Awaiting publication decision",
+        "nextAction": "Open the rules_go PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent supplier support.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         ]
       },
       "links": [
         {
-          "label": "Exact revised fixture qualification",
+          "label": "Passing revised custom analyzer test",
           "url": "https://app.buildbuddy.io/invocation/2193d961-31c4-40ec-baf8-fbea489e5186"
         },
         {
           "label": "Dual-architecture checkconst consumer qualification",
           "url": "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "768998768263ac4ba515424dc301d6a3a904b2f1",
+        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
+        "url": "https://github.com/tamird/rules_go/commit/768998768",
+        "title": "Expose target SDK archives through NoGo analyzer flags",
+        "body": "An analyzer can opt in with analyzer_flags mapping its stdlib-dir flag to ${stdlib_dir}. The builder passes the configured SDK archive directory in its existing parameter file. This lets gVisor checkconst open internal/abi.a even when the analyzed package does not import internal/abi.",
+        "summary": "Open the revised rules_go SDK archive PR? The existing custom-analyzer test passed with the SDK flag configured and opened the actual internal/abi.a from inside the NoGo action.",
+        "requestedAt": "2026-12-06T22:01:10.844Z"
+      }
     },
     {
       "id": "branch:bazel-9-3-3",
@@ -148186,11 +148197,11 @@
       "title": "Honor NoGo suppressions in Go assembly",
       "url": "https://github.com/tamird/rules_go/commit/ee756268a",
       "summary": "Go and assembly share directive parsing, per-analyzer range registration and diagnostic filtering.",
-      "status": "Revised after feedback",
-      "updatedAt": "2026-12-06T21:59:42.365Z",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T22:01:10.844Z",
       "links": [
         {
-          "label": "Exact revised fixture qualification",
+          "label": "Passing revised custom analyzer test",
           "url": "https://app.buildbuddy.io/invocation/43016951-95d7-455b-a890-890cba4f7517"
         },
         {
@@ -148201,10 +148212,21 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "nextAction": "Collect the exact revised fixture result and prepare the next source decision.",
-        "recheckCondition": "Terminal qualification or follow-up feedback.",
-        "curatedAt": "2026-12-06T21:59:42.365Z",
-        "stage": "Qualification"
+        "nextAction": "Open the rules_go PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent supplier support.",
+        "curatedAt": "2026-12-06T22:01:10.844Z",
+        "stage": "Awaiting publication decision"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
+        "url": "https://github.com/tamird/rules_go/commit/ee756268a",
+        "title": "Honor NoGo suppressions in Go assembly",
+        "body": "Go and assembly use the same parser, analyzer selection and diagnostic filtering. Only the comment-to-range step differs. Go uses AST nodes, while assembly associates a standalone comment with the next line and a trailing comment with its own line.",
+        "summary": "Open the revised rules_go assembly suppression PR? The existing custom-analyzer test passed and checks that an adjacent unsuppressed diagnostic still appears.",
+        "requestedAt": "2026-12-06T22:01:10.844Z"
       }
     },
     {
@@ -193665,5 +193687,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:59:42.365Z"
+  "updatedAt": "2026-12-06T22:01:10.844Z"
 }
