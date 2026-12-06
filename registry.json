@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T06:27:27.376149+00:00",
+    "updatedAt": "2026-12-06T06:42:48.286443+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T06:27:27.376149+00:00",
+    "registryDate": "2026-12-06T06:42:48.286443+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -141351,12 +141351,28 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T06:27:27.376149+00:00",
-      "summary": "Native asmdecl and modernize are qualified on AMD64 and ARM64. Each architecture retains 836 passing results and passes all 63 previously nonpassing targets on the corrected fork revision. Buildifier and two independent source reviews passed. The folded review branch has the identical source tree.",
+      "updatedAt": "2026-12-06T06:42:48.286443+00:00",
+      "summary": "Native asmdecl and modernize are qualified on AMD64 and ARM64. Each architecture retains 836 passing results and passes all 63 previously nonpassing targets on the corrected fork revision. Buildifier and two independent source reviews passed. The folded review branch has the identical source tree. The native importcomment probe passed on AMD64 using a declared go.mod. A separate projection removes the legacy registration and plumbing, with focused validation running.",
       "links": [
         {
           "label": "Review the exact current source range",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529"
+        },
+        {
+          "label": "rules_go declared go.mod prototype",
+          "url": "https://github.com/tamird/rules_go/commit/5babe96ae"
+        },
+        {
+          "label": "Native importcomment diagnostic and suggested fix",
+          "url": "https://app.buildbuddy.io/invocation/fdb7388e-5603-4dfc-85a7-dfde1cd0b12f"
+        },
+        {
+          "label": "Qualification-only migration removes the legacy module plumbing",
+          "url": "https://github.com/tamird/gvisor/commit/ee95c22f0"
+        },
+        {
+          "label": "Legacy checker, ARM64 and formatting validation",
+          "url": "https://app.buildbuddy.io/invocation/87224c58-ba21-41b8-830b-e677601ee38f"
         },
         {
           "label": "Pinned native RBE qualification source",
@@ -141564,10 +141580,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e57a53880c3a64d684dbd28cd1ca39d2414b2529",
-        "curatedAt": "2026-12-06T06:27:27.376149+00:00",
-        "stage": "Native asmdecl and modernize qualified",
-        "nextAction": "Continue native migration with fieldalignment policy and module metadata for importcomment. Preserve checkconst facts and checkescape object coverage.",
-        "recheckCondition": "A remaining native analyzer is ready for focused qualification, or a rules_go prerequisite advances.",
+        "curatedAt": "2026-12-06T06:42:48.286443+00:00",
+        "stage": "Native asmdecl and modernize qualified, importcomment migration in validation",
+        "nextAction": "Review the rules_go module-input prototype for package ownership, document the opt-in, and verify the remaining checker tests on the exact migration. Continue fieldalignment without weakening checkconst or checkescape.",
+        "recheckCondition": "The importcomment cleanup checks finish or an upstream rules_go prerequisite advances.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -192670,5 +192686,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T06:27:27.376149+00:00"
+  "updatedAt": "2026-12-06T06:42:48.286443+00:00"
 }
