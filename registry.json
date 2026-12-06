@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T09:59:11.650228+00:00",
+    "updatedAt": "2026-12-06T10:08:35.286975+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8696,20 +8696,21 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Check canonical supplier formatting and the fresh gVisor cgroup v1 test with the fork supplier replacing the local patch. Keep the existing disposable-worker and CGROUPV2 cache-key contract. Do not repeat the broad standalone analysis under the same memory envelope.",
+        "nextAction": "Follow the with_cfg supplier decision and a compatible released version before replacing the local dependency patch. Keep the existing worker routing and CGROUPV2 cache key.",
         "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
-        "curatedAt": "2026-12-06T09:59:11.650228+00:00",
+        "curatedAt": "2026-12-06T10:08:35.286975+00:00",
         "testFrontendSupplier": {
-          "candidate": "https://github.com/tamird/with_cfg.bzl/commit/346f42c41",
+          "candidate": "https://github.com/tamird/with_cfg.bzl/commit/2f8fc75fe",
           "fixture": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
           "result": "Existing args/runfiles fixture passed on Bazel 9.0.0 and 7.6.1. The unrelated broad standalone unit analysis timed out during LLVM extraction under memory pressure. Container and Docker steps did not run.",
           "standalone": "https://app.buildbuddy.io/invocation/aa4d5640-6da4-47c5-b91d-aaef9308410f",
-          "formatting": "https://app.buildbuddy.io/invocation/06d81b8f-3990-4b86-a093-ba3d985ab7f0",
-          "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83"
+          "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
+          "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83",
+          "consumerResult": "The actual gVisor cgroup v1 sync test passed uncached and remotely with the supplier override. Retained fixture outputs verify mount and subtree restoration. The amended supplier only sorts a load and declares the frontend library dependency."
         }
       },
-      "updatedAt": "2026-12-06T09:59:11.650228+00:00"
+      "updatedAt": "2026-12-06T10:08:35.286975+00:00"
     },
     {
       "id": "branch:rbe-artifact-selection",
@@ -45930,13 +45931,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T09:59:11.650228+00:00",
+      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Verify the four executable products from the running AMD64 build, then establish binary and coverage parity and resolve the existing runtime performance gate. Upstream still points to the conflicting approved patch.",
+        "nextAction": "Compare normal and race Sentry coverage positions against the exact upstream parent, then resolve the remaining runtime performance gate. Use the verified AMD64 products and shared caches.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46374,7 +46375,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-12-06T09:59:11.650228+00:00",
+        "curatedAt": "2026-12-06T10:08:35.286975+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -47392,7 +47393,9 @@
           "candidate": "https://github.com/tamird/gvisor/commit/dc5cbb417",
           "preflight": "https://app.buildbuddy.io/invocation/5dde24c6-2218-4410-88f3-70b266a6b491",
           "binaryBuild": "https://app.buildbuddy.io/invocation/d9d3c526-6fda-4578-b0e1-a8a139f085b4",
-          "preflightResult": "Bazel analyzed all four coverage owners on AMD64. The replay preserves landed First Pass fan-out and Go export support."
+          "preflightResult": "Bazel analyzed all four coverage owners on AMD64. The replay preserves landed First Pass fan-out and Go export support.",
+          "binaryResult": "All four AMD64 executables linked and their hashes were recorded. The first inventory attempt stopped before building because the ephemeral clone omitted the parent object.",
+          "inventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6"
         }
       },
       "evidence": [
@@ -141397,7 +141400,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T09:59:11.650228+00:00",
+      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
       "summary": "The 48-commit review range includes native asmdecl, modernize, fieldalignment, inline, checkimports, and checkaligned. The integrated BuildBuddy projection passed all 899 targets per architecture with native validation enabled. The source-only review branch omits the fork RBE and supplier overlays and incorporates comment-only review feedback. Required rules_go changes and checkconst's remaining standard-library inputs are tracked independently.",
       "links": [
         {
@@ -141686,9 +141689,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
-        "curatedAt": "2026-12-06T09:59:11.650228+00:00",
+        "curatedAt": "2026-12-06T10:08:35.286975+00:00",
         "stage": "Integrated analyzer phase qualified; source review range updated",
-        "nextAction": "Read the focused dual-architecture checks on the folded native checkconst commit. Preserve the existing analyzer source-review range and native Checklocks hold while the final source is qualified.",
+        "nextAction": "Read the integrated 899-target dual-architecture corpus covering the full analyzer set and checkconst. Keep the current analyzer source-review range intact while its independent gates remain open.",
         "recheckCondition": "Supplier PR review or landing, or a validated change to one of the remaining analyzer boundaries.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -142632,7 +142635,10 @@
           "focused": "https://app.buildbuddy.io/invocation/1a04a9dd-2f9f-4d3e-aa7e-bfcd1a15b2ee",
           "result": "Original facts-only split passed the exact 899-target corpus on each architecture and both assembly-template fixtures. Independent review recommended folding the intermediate probes and loading the SDK archive once per analyzer process.",
           "candidate": "https://github.com/tamird/gvisor/commit/9a9367478",
-          "candidateQualification": "https://app.buildbuddy.io/invocation/141a1dd4-450b-43a4-a63c-cc7e35edaa48"
+          "candidateQualification": "https://app.buildbuddy.io/invocation/141a1dd4-450b-43a4-a63c-cc7e35edaa48",
+          "candidateResult": "The folded commit passed state, sync and goid on both architectures.",
+          "integrated": "https://github.com/tamird/gvisor/commit/5534ed783",
+          "integratedQualification": "https://app.buildbuddy.io/invocation/961000ec-524a-412c-89ce-bdb14e67c851"
         }
       }
     },
@@ -147569,6 +147575,38 @@
         "curatedAt": "2026-12-06T08:51:20.769930+00:00",
         "nextAction": "Open the upstream PR after source review.",
         "recheckCondition": "Contributor decision, changed upstream pin or actual conflict."
+      }
+    },
+    {
+      "id": "branch:with-cfg-test-frontend-transition",
+      "type": "branch",
+      "repo": "tamird/with_cfg.bzl",
+      "ref": "qualification/test-frontend-transition",
+      "head": "2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+      "title": "Support transitions on the test frontend",
+      "url": "https://github.com/tamird/with_cfg.bzl/commit/2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+      "group": "bazel",
+      "status": "awaiting contributor review",
+      "summary": "The existing args and runfiles fixture passed on Bazel 9.0.0 and 7.6.1. The amended commit passed the declared library build and Buildifier. A fresh remote gVisor cgroup-v1 test passed with the equivalent supplier implementation and restored the worker mount and subtree state.",
+      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+        "baseHead": "31fd94a3a7d05c7fa590c59ea54eac5aa8a5e96a",
+        "url": "https://github.com/tamird/with_cfg.bzl/commit/2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+        "title": "Support transitions on the test frontend",
+        "body": "with_cfg can configure the wrapped test rule, but Bazel creates the TestRunner action from its outer wrapper. Allow callers to extend the wrapper so an incoming transition can set the test environment or launcher options while preserving argument and runfiles forwarding.",
+        "summary": "Open the standalone with_cfg PR for this commit?",
+        "requestedAt": "2026-12-06T10:08:35.286975+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the upstream with_cfg PR after exact contributor approval.",
+        "recheckCondition": "Contributor decision or upstream supplier base change.",
+        "fixtures": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
+        "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
+        "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83"
       }
     }
   ],
@@ -192924,5 +192962,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T09:59:11.650228+00:00"
+  "updatedAt": "2026-12-06T10:08:35.286975+00:00"
 }
