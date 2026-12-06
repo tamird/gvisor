@@ -26,6 +26,7 @@ func (t *Task) QueueAIO(cb AIOCallback) {
 	ctx := t.AsyncContext()
 	wg := &t.TaskSet().aioGoroutines
 	wg.Add(1)
+	//nolint:waitgroupgo // WaitGroup.Go adds an escaping wrapper around the callback.
 	go func() {
 		cb(ctx)
 		wg.Done()
