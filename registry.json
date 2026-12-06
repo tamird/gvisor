@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T16:54:54.492897+00:00",
+    "updatedAt": "2026-12-06T17:01:33.464570+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "Functional tests passed; the controlled no-loss run detected no throughput difference. The hosted loss smoke completed. The 24-pair same-source loss control is running.",
-      "updatedAt": "2026-12-06T16:36:45.251230+00:00",
+      "summary": "Functional tests passed. The same-source loss control showed no detectable arm or time shift, with ±10–11% arm uncertainty.",
+      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44618,8 +44618,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "Functional tests passed; the controlled no-loss run detected no throughput difference. The hosted loss smoke completed. The 24-pair same-source loss control is running.",
-        "nextAction": "Analyze receiver throughput with benchstat after the same-source loss run. Start the candidate loss comparison only if the control is stable.",
+        "disposition": "Functional tests passed. The same-source loss control showed no detectable arm or time shift, with ±10–11% arm uncertainty.",
+        "nextAction": "Trace throughput variance before comparing candidate performance under loss.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44635,10 +44635,12 @@
           "https://app.buildbuddy.io/invocation/8feaa509-c34e-40f2-9ad6-722df3783242",
           "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d",
           "https://github.com/tamird/gvisor/actions/runs/47673291735",
-          "https://github.com/tamird/gvisor/actions/runs/47674024508"
+          "https://github.com/tamird/gvisor/actions/runs/47674024508",
+          "https://app.buildbuddy.io/invocation/c0ad3f8e-fc04-4dad-a739-0126dd218e7f",
+          "https://app.buildbuddy.io/invocation/990e78f8-155d-44fa-83ba-cbd5fd2b1d29"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Loss control reaches a terminal result or the public PR head changes.",
+        "recheckCondition": "A qualified loss comparison or a change to the public head.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-06T16:36:45.251230+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -44690,7 +44692,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Loss control reaches a terminal result or the public PR head changes."
+      "recheckCondition": "A qualified loss comparison or a change to the public head."
     },
     {
       "id": "pr:16499",
@@ -80114,7 +80116,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T16:54:54.492897+00:00",
+      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
       "summary": "An action that calls go tool objdump can compile objdump inside its private cache. A declared SDK executable lets all analyzers reuse one build, or the prebuilt command when the selected Go SDK ships it. The Linux presubmit ran all 508 applicable targets across the original run and one isolated timeout recovery.",
       "evidence": [
         {
@@ -80162,8 +80164,8 @@
         "owner": "root",
         "sourceHead": "aec31ccc81c407a63d5f6f5a3bdd7840f2d35bde",
         "observedAt": "2026-12-06T16:54:54.492897+00:00",
-        "disposition": "Buildkite 9308 passed. No review request is outstanding. Fabian asked about SDK prebuilding and received measurements on Nov 3; the remaining question is whether that option belongs in this PR.",
-        "nextAction": "Tamir to ask Fabian in Slack whether to review the executable rule as written and leave optional SDK prebuilding for a follow-up.",
+        "disposition": "Buildkite 9308 passed. The edited Nov 3 reply keeps the executable rule as scoped and defers optional SDK prebuilding. Awaiting reviewer attention.",
+        "nextAction": "Tamir can ask Fabian to review #4772 as scoped.",
         "recheckCondition": "Fabian responds, the native head changes, or a review arrives.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154",
@@ -147788,16 +147790,16 @@
       "group": "bazel",
       "title": "Scope rules_go environment settings to child commands",
       "status": "qualifying",
-      "head": "784e0c87052e6dd0d310d815aaf3db82466e4b97",
-      "url": "https://github.com/tamird/rules_go/commit/784e0c870",
-      "updatedAt": "2026-12-06T16:47:32.714812+00:00",
-      "summary": "Revised command construction and captured environment reads. All five focused tests passed.",
+      "head": "5b4b9979c2a78fd7688f4ae71f59bcc6b0b21878",
+      "url": "https://github.com/tamird/rules_go/commit/5b4b9979c",
+      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
+      "summary": "Child command environments are explicit. Target OS and FIPS values come from the builder environment snapshot. All five targeted Bazel tests passed.",
       "followup": {
         "owner": "root",
         "nextAction": "Finish the source audit and check GOROOT compatibility before requesting review.",
         "recheckCondition": "Environment-read and compatibility audit completes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/e8ba44e7-c242-4768-945d-a400903e6309"
+          "https://app.buildbuddy.io/invocation/da4b49d8-17d4-4104-9211-40820ad4ff1e"
         ]
       },
       "ref": "review/child-command-environments-next"
@@ -147840,8 +147842,8 @@
       "status": "qualifying",
       "head": "2661b33d36d5a9fc8e0034f8acbc7fe8cb03ff9f",
       "url": "https://github.com/tamird/gvisor/commit/2661b33d3",
-      "updatedAt": "2026-12-06T16:47:32.714812+00:00",
-      "summary": "Revised to use atomic.Int32 and atomic.Uint32. The sync tests passed.",
+      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
+      "summary": "Typed Gate and SeqCount atomics passed sync tests and both dual-architecture NoGo targets.",
       "evidence": [
         {
           "label": "Native analyzer comparison on both architectures",
@@ -147858,8 +147860,12 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Verify Checklocks coverage on both architectures and inspect generated code before source review.",
-        "recheckCondition": "Cross-architecture validation completes."
+        "nextAction": "Check generated code and review the typed atomic change.",
+        "recheckCondition": "Generated-code comparison and independent review complete.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
+          "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d"
+        ]
       }
     }
   ],
@@ -193278,5 +193284,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T16:54:54.492897+00:00"
+  "updatedAt": "2026-12-06T17:01:33.464570+00:00"
 }
