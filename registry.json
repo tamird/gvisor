@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T00:11:48.738949+00:00",
+    "updatedAt": "2026-12-06T00:29:20.451804+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -138239,17 +138239,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "363d694af3c388dcdd21ce5576f36e3464819581",
+      "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
       "status": "open",
-      "summary": "Exact approved cleanup is delivered at 363d694af3 after a formatter-requested inter-token whitespace correction. Normal signed/DCO commit, identical parent and message; git diff -w from 810adaee5e is empty. DCO and exact lint passed; new First Pass follows normal CI. Existing qualification and maintainer-review conditions remain.",
-      "updatedAt": "2026-12-05T23:13:27.981525+00:00",
+      "summary": "The approved global-guard patch is stacked on the published unused-suppression cleanup at b01b745369. Both patches match their approved versions. Earlier 897-target qualification covers the same analyzer patch; native checks follow on the published head.",
+      "updatedAt": "2026-12-06T00:29:20.451804+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
-        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18042. Retain existing source-bound performance, hardware and review conditions.",
-        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
-        "curatedAt": "2026-12-05T23:13:27.981525+00:00",
-        "sourceHead": "363d694af3c388dcdd21ce5576f36e3464819581",
+        "nextAction": "Root follows native CI and maintainer review on #18042.",
+        "recheckCondition": "Native CI or maintainer review changes.",
+        "curatedAt": "2026-12-06T00:29:20.451804+00:00",
+        "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -138420,7 +138420,7 @@
           "owner": "root",
           "whitespaceCorrection": "Only formatter-requested inter-token whitespace; git diff -w exits0"
         },
-        "stage": "Approved delivery fulfilled; native CI and maintainer review",
+        "stage": "Approved stack published on #18042",
         "historicalNativeMilestones": [
           {
             "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -138777,6 +138777,10 @@
         {
           "label": "Exact corrected-head lint passed",
           "url": "https://github.com/gvisor/gvisor/actions/runs/47579955315/job/145861922650"
+        },
+        {
+          "label": "Published two-commit stack",
+          "url": "https://github.com/gvisor/gvisor/pull/18042"
         }
       ]
     },
@@ -144312,13 +144316,13 @@
       "id": "branch:checklocks-reference-global-guards",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "head": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+      "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
       "title": "Resolve reference-valued global lock guards",
-      "url": "https://github.com/tamird/gvisor/commit/65fa8c7b27fca993a50219a87f414f6f2c149f25",
+      "url": "https://github.com/gvisor/gvisor/pull/18042",
       "group": "analysis",
-      "status": "Exact source review pending",
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
-      "summary": "Approved65fa global-guard source stacked on #18042 as4b49e7627b passed all897 NoGo targets. Whole-stack check found no additional unused suppression diagnostics; owning fixture covers saved interface value and rejection after reassignment. No standalone publication; approved stacking condition remains.",
+      "status": "Published on #18042",
+      "updatedAt": "2026-12-06T00:29:20.451804+00:00",
+      "summary": "The approved global-guard patch is stacked on the published unused-suppression cleanup at b01b745369. Both patches match their approved versions. Earlier 897-target qualification covers the same analyzer patch; native checks follow on the published head.",
       "evidence": [
         {
           "label": "Exact pointer/interface global-guard fix",
@@ -144335,16 +144339,20 @@
         {
           "label": "Approved global-guard stack:all897 NoGo targets pass",
           "url": "https://github.com/tamird/gvisor/actions/runs/47524630449/artifacts/15935118141"
+        },
+        {
+          "label": "Published two-commit stack",
+          "url": "https://github.com/gvisor/gvisor/pull/18042"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "65fa8c7b27fca993a50219a87f414f6f2c149f25",
+        "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
-        "stage": "Exact approval recorded; root owns delivery",
-        "nextAction": "Root owns delivery of approved4b49e7627b stack on #18042. Exact897-target qualification complete; no standalone publication or repeated source decision.",
-        "recheckCondition": "Root stack delivery or substantive exact-source feedback.",
+        "curatedAt": "2026-12-06T00:29:20.451804+00:00",
+        "stage": "Approved stack published on #18042",
+        "nextAction": "Root follows native CI and maintainer review on #18042.",
+        "recheckCondition": "Native CI or maintainer review changes.",
         "qualification": {
           "LinuxAMD64NoGoFixture": {
             "run": 47478517614,
@@ -192304,5 +192312,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T00:11:48.738949+00:00"
+  "updatedAt": "2026-12-06T00:29:20.451804+00:00"
 }
