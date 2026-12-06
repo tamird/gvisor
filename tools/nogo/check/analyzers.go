@@ -44,7 +44,6 @@ import (
 	"golang.org/x/tools/go/analysis/passes/modernize"
 	"golang.org/x/tools/go/analysis/passes/nilfunc"
 	"golang.org/x/tools/go/analysis/passes/printf"
-	"golang.org/x/tools/go/analysis/passes/scannererr"
 	"golang.org/x/tools/go/analysis/passes/shadow"
 	"golang.org/x/tools/go/analysis/passes/shift"
 	"golang.org/x/tools/go/analysis/passes/sigchanyzer"
@@ -233,7 +232,6 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{loopclosure.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilfunc.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{printf.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{scannererr.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{shift.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{sigchanyzer.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{slog.Analyzer})
