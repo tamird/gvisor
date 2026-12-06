@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T09:04:57.687794+00:00",
+    "updatedAt": "2026-12-06T09:24:23.000942+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -71839,13 +71839,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "checkpoint-page-write-error",
-      "head": "caf171bbc9fd32876201d73523bcb9d3482e5d68",
+      "head": "44b2c1236ae1d26fc5fa6029d912c9c3d067eea8",
       "title": "Preserve checkpoint write errors across memory files",
-      "url": "https://github.com/tamird/gvisor/commit/adf0d6a67",
+      "url": "https://github.com/tamird/gvisor/commit/44b2c1236",
       "group": "runtime",
       "status": "Published as #16869",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Rebased in 658fc8bc5 onto deb6b3ea1.\n\nWhen the pages file fills up, registering another memory file can hide ENOSPC behind an invalid checkpoint-gofer handle. The rebased fix keeps ENOSPC. All 69 package cases, all 69 race cases and both analyzers passed on adf0d6a67, with no missing or skipped cases.",
+      "updatedAt": "2026-12-06T09:24:23.000942+00:00",
+      "summary": "Rebased #16869 to 44b2c1236. The zero-context patch ID matches the prior public head; both checkpoint regression tests remain. Verified native mergeability and DCO success, with First Pass pending. Reviewer notice is posted. Prior qualification remains linked to the tested revision.",
       "evidence": [
         {
           "label": "Published rebase 658fc8bc5",
@@ -71886,10 +71886,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "caf171bbc9fd32876201d73523bcb9d3482e5d68",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
-        "disposition": "Published as #16869 at caf171bbc9fd32876201d73523bcb9d3482e5d68. Preserve the existing contributor approval of04c66b4d at its recorded source and time, the published658fc8bc rebase, and its documented trailer-only DCO replacement. The former instruction to review the already-published rebase is stale; no new approval or qualification is inferred.",
-        "nextAction": "Root follows upstream review, exact published-head checks and any matching import on #16869. No contributor review request remains from the stale rebase-review instruction. Preserve both independent pgalloc tests and all source-bound qualification and approval records; do not request reapproval or reclassify historical CI without new evidence.",
+        "sourceHead": "44b2c1236ae1d26fc5fa6029d912c9c3d067eea8",
+        "observedAt": "2026-12-06T09:24:23.000942+00:00",
+        "disposition": "Rebased #16869 to 44b2c1236. The zero-context patch ID matches the prior public head; both checkpoint regression tests remain. Verified native mergeability and DCO success, with First Pass pending. Reviewer notice is posted. Prior qualification remains linked to the tested revision.",
+        "nextAction": "Follow current-head First Pass and maintainer review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/658fc8bc5",
           "https://github.com/google/gvisor/pull/16869",
@@ -71897,20 +71897,21 @@
           "https://github.com/tamird/gvisor/actions/runs/41521971926/artifacts/13178816898",
           "https://github.com/gvisor/gvisor/pull/16869",
           "https://github.com/tamird/gvisor/commit/658fc8bc58b1c9dd3f991d302eb722d10e0f8095",
-          "https://github.com/tamird/gvisor/commit/caf171bbc9fd32876201d73523bcb9d3482e5d68"
+          "https://github.com/tamird/gvisor/commit/caf171bbc9fd32876201d73523bcb9d3482e5d68",
+          "https://github.com/gvisor/gvisor/pull/16869#issuecomment-7455074616"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
+        "recheckCondition": "First Pass result, review feedback or head change.",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "checkpoint-page-write-error",
-          "head": "caf171bbc9fd32876201d73523bcb9d3482e5d68",
-          "observedAt": "2026-11-17T19:58:27.788071+00:00",
+          "head": "44b2c1236ae1d26fc5fa6029d912c9c3d067eea8",
+          "observedAt": "2026-12-06T09:24:23.000942+00:00",
           "state": "present",
           "canonicalPRs": [
             {
               "number": 16869,
-              "head": "caf171bbc9fd32876201d73523bcb9d3482e5d68",
+              "head": "44b2c1236ae1d26fc5fa6029d912c9c3d067eea8",
               "state": "open",
               "url": "https://github.com/google/gvisor/pull/16869"
             }
@@ -71919,7 +71920,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "curatedAt": "2026-11-21T03:00:40.369481+00:00"
+        "curatedAt": "2026-12-06T09:24:23.000942+00:00"
       },
       "refinement": {
         "before": {
@@ -192900,5 +192901,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T09:04:57.687794+00:00"
+  "updatedAt": "2026-12-06T09:24:23.000942+00:00"
 }
