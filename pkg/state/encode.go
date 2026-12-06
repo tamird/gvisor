@@ -890,6 +890,7 @@ func (addrSetFunctions) ClearValue(val **objectEncodeState) {
 }
 
 func (addrSetFunctions) Merge(r1 addrRange, val1 *objectEncodeState, r2 addrRange, val2 *objectEncodeState) (*objectEncodeState, bool) {
+	//nolint:reflectvaluecompare // Equal contents can belong to distinct objects.
 	if val1.obj == val2.obj {
 		// This, should never happen. It would indicate that the same
 		// object exists in two non-contiguous address ranges. Note
