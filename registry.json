@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T15:44:38.799285+00:00",
+    "updatedAt": "2026-12-06T15:58:39.361534+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141488,8 +141488,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3a7707123",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T15:44:38.799285+00:00",
-      "summary": "The standalone native NoGo cutover begins with the dependency bump and renderer decoupling. The separate analyzer audit follows the cutover.",
+      "updatedAt": "2026-12-06T15:58:39.361534+00:00",
+      "summary": "The cutover starts with the dependency bump and renderer split. Native rules_go Checklocks passes the existing fixtures on both ISA targets and rejects an unannotated alias access. Repository-wide activation exposes existing suppressed findings; legacy validation remains active.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141777,10 +141777,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T15:44:38.799285+00:00",
+        "curatedAt": "2026-12-06T15:58:39.361534+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Preserve existing source analyzer findings and the independent compiled-package checkescape gate before removing the diagnostic driver.",
-        "recheckCondition": "Source feedback, supplier review or landing, or changed runtime or performance evidence.",
+        "nextAction": "Resolve the existing Checklocks warnings through source annotations and analyzer support where possible, preserve residual diagnostic policy, then qualify the native replacement across the corpus.",
+        "recheckCondition": "Targeted fixes or a source-equivalent native filtering path are available.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -141970,7 +141970,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "The standalone native NoGo cutover begins with the dependency bump and renderer decoupling. The separate analyzer audit follows the cutover.",
+        "disposition": "The cutover starts with the dependency bump and renderer split. Native rules_go Checklocks passes the existing fixtures on both ISA targets and rejects an unannotated alias access. Repository-wide activation exposes existing suppressed findings; legacy validation remains active.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -142729,6 +142729,11 @@
             "head": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
             "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a"
           }
+        },
+        "nativeChecklocks": {
+          "head": "14f907800d90f91b543be90b2b6a5a72c0e70a2a",
+          "fixture": "https://app.buildbuddy.io/invocation/1d4e6510-8abc-4f30-9619-0793abf1ae2f",
+          "unrestricted": "https://app.buildbuddy.io/invocation/fce09475-71f3-4701-a9a0-a785663c63b3"
         }
       },
       "ref": "audit/x-tools-native-nogo-checkconst"
@@ -147806,6 +147811,49 @@
         "title": "Render runtime templates from the SDK fact bundle",
         "summary": "Open the standalone renderer prerequisite?",
         "body": "Use the existing target SDK fact bundle directly. All six generated files match master byte-for-byte on each architecture. The five owning tests and Go and Starlark lint passed. C++ lint and spelling passed on the preceding revision, whose C++ inputs are unchanged. Independent review is clear."
+      }
+    },
+    {
+      "id": "branch:checklocks-sync-atomic-counters",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/gvisor",
+      "ref": "review/checklocks-sync-atomic-counters",
+      "title": "Mark the Gate and SeqCount counters as atomic",
+      "status": "awaiting contributor review",
+      "head": "729e06fca7c8b9ee83892dc284efa889dd1bb511",
+      "url": "https://github.com/tamird/gvisor/commit/729e06fca",
+      "updatedAt": "2026-12-06T15:58:39.361534+00:00",
+      "summary": "Add field annotations to Gate.userCount and SeqCount.epoch. The native diagnostics for both counters disappear while the unrelated closingG reports still fire.",
+      "evidence": [
+        {
+          "label": "Native analyzer comparison on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/3fedaf6f-0206-4e0d-98a0-8dfdd96f8153"
+        },
+        {
+          "label": "Existing dual-architecture NoGo and source formatting",
+          "url": "https://app.buildbuddy.io/invocation/98718240-4786-454f-a972-4bbf862e3996"
+        },
+        {
+          "label": "Sync package test passed before a separate overlay setup failure",
+          "url": "https://app.buildbuddy.io/invocation/4d440956-2364-48ba-a397-e3bd3784cde8"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the standalone annotation PR after contributor review.",
+        "recheckCondition": "Contributor decision or package source changes."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "729e06fca7c8b9ee83892dc284efa889dd1bb511",
+        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+        "url": "https://github.com/tamird/gvisor/commit/729e06fca",
+        "requestedAt": "2026-12-06T15:58:39.361534+00:00",
+        "title": "Mark the Gate and SeqCount counters as atomic",
+        "summary": "Open the two-field Checklocks annotation PR?",
+        "body": "Both fields already use only raw sync/atomic operations. Native Checklocks stops reporting the counter accesses on both target architectures and continues reporting closingG. The sync package test, existing NoGo, formatting and independent review passed."
       }
     }
   ],
@@ -193224,5 +193272,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T15:44:38.799285+00:00"
+  "updatedAt": "2026-12-06T15:58:39.361534+00:00"
 }
