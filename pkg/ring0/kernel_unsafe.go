@@ -19,6 +19,7 @@ import (
 )
 
 // eface mirrors runtime.eface.
+//nolint:fieldalignment // eface mirrors the runtime interface layout read by kernelAddr.
 type eface struct {
 	typ  uintptr
 	data unsafe.Pointer

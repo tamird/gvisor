@@ -104,6 +104,7 @@ func (m *AtomicPtrMap) shard(hash uintptr) *apmShard {
 	return (*apmShard)(unsafe.Add(unsafe.Pointer(&m.shards), index*unsafe.Sizeof(apmShard{})))
 }
 
+//nolint:fieldalignment // Keep mutation and lookup data in separate cache lines.
 type apmShard struct {
 	apmShardMutationData
 	_ [apmShardMutationDataPadding]byte
