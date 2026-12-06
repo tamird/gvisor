@@ -39,6 +39,7 @@ func BenchmarkFfmpeg(b *testing.B) {
 	b.ResetTimer()
 	b.StopTimer()
 
+	//nolint:bloop // Explicit timer regions exclude per-iteration setup and cleanup.
 	for i := 0; i < b.N; i++ {
 		func() {
 			container := machine.GetContainer(ctx, b)
