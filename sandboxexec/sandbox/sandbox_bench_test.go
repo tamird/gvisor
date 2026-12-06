@@ -71,6 +71,7 @@ func BenchmarkSandboxexecNew(b *testing.B) {
 	b.StopTimer()
 	b.ResetTimer()
 	var samples []time.Duration
+	//nolint:bloop // Keep Measure in control of benchmark timing.
 	for i := 0; i < b.N; i++ {
 		var sb *sandbox.Sandbox
 		var err error
@@ -104,6 +105,7 @@ func BenchmarkSandboxexecExec(b *testing.B) {
 	b.StopTimer()
 	b.ResetTimer()
 	var samples []time.Duration
+	//nolint:bloop // Keep Measure in control of benchmark timing.
 	for i := 0; i < b.N; i++ {
 		var res *sandbox.ExecResult
 		elapsed := testutil.Measure(b, func() {
@@ -121,6 +123,7 @@ func BenchmarkSandboxexecClose(b *testing.B) {
 	b.StopTimer()
 	b.ResetTimer()
 	var samples []time.Duration
+	//nolint:bloop // Keep Measure in control of benchmark timing.
 	for i := 0; i < b.N; i++ {
 		sb, err := sandbox.New(ctx)
 		if err != nil {
@@ -143,6 +146,7 @@ func BenchmarkSandboxexecEndToEnd(b *testing.B) {
 	b.StopTimer()
 	b.ResetTimer()
 	var samples []time.Duration
+	//nolint:bloop // Keep Measure in control of benchmark timing.
 	for i := 0; i < b.N; i++ {
 		var res *sandbox.ExecResult
 		var newErr, execErr, closeErr error
