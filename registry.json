@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T20:29:13.691Z",
+    "updatedAt": "2026-12-06T20:45:13.140Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141550,8 +141550,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T20:29:13.691Z",
-      "summary": "The seven-check native NoGo cutover passed eight AMD64 tests and relevant ARM64 builds on the hermetic projection. The completed unsafeptr audit found 49 AMD64 and 42 ARM64 diagnostics within preexisting exclusions. The full corpus now builds Go targets directly with validation enabled.",
+      "updatedAt": "2026-12-06T20:45:13.140Z",
+      "summary": "The seven-check native NoGo cutover passed scoped qualification. The full native unsafeptr audit analyzed 1,071 targets per architecture. All 56 AMD64 and 49 ARM64 diagnostic positions matched existing exclusions. The separate AMD64 network-plugin check passed with plugin-tldk enabled after the gohacks conversion was annotated.",
       "links": [
         {
           "label": "Hermetic dual-architecture unsafeptr diagnostic",
@@ -141950,15 +141950,35 @@
         {
           "label": "Full-corpus native unsafeptr discovery on both architectures",
           "url": "https://app.buildbuddy.io/invocation/204f4f14-e090-40bd-bb31-a85710dbc974"
+        },
+        {
+          "label": "AMD64 full-corpus native NoGo inventory",
+          "url": "https://app.buildbuddy.io/invocation/46b7706a-6606-4082-b0f2-7d9cf8cf6cb6"
+        },
+        {
+          "label": "ARM64 full-corpus native NoGo inventory",
+          "url": "https://app.buildbuddy.io/invocation/2ae94f2b-95b1-4299-a18d-18c17c0366f5"
+        },
+        {
+          "label": "Runtime address suppressions and AMD64 network-plugin validation",
+          "url": "https://app.buildbuddy.io/invocation/ef53744e-3fb9-4ac1-8827-c7ee6cce43bf"
+        },
+        {
+          "label": "Safecopy tests and native NoGo passed on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/a467d57b-5b97-4852-bd7e-a61c4d48d22d"
+        },
+        {
+          "label": "Scoped source changes for the audited conversions",
+          "url": "https://github.com/tamird/gvisor/commit/d4d6cb8fc"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "814970cdaa6e77f06fb010e2431526b68f33fc91",
-        "curatedAt": "2026-12-06T20:29:13.691Z",
+        "curatedAt": "2026-12-06T20:45:13.140Z",
         "stage": "Native driver migration",
-        "nextAction": "Review full-corpus findings when the run completes. Reuse the qualified mmap suppressions and State IPC correctness results. Keep the State IPC runtime change pending representative performance evidence.",
-        "recheckCondition": "Full-corpus analyzer results, representative State IPC performance evidence, or a prerequisite merge.",
+        "nextAction": "Continue converting intentional cases to justified line-level annotations and keep pointers typed where possible. The completed subset covers 17 suppressions and seven safecopy test conversions. Keep the State IPC runtime change pending representative performance evidence.",
+        "recheckCondition": "Source remediation completes, representative State IPC performance evidence arrives, or a prerequisite merges.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142928,7 +142948,7 @@
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
-        "observedAt": "2026-12-06T20:29:13.691Z"
+        "observedAt": "2026-12-06T20:45:13.140Z"
       },
       "ref": "review/nogo-rules-go-cutover"
     },
@@ -193533,5 +193553,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T20:29:13.691Z"
+  "updatedAt": "2026-12-06T20:45:13.140Z"
 }
