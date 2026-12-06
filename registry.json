@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:42:39.488Z",
+    "updatedAt": "2026-12-06T21:47:01.568Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147964,9 +147964,9 @@
       "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
       "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
       "title": "Build gVisor with Bazel 9.3.3",
-      "status": "Delivered as #18242",
-      "updatedAt": "2026-12-06T13:32:11.113775+00:00",
-      "summary": "Published on #18242 at the exact proposed SHA. First Pass 4138 and pipeline 56583 passed. Ayush approved the current head and the existing Rivera review request is outstanding.",
+      "status": "#18242 approved; GitHub merge state blocked",
+      "updatedAt": "2026-12-06T21:47:01.568Z",
+      "summary": "Ayush and Fernando approved the current head. All eight checks listed by the public master rules passed. GitHub reports MERGEABLE with merge state BLOCKED, and the API does not identify the remaining condition.",
       "evidence": [
         {
           "label": "Exact-source version and tests",
@@ -147988,11 +147988,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
-        "curatedAt": "2026-12-06T13:32:11.113775+00:00",
-        "nextAction": "Follow the open native PR and the existing second-review request.",
-        "recheckCondition": "New review, head, check or merge event on #18242.",
+        "curatedAt": "2026-12-06T21:47:01.568Z",
+        "nextAction": "Follow the native merge-state transition or maintainer explanation on #18242.",
+        "recheckCondition": "Merge, explicit remaining requirement, or new head, review or check state.",
         "disposition": "Published on #18242 at the exact proposed SHA. First Pass 4138 and pipeline 56583 passed. Ayush approved the current head and the existing Rivera review request is outstanding.",
-        "publishedURL": "https://github.com/gvisor/gvisor/pull/18242"
+        "publishedURL": "https://github.com/gvisor/gvisor/pull/18242",
+        "observedAt": "2026-12-06T21:47:01.568Z"
       }
     },
     {
@@ -177322,7 +177323,10 @@
             "https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/overview",
             "https://developer.apple.com/documentation/virtualization/vzgenericplatformconfiguration/isnestedvirtualizationsupported",
             "https://www.cncf.io/blog/2025/06/04/thank-you-equinix-metal-the-cncf-community-bids-farewell-to-the-bare-metal-cluster/",
-            "https://docs.aws.amazon.com/ec2/latest/instancetypes/pg.html"
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/pg.html",
+            "https://github.com/gvisor/gvisor/blob/4db828fa1/.buildkite/pipeline.yaml#L553-L563",
+            "https://github.com/gvisor/gvisor/blob/4db828fa1/.bazelrc#L68-L71",
+            "https://github.com/gvisor/gvisor/blob/4db828fa1/Makefile#L264-L270"
           ],
           "state": "No admitted host. Verified GCE 96-vCPU SKU exceeds the current 32-vCPU global quota.",
           "noCreateOrQuotaRequest": true,
@@ -177336,7 +177340,8 @@
             "cncf": "The Equinix-backed CNCF bare-metal cluster was decommissioned at the end of 2025.",
             "aws": "AWS lists the 16-vCPU A1 bare-metal instance as previous generation. Spot availability, authorized access and actual KVM admission are unverified."
           },
-          "recheckCondition": "On access to a compatible host, verify /dev/kvm and a fresh ARM64 TestKVMBoot pass before promotion."
+          "recheckCondition": "On access to a compatible host, verify /dev/kvm and a fresh ARM64 TestKVMBoot pass before promotion.",
+          "publicCICoverage": "The public Buildkite KVM lane targets AMD64. ARM64 syscall jobs use ptrace or systrap, and unit tests exclude requires-kvm. A physical ARM64 KVM smoke adds hardware coverage to the public matrix."
         },
         "historicalSeries": [
           {
@@ -193682,5 +193687,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:42:39.488Z"
+  "updatedAt": "2026-12-06T21:47:01.568Z"
 }
