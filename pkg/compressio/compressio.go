@@ -433,6 +433,7 @@ func (p *pool) schedule(c *chunk, callback func(*chunk) error) error {
 }
 
 // Reader is a compressed reader.
+//nolint:fieldalignment // Reader and Writer keep pool at the allocation base for SetFinalizer.
 type Reader struct {
 	// pool must stay first so its finalizer receives the allocation base.
 	pool
@@ -732,6 +733,7 @@ func (r *Reader) Close() error {
 }
 
 // Writer is a compressed writer.
+//nolint:fieldalignment // Reader and Writer keep pool at the allocation base for SetFinalizer.
 type Writer struct {
 	// pool must stay first so its finalizer receives the allocation base.
 	pool

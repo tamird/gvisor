@@ -18,6 +18,7 @@ import (
 	"testing"
 )
 
+//nolint:fieldalignment // Keep the embedded ring entry at a nonzero container offset in this fixture.
 type testContainer struct {
 	value int
 	entry testEntry

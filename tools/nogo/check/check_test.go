@@ -45,20 +45,20 @@ func TestDeclaredFactsErrors(t *testing.T) {
 	})
 	var malformed bytes.Buffer
 	if err := gob.NewEncoder(&malformed).Encode([]struct {
-		Key   string
 		Value any
+		Key   string
 	}{{Value: "bad"}}); err != nil {
 		t.Fatal(err)
 	}
 
 	for _, tc := range []struct {
+		wantErr  error
 		name     string
-		supplied bool
-		create   bool
+		wantText string
 		contents []byte
 		bundles  [][]byte // A nil entry omits the package from that bundle.
-		wantErr  error
-		wantText string
+		supplied bool
+		create   bool
 	}{
 		{name: "absent"},
 		{name: "missing", supplied: true, wantErr: os.ErrNotExist},

@@ -194,6 +194,7 @@ const (
 
 // fastPathState is used to keep track of long term metrics that span beyond
 // one measurement period.
+//nolint:fieldalignment // Preserve fastPathState's documented hot-field cache-line partitions.
 type fastPathState struct {
 	// stubBoundBaselineLatency and sentryBoundBaselineLatency record all
 	// latency measures recorded during periods when their respective
