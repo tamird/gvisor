@@ -156,7 +156,7 @@ func TestRWDoubleTryLock(t *testing.T) {
 	if !rwm.TryLock() {
 		t.Fatal("failed to acquire lock")
 	}
-	if rwm.TryLock() {
+	if rwm.TryLock() { // +checklocksforce: This test expects the lock attempt to fail.
 		t.Fatal("unexpectedly succeeded in acquiring locked mutex")
 	}
 }
@@ -164,7 +164,7 @@ func TestRWDoubleTryLock(t *testing.T) {
 func TestRWTryLockAfterLock(t *testing.T) {
 	var rwm RWMutex
 	rwm.Lock()
-	if rwm.TryLock() {
+	if rwm.TryLock() { // +checklocksforce: This test expects the lock attempt to fail.
 		t.Fatal("unexpectedly succeeded in acquiring locked mutex")
 	}
 }
@@ -174,7 +174,7 @@ func TestRWTryLockUnlock(t *testing.T) {
 	if !rwm.TryLock() {
 		t.Fatal("failed to acquire lock")
 	}
-	rwm.Unlock() // +checklocksforce
+	rwm.Unlock()
 	if !rwm.TryLock() {
 		t.Fatal("failed to acquire lock after unlock")
 	}
@@ -183,7 +183,7 @@ func TestRWTryLockUnlock(t *testing.T) {
 func TestTryRLockAfterLock(t *testing.T) {
 	var rwm RWMutex
 	rwm.Lock()
-	if rwm.TryRLock() {
+	if rwm.TryRLock() { // +checklocksforce: This test expects the lock attempt to fail.
 		t.Fatal("unexpectedly succeeded in acquiring locked mutex")
 	}
 }
@@ -191,7 +191,7 @@ func TestTryRLockAfterLock(t *testing.T) {
 func TestTryLockAfterRLock(t *testing.T) {
 	var rwm RWMutex
 	rwm.RLock()
-	if rwm.TryLock() {
+	if rwm.TryLock() { // +checklocksforce: This test expects the lock attempt to fail.
 		t.Fatal("unexpectedly succeeded in acquiring locked mutex")
 	}
 }
@@ -201,7 +201,7 @@ func TestDoubleTryRLock(t *testing.T) {
 	if !rwm.TryRLock() {
 		t.Fatal("failed to acquire lock")
 	}
-	if !rwm.TryRLock() {
+	if !rwm.TryRLock() { // +checklocksforce: This test deliberately acquires a second read lock.
 		t.Fatal("failed to read acquire read locked lock")
 	}
 }

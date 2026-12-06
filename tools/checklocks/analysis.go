@@ -619,6 +619,42 @@ func exclusiveStr(exclusive bool) string {
 	return "non-exclusively"
 }
 
+// immediateBranchCall returns the call whose result directly controls branch.
+// Intervening instructions can change the state of any acquired locks.
+func immediateBranchCall(branch *ssa.If) (*ssa.Call, bool) {
+	instrs := branch.Block().Instrs
+	prev := len(instrs) - 2
+	cond := branch.Cond
+	negated := false
+	if not, ok := cond.(*ssa.UnOp); ok && not.Op == token.NOT && prev >= 0 && instrs[prev] == not {
+		cond = not.X
+		prev--
+		negated = true
+	}
+	if call, ok := cond.(*ssa.Call); ok && prev >= 0 && instrs[prev] == call {
+		return call, negated
+	}
+	return nil, false
+}
+
+// directFunction resolves a call whose SSA operands match its declaration.
+// Bound method closures and adapters can use a different receiver.
+func directFunction(call *ssa.Call) *types.Func {
+	callee, ok := call.Common().Value.(*ssa.Function)
+	if !ok {
+		return nil
+	}
+	fn, ok := callee.Object().(*types.Func)
+	if !ok {
+		return nil
+	}
+	recv, declared := callee.Signature.Recv(), fn.Signature().Recv()
+	if (recv == nil) != (declared == nil) || recv != nil && !types.Identical(recv.Type(), declared.Type()) {
+		return nil
+	}
+	return fn
+}
+
 // checkFunctionCall checks preconditions for function calls, and tracks the
 // lock state by recording relevant calls to sync functions. Atomic field
 // referrers are checked by checkFieldAccess using the lock state at the field
@@ -640,6 +676,19 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 	posKey := pc.positionKey(callPos)
 	_, forced := pc.forced[posKey]
 	callValue := call.Value()
+	if len(lff.TryAcquires) != 0 {
+		handled := false
+		if c, ok := call.(*ssa.Call); ok && directFunction(c) == fn {
+			instrs := c.Block().Instrs
+			if branch, ok := instrs[len(instrs)-1].(*ssa.If); ok {
+				branchCall, _ := immediateBranchCall(branch)
+				handled = branchCall == c
+			}
+		}
+		if !handled {
+			pc.maybeFail(callPos, "try-acquire result of %s must control an immediate branch", fn.Name())
+		}
+	}
 	resolve := func(fg functionGuardInfo) resolvedValue {
 		return fg.Resolver.resolveCall(pc, ls, args, callValue)
 	}
@@ -959,9 +1008,9 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
-		if value, ok := inst.(*ssa.BinOp); ok {
+		if value, ok := inst.(ssa.Value); ok {
 			if _, tracked := ls.conditions[value]; tracked {
-				// A loop can evaluate the same SSA comparison again.
+				// A loop can evaluate the same comparison or call again.
 				ls.modify()
 				delete(ls.conditions, value)
 			}
@@ -1011,6 +1060,45 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					}
 				}
 			}
+			if len(lff.TryAcquires) > 0 {
+				result, known := ls.booleanValue(rv.Results[0])
+				for name, acquire := range lff.TryAcquires {
+					if !known {
+						if !forced || acquire.Retained != nil {
+							pc.maybeFail(rvPos, "cannot verify a try-acquire lock without a known result")
+							failed = true
+						}
+						continue
+					}
+					guard := acquire.Guard
+					lock := guard.Resolver.resolveStatic(pc, ls, fn, rv)
+					if !lock.valid() {
+						pc.maybeFail(rvPos, "lock %s cannot be resolved", name)
+						continue
+					}
+					if result != acquire.Success {
+						continue
+					}
+					// Match unconditional return states after accounting for
+					// locks transferred by the conditional contract.
+					if key, ok := rls.unlockField(lock, guard.Exclusive); !ok {
+						if !forced {
+							pc.maybeFail(rvPos, "return %t without holding lock %s (%s) %s", result, name, key, exclusiveStr(guard.Exclusive))
+							failed = true
+						}
+					}
+					if acquire.Retained != nil {
+						retained := acquire.Retained.resolveStatic(pc, ls, fn, rv)
+						if !retained.valid() {
+							pc.maybeFail(rvPos, "retained lock for %s cannot be resolved", name)
+							failed = true
+						} else if key, ok := rls.unlockField(retained, true /* exclusive */); !ok {
+							pc.maybeFail(rvPos, "return %t without holding retained lock %s exclusively", result, key)
+							failed = true
+						}
+					}
+				}
+			}
 			// Validate held locks.
 			for fieldName, fg := range lff.HeldOnExit {
 				r := fg.Resolver.resolveStatic(pc, ls, fn, rv)
@@ -1047,7 +1135,16 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	// and parameters so a later branch can use the same decision.
 	var condition ssa.Value
 	var value, known, negated bool
+	var tryCall *ssa.Call
+	var tryNegated bool
+	var conditional lockFunctionFacts
 	if branch, ok := block.Instrs[len(block.Instrs)-1].(*ssa.If); ok {
+		tryCall, tryNegated = immediateBranchCall(branch)
+		if tryCall != nil {
+			if fn := directFunction(tryCall); fn != nil {
+				pc.importLockFunctionFacts(fn, &conditional)
+			}
+		}
 		value, known = ls.booleanValue(branch.Cond)
 		cond := ls.bound(branch.Cond)
 		for {
@@ -1062,6 +1159,9 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		case *ssa.Parameter, *ssa.BinOp:
 			condition = cond
 		}
+		if len(conditional.TryAcquires) != 0 {
+			condition, negated = tryCall, tryNegated
+		}
 	}
 	// Analyze all possible successors.
 	for i, succ := range block.Succs {
@@ -1074,6 +1174,26 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 			next = ls.fork()
 			next.modify()
 			next.conditions[condition] = branchValue != negated
+		}
+		result := branchValue != tryNegated
+		for name, acquire := range conditional.TryAcquires {
+			if result != acquire.Success {
+				continue
+			}
+			guard := acquire.Guard
+			lock := guard.Resolver.resolveCall(pc, ls, tryCall.Common().Args, tryCall)
+			if !lock.valid() {
+				pc.maybeFail(tryCall.Pos(), "lock %s cannot be resolved", name)
+				continue
+			}
+			if next == ls {
+				next = ls.fork()
+			}
+			if key, ok := next.lockField(lock, guard.Exclusive); !ok {
+				if _, forced := pc.forced[pc.positionKey(tryCall.Pos())]; !forced {
+					pc.maybeFail(tryCall.Pos(), "attempt to acquire %s (%s), but already held (locks: %s)", name, key, next.String())
+				}
+			}
 		}
 		// Collect possible return values, and make sure that the lock
 		// state aligns with any return value that we may have found
