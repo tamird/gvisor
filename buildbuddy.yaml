@@ -44,7 +44,7 @@ actions:
           taskset -c "$cpu" sh -c 'taskset -pc $$'
           # Reuse remote build outputs and run fresh benchmark processes on one runner CPU.
           bazel test --config=buildbuddy --config=x86_64 \
-            --test_strategy=standalone --local_test_jobs=1 --nocache_test_results \
+            --strategy=TestRunner=standalone --local_test_jobs=1 --nocache_test_results \
             --test_output=all --runs_per_test="$repetitions" \
             "--run_under=taskset -c $cpu" --test_arg='-test.run=^$' \
             "--test_arg=-test.bench=${QUALIFICATION_BENCHMARK:?Set QUALIFICATION_BENCHMARK}" \
