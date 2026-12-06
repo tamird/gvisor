@@ -1624,12 +1624,15 @@ def feedback_sweep(registry: dict, prs: list[dict], previous: dict, checked_at: 
     reviewed = datetime.fromisoformat(cutoff)
     prior = previous.get("projectFeedbackReview", {})
     changes = dict(prior["changedWork"]) if prior.get("lastReviewed") == cutoff else {}
-    old = {pr["url"]: (pr["head"], pr["status"])
-           for key in ("prs", "reviewPRs") for pr in previous.get(key, [])}
+    old = {pr["url"]: pr for key in ("prs", "reviewPRs") for pr in previous.get(key, [])}
     for pr in prs:
         # A force-push can introduce an old commit. A merge need not change the head at all.
-        times = (pr.get(k) for k in ("createdAt", "headIntroducedAt", "headCommittedAt", "mergedAt", "closedAt"))
-        if (old and old.get(pr["url"]) != (pr["head"], pr["status"])
+        times = [pr.get(k) for k in ("createdAt", "headIntroducedAt", "headCommittedAt", "mergedAt", "closedAt")]
+        times.extend(item.get("updatedAt") for item in pr.get("feedback", {}).get("items", [])
+                     if (item.get("author") or {}).get("login") != OWNER)
+        previous_pr = old.get(pr["url"], {})
+        if (old and (previous_pr.get("head"), previous_pr.get("status")) != (pr["head"], pr["status"])
+                or pr.get("feedback") and changed_feedback(pr, previous_pr)
                 or any(t and datetime.fromisoformat(t.replace("Z", "+00:00")) > reviewed for t in times)):
             changes[pr["url"]] = {"head": pr["head"], "status": pr["status"]}
     for node in registry["nodes"]:

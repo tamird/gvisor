@@ -183,6 +183,21 @@ class FeedbackSweepTest(unittest.TestCase):
         self.assertEqual(updater.feedback_sweep(registry, [merged], previous, LATER),
                          {"lastReviewed": LATER, "dailyReviewDue": False, "changedWork": {}})
 
+    def test_review_body_on_unchanged_head_stays_queued_until_reviewed(self) -> None:
+        review = {"id": "investigation:project-feedback", "status": "active", "lastReviewedAt": OLD}
+        registry = {"investigations": [review], "nodes": []}
+        pr = {"url": "pr", "head": "same", "status": "open", "headCommittedAt": OLD}
+        feedback = {"id": "review", "kind": "review", "updatedAt": LATER, "author": {"login": "coderabbitai"}}
+        reviewed_pr = {**pr, "feedback": {"items": [feedback]}}
+        previous = {"checkedAt": LATER, "prs": [reviewed_pr]}
+        report = updater.feedback_sweep(registry, [reviewed_pr], previous, LATER)
+        self.assertEqual(report["changedWork"], {"pr": {"head": "same", "status": "open"}})
+        review["lastReviewedAt"] = LATER
+        self.assertEqual(updater.feedback_sweep(registry, [reviewed_pr], previous, LATER)["changedWork"], {})
+        previous["prs"] = [pr]
+        backfilled = updater.feedback_sweep(registry, [reviewed_pr], previous, LATER)
+        self.assertEqual(backfilled["changedWork"], report["changedWork"])
+
 
 def raw_pr(number: int, state: str = "OPEN", *, author: str = "tamird", head: int | None = None) -> dict:
     oid = f"{head if head is not None else number:040x}"
