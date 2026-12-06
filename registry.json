@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T15:07:36.554427+00:00",
+    "updatedAt": "2026-12-06T15:19:32.265481+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "Public cbe9181a4 conflicts with master. The existing substantive candidate applies cleanly and keeps the same patch at fork bc404f57c. The TCP package, NoGo, RACK, SACK and delayed-ACK tests passed. A broad source-bound performance comparison remains open.",
-      "updatedAt": "2026-12-06T14:07:05.331181+00:00",
+      "summary": "The fork candidate clears the public conflict and passed TCP, NoGo, RACK, SACK and delayed-ACK tests. The current-base systrap iperf control retained 24 pairs. Benchstat found no detectable arm or time drift. The candidate comparison is dispatched.",
+      "updatedAt": "2026-12-06T15:19:32.265481+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44618,8 +44618,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "Public cbe9181a4 conflicts with master. The existing substantive candidate applies cleanly and keeps the same patch at fork bc404f57c. The TCP package, NoGo, RACK, SACK and delayed-ACK tests passed. A broad source-bound performance comparison remains open.",
-        "nextAction": "Collect the existing 24-pair iperf same-source control on cc70dfc371. Proceed to current-base candidate throughput only if the control is stable. Broader application and timed-loss evidence remain open.",
+        "disposition": "The fork candidate clears the public conflict and passed TCP, NoGo, RACK, SACK and delayed-ACK tests. The current-base systrap iperf control retained 24 pairs. Benchstat found no detectable arm or time drift. The candidate comparison is dispatched.",
+        "nextAction": "Consume the existing systrap A/B result, then evaluate representative loss and application workloads.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44629,108 +44629,21 @@
           "https://github.com/tamird/gvisor/commit/ffac28a03554b62419747c41f389bdc9bfe303d9",
           "https://github.com/tamird/gvisor/commit/cbe9181a465bf9a2db17a9494ee9ad7792977f93",
           "https://buildkite.com/gvisor/first-pass/builds/1470",
-          "https://buildkite.com/gvisor/first-pass/builds/1470#01a1eada-1d1b-4771-883c-45447a638bea"
+          "https://buildkite.com/gvisor/first-pass/builds/1470#01a1eada-1d1b-4771-883c-45447a638bea",
+          "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
+          "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Existing same-source control completes, or relevant source or review changes.",
+        "recheckCondition": "Candidate run a260e9dc completes or its admission fails.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T14:22:14.624506+00:00",
+        "curatedAt": "2026-12-06T15:19:32.265481+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
-          "owner": "root",
-          "baselineNativePrefix": "b89fa5cb56",
-          "baselineChildPrefix": "86b28b4710",
-          "baselineProducts": {
-            "run": 47496807202,
-            "artifact": 15922753558,
-            "state": "PASS"
-          },
-          "initialPreflight": {
-            "run": 47497262397,
-            "result": "Missing platform metadata after first child; retained failure"
-          },
-          "correctedPreflight": {
-            "run": 47497644678,
-            "artifact": 15922779737,
-            "state": "PASS",
-            "scope": "Six visits; exact source/hashes, CPU0, namespace and child cleanup verified with existing platform+reap wrapper"
-          },
-          "AA": {
-            "run": 47497928265,
-            "artifact": 15923764883,
-            "state": "SUCCESS",
-            "baselineBothArms": "86b28b4710",
-            "flags": "opt + nostamp",
-            "transfers": 50,
-            "measuredPairs": 24,
-            "placement": "CPU0",
-            "identities": "Hashes verified",
-            "cleanup": "Child and network cleanup verified",
-            "method": "Established paired log-ratio method, reproduced old reference",
-            "estimatePercent": 0.66118,
-            "paired95IntervalPercent": [
-              -1.51393,
-              2.88433
-            ],
-            "medianMbps": {
-              "A": 8.035,
-              "B": 8.02
-            },
-            "scope": "No detected arm difference; no equivalence claim. Supports one matched A/B estimation after matched candidate products/prerequisites."
-          },
-          "candidate": "One matched A/B estimation completed after the established A/A and matched product controls. No detectable difference in the measured 10ms/5%-loss case; no equivalence, stall-reproduction, full-network or source/publication clearance.",
-          "scope": "Source-bound one-case throughput measurement only. Historical stall and broader performance/publication conditions remain independent.",
-          "candidateProductExport": {
-            "candidatePrefix": "428e8fdf",
-            "tree": "Verified exact against qualified c515",
-            "matchingCompilerProjection": "a6a8e49e7c",
-            "run": 47500598698,
-            "artifact": 15924297612,
-            "state": "SUCCESS",
-            "digests": "All manifest file digests independently verified; helper/script and toolchain identical to baseline, candidate tcp_proxy has different verified SHA",
-            "owner": "root"
-          },
-          "AB": {
-            "owner": "root",
-            "run": 47500810188,
-            "artifact": 15925332038,
-            "state": "SUCCESS",
-            "baselineSourcePrefix": "86b28b4710",
-            "candidateSourcePrefix": "428e8fdf14",
-            "candidate": "RACK",
-            "retainedPairs": 24,
-            "transferSeconds": 30,
-            "visits": 50,
-            "placement": "CPU0",
-            "identities": "Exact source and hashes verified; script/helper identical between arms",
-            "cleanup": "All 50 visits reaped; child/network cleanup verified",
-            "workload": {
-              "latencyMs": 10,
-              "lossPercent": 5
-            },
-            "medianMbps": {
-              "baseline": 8.04,
-              "candidate": 8.07
-            },
-            "pairedThroughputChangePercent": -0.43,
-            "paired95IntervalPercent": [
-              -3.15,
-              2.38
-            ],
-            "method": "Established paired throughput estimator only",
-            "interpretation": "No detectable difference in this case; neither equivalence nor historical-stall reproduction established. Broader performance/publication holds remain.",
-            "nextAction": "Root assesses existing source/real-workload conditions on substantive new evidence; no approval, rerun or expanded program authorized by this result."
-          },
-          "historicalABStages": [
-            {
-              "run": 47500810188,
-              "pairs": 24,
-              "state": "STARTED at handoff",
-              "owner": "root",
-              "method": "Same workload/affinity and established paired estimator only",
-              "limits": "No result, equivalence, stall-reproduction or publication conclusion"
-            }
-          ]
+          "source": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+          "pairs": 24,
+          "armComparison": "Upload 2.576 vs 2.562 GB/s, p=0.172. Download 3.820 vs 3.829 GB/s, p=0.878. Early/late p=0.273 and 0.959.",
+          "control": "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
+          "candidate": "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
         },
         "candidateHead": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d"
       },
@@ -147821,27 +147734,39 @@
         "fixtures": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
         "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
         "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83",
-        "docs": "https://app.buildbuddy.io/invocation/a7ca17cc-2ad5-402d-b3cc-2e6dc59b0daf"
+        "docs": "https://github.com/fmeum/with_cfg.bzl/actions/runs/47664890602/job/146130587333"
       }
     },
     {
       "id": "branch:rules-go-child-command-environments",
       "type": "branch",
-      "repo": "bazel-contrib/rules_go",
+      "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope rules_go environment settings to child commands",
-      "status": "Agent work",
-      "head": "7072ebfc6f30f605c69ae539451fd13ca655bcae",
-      "url": "https://github.com/tamird/rules_go/compare/58a523ade...7072ebfc6",
-      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
-      "summary": "The separate branch removes build-time process environment mutations from the builder and Go launcher. Six Linux Bazel regression targets and the real launcher passed. Generated test-runtime hooks retain their intentional behavior.",
+      "status": "awaiting contributor review",
+      "head": "227eaff73f295d05a887cf580fbf471689e35498",
+      "url": "https://github.com/tamird/rules_go/commit/227eaff73",
+      "updatedAt": "2026-12-06T15:19:32.265481+00:00",
+      "summary": "One formatted commit scopes builder overrides to subprocesses. Six Linux Bazel regression targets and the real launcher passed before a whitespace-only formatter change.",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the complete refactor and verify formatting before putting it up for source review.",
-        "recheckCondition": "Source review and formatting complete.",
+        "nextAction": "Open the standalone rules_go PR on contributor approval.",
+        "recheckCondition": "Contributor decision or upstream integration change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e8ba44e7-c242-4768-945d-a400903e6309"
         ]
+      },
+      "ref": "review/child-command-environments",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "227eaff73f295d05a887cf580fbf471689e35498",
+        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
+        "url": "https://github.com/tamird/rules_go/commit/227eaff73",
+        "requestedAt": "2026-12-06T15:19:32.265481+00:00",
+        "title": "Scope builder environment settings to child commands",
+        "summary": "Open the separate rules_go PR?",
+        "body": "Pass Go root, toolchain, compiler and linker settings directly to child commands. Six Linux Bazel regression targets and the launcher passed. The launcher retained GOTOOLCHAIN=local with a conflicting inherited value."
       }
     }
   ],
@@ -193260,5 +193185,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T15:07:36.554427+00:00"
+  "updatedAt": "2026-12-06T15:19:32.265481+00:00"
 }
