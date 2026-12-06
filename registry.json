@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:22:14.624506+00:00",
+    "updatedAt": "2026-12-06T14:24:45.158204+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141568,9 +141568,9 @@
       "repo": "tamird/gvisor",
       "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...c064fb486c614595c4ba2d5d02853356c27bda9a",
-      "status": "Agent work",
-      "updatedAt": "2026-12-06T10:15:42.785532+00:00",
+      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...c064fb486",
+      "status": "Source review available",
+      "updatedAt": "2026-12-06T14:24:45.158204+00:00",
       "summary": "The 49-commit source range adds native checkconst to the previous asmdecl, modernize, fieldalignment, inline, checkimports and checkaligned work. The exact analyzer sources passed all 899 targets on each architecture in the integrated BuildBuddy projection. Standalone testing of this review branch requires the rules_go suppliers. Native Checklocks and existing runtime/performance holds remain separate.",
       "links": [
         {
@@ -141859,10 +141859,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T10:15:42.785532+00:00",
+        "curatedAt": "2026-12-06T14:24:45.158204+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Follow the rules_go supplier decisions and the existing runtime/performance obligations. Reuse the exact integrated native analyzer corpus unless relevant inputs change.",
-        "recheckCondition": "Supplier PR review or landing, or a validated change to one of the remaining analyzer boundaries.",
+        "nextAction": "Tamir can review the complete source range while root follows rules_go supplier delivery and the existing runtime and performance gates.",
+        "recheckCondition": "Source feedback, supplier review or landing, or changed runtime or performance evidence.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142813,7 +142813,18 @@
           }
         }
       },
-      "ref": "audit/x-tools-native-nogo-checkconst"
+      "ref": "audit/x-tools-native-nogo-checkconst",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "requestedAt": "2026-12-06T14:24:45.158204+00:00",
+        "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
+        "baseHead": "7f7ff12d126fa7c21430041093be94d0b88535a1",
+        "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...c064fb486",
+        "title": "Review the full x/tools and native NoGo stack",
+        "summary": "Review the 49-commit comparison through c064fb486.",
+        "body": "The integrated BuildBuddy projection passed all 899 analyzer targets on AMD64 and ARM64. The comparison includes the analyzer audit and native rules_go migrations through checkconst. This asks for source feedback only. Standalone testing still depends on the rules_go patches, and runtime and performance gates remain open."
+      }
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -193252,5 +193263,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:22:14.624506+00:00"
+  "updatedAt": "2026-12-06T14:24:45.158204+00:00"
 }
