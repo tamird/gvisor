@@ -54,6 +54,7 @@ nogo(
         "@org_golang_x_tools//go/analysis/passes/lostcancel",
         "@org_golang_x_tools//go/analysis/passes/nilness",
         "@org_golang_x_tools//go/analysis/passes/reflectvaluecompare",
+        "@org_golang_x_tools//go/analysis/passes/scannererr",
         "@org_golang_x_tools//go/analysis/passes/stdmethods",
         "@org_golang_x_tools//go/analysis/passes/structtag",
         "@org_golang_x_tools//go/analysis/passes/unsafeptr",
