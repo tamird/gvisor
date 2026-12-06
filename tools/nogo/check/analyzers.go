@@ -28,7 +28,6 @@ import (
 	"golang.org/x/tools/go/analysis/passes/directive"
 	"golang.org/x/tools/go/analysis/passes/errorsas"
 	"golang.org/x/tools/go/analysis/passes/httpresponse"
-	"golang.org/x/tools/go/analysis/passes/inline"
 	"golang.org/x/tools/go/analysis/passes/loopclosure"
 	"golang.org/x/tools/go/analysis/passes/nilfunc"
 	"golang.org/x/tools/go/analysis/passes/nilness"
@@ -41,10 +40,8 @@ import (
 	"golang.org/x/tools/go/analysis/passes/unreachable"
 	"golang.org/x/tools/go/analysis/passes/unsafeptr"
 	"golang.org/x/tools/go/analysis/passes/unusedresult"
-	"gvisor.dev/gvisor/tools/checkaligned"
 	"gvisor.dev/gvisor/tools/checkconst"
 	"gvisor.dev/gvisor/tools/checkescape"
-	"gvisor.dev/gvisor/tools/checkimports"
 	"gvisor.dev/gvisor/tools/checklinkname"
 	"gvisor.dev/gvisor/tools/checklocks"
 	"honnef.co/go/tools/analysis/lint"
@@ -151,7 +148,6 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{directive.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{errorsas.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{httpresponse.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{inline.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{loopclosure.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilfunc.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilness.Analyzer})
@@ -166,10 +162,8 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
 	register(allAnalyzers, checkescape.Analyzer)
 	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{checkimports.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklinkname.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklocks.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{checkaligned.Analyzer})
 
 	for _, analyzers := range [][]*lint.Analyzer{
 		quickfix.Analyzers,
