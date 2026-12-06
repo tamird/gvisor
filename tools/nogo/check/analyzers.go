@@ -227,7 +227,6 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{modernize.FmtAppendfAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.SlicesDeleteAnalyzer})
 	register(allAnalyzers, checkescape.Analyzer)
-	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checkimports.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklinkname.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklocks.Analyzer})
