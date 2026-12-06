@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T10:41:07.163849+00:00",
+    "updatedAt": "2026-12-06T10:47:41.881951+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45931,13 +45931,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T10:41:07.163849+00:00",
+      "updatedAt": "2026-12-06T10:47:41.881951+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Compare the saved normal and race candidate inventories with the legacy baseline from the pinned gVisor build image. The exact image passed a Docker toolchain preflight on BuildBuddy after both on-runner package installs expired.",
+        "nextAction": "Reuse the saved candidate inventories. Find an authorized path to the exact baseline products from the passing canonical worker, or isolate the legacy SDK source/archive mismatch in a targeted check before rebuilding. Preserve the runtime performance gate.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46375,7 +46375,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-12-06T10:41:07.163849+00:00",
+        "curatedAt": "2026-12-06T10:47:41.881951+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -47401,7 +47401,12 @@
           "baselineQualification": "https://app.buildbuddy.io/invocation/cdbaf228-118e-44ad-8cd5-7308d9d0ec4e",
           "baselineFallback": "https://app.buildbuddy.io/invocation/ddc8bd89-0784-4fee-82d5-d05778445b57",
           "previousBaselineSetup": "https://app.buildbuddy.io/invocation/952af555-333c-455e-b01c-40e37c6d6265",
-          "builderPreflight": "https://app.buildbuddy.io/invocation/df1cfc27-ba2a-47fe-a5ca-4d9755432443"
+          "builderPreflight": "https://app.buildbuddy.io/invocation/df1cfc27-ba2a-47fe-a5ca-4d9755432443",
+          "baselineResult": "The pinned Docker builder supplied both cross toolchains, but fork validation failed in legacy NoGo before linking: Go 1.27.3 archives contained packages absent from the analyzer source set. Both exact upstream coverage jobs passed. Their outputs are not in the public job artifacts.",
+          "canonicalCoverage": [
+            "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a0-46b5-ae06-f603d280648c",
+            "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a1-4c9f-9912-a4736d045d86"
+          ]
         }
       },
       "evidence": [
@@ -129199,7 +129204,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "https://github.com/tamird/gvisor/actions/runs/47602336410"
         ],
-        "curatedAt": "2026-12-05T22:00:10.121946+00:00",
+        "curatedAt": "2026-12-06T10:47:41.881951+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -131879,9 +131884,21 @@
           "nextAction": "Verify executor ELF and checksum. Validate a reviewed named enforcing profile with rootless runsc on a disposable host before registering the private Spot workers. Use the established private disk transport and verify actual placement, one passing CUDA and one passing KVM test, and teardown.",
           "recheckCondition": "Terminal executor build or concrete enforcing-profile admission evidence.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant."
+        },
+        "arm64KVMHostAlternatives": {
+          "local": "The current Mac is Apple M1. Apple exposes nested virtualization at M3 and later, so the current macOS host cannot supply the ARM64 Linux guest KVM route.",
+          "apple": "https://developer.apple.com/documentation/virtualization/vzgenericplatformconfiguration/isnestedvirtualizationsupported",
+          "consumer": "https://github.com/gvisor/gvisor/blob/cc70dfc37/pkg/sentry/platform/kvm/kvm_arm64.go#L97",
+          "granules": "https://github.com/gvisor/gvisor/blob/cc70dfc37/pkg/ring0/pagetables/pagetables_arm64.go",
+          "piConfigs": [
+            "https://github.com/raspberrypi/linux/blob/75fdb7c4c/arch/arm64/configs/bcm2711_defconfig",
+            "https://github.com/raspberrypi/linux/blob/75fdb7c4c/arch/arm64/configs/bcm2712_defconfig"
+          ],
+          "result": "The two stock Raspberry Pi configurations enable KVM but select 39-bit VA or 47-bit VA with 16 KiB pages. Neither meets the current gVisor KVM guard. A smaller physical host remains plausible with a suitable configured kernel. No eligible host is verified.",
+          "recheck": "Admit an available ARM64 Linux host with /dev/kvm, a supported page size and the required virtual address space, then run one actual gVisor KVM smoke."
         }
       },
-      "updatedAt": "2026-12-06T09:29:22.564577+00:00",
+      "updatedAt": "2026-12-06T10:47:41.881951+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -192985,5 +193002,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T10:41:07.163849+00:00"
+  "updatedAt": "2026-12-06T10:47:41.881951+00:00"
 }
