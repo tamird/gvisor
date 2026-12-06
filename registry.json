@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T04:57:26.663308+00:00",
+    "updatedAt": "2026-12-06T05:18:46.981474+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T04:57:26.663308+00:00",
+    "registryDate": "2026-12-06T05:18:46.981474+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -141351,8 +141351,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
-      "summary": "Rehosting source analysis on rules_go NoGo. The two supplier PRs are open. The compressio preflight confirmed native declaration-level fieldalignment suppressions. Preserve assembly exceptions, standard-library facts for checkconst, and archive analysis for checkescape.",
+      "updatedAt": "2026-12-06T05:18:46.981474+00:00",
+      "summary": "Native fieldalignment produced reports for 898 of 899 legacy targets on each architecture. A focused native and legacy test passed for the remaining sanity target after separating output paths. The template-rendering simplification is ready for review.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -141385,6 +141385,30 @@
         {
           "label": "Native declaration-level fieldalignment suppressions",
           "url": "https://app.buildbuddy.io/invocation/4a0a57d8-bee6-472f-9b57-32d00cfd1dbd"
+        },
+        {
+          "label": "Raw native fieldalignment output",
+          "url": "https://app.buildbuddy.io/invocation/c7523f06-a7dc-4860-bf85-6f5a77b3d4a5"
+        },
+        {
+          "label": "GCC-matched driver recovered 195 targets per architecture",
+          "url": "https://app.buildbuddy.io/invocation/a682fd58-cf60-4da3-ae75-645c9a4e2e31"
+        },
+        {
+          "label": "Native and legacy output paths verified on existing tests",
+          "url": "https://app.buildbuddy.io/invocation/63c73fe8-d9ce-41c3-9604-96cfdf0d14ee"
+        },
+        {
+          "label": "Pinned image fixes the remote vDSO C build on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/0bc96392-cdfc-4b63-ac64-86740dbbd898"
+        },
+        {
+          "label": "Five production template outputs on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/caa55c26-f5c2-4d90-b9da-ffe6a9926cdf"
+        },
+        {
+          "label": "vDSO template on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/cf75be1c-7c1f-4d0a-8507-0de28ab5f367"
         }
       ],
       "evidence": [
@@ -141484,10 +141508,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-06T04:57:26.663308+00:00",
+        "curatedAt": "2026-12-06T05:18:46.981474+00:00",
         "stage": "Rework source analysis around rules_go NoGo",
-        "nextAction": "Root prepares native source analyzer coverage, keeping the existing binary and standard-library checks available.",
-        "recheckCondition": "New gVisor migration candidate or supplier CI and review feedback.",
+        "nextAction": "Root uses the retained layout reports to separate code changes from source-level layout exceptions. Check both rules_go supplier PRs for feedback.",
+        "recheckCondition": "Native source migration candidate or supplier CI/review feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142424,6 +142448,13 @@
           "result": "StartupEmpty: 132.5 vs 133.7 ms, p=0.207, n=24 per arm. Same exact candidate runtime and 50 distinct processes; cleanup passed.",
           "scope": "Same-source AMD64 empty startup only. Before/after timing, broader startup workloads, and ARM64 KVM remain open."
         }
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Open gVisor PR: Run only checkconst when rendering Go templates",
+        "summary": "Template rendering reads only checkconst facts. This one-file patch removes the extra Staticcheck runs from rendering. All six production outputs matched byte for byte on AMD64 and ARM64. Independent review is clear.",
+        "body": "Approve publishing the one-commit PR for deac4a97f8721bccf51cb380ed43f39a1da87518? Review the local commit with git -C ~/code/gvisor show deac4a97f8721bccf51cb380ed43f39a1da87518. Render comparisons: https://app.buildbuddy.io/invocation/caa55c26-f5c2-4d90-b9da-ffe6a9926cdf and https://app.buildbuddy.io/invocation/cf75be1c-7c1f-4d0a-8507-0de28ab5f367."
       }
     },
     {
@@ -192530,5 +192561,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T04:57:26.663308+00:00"
+  "updatedAt": "2026-12-06T05:18:46.981474+00:00"
 }
