@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:01:33.464570+00:00",
+    "updatedAt": "2026-12-06T17:12:54.891201+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147788,21 +147788,32 @@
       "type": "branch",
       "repo": "tamird/rules_go",
       "group": "bazel",
-      "title": "Scope rules_go environment settings to child commands",
-      "status": "qualifying",
-      "head": "5b4b9979c2a78fd7688f4ae71f59bcc6b0b21878",
-      "url": "https://github.com/tamird/rules_go/commit/5b4b9979c",
-      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
-      "summary": "Child command environments are explicit. Target OS and FIPS values come from the builder environment snapshot. All five targeted Bazel tests passed.",
+      "title": "Scope builder environment settings to child commands",
+      "status": "awaiting contributor review",
+      "head": "600236b95c6fbb7908cd4bdc289aae0594d4338e",
+      "url": "https://github.com/tamird/rules_go/commit/600236b95",
+      "updatedAt": "2026-12-06T17:12:54.891201+00:00",
+      "summary": "Use child-specific overrides and a captured builder environment. Keep Windows environment-name matching and the launcher's working-directory behavior.",
       "followup": {
         "owner": "root",
-        "nextAction": "Finish the source audit and check GOROOT compatibility before requesting review.",
-        "recheckCondition": "Environment-read and compatibility audit completes.",
+        "nextAction": "Open the standalone rules_go PR after contributor approval.",
+        "recheckCondition": "Contributor decision or a change in upstream integration.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/da4b49d8-17d4-4104-9211-40820ad4ff1e"
+          "https://app.buildbuddy.io/invocation/dc537f00-a054-46e6-b0db-f2e34ce36cfd"
         ]
       },
-      "ref": "review/child-command-environments-next"
+      "ref": "review/child-command-environments-next",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "600236b95c6fbb7908cd4bdc289aae0594d4338e",
+        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
+        "url": "https://github.com/tamird/rules_go/commit/600236b95",
+        "requestedAt": "2026-12-06T17:12:54.891201+00:00",
+        "title": "Scope builder environment settings to child commands",
+        "summary": "Open a standalone rules_go PR?",
+        "body": "Nine Linux Bazel tests passed, including path mapping, stdlib, cgo and NoGo. The launcher built. Both reviewers confirmed their Windows lookup and working-directory findings were fixed. Windows runtime behavior was source-reviewed."
+      }
     },
     {
       "id": "branch:nogo-runtime-template-facts",
@@ -193284,5 +193295,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:01:33.464570+00:00"
+  "updatedAt": "2026-12-06T17:12:54.891201+00:00"
 }
