@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:07:09.107741+00:00",
+    "updatedAt": "2026-12-06T08:15:58.893842+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114584,8 +114584,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
-      "summary": "Public #17286 remains at f069808da; private 2d81758a1054 retains affected functional/source qualification. Timing-path admission proved an actual DelayedACKs counter increment. Same-source control 45719158653 had no adjusted flags, but Setup’s early/late baseline median moved +9.2% and the delayed-ACK late interval reached ±15%. Candidate timing is held; simulated timing does not establish end-to-end latency.",
+      "updatedAt": "2026-12-06T08:15:58.893842+00:00",
+      "summary": "Public f069808da remains conflicted. Private current-base a9c579685 retains the prior private patch ID and passes tcp_test. On a different native runner, historical same-source A/A had 24 pairs, no detected time difference between arms, and early-to-late median changes of -0.9% for setup and -2.7% for delayed ACK. Its widest time interval remains ±9%. This control used a historical workload build and provides neither a current-candidate comparison nor broad workload evidence.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114617,11 +114617,11 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public #17286 remains at f069808da; private 2d81758a1054 retains affected functional/source qualification. Timing-path admission proved an actual DelayedACKs counter increment. Same-source control 45719158653 had no adjusted flags, but Setup’s early/late baseline median moved +9.2% and the delayed-ACK late interval reached ±15%. Candidate timing is held; simulated timing does not establish end-to-end latency.",
-        "nextAction": "Root reconciles landed timer/delayed-ACK changes before current-source qualification. Preserve existing timing-path uncertainty/performance and publication holds; no merely age-based rebase or unchanged timing repeat.",
+        "disposition": "Public f069808da remains conflicted. Private current-base a9c579685 retains the prior private patch ID and passes tcp_test. On a different native runner, historical same-source A/A had 24 pairs, no detected time difference between arms, and early-to-late median changes of -0.9% for setup and -2.7% for delayed ACK. Its widest time interval remains ±9%. This control used a historical workload build and provides neither a current-candidate comparison nor broad workload evidence.",
+        "nextAction": "Keep the public revision held. Use the retained controlled runner evidence to scope a current-base comparison and representative networking benchmarks.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114633,10 +114633,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/1576#01a1eae4-196e-4614-923a-a5729a364da9",
           "https://buildkite.com/gvisor/first-pass/builds/1576#01a1eae4-1974-4a9c-99ad-20ab069b9703",
           "https://github.com/tamird/gvisor/actions/runs/45718335666",
-          "https://github.com/tamird/gvisor/actions/runs/45719158653"
+          "https://github.com/tamird/gvisor/actions/runs/45719158653",
+          "https://github.com/tamird/gvisor/commit/a9c579685",
+          "https://app.buildbuddy.io/invocation/cc5cb2b5-6625-4a8e-a208-d9529f6c3a97",
+          "https://app.buildbuddy.io/invocation/1245614a-09bb-4e64-8073-236cc298770e"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Materially different source-bound measurement evidence or substantive contributor disposition.",
+        "recheckCondition": "Current-base paired benchmark and broad networking evidence, or new source/review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114662,7 +114665,7 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-05T19:18:28.999513+00:00",
+        "curatedAt": "2026-12-06T08:15:58.893842+00:00",
         "currentConflictRequirements": {
           "state": "Substantive source reconciliation remains",
           "preserve": [
@@ -192810,5 +192813,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:07:09.107741+00:00"
+  "updatedAt": "2026-12-06T08:15:58.893842+00:00"
 }
