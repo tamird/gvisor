@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T20:45:13.140Z",
+    "updatedAt": "2026-12-06T21:05:16.577Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141546,12 +141546,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "814970cdaa6e77f06fb010e2431526b68f33fc91",
+      "head": "0422bcea061066a6a00472ce13bcc16a6e69ee5d",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...0422bcea0",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T20:45:13.140Z",
-      "summary": "The seven-check native NoGo cutover passed scoped qualification. The full native unsafeptr audit analyzed 1,071 targets per architecture. All 56 AMD64 and 49 ARM64 diagnostic positions matched existing exclusions. The separate AMD64 network-plugin check passed with plugin-tldk enabled after the gohacks conversion was annotated.",
+      "updatedAt": "2026-12-06T21:05:16.577Z",
+      "summary": "The initial rules_go NoGo migration includes the SlimVM and KVM nilness annotations. The separate unsafeptr cutover removes broad path and test exclusions. Both corpus architectures reported no unsafeptr findings, the residual SlimVM and AMD64 plugin checks passed, and the final State IPC comments passed native NoGo and functional tests on both architectures.",
       "links": [
         {
           "label": "Hermetic dual-architecture unsafeptr diagnostic",
@@ -141970,15 +141970,31 @@
         {
           "label": "Scoped source changes for the audited conversions",
           "url": "https://github.com/tamird/gvisor/commit/d4d6cb8fc"
+        },
+        {
+          "label": "Initial native NoGo migration including SlimVM nilness",
+          "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...0422bcea0"
+        },
+        {
+          "label": "Unsafeptr cutover with the original State IPC implementation",
+          "url": "https://github.com/tamird/gvisor/commit/e99523d66"
+        },
+        {
+          "label": "State IPC functional tests and NoGo with line-level exceptions",
+          "url": "https://app.buildbuddy.io/invocation/cbc45715-69fc-4e44-86fb-36cae6a5b4f2"
+        },
+        {
+          "label": "State IPC same-source benchstat, 24 samples per arm",
+          "url": "https://app.buildbuddy.io/invocation/7b945151-dfd5-4b90-85a3-e85803b330b0"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "814970cdaa6e77f06fb010e2431526b68f33fc91",
-        "curatedAt": "2026-12-06T20:45:13.140Z",
+        "sourceHead": "0422bcea061066a6a00472ce13bcc16a6e69ee5d",
+        "curatedAt": "2026-12-06T21:05:16.577Z",
         "stage": "Native driver migration",
-        "nextAction": "Continue converting intentional cases to justified line-level annotations and keep pointers typed where possible. The completed subset covers 17 suppressions and seven safecopy test conversions. Keep the State IPC runtime change pending representative performance evidence.",
-        "recheckCondition": "Source remediation completes, representative State IPC performance evidence arrives, or a prerequisite merges.",
+        "nextAction": "Assemble the first native NoGo PR after the supporting PRs land. Stack the unsafeptr source cleanup and migration behind it. Keep the State IPC cursor refactor separate until representative timing can resolve a small change.",
+        "recheckCondition": "Required prerequisite landing, new review feedback, or materially improved State IPC measurement conditions.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142948,9 +142964,9 @@
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
-        "observedAt": "2026-12-06T20:45:13.140Z"
+        "observedAt": "2026-12-06T21:05:16.577Z"
       },
-      "ref": "review/nogo-rules-go-cutover"
+      "ref": "review/nogo-rules-go-cutover-slimvm"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -193553,5 +193569,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T20:45:13.140Z"
+  "updatedAt": "2026-12-06T21:05:16.577Z"
 }
