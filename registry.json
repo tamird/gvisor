@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:47:01.568Z",
+    "updatedAt": "2026-12-06T21:48:19.798Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129762,9 +129762,10 @@
           "recordedAt": "2026-12-04T19:08:14.919706+00:00",
           "scope": {
             "manualDevicePilot": "Actual device routing remains historically verified; diagnostic cases failed before workload under unchanged OCI policy. Time-matched AppArmor audits establish the permission mechanism, not a hardware or toolchain result.",
-            "matrix": "Wildcard AMD64/ARM64 targets plus explicit device tests; not full Buildkite parity.",
+            "matrix": "AMD64 and ARM64 wildcard suites plus explicit AMD64 KVM and CUDA tests.",
             "newPR": false,
-            "issueEdit": false
+            "issueEdit": false,
+            "hardware": "AMD64 TestKVMBoot and TestCUDAVectorAdd. ARM64 KVM is deferred until externally funded GCE resources are available."
           },
           "analysis": {
             "invocation": "06af07ce-ace6-4b4e-9c94-97d830200c7f",
@@ -177328,10 +177329,10 @@
             "https://github.com/gvisor/gvisor/blob/4db828fa1/.bazelrc#L68-L71",
             "https://github.com/gvisor/gvisor/blob/4db828fa1/Makefile#L264-L270"
           ],
-          "state": "No admitted host. Verified GCE 96-vCPU SKU exceeds the current 32-vCPU global quota.",
+          "state": "Deferred outside the pilot by Tamir. The identified 96-vCPU GCE option exceeds the current 32-vCPU quota.",
           "noCreateOrQuotaRequest": true,
           "separateFromPaidBYOPilot": true,
-          "userDecision": null,
+          "userDecision": "Skip ARM64 KVM in the pilot and revisit when GCE resources are externally funded.",
           "owner": "root",
           "checkedAt": "2026-12-06T21:42:39.488Z",
           "alternatives": {
@@ -177340,7 +177341,7 @@
             "cncf": "The Equinix-backed CNCF bare-metal cluster was decommissioned at the end of 2025.",
             "aws": "AWS lists the 16-vCPU A1 bare-metal instance as previous generation. Spot availability, authorized access and actual KVM admission are unverified."
           },
-          "recheckCondition": "On access to a compatible host, verify /dev/kvm and a fresh ARM64 TestKVMBoot pass before promotion.",
+          "recheckCondition": "Externally funded GCE capacity becomes available. Then verify accessible /dev/kvm and a fresh ARM64 TestKVMBoot pass.",
           "publicCICoverage": "The public Buildkite KVM lane targets AMD64. ARM64 syscall jobs use ptrace or systrap, and unit tests exclude requires-kvm. A physical ARM64 KVM smoke adds hardware coverage to the public matrix."
         },
         "historicalSeries": [
@@ -193687,5 +193688,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:47:01.568Z"
+  "updatedAt": "2026-12-06T21:48:19.798Z"
 }
