@@ -50,6 +50,7 @@ nogo(
     go_mod = "//:go.mod",
     visibility = ["//visibility:public"],
     deps = [
+        "//tools/checkconst",
         "@org_golang_x_tools//go/analysis/passes/appends",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/atomicalign",
