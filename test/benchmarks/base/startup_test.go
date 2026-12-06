@@ -39,6 +39,7 @@ func BenchmarkStartupEmpty(b *testing.B) {
 	ctx := context.Background()
 	b.StopTimer()
 	b.ResetTimer()
+	//nolint:bloop // Explicit timer regions exclude per-iteration setup and cleanup.
 	for i := 0; i < b.N; i++ {
 		harness.DebugLog(b, "Running container: %d", i)
 		container := machine.GetContainer(ctx, b)
@@ -167,6 +168,7 @@ func BenchmarkCheckpointEmpty(b *testing.B) {
 	b.ResetTimer()
 	b.StopTimer()
 
+	//nolint:bloop // Explicit timer regions exclude per-iteration setup and cleanup.
 	for i := 0; i < b.N; i++ {
 		b.StopTimer()
 		func() {
@@ -209,6 +211,7 @@ func BenchmarkRestoreEmpty(b *testing.B) {
 	b.ResetTimer()
 	b.StopTimer()
 
+	//nolint:bloop // Explicit timer regions exclude per-iteration setup and cleanup.
 	for i := 0; i < b.N; i++ {
 		b.StopTimer()
 		func() {
