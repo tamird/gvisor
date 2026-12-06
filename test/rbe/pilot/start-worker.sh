@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import socket
 import stat
 import subprocess
@@ -19,6 +20,7 @@ from urllib.request import Request, urlopen
 
 METADATA = "http://metadata.google.internal/computeMetadata/v1"
 EXECUTOR = Path("/usr/local/bin/buildbuddy-executor")
+EXECUTOR_SHA256 = "62b9d57667700059912685351b5950f045d94df54d268d6d343f562025b4746b"
 CRUN = Path("/usr/local/bin/crun")
 BUILDBUDDY_HOST = "remote.buildbuddy.io"
 
@@ -41,11 +43,21 @@ def install_binary(path, repository, tag, asset, sha256):
     url = f"https://github.com/{repository}/releases/download/{tag}/{asset}"
     with TemporaryDirectory(dir=path.parent) as directory:
         binary = Path(directory) / path.name
-        digest = hashlib.sha256()
-        with urlopen(url, timeout=30) as response, binary.open("wb") as output:
-            while chunk := response.read(1024 * 1024):
-                digest.update(chunk)
-                output.write(chunk)
+        for attempt in range(1, 4):
+            digest = hashlib.sha256()
+            try:
+                with urlopen(url, timeout=30) as response, binary.open("wb") as output:
+                    while chunk := response.read(1024 * 1024):
+                        digest.update(chunk)
+                        output.write(chunk)
+                break
+            except (TimeoutError, URLError) as err:
+                if attempt == 3 or (
+                    isinstance(err, URLError) and not isinstance(err.reason, TimeoutError)
+                ):
+                    raise
+                print(f"Download timed out for {asset}; retrying", flush=True)
+                time.sleep(3)
         if digest.hexdigest() != sha256:
             raise SystemExit(f"SHA-256 mismatch for {asset}")
         binary.chmod(0o755)
@@ -53,6 +65,11 @@ def install_binary(path, repository, tag, asset, sha256):
 
 
 pool = metadata("instance/attributes/gvisor-rbe-pool")
+apparmor_profile = metadata("instance/attributes/gvisor-rbe-aa-profile")
+profiles = Path("/sys/kernel/security/apparmor/profiles").read_text().splitlines()
+if f"{apparmor_profile} (enforce)" not in profiles:
+    raise SystemExit(f"AppArmor profile {apparmor_profile!r} is not loaded in enforce mode")
+
 secret = metadata("instance/attributes/gvisor-rbe-key-version")
 if not re.fullmatch(r"projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*", secret):
     raise SystemExit("Executor key must name a numbered Secret Manager version")
@@ -97,16 +114,33 @@ subprocess.run(
     timeout=10,
 )
 
-install_binary(
-    EXECUTOR, "buildbuddy-io/buildbuddy", "v2.329.0",
-    "executor-enterprise-linux-amd64-static",
-    "27c1f9a092693b41a57e4b8ccc941583ff2461f88ffeb64a9b3a6ffc248a9a59",
-)
+with TemporaryDirectory(dir="/run") as mount, TemporaryDirectory(dir=EXECUTOR.parent) as directory:
+    subprocess.run(
+        ["mount", "-t", "iso9660", "-o", "ro,nodev,nosuid,noexec",
+         "/dev/disk/by-id/google-executor-payload", mount],
+        check=True,
+        timeout=15,
+    )
+    executable = Path(directory) / EXECUTOR.name
+    try:
+        shutil.copyfile(Path(mount) / "executor.bin", executable)
+    finally:
+        subprocess.run(["umount", mount], check=True, timeout=15)
+    with executable.open("rb") as binary:
+        if hashlib.file_digest(binary, "sha256").hexdigest() != EXECUTOR_SHA256:
+            raise SystemExit("Executor payload SHA-256 mismatch")
+    executable.chmod(0o755)
+    executable.replace(EXECUTOR)
+
 install_binary(
     CRUN, "containers/crun", "1.31", "crun-1.31-linux-amd64",
     "8cacae171bb0e5f9e275adac2eeb2c6ec8c69fdedff7b008eadd8cdd25b0d349",
 )
-oci.update({"runtime": str(CRUN), "default_network_mode": "off"})
+oci.update({
+    "runtime": str(CRUN),
+    "default_network_mode": "off",
+    "apparmor_profile": apparmor_profile,
+})
 
 with socket.create_connection((BUILDBUDDY_HOST, 443), timeout=10):
     print(f"{pool}: BuildBuddy TCP reachable", flush=True)
@@ -141,6 +175,21 @@ subprocess.run(
     [
         "systemd-run", "--unit=gvisor-rbe-executor", "--property=Type=exec",
         f"--setenv=MY_POOL={pool}", str(EXECUTOR), f"--config_file={config}",
+    ],
+    check=True,
+    timeout=30,
+)
+
+# Retain namespace denials through the disposable worker's serial console.
+userns_policy = Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns")
+if userns_policy.is_file():
+    print(f"{pool}: AppArmor user namespace policy={userns_policy.read_text().strip()}", flush=True)
+subprocess.run(
+    [
+        "systemd-run", "--unit=gvisor-rbe-kernel-audit",
+        "--property=StandardOutput=tty", "--property=TTYPath=/dev/ttyS0",
+        "journalctl", "--dmesg", "--follow", "--output=cat",
+        "--grep", r'(apparmor="DENIED"|SECCOMP).*comm="runsc"',
     ],
     check=True,
     timeout=30,

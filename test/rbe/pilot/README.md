@@ -11,8 +11,12 @@ The Terraform module starts at zero workers. Both profiles share a private
 subnet. Terraform creates outbound NAT with the first worker and removes it
 when the worker map is empty. Enable one profile at a time to check registration
 before starting both.
-Startup installs the checksum-pinned BuildBuddy executor and crun. Use images
-with Python 3.11 or newer, a default route, and iptables with host NAT support.
+Startup verifies the BuildBuddy executor against its pinned checksum and
+installs crun. Set `executor_image` to the private image that contains
+`executor.bin` in an ISO9660 filesystem. Use boot images with Python 3.11 or
+newer, a default route, and iptables with host NAT support. Set each worker's
+`apparmor_profile` to an enforcing OCI profile already loaded by its boot
+image.
 The GPU VM provides an L4-compatible driver and the NVIDIA CDI tools. A managed
 Bazel action compiles vectorAdd from a pinned CUDA test image. Give each
 worker service account access to its own numbered executor-key secret version.
@@ -21,7 +25,8 @@ Dispatch **Device pilot** first. Match the two TestRunner executions in
 BuildBuddy to the registered `gvisor-kvm` and `gvisor-gpu` workers. Check the
 fresh pass for each test. Apply with an empty worker map even if the run fails
 or a VM reaches its deadline. Verify the Spot instances, boot disks, and NAT
-router are gone. A Spot admission failure ends the attempt.
+router are gone. Check the executor payload disks as well. A Spot admission
+failure ends the attempt.
 
 Dispatch **Bazel matrix** after that admission check passes. It runs AMD64 and
 ARM64 wildcard suites and the two explicit device tests with shared remote
