@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T10:08:35.286975+00:00",
+    "updatedAt": "2026-12-06T10:15:42.785532+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45931,13 +45931,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
+      "updatedAt": "2026-12-06T10:15:42.785532+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Compare normal and race Sentry coverage positions against the exact upstream parent, then resolve the remaining runtime performance gate. Use the verified AMD64 products and shared caches.",
+        "nextAction": "Compare the retained normal and race candidate inventories with a legacy baseline built in the pinned canonical gVisor image. The generic runner lacks the ARM64 cross compiler needed by the legacy source export. Retain the runtime performance gate.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46375,7 +46375,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-12-06T10:08:35.286975+00:00",
+        "curatedAt": "2026-12-06T10:15:42.785532+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -47395,7 +47395,10 @@
           "binaryBuild": "https://app.buildbuddy.io/invocation/d9d3c526-6fda-4578-b0e1-a8a139f085b4",
           "preflightResult": "Bazel analyzed all four coverage owners on AMD64. The replay preserves landed First Pass fan-out and Go export support.",
           "binaryResult": "All four AMD64 executables linked and their hashes were recorded. The first inventory attempt stopped before building because the ephemeral clone omitted the parent object.",
-          "inventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6"
+          "inventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
+          "candidateInventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
+          "candidateInventoryResult": "Candidate binaries matched their reference hashes. The normal and race inventories contain 118,618 and 118,620 positions respectively, including 2,418 generated protobuf positions each.",
+          "baselineQualification": "https://app.buildbuddy.io/invocation/83d29e40-8451-43a2-9c3d-2647def8c193"
         }
       },
       "evidence": [
@@ -141396,12 +141399,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
+      "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a",
+      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...c064fb486c614595c4ba2d5d02853356c27bda9a",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
-      "summary": "The 48-commit review range includes native asmdecl, modernize, fieldalignment, inline, checkimports, and checkaligned. The integrated BuildBuddy projection passed all 899 targets per architecture with native validation enabled. The source-only review branch omits the fork RBE and supplier overlays and incorporates comment-only review feedback. Required rules_go changes and checkconst's remaining standard-library inputs are tracked independently.",
+      "updatedAt": "2026-12-06T10:15:42.785532+00:00",
+      "summary": "The 49-commit source range adds native checkconst to the previous asmdecl, modernize, fieldalignment, inline, checkimports and checkaligned work. The exact analyzer sources passed all 899 targets on each architecture in the integrated BuildBuddy projection. Standalone testing of this review branch requires the rules_go suppliers. Native Checklocks and existing runtime/performance holds remain separate.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141688,10 +141691,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
-        "curatedAt": "2026-12-06T10:08:35.286975+00:00",
-        "stage": "Integrated analyzer phase qualified; source review range updated",
-        "nextAction": "Read the integrated 899-target dual-architecture corpus covering the full analyzer set and checkconst. Keep the current analyzer source-review range intact while its independent gates remain open.",
+        "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
+        "curatedAt": "2026-12-06T10:15:42.785532+00:00",
+        "stage": "Integrated analyzer corpus passed with native checkconst",
+        "nextAction": "Follow the rules_go supplier decisions and the existing runtime/performance obligations. Reuse the exact integrated native analyzer corpus unless relevant inputs change.",
         "recheckCondition": "Supplier PR review or landing, or a validated change to one of the remaining analyzer boundaries.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -141709,7 +141712,7 @@
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-        "qualifiedSource": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
+        "qualifiedSource": "5534ed783d4029b3efa82347441705d478c451e4",
         "qualificationReuse": {
           "source": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
           "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -142492,13 +142495,9 @@
           "scope": "Clean integration simulation only, not current-base execution"
         },
         "primarySourceReadback": {
-          "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-          "method": "GitHub connector exact commit response",
-          "state": "REACHABLE",
-          "commits": 36,
-          "noExistingAuthorPR": "Root native read-only search found none",
-          "publicationDecision": "Absent; held runtime/worker/broader workload conditions preserved, no approval inferred"
+          "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...c064fb486c614595c4ba2d5d02853356c27bda9a",
+          "commits": 49
         },
         "fuseAcceptanceScope": {
           "delta": "Equivalent min/max bounds in INIT/read/write only",
@@ -142638,9 +142637,16 @@
           "candidateQualification": "https://app.buildbuddy.io/invocation/141a1dd4-450b-43a4-a63c-cc7e35edaa48",
           "candidateResult": "The folded commit passed state, sync and goid on both architectures.",
           "integrated": "https://github.com/tamird/gvisor/commit/5534ed783",
-          "integratedQualification": "https://app.buildbuddy.io/invocation/961000ec-524a-412c-89ce-bdb14e67c851"
+          "integratedQualification": "https://app.buildbuddy.io/invocation/961000ec-524a-412c-89ce-bdb14e67c851",
+          "integratedResult": "Passed the same 899 targets on AMD64 and ARM64.",
+          "sourceReview": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...c064fb486c614595c4ba2d5d02853356c27bda9a",
+          "previousReview": {
+            "head": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
+            "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a"
+          }
         }
-      }
+      },
+      "ref": "audit/x-tools-native-nogo-checkconst"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -192962,5 +192968,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T10:08:35.286975+00:00"
+  "updatedAt": "2026-12-06T10:15:42.785532+00:00"
 }
