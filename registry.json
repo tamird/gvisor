@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:48:19.798Z",
+    "updatedAt": "2026-12-06T21:51:03.299Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129213,13 +129213,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Both Spot configurations and the patched executor image are ready. On the pinned Ubuntu host the exact OCI fixture reached rootless runsc under docker-default in enforce mode, but the sandbox child could not change mount propagation during chroot setup. All admission VMs, disks and temporary NAT were removed. CUDA and KVM smoke need a reviewed enforcing policy for nested runsc.",
+      "summary": "The pinned executor image and both AMD64 Spot configurations are ready. The small rootless runsc OCI fixture reached mount setup under docker-default enforcing. The retained audit showed a bind denial and two recursive mount-propagation denials. The AMD64 KVM and CUDA workloads still need an enforcing profile admitted by that fixture.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-06T03:57:58.265169+00:00",
-        "disposition": "Both Spot configurations and the patched executor image are ready. On the pinned Ubuntu host the exact OCI fixture reached rootless runsc under docker-default in enforce mode, but the sandbox child could not change mount propagation during chroot setup. All admission VMs, disks and temporary NAT were removed. CUDA and KVM smoke need a reviewed enforcing policy for nested runsc.",
-        "nextAction": "Review a dedicated enforcing device-worker profile that supports the nested runtime and retains isolation, then validate one fresh CUDA and one KVM workload with placement, no skips and teardown. For ARM64, verify /dev/kvm and 48-bit VA support on an eligible host.",
-        "recheckCondition": "Reviewed enforcing profile or an eligible ARM64 host becomes available.",
+        "observedAt": "2026-12-06T21:51:03.299Z",
+        "disposition": "The pinned executor image and both AMD64 Spot configurations are ready. The small rootless runsc OCI fixture reached mount setup under docker-default enforcing. The retained audit showed a bind denial and two recursive mount-propagation denials. The AMD64 KVM and CUDA workloads still need an enforcing profile admitted by that fixture.",
+        "nextAction": "Qualify an operator-reviewed dedicated enforcing profile on the small OCI fixture. Verify the profile in fresh and reused exec, and confirm the host policy remains enforced. After admission, run one fresh AMD64 TestKVMBoot and TestCUDAVectorAdd with placement, zero skips and teardown.",
+        "recheckCondition": "Reviewed profile ready for the OCI fixture, or new supplier evidence. ARM64 KVM is outside this pilot.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -129261,7 +129261,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "https://github.com/tamird/gvisor/actions/runs/47602336410"
         ],
-        "curatedAt": "2026-12-06T14:10:30.747713+00:00",
+        "curatedAt": "2026-12-06T21:51:03.299Z",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -129853,7 +129853,7 @@
             "NATCount": 0,
             "inventoryScope": "Root verified empty Terraform state and instance/disk/router inventories after diagnostic window"
           },
-          "nextRequirements": "Root follows a supported narrowly scoped worker policy: pinned BuildBuddy v2.329.0 does not select a named OCI AppArmor profile. No broad host policy toggle, policy/capability change or new user decision. Matrix remains held.",
+          "nextRequirements": "Qualify an operator-reviewed dedicated enforcing profile on the small OCI fixture. Verify the profile in fresh and reused exec, and confirm the host policy remains enforced. After admission, run one fresh AMD64 TestKVMBoot and TestCUDAVectorAdd with placement, zero skips and teardown.",
           "provenance": "Root exact-source analysis/configuration/host-probe handoffs; fork ref verified, no duplicate qualification or provider watcher.",
           "rootlessRunsc": {
             "sourcePrefix": "bfe757",
@@ -193688,5 +193688,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:48:19.798Z"
+  "updatedAt": "2026-12-06T21:51:03.299Z"
 }
