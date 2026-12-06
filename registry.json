@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:43:00.762021+00:00",
+    "updatedAt": "2026-12-06T15:07:36.554427+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147734,12 +147734,12 @@
       "group": "analysis",
       "repo": "tamird/rules_go",
       "ref": "prototype/nogo-stdlib-archives",
-      "head": "c64c8be7a367a605496ea7cb4c4c5ba82bb2dfec",
+      "head": "c116f35c645ddef621640b25d67f5a669f1feb47",
       "title": "Expose target SDK archives to nogo analyzers",
-      "url": "https://github.com/tamird/rules_go/commit/c64c8be7a",
+      "url": "https://github.com/tamird/rules_go/commit/c116f35c6",
       "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
-      "summary": "Revised the signature, call and commit message. The message names gVisor checkconst and explains the per-invocation SDK archive directory.",
+      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
+      "summary": "The rules_go builder uses its parsed target Go root and sends the archive directory through the NoGo parameter file. A configured analyzer flag located the real internal/abi.a in the Bazel sandbox.",
       "evidence": [
         {
           "label": "Exact rules_go tests",
@@ -147754,9 +147754,12 @@
         "owner": "root",
         "sourceHead": "797a0ad653e0dafd0332c0076550950b648e5cf7",
         "curatedAt": "2026-12-06T14:43:00.762021+00:00",
-        "nextAction": "Verify formatting and the SDK archive interface before reopening source review. Existing builder and checkconst results apply to the earlier equivalent implementation.",
-        "recheckCondition": "Contributor decision or change to the rules_go supplier base.",
-        "disposition": "Revised the signature, call and commit message. The message names gVisor checkconst and explains the per-invocation SDK archive directory."
+        "nextAction": "Integrate the explicit flag in gVisor checkconst and verify the two architecture consumers.",
+        "recheckCondition": "The cutover runs checkconst on both architectures.",
+        "disposition": "The rules_go builder uses its parsed target Go root and sends the archive directory through the NoGo parameter file. A configured analyzer flag located the real internal/abi.a in the Bazel sandbox.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/35374bea-02d3-40ed-be1e-fec9c96a7047"
+        ]
       }
     },
     {
@@ -147804,31 +147807,41 @@
       "type": "branch",
       "repo": "tamird/with_cfg.bzl",
       "ref": "qualification/test-frontend-transition",
-      "head": "188afb4645f7d30db0ba6653ada61c8328a05eff",
+      "head": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
       "title": "Support transitions on the test frontend",
-      "url": "https://github.com/tamird/with_cfg.bzl/commit/188afb464",
+      "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
       "group": "bazel",
-      "status": "awaiting contributor review",
-      "summary": "The existing args and runfiles fixture passed on Bazel 9.0.0 and 7.6.1. The amended commit passed the declared library build and Buildifier. A fresh remote gVisor cgroup-v1 test passed with the equivalent supplier implementation and restored the worker mount and subtree state.",
-      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "188afb4645f7d30db0ba6653ada61c8328a05eff",
-        "baseHead": "31fd94a3a7d05c7fa590c59ea54eac5aa8a5e96a",
-        "url": "https://github.com/tamird/with_cfg.bzl/commit/188afb464",
-        "title": "Support transitions on the test frontend",
-        "body": "The fixture shows why this is needed: a transition on the wrapped rule cannot set --test_env on the outer TestRunner. Transition the frontend so the environment reaches TestRunner while argument and runfiles forwarding stay intact. This revision changes only the commit message.",
-        "summary": "Open the standalone with_cfg PR for this commit?",
-        "requestedAt": "2026-12-06T14:43:00.762021+00:00"
-      },
+      "status": "Upstream PR open",
+      "summary": "Opened the approved supplier PR. Folded in only the canonical generated docs after upstream detected the stale generated file. The owning documentation test passed remotely.",
+      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
       "followup": {
         "owner": "root",
-        "nextAction": "Open the upstream with_cfg PR after exact contributor approval.",
-        "recheckCondition": "Contributor decision or upstream supplier base change.",
+        "nextAction": "Follow the current head’s native checks and upstream review.",
+        "recheckCondition": "Current-head checks finish or review arrives.",
         "fixtures": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
         "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
-        "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83"
+        "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83",
+        "docs": "https://app.buildbuddy.io/invocation/a7ca17cc-2ad5-402d-b3cc-2e6dc59b0daf"
+      }
+    },
+    {
+      "id": "branch:rules-go-child-command-environments",
+      "type": "branch",
+      "repo": "bazel-contrib/rules_go",
+      "group": "bazel",
+      "title": "Scope rules_go environment settings to child commands",
+      "status": "Agent work",
+      "head": "7072ebfc6f30f605c69ae539451fd13ca655bcae",
+      "url": "https://github.com/tamird/rules_go/compare/58a523ade...7072ebfc6",
+      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
+      "summary": "The separate branch removes build-time process environment mutations from the builder and Go launcher. Six Linux Bazel regression targets and the real launcher passed. Generated test-runtime hooks retain their intentional behavior.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Review the complete refactor and verify formatting before putting it up for source review.",
+        "recheckCondition": "Source review and formatting complete.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/e8ba44e7-c242-4768-945d-a400903e6309"
+        ]
       }
     }
   ],
@@ -193247,5 +193260,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:43:00.762021+00:00"
+  "updatedAt": "2026-12-06T15:07:36.554427+00:00"
 }
