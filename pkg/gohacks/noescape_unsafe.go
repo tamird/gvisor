@@ -30,5 +30,6 @@ import (
 //go:nosplit
 func Noescape(p unsafe.Pointer) unsafe.Pointer {
 	x := uintptr(p)
+	//nolint:unsafeptr // This is the Go runtime’s noescape pattern.
 	return unsafe.Pointer(x ^ 0)
 }

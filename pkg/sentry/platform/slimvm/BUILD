@@ -15,7 +15,6 @@ go_library(
         "bluepill.go",
         "bluepill_amd64.go",
         "bluepill_amd64.s",
-        "bluepill_amd64_unsafe.go",
         "bluepill_fault.go",
         "bluepill_unsafe.go",
         "context.go",
