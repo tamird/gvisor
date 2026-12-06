@@ -68,34 +68,38 @@ func (ioep *ioEndpoint) Destroy() {
 	ioep.Endpoint.Destroy()
 }
 
+func (ioep *ioEndpoint) dataPointer() unsafe.Pointer {
+	return unsafe.Pointer(ioep.DataAddr()) //nolint:unsafeptr // The packet window is backed by mmap.
+}
+
 func (ioep *ioEndpoint) readRequestHeader() *readRequestHeader {
-	return (*readRequestHeader)(unsafe.Pointer(ioep.DataAddr()))
+	return (*readRequestHeader)(ioep.dataPointer())
 }
 
 func (ioep *ioEndpoint) writeRequestHeader() *writeRequestHeader {
-	return (*writeRequestHeader)(unsafe.Pointer(ioep.DataAddr()))
+	return (*writeRequestHeader)(ioep.dataPointer())
 }
 
 func (ioep *ioEndpoint) ioResponseHeader() *ioResponseHeader {
-	return (*ioResponseHeader)(unsafe.Pointer(ioep.DataAddr()))
+	return (*ioResponseHeader)(ioep.dataPointer())
 }
 
 // resetForReadSubmissions prepares ioep to read or write read submissions using
 // calls to ioep.scanReadSubmissionHeader() and ioep.scanFileRanges().
 func (ioep *ioEndpoint) resetForReadSubmissions() {
-	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(readRequestHeader{}))
+	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(readRequestHeader{}))
 }
 
 // resetForWriteSubmissions prepares ioep to read or write write submissions using
 // calls to ioep.scanWriteSubmissionHeader() and ioep.scanFileRanges().
 func (ioep *ioEndpoint) resetForWriteSubmissions() {
-	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(writeRequestHeader{}))
+	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(writeRequestHeader{}))
 }
 
 // resetForCompletions prepares ioep to read or write I/O completions using
 // calls to ioep.scanCompletion().
 func (ioep *ioEndpoint) resetForCompletions() {
-	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(ioResponseHeader{}))
+	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(ioResponseHeader{}))
 }
 
 // scanReadSubmissionHeader returns a pointer to the readSubmissionHeader at the
@@ -134,11 +138,14 @@ func (ioep *ioEndpoint) ptrAdd(n uintptr) unsafe.Pointer {
 		panic("stateipc.ioEndpoint.ptr advanced while 0 (missing reset or at end of packet window)")
 	}
 	end := uintptr(ptr) + n
-	if dataEnd := ioep.DataEndAddr(); end == dataEnd {
-		end = 0
-	} else if dataStart := ioep.DataAddr(); end > dataEnd || end < dataStart {
+	dataEnd := ioep.DataEndAddr()
+	if end == dataEnd {
+		ioep.ptr = nil
+		return ptr
+	}
+	if dataStart := ioep.DataAddr(); end > dataEnd || end < dataStart {
 		panic(fmt.Sprintf("stateipc.ioEndpoint.ptr advanced %d bytes to %#x, outside datagram [%#x, %#x)", n, end, dataStart, dataEnd))
 	}
-	ioep.ptr = unsafe.Pointer(end)
+	ioep.ptr = unsafe.Add(ptr, n)
 	return ptr
 }
