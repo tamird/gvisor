@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:28:17.182Z",
+    "updatedAt": "2026-12-06T22:32:44.476Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17302,6 +17302,12 @@
             "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
             "evidence": "https://app.buildbuddy.io/invocation/7cbc179c-2972-470b-95db-dbfe3fc5396d",
             "result": "The previously failing target passes in default ARM64, default AMD64 and configured AMD64 TLDK. The original full-lane counts are unchanged."
+          },
+          "overlayFixtureFix": {
+            "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
+            "url": "https://github.com/tamird/gvisor/commit/877f4485c",
+            "evidence": "https://app.buildbuddy.io/invocation/bbd8bd88-740b-490b-9da0-dbdd4d0d0142",
+            "result": "Both filesystem assertions passed on default managed OCI on AMD64 and ARM64. No worker routing change is needed for this fixture failure."
           }
         }
       },
@@ -148317,6 +148323,42 @@
         "nextAction": "Open the PR after exact source approval.",
         "recheckCondition": "Contributor decision or equivalent upstream fix."
       }
+    },
+    {
+      "id": "branch:sandboxsetup-overlay-fixture",
+      "type": "branch",
+      "group": "rbe",
+      "repo": "tamird/gvisor",
+      "ref": "review/sandboxsetup-overlay-fixture",
+      "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
+      "title": "Give the mount options test a tmpfs backing filesystem",
+      "url": "https://github.com/tamird/gvisor/commit/877f4485c",
+      "summary": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T22:32:44.476Z",
+      "links": [
+        {
+          "label": "Both existing sandboxsetup suites",
+          "url": "https://app.buildbuddy.io/invocation/bbd8bd88-740b-490b-9da0-dbdd4d0d0142"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/877f4485c",
+        "title": "Give the mount options test a tmpfs backing filesystem",
+        "body": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
+        "summary": "Open this test-only gVisor PR? The existing sandbox setup suite passed on AMD64 and ARM64. xUnit output confirms that TestAdjustMountOptions executed both filesystem cases on each architecture. Two independent reviews found no blockers.",
+        "requestedAt": "2026-12-06T22:32:44.476Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
+        "nextAction": "Open the test-only PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent upstream fix."
+      }
     }
   ],
   "edges": [
@@ -193751,5 +193793,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:28:17.182Z"
+  "updatedAt": "2026-12-06T22:32:44.476Z"
 }
