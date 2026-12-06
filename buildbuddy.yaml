@@ -1,6 +1,9 @@
 # Manual qualification for exact, trusted commits on tamird/gvisor.
 actions:
   - name: Bazel qualification
+    # Coral reads the runner GCC version to declare built-in include paths.
+    # Match the Ubuntu 24.04 execution image used by the C toolchain.
+    container_image: ubuntu-24.04
     timeout: 90m
     steps:
       - run: |
@@ -22,5 +25,5 @@ actions:
             *) echo "Expected correctness or nogo" >&2; exit 2 ;;
           esac
           bazel test --config=buildbuddy --config="$platform" \
-            --extra_toolchains=@llvm//toolchain:all --keep_going --build_tests_only \
+            --keep_going --build_tests_only \
             --strategy=TestRunner=remote "${options[@]}" "${targets[@]}"
