@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:11:13.264Z",
+    "updatedAt": "2026-12-06T22:17:16.452Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17139,15 +17139,15 @@
       "title": "Current public-CI qualification",
       "group": "rbe",
       "url": "https://github.com/tamird/gvisor/commit/227dd552c",
-      "status": "Remote ARM64 selection verified; full unit and QEMU SDK runs remain incomplete",
+      "status": "ARM64 hermetic unit run: 366 of 375 passed",
       "summary": "The mixed unit and non-hybrid profile selectors submit eligible ARM64 Firecracker tests while keeping independent KVM and Nogo exclusions. The original workflow ran all 23 selector tests on a remote AMD64 worker. The new case exercised a retained graph of 29 configured ARM64 actions for 15 owners. These were selection checks; the 15 workloads were not executed by this run.\n\nOn a native ARM64 Ubuntu 22.04 worker, Bazel ran the docprocessor (9 cases), Go SDK (49), and Python SDK (43) tests at 38745c527. All three test targets ran uncached and passed. Nogo analyzed the standard library and produced 10,895,578 bytes of facts.\n\nAn AMD64 worker built the ARM64 kernel and ext4 guest image at 38745c527. The image assembly action now selects tar for the worker’s architecture. Its output digests matched the Bazel build report.\n\nAt its deadline the AMD64/ARM64 unit run at d943b4a177 had attempted 656 of 668 targets: 174,566 cases passed, 52 failed and 69 skipped. Five more targets passed all 34 cases on the same source. The root build test and both AMD64 NVIDIA tests ran in a second job. A native ARM64 run executed both NVIDIA tests: 60 cases passed, and nine skipped for unavailable driver sources. Only the AMD64 and ARM64 cgroup tests still have no attempt at d943b4a177. Both passed on the corrected source in #16496.\n\nOf 357 analyzer-dependent targets, 356 built; the remaining cgroup target required local compilation. These builds do not count as test attempts. The ARM64 SDK and docprocessor guest run separately stopped before any of its 58 cases because QEMU exhausted temporary disk.\n\nRelease qualification is separate. On cb548161f5, the mixed release smoke ran 32 cases successfully and skipped one bwrap case. AMD64 ran in Firecracker and ARM64 under QEMU. The optimized releases have also passed CLI checks on both native architectures.\n\nWith the rules_go coverage change in #16507, the coordinator and Sentry built on AMD64 and ARM64. On AMD64 both the coverage and race-plus-coverage releases reported Sentry source lines and passed the KCOV syscall test. At d837256cb, the instrumented releases passed KCOV with systrap and ptrace in AMD64 Firecracker and ARM64 QEMU guests. Native ARM64 KCOV at 38745c527 remains unmeasured.",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-06T22:17:16.452Z",
       "followup": {
         "owner": "root",
         "sourceHead": "38745c527784376e0b5d915fe5ebd85e1d1385fd",
         "observedAt": "2026-11-06T10:02:53.722Z",
         "disposition": "The SDK suites passed on native ARM64. The earlier QEMU run exhausted temporary disk before testing.",
-        "nextAction": "Check the QEMU disk request if the SDK tests need to run in that guest. Keep the historical unit and cgroup limits with their original source.",
+        "nextAction": "Preserve Sentry dependency coverage for default ARM64 and the configured AMD64 plugin lane. Follow existing declared-tool/source changes and qualify appropriately routed runtime tests separately.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42196504834/artifacts/13493196540",
           "https://app.buildbuddy.io/invocation/fb131001-b318-4986-8cb8-e84e571109ca",
@@ -17239,7 +17239,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "recheckCondition": "A source, worker capability or prerequisite changes for an identified failed target.",
         "currentSourceARMPosture": {
           "owner": "root",
           "projection": "ccc12c16da",
@@ -17285,9 +17285,18 @@
           "preflight": "https://app.buildbuddy.io/invocation/360d9955-b57c-4481-94f9-ed6ede7e1ff8",
           "preflightResult": "375 test targets analyzed and zero actions executed. Bazel test --nobuild returns an error because it cannot start tests.",
           "run": "https://app.buildbuddy.io/invocation/079ce836-1023-4229-8c55-36c68b5f4063",
-          "nextAction": "Collect build and TestRunner results from the one submitted native BuildBuddy run.",
-          "recheckCondition": "Terminal BuildBuddy result.",
-          "scope": "Public Makefile unit-test selection with ARM64 RBE, shared cache, cgroup v2, minimal downloads, and the existing NoGo and KVM tag exclusions."
+          "nextAction": "Preserve Sentry dependency coverage for default ARM64 and the configured AMD64 plugin lane. Follow existing declared-tool/source changes and qualify appropriately routed runtime tests separately.",
+          "recheckCondition": "A source, worker capability or prerequisite changes for an identified failed target.",
+          "scope": "Public Makefile unit-test selection with ARM64 RBE, shared cache, cgroup v2, minimal downloads, and the existing NoGo and KVM tag exclusions.",
+          "bazelInvocation": "https://app.buildbuddy.io/invocation/b51f4a74-1af8-49e9-a57c-1734d73498c3",
+          "result": "375 selected. 366 passed, 8 failed at runtime, and gvisor_sentry_deps_test failed to build.",
+          "failures": {
+            "build": "gvisor_sentry_deps_test unconditionally includes gvisor_sentry_plugin_stack. The default ARM64 configuration lacks the TLDK cgo settings.",
+            "declaredTools": "vdso_test lacks readelf (#17122). nvproxy_driver_parity_test invokes git to clone driver sources (existing declared-archive proposal).",
+            "netns": "specutils_test and runsc/sandbox:sandbox_test fail to unshare a network namespace.",
+            "overlay": "sandboxsetup_test sees an overlay temp directory and cannot mount overlayfs.",
+            "cgroup": "docprocessor_test, sandboxexec/sandbox:sandbox_test and sandbox_py_test fail writing cgroup.subtree_control on a read-only filesystem."
+          }
         }
       },
       "evidence": [
@@ -193700,5 +193709,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:11:13.264Z"
+  "updatedAt": "2026-12-06T22:17:16.452Z"
 }
