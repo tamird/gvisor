@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:27:18.565472+00:00",
+    "updatedAt": "2026-12-06T17:34:42.180095+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141510,12 +141510,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "b047e51c9d55b318daf8a25660ab9aaa66b4dd46",
+      "head": "3c9538e2c1dfe4c38f91cf43c571c72f7bf81f57",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...b047e51c9",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3c9538e2c",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T16:21:10.498674+00:00",
-      "summary": "Native Checklocks with the existing file-and-message exceptions passes fixtures and representative packages on AMD64 and ARM64. Both runsc builds reach the native gate and stop on the two synthetic compressio flush callback diagnostics.",
+      "updatedAt": "2026-12-06T17:34:42.180095+00:00",
+      "summary": "Separate the driver cutover from the analyzer audit. Native NoGo has distinct output paths and the first two existing source analyzers are qualifying. rules_go #4822 merged and #4821 remains open.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141802,11 +141802,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T16:21:10.498674+00:00",
-        "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Preserve the synchronous pool.schedule lock contract through the callback. Check the existing callback supplier’s supported scope before extending it. Keep the legacy build gate until the broader comparison passes.",
-        "recheckCondition": "A qualified callback-contract revision or new supplier findings.",
+        "sourceHead": "3c9538e2c1dfe4c38f91cf43c571c72f7bf81f57",
+        "curatedAt": "2026-12-06T17:34:42.180095+00:00",
+        "stage": "Native driver migration",
+        "nextAction": "Verify dual-architecture native builds for checkaligned and checkimports, then migrate remaining source analyzer policy.",
+        "recheckCondition": "Source-driver qualification completes or supplier coverage changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147790,29 +147790,29 @@
       "group": "bazel",
       "title": "Scope builder environment settings to child commands",
       "status": "awaiting contributor review",
-      "head": "03eeb4e1ca2df66c635163f44b5cb0d1b9efae62",
-      "url": "https://github.com/tamird/rules_go/commit/03eeb4e1c",
-      "updatedAt": "2026-12-06T17:27:18.565472+00:00",
+      "head": "89ec5c79e2600a5e544c6c1114ddb9d5ae797c3b",
+      "url": "https://github.com/tamird/rules_go/commit/89ec5c79e",
+      "updatedAt": "2026-12-06T17:34:42.180095+00:00",
       "summary": "The builder uses child-specific environments and resolves GOROOT once. Callers can distinguish an omitted variable from an explicitly empty one.",
       "followup": {
         "owner": "root",
         "nextAction": "Open the standalone rules_go PR after contributor approval.",
         "recheckCondition": "Contributor decision or upstream integration change.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/5330e0d7-4a1e-4be9-a678-03539beac9ca"
+          "https://app.buildbuddy.io/invocation/1a2715cd-6a2f-4211-9d35-0eea5bc03ef9"
         ]
       },
       "ref": "review/child-command-environments-next",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "03eeb4e1ca2df66c635163f44b5cb0d1b9efae62",
+        "head": "89ec5c79e2600a5e544c6c1114ddb9d5ae797c3b",
         "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
-        "url": "https://github.com/tamird/rules_go/commit/03eeb4e1c",
-        "requestedAt": "2026-12-06T17:27:18.565472+00:00",
+        "url": "https://github.com/tamird/rules_go/commit/89ec5c79e",
+        "requestedAt": "2026-12-06T17:34:42.180095+00:00",
         "title": "Scope builder environment settings to child commands",
         "summary": "Open a standalone rules_go PR?",
-        "body": "Nine Linux Bazel tests passed, including path mapping, stdlib, cgo, NoGo and launcher build. Independent review was clear. The reviewed final delta removes an unreachable empty-GOROOT check and reuses the integration results. Windows compatibility was reviewed in source."
+        "body": "Both import-config helpers now take the validated builder environment. Five Linux integration tests passed on this revision, including path mapping, stdlib, cgo and NoGo. The existing reverse iteration keeps compatibility with the Go 1.21 SDK exercised by rules_go."
       }
     },
     {
@@ -193295,5 +193295,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:27:18.565472+00:00"
+  "updatedAt": "2026-12-06T17:34:42.180095+00:00"
 }
