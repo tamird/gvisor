@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:16:06.527Z",
+    "updatedAt": "2026-12-06T21:19:08.927Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141550,9 +141550,17 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T21:16:06.527Z",
-      "summary": "The initial rules_go NoGo migration includes the SlimVM and KVM nilness annotations. The separate unsafeptr cutover removes broad path and test exclusions. Both corpus architectures reported no unsafeptr findings, the residual SlimVM and AMD64 plugin checks passed, and the final State IPC comments passed native NoGo and functional tests on both architectures.",
+      "updatedAt": "2026-12-06T21:19:08.927Z",
+      "summary": "The seven-check cutover and unsafeptr migration are qualified. The focused asmdecl run reported 13 unsuppressed assembly diagnostics because the pinned rules_go handles assembly inputs but does not interpret assembly nolint directives. A second run uses the exact supplier suppression change.",
       "links": [
+        {
+          "label": "Focused asmdecl qualification with supplier fix",
+          "url": "https://app.buildbuddy.io/invocation/ee82496b-dc44-40d8-b634-77da717f6558"
+        },
+        {
+          "label": "Assembly directive support after rules_go #4822",
+          "url": "https://github.com/tamird/rules_go/commit/917dd524b"
+        },
         {
           "label": "Focused native asmdecl qualification",
           "url": "https://app.buildbuddy.io/invocation/bd82b7b6-6cc3-4429-980c-92ef66c29ad0"
@@ -141995,9 +142003,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
-        "curatedAt": "2026-12-06T21:16:06.527Z",
+        "curatedAt": "2026-12-06T21:19:08.927Z",
         "stage": "Native driver migration",
-        "nextAction": "Check the active dual-architecture asmdecl qualification. Publish the initial native NoGo PR when its supporting PRs land. Keep the State IPC cursor refactor separate until representative timing can resolve a small change.",
+        "nextAction": "Verify native asmdecl with the supplier assembly-directive change, then prepare its publication review. Supporting PRs still gate the initial native NoGo PR.",
         "recheckCondition": "Assembly qualification completes, a prerequisite lands, or new review feedback arrives.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -193574,5 +193582,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:16:06.527Z"
+  "updatedAt": "2026-12-06T21:19:08.927Z"
 }
