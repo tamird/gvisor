@@ -48,5 +48,6 @@ nogo(
         "@org_golang_x_tools//go/analysis/passes/atomicalign",
         "@org_golang_x_tools//go/analysis/passes/framepointer",
         "@org_golang_x_tools//go/analysis/passes/reflectvaluecompare",
+        "@org_golang_x_tools//go/analysis/passes/scannererr",
     ],
 )
