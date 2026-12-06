@@ -385,9 +385,12 @@ func (ts *TaskSet) newTask(ctx context.Context, cfg *TaskConfig) (*Task, error) 
 	cu.Add(abort)
 
 	tg.signalHandlers.mu.Lock()
-	// N.B. unlock is not deferred for the happy path because calling
-	// commitCgroupV2() with the signals mutex held would violate lock order.
-	cu.Add(func() { tg.signalHandlers.mu.Unlock() })
+	unlockSignalsOnError := true
+	defer func() {
+		if unlockSignalsOnError {
+			tg.signalHandlers.mu.Unlock()
+		}
+	}()
 
 	if tg.exiting || tg.execing != nil {
 		// If the caller is in the same thread group, then what we return
@@ -409,6 +412,7 @@ func (ts *TaskSet) newTask(ctx context.Context, cfg *TaskConfig) (*Task, error) 
 
 	// Below this point, newTask is expected not to fail (there is no rollback
 	// of assignTIDsLocked or any of the following).
+	unlockSignalsOnError = false
 	cu.Release()
 
 	ts.liveTasks++
