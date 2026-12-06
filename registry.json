@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T03:57:58.265169+00:00",
+    "updatedAt": "2026-12-06T04:14:16.631153+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -40589,7 +40589,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-05T02:52:53.087895+00:00",
-      "summary": "Exact #16770 signed4303b580a is MERGEABLE/REVIEW_REQUIRED; both Do, fileheader, DCO and First Pass SUCCESS. Equivalent conflict recovery and notice are verified; TCP code/tests are unchanged. Original review history and independent scope/performance gate remain, with no new qualification, source or merge action.",
+      "summary": "Lucas approved exact 4303b580a. First Pass passed. Main-pipeline build 56549 failed the native tcp_outside_the_window Packetimpact test on repeat attempts. The source runs against native Linux in that lane; attribution remains open.",
       "evidence": [
         {
           "label": "112 Linux and netstack wire cases: all closing cases passed",
@@ -40682,9 +40682,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
-        "observedAt": "2026-11-21T01:03:19.304590+00:00",
-        "disposition": "Exact #16770 signed4303b580a is MERGEABLE/REVIEW_REQUIRED; both Do, fileheader, DCO and First Pass SUCCESS. Equivalent conflict recovery and notice are verified; TCP code/tests are unchanged. Original review history and independent scope/performance gate remain, with no new qualification, source or merge action.",
-        "nextAction": "Root follows the original reviewer lifecycle and independent scope/performance gate. Native check recovery is green on exact4303; no repeat qualification, notice, source refresh, retry or merge.",
+        "observedAt": "2026-12-06T04:14:16.631153+00:00",
+        "disposition": "Lucas approved exact 4303b580a. First Pass passed. Main-pipeline build 56549 failed the native tcp_outside_the_window Packetimpact test on repeat attempts. The source runs against native Linux in that lane; attribution remains open.",
+        "nextAction": "Compare the retained native failure with existing Packetimpact baseline evidence. Keep the independent scope/performance gate and current approval. Recheck on a diagnosed baseline failure or audience feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575279",
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575285",
@@ -40699,10 +40699,12 @@
           "https://github.com/tamird/gvisor/commit/24e57c9889cfafbd8cd8eb44f4a02b38bdfd0c54",
           "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7054668052",
           "https://buildkite.com/gvisor/first-pass/builds/2188#01a1fb9c-1562-4d5f-aba0-899362af4b14",
-          "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400"
+          "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400",
+          "https://buildkite.com/gvisor/pipeline/builds/56549",
+          "https://github.com/gvisor/gvisor/pull/16770#pullrequestreview-6200303352"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive original-review or independent scope/performance evidence.",
+        "recheckCondition": "Native failure attribution or changed source/review.",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "attentionDispositions": [
           {
@@ -172519,9 +172521,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T02:09:24.759042+00:00",
-      "lastReviewedAt": "2026-12-05T02:04:22.254746+00:00",
-      "summary": "Completed daily feedback review through the served02:04:22Z snapshot:55 changed leads (35 PR/20 branch), complete feedback/thread coverage, one unchanged #17930 review request. No external feedback item is newer than the prior00:54 provider; daily updates are approvals, the already-held #16522 adapter/review gates and #17885 maintainer capacity context. Five stale merged canonical rows/aliases are reconciled. Existing decisions/denials and independent holds remain; no outreach or source/build action.",
+      "updatedAt": "2026-12-06T04:14:16.631153+00:00",
+      "lastReviewedAt": "2026-12-06T03:52:39.947027+00:00",
+      "summary": "Reconciled the 03:52 UTC snapshot and current changed feedback. #16770 has exact-head approval and a repeated native Packetimpact failure on main CI. The #18230 TPU workflow request is awaiting a verified route after the existing clarification. #18218 awaits the author revision. #17853 retains the new review request after dismissal. Existing performance holds, source decisions and execution rejections remain in effect.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -173082,9 +173084,9 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-05T02:04:22.254746+00:00",
-        "curatedAt": "2026-12-05T02:09:24.759042+00:00",
-        "disposition": "Completed daily feedback review through the served02:04:22Z snapshot:55 changed leads (35 PR/20 branch), complete feedback/thread coverage, one unchanged #17930 review request. No external feedback item is newer than the prior00:54 provider; daily updates are approvals, the already-held #16522 adapter/review gates and #17885 maintainer capacity context. Five stale merged canonical rows/aliases are reconciled. Existing decisions/denials and independent holds remain; no outreach or source/build action.",
+        "observedAt": "2026-12-06T03:52:39.947027+00:00",
+        "curatedAt": "2026-12-06T04:14:16.631153+00:00",
+        "disposition": "Reconciled the 03:52 UTC snapshot and current changed feedback. #16770 has exact-head approval and a repeated native Packetimpact failure on main CI. The #18230 TPU workflow request is awaiting a verified route after the existing clarification. #18218 awaits the author revision. #17853 retains the new review request after dismissal. Existing performance holds, source decisions and execution rejections remain in effect.",
         "nextAction": "Recheck new substantive human feedback/source changes at the next normal event/daily pass; preserve pending source decisions and do not duplicate outreach.",
         "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
         "lastAudit": {
@@ -192444,5 +192446,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T03:57:58.265169+00:00"
+  "updatedAt": "2026-12-06T04:14:16.631153+00:00"
 }
