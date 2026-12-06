@@ -46,6 +46,7 @@ nogo(
     visibility = ["//visibility:public"],
     deps = [
         "@org_golang_x_tools//go/analysis/passes/appends",
+        "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/atomicalign",
         "@org_golang_x_tools//go/analysis/passes/composite",
         "@org_golang_x_tools//go/analysis/passes/copylock",
