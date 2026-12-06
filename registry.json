@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:39:12.629019+00:00",
+    "updatedAt": "2026-12-06T13:49:34.604680+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -170467,7 +170467,7 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T12:04:26.948742+00:00",
+      "updatedAt": "2026-12-06T13:49:34.604680+00:00",
       "summary": "Checklocks candidate ac83a7d66 passed the scoped Go suites on both architectures, systrap mount and pivot-root, and directfs splice. The exact baseline reproduced overlay splice startup EBUSY. In 24 lifecycle samples per arm, benchstat detected no candidate difference in empty-container startup, checkpoint or restore. Candidate startup interval was ±9%.",
       "findings": [
         {
@@ -170849,7 +170849,7 @@
           ]
         }
       ],
-      "nextStep": "Overlay splice requires worker root-remount support. The exact directfs splice workload had 5.61–5.96 ms sandbox medians and up to 6.9% early/late drift with the verified high-resolution timer. Preserve the control and resume candidate timing when a materially quieter worker is available.",
+      "nextStep": "Admit a worker that can start the overlay sandbox using the canonical staged release path. BuildBuddy reproduced the root-remount failure on the baseline. Hosted Ubuntu stopped at gofer creation without sudo and denied execution of runsc from runfiles under the sudo harness. Resume directfs candidate timing when a materially quieter worker is available.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170974,9 +170974,17 @@
         {
           "label": "High-resolution splice control: six same-source sandboxes",
           "url": "https://app.buildbuddy.io/invocation/07f6b6bf-f008-452e-81a6-e4ed4a1a8a30"
+        },
+        {
+          "label": "Hosted Ubuntu overlay failed at gofer creation",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47656459998"
+        },
+        {
+          "label": "Hosted sudo overlay failed to execute runsc from runfiles",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47656748190"
         }
       ],
-      "recheckCondition": "Worker admission or stability changes, other scoped runtime evidence, or substantive source/reviewer feedback.",
+      "recheckCondition": "A worker can launch the exact overlay case with a traversable staged release, the timing host changes materially, or source or review changes.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
@@ -184452,8 +184460,8 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-27T12:45:14.118671+00:00",
-      "summary": "Status checked2026-11-27: Nov25 trace45681177653 has four gRPC ELF-loading failures across both arms (FUSE ConfigureMMap ENOSYS); other12 visits passed. Current upstream cc5b7474bf and both retained FUSE refs still return ENOSYS. This is a pre-existing external feature blocker: #3234, with #3237 related. No feature implementation is assigned or approved; the old scope question is withdrawn.",
+      "updatedAt": "2026-12-06T13:49:34.604680+00:00",
+      "summary": "The current upstream FUSE ConfigureMMap still returns ENOSYS at cc70dfc371. Four gRPC ELF-loading failures in the Nov25 trace hit this path across both arms. The baseline feature blocker #3234 remains open.",
       "findings": [
         {
           "text": "The original Ruby and ABSL jobs reported “could not create fuse server: no such file or directory” for fusefs. Other filesystem variants reported benchmark timings. The two logs do not identify the missing path or establish a passing retry.",
@@ -184633,6 +184641,10 @@
         {
           "label": "Gofer-only change; not FUSE mmap implementation",
           "url": "https://github.com/gvisor/gvisor/pull/17911"
+        },
+        {
+          "label": "Current FUSE ConfigureMMap returns ENOSYS",
+          "url": "https://github.com/gvisor/gvisor/blob/cc70dfc371/pkg/sentry/fsimpl/fuse/regular_file.go#L267-L269"
         }
       ],
       "technicalOwner": "CI flake triage",
@@ -193181,5 +193193,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:39:12.629019+00:00"
+  "updatedAt": "2026-12-06T13:49:34.604680+00:00"
 }
