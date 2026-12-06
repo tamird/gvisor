@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:26:17Z",
+    "updatedAt": "2026-12-06T18:31:31.838Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141530,16 +141530,16 @@
       "summary": "The six-check cutover passed native NoGo and its combined license audit. #18254 replaces the closed renderer optimization #18247. #18259 is the standalone x/tools and Staticcheck update. #18258 documents the overlapping license rows.",
       "links": [
         {
+          "label": "Inline-only nilness revision",
+          "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184"
+        },
+        {
+          "label": "Inline-only nilness qualification",
+          "url": "https://app.buildbuddy.io/invocation/7656d7da-4d38-4e19-8d75-25b36b5104af"
+        },
+        {
           "label": "Standalone x/tools and Staticcheck update",
           "url": "https://github.com/gvisor/gvisor/pull/18259"
-        },
-        {
-          "label": "Native nilness migration",
-          "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d"
-        },
-        {
-          "label": "Native nilness qualification",
-          "url": "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
         },
         {
           "label": "Output-path split",
@@ -147931,22 +147931,33 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "group": "analysis",
-      "ref": "review/nogo-native-nilness",
-      "head": "53a3e775d03565e1ce857da966467ec170fd711d",
-      "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d",
+      "ref": "review/nogo-native-nilness-inline",
+      "head": "f05c5c18487aecb982eb5056cdaa3e6ac0b8bd9e",
+      "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184",
       "title": "Run nilness through rules_go NoGo",
-      "status": "Agent work",
-      "updatedAt": "2026-12-06T18:26:17Z",
-      "summary": "Superseded file-level review. The pinned nilness analyzer reports only at valid source positions. Locate the still-active KVM and BigQuery diagnostics and annotate those source sites only.",
+      "status": "awaiting contributor review",
+      "updatedAt": "2026-12-06T18:31:31.838Z",
+      "summary": "Native nilness uses one statement-level directive at the deliberate KVM fault. BigQuery and CRI need no exemptions, so the native exclusions file is removed.",
       "followup": {
         "owner": "root",
-        "nextAction": "Read the diagnostic results and prepare narrowly scoped inline annotations for any remaining findings.",
-        "recheckCondition": "Terminal diagnostic run.",
+        "nextAction": "Integrate the inline-only revision into the native cutover after source approval.",
+        "recheckCondition": "Contributor decision or prerequisite merge.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905",
-          "https://app.buildbuddy.io/invocation/8deff0bd-7355-44c1-acce-edf680b99344",
-          "https://github.com/golang/tools/blob/611c7a41a/go/analysis/passes/nilness/nilness.go#L51-L60"
+          "https://app.buildbuddy.io/invocation/dd21a33b-6fa1-451e-a5f5-1ad394de35e4",
+          "https://app.buildbuddy.io/invocation/6e5bb518-9426-4b7e-ab79-e7987864da77",
+          "https://app.buildbuddy.io/invocation/7656d7da-4d38-4e19-8d75-25b36b5104af"
         ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "f05c5c18487aecb982eb5056cdaa3e6ac0b8bd9e",
+        "baseHead": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
+        "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184",
+        "requestedAt": "2026-12-06T18:31:31.838Z",
+        "title": "Run nilness through rules_go NoGo",
+        "summary": "Include the inline-only nilness revision in the native NoGo cutover?",
+        "body": "The unsuppressed run found only the intentional nil store in the KVM test. The inline revision removed the native exclusions file. AMD64 KVM, BigQuery and CRI Go targets built, six focused tests passed, ARM64 builds passed, and both focused reviews passed. The unrelated C++ proto target selected by a wildcard failed on worker GCC header paths."
       }
     }
   ],
@@ -193365,5 +193376,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:26:17Z"
+  "updatedAt": "2026-12-06T18:31:31.838Z"
 }
