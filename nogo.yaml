@@ -189,11 +189,6 @@ analyzers:
       exclude:
         # The pinned compiler keeps an escaping callback plus WaitGroup.Go's wrapper.
         - '^pkg/sentry/kernel/aio\.go:29:2$'
-  scannererr:
-    internal:
-      exclude:
-        # readUntil treats read errors and EOF as an unsuccessful match.
-        - '^pkg/test/testutil/testutil\.go:760:8$'
   slicesbackward:
     internal:
       exclude:
