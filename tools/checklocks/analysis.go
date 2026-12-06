@@ -995,12 +995,11 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
-		switch value := inst.(type) {
-		case *ssa.BinOp, *ssa.Call:
-			if _, tracked := ls.conditions[value.(ssa.Value)]; tracked {
+		if value, ok := inst.(ssa.Value); ok {
+			if _, tracked := ls.conditions[value]; tracked {
 				// A loop can evaluate the same comparison or call again.
 				ls.modify()
-				delete(ls.conditions, value.(ssa.Value))
+				delete(ls.conditions, value)
 			}
 		}
 		rv, rls = pc.checkInstruction(inst, ls)
@@ -1052,8 +1051,10 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 				result, known := ls.booleanValue(rv.Results[0])
 				for name, acquire := range lff.TryAcquires {
 					if !known {
-						pc.maybeFail(rvPos, "cannot verify a try-acquire lock without a known result")
-						failed = true
+						if !forced || acquire.Retained != nil {
+							pc.maybeFail(rvPos, "cannot verify a try-acquire lock without a known result")
+							failed = true
+						}
 						continue
 					}
 					guard := acquire.Guard

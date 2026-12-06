@@ -209,9 +209,8 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     immediately on the result of a direct, statically resolved call or its
     negation to use this contract.
     Checklocks must determine the Boolean value on every return to verify
-    the conditional lock state.
-    A trailing `+checklocksforce` on a known successful return can assert
-    acquisition by a primitive the analyzer cannot model. Checks for retained
+    the conditional lock state. A trailing `+checklocksforce` on a return
+    can assert the result of an opaque primitive. Checks for retained
     and unexpected locks still apply.
     Use `+checklockstryacquire:true:lock:internal` when success also retains
     a private implementation lock. The analyzer requires a known result,
