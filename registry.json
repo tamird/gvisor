@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T20:24:50.266Z",
+    "updatedAt": "2026-12-06T20:29:13.691Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141550,8 +141550,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T20:03:21.158Z",
-      "summary": "The seven-check cutover passed eight AMD64 tests and the relevant ARM64 builds on the hermetic compiler projection with shared cache enabled. The broader unsafeptr diagnostic is running on that projection.",
+      "updatedAt": "2026-12-06T20:29:13.691Z",
+      "summary": "The seven-check native NoGo cutover passed eight AMD64 tests and relevant ARM64 builds on the hermetic projection. The completed unsafeptr audit found 49 AMD64 and 42 ARM64 diagnostics within preexisting exclusions. The full corpus now builds Go targets directly with validation enabled.",
       "links": [
         {
           "label": "Hermetic dual-architecture unsafeptr diagnostic",
@@ -141946,15 +141946,19 @@
         {
           "label": "State IPC native NoGo passed with one verified suppression",
           "url": "https://app.buildbuddy.io/invocation/d9581327-2521-4c12-b5f9-194322679cc9"
+        },
+        {
+          "label": "Full-corpus native unsafeptr discovery on both architectures",
+          "url": "https://app.buildbuddy.io/invocation/204f4f14-e090-40bd-bb31-a85710dbc974"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
-        "curatedAt": "2026-12-06T17:34:42.180095+00:00",
+        "sourceHead": "814970cdaa6e77f06fb010e2431526b68f33fc91",
+        "curatedAt": "2026-12-06T20:29:13.691Z",
         "stage": "Native driver migration",
-        "nextAction": "The hermetic unsafeptr run found 49 AMD64 and 42 ARM64 diagnostic positions, all covered by existing exclusions, with no compiler-header failures. Use this inventory to keep Go pointers typed and justify line-level suppression of unavoidable OS-address conversions.",
-        "recheckCondition": "Terminal dual-architecture analyzer diagnostic or prerequisite merge.",
+        "nextAction": "Review full-corpus findings when the run completes. Reuse the qualified mmap suppressions and State IPC correctness results. Keep the State IPC runtime change pending representative performance evidence.",
+        "recheckCondition": "Full-corpus analyzer results, representative State IPC performance evidence, or a prerequisite merge.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142924,7 +142928,7 @@
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
-        "observedAt": "2026-12-06T20:03:21.158Z"
+        "observedAt": "2026-12-06T20:29:13.691Z"
       },
       "ref": "review/nogo-rules-go-cutover"
     },
@@ -193529,5 +193533,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T20:24:50.266Z"
+  "updatedAt": "2026-12-06T20:29:13.691Z"
 }
