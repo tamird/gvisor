@@ -1,31 +1,82 @@
 # Extended "nogo" analysis
 
-This package provides a build aspect that perform nogo analysis. This will be
-automatically injected to all relevant libraries when using the default
-`go_binary` and `go_library` rules.
+## Decommissioning this package
+
+gVisor is moving its analyzers to [rules_go NoGo][rules-go-nogo]. The
+[first group of source checks](BUILD) already runs as part of Bazel validation
+when building or testing a Go target. The aspect still runs the checks that
+need inputs or validation scope beyond what the native configuration provides.
+
+## Why this package exists
+
+This package provides a build aspect that runs NoGo analysis. The default
+gVisor `go_binary` and `go_library` rules apply it to relevant libraries.
 
 It exists for several reasons.
 
-*   The default `nogo` provided by bazel is insufficient with respect to the
-    possibility of binary analysis. This package allows us to analyze the
-    generated binary in addition to using the standard analyzers.
+*   The original rules_go NoGo could analyze Go source but could not inspect
+    the generated binary. Checkescape uses the compiled code to confirm which
+    calls the compiler emitted. [The package-archive proposal][package-archive]
+    would supply that input. [rules_go #4772][sdk-tools] would let gVisor
+    declare the execution-platform `objdump` that Checkescape must invoke.
+    Other analyzers need additional declared inputs:
+    [#4822][asm-inputs] supplies non-Go sources for assembly checks, and
+    [#4825][sdk-archives] would supply target SDK archives for Checkconst.
 
-*   The configuration provided in this package is much richer than the standard
-    `nogo` JSON blob. Specifically, it allows us to exclude specific structures
-    from the composite rules (such as the Ranges that are common with the set
-    types).
+*   The aspect supports more specific exclusions than the original NoGo JSON
+    configuration, for example for unkeyed literals of common range types.
+    [Native suppression directives][rules-go-nogo] let us annotate intentional
+    exceptions at the relevant source location. [rules_go #4826][asm-suppressions]
+    would add the equivalent for assembly. For dependencies, the aspect's
+    [policy](../../nogo.yaml) enables external reporting per analyzer.
+    Bzlmod's [NoGo scope][nogo-scope] selects packages for validation across
+    the entire suite. Put external repositories covered by the old policy in
+    that scope, then use analyzer-specific file filters for dependency
+    exceptions. Compare configured validation targets and findings on AMD64
+    and ARM64 against the aspect before transferring a check. Compare the
+    standard library separately: the aspect analyzes it explicitly, outside
+    the ordinary Go target graph.
 
-*   The bazel version of `nogo` is run directly against the `go_library` and
-    `go_binary` targets, meaning that any change to the configuration requires a
-    rebuild from scratch (for some reason included all C++ source files in the
-    process). Using an aspect is more efficient in this regard.
+*   The original rules_go NoGo ran as part of compilation, so changing the
+    analyzer or its configuration could force a rebuild. That was a reason to
+    use an aspect. [rules_go now runs analysis and validation separately][validation],
+    so source-only analyzer changes can reuse compilation outputs.
 
-*   The checks supported by this package are exported as tests, which makes it
-    easier to reason about and plumb into the build system.
+*   The aspect exposes its checks as tests so they can be selected and run by
+    the build system. [Native Bazel validations][validation] surface findings
+    during the ordinary build or test invocation. Use those validations as
+    the CI gate for migrated analyzers. The generated per-package tests add no
+    assertions of their own. They currently select both AMD64 and ARM64, so
+    move that selection into the Bazel build matrix before deleting the
+    wrappers. Tests of the analyzers themselves remain ordinary tests.
 
-*   For uninteresting reasons, it is impossible to integrate the default `nogo`
-    analyzer provided by bazel with internal Google tooling. To provide a
-    consistent experience, this package allows those systems to be unified.
+*   This package also gave the public build and Google's internal tooling
+    a shared set of analyzers. [rules_go #4821][analyzer-suites] would register
+    analyzer suites directly, so the public runner could consume shared
+    analyzers without owning a separate registry. The aspect also exports
+    findings to Google's internal Tricorder through
+    [`nogo_aspect_tricorder`](defs.bzl). It forwards the aspect's filtered
+    per-architecture findings as `tricorder`. rules_go reports diagnostics
+    through Bazel validations and exposes suggested fixes, so it does not
+    feed that output group. Removing an analyzer from the aspect therefore
+    removes its findings from that feed. Before the first removal, establish
+    with the Tricorder maintainers whether the feed is still consumed. If it
+    is, give rules_go a declared machine-readable findings output and forward
+    it through the `tricorder` output group. Verify that an intentionally
+    triggered finding reaches Tricorder with its analyzer, source position,
+    and target architecture. Keep the current registrations
+    until either that check passes or the consumer confirms it has retired
+    the feed.
 
-To use this package, import `nogo_test` from `defs.bzl` and add a single
-dependency which is a `go_binary` or `go_library` rule.
+To add an aspect test for a remaining check, import `nogo_test` from
+`defs.bzl` and add a single dependency on a `go_binary` or `go_library`.
+
+[rules-go-nogo]: https://github.com/bazel-contrib/rules_go/blob/37342a6aa/go/nogo.rst
+[nogo-scope]: https://github.com/bazel-contrib/rules_go/blob/37342a6aa/docs/go/core/bzlmod.md
+[validation]: https://github.com/bazel-contrib/rules_go/commit/29d4e5db
+[package-archive]: https://github.com/tamird/rules_go/commit/dceef6ff4
+[sdk-tools]: https://github.com/bazel-contrib/rules_go/pull/4772
+[asm-inputs]: https://github.com/bazel-contrib/rules_go/pull/4822
+[asm-suppressions]: https://github.com/bazel-contrib/rules_go/pull/4826
+[sdk-archives]: https://github.com/bazel-contrib/rules_go/pull/4825
+[analyzer-suites]: https://github.com/bazel-contrib/rules_go/pull/4821

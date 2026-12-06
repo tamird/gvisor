@@ -115,7 +115,7 @@ func hostFault() {
 		recover()
 	}()
 	var foo *int
-	*foo = 0
+	*foo = 0 //nolint:nilness // Trigger a fault to exercise recovery.
 }
 
 func TestKernelFault(t *testing.T) {
