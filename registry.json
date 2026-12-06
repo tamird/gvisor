@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:15:45.757Z",
+    "updatedAt": "2026-12-06T23:17:30.045Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141616,8 +141616,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T21:24:03.088Z",
-      "summary": "The seven-check cutover and unsafeptr migration are qualified. Both architectures passed focused asmdecl validation with the rules_go assembly-directive change. The asmdecl migration depends on that supplier change.",
+      "updatedAt": "2026-12-06T23:17:30.045Z",
+      "summary": "The seven-check cutover and unsafeptr migration are qualified. rules_go #4822 merged. Both architectures passed focused asmdecl validation with a fork revision of the assembly-directive change; #4826 is open on its amended head.",
       "links": [
         {
           "label": "Focused asmdecl qualification with supplier fix",
@@ -142071,8 +142071,8 @@
         "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native driver migration",
-        "nextAction": "Advance the standalone rules_go assembly-directive PR decision before publishing the asmdecl migration. Supporting PRs still gate the initial native NoGo PR.",
-        "recheckCondition": "Supplier decision, prerequisite landing or new review feedback.",
+        "nextAction": "Advance the native NoGo cutover before the analyzer stack. Recheck downstream dependency adoption as rules_go #4821, #4825, and #4826 land; retain the gVisor #16868 callback prerequisite for native Checklocks.",
+        "recheckCondition": "Supplier or callback prerequisite lands, or substantive review changes a migration input.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147911,9 +147911,9 @@
       "title": "Pass non-Go sources to nogo analyzers",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4822",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
-      "summary": "Preserve ignored assembly files as analyzer inputs and suppress their diagnostics by physical filename, including remapped lines. The validated amendment is published.",
+      "status": "merged",
+      "updatedAt": "2026-12-06T23:17:30.045Z",
+      "summary": "Merged at e3e6e2df4. rules_go NoGo can supply non-Go source files to analyzers.",
       "evidence": [
         {
           "label": "Focused regression",
@@ -147932,14 +147932,15 @@
         "owner": "root",
         "sourceHead": "9de6cd6c4be8e4dff1c7d6c8b4435c674cc7a276",
         "stage": "Amendment published",
-        "nextAction": "Check upstream Buildkite and read further review on this head.",
-        "recheckCondition": "Native CI completes or review feedback arrives on this head.",
+        "nextAction": "Use the upstream merge in the coordinated rules_go and x/tools dependency bump.",
+        "recheckCondition": "Downstream adoption or a demonstrated regression.",
         "curatedAt": "2026-12-06T05:50:12.461261+00:00",
         "observedAt": "2026-12-06T05:50:12.461261+00:00",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4822#pullrequestreview-6208635351",
           "https://app.buildbuddy.io/invocation/b61a1ff0-f539-4a7a-a4c0-24ba8649bcf0"
-        ]
+        ],
+        "disposition": "Native GitHub merge verified."
       }
     },
     {
@@ -193851,5 +193852,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:15:45.757Z"
+  "updatedAt": "2026-12-06T23:17:30.045Z"
 }
