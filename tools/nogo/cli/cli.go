@@ -21,6 +21,7 @@ import (
 	"errors"
 	"fmt"
 	"go/format"
+	"go/types"
 	"io"
 	"os"
 	"path"
@@ -424,6 +425,7 @@ func (f *Filter) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) sub
 // Render implements subcommands.Command for the "render" command.
 type Render struct {
 	Template string
+	Stdlib   string
 	Output   string
 	Format   bool
 }
@@ -440,17 +442,16 @@ func (*Render) Synopsis() string {
 
 // Usage implements subcommands.Command.Usage.
 func (*Render) Usage() string {
-	return `render <srcs...>
+	return `render -stdlib-facts <file> -template <file>
 
-	Loads all data and renders all known facts. Note that render is not
-	currently compatible with binary analyzers, and these facts will not
-	be included (unless they come from dependencies).
+	Renders Go runtime constants and offsets from the standard library fact bundle.
 
 `
 }
 
 // SetFlags implements subcommands.Command.SetFlags.
 func (r *Render) SetFlags(fs *flag.FlagSet) {
+	fs.StringVar(&r.Stdlib, "stdlib-facts", "", "standard library fact bundle (required)")
 	fs.StringVar(&r.Template, "template", "", "text template file for rendering (required)")
 	fs.StringVar(&r.Output, "output", "", "output file for rendering (or empty for stdout)")
 	fs.BoolVar(&r.Format, "format", false, "whether output should be formatted")
@@ -478,7 +479,13 @@ func (r *Render) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) sub
 	newContents := replacePattern.ReplaceAll(contents, []byte("$1"))
 
 	// Process the facts.
-	funcMap, data, funcErr := check.TemplateFuncs("main", fs.Args())
+	bundle, err := facts.BundleFrom(r.Stdlib)
+	if err != nil {
+		return failure("reading standard library facts: %v", err)
+	}
+	pkg := types.NewPackage("main", "main")
+	pkg.SetImports([]*types.Package{types.NewPackage("runtime", "runtime")})
+	funcMap, funcErr := facts.ResolveFuncs(pkg, nil, bundle)
 	if funcErr != nil {
 		return failure("facts error: %v", funcErr)
 	}
@@ -491,7 +498,7 @@ func (r *Render) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) sub
 
 	// Render as a template.
 	var buf bytes.Buffer
-	if err := t.Execute(&buf, data); err != nil {
+	if err := t.Execute(&buf, pkg); err != nil {
 		return failure("during render: %v", err)
 	}
 
