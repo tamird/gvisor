@@ -676,6 +676,19 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 	posKey := pc.positionKey(callPos)
 	_, forced := pc.forced[posKey]
 	callValue := call.Value()
+	if len(lff.TryAcquires) != 0 {
+		handled := false
+		if c, ok := call.(*ssa.Call); ok && directFunction(c) == fn {
+			instrs := c.Block().Instrs
+			if branch, ok := instrs[len(instrs)-1].(*ssa.If); ok {
+				branchCall, _ := immediateBranchCall(branch)
+				handled = branchCall == c
+			}
+		}
+		if !handled {
+			pc.maybeFail(callPos, "try-acquire result of %s must control an immediate branch", fn.Name())
+		}
+	}
 	resolve := func(fg functionGuardInfo) resolvedValue {
 		return fg.Resolver.resolveCall(pc, ls, args, callValue)
 	}
@@ -1176,7 +1189,11 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 			if next == ls {
 				next = ls.fork()
 			}
-			next.lockField(lock, guard.Exclusive)
+			if key, ok := next.lockField(lock, guard.Exclusive); !ok {
+				if _, forced := pc.forced[pc.positionKey(tryCall.Pos())]; !forced {
+					pc.maybeFail(tryCall.Pos(), "attempt to acquire %s (%s), but already held (locks: %s)", name, key, next.String())
+				}
+			}
 		}
 		// Collect possible return values, and make sure that the lock
 		// state aligns with any return value that we may have found

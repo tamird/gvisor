@@ -50,7 +50,6 @@ func testRWAccessValidWrite(tc *oneReadGuardStruct) {
 	tc.mu.Unlock()
 }
 
-// +checklocksexclude:tc.mu
 // +checklockstryacquireread:false:tc.mu
 func (tc *oneReadGuardStruct) readUnavailable(ready bool) bool {
 	if !ready {
@@ -87,6 +86,18 @@ func testConditionalWrite(tc *oneReadGuardStruct, ready bool) {
 	}
 	tc.guardedField = 1
 	tc.mu.Unlock()
+}
+
+func testDiscardedConditionalWrite(tc *oneReadGuardStruct, ready bool) {
+	tc.reserveWrite(ready) // +checklocksfail=must control an immediate branch
+}
+
+func testRepeatedConditionalRead(tc *oneReadGuardStruct, ready bool) {
+	tc.mu.RLock()
+	if !tc.readUnavailable(ready) { // +checklocksfail=already held
+		_ = tc.guardedField
+	}
+	tc.mu.RUnlock()
 }
 
 func testBoundConditionalWrite(tc *oneReadGuardStruct, ready bool) {
