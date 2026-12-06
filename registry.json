@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:46:33.255250+00:00",
+    "updatedAt": "2026-12-06T08:51:20.769930+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114584,8 +114584,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T08:35:01.911980+00:00",
-      "summary": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Paired container workload admission is in flight.",
+      "updatedAt": "2026-12-06T08:51:20.769930+00:00",
+      "summary": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114620,8 +114620,8 @@
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Paired container workload admission is in flight.",
-        "nextAction": "Verify the two-runtime iperf preflight, then qualify the maintained container networking workloads under the same runtime placement and source pair.",
+        "disposition": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
+        "nextAction": "Assess both iperf directions and within-run drift from the single same-source control before candidate measurement.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114642,10 +114642,11 @@
           "https://app.buildbuddy.io/invocation/ad9213d9-83e1-40d0-8721-ad6c197d8351",
           "https://app.buildbuddy.io/invocation/be7a2d9a-d745-4467-a200-6aad9f9ab606",
           "https://app.buildbuddy.io/invocation/6afd2a96-bebf-4d82-952a-a4cc2363a888",
-          "https://app.buildbuddy.io/invocation/ea2ca2f1-e47b-4ed4-97b1-5989c276bd22"
+          "https://app.buildbuddy.io/invocation/ea2ca2f1-e47b-4ed4-97b1-5989c276bd22",
+          "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Terminal iperf preflight, changed source or new substantive review.",
+        "recheckCondition": "Terminal iperf control, changed source or substantive review.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114671,7 +114672,7 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T08:35:01.911980+00:00",
+        "curatedAt": "2026-12-06T08:51:20.769930+00:00",
         "currentConflictRequirements": {
           "state": "Substantive source reconciliation remains",
           "preserve": [
@@ -147477,6 +147478,51 @@
         "curatedAt": "2026-12-06T08:05:05.744277+00:00",
         "nextAction": "Open the upstream rules_go PR after approval.",
         "recheckCondition": "Contributor decision or change to the rules_go supplier base."
+      }
+    },
+    {
+      "id": "branch:bazel-9-3-3",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "fix/bazel-9.3.3",
+      "group": "rbe",
+      "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
+      "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
+      "title": "Build gVisor with Bazel 9.3.3",
+      "status": "awaiting contributor review",
+      "updatedAt": "2026-12-06T08:51:20.769930+00:00",
+      "summary": "The exact one-line pin selected Bazel 9.3.3 and passed sync and Go template tests. The same pin passed 899 NoGo targets and a separate 25-target check with the fork RBE configuration. Two independent source reviews found no blockers.",
+      "evidence": [
+        {
+          "label": "Exact-source version and tests",
+          "url": "https://app.buildbuddy.io/invocation/0e0ae5d6-159f-40d3-8c17-948f57d03cdf"
+        },
+        {
+          "label": "Full NoGo on the fork RBE configuration",
+          "url": "https://app.buildbuddy.io/invocation/37c2376b-1ca5-42ca-8c46-aab85d0fdfef"
+        },
+        {
+          "label": "Bazel 9.3.3 release notes",
+          "url": "https://github.com/bazelbuild/bazel/releases/tag/9.3.3"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
+        "baseHead": "3cfd83e7a058f35eeb18e39cdd9bf8395015d587",
+        "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
+        "title": "Build gVisor with Bazel 9.3.3",
+        "body": "Bazel 9.3.3 updates its embedded JDK to address CVE-2026-114938. Update the shared pin used by Bazelisk and the default build image.",
+        "summary": "Open the one-line Bazel 9.3.3 upgrade PR?",
+        "requestedAt": "2026-12-06T08:51:20.769930+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
+        "curatedAt": "2026-12-06T08:51:20.769930+00:00",
+        "nextAction": "Open the upstream PR after source review.",
+        "recheckCondition": "Contributor decision, changed upstream pin or actual conflict."
       }
     }
   ],
@@ -192832,5 +192878,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:46:33.255250+00:00"
+  "updatedAt": "2026-12-06T08:51:20.769930+00:00"
 }
