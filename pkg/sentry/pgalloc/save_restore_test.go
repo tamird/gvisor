@@ -491,19 +491,19 @@ func BenchmarkSaveToDiskBacked(b *testing.B) {
 					writeMappedPage(f, fr, page, 1)
 				}
 				var before, after unix.Rusage
+				b.StartTimer()
+				start := time.Now()
 				if err := unix.Getrusage(unix.RUSAGE_THREAD, &before); err != nil {
 					b.Fatal(err)
 				}
-				b.StartTimer()
-				start := time.Now()
 				if err := f.SaveTo(context.Background(), io.Discard, &SaveOpts{}); err != nil {
 					b.Fatalf("SaveTo: %v", err)
 				}
-				wall := time.Since(start)
-				b.StopTimer()
 				if err := unix.Getrusage(unix.RUSAGE_THREAD, &after); err != nil {
 					b.Fatal(err)
 				}
+				wall := time.Since(start)
+				b.StopTimer()
 				cpu := after.Utime.Nano() - before.Utime.Nano() + after.Stime.Nano() - before.Stime.Nano()
 				fmt.Printf("checkpoint-probe %s wall=%s cpu=%s voluntary=%d involuntary=%d minor=%d major=%d\n",
 					b.Name(), wall, time.Duration(cpu), after.Nvcsw-before.Nvcsw, after.Nivcsw-before.Nivcsw,
