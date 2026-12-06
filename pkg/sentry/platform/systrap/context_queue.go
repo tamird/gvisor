@@ -52,7 +52,9 @@ type queuedContext struct {
 // required by Go's 64-bit atomic ints.
 //
 // The layout must stay byte-identical to `context_queue` in
-// `sysmsg/sysmsg_lib.c`.
+// `sysmsg/sysmsg_lib.c`. Keep the queue words as fixed-width integers.
+//
+//nolint:atomictypes
 type contextQueue struct {
 	_ structs.HostLayout
 

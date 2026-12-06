@@ -262,6 +262,7 @@ func (s *Server) Register(obj any) {
 		typDeref = typ.Elem()
 	}
 
+	//nolint:stditerators // Indexing keeps guarded accesses in the locked function.
 	for m := range typ.NumMethod() {
 		method := typ.Method(m)
 
