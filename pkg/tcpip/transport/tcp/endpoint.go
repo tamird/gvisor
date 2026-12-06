@@ -695,7 +695,7 @@ func (e *Endpoint) LockUser() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock()
+				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
 				e.ownedByUser.Store(1)
 				return
 			}
@@ -715,7 +715,7 @@ func (e *Endpoint) LockUser() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock()
+				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
 				e.ownedByUser.Store(1)
 				return
 			}
