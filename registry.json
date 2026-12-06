@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T10:15:42.785532+00:00",
+    "updatedAt": "2026-12-06T10:25:05.414003+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45931,13 +45931,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T10:15:42.785532+00:00",
+      "updatedAt": "2026-12-06T10:25:05.414003+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Compare the retained normal and race candidate inventories with a legacy baseline built in the pinned canonical gVisor image. The generic runner lacks the ARM64 cross compiler needed by the legacy source export. Retain the runtime performance gate.",
+        "nextAction": "Compare the retained normal and race candidate inventories with the legacy baseline. The canonical builder request never produced a visible invocation, so the baseline-only fallback uses the known runner and verifies the standard ARM64 cross tools before building.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46375,7 +46375,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-12-06T10:15:42.785532+00:00",
+        "curatedAt": "2026-12-06T10:25:05.414003+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -47398,7 +47398,8 @@
           "inventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
           "candidateInventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
           "candidateInventoryResult": "Candidate binaries matched their reference hashes. The normal and race inventories contain 118,618 and 118,620 positions respectively, including 2,418 generated protobuf positions each.",
-          "baselineQualification": "https://app.buildbuddy.io/invocation/83d29e40-8451-43a2-9c3d-2647def8c193"
+          "baselineQualification": "https://app.buildbuddy.io/invocation/83d29e40-8451-43a2-9c3d-2647def8c193",
+          "baselineFallback": "https://app.buildbuddy.io/invocation/952af555-333c-455e-b01c-40e37c6d6265"
         }
       },
       "evidence": [
@@ -114602,7 +114603,7 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T08:51:20.769930+00:00",
+      "updatedAt": "2026-12-06T10:25:05.414003+00:00",
       "summary": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
       "evidence": [
         {
@@ -114639,7 +114640,7 @@
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
-        "nextAction": "Assess both iperf directions and within-run drift from the single same-source control before candidate measurement.",
+        "nextAction": "Preflight fixed transfer counts calibrated from the retained visits to keep both maintained iperf directions at roughly 30 seconds per measurement while avoiding adaptive pilot transfers. Retain a warmup and 24 complete same-source pairs before candidate timing.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114690,7 +114691,7 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T08:51:20.769930+00:00",
+        "curatedAt": "2026-12-06T10:25:05.414003+00:00",
         "currentConflictRequirements": {
           "state": "Substantive source reconciliation remains",
           "preserve": [
@@ -114700,7 +114701,15 @@
           "owner": "root",
           "scope": "Not a mere base-age rebase; no new source publication or qualification claimed"
         },
-        "candidateHead": "8bf3b74b3167b3d4d9fc543852da6c67ef32ac47"
+        "candidateHead": "8bf3b74b3167b3d4d9fc543852da6c67ef32ac47",
+        "iperfSameSourceControl": {
+          "run": "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b",
+          "report": "https://app.buildbuddy.io/invocation/32fb133b-bb5b-4bdf-a6c1-a00cedde3a29",
+          "completePairs": 20,
+          "targetPairs": 24,
+          "reason": "Outer deadline expired during pair 20. One visit had no partner and was excluded. No final CPU counters or paired completion report survived.",
+          "result": "Diagnostic benchstat on 20 complete pairs found no significant A/B arm differences or early/late shifts. Upload 2.271 versus 2.283 GB/s (p=.121), download 2.533 versus 2.531 GB/s (p=.640). Median confidence intervals were about ±1%. This does not satisfy the 24-pair gate."
+        }
       },
       "settledReviews": [
         {
@@ -192968,5 +192977,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T10:15:42.785532+00:00"
+  "updatedAt": "2026-12-06T10:25:05.414003+00:00"
 }
