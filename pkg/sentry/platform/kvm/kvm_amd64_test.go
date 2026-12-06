@@ -287,6 +287,7 @@ func TestSigbusInMovSSShadow(t *testing.T) {
 				defer unix.RawSyscall(unix.SYS_MUNMAP, addr, mapLen, 0)
 
 				code, codeOff := tc.code(pageSize)
+				//nolint:unsafeptr // The test address comes from mmap.
 				copy(unsafe.Slice((*byte)(unsafe.Pointer(addr+codeOff)), len(code)), code)
 
 				for {
@@ -458,6 +459,7 @@ func TestApplicationSigbus(t *testing.T) {
 		// 2. Trigger a ring-0 safecopy SIGBUS (NMI) on the same vCPU.
 		wantBus := safecopy.BusError{addr}
 		bluepill(c)
+		//nolint:unsafeptr // The test address comes from mmap.
 		if _, err := safecopy.CopyIn(buf, unsafe.Pointer(addr)); err != wantBus {
 			t.Fatalf("safecopy.CopyIn got %v, want %v", err, wantBus)
 		}
@@ -512,7 +514,9 @@ func TestNonCanonicalSwitchPreservesTLBFlush(t *testing.T) {
 		if _, _, err := k.NewContext(nil).Switch(nil, &testMemoryManager{as: as}, ac, -1); err != platform.ErrContextSignal {
 			t.Fatalf("Switch got %v, want %v", err, platform.ErrContextSignal)
 		}
-		for _, c := range k.machine.vCPUsByID {
+		// Reserved vCPUs never run application code, so they are not in the
+		// dirty set.
+		for _, c := range k.machine.vCPUsByID[:k.machine.userVCPUs] {
 			if c != nil && !as.Touch(c) {
 				t.Errorf("vCPU %d: pending TLB flush consumed by rejected Switch", c.id)
 			}

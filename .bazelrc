@@ -25,10 +25,14 @@ common --module_mirrors=https://bcr.cloudflaremirrors.com
 # Python interpreter to bootstrap it.
 build --@rules_python//python/config_settings:bootstrap_impl=script
 
-# Build with C++17.
-# com_google_protobuf is compiled with a few warnings.
-build --cxxopt=-std=c++17 --cxxopt=-Wno-error=maybe-uninitialized
-build --host_cxxopt=-std=c++17 --host_cxxopt=-Wno-error=maybe-uninitialized
+# Build C with GNU17 and C++ with C++17.
+build --conlyopt=-std=gnu17 --cxxopt=-std=c++17
+build --host_conlyopt=-std=gnu17 --host_cxxopt=-std=c++17
+
+# Build C/C++ sources in the main repository (labels that start with "//")
+# without C++ exceptions. External dependencies keep their own flags.
+build --per_file_copt=^//@-fno-exceptions
+build --host_per_file_copt=^//@-fno-exceptions
 
 # Libraries such as GoogleTest export third-party headers through cc_library's
 # includes attribute. Treat those directories as system headers so that a
@@ -66,14 +70,38 @@ test:syscalls-arm64 --test_tag_filters=-allsave,runsc_ptrace,runsc_systrap
 test:syscalls-arm64-64k --test_tag_filters=-allsave,runsc_systrap
 
 # Set flags for x86_64.
-build:x86_64 --crosstool_top=@crosstool//:toolchains
 build:x86_64 --cpu=k8
 build:x86_64 --platforms=//tools/bazeldefs:linux_amd64
 
 # Set flags for aarch64.
-build:aarch64 --crosstool_top=@crosstool//:toolchains
 build:aarch64 --cpu=aarch64
 build:aarch64 --platforms=//tools/bazeldefs:linux_arm64
+
+# BuildBuddy's hosted coordinator supplies this configuration and authentication.
+# Both compilation and test actions execute remotely; the execution platform
+# owns the runtime image so per-test properties retain its image and architecture.
+build:rbe-common --config=buildbuddy_remote_executor
+# Keep remote workers fed independently of the coordinator's CPU count.
+build:rbe-common --jobs=400
+# Uploads otherwise hold the action-preparation semaphore and delay new work.
+# https://github.com/bazelbuild/bazel/issues/28734
+build:rbe-common --noexperimental_throttle_remote_action_building
+build:rbe-common --define=rbe=true
+build:rbe-common --spawn_strategy=remote
+build:rbe-common --noremote_local_fallback
+build:rbe-common --remote_cache_compression
+test:rbe-common --strategy=TestRunner=remote
+
+build:rbe --config=rbe-common
+# Architecture-specific generators may need the other native CPU even when
+# the requested build or test lane selects only one target architecture.
+build:rbe --extra_execution_platforms=//tools/bazeldefs:rbe_linux_amd64,//tools/bazeldefs:rbe_linux_arm64
+build:rbe --host_platform=//tools/bazeldefs:rbe_linux_amd64
+
+# Prefer native ARM64 tools and workers, including host-configured test actions.
+build:rbe-arm64 --config=rbe-common
+build:rbe-arm64 --extra_execution_platforms=//tools/bazeldefs:rbe_linux_arm64,//tools/bazeldefs:rbe_linux_amd64
+build:rbe-arm64 --host_platform=//tools/bazeldefs:rbe_linux_arm64
 
 # Use prebuilt protoc to speed up builds.
 common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc

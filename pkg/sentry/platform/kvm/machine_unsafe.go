@@ -77,6 +77,7 @@ func mapRunData(fd int) (*runData, error) {
 	if errno != 0 {
 		return nil, fmt.Errorf("error mapping runData: %v", errno)
 	}
+	//nolint:unsafeptr // The run data is backed by mmap.
 	return (*runData)(unsafe.Pointer(r)), nil
 }
 
