@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:38:19.887Z",
+    "updatedAt": "2026-12-06T21:42:39.488Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -177319,13 +177319,24 @@
           "deviceEvidence": "Google Cuttlefish documentation confirms native KVM on C4A bare metal; nested ARM VMs remain excluded",
           "documentation": [
             "https://source.android.com/docs/devices/cuttlefish/create-chd",
-            "https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/overview"
+            "https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/overview",
+            "https://developer.apple.com/documentation/virtualization/vzgenericplatformconfiguration/isnestedvirtualizationsupported",
+            "https://www.cncf.io/blog/2025/06/04/thank-you-equinix-metal-the-cncf-community-bids-farewell-to-the-bare-metal-cluster/",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/pg.html"
           ],
-          "state": "Option blocked by quota and actual device/worker admission",
+          "state": "No admitted host. Verified GCE 96-vCPU SKU exceeds the current 32-vCPU global quota.",
           "noCreateOrQuotaRequest": true,
           "separateFromPaidBYOPilot": true,
           "userDecision": null,
-          "owner": "root"
+          "owner": "root",
+          "checkedAt": "2026-12-06T21:42:39.488Z",
+          "alternatives": {
+            "physical": "An existing ARM64 Linux host with accessible /dev/kvm may qualify.",
+            "apple": "Apple nested virtualization requires M3 or later. The available M1 is below that minimum.",
+            "cncf": "The Equinix-backed CNCF bare-metal cluster was decommissioned at the end of 2025.",
+            "aws": "AWS lists the 16-vCPU A1 bare-metal instance as previous generation. Spot availability, authorized access and actual KVM admission are unverified."
+          },
+          "recheckCondition": "On access to a compatible host, verify /dev/kvm and a fresh ARM64 TestKVMBoot pass before promotion."
         },
         "historicalSeries": [
           {
@@ -193671,5 +193682,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:38:19.887Z"
+  "updatedAt": "2026-12-06T21:42:39.488Z"
 }
