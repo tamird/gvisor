@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:19:08.927Z",
+    "updatedAt": "2026-12-06T21:24:03.088Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141550,8 +141550,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T21:19:08.927Z",
-      "summary": "The seven-check cutover and unsafeptr migration are qualified. The focused asmdecl run reported 13 unsuppressed assembly diagnostics because the pinned rules_go handles assembly inputs but does not interpret assembly nolint directives. A second run uses the exact supplier suppression change.",
+      "updatedAt": "2026-12-06T21:24:03.088Z",
+      "summary": "The seven-check cutover and unsafeptr migration are qualified. Both architectures passed focused asmdecl validation with the rules_go assembly-directive change. The asmdecl migration depends on that supplier change.",
       "links": [
         {
           "label": "Focused asmdecl qualification with supplier fix",
@@ -142003,10 +142003,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
-        "curatedAt": "2026-12-06T21:19:08.927Z",
+        "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native driver migration",
-        "nextAction": "Verify native asmdecl with the supplier assembly-directive change, then prepare its publication review. Supporting PRs still gate the initial native NoGo PR.",
-        "recheckCondition": "Assembly qualification completes, a prerequisite lands, or new review feedback arrives.",
+        "nextAction": "Advance the standalone rules_go assembly-directive PR decision before publishing the asmdecl migration. Supporting PRs still gate the initial native NoGo PR.",
+        "recheckCondition": "Supplier decision, prerequisite landing or new review feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -148163,6 +148163,42 @@
       "head": "c5bf1874cdeea45ce1660331d2b12882442e8497",
       "updatedAt": "2026-12-06T21:16:06.527Z",
       "summary": "The approved amendment centralizes GOTOOLCHAIN in workspaceCommand and caps caller-owned environment slices before appending."
+    },
+    {
+      "id": "branch:rules-go-assembly-nolint",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/rules_go",
+      "ref": "review/nogo-assembly-nolint-after-4822",
+      "head": "917dd524b5f4cbd65263d347b4f298486656f8af",
+      "title": "Honor NoGo suppressions in Go assembly",
+      "url": "https://github.com/tamird/rules_go/commit/917dd524b",
+      "summary": "Asmdecl reports diagnostics on assembly instructions. The Go AST comment map cannot attach suppressions to these locations. Recognize the existing nolint directive in assembly line comments so individual instructions can be exempted without suppressing a whole source file.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T21:24:03.088Z",
+      "links": [
+        {
+          "label": "Focused gVisor qualification",
+          "url": "https://app.buildbuddy.io/invocation/ee82496b-dc44-40d8-b634-77da717f6558"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "917dd524b5f4cbd65263d347b4f298486656f8af",
+        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
+        "url": "https://github.com/tamird/rules_go/commit/917dd524b",
+        "title": "Honor NoGo suppressions in Go assembly",
+        "body": "Asmdecl reports diagnostics on assembly instructions. The Go AST comment map cannot attach suppressions to these locations. Recognize the existing nolint directive in assembly line comments so individual instructions can be exempted without suppressing a whole source file.",
+        "summary": "Open a rules_go PR for this one-commit follow-up to #4822? The same gVisor build reported 13 unsuppressed asmdecl diagnostics with #4822 alone. With this follow-up, the affected builds, NoGo and the CPUID and signal-frame tests passed on AMD64 and ARM64.",
+        "requestedAt": "2026-12-06T21:24:03.088Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "917dd524b5f4cbd65263d347b4f298486656f8af",
+        "nextAction": "Open the supplier PR after approval of the exact source.",
+        "recheckCondition": "Contributor decision or replacement upstream support."
+      }
     }
   ],
   "edges": [
@@ -193582,5 +193618,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:19:08.927Z"
+  "updatedAt": "2026-12-06T21:24:03.088Z"
 }
