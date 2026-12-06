@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T15:19:32.265481+00:00",
+    "updatedAt": "2026-12-06T15:44:38.799285+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141484,12 +141484,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "8e324a59548f43d363b126ab2f04c37cb852b729",
+      "head": "3a77071230e33a9688aa75b01f54dbede73ea3b5",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/commit/8e324a595",
-      "status": "Source review available",
-      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
-      "summary": "The combined 49-commit review is superseded. The separate NoGo cutover starts with the dependency upgrade, ahead of the analyzer audit.",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3a7707123",
+      "status": "Agent work",
+      "updatedAt": "2026-12-06T15:44:38.799285+00:00",
+      "summary": "The standalone native NoGo cutover begins with the dependency bump and renderer decoupling. The separate analyzer audit follows the cutover.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141777,9 +141777,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T14:43:00.762021+00:00",
+        "curatedAt": "2026-12-06T15:44:38.799285+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Separate existing analyzer behavior from new checks. Verify the documented binary, policy, caching, CI and internal consumer requirements before retiring the legacy driver.",
+        "nextAction": "Preserve existing source analyzer findings and the independent compiled-package checkescape gate before removing the diagnostic driver.",
         "recheckCondition": "Source feedback, supplier review or landing, or changed runtime or performance evidence.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -141970,7 +141970,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "The combined 49-commit review is superseded. The separate NoGo cutover starts with the dependency upgrade, ahead of the analyzer audit.",
+        "disposition": "The standalone native NoGo cutover begins with the dependency bump and renderer decoupling. The separate analyzer audit follows the cutover.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -147767,6 +147767,45 @@
         "title": "Scope builder environment settings to child commands",
         "summary": "Open the separate rules_go PR?",
         "body": "Pass Go root, toolchain, compiler and linker settings directly to child commands. Six Linux Bazel regression targets and the launcher passed. The launcher retained GOTOOLCHAIN=local with a conflicting inherited value."
+      }
+    },
+    {
+      "id": "branch:nogo-runtime-template-facts",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/gvisor",
+      "ref": "review/nogo-runtime-template-facts",
+      "title": "Render runtime templates from the SDK fact bundle",
+      "status": "awaiting contributor review",
+      "head": "f14fbdedb0fb75cdc50843d0378d80e30d461668",
+      "url": "https://github.com/tamird/gvisor/commit/f14fbdedb",
+      "updatedAt": "2026-12-06T15:44:38.799285+00:00",
+      "summary": "The renderer reads the target SDK fact bundle. Changes to the consuming package no longer rerun analysis for its templates.",
+      "evidence": [
+        {
+          "label": "Final owning tests, Go and Starlark lint and both output manifests",
+          "url": "https://app.buildbuddy.io/invocation/ca10d686-d6aa-48be-bb21-3bf52dd61d7b"
+        },
+        {
+          "label": "C++ and spelling lint on the preceding equivalent inputs",
+          "url": "https://app.buildbuddy.io/invocation/a41e0a3e-6203-4fa0-98f7-2da8f39fedef"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the renderer prerequisite PR on approval.",
+        "recheckCondition": "Contributor decision or upstream dependency change."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "f14fbdedb0fb75cdc50843d0378d80e30d461668",
+        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+        "url": "https://github.com/tamird/gvisor/commit/f14fbdedb",
+        "requestedAt": "2026-12-06T15:44:38.799285+00:00",
+        "title": "Render runtime templates from the SDK fact bundle",
+        "summary": "Open the standalone renderer prerequisite?",
+        "body": "Use the existing target SDK fact bundle directly. All six generated files match master byte-for-byte on each architecture. The five owning tests and Go and Starlark lint passed. C++ lint and spelling passed on the preceding revision, whose C++ inputs are unchanged. Independent review is clear."
       }
     }
   ],
@@ -193185,5 +193224,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T15:19:32.265481+00:00"
+  "updatedAt": "2026-12-06T15:44:38.799285+00:00"
 }
