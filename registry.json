@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:41:14.568Z",
+    "updatedAt": "2026-12-06T22:48:37.198Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148292,14 +148292,22 @@
       "type": "branch",
       "group": "rbe",
       "repo": "tamird/gvisor",
-      "ref": "review/sentry-deps-plugin-config",
-      "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
+      "ref": "review/sentry-deps-bazel-config",
+      "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
       "title": "Check Sentry dependencies in the plugin configuration",
-      "url": "https://github.com/tamird/gvisor/commit/7df4dce132",
-      "summary": "Tamir requested Bazel-owned configuration with no Makefile logic. The revised test gets TLDK settings in its Bazel graph and shares the allowlist with the normal dependency test.",
+      "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
+      "summary": "Tamir approved 7df4dce13. The follow-up keeps TLDK configuration in a plugin-owned rule and makes the flag usable by the existing --config=plugin-tldk alias. Both graph paths select the same configured TLDK library.",
       "status": "Revision in qualification",
-      "updatedAt": "2026-12-06T22:41:14.568Z",
+      "updatedAt": "2026-12-06T22:48:37.198Z",
       "links": [
+        {
+          "label": "Final graph and legacy caller preflight",
+          "url": "https://app.buildbuddy.io/invocation/21ab35f6-51c2-40dc-8011-a1b542d5f4c9"
+        },
+        {
+          "label": "Wildcard dependency test qualification",
+          "url": "https://app.buildbuddy.io/invocation/346ad6d2-152b-45b8-b459-8f9f2761c42b"
+        },
         {
           "label": "Configured graph admission",
           "url": "https://app.buildbuddy.io/invocation/7c556fa2-cff6-4cb5-8a7a-2eb64394e2ea"
@@ -148311,10 +148319,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "13c35fc12b41475d501acb4185fcd989f55177b1",
-        "nextAction": "Validate both dependency tests in a single AMD64 invocation with no caller-side plugin config. Verify ordinary ARM64 still selects the standard test.",
-        "recheckCondition": "Exact revised qualification result.",
-        "curatedAt": "2026-12-06T22:41:14.568Z",
+        "sourceHead": "4ac4528c0e5511a0935f9864f47264540d000fe6",
+        "nextAction": "Collect the existing wildcard result, then expose the exact corrected source for review.",
+        "recheckCondition": "Terminal test result or new contributor feedback.",
+        "curatedAt": "2026-12-06T22:48:37.198Z",
         "stage": "Qualification"
       }
     },
@@ -193782,5 +193790,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:41:14.568Z"
+  "updatedAt": "2026-12-06T22:48:37.198Z"
 }
