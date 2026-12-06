@@ -49,3 +49,9 @@ actions:
             "--run_under=taskset -c $cpu" --test_arg='-test.run=^$' \
             "--test_arg=-test.bench=${QUALIFICATION_BENCHMARK:?Set QUALIFICATION_BENCHMARK}" \
             --test_arg=-test.benchtime=5x "$target"
+
+  - name: Bazel source lint
+    container_image: ubuntu-24.04
+    timeout: 40m
+    steps:
+      - run: make -k DOCKER_BUILD=false BAZEL_OPTIONS=--config=buildbuddy lint lint-cc
