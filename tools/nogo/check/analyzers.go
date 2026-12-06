@@ -156,7 +156,7 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{unreachable.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
 	register(allAnalyzers, checkescape.Analyzer)
-	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
+	register(allAnalyzers, &plainAnalyzer{checkconst.FactsAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{checklinkname.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklocks.Analyzer})
 
