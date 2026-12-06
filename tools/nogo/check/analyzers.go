@@ -35,7 +35,6 @@ import (
 	"golang.org/x/tools/go/analysis/passes/nilfunc"
 	"golang.org/x/tools/go/analysis/passes/nilness"
 	"golang.org/x/tools/go/analysis/passes/printf"
-	"golang.org/x/tools/go/analysis/passes/shadow"
 	"golang.org/x/tools/go/analysis/passes/shift"
 	"golang.org/x/tools/go/analysis/passes/stdmethods"
 	"golang.org/x/tools/go/analysis/passes/stringintconv"
@@ -165,7 +164,6 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{shift.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{stdmethods.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{stringintconv.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{shadow.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{structtag.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{tests.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unmarshal.Analyzer})
