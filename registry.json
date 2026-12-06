@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:16:50.741Z",
+    "updatedAt": "2026-12-06T19:20:38.591Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9983,7 +9983,7 @@
           "url": "https://app.buildbuddy.io/invocation/c18b2eee-2cbb-4548-a5bc-3f1d769bc39c"
         },
         {
-          "label": "Matching ARM64 remote execution smoke",
+          "label": "Hermetic LLVM ARM64 zlib and linewriter build with 485 remotely executed actions",
           "url": "https://app.buildbuddy.io/invocation/4678b203-b555-4234-9457-8b23ff8ad753"
         },
         {
@@ -10909,9 +10909,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
-        "disposition": "The fork-only RBE projection at 5c36bd946 built zlib and linewriter on AMD64 with 929 remotely executed actions and local fallback disabled. The matching ARM64 smoke is queued. The underlying hermetic NoGo projection passed the 226-dependency license audit.",
-        "observedAt": "2026-12-06T19:16:50.741Z",
-        "nextAction": "Use the qualified LLVM/RBE projection for affected builds. Reconcile the ARM64 smoke on completion. Upstream Coral removal depends on internal adapter review on #16522, stable runtime comparison on #17067, and master approval on #17444.",
+        "disposition": "The fork-only RBE projection at 5c36bd946 built zlib and linewriter on AMD64 with 929 remotely executed actions and local fallback disabled. The same build on ARM64 passed with 485 remotely executed actions. The underlying hermetic NoGo projection passed the 226-dependency license audit.",
+        "observedAt": "2026-12-06T19:20:38.591Z",
+        "nextAction": "Use the qualified LLVM/RBE projection for affected builds. Upstream Coral removal depends on internal adapter review on #16522, stable runtime comparison on #17067, and master approval on #17444.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096",
           "https://github.com/tamird/gvisor/actions/runs/43454981075/artifacts/14054775395",
@@ -141916,6 +141916,10 @@
         {
           "label": "Native checkconst normal and race validation",
           "url": "https://app.buildbuddy.io/invocation/e4dddbc5-f48f-4d02-931c-105938486044"
+        },
+        {
+          "label": "Partial AMD64 LLVM unsafeptr diagnostics across 41 analyzed targets",
+          "url": "https://app.buildbuddy.io/invocation/6b707d46-eeff-4725-92e2-218f76f14041"
         }
       ],
       "followup": {
@@ -141923,7 +141927,7 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Use the verified LLVM projection for qualification. Review real unsafeptr findings before proposing source-level annotations.",
+        "nextAction": "Collect both architecture results before changing unsafeptr policy. Review Go pointer arithmetic separately from addresses returned by Linux interfaces such as io_setup and mmap, and justify any source-level suppression at the conversion.",
         "recheckCondition": "Terminal dual-architecture analyzer diagnostic or prerequisite merge.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -193427,5 +193431,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:16:50.741Z"
+  "updatedAt": "2026-12-06T19:20:38.591Z"
 }
