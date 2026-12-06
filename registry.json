@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T00:29:20.451804+00:00",
+    "updatedAt": "2026-12-06T01:16:30.981401+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -131793,6 +131793,15 @@
           },
           "publishedPR": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "nativeLifecycle": "pr:buildbuddy-io/buildbuddy:14431"
+        },
+        "nativeQualification": {
+          "owner": "root",
+          "workflow": "https://github.com/tamird/gvisor/blob/45228d019/buildbuddy.yaml",
+          "preflight": "https://app.buildbuddy.io/invocation/7d8ee730-135f-4879-88d1-486b2befa194",
+          "amd64": "https://app.buildbuddy.io/invocation/482ad18d-136b-4bc1-9c01-6788b915a822",
+          "arm64": "https://app.buildbuddy.io/invocation/3032dda4-125e-4df8-a0e9-258bdc906d5d",
+          "result": "Managed workflow VM ran Bazel. Pipe and synchronization passed on both architectures using RBE and shared cache.",
+          "nextAction": "Use the reusable manual fork action for supported correctness qualification. Device qualification still requires the existing enforcing-profile prerequisite."
         }
       },
       "updatedAt": "2026-12-05T23:20:34.588645+00:00",
@@ -145469,7 +145478,13 @@
           "Remove function-level suppression",
           "Resolve remaining RWMutex analyzer gaps",
           "Then checklockstryacquire"
-        ]
+        ],
+        "suppressionRemovalQualification": {
+          "source": "1adfd52e08",
+          "corpus": "https://app.buildbuddy.io/invocation/76447046-6321-49cd-8984-d4d8ccb76b2c",
+          "tmpfs": "https://app.buildbuddy.io/invocation/6607aaf8-e5b3-48a2-a4c2-86f7cab10706",
+          "nextAction": "Collect the existing corpus and tmpfs runs. Keep try-acquire behind suppression removal and the RWMutex audit."
+        }
       },
       "settledReviews": [
         {
@@ -192312,5 +192327,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T00:29:20.451804+00:00"
+  "updatedAt": "2026-12-06T01:16:30.981401+00:00"
 }
