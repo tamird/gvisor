@@ -691,11 +691,11 @@ func (e *Endpoint) LockUser() {
 		// Try first if the sock is locked then check if it's owned
 		// by another user goroutine if not then we spin, otherwise
 		// we just go to sleep on the Lock() and wait.
-		if !e.TryLock() {
+		if !e.mu.TryLock() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
+				e.mu.Lock()
 				e.ownedByUser.Store(1)
 				return
 			}
@@ -711,11 +711,11 @@ func (e *Endpoint) LockUser() {
 		// Try first if the sock is locked then check if it's owned
 		// by another user goroutine if not then we spin, otherwise
 		// we just go to sleep on the Lock() and wait.
-		if !e.TryLock() {
+		if !e.mu.TryLock() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
+				e.mu.Lock()
 				e.ownedByUser.Store(1)
 				return
 			}
@@ -782,14 +782,6 @@ func (e *Endpoint) StopWork() {
 // +checklocksrelease:e.mu
 func (e *Endpoint) ResumeWork() {
 	e.mu.Unlock()
-}
-
-// TryLock is a helper that calls TryLock on the endpoint's mutex and
-// adds the necessary checklocks annotations.
-// TODO(b/226403629): Remove this once checklocks understands TryLock.
-// +checklocksacquire:e.mu
-func (e *Endpoint) TryLock() bool {
-	return e.mu.TryLock() // +checklocksforce: TryLock.
 }
 
 // setEndpointState updates the state of the endpoint to state atomically. This

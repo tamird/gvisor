@@ -288,7 +288,7 @@ func TestTarRegularFileSizeChange(t *testing.T) {
 				if !rf.inode.mu.mu.TryLock() {
 					return
 				}
-				defer rf.inode.mu.mu.Unlock() // +checklocksforce: The successful TryLock acquired mu.
+				defer rf.inode.mu.mu.Unlock()
 				if err := rf.truncateNoTimeUpdateLocked(tc.newSize); err != nil {
 					t.Errorf("truncateNoTimeUpdateLocked(%d): %v", tc.newSize, err)
 				}

@@ -375,7 +375,7 @@ func processEndpoint(ep *Endpoint) bool {
 		ep.mu.Unlock()
 		return true
 	}
-	if !ep.TryLock() {
+	if !ep.mu.TryLock() {
 		return false
 	}
 	switch {
