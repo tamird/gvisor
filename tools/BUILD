@@ -13,6 +13,12 @@ bool_setting(
     visibility = ["//:sandbox"],
 )
 
+bool_setting(
+    name = "plugin_tldk",
+    build_setting_default = False,
+    visibility = ["//visibility:public"],
+)
+
 config_setting(
     name = "debug",
     values = {"compilation_mode": "dbg"},
