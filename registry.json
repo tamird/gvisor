@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:17:16.452Z",
+    "updatedAt": "2026-12-06T22:28:17.182Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17147,7 +17147,7 @@
         "sourceHead": "38745c527784376e0b5d915fe5ebd85e1d1385fd",
         "observedAt": "2026-11-06T10:02:53.722Z",
         "disposition": "The SDK suites passed on native ARM64. The earlier QEMU run exhausted temporary disk before testing.",
-        "nextAction": "Preserve Sentry dependency coverage for default ARM64 and the configured AMD64 plugin lane. Follow existing declared-tool/source changes and qualify appropriately routed runtime tests separately.",
+        "nextAction": "Advance the standalone Sentry dependency fix. Follow existing declared-input changes and qualify the runtime tests when suitable workers are available.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42196504834/artifacts/13493196540",
           "https://app.buildbuddy.io/invocation/fb131001-b318-4986-8cb8-e84e571109ca",
@@ -17296,6 +17296,12 @@
             "netns": "specutils_test and runsc/sandbox:sandbox_test fail to unshare a network namespace.",
             "overlay": "sandboxsetup_test sees an overlay temp directory and cannot mount overlayfs.",
             "cgroup": "docprocessor_test, sandboxexec/sandbox:sandbox_test and sandbox_py_test fail writing cgroup.subtree_control on a read-only filesystem."
+          },
+          "sentryDependencyFix": {
+            "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
+            "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
+            "evidence": "https://app.buildbuddy.io/invocation/7cbc179c-2972-470b-95db-dbfe3fc5396d",
+            "result": "The previously failing target passes in default ARM64, default AMD64 and configured AMD64 TLDK. The original full-lane counts are unchanged."
           }
         }
       },
@@ -148275,6 +148281,42 @@
         "nextAction": "Keep shadow registered during the NoGo migration.",
         "recheckCondition": "Revisit diagnostic policy when its findings can be assessed."
       }
+    },
+    {
+      "id": "branch:sentry-deps-plugin-config",
+      "type": "branch",
+      "group": "rbe",
+      "repo": "tamird/gvisor",
+      "ref": "review/sentry-deps-plugin-config",
+      "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
+      "title": "Check Sentry dependencies in the plugin configuration",
+      "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
+      "summary": "The default unit lane checks the optional TLDK binary without its cgo configuration. This fails on ARM64 before the dependency test can run. Include the plugin binary when the network plugin is enabled and run the same dependency check from the TLDK lane.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T22:28:17.182Z",
+      "links": [
+        {
+          "label": "Three passing configurations",
+          "url": "https://app.buildbuddy.io/invocation/7cbc179c-2972-470b-95db-dbfe3fc5396d"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
+        "title": "Check Sentry dependencies in the plugin configuration",
+        "body": "The default unit lane checks the optional TLDK binary without its cgo configuration. This fails on ARM64 before the dependency test can run. Include the plugin binary when the network plugin is enabled and run the same dependency check from the TLDK lane.",
+        "summary": "Open this three-file gVisor PR? The dependency test passed on default AMD64 and ARM64, and on configured AMD64 TLDK. The changed BUILD files pass Buildifier and two independent reviews found no blockers.",
+        "requestedAt": "2026-12-06T22:28:17.182Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "13c35fc12b41475d501acb4185fcd989f55177b1",
+        "nextAction": "Open the PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent upstream fix."
+      }
     }
   ],
   "edges": [
@@ -193709,5 +193751,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:17:16.452Z"
+  "updatedAt": "2026-12-06T22:28:17.182Z"
 }
