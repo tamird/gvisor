@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:15:58.893842+00:00",
+    "updatedAt": "2026-12-06T08:35:01.911980+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114584,8 +114584,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T08:15:58.893842+00:00",
-      "summary": "Public f069808da remains conflicted. Private current-base a9c579685 retains the prior private patch ID and passes tcp_test. On a different native runner, historical same-source A/A had 24 pairs, no detected time difference between arms, and early-to-late median changes of -0.9% for setup and -2.7% for delayed ACK. Its widest time interval remains ±9%. This control used a historical workload build and provides neither a current-candidate comparison nor broad workload evidence.",
+      "updatedAt": "2026-12-06T08:35:01.911980+00:00",
+      "summary": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Paired container workload admission is in flight.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114620,8 +114620,8 @@
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public f069808da remains conflicted. Private current-base a9c579685 retains the prior private patch ID and passes tcp_test. On a different native runner, historical same-source A/A had 24 pairs, no detected time difference between arms, and early-to-late median changes of -0.9% for setup and -2.7% for delayed ACK. Its widest time interval remains ±9%. This control used a historical workload build and provides neither a current-candidate comparison nor broad workload evidence.",
-        "nextAction": "Keep the public revision held. Use the retained controlled runner evidence to scope a current-base comparison and representative networking benchmarks.",
+        "disposition": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Paired container workload admission is in flight.",
+        "nextAction": "Verify the two-runtime iperf preflight, then qualify the maintained container networking workloads under the same runtime placement and source pair.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114636,10 +114636,16 @@
           "https://github.com/tamird/gvisor/actions/runs/45719158653",
           "https://github.com/tamird/gvisor/commit/a9c579685",
           "https://app.buildbuddy.io/invocation/cc5cb2b5-6625-4a8e-a208-d9529f6c3a97",
-          "https://app.buildbuddy.io/invocation/1245614a-09bb-4e64-8073-236cc298770e"
+          "https://app.buildbuddy.io/invocation/1245614a-09bb-4e64-8073-236cc298770e",
+          "https://github.com/tamird/gvisor/commit/8bf3b74b3",
+          "https://app.buildbuddy.io/invocation/a34eb260-957b-4b7c-8afe-e640de5d1d02",
+          "https://app.buildbuddy.io/invocation/ad9213d9-83e1-40d0-8721-ad6c197d8351",
+          "https://app.buildbuddy.io/invocation/be7a2d9a-d745-4467-a200-6aad9f9ab606",
+          "https://app.buildbuddy.io/invocation/6afd2a96-bebf-4d82-952a-a4cc2363a888",
+          "https://app.buildbuddy.io/invocation/ea2ca2f1-e47b-4ed4-97b1-5989c276bd22"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Current-base paired benchmark and broad networking evidence, or new source/review feedback.",
+        "recheckCondition": "Terminal iperf preflight, changed source or new substantive review.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114665,7 +114671,7 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T08:15:58.893842+00:00",
+        "curatedAt": "2026-12-06T08:35:01.911980+00:00",
         "currentConflictRequirements": {
           "state": "Substantive source reconciliation remains",
           "preserve": [
@@ -114674,7 +114680,8 @@
           ],
           "owner": "root",
           "scope": "Not a mere base-age rebase; no new source publication or qualification claimed"
-        }
+        },
+        "candidateHead": "8bf3b74b3167b3d4d9fc543852da6c67ef32ac47"
       },
       "settledReviews": [
         {
@@ -192813,5 +192820,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:15:58.893842+00:00"
+  "updatedAt": "2026-12-06T08:35:01.911980+00:00"
 }
