@@ -1,9 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "nogo")
 load("//tools:defs.bzl", "bzl_library", "go_binary", "go_reset_target", "select_goarch", "select_goos")
 load("//tools/nogo:defs.bzl", "nogo_stdlib", "nogo_target")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
+)
+
+nogo(
+    name = "source_analyzers",
+    visibility = ["//visibility:public"],
+    deps = ["//tools/checklocks"],
 )
 
 nogo_target(
