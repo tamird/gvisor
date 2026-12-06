@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:51:50.027Z",
+    "updatedAt": "2026-12-06T17:54:31.500Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141515,16 +141515,32 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...4d88782f1",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T17:51:50.027Z",
-      "summary": "The first native NoGo cutover qualifies six existing checks without Go consumer changes. Five independent changes form its octopus parent. The rules_go pin uses upstream source and its canonical dependency license audit is running.",
+      "updatedAt": "2026-12-06T17:54:31.500Z",
+      "summary": "Six existing checks passed the native cutover. The output-path split, linewriter guard and bound-call Checklocks changes are open upstream. The pinned rules_go upgrade is approved with citations and its native dependency license audit is running.",
       "links": [
+        {
+          "label": "Output-path split",
+          "url": "https://github.com/gvisor/gvisor/pull/18255"
+        },
+        {
+          "label": "Linewriter mutex annotation",
+          "url": "https://github.com/gvisor/gvisor/pull/18256"
+        },
+        {
+          "label": "Bound Checklocks calls",
+          "url": "https://github.com/gvisor/gvisor/pull/18257"
+        },
+        {
+          "label": "Approved rules_go upgrade",
+          "url": "https://github.com/tamird/gvisor/commit/56d291817"
+        },
+        {
+          "label": "Native dependency license audit",
+          "url": "https://app.buildbuddy.io/invocation/4f1c9883-477a-4086-9a7e-5457455f03b4"
+        },
         {
           "label": "Six-check native cutover",
           "url": "https://app.buildbuddy.io/invocation/2ffd0be0-a240-43b2-8eba-0dafd6e1e683"
-        },
-        {
-          "label": "rules_go upgrade dependency license audit",
-          "url": "https://app.buildbuddy.io/invocation/797c93af-12c9-44cf-a273-f228c30d2974"
         },
         {
           "label": "Review all 48 commits",
@@ -147876,84 +147892,6 @@
           "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d"
         ]
       }
-    },
-    {
-      "id": "branch:checklocks-inline-wrapper-suppressions",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/checklocks-inline-wrapper-suppressions",
-      "head": "9cacc6edf90f204dd8995184a408319153b7b732",
-      "url": "https://github.com/tamird/gvisor/commit/9cacc6edf",
-      "group": "analysis",
-      "status": "awaiting contributor review",
-      "title": "Report bound Checklocks calls at their source",
-      "updatedAt": "2026-12-06T17:51:50.027Z",
-      "summary": "Remove the positionless Checklocks filter and scope suppressions to verified callback diagnostics without hiding the enclosing call's lock check.",
-      "evidence": [
-        {
-          "label": "Exact focused tests",
-          "url": "https://app.buildbuddy.io/invocation/33cd99ca-178c-47e5-8394-faa8f211569e"
-        },
-        {
-          "label": "Scoped direct-call diagnostic control",
-          "url": "https://app.buildbuddy.io/invocation/d5eaef9d-c890-430e-b9ff-81b43b27b925"
-        },
-        {
-          "label": "Corpus toolchain blockers",
-          "url": "https://app.buildbuddy.io/invocation/cfcf53a4-f5d4-46b9-82f4-1a2c35044c1e"
-        }
-      ],
-      "followup": {
-        "owner": "root",
-        "nextAction": "Open the standalone PR after contributor approval.",
-        "recheckCondition": "Contributor decision or changed corpus evidence."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "9cacc6edf90f204dd8995184a408319153b7b732",
-        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "url": "https://github.com/tamird/gvisor/commit/9cacc6edf",
-        "requestedAt": "2026-12-06T17:51:50.027Z",
-        "title": "Report bound Checklocks calls at their source",
-        "summary": "Open a standalone gVisor PR?",
-        "body": "Ten focused tests and two independent reviews passed. The scoped Checklocks directive preserves the enclosing call diagnostic and can stay in place when rules_go provides the NoGo driver. Broader validation hit C and systrap toolchain failures."
-      }
-    },
-    {
-      "id": "branch:nogo-linewriter-guard",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "group": "analysis",
-      "ref": "review/nogo-linewriter-guard",
-      "head": "34f8b3f49aec3e47f0c33ee1f0dac307bcc0324f",
-      "title": "Annotate the linewriter emitter mutex guard",
-      "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T17:51:50.027Z",
-      "summary": "Declare the emitter mutex guard and retain the synchronous non-reentry contract.",
-      "followup": {
-        "owner": "root",
-        "nextAction": "Open the standalone PR after contributor approval.",
-        "recheckCondition": "Contributor decision."
-      },
-      "url": "https://github.com/tamird/gvisor/commit/34f8b3f49",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "34f8b3f49aec3e47f0c33ee1f0dac307bcc0324f",
-        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "url": "https://github.com/tamird/gvisor/commit/34f8b3f49",
-        "requestedAt": "2026-12-06T17:51:50.027Z",
-        "title": "Annotate the linewriter emitter mutex guard",
-        "summary": "Open a standalone gVisor PR?",
-        "body": "The functional tests, legacy NoGo on both architectures, and two independent reviews passed."
-      },
-      "evidence": [
-        {
-          "label": "Functional and NoGo validation",
-          "url": "https://app.buildbuddy.io/invocation/95e17b52-055a-492c-ae53-8171d96e1190"
-        }
-      ]
     }
   ],
   "edges": [
@@ -193371,5 +193309,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:51:50.027Z"
+  "updatedAt": "2026-12-06T17:54:31.500Z"
 }
