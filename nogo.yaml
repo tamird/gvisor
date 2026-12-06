@@ -149,12 +149,6 @@ analyzers:
     external: # Enabled.
   nilfunc:
     external: # Enabled.
-  nilness:
-    internal:
-      exclude:
-        - pkg/sentry/platform/kvm/kvm_test.go # Intentional.
-        - tools/bigquery/bigquery.go          # False positive.
-        - "-"                                 # No filename.
   printf:
     external: # Enabled.
       suppress:
