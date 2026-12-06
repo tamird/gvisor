@@ -64,6 +64,7 @@ nogo(
         "@org_golang_x_tools//go/analysis/passes/gofix",
         "@org_golang_x_tools//go/analysis/passes/hostport",
         "@org_golang_x_tools//go/analysis/passes/ifaceassert",
+        "@org_golang_x_tools//go/analysis/passes/inline",
         "@org_golang_x_tools//go/analysis/passes/lostcancel",
         "@org_golang_x_tools//go/analysis/passes/nilness",
         "@org_golang_x_tools//go/analysis/passes/reflectvaluecompare",
