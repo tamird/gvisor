@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:07:55Z",
+    "updatedAt": "2026-12-06T18:15:23.648Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141511,13 +141511,25 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "19e8e1c3bde1ac64d66bdfa940ae0d3946f67045",
+      "head": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...19e8e1c3b",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...e6a11ab71",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T18:07:55Z",
-      "summary": "Six checks passed native NoGo. All 226 dependency licenses verified on the octopus. Upstream lint, license and DCO are green on #18258. The next migration carries nilness and its file exceptions into native NoGo.",
+      "updatedAt": "2026-12-06T18:15:23.648Z",
+      "summary": "The six-check cutover passed native NoGo and its combined license audit. #18254 replaces the closed renderer optimization #18247. #18259 is the standalone x/tools and Staticcheck update. #18258 documents the overlapping license rows.",
       "links": [
+        {
+          "label": "Standalone x/tools and Staticcheck update",
+          "url": "https://github.com/gvisor/gvisor/pull/18259"
+        },
+        {
+          "label": "Native nilness migration",
+          "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d"
+        },
+        {
+          "label": "Native nilness qualification",
+          "url": "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
+        },
         {
           "label": "Output-path split",
           "url": "https://github.com/gvisor/gvisor/pull/18255"
@@ -141729,14 +141741,6 @@
         {
           "label": "Combined cutover license verification",
           "url": "https://app.buildbuddy.io/invocation/9f2713f3-5f58-403c-8285-6944edd87a51"
-        },
-        {
-          "label": "Native nilness migration",
-          "url": "https://github.com/tamird/gvisor/commit/85d9fa10a"
-        },
-        {
-          "label": "Native nilness qualification",
-          "url": "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
         }
       ],
       "evidence": [
@@ -141846,8 +141850,8 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Verify the refreshed cutover and continue moving analyzers as their existing policies can be carried across.",
-        "recheckCondition": "Terminal nilness qualification or prerequisite review.",
+        "nextAction": "Follow upstream prerequisite checks and reviews. Drop shared license rows from the second upgrade after the first lands.",
+        "recheckCondition": "Prerequisite merge, review, or failed check.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147709,9 +147713,9 @@
       "title": "Run only checkconst when rendering Go templates",
       "url": "https://github.com/google/gvisor/pull/18247",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-06T07:04:14.098829+00:00",
-      "summary": "Open and mergeable at 3512c53df. First Pass and all required checks passed. Upstream review remains pending.",
+      "status": "closed",
+      "updatedAt": "2026-12-06T18:15:23.648Z",
+      "summary": "Closed as superseded by #18254, which removes render-time analysis.",
       "evidence": [
         {
           "label": "Verified production render outputs",
@@ -147720,12 +147724,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3512c53df6df335a75bd9c61eadea2861119d193",
-        "observedAt": "2026-12-06T06:17:39.461270+00:00",
-        "curatedAt": "2026-12-06T07:04:14.098829+00:00",
-        "stage": "Required CI passed; upstream review pending",
-        "nextAction": "Respond to upstream review when it arrives.",
-        "recheckCondition": "New feedback, head change, or required-check regression."
+        "nextAction": "Complete.",
+        "recheckCondition": "If reopened.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18254"
+        ]
       }
     },
     {
@@ -147910,6 +147913,38 @@
           "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
           "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d"
         ]
+      }
+    },
+    {
+      "id": "branch:nogo-native-nilness",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/nogo-native-nilness",
+      "head": "53a3e775d03565e1ce857da966467ec170fd711d",
+      "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d",
+      "title": "Run nilness through rules_go NoGo",
+      "status": "awaiting contributor review",
+      "updatedAt": "2026-12-06T18:15:23.648Z",
+      "summary": "Move nilness to native NoGo with existing file exceptions and a positionless-only filter.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Integrate the reviewed change into the native cutover.",
+        "recheckCondition": "Contributor decision or prerequisite change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "53a3e775d03565e1ce857da966467ec170fd711d",
+        "baseHead": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
+        "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...53a3e775d",
+        "requestedAt": "2026-12-06T18:15:23.648Z",
+        "title": "Run nilness through rules_go NoGo",
+        "summary": "Include nilness in the native NoGo cutover?",
+        "body": "Buildifier, five focused tests, AMD64 KVM and BigQuery builds, ARM64 linewriter and sync builds, and two independent reviews passed. The final delta from the tested source updates comments."
       }
     }
   ],
@@ -193328,5 +193363,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:07:55Z"
+  "updatedAt": "2026-12-06T18:15:23.648Z"
 }
