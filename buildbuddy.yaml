@@ -22,5 +22,5 @@ actions:
             *) echo "Expected correctness or nogo" >&2; exit 2 ;;
           esac
           bazel test --config=buildbuddy --config="$platform" \
-            --extra_toolchains=@llvm//toolchain:all --keep_going --build_tests_only \
+            --keep_going --build_tests_only \
             --strategy=TestRunner=remote "${options[@]}" "${targets[@]}"
