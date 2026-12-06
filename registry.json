@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:22:27.557875+00:00",
+    "updatedAt": "2026-12-06T13:32:11.113775+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132419,8 +132419,8 @@
           "url": "https://app.buildbuddy.io/invocation/37c2376b-1ca5-42ca-8c46-aab85d0fdfef"
         },
         {
-          "label": "Bazel 9.3.3 upstream First Pass remains failed",
-          "url": "https://github.com/gvisor/gvisor/pull/18242"
+          "label": "Bazel 9.3.3 upstream First Pass passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4138"
         },
         {
           "label": "Default BuildBuddy runner capability preflight",
@@ -139910,10 +139910,10 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "c7b2387071599738a8d2e7ce62bdc3263531b755",
         "disposition": "#18051 merged as c872f43d23 on December 4 at 10:11:11 UTC. This establishes source landing only; the deployed coordinator version and realized refunds remain unverified.",
-        "nextAction": "Verify that the running coordinator actually contains c872f43d23. Then examine admitted VM allocation lifetimes and the corresponding unused-time credits. Preserve whole-minute/observation and restart/ambiguous-failure limits; job completion or later admission alone does not prove a refund.",
+        "nextAction": "Obtain the coordinator deployment SHA and compare admitted VM lifetimes with author quota ledger transactions. Source logs failed refunds only; public successful builds and absence of warnings do not establish returned minutes.",
         "recheckCondition": "Actual deployed coordinator version is verified, then source-bound admitted VM lifetime and credit evidence becomes available.",
         "stage": "Source merged; deployment and realized-refund follow-through remain.",
-        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
+        "curatedAt": "2026-12-06T13:32:11.113775+00:00",
         "publicationReceipt": "18051-15114-approved-publication-receipt.json",
         "admission": {
           "build": 3089,
@@ -140177,7 +140177,7 @@
           "verified": false,
           "requiredCommit": "c872f43d235bd46711bfe60a11b57f7ba148cf51",
           "realizedRefundsVerified": false,
-          "nextEvidence": "Running coordinator version, followed by admitted VM allocation lifetimes and corresponding credit records."
+          "nextEvidence": "Obtain the coordinator deployment SHA and compare admitted VM lifetimes with author quota ledger transactions. Source logs failed refunds only; public successful builds and absence of warnings do not establish returned minutes."
         }
       },
       "evidence": [
@@ -147693,9 +147693,9 @@
       "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
       "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
       "title": "Build gVisor with Bazel 9.3.3",
-      "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T08:51:20.769930+00:00",
-      "summary": "The exact one-line pin selected Bazel 9.3.3 and passed sync and Go template tests. The same pin passed 899 NoGo targets and a separate 25-target check with the fork RBE configuration. Two independent source reviews found no blockers.",
+      "status": "Delivered as #18242",
+      "updatedAt": "2026-12-06T13:32:11.113775+00:00",
+      "summary": "Published on #18242 at the exact proposed SHA. First Pass 4138 and pipeline 56583 passed. Ayush approved the current head and the existing Rivera review request is outstanding.",
       "evidence": [
         {
           "label": "Exact-source version and tests",
@@ -147708,25 +147708,20 @@
         {
           "label": "Bazel 9.3.3 release notes",
           "url": "https://github.com/bazelbuild/bazel/releases/tag/9.3.3"
+        },
+        {
+          "label": "Published Bazel 9.3.3 upgrade",
+          "url": "https://github.com/gvisor/gvisor/pull/18242"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
-        "baseHead": "3cfd83e7a058f35eeb18e39cdd9bf8395015d587",
-        "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
-        "title": "Build gVisor with Bazel 9.3.3",
-        "body": "Bazel 9.3.3 updates its embedded JDK to address CVE-2026-114938. Update the shared pin used by Bazelisk and the default build image.",
-        "summary": "Open the one-line Bazel 9.3.3 upgrade PR?",
-        "requestedAt": "2026-12-06T08:51:20.769930+00:00"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
-        "curatedAt": "2026-12-06T08:51:20.769930+00:00",
-        "nextAction": "Open the upstream PR after source review.",
-        "recheckCondition": "Contributor decision, changed upstream pin or actual conflict."
+        "curatedAt": "2026-12-06T13:32:11.113775+00:00",
+        "nextAction": "Follow the open native PR and the existing second-review request.",
+        "recheckCondition": "New review, head, check or merge event on #18242.",
+        "disposition": "Published on #18242 at the exact proposed SHA. First Pass 4138 and pipeline 56583 passed. Ayush approved the current head and the existing Rivera review request is outstanding.",
+        "publishedURL": "https://github.com/gvisor/gvisor/pull/18242"
       }
     },
     {
@@ -193165,5 +193160,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:22:27.557875+00:00"
+  "updatedAt": "2026-12-06T13:32:11.113775+00:00"
 }
