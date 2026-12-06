@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:02:16.135Z",
+    "updatedAt": "2026-12-06T23:05:48.051Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17313,7 +17313,22 @@
             "head": "3cf0de3e9daad1000c361dbd18220ba1e35e81f0",
             "result": "With the existing #17861 route, four of five originally failing ARM64 targets passed. runsc/sandbox got past network namespace creation and still failed three route assertions.",
             "evidence": "https://app.buildbuddy.io/invocation/a29b17fe-0611-4fc4-ab47-47e9d719a30d",
-            "recheckCondition": "Actual route-fixture fix or worker environment change."
+            "recheckCondition": "Actual route-fixture fix or worker environment change.",
+            "remainingTest": {
+              "target": "//runsc/sandbox:sandbox_test",
+              "cases": [
+                "TestCollectLinksAndRoutes_SingleInterface",
+                "TestCollectLinksAndRoutes_MultipleInterfaces",
+                "TestCollectLinksAndRoutes_IPv6Disabled"
+              ],
+              "observation": "The network namespace now starts. Native netlink returns the default destination as an explicit /0, and current gVisor leaves it in the per-link route list. The test expects it in the default gateway field.",
+              "relatedPR": "https://github.com/gvisor/gvisor/pull/15866",
+              "relatedHead": "1be6183240b96e6ac4ac51a9f03463ae3077a43f",
+              "owner": "eren23 owns the public dependency; root tracks ARM64 qualification.",
+              "blocker": "The related change conflicts with current master in runsc/sandbox/BUILD and network_test.go. The retired route-normalization proposal changes gatewayless and multiple-default behavior and is held.",
+              "nextAction": "Recheck when #15866 is refreshed or an alternative preserves route order and gatewayless and multiple-default coverage. Reuse the four passing worker results.",
+              "recheckCondition": "Substantive #15866 or equivalent source revision."
+            }
           }
         }
       },
@@ -193847,5 +193862,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:02:16.135Z"
+  "updatedAt": "2026-12-06T23:05:48.051Z"
 }
