@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:49:34.604680+00:00",
+    "updatedAt": "2026-12-06T13:53:19.428742+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -131607,7 +131607,8 @@
           "localFollowup": "Published to the fork pilot branch in 7dc3be9e22.",
           "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
           "limits": "Action-graph analysis only. No managed action or device workload executed and no VM provisioned.",
-          "owner": "root"
+          "owner": "root",
+          "gpuContract": "The maintained workload lane stages images and runs Docker with registered runc and gVisor runtimes. The OCI/CDI pilot validates device visibility and direct CUDA execution. The maintained tests need an isolated Docker endpoint and declared image inputs. The COS driver catalog test instead needs a versioned image inventory and driver metadata."
         },
         "scopedExecutorSupplierBuild": {
           "owner": "root",
@@ -132461,6 +132462,14 @@
         {
           "label": "Exact ARM64 KVM and systrap action graph",
           "url": "https://app.buildbuddy.io/invocation/188c0a4f-7efa-4268-98ec-1b1b63741da8"
+        },
+        {
+          "label": "Canonical GPU image and runtime setup",
+          "url": "https://github.com/tamird/gvisor/blob/7dc3be9e2/Makefile#L375-L424"
+        },
+        {
+          "label": "BuildBuddy Docker daemon support for Firecracker",
+          "url": "https://www.buildbuddy.io/docs/rbe-platforms/#docker-daemon-support"
         }
       ],
       "additionalReviews": []
@@ -145592,8 +145601,8 @@
       "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...6905313cf",
       "group": "analysis",
       "status": "Held for prerequisite layering",
-      "updatedAt": "2026-12-06T13:39:12.629019+00:00",
-      "summary": "The checker reports unsupported direct calls and duplicate acquisitions on a success edge. The five focused targets passed on each ISA, including the existing fixture extended for both diagnostics. The source-only patch matches the tested overlay. The full corpus and function-suppression prerequisite remain open.",
+      "updatedAt": "2026-12-06T13:53:19.428742+00:00",
+      "summary": "The corrected source-only try-acquire patch 6905313cf matches the tested overlay. All 899 NoGo targets passed on each ISA, including the two diagnostic fixtures. Two independent reviewers cleared the correction. Upstream delivery depends on function-level suppression removal.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -145704,9 +145713,9 @@
         "owner": "root",
         "sourceHead": "6905313cf9bd2f321d269f83addfb115a9c0fe5a",
         "sourceBase": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
-        "curatedAt": "2026-12-06T13:39:12.629019+00:00",
-        "nextAction": "Collect exact full-corpus results on AMD64 and ARM64. Keep the publication dependency on function-level suppression removal.",
-        "recheckCondition": "Both existing full-corpus runs finish or the prerequisite source changes.",
+        "curatedAt": "2026-12-06T13:53:19.428742+00:00",
+        "nextAction": "Keep the qualified patch stacked behind function-level suppression removal. Reuse exact corpus results until relevant inputs change.",
+        "recheckCondition": "The suppression-removal prerequisite progresses or analyzer inputs change.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -145990,7 +145999,13 @@
           "tmpfs": "https://app.buildbuddy.io/invocation/6607aaf8-e5b3-48a2-a4c2-86f7cab10706",
           "nextAction": "Collect the existing corpus and tmpfs runs. Keep try-acquire behind suppression removal and the RWMutex audit."
         },
-        "disposition": "The checker reports unsupported direct calls and duplicate acquisitions on a success edge. The five focused targets passed on each ISA, including the existing fixture extended for both diagnostics. The source-only patch matches the tested overlay. The full corpus and function-suppression prerequisite remain open."
+        "disposition": "The corrected source-only try-acquire patch 6905313cf matches the tested overlay. All 899 NoGo targets passed on each ISA, including the two diagnostic fixtures. Two independent reviewers cleared the correction. Upstream delivery depends on function-level suppression removal.",
+        "fullCorpus": {
+          "qualificationHead": "fefa4cb71d51b419d036b4bada9be7e44327885c",
+          "targetsPerArchitecture": 899,
+          "executedPerArchitecture": 894,
+          "cachedPerArchitecture": 5
+        }
       },
       "settledReviews": [
         {
@@ -193193,5 +193208,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:49:34.604680+00:00"
+  "updatedAt": "2026-12-06T13:53:19.428742+00:00"
 }
