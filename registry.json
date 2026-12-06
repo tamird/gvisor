@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:33:34.414Z",
+    "updatedAt": "2026-12-06T21:38:19.887Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148216,6 +148216,42 @@
         "nextAction": "Open the supplier PR after approval of the exact source.",
         "recheckCondition": "Contributor decision or replacement upstream support."
       }
+    },
+    {
+      "id": "branch:nogo-drop-disabled-shadow",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/gvisor",
+      "ref": "review/nogo-drop-disabled-shadow",
+      "head": "03723df26428d79eec60fb79958abbfaa3b745b2",
+      "title": "Drop the disabled shadow analyzer",
+      "url": "https://github.com/tamird/gvisor/commit/03723df26",
+      "summary": "The legacy NoGo configuration excludes shadow diagnostics from generated, internal, and external sources. Remove the registration and policy so native NoGo does not inherit a disabled check.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T21:38:19.887Z",
+      "links": [
+        {
+          "label": "NoGo and configuration tests",
+          "url": "https://app.buildbuddy.io/invocation/4f41bd4b-3863-49fb-af96-5980888e4168"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "03723df26428d79eec60fb79958abbfaa3b745b2",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/03723df26",
+        "title": "Drop the disabled shadow analyzer",
+        "body": "The legacy NoGo configuration excludes shadow diagnostics from generated, internal, and external sources. Remove the registration and policy so native NoGo does not inherit a disabled check.",
+        "summary": "Open this standalone gVisor PR? Eight deletions remove a check whose diagnostics are already suppressed. The legacy NoGo and configuration tests passed on the hermetic qualification base, and two independent reviewers found no blockers.",
+        "requestedAt": "2026-12-06T21:38:19.887Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "03723df26428d79eec60fb79958abbfaa3b745b2",
+        "nextAction": "Open the standalone gVisor PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent cleanup lands."
+      }
     }
   ],
   "edges": [
@@ -193635,5 +193671,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:33:34.414Z"
+  "updatedAt": "2026-12-06T21:38:19.887Z"
 }
