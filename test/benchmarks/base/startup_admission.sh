@@ -14,12 +14,12 @@ cd "$TEST_SRCDIR/$TEST_WORKSPACE"
 host=$1
 products=$2
 benchmark=$3
+paired=$4
+benchstat=$5
 unset GITHUB_TOKEN
 
-"$host" --compare --products "$products" -- bash -euc '
-  for runtime in benchmark-baseline benchmark-candidate; do
-    echo "STARTUP_ADMISSION_RUNTIME=$runtime"
-    "$1" -test.run="^$" -test.bench="^BenchmarkStartupEmpty$" -test.benchtime=1x \
-      --runtime="$runtime" --config_path=/etc/docker/daemon.json --pgo-benchmarks=false
-  done
-' bash "$benchmark"
+"$host" --compare --products "$products" -- "$paired" \
+  -control-only -benchstat "$benchstat" -visit-timeout 1m -iterations 5 -metric-units sec/op \
+  -cases '{"//test/benchmarks/base:startup_admission_test":["StartupEmpty"]}' -- \
+  "$benchmark" -test.run='^$' -test.bench='^BenchmarkStartupEmpty$' -test.benchtime=5x \
+  --runtime=benchmark-candidate --config_path=/etc/docker/daemon.json --pgo-benchmarks=false
