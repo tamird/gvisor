@@ -55,6 +55,17 @@ var Analyzer = &analysis.Analyzer{
 	},
 }
 
+// FactsAnalyzer exports the layout facts used by assembly templates.
+var FactsAnalyzer = &analysis.Analyzer{
+	Name:      Analyzer.Name,
+	Doc:       "exports layout facts for assembly templates",
+	FactTypes: Analyzer.FactTypes,
+	Run: func(pass *analysis.Pass) (any, error) {
+		extractFacts(pass)
+		return nil, nil
+	},
+}
+
 // Constants contains all constant values.
 type Constants struct {
 	Alignments map[string]int64
