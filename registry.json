@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:31:31.838Z",
+    "updatedAt": "2026-12-06T18:33:16.497Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "The AMD64 systrap loss comparison used 24 alternating 30-second pairs at 5% loss and 10 ms RTT. Receiver throughput was 6.115 ± 5% Mb/s on the baseline and 6.250 ± 5% Mb/s on bc404f57c (benchstat p=0.064). The public PR is conflicted.",
-      "updatedAt": "2026-12-06T18:21:12Z",
+      "summary": "Reviewed fork candidate preserves the interrupted SACK recovery boundary on the current RACK implementation. Five focused TCP targets passed. No statistically significant throughput change in the tested loss workload. The older public head is conflicted.",
+      "updatedAt": "2026-12-06T18:33:16.497Z",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44618,8 +44618,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-12-06T18:21:12Z",
-        "disposition": "The AMD64 systrap loss comparison used 24 alternating 30-second pairs at 5% loss and 10 ms RTT. Receiver throughput was 6.115 ± 5% Mb/s on the baseline and 6.250 ± 5% Mb/s on bc404f57c (benchstat p=0.064). The public PR is conflicted.",
-        "nextAction": "Reconcile the measured fork candidate with the current upstream base and review the functional delta before requesting contributor approval.",
+        "disposition": "Reviewed fork candidate preserves the interrupted SACK recovery boundary on the current RACK implementation. Five focused TCP targets passed. No statistically significant throughput change in the tested loss workload. The older public head is conflicted.",
+        "nextAction": "Amend the older public PR after source approval.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44640,12 +44640,13 @@
           "https://app.buildbuddy.io/invocation/990e78f8-155d-44fa-83ba-cbd5fd2b1d29",
           "https://github.com/tamird/gvisor/actions/runs/47677566378",
           "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
-          "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954"
+          "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954",
+          "https://app.buildbuddy.io/invocation/45c43805-cad6-4cce-b0d4-991f72f02519"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Exact candidate review, changed base, or new upstream feedback.",
+        "recheckCondition": "Contributor decision, integration conflict, or new upstream feedback.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T16:36:45.251230+00:00",
+        "curatedAt": "2026-12-06T18:33:16.497Z",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "source": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -44654,7 +44655,7 @@
           "control": "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
           "candidate": "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
         },
-        "candidateHead": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
+        "candidateHead": "4a5e83c7dc09033a127ff874af886149e2e6e02b",
         "candidatePerformance": {
           "source": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
           "baseline": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -44704,7 +44705,18 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A qualified loss comparison or a change to the public head."
+      "recheckCondition": "A qualified loss comparison or a change to the public head.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4a5e83c7dc09033a127ff874af886149e2e6e02b",
+        "baseHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
+        "url": "https://github.com/tamird/gvisor/commit/4a5e83c7d",
+        "requestedAt": "2026-12-06T18:33:16.497Z",
+        "title": "Amend #16495 with the reviewed SACK recovery revision",
+        "summary": "Update the conflicted SACK recovery PR to 4a5e83c7d?",
+        "body": "The fork revision integrates with current upstream and preserves the tested tree. TCP, RACK, SACK, delayed ACK, and NoGo targets passed. Two focused source reviews found no blockers. The 24-pair 5% loss comparison was 6.115 ± 5% vs 6.250 ± 5% Mb/s (p=0.064).\n\n```sh\ngit range-diff cbe9181a4^! 4a5e83c7d^!\n```"
+      }
     },
     {
       "id": "pr:16499",
@@ -193376,5 +193388,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:31:31.838Z"
+  "updatedAt": "2026-12-06T18:33:16.497Z"
 }
