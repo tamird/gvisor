@@ -59,6 +59,9 @@ type lockState struct {
 	// bindings substitutes parameters and captured addresses at inline calls.
 	bindings map[ssa.Value]ssa.Value
 
+	// conditions holds the outcomes of branches on immutable parameters.
+	conditions map[*ssa.Parameter]bool
+
 	// stored maps resolved memory addresses to their known contents. Reads
 	// cache the initial contents, so a join can distinguish unchanged memory
 	// from a value that is no longer known.
@@ -112,6 +115,7 @@ func newLockState() *lockState {
 		lockedMutexes: make(map[string]lockInfo),
 		aliases:       make(map[string]string),
 		bindings:      make(map[ssa.Value]ssa.Value),
+		conditions:    make(map[*ssa.Parameter]bool),
 		stored:        make(map[string]valueIdentity),
 		memoryIDs:     new(atomic.Uint64),
 		valueIDs:      &valueIDAllocator{ids: make(map[ssa.Value]uint64)},
@@ -132,6 +136,7 @@ func (l *lockState) fork() *lockState {
 		lockedMutexes: l.lockedMutexes,
 		aliases:       l.aliases,
 		bindings:      l.bindings,
+		conditions:    l.conditions,
 		stored:        l.stored,
 		unknownMemory: l.unknownMemory,
 		memoryIDs:     l.memoryIDs,
@@ -153,6 +158,7 @@ func (l *lockState) modify() {
 
 		// Copy the stored values.
 		l.bindings = maps.Clone(l.bindings)
+		l.conditions = maps.Clone(l.conditions)
 		l.stored = maps.Clone(l.stored)
 		l.loaded = maps.Clone(l.loaded)
 
@@ -402,10 +408,13 @@ func localAddress(addr ssa.Value, seen map[ssa.Value]struct{}) bool {
 	return true
 }
 
-// booleanValue resolves only constants and snapshots of known private locals.
+// booleanValue resolves constants, tested parameters and private local snapshots.
 // Unknown conditions still require analysis of both successors.
 func (l *lockState) booleanValue(v ssa.Value) (bool, bool) {
 	switch x := l.bound(v).(type) {
+	case *ssa.Parameter:
+		value, ok := l.conditions[x]
+		return value, ok
 	case *ssa.Const:
 		if x.Value != nil && x.Value.Kind() == constant.Bool {
 			return constant.BoolVal(x.Value), true
@@ -464,6 +473,10 @@ func (l *lockState) intersect(other *lockState) {
 	})
 	maps.DeleteFunc(l.aliases, func(key, value string) bool { return other.aliases[key] != value })
 	maps.DeleteFunc(l.bindings, func(key, value ssa.Value) bool { return other.bindings[key] != value })
+	maps.DeleteFunc(l.conditions, func(key *ssa.Parameter, value bool) bool {
+		otherValue, ok := other.conditions[key]
+		return !ok || value != otherValue
+	})
 	// Once any memory facts disagree, missing entries cannot mean untouched
 	// initial contents. Cached reads that agree remain valid across the join.
 	l.unknownMemory = l.unknownMemory || other.unknownMemory || !maps.Equal(l.stored, other.stored)
@@ -475,7 +488,7 @@ func (l *lockState) intersect(other *lockState) {
 // subsequent instructions, not just the locks currently held.
 func (l *lockState) equivalent(other *lockState) bool {
 	return l.isCompatible(other) && maps.Equal(l.aliases, other.aliases) &&
-		maps.Equal(l.bindings, other.bindings) && maps.Equal(l.stored, other.stored) &&
+		maps.Equal(l.bindings, other.bindings) && maps.Equal(l.conditions, other.conditions) && maps.Equal(l.stored, other.stored) &&
 		l.unknownMemory == other.unknownMemory && maps.Equal(l.loaded, other.loaded) &&
 		slices.Equal(l.defers, other.defers)
 }

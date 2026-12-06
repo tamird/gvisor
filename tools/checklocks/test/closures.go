@@ -456,6 +456,17 @@ func testClosureBranchLocks(tc *oneGuardStruct, cond bool) {
 	tc.mu.Unlock()
 }
 
+func testRepeatedBranchLock(tc *oneGuardStruct, cond bool) {
+	if cond {
+		tc.mu.Lock()
+	}
+	if cond {
+		tc.mu.Unlock()
+	} else {
+		tc.guardedField = 1 // +checklocksfail=invalid field access
+	}
+}
+
 func testAnonymousAsync(tc *oneGuardStruct) {
 	f := func(p *oneGuardStruct) {
 		p.guardedField = 1 // +checklocksfail=invalid field access
