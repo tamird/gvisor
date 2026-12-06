@@ -41,14 +41,17 @@ bazel_dep(name = "cel-spec", version = "0.25.1")
 governance = use_extension("//governance/tools/maintainers:repositories.bzl", "governance")
 use_repo(governance, "governance_areas")
 
-single_version_override(
+# Fork qualification of the NoGo supplier integration.
+archive_override(
     module_name = "rules_go",
     patch_strip = 1,
     patches = [
         "//tools:rules_cgo.patch",
         "//tools:rules_go_export.patch",
     ],
-    version = "0.65.0",
+    sha256 = "d2b5f08988e3949e6bd921900a7d6d645d804225120f6ec7a89b38dc0d8cabdd",
+    strip_prefix = "rules_go-37342a6aa6a19134307983a9cdcf17594110210d",
+    urls = ["https://github.com/tamird/rules_go/archive/37342a6aa6a19134307983a9cdcf17594110210d.tar.gz"],
 )
 
 single_version_override(
@@ -505,6 +508,7 @@ go_sdk.from_file(
     patch_strip = 1,
     patches = ["//tools:go_types_memoize.patch"],
 )
+go_sdk.nogo(nogo = "//tools/nogo:source_analyzers")
 use_repo(go_sdk, "go_sdk")
 
 go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")

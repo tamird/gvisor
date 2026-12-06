@@ -1,3 +1,4 @@
+load("@io_bazel_rules_go//go:def.bzl", "nogo")
 load("//tools:defs.bzl", "bzl_library", "go_binary", "go_reset_target", "select_goarch", "select_goos")
 load("//tools/nogo:defs.bzl", "nogo_stdlib", "nogo_target")
 
@@ -38,4 +39,10 @@ bzl_library(
     name = "defs_bzl",
     srcs = ["defs.bzl"],
     visibility = ["//visibility:private"],
+)
+
+nogo(
+    name = "source_analyzers",
+    visibility = ["//visibility:public"],
+    deps = ["@org_golang_x_tools//go/analysis/passes/framepointer"],
 )

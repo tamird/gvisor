@@ -211,13 +211,6 @@ analyzers:
         - '^pkg/state/graph_typeinfo_unsafe\.go:334:[0-9]+$'
         # Indexing keeps Register's guarded accesses in its locked function.
         - '^pkg/urpc/urpc\.go:241:[0-9]+$'
-  framepointer:
-    internal:
-      exclude:
-        # These hardware entry/return paths construct or restore the vCPU frame.
-        - '^pkg/ring0/entry_amd64\.s:(433|523|689):[0-9]+$'
-        # retjmp restores the saved frame before the signal-return epilogue.
-        - '^pkg/sigframe/sigframe_amd64\.s:85:[0-9]+$'
   directive:
     generated:
       exclude:
