@@ -43,9 +43,11 @@ bzl_library(
 
 nogo(
     name = "source_analyzers",
+    config = "checkconst.json",
     visibility = ["//visibility:public"],
     deps = [
         "//tools/checkaligned",
+        "//tools/checkconst",
         "//tools/checkimports",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/copylock",
