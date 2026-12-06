@@ -475,10 +475,14 @@ func (r *restorer) restore(l *Loader) error {
 	// the state file. Hold l.mu across filter installation and recording
 	// l.hostFS, matching Loader.run.
 	l.mu.Lock()
-	cu := cleanup.Make(func() {
-		l.mu.Unlock()
-	})
-	defer cu.Clean()
+	locked := true
+	unlock := func() {
+		if locked {
+			locked = false
+			l.mu.Unlock()
+		}
+	}
+	defer unlock()
 	if err := l.installSeccompFilters(hostFS); err != nil {
 		return err
 	}
@@ -683,7 +687,7 @@ func (r *restorer) restore(l *Loader) error {
 	l.ctrl.refreshHandlers()
 
 	// Release `l.mu` before calling into callbacks.
-	cu.Clean()
+	unlock()
 
 	l.lifecycleCPUs.releaseForRestore()
 	r.timer.Reached("Starting sandbox")
