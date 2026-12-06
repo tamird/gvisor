@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:10:30.747713+00:00",
+    "updatedAt": "2026-12-06T14:22:14.624506+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44573,6 +44573,14 @@
         {
           "label": "Five AMD64 functional and NoGo targets passed",
           "url": "https://app.buildbuddy.io/invocation/a2dac28c-128a-4d31-937b-1c80b53a0c30"
+        },
+        {
+          "label": "Exact current-base fixed-transfer admission completed both directions",
+          "url": "https://app.buildbuddy.io/invocation/8a42790d-7f39-4f49-aa32-a32fdc755a06"
+        },
+        {
+          "label": "Current-base 24-pair same-source iperf control",
+          "url": "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243"
         }
       ],
       "links": [
@@ -44595,7 +44603,7 @@
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
         "disposition": "Public cbe9181a4 conflicts with master. The existing substantive candidate applies cleanly and keeps the same patch at fork bc404f57c. The TCP package, NoGo, RACK, SACK and delayed-ACK tests passed. A broad source-bound performance comparison remains open.",
-        "nextAction": "Preserve the public head. Use an admitted repeatable worker for the broad same-source control, then current-base A/B before source publication review.",
+        "nextAction": "Collect the existing 24-pair iperf same-source control on cc70dfc371. Proceed to current-base candidate throughput only if the control is stable. Broader application and timed-loss evidence remain open.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44608,9 +44616,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1470#01a1eada-1d1b-4771-883c-45447a638bea"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A repeatable benchmark worker is admitted or relevant source or review changes.",
+        "recheckCondition": "Existing same-source control completes, or relevant source or review changes.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T14:07:05.331181+00:00",
+        "curatedAt": "2026-12-06T14:22:14.624506+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "owner": "root",
@@ -131975,7 +131983,8 @@
           "finding": "Apple documents nested virtualization on M3 or later with macOS 15 or later. The pinned custom Linux recipe enables KVM, 48-bit VA and /proc/config.gz. The default guest kernel lacks KVM. The custom recipe omits AppArmor from its LSM list.",
           "nextAction": "On an eligible host, verify /dev/kvm, the running guest configuration and a real runsc KVM boot. Verify enforcing AppArmor separately before registering a pilot executor.",
           "recheckCondition": "Access to an eligible M3-or-later Mac or a qualifying physical ARM64 Linux worker.",
-          "scope": "Repository configuration and host documentation verified. No host allocated, no runtime admission or worker-pool claim."
+          "scope": "Repository configuration and host documentation verified. No host allocated, no runtime admission or worker-pool claim.",
+          "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
       "updatedAt": "2026-12-06T12:04:26.948742+00:00",
@@ -132501,6 +132510,10 @@
         {
           "label": "Apple nested KVM guest prerequisites",
           "url": "https://github.com/apple/container/blob/main/docs/container-machine.md#nested-virtualization-and-custom-kernels"
+        },
+        {
+          "label": "ARM64 release and KVM smoke executable built on managed RBE",
+          "url": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       ],
       "additionalReviews": []
@@ -193239,5 +193252,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:10:30.747713+00:00"
+  "updatedAt": "2026-12-06T14:22:14.624506+00:00"
 }
