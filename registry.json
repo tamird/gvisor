@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:03:02.245Z",
+    "updatedAt": "2026-12-06T18:07:55Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141515,8 +141515,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...19e8e1c3b",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T18:03:02.245Z",
-      "summary": "Six checks passed native NoGo. All 226 license entries verified on the octopus. The exact First Pass Buildifier correction is in #18258 and the octopus, with an equivalent cutover patch.",
+      "updatedAt": "2026-12-06T18:07:55Z",
+      "summary": "Six checks passed native NoGo. All 226 dependency licenses verified on the octopus. Upstream lint, license and DCO are green on #18258. The next migration carries nilness and its file exceptions into native NoGo.",
       "links": [
         {
           "label": "Output-path split",
@@ -141729,6 +141729,14 @@
         {
           "label": "Combined cutover license verification",
           "url": "https://app.buildbuddy.io/invocation/9f2713f3-5f58-403c-8285-6944edd87a51"
+        },
+        {
+          "label": "Native nilness migration",
+          "url": "https://github.com/tamird/gvisor/commit/85d9fa10a"
+        },
+        {
+          "label": "Native nilness qualification",
+          "url": "https://app.buildbuddy.io/invocation/dad17292-0148-4604-a01b-053275a28905"
         }
       ],
       "evidence": [
@@ -141839,7 +141847,7 @@
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
         "nextAction": "Verify the refreshed cutover and continue moving analyzers as their existing policies can be carried across.",
-        "recheckCondition": "New #18258 checks or prerequisite review.",
+        "recheckCondition": "Terminal nilness qualification or prerequisite review.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147822,33 +147830,23 @@
       "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope builder environment settings to child commands",
-      "status": "awaiting contributor review",
+      "status": "Awaiting upstream review",
       "head": "3fbd7ee0540e7a28292568c5fccaca3b4b393620",
-      "url": "https://github.com/tamird/rules_go/compare/85ee6a6d1...3fbd7ee05",
-      "updatedAt": "2026-12-06T18:03:02.245Z",
-      "summary": "The public head is mergeable. The compiler probe revision now uses the same child environment as builds, including normalized PATH. The prefix-map and path-mapping tests and two focused reviews passed.",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
+      "updatedAt": "2026-12-06T18:07:55Z",
+      "summary": "Published the approved compiler probe revision and verified the public head. The prefix-map and path-mapping tests passed. Review reply posted.",
       "followup": {
         "owner": "root",
-        "nextAction": "Amend #4824 with the qualified probe fix after source approval.",
-        "recheckCondition": "Contributor decision or upstream review.",
+        "nextAction": "Follow upstream CI and review.",
+        "recheckCondition": "New CI result or review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e8c124b6-a3f2-4288-a760-59202e15b7ac",
           "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7462027184",
-          "https://app.buildbuddy.io/invocation/49e36c6d-a32c-452b-8a96-e785f31458cd"
+          "https://app.buildbuddy.io/invocation/49e36c6d-a32c-452b-8a96-e785f31458cd",
+          "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7462208711"
         ]
       },
-      "ref": "review/child-command-environments-probe",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "3fbd7ee0540e7a28292568c5fccaca3b4b393620",
-        "baseHead": "85ee6a6d12d3b6ec3e6e107ed5e336afc4f658c9",
-        "url": "https://github.com/tamird/rules_go/compare/85ee6a6d1...3fbd7ee05",
-        "requestedAt": "2026-12-06T18:03:02.245Z",
-        "title": "Amend rules_go #4824 to preserve the compiler probe environment",
-        "summary": "Amend rules_go #4824 with the compiler probe fix?",
-        "body": "The probe uses the existing child command helper, so it gets the same normalized PATH as the build. The existing prefix-map fixture now exercises child-only variables. Prefix-map and path-mapping tests passed, and both focused reviews cleared the revision.\n\n```sh\ngit range-diff 85ee6a6d1^! 3fbd7ee05^!\n```"
-      }
+      "ref": "review/child-command-environments-next"
     },
     {
       "id": "branch:nogo-runtime-template-facts",
@@ -193330,5 +193328,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:03:02.245Z"
+  "updatedAt": "2026-12-06T18:07:55Z"
 }
