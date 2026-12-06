@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T02:23:48.191955+00:00",
+    "updatedAt": "2026-12-06T02:42:00.945689+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141300,9 +141300,9 @@
       "repo": "tamird/gvisor",
       "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
       "title": "x/tools analyzer stack (36 commits)",
-      "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "updatedAt": "2026-12-06T02:42:00.945689+00:00",
       "summary": "Exact36-commit x/tools analyzer source series1f0f3547c is ready for source review: audit/register first, then enable each analyzer while removing matching temporary NoGo exclusions with fixes; no sanity changes. ARM64 KVM and broader performance remain independent agent gates. Source review does not authorize upstream opening or merge.",
       "links": [
         {
@@ -141373,7 +141373,7 @@
         },
         {
           "label": "Verified exact current 36-commit source",
-          "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79"
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c"
         },
         {
           "label": "Graph benchmark functional admission, no contrast",
@@ -142321,7 +142321,7 @@
         "status": "pending",
         "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
         "baseHead": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-        "url": "https://github.com/tamird/gvisor/commit/1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+        "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
         "title": "Review the exact x/tools analyzer source series?",
         "summary": "Source review of the exact36-commit series; publication stays separate.",
         "body": "Review this exact 36-commit source series; upstream opening remains a separate action after qualification.\n\nSource comparison: https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79\n\nThe series audits/registers the analyzers first. Each enabling commit removes its matching temporary NoGo exclusion with the required fixes. It makes no sanity-test changes. Existing dual-ISA899-target and33-case FUSE artifacts, exact seven-case syscall measurements and graph benchmark evidence remain source-bound.\n\nOutstanding ARM64 KVM and broader performance qualification remain independent agent gates. Reviewing this source does not grant upstream publication or merge, or claim those gates are green.",
@@ -192377,5 +192377,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T02:23:48.191955+00:00"
+  "updatedAt": "2026-12-06T02:42:00.945689+00:00"
 }
