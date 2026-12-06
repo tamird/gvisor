@@ -161,7 +161,7 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{unsafeptr.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
 	register(allAnalyzers, checkescape.Analyzer)
-	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
+	register(allAnalyzers, &plainAnalyzer{checkconst.FactsAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{checklinkname.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklocks.Analyzer})
 
@@ -178,7 +178,7 @@ func init() {
 	}
 
 	// Template rendering does not require all analyzers.
-	register(renderAnalyzers, &plainAnalyzer{checkconst.Analyzer})
+	register(renderAnalyzers, &plainAnalyzer{checkconst.FactsAnalyzer})
 	for _, a := range staticcheck.Analyzers {
 		register(renderAnalyzers, &plainAnalyzer{a.Analyzer})
 	}
