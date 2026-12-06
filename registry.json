@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:24:03.088Z",
+    "updatedAt": "2026-12-06T21:33:34.414Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147909,13 +147909,13 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/rules_go",
-      "ref": "prototype/nogo-stdlib-archives",
-      "head": "c116f35c645ddef621640b25d67f5a669f1feb47",
-      "title": "Expose target SDK archives to nogo analyzers",
-      "url": "https://github.com/tamird/rules_go/commit/c116f35c6",
-      "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
-      "summary": "The rules_go builder uses its parsed target Go root and sends the archive directory through the NoGo parameter file. A configured analyzer flag located the real internal/abi.a in the Bazel sandbox.",
+      "ref": "review/nogo-sdk-flag-after-4822",
+      "head": "0357596866793689aa3700a39bc01eee23d19fb7",
+      "title": "Expose target SDK archives through NoGo analyzer flags",
+      "url": "https://github.com/tamird/rules_go/commit/035759686",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T21:33:34.414Z",
+      "summary": "gVisor checkconst compares layout assertions with Go runtime definitions such as internal/abi.Type. A package need not import internal/abi, so its import configuration can omit the archive that checkconst needs. Pass the target SDK archive directory in the NoGo parameter file and let analyzers opt in through their flag configuration.",
       "evidence": [
         {
           "label": "Exact rules_go tests",
@@ -147928,15 +147928,32 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "797a0ad653e0dafd0332c0076550950b648e5cf7",
-        "curatedAt": "2026-12-06T14:43:00.762021+00:00",
-        "nextAction": "Integrate the explicit flag in gVisor checkconst and verify the two architecture consumers.",
-        "recheckCondition": "The cutover runs checkconst on both architectures.",
-        "disposition": "The rules_go builder uses its parsed target Go root and sends the archive directory through the NoGo parameter file. A configured analyzer flag located the real internal/abi.a in the Bazel sandbox.",
+        "sourceHead": "0357596866793689aa3700a39bc01eee23d19fb7",
+        "curatedAt": "2026-12-06T21:33:34.414Z",
+        "stage": "Awaiting publication decision",
+        "nextAction": "Open the rules_go supplier PR after exact source approval.",
+        "recheckCondition": "Contributor decision or equivalent supplier support.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/35374bea-02d3-40ed-be1e-fec9c96a7047"
+          "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         ]
-      }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "0357596866793689aa3700a39bc01eee23d19fb7",
+        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
+        "url": "https://github.com/tamird/rules_go/commit/035759686",
+        "title": "Expose target SDK archives through NoGo analyzer flags",
+        "body": "gVisor checkconst compares layout assertions with Go runtime definitions such as internal/abi.Type. A package need not import internal/abi, so its import configuration can omit the archive that checkconst needs. Pass the target SDK archive directory in the NoGo parameter file and let analyzers opt in through their flag configuration.",
+        "summary": "Open the independent rules_go follow-up to #4822? gVisor built ring0, sigframe, fpu and systrap with the native checkconst consumer on AMD64 and ARM64. Assembly template layout facts still come from the legacy driver.",
+        "requestedAt": "2026-12-06T21:33:34.414Z"
+      },
+      "links": [
+        {
+          "label": "Dual-architecture checkconst consumer qualification",
+          "url": "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
+        }
+      ]
     },
     {
       "id": "branch:bazel-9-3-3",
@@ -193618,5 +193635,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:24:03.088Z"
+  "updatedAt": "2026-12-06T21:33:34.414Z"
 }
