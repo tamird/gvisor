@@ -11,5 +11,10 @@
       "^pkg/shim/v1/runtimeoptions/runtimeoptions_cri\\.go$": "Generated CRI options.",
       "^bazel-out/[^/]+/bin/.*\\.pb\\.go$": "Protobuf field layout is owned by the generator."
     }
+  },
+  "checkconst": {
+    "analyzer_flags": {
+      "stdlib-dir": "${stdlib_dir}"
+    }
   }
 }
