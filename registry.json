@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T06:56:32.775306+00:00",
+    "updatedAt": "2026-12-06T07:04:14.098829+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T06:56:32.775306+00:00",
+    "registryDate": "2026-12-06T07:04:14.098829+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -141351,12 +141351,20 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T06:56:32.775306+00:00",
-      "summary": "Native asmdecl and modernize are qualified on AMD64 and ARM64. Each architecture retains 836 passing results and passes all 63 previously nonpassing targets on the corrected fork revision. Buildifier and two independent source reviews passed. The folded review branch has the identical source tree. The native importcomment probe passed on AMD64 using a declared go.mod. The migration projection removes the legacy registration and plumbing, and its focused tests, ARM64 build, and formatting passed. The rules_go module-input fixture passed. The fieldalignment declaration directives and HostLayout guard passed focused checks. The dual-ISA corpus is collecting the remaining findings.",
+      "updatedAt": "2026-12-06T07:04:14.098829+00:00",
+      "summary": "Native asmdecl and modernize are qualified on AMD64 and ARM64. Each architecture retains 836 passing results and passes all 63 previously nonpassing targets on the corrected fork revision. Buildifier and two independent source reviews passed. The folded review branch has the identical source tree. The native importcomment probe passed on AMD64 using a declared go.mod. The migration projection removes the legacy registration and plumbing, and its focused tests, ARM64 build, and formatting passed. The rules_go module-input fixture passed. The fieldalignment declaration directives and HostLayout guard passed focused checks. The 899-target diagnostic build finished on both architectures with 532 distinct fieldalignment locations: 380 authored, 113 generated protobuf, and 39 other generated. No findings remain at the 20 annotated declarations or in the previously diagnosed FUSE ABI file. This build collected diagnostics with validation enforcement disabled. Native checkconst still lacks facts or complete type exports for four internal/abi assertions in pkg/state.",
       "links": [
         {
           "label": "Review the exact current source range",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529"
+        },
+        {
+          "label": "Native checkconst fact-transfer probe",
+          "url": "https://app.buildbuddy.io/invocation/19af4167-8db0-4a87-863b-fa0cedc88c46"
+        },
+        {
+          "label": "Compiler type fallback: four state assertions still lack metadata",
+          "url": "https://app.buildbuddy.io/invocation/77f5c327-2bed-4b46-9a34-eb5eac93e8c8"
         },
         {
           "label": "Native fieldalignment qualification source",
@@ -141600,10 +141608,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e57a53880c3a64d684dbd28cd1ca39d2414b2529",
-        "curatedAt": "2026-12-06T06:56:32.775306+00:00",
-        "stage": "Fieldalignment corpus collecting after focused layout checks",
-        "nextAction": "Read the dual-ISA corpus and classify remaining findings with actual layout and serialization contracts. Keep the main source link on the folded audit and preserve the legacy check until the native coverage is demonstrated.",
-        "recheckCondition": "The fieldalignment corpus finishes or an upstream rules_go prerequisite advances.",
+        "curatedAt": "2026-12-06T07:04:14.098829+00:00",
+        "stage": "Fieldalignment corpus inventoried",
+        "nextAction": "Classify 380 authored findings and identify generator-specific layout contracts. Keep checkconst in the legacy driver while resolving missing standard-library types or facts for the state package.",
+        "recheckCondition": "A focused fieldalignment batch is qualified, the checkconst facts path is proved, or a rules_go prerequisite advances.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147364,8 +147372,8 @@
       "url": "https://github.com/google/gvisor/pull/18247",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-06T06:17:39.461270+00:00",
-      "summary": "Open and mergeable. All GitHub checks completed successfully or were skipped. First Pass and required review remain pending.",
+      "updatedAt": "2026-12-06T07:04:14.098829+00:00",
+      "summary": "Open and mergeable at 3512c53df. First Pass and all required checks passed. Upstream review remains pending.",
       "evidence": [
         {
           "label": "Verified production render outputs",
@@ -147376,10 +147384,10 @@
         "owner": "root",
         "sourceHead": "3512c53df6df335a75bd9c61eadea2861119d193",
         "observedAt": "2026-12-06T06:17:39.461270+00:00",
-        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
-        "stage": "Published; upstream CI and review",
-        "nextAction": "Read First Pass and respond to upstream review.",
-        "recheckCondition": "Required checks complete or new feedback arrives."
+        "curatedAt": "2026-12-06T07:04:14.098829+00:00",
+        "stage": "Required CI passed; upstream review pending",
+        "nextAction": "Respond to upstream review when it arrives.",
+        "recheckCondition": "New feedback, head change, or required-check regression."
       }
     }
   ],
@@ -192706,5 +192714,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T06:56:32.775306+00:00"
+  "updatedAt": "2026-12-06T07:04:14.098829+00:00"
 }
