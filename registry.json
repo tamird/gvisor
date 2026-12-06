@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:17:30.045Z",
+    "updatedAt": "2026-12-06T23:29:38.258Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148140,12 +148140,12 @@
       "group": "analysis",
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-sync-typed-atomics",
-      "title": "Mark the Gate and SeqCount counters as atomic",
-      "status": "qualifying",
-      "head": "2661b33d36d5a9fc8e0034f8acbc7fe8cb03ff9f",
-      "url": "https://github.com/tamird/gvisor/commit/2661b33d3",
-      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
-      "summary": "Typed Gate and SeqCount atomics passed sync tests and both dual-architecture NoGo targets.",
+      "title": "Use typed atomics for the Gate and SeqCount counters",
+      "status": "Needs contributor review",
+      "head": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
+      "url": "https://github.com/tamird/gvisor/commit/09376b57b",
+      "updatedAt": "2026-12-06T23:29:38.258Z",
+      "summary": "Sync tests, NoGo on both architectures, and two independent reviews passed. The AMD64 same-source control was stable. Benchstat detected no significant differences in the five existing Gate and SeqCount workloads, with 24 samples per arm. The current commit changes only the message from the qualified revision.",
       "evidence": [
         {
           "label": "Native analyzer comparison on both architectures",
@@ -148162,12 +148162,28 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Check generated code and review the typed atomic change.",
-        "recheckCondition": "Generated-code comparison and independent review complete.",
+        "nextAction": "On contributor approval, add DCO and open the PR.",
+        "recheckCondition": "Contributor decision or a changed integration input.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
-          "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d"
-        ]
+          "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d",
+          "https://app.buildbuddy.io/invocation/a8791e50-4801-4d61-846b-69dc88d0aaa2",
+          "https://app.buildbuddy.io/invocation/7be2729d-5b4c-4698-a144-497361997702"
+        ],
+        "sourceHead": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
+        "observedAt": "2026-12-06T23:29:38.258Z",
+        "disposition": "Sync tests, NoGo on both architectures, and two independent reviews passed. The AMD64 same-source control was stable. Benchstat detected no significant differences in the five existing Gate and SeqCount workloads, with 24 samples per arm. The current commit changes only the message from the qualified revision."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
+        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+        "title": "Use typed atomics for the Gate and SeqCount counters",
+        "body": "The counters use atomic operations exclusively. Give them typed atomic\nfields so Checklocks recognizes those accesses without annotations.",
+        "url": "https://github.com/tamird/gvisor/commit/09376b57b",
+        "requestedAt": "2026-12-06T23:29:38.258Z",
+        "summary": "Open the one-commit PR? The typed counters preserve the existing operations and layout. Tests and independent review passed. [AMD64 benchstat](https://app.buildbuddy.io/invocation/7be2729d-5b4c-4698-a144-497361997702) reports no significant changes in five existing benchmarks."
       }
     },
     {
@@ -193852,5 +193868,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:17:30.045Z"
+  "updatedAt": "2026-12-06T23:29:38.258Z"
 }
