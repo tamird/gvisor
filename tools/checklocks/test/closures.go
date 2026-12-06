@@ -456,7 +456,8 @@ func testClosureBranchLocks(tc *oneGuardStruct, cond bool) {
 	tc.mu.Unlock()
 }
 
-func testRepeatedBranchLock(tc *oneGuardStruct, cond bool) {
+func testRepeatedBranchLock(tc *oneGuardStruct, flags int) {
+	cond := flags&1 != 0
 	if cond {
 		tc.mu.Lock()
 	}
