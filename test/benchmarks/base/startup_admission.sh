@@ -18,8 +18,15 @@ paired=$4
 benchstat=$5
 unset GITHUB_TOKEN
 
+
+command_for() {
+  jq -cn --arg binary "$benchmark" --arg runtime "$1" '
+    [$binary, "-test.run=^$", "-test.bench=^BenchmarkStartupEmpty$", "-test.benchtime=5x",
+     "--runtime=" + $runtime, "--config_path=/etc/docker/daemon.json", "--pgo-benchmarks=false"]'
+}
+baseline=$(command_for benchmark-baseline)
+candidate=$(command_for benchmark-candidate)
 "$host" --compare --products "$products" -- "$paired" \
-  -control-only -benchstat "$benchstat" -visit-timeout 1m -iterations 5 -metric-units sec/op \
-  -cases '{"//test/benchmarks/base:startup_admission_test":["StartupEmpty"]}' -- \
-  "$benchmark" -test.run='^$' -test.bench='^BenchmarkStartupEmpty$' -test.benchtime=5x \
-  --runtime=benchmark-candidate --config_path=/etc/docker/daemon.json --pgo-benchmarks=false
+  -benchstat "$benchstat" -visit-timeout 1m -iterations 5 -metric-units sec/op \
+  -cases '{"//test/benchmarks/base:startup_admission_test":["StartupEmpty"]}' \
+  -a "$baseline" -b "$candidate"
