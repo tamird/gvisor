@@ -995,11 +995,12 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
-		if value, ok := inst.(*ssa.BinOp); ok {
-			if _, tracked := ls.conditions[value]; tracked {
-				// A loop can evaluate the same SSA comparison again.
+		switch value := inst.(type) {
+		case *ssa.BinOp, *ssa.Call:
+			if _, tracked := ls.conditions[value.(ssa.Value)]; tracked {
+				// A loop can evaluate the same comparison or call again.
 				ls.modify()
-				delete(ls.conditions, value)
+				delete(ls.conditions, value.(ssa.Value))
 			}
 		}
 		rv, rls = pc.checkInstruction(inst, ls)
@@ -1050,8 +1051,8 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 			if len(lff.TryAcquires) > 0 {
 				result, known := ls.booleanValue(rv.Results[0])
 				for name, acquire := range lff.TryAcquires {
-					if acquire.Retained != nil && !known {
-						pc.maybeFail(rvPos, "cannot verify retained lock without a known result")
+					if !known {
+						pc.maybeFail(rvPos, "cannot verify a try-acquire lock without a known result")
 						failed = true
 						continue
 					}
@@ -1061,12 +1062,12 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 						pc.maybeFail(rvPos, "lock %s cannot be resolved", name)
 						continue
 					}
-					if known && result != acquire.Success {
+					if result != acquire.Success {
 						continue
 					}
 					// Match unconditional return states after accounting for
 					// locks transferred by the conditional contract.
-					if key, ok := rls.unlockField(lock, guard.Exclusive); known && !ok {
+					if key, ok := rls.unlockField(lock, guard.Exclusive); !ok {
 						if !forced {
 							pc.maybeFail(rvPos, "return %t without holding lock %s (%s) %s", result, name, key, exclusiveStr(guard.Exclusive))
 							failed = true
@@ -1143,6 +1144,9 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		switch cond.(type) {
 		case *ssa.Parameter, *ssa.BinOp:
 			condition = cond
+		}
+		if len(conditional.TryAcquires) != 0 {
+			condition, negated = tryCall, tryNegated
 		}
 	}
 	// Analyze all possible successors.

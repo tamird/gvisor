@@ -34,7 +34,10 @@ func (m *CrossGoroutineMutex) Unlock() {
 // otherwise. TryLock does not block.
 // +checklockstryacquire:true:m
 func (m *CrossGoroutineMutex) TryLock() bool {
-	return m.m.TryLock()
+	if m.m.TryLock() {
+		return true // +checklocksforce: The standard library TryLock acquired the mutex.
+	}
+	return false
 }
 
 // Mutex is a mutual exclusion lock. The zero value for a Mutex is an unlocked

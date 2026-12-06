@@ -102,6 +102,11 @@ func (tc *oneReadGuardStruct) badConditionalWrite() bool {
 	return true // +checklocksfail=without holding lock
 }
 
+// +checklockstryacquire:true:tc.mu
+func (tc *oneReadGuardStruct) unknownConditionalWrite(result bool) bool {
+	return result // +checklocksfail=cannot verify a try-acquire lock
+}
+
 // +checklockstryacquire:true:tc.mu:tc.internal
 func (tc *oneReadGuardStruct) missingInternalLock() bool {
 	tc.mu.Lock()

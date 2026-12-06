@@ -208,8 +208,8 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     Use `false` when that value indicates success. The caller must branch
     immediately on the result of a direct, statically resolved call or its
     negation to use this contract.
-    Checklocks verifies the lock state at returns whose Boolean value it can
-    determine and trusts the declaration for other returns.
+    Checklocks must determine the Boolean value on every return to verify
+    the conditional lock state.
     A trailing `+checklocksforce` on a known successful return can assert
     acquisition by a primitive the analyzer cannot model. Checks for retained
     and unexpected locks still apply.
