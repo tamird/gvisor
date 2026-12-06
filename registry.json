@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:55:36.207Z",
+    "updatedAt": "2026-12-06T23:02:16.135Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148256,7 +148256,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "nextAction": "Follow native CI and maintainer review on rules_go #4826.",
+        "nextAction": "Follow the native PR record for the test-only amendment and review.",
         "recheckCondition": "New check, review, head or merge event.",
         "curatedAt": "2026-12-06T22:41:14.568Z",
         "stage": "Published"
@@ -148370,6 +148370,48 @@
         "recheckCondition": "New check, review, head or merge event.",
         "curatedAt": "2026-12-06T22:41:14.568Z",
         "stage": "Published"
+      }
+    },
+    {
+      "id": "pr:bazel-contrib/rules_go:4826",
+      "type": "pr",
+      "group": "analysis",
+      "repo": "bazel-contrib/rules_go",
+      "number": 4826,
+      "title": "Honor NoGo suppressions in Go assembly",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4826",
+      "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+      "status": "open",
+      "updatedAt": "2026-12-06T23:02:16.135Z",
+      "summary": "A test-only revision addresses the same-line directive coverage gap in the current-head review.",
+      "links": [
+        {
+          "label": "Current-head review",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4826#pullrequestreview-6213673940"
+        },
+        {
+          "label": "Passing existing NoGo fixture",
+          "url": "https://app.buildbuddy.io/invocation/12e8e73f-624f-4dbf-99a6-fc878b520878"
+        }
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
+        "baseHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+        "url": "https://github.com/tamird/rules_go/commit/6c1860fda",
+        "title": "Cover a trailing assembly directive in #4826",
+        "body": "Add a trailing directive to the existing assembly fixture. The diagnostic on that line is suppressed, and the adjacent unsuppressed diagnostic remains visible.",
+        "summary": "Amend #4826 with the three-line fixture adjustment? The existing remote integration test passed.",
+        "requestedAt": "2026-12-06T23:02:16.135Z",
+        "replyBody": "Added a trailing directive to the existing fixture and kept the adjacent unsuppressed diagnostic as a control.\n\nPosted by Codex on behalf of @tamird."
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+        "stage": "Awaiting publication decision",
+        "nextAction": "Push the exact approved test-only change and reply on #4826.",
+        "recheckCondition": "Contributor decision, PR head change or new review."
       }
     }
   ],
@@ -193805,5 +193847,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:55:36.207Z"
+  "updatedAt": "2026-12-06T23:02:16.135Z"
 }
