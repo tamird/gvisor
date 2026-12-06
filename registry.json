@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:38:46.156980+00:00",
+    "updatedAt": "2026-12-06T14:43:00.762021+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114649,13 +114649,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "research/tcp-keepalive-clock-wake",
-      "head": "f069808da1b9876130c7a853fe2fbb9f815d8519",
+      "head": "a9c579685e406aefe866f702d738ff647aeb848e",
       "title": "Consume TCP timer wakeups before handling expiry",
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T13:10:19.388502+00:00",
-      "summary": "Public head f069808da is conflicted. Standalone a9c579685 covers the landed delayed-ACK timer in both fresh initialization and restoration. Exact tcp_test and the AMD64 delayed ACK, ACK timing and RACK targets passed. Independent review found no runtime blocker. The allocation optimization is a separate patch.",
+      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
+      "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114728,10 +114728,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public head f069808da is conflicted. Standalone a9c579685 covers the landed delayed-ACK timer in both fresh initialization and restoration. Exact tcp_test and the AMD64 delayed ACK, ACK timing and RACK targets passed. Independent review found no runtime blocker. The allocation optimization is a separate patch.",
-        "nextAction": "Tamir reviews the exact amendment. Root rechecks the public head and current master before any approved delivery.",
+        "sourceHead": "a9c579685e406aefe866f702d738ff647aeb848e",
+        "observedAt": "2026-12-06T14:43:00.762021+00:00",
+        "disposition": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
+        "nextAction": "Check exact-head CI and incoming review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114757,7 +114757,7 @@
           "https://app.buildbuddy.io/invocation/0c2f5a17-43d3-499e-bfc3-123b7aaf752c",
           "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
         ],
-        "mergeable": "CONFLICTING",
+        "mergeable": "MERGEABLE",
         "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
         "attentionDispositions": [
           {
@@ -114784,7 +114784,7 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T13:10:19.388502+00:00",
+        "curatedAt": "2026-12-06T14:43:00.762021+00:00",
         "currentConflictRequirements": {
           "state": "Public conflict reconciled on fork; substantive source review remains",
           "owner": "root"
@@ -114873,18 +114873,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Update #17286 to account for the delayed-ACK timer?",
-        "head": "a9c579685e406aefe866f702d738ff647aeb848e",
-        "baseHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
-        "url": "https://github.com/tamird/gvisor/commit/a9c579685",
-        "requestedAt": "2026-12-06T13:10:19.388502+00:00",
-        "summary": "One commit clears the conflict and applies the timer wakeup fix to delayed ACK.",
-        "body": "The new delayed-ACK timer now uses the same wakeup handling on setup and restore. TCP package tests and the AMD64 delayed-ACK, ACK timing and RACK suites passed. Independent source review found no runtime blocker. The keepalive packetimpact regression ran on the earlier revision. The PR description will include COMPATIBILITY:SYNTHETIC because no affected real-world application has been identified. Approval includes DCO.\n\n`git range-diff f069808da^! a9c579685^!`"
-      }
+      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes."
     },
     {
       "id": "pr:17287",
@@ -141582,12 +141571,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
+      "head": "8e324a59548f43d363b126ab2f04c37cb852b729",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...c064fb486",
+      "url": "https://github.com/tamird/gvisor/commit/8e324a595",
       "status": "Source review available",
-      "updatedAt": "2026-12-06T14:24:45.158204+00:00",
-      "summary": "The 49-commit source range adds native checkconst to the previous asmdecl, modernize, fieldalignment, inline, checkimports and checkaligned work. The exact analyzer sources passed all 899 targets on each architecture in the integrated BuildBuddy projection. Standalone testing of this review branch requires the rules_go suppliers. Native Checklocks and existing runtime/performance holds remain separate.",
+      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
+      "summary": "The combined 49-commit review is superseded. The separate NoGo cutover starts with the dependency upgrade, ahead of the analyzer audit.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141875,9 +141864,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T14:24:45.158204+00:00",
+        "curatedAt": "2026-12-06T14:43:00.762021+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Tamir can review the complete source range while root follows rules_go supplier delivery and the existing runtime and performance gates.",
+        "nextAction": "Separate existing analyzer behavior from new checks. Verify the documented binary, policy, caching, CI and internal consumer requirements before retiring the legacy driver.",
         "recheckCondition": "Source feedback, supplier review or landing, or changed runtime or performance evidence.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -142068,7 +142057,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "Exact public36-commit x/tools source4ac has full899 PASSED targets/XML cases on each ISA, all valid remote test-cache hits with zero skips/failures/errors. Paired FUSE33-case socketpair/fake-server fixtures passed, including the three host-backed read/write cases. Actual /dev/fuse mount/mmap, workload/performance and ARM64 KVM holds remain separate. Older timing products are not rebound to4ac; no publication approval inferred.",
+        "disposition": "The combined 49-commit review is superseded. The separate NoGo cutover starts with the dependency upgrade, ahead of the analyzer audit.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -142829,18 +142818,7 @@
           }
         }
       },
-      "ref": "audit/x-tools-native-nogo-checkconst",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "requestedAt": "2026-12-06T14:24:45.158204+00:00",
-        "head": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "baseHead": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-        "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...c064fb486",
-        "title": "Review the full x/tools and native NoGo stack",
-        "summary": "Review the 49-commit comparison through c064fb486.",
-        "body": "The integrated BuildBuddy projection passed all 899 analyzer targets on AMD64 and ARM64. The comparison includes the analyzer audit and native rules_go migrations through checkconst. This asks for source feedback only. Standalone testing still depends on the rules_go patches, and runtime and performance gates remain open."
-      }
+      "ref": "audit/x-tools-native-nogo-checkconst"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -147756,12 +147734,12 @@
       "group": "analysis",
       "repo": "tamird/rules_go",
       "ref": "prototype/nogo-stdlib-archives",
-      "head": "797a0ad653e0dafd0332c0076550950b648e5cf7",
+      "head": "c64c8be7a367a605496ea7cb4c4c5ba82bb2dfec",
       "title": "Expose target SDK archives to nogo analyzers",
-      "url": "https://github.com/tamird/rules_go/commit/797a0ad65",
+      "url": "https://github.com/tamird/rules_go/commit/c64c8be7a",
       "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T08:05:05.744277+00:00",
-      "summary": "Existing builder and NoGo integration tests passed on the exact rules_go revision. The equivalent gVisor overlay passed amd64 normal and race validation.",
+      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
+      "summary": "Revised the signature, call and commit message. The message names gVisor checkconst and explains the per-invocation SDK archive directory.",
       "evidence": [
         {
           "label": "Exact rules_go tests",
@@ -147772,23 +147750,13 @@
           "url": "https://app.buildbuddy.io/invocation/e4dddbc5-f48f-4d02-931c-105938486044"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "797a0ad653e0dafd0332c0076550950b648e5cf7",
-        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
-        "url": "https://github.com/tamird/rules_go/commit/797a0ad65",
-        "title": "Expose target SDK archives to nogo analyzers",
-        "body": "gVisor checkconst validates layout assertions against internal/abi declarations even in packages that cannot import internal/abi directly. Give nogo analyzers the directory containing the SDK archives already declared by the analysis action. Use the compiler install suffix so the directory follows the target architecture and instrumentation mode.",
-        "summary": "Open the standalone rules_go PR for this commit?",
-        "requestedAt": "2026-12-06T08:05:05.744277+00:00"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "797a0ad653e0dafd0332c0076550950b648e5cf7",
-        "curatedAt": "2026-12-06T08:05:05.744277+00:00",
-        "nextAction": "Open the upstream rules_go PR after approval.",
-        "recheckCondition": "Contributor decision or change to the rules_go supplier base."
+        "curatedAt": "2026-12-06T14:43:00.762021+00:00",
+        "nextAction": "Verify formatting and the SDK archive interface before reopening source review. Existing builder and checkconst results apply to the earlier equivalent implementation.",
+        "recheckCondition": "Contributor decision or change to the rules_go supplier base.",
+        "disposition": "Revised the signature, call and commit message. The message names gVisor checkconst and explains the per-invocation SDK archive directory."
       }
     },
     {
@@ -147836,23 +147804,23 @@
       "type": "branch",
       "repo": "tamird/with_cfg.bzl",
       "ref": "qualification/test-frontend-transition",
-      "head": "2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+      "head": "188afb4645f7d30db0ba6653ada61c8328a05eff",
       "title": "Support transitions on the test frontend",
-      "url": "https://github.com/tamird/with_cfg.bzl/commit/2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+      "url": "https://github.com/tamird/with_cfg.bzl/commit/188afb464",
       "group": "bazel",
       "status": "awaiting contributor review",
       "summary": "The existing args and runfiles fixture passed on Bazel 9.0.0 and 7.6.1. The amended commit passed the declared library build and Buildifier. A fresh remote gVisor cgroup-v1 test passed with the equivalent supplier implementation and restored the worker mount and subtree state.",
-      "updatedAt": "2026-12-06T10:08:35.286975+00:00",
+      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+        "head": "188afb4645f7d30db0ba6653ada61c8328a05eff",
         "baseHead": "31fd94a3a7d05c7fa590c59ea54eac5aa8a5e96a",
-        "url": "https://github.com/tamird/with_cfg.bzl/commit/2f8fc75fe84af03b0279282ce70e695c2aae6a1c",
+        "url": "https://github.com/tamird/with_cfg.bzl/commit/188afb464",
         "title": "Support transitions on the test frontend",
-        "body": "with_cfg can configure the wrapped test rule, but Bazel creates the TestRunner action from its outer wrapper. Allow callers to extend the wrapper so an incoming transition can set the test environment or launcher options while preserving argument and runfiles forwarding.",
+        "body": "The fixture shows why this is needed: a transition on the wrapped rule cannot set --test_env on the outer TestRunner. Transition the frontend so the environment reaches TestRunner while argument and runfiles forwarding stay intact. This revision changes only the commit message.",
         "summary": "Open the standalone with_cfg PR for this commit?",
-        "requestedAt": "2026-12-06T10:08:35.286975+00:00"
+        "requestedAt": "2026-12-06T14:43:00.762021+00:00"
       },
       "followup": {
         "owner": "root",
@@ -193279,5 +193247,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:38:46.156980+00:00"
+  "updatedAt": "2026-12-06T14:43:00.762021+00:00"
 }
