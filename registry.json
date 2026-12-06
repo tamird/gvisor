@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:45:28Z",
+    "updatedAt": "2026-12-06T18:50:41Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10922,7 +10922,8 @@
           "https://github.com/tamird/gvisor/actions/runs/42898754604/artifacts/13805865588",
           "https://github.com/tamird/gvisor/actions/runs/42903509344/artifacts/13804725740",
           "https://github.com/tamird/gvisor/commit/244ef8019",
-          "https://github.com/tamird/gvisor/commit/bcb5de5b2"
+          "https://github.com/tamird/gvisor/commit/bcb5de5b2",
+          "https://app.buildbuddy.io/invocation/9a9f222c-945f-4fab-bc89-da1f87736fa6"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -141528,8 +141529,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T18:45:28Z",
-      "summary": "The fork cutover now moves seven source analyzers in one commit, including inline-only nilness. Its source tree is identical to the qualified revision. Prerequisite PRs remain open. The AMD64 unsafeptr probe exposed 37 distinct findings among 41 selected targets. Host GCC header validation prevented full coverage.",
+      "updatedAt": "2026-12-06T18:50:41Z",
+      "summary": "The fork cutover now moves seven source analyzers in one commit, including inline-only nilness. Its source tree is identical to the qualified revision. Prerequisite PRs remain open. The AMD64 unsafeptr probe exposed 37 distinct findings among 41 selected targets. Host GCC header validation prevented full coverage. A same-worker zlib control confirmed shared cache reuse of GCC 13 header paths on a GCC 9 runner. The C++ compile/link-only cache exception passed while retaining 330 remote cache hits. The dual-architecture diagnostic is running with that exception.",
       "links": [
         {
           "label": "Squashed seven-analyzer cutover",
@@ -141766,6 +141767,18 @@
         {
           "label": "Native unsafeptr exception diagnostic",
           "url": "https://app.buildbuddy.io/invocation/b78a759d-ddc7-4dd6-8bd1-dfe0356d3fb3"
+        },
+        {
+          "label": "Zlib shared cache control",
+          "url": "https://app.buildbuddy.io/invocation/9a9f222c-945f-4fab-bc89-da1f87736fa6"
+        },
+        {
+          "label": "C++-only cache recovery",
+          "url": "https://app.buildbuddy.io/invocation/018765ea-ff66-4849-933c-ee76c4b3dee5"
+        },
+        {
+          "label": "Dual-architecture unsafeptr diagnostic",
+          "url": "https://app.buildbuddy.io/invocation/a102d643-488c-47d8-879f-1d763ad2960f"
         }
       ],
       "evidence": [
@@ -141876,7 +141889,7 @@
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
         "nextAction": "Keep native NoGo workspace-scoped until a migration preserves analyzer-specific dependency coverage and the SDK source checks. On the BigQuery graph, global validation adds 263 external checks and exposes 151 existing third-party findings. The standard library remains a separate build action. Review each real unsafeptr exception before adding an inline annotation. Complete remaining AMD64 and ARM64 coverage with a matching host C toolchain.",
-        "recheckCondition": "Prerequisite review or evidence of equivalent per-analyzer repository and SDK coverage.",
+        "recheckCondition": "Terminal dual-architecture diagnostic, prerequisite review, or evidence of equivalent analyzer repository coverage.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -193379,5 +193392,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:45:28Z"
+  "updatedAt": "2026-12-06T18:50:41Z"
 }
