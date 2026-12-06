@@ -169,10 +169,12 @@ func (q *LinuxQueue) Wait(cs []Completion, minCompletions int) ([]Completion, er
 }
 
 func (q *LinuxQueue) ring() *linux.AIORing {
+	//nolint:unsafeptr // io_setup returns the address of the kernel-mapped ring.
 	return (*linux.AIORing)(unsafe.Pointer(q.ctxID))
 }
 
 // Preconditions: idx < q.ring().Nr.
 func (q *LinuxQueue) ringAt(idx uint32) *linux.IOEvent {
+	//nolint:unsafeptr // The event is inside the kernel-mapped ring.
 	return (*linux.IOEvent)(unsafe.Pointer(q.ctxID + uintptr(q.ring().HeaderLength) + uintptr(idx)*unsafe.Sizeof(linux.IOEvent{})))
 }
