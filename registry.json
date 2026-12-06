@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:38:47.381445+00:00",
+    "updatedAt": "2026-12-06T17:51:50.027Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7590,7 +7590,7 @@
           "artifact": 15070593278,
           "pairs": 24,
           "baselineNs": 589.7,
-          "candidateNs": 526.0,
+          "candidateNs": 526,
           "changePercent": -10.8,
           "bytesPerOp": 8,
           "allocsPerOp": 1,
@@ -20049,7 +20049,7 @@
             247
           ],
           "benchstat": {
-            "A_Mbps": 20.0,
+            "A_Mbps": 20,
             "B_Mbps": 20.15,
             "perArmUncertaintyPercent": 2,
             "p": 0.81
@@ -21039,7 +21039,7 @@
             "modeComparison": {
               "CLOCK_MONOTONIC": {
                 "calibratedNs": 20.85,
-                "referenceNs": 6091.0,
+                "referenceNs": 6091,
                 "referenceFactorApprox": 292,
                 "p": "<0.001",
                 "nPerArm": 10
@@ -21198,7 +21198,7 @@
           "modeComparison": {
             "CLOCK_MONOTONIC": {
               "calibratedNs": 20.85,
-              "referenceNs": 6091.0,
+              "referenceNs": 6091,
               "referenceFactorApprox": 292,
               "p": "<0.001",
               "nPerArm": 10
@@ -73340,7 +73340,7 @@
           },
           "FD64": {
             "baselineUs": 550.4,
-            "otherArmUs": 545.0,
+            "otherArmUs": 545,
             "medianChangePercent": -0.98,
             "p": 0.911
           },
@@ -103927,7 +103927,7 @@
             "textPercent": -0.25,
             "text95IntervalPercent": [
               -1.49,
-              1.0
+              1
             ],
             "HTMLPercent": 1.43,
             "HTML95IntervalPercent": [
@@ -129483,7 +129483,7 @@
           "Go_runtime_55727": {
             "attempts": 9,
             "unsuccessfulExecutionSeconds": 2761.6,
-            "finalSuccessSeconds": 853.0,
+            "finalSuccessSeconds": 853,
             "gapsSeconds": 9.1,
             "passingJob": "01a20a08-868a-4616-90e6-d713620cebc6",
             "target": "//test/runtimes:go1.22",
@@ -131239,11 +131239,11 @@
           },
           "localControls": [
             {
-              "seconds": 143.0,
+              "seconds": 143,
               "run": "https://github.com/tamird/gvisor/actions/runs/47409728487"
             },
             {
-              "seconds": 145.0,
+              "seconds": 145,
               "run": "https://github.com/tamird/gvisor/actions/runs/47409733067"
             }
           ],
@@ -141511,13 +141511,21 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
+      "head": "4d88782f1462366f9da0434cfc8f0f64d3bc15c3",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3fad19c91",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...4d88782f1",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T17:38:47.381445+00:00",
-      "summary": "Separate the driver cutover from the analyzer audit. Native NoGo has distinct output paths and the first two existing source analyzers are qualifying. rules_go #4822 merged and #4821 remains open.",
+      "updatedAt": "2026-12-06T17:51:50.027Z",
+      "summary": "The first native NoGo cutover qualifies six existing checks without Go consumer changes. Five independent changes form its octopus parent. The rules_go pin uses upstream source and its canonical dependency license audit is running.",
       "links": [
+        {
+          "label": "Six-check native cutover",
+          "url": "https://app.buildbuddy.io/invocation/2ffd0be0-a240-43b2-8eba-0dafd6e1e683"
+        },
+        {
+          "label": "rules_go upgrade dependency license audit",
+          "url": "https://app.buildbuddy.io/invocation/797c93af-12c9-44cf-a273-f228c30d2974"
+        },
         {
           "label": "Review all 48 commits",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a"
@@ -141806,8 +141814,8 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Verify the native checkaligned/checkimports migration with the upstream x/tools fact decoder backport.",
-        "recheckCondition": "Source-driver qualification completes or supplier coverage changes.",
+        "nextAction": "Finish dependency license verification and standalone reviews. Migrate remaining analyzers as their existing policies can be carried across.",
+        "recheckCondition": "License audit result or standalone review milestone.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142418,9 +142426,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.6895e-06,
+              "a": 0.0000036895,
               "aCI": "1%",
-              "b": 3.7015e-06,
+              "b": 0.0000037015,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -142430,9 +142438,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0075e-06,
+              "a": 0.0000010075,
               "aCI": "2%",
-              "b": 1.0035000000000002e-06,
+              "b": 0.0000010035000000000002,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -142442,9 +142450,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.0910000000000002e-06,
+              "a": 0.0000010910000000000002,
               "aCI": "2%",
-              "b": 1.0960000000000002e-06,
+              "b": 0.0000010960000000000002,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -142454,9 +142462,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.031e-06,
+              "a": 0.000001031,
               "aCI": "3%",
-              "b": 1.0395e-06,
+              "b": 0.0000010395,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -142502,9 +142510,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.7095000000000002e-06,
+              "a": 0.0000037095000000000002,
               "aCI": "1%",
-              "b": 3.7075000000000005e-06,
+              "b": 0.0000037075000000000005,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -142514,9 +142522,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0265e-06,
+              "a": 0.0000010265,
               "aCI": "2%",
-              "b": 1.0215e-06,
+              "b": 0.0000010215,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -142526,9 +142534,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.088e-06,
+              "a": 0.000001088,
               "aCI": "1%",
-              "b": 1.0935000000000002e-06,
+              "b": 0.0000010935000000000002,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -142538,9 +142546,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.029e-06,
+              "a": 0.000001029,
               "aCI": "2%",
-              "b": 1.0435e-06,
+              "b": 0.0000010435,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -142584,12 +142592,12 @@
             }
           ],
           "primaryMedian95CIRoundedMax": {
-            "aa": 3.0,
-            "ab": 3.0
+            "aa": 3,
+            "ab": 3
           },
           "ancillaryMedian95CIRoundedMax": {
-            "aa": 5.0,
-            "ab": 4.0
+            "aa": 5,
+            "ab": 4
           },
           "precisionNote": "Reported percentages are rounded per-arm median95%CIs, not simultaneous confidence bounds on the change; rounded0% is not zero variance.",
           "freshControlPlacement": "Actual matched cohort ran on one Xeon Platinum8370C worker with fresh co-located A/A; N1 admission used a different worker. No historical stability transferred.",
@@ -142778,7 +142786,7 @@
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         }
       },
-      "ref": "audit/x-tools-native-nogo-checkconst"
+      "ref": "review/nogo-rules-go-cutover"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -147790,31 +147798,20 @@
       "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope builder environment settings to child commands",
-      "status": "awaiting contributor review",
+      "status": "Agent work",
       "head": "89ec5c79e2600a5e544c6c1114ddb9d5ae797c3b",
-      "url": "https://github.com/tamird/rules_go/commit/89ec5c79e",
-      "updatedAt": "2026-12-06T17:34:42.180095+00:00",
-      "summary": "The builder uses child-specific environments and resolves GOROOT once. Callers can distinguish an omitted variable from an explicitly empty one.",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
+      "updatedAt": "2026-12-06T17:51:50.027Z",
+      "summary": "Opened #4824 at the approved head. Its #4822 conflict is resolved in 85ee6a6d1, preserving the new non-Go inputs. Qualification is running.",
       "followup": {
         "owner": "root",
-        "nextAction": "Open the standalone rules_go PR after contributor approval.",
-        "recheckCondition": "Contributor decision or upstream integration change.",
+        "nextAction": "Verify the conflict resolution qualification, push it with an exact lease, and notify reviewers.",
+        "recheckCondition": "Native qualification finishes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/1a2715cd-6a2f-4211-9d35-0eea5bc03ef9"
+          "https://app.buildbuddy.io/invocation/e8c124b6-a3f2-4288-a760-59202e15b7ac"
         ]
       },
-      "ref": "review/child-command-environments-next",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "89ec5c79e2600a5e544c6c1114ddb9d5ae797c3b",
-        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
-        "url": "https://github.com/tamird/rules_go/commit/89ec5c79e",
-        "requestedAt": "2026-12-06T17:34:42.180095+00:00",
-        "title": "Scope builder environment settings to child commands",
-        "summary": "Open a standalone rules_go PR?",
-        "body": "Both import-config helpers now take the validated builder environment. Five Linux integration tests passed on this revision, including path mapping, stdlib, cgo and NoGo. The existing reverse iteration keeps compatibility with the Go 1.21 SDK exercised by rules_go."
-      }
+      "ref": "review/child-command-environments-next"
     },
     {
       "id": "branch:nogo-runtime-template-facts",
@@ -147885,17 +147882,17 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-inline-wrapper-suppressions",
-      "head": "974e718cd0d053af9f62b09b8215a888f62530dc",
-      "url": "https://github.com/tamird/gvisor/commit/974e718cd",
+      "head": "9cacc6edf90f204dd8995184a408319153b7b732",
+      "url": "https://github.com/tamird/gvisor/commit/9cacc6edf",
       "group": "analysis",
       "status": "awaiting contributor review",
       "title": "Report bound Checklocks calls at their source",
-      "updatedAt": "2026-12-06T17:38:47.381445+00:00",
+      "updatedAt": "2026-12-06T17:51:50.027Z",
       "summary": "Remove the positionless Checklocks filter and scope suppressions to verified callback diagnostics without hiding the enclosing call's lock check.",
       "evidence": [
         {
           "label": "Exact focused tests",
-          "url": "https://app.buildbuddy.io/invocation/b2d24e03-64cf-4aab-893d-6f0dd7ac2483"
+          "url": "https://app.buildbuddy.io/invocation/33cd99ca-178c-47e5-8394-faa8f211569e"
         },
         {
           "label": "Scoped direct-call diagnostic control",
@@ -147914,14 +147911,49 @@
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "974e718cd0d053af9f62b09b8215a888f62530dc",
+        "head": "9cacc6edf90f204dd8995184a408319153b7b732",
         "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "url": "https://github.com/tamird/gvisor/commit/974e718cd",
-        "requestedAt": "2026-12-06T17:38:47.381445+00:00",
+        "url": "https://github.com/tamird/gvisor/commit/9cacc6edf",
+        "requestedAt": "2026-12-06T17:51:50.027Z",
         "title": "Report bound Checklocks calls at their source",
         "summary": "Open a standalone gVisor PR?",
-        "body": "Ten focused tests and independent review passed. The direct-call negative control retained the mutex diagnostic on amd64 and arm64. The wider sweep remains incomplete because the runner could not build some C and systrap targets."
+        "body": "Ten focused tests and two independent reviews passed. The scoped Checklocks directive preserves the enclosing call diagnostic and can stay in place when rules_go provides the NoGo driver. Broader validation hit C and systrap toolchain failures."
       }
+    },
+    {
+      "id": "branch:nogo-linewriter-guard",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/nogo-linewriter-guard",
+      "head": "34f8b3f49aec3e47f0c33ee1f0dac307bcc0324f",
+      "title": "Annotate the linewriter emitter mutex guard",
+      "status": "awaiting contributor review",
+      "updatedAt": "2026-12-06T17:51:50.027Z",
+      "summary": "Declare the emitter mutex guard and retain the synchronous non-reentry contract.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the standalone PR after contributor approval.",
+        "recheckCondition": "Contributor decision."
+      },
+      "url": "https://github.com/tamird/gvisor/commit/34f8b3f49",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "34f8b3f49aec3e47f0c33ee1f0dac307bcc0324f",
+        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+        "url": "https://github.com/tamird/gvisor/commit/34f8b3f49",
+        "requestedAt": "2026-12-06T17:51:50.027Z",
+        "title": "Annotate the linewriter emitter mutex guard",
+        "summary": "Open a standalone gVisor PR?",
+        "body": "The functional tests, legacy NoGo on both architectures, and two independent reviews passed."
+      },
+      "evidence": [
+        {
+          "label": "Functional and NoGo validation",
+          "url": "https://app.buildbuddy.io/invocation/95e17b52-055a-492c-ae53-8171d96e1190"
+        }
+      ]
     }
   ],
   "edges": [
@@ -174118,6 +174150,29 @@
                 }
               }
             },
+            "15194": {
+              "head": "f0c92405bc0f6b19cb44561761e628160c4e0cf9",
+              "author": "NahumLitvin",
+              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
+              "comments": [
+                {
+                  "id": "IC_kwDOB9IlXs8AAAABsW8UWQ",
+                  "url": "https://github.com/gvisor/gvisor/pull/15194#issuecomment-7271814233",
+                  "body": "@konstantin-s-bogom friendly ping, rebased and switched to hostStallThreshold as you suggested. Mind taking another look?",
+                  "createdAt": "2026-11-30T07:30:43Z",
+                  "updatedAt": "2026-11-30T07:30:43Z",
+                  "author": {
+                    "login": "NahumLitvin"
+                  }
+                }
+              ],
+              "reviews": [],
+              "threads": [],
+              "threadInventoryComplete": true,
+              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
+              "owner": "NahumLitvin: author; konstantin-s-bogom: reviewer already pinged",
+              "nextAction": "Author already requested another look in comment7271814233 after rebasing and selecting hostStallThreshold. Await a substantive reviewer response or head change; no duplicate ping or reply."
+            },
             "15647": {
               "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
               "author": "tamird",
@@ -174286,29 +174341,6 @@
               "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
               "owner": "botirkhaltaev: any source revision/tests; root: review assessment",
               "nextAction": "Root assesses the two new checkpoint comments against author head eb64fdf149. Both threads are natively resolved/outdated at the read, with no changed head: that does not establish that guest/full-checkpoint serialization or CUDA pause-ownership concerns are fixed. Preserve sensitive-source holds; no implementation or qualification adopted."
-            },
-            "15194": {
-              "head": "f0c92405bc0f6b19cb44561761e628160c4e0cf9",
-              "author": "NahumLitvin",
-              "nativeReadAt": "2026-11-30T12:09:44.083024+00:00",
-              "comments": [
-                {
-                  "id": "IC_kwDOB9IlXs8AAAABsW8UWQ",
-                  "url": "https://github.com/gvisor/gvisor/pull/15194#issuecomment-7271814233",
-                  "body": "@konstantin-s-bogom friendly ping, rebased and switched to hostStallThreshold as you suggested. Mind taking another look?",
-                  "createdAt": "2026-11-30T07:30:43Z",
-                  "updatedAt": "2026-11-30T07:30:43Z",
-                  "author": {
-                    "login": "NahumLitvin"
-                  }
-                }
-              ],
-              "reviews": [],
-              "threads": [],
-              "threadInventoryComplete": true,
-              "limits": "Targeted post-snapshot native evidence; canonical snapshot remains 04:09Z. Reviewer-reported runtime outcomes are not independently reproduced by this task.",
-              "owner": "NahumLitvin: author; konstantin-s-bogom: reviewer already pinged",
-              "nextAction": "Author already requested another look in comment7271814233 after rebasing and selecting hostStallThreshold. Await a substantive reviewer response or head change; no duplicate ping or reply."
             }
           }
         },
@@ -176817,17 +176849,17 @@
           "qualificationScope": "Full corpus/FUSE proofs remain bound to 4ac; exact1f differs only one deleted URL comment and has its own final seven-case performance result. No sanity-test changes."
         },
         "terminalSourceLandings": {
-          "18013": {
-            "head": "d4b55cd9df05ea0519a124c00fd31f0f99468ec9",
-            "mergeCommit": "02a4d14d5d15b1ed15fb0e285fc59dd30dc3637b",
-            "mergedAt": "2026-11-30T20:05:11Z",
-            "url": "https://github.com/gvisor/gvisor/pull/18013"
-          },
           "17479": {
             "head": "a8328732a975736e1dbada0b81058afd61da268b",
             "mergeCommit": "1c332d846b25197673a773e4dc778eb826c1ba37",
             "mergedAt": "2026-11-30T20:05:24Z",
             "url": "https://github.com/gvisor/gvisor/pull/17479"
+          },
+          "18013": {
+            "head": "d4b55cd9df05ea0519a124c00fd31f0f99468ec9",
+            "mergeCommit": "02a4d14d5d15b1ed15fb0e285fc59dd30dc3637b",
+            "mergedAt": "2026-11-30T20:05:11Z",
+            "url": "https://github.com/gvisor/gvisor/pull/18013"
           }
         },
         "currentCPUAndMemoryEvidence": {
@@ -177397,9 +177429,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.6895e-06,
+              "a": 0.0000036895,
               "aCI": "1%",
-              "b": 3.7015e-06,
+              "b": 0.0000037015,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -177409,9 +177441,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0075e-06,
+              "a": 0.0000010075,
               "aCI": "2%",
-              "b": 1.0035000000000002e-06,
+              "b": 0.0000010035000000000002,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -177421,9 +177453,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.0910000000000002e-06,
+              "a": 0.0000010910000000000002,
               "aCI": "2%",
-              "b": 1.0960000000000002e-06,
+              "b": 0.0000010960000000000002,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -177433,9 +177465,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.031e-06,
+              "a": 0.000001031,
               "aCI": "3%",
-              "b": 1.0395e-06,
+              "b": 0.0000010395,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -177481,9 +177513,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.7095000000000002e-06,
+              "a": 0.0000037095000000000002,
               "aCI": "1%",
-              "b": 3.7075000000000005e-06,
+              "b": 0.0000037075000000000005,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -177493,9 +177525,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0265e-06,
+              "a": 0.0000010265,
               "aCI": "2%",
-              "b": 1.0215e-06,
+              "b": 0.0000010215,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -177505,9 +177537,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.088e-06,
+              "a": 0.000001088,
               "aCI": "1%",
-              "b": 1.0935000000000002e-06,
+              "b": 0.0000010935000000000002,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -177517,9 +177549,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.029e-06,
+              "a": 0.000001029,
               "aCI": "2%",
-              "b": 1.0435e-06,
+              "b": 0.0000010435,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -177563,12 +177595,12 @@
             }
           ],
           "primaryMedian95CIRoundedMax": {
-            "aa": 3.0,
-            "ab": 3.0
+            "aa": 3,
+            "ab": 3
           },
           "ancillaryMedian95CIRoundedMax": {
-            "aa": 5.0,
-            "ab": 4.0
+            "aa": 5,
+            "ab": 4
           },
           "precisionNote": "Reported percentages are rounded per-arm median95%CIs, not simultaneous confidence bounds on the change; rounded0% is not zero variance.",
           "freshControlPlacement": "Actual matched cohort ran on one Xeon Platinum8370C worker with fresh co-located A/A; N1 admission used a different worker. No historical stability transferred.",
@@ -179576,17 +179608,17 @@
           "reportedBy": "root; retained job evidence"
         },
         "terminalSourceLandings": {
-          "17479": {
-            "head": "a8328732a975736e1dbada0b81058afd61da268b",
-            "mergeCommit": "1c332d846b25197673a773e4dc778eb826c1ba37",
-            "mergedAt": "2026-11-30T20:05:24Z",
-            "url": "https://github.com/gvisor/gvisor/pull/17479"
-          },
           "17343": {
             "head": "7f28ffee3fae1a3c5e5fffecd865817d20fdcdc6",
             "mergeCommit": "66f06ae7ec236b9b8426fb26c75eb1c3c16c305b",
             "mergedAt": "2026-11-30T22:55:35Z",
             "url": "https://github.com/gvisor/gvisor/pull/17343"
+          },
+          "17479": {
+            "head": "a8328732a975736e1dbada0b81058afd61da268b",
+            "mergeCommit": "1c332d846b25197673a773e4dc778eb826c1ba37",
+            "mergedAt": "2026-11-30T20:05:24Z",
+            "url": "https://github.com/gvisor/gvisor/pull/17479"
           }
         },
         "udpRCSupersession": {
@@ -181976,9 +182008,9 @@
         "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "staleExports": {
           "16647": "08242cbb1",
-          "17398": "414a285f6",
           "17006": "ed094e627",
-          "17387": "ef7141859"
+          "17387": "ef7141859",
+          "17398": "414a285f6"
         },
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17556",
@@ -188777,17 +188809,17 @@
         "recheckCondition": "Import source/head/lifecycle change or importing-owner coordination; actual updated provider/check evidence.",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "terminalSourceLandings": {
-          "17479": {
-            "head": "a8328732a975736e1dbada0b81058afd61da268b",
-            "mergeCommit": "1c332d846b25197673a773e4dc778eb826c1ba37",
-            "mergedAt": "2026-11-30T20:05:24Z",
-            "url": "https://github.com/gvisor/gvisor/pull/17479"
-          },
           "17343": {
             "head": "7f28ffee3fae1a3c5e5fffecd865817d20fdcdc6",
             "mergeCommit": "66f06ae7ec236b9b8426fb26c75eb1c3c16c305b",
             "mergedAt": "2026-11-30T22:55:35Z",
             "url": "https://github.com/gvisor/gvisor/pull/17343"
+          },
+          "17479": {
+            "head": "a8328732a975736e1dbada0b81058afd61da268b",
+            "mergeCommit": "1c332d846b25197673a773e4dc778eb826c1ba37",
+            "mergedAt": "2026-11-30T20:05:24Z",
+            "url": "https://github.com/gvisor/gvisor/pull/17479"
           }
         },
         "currentTerminalDisposition": "The November 26 counts remain historical, not a new full DCO audit. Source PRs #17479 and #17343 are now merged; no source trailer rewrite or import-preservation wait is needed for those source PRs. Other exact-source holds remain and are not inferred resolved."
@@ -193339,5 +193371,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:38:47.381445+00:00"
+  "updatedAt": "2026-12-06T17:51:50.027Z"
 }
