@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:01:29.157149+00:00",
+    "updatedAt": "2026-12-06T08:05:05.744277+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141648,7 +141648,7 @@
         "sourceHead": "602ff30914d5ff455846ac55ed3c05c40deb8a8a",
         "curatedAt": "2026-12-06T08:01:29.157149+00:00",
         "stage": "Integrated analyzer phase qualified; source review range updated",
-        "nextAction": "Follow rules_go prerequisites and validate the separately extracted SDK archive supplier 797a0ad65. The fork checkconst integration passed amd64 normal and race validation; native Checklocks still needs disposition of the previously filtered findings.",
+        "nextAction": "Follow the rules_go prerequisite PRs and the standalone SDK archive proposal. Native Checklocks still needs disposition of the previously filtered findings.",
         "recheckCondition": "Supplier PR review or landing, or a validated change to one of the remaining analyzer boundaries.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -147174,7 +147174,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "curatedAt": "2026-12-05T23:20:34.588645+00:00",
+        "curatedAt": "2026-12-06T08:05:05.744277+00:00",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
@@ -147307,7 +147307,7 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Root follows exact BuildBuddy #14431 native CI and maintainer review. Hardware smoke separately needs a reviewed operator-loaded device enforcing profile.",
+        "nextAction": "Follow the upstream profile-selection review. The private pilot GCP project has no instances, disks or routers. Recover exact denial/admission evidence and confirm the existing enforcing profile on the pinned worker image before retrying device smoke.",
         "recheckCondition": "Changed native review/check, supplier landing or device-policy readiness.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance."
       }
@@ -147426,6 +147426,47 @@
         "stage": "Required CI passed; upstream review pending",
         "nextAction": "Respond to upstream review when it arrives.",
         "recheckCondition": "New feedback, head change, or required-check regression."
+      }
+    },
+    {
+      "id": "branch:rules-go-nogo-stdlib-archives",
+      "type": "branch",
+      "group": "analysis",
+      "repo": "tamird/rules_go",
+      "ref": "prototype/nogo-stdlib-archives",
+      "head": "797a0ad653e0dafd0332c0076550950b648e5cf7",
+      "title": "Expose target SDK archives to nogo analyzers",
+      "url": "https://github.com/tamird/rules_go/commit/797a0ad65",
+      "status": "awaiting contributor review",
+      "updatedAt": "2026-12-06T08:05:05.744277+00:00",
+      "summary": "Existing builder and NoGo integration tests passed on the exact rules_go revision. The equivalent gVisor overlay passed amd64 normal and race validation.",
+      "evidence": [
+        {
+          "label": "Exact rules_go tests",
+          "url": "https://app.buildbuddy.io/invocation/488d28a9-2c00-4156-8584-ca510ac1a823"
+        },
+        {
+          "label": "gVisor normal and race checks",
+          "url": "https://app.buildbuddy.io/invocation/e4dddbc5-f48f-4d02-931c-105938486044"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "797a0ad653e0dafd0332c0076550950b648e5cf7",
+        "baseHead": "58a523ade1f91dee1cab15ca37565152b6a0ee3b",
+        "url": "https://github.com/tamird/rules_go/commit/797a0ad65",
+        "title": "Expose target SDK archives to nogo analyzers",
+        "body": "gVisor checkconst validates layout assertions against internal/abi declarations even in packages that cannot import internal/abi directly. Give nogo analyzers the directory containing the SDK archives already declared by the analysis action. Use the compiler install suffix so the directory follows the target architecture and instrumentation mode.",
+        "summary": "Open the standalone rules_go PR for this commit?",
+        "requestedAt": "2026-12-06T08:05:05.744277+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "797a0ad653e0dafd0332c0076550950b648e5cf7",
+        "curatedAt": "2026-12-06T08:05:05.744277+00:00",
+        "nextAction": "Open the upstream rules_go PR after approval.",
+        "recheckCondition": "Contributor decision or change to the rules_go supplier base."
       }
     }
   ],
@@ -192769,5 +192810,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:01:29.157149+00:00"
+  "updatedAt": "2026-12-06T08:05:05.744277+00:00"
 }
