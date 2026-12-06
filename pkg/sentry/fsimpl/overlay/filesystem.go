@@ -728,7 +728,7 @@ func (fs *filesystem) LinkAt(ctx context.Context, rp *vfs.ResolvingPath, vd vfs.
 		if old.isDir() {
 			return linuxerr.EPERM
 		}
-		if err := fs.copyUpLocked(ctx, old); err != nil {
+		if err := fs.copyUpLocked(ctx, old); err != nil { // +checklocksignore: doCreateAt invokes this callback with fs.renameMu held.
 			return err
 		}
 		vfsObj := fs.vfsfs.VirtualFilesystem()
