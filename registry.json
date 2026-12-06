@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T01:16:30.981401+00:00",
+    "updatedAt": "2026-12-06T02:06:05.648555+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -169719,8 +169719,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T23:47:16.513187+00:00",
-      "summary": "Add annotations where actual callers establish a locking invariant. Check analyzer coverage and any effect on lock order or runtime behavior rather than adding locks solely to silence a diagnostic. Root is auditing global removal of all 43 function-level checklocksignore directives, independently of the narrower pending try-acquire decision. User-required layering is global function-ignore removal first, remaining RWMutex analyzer gaps second, and try-acquire last; the narrower opening decision is held.",
+      "updatedAt": "2026-12-06T02:06:05.648555+00:00",
+      "summary": "Root owns global function-level Checklocks suppression removal at 58a573da9. Native NoGo passed all 899 targets. Twelve CPU-pinned samples per case still show temporary-file scan spikes up to 22.9 ms. Checkpoint performance qualification remains open. Resolve remaining RWMutex analyzer gaps next, then revisit try-acquire.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170137,6 +170137,14 @@
         {
           "label": "Distinct-waiter fix under review",
           "url": "https://github.com/google/gvisor/pull/17305"
+        },
+        {
+          "label": "Full native NoGo passed 899 targets",
+          "url": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2"
+        },
+        {
+          "label": "CPU-pinned checkpoint repeatability, 12 samples per case",
+          "url": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
         }
       ],
       "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
@@ -170148,7 +170156,7 @@
       "followup": {
         "globalFunctionIgnoreRemoval": {
           "owner": "root",
-          "state": "Active root-owned migration; prerequisite before RWMutex gap fixes and try-acquire",
+          "state": "All 899 NoGo targets passed; checkpoint performance gate remains open.",
           "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
           "preflightProjection": "cb9966c831",
           "run": 47581586266,
@@ -170159,7 +170167,7 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Root verifies wrapper identity and precise contracts, finishes global removal, then resolves remaining RWMutex analyzer gaps before try-acquire.",
+          "nextAction": "Determine whether the existing callback contracts can preserve the checkpoint scan path. If runtime changes remain necessary, establish repeatability before comparing candidate timing.",
           "order": [
             "Remove function-level suppression",
             "Resolve remaining RWMutex analyzer gaps",
@@ -170192,6 +170200,12 @@
           "downgradeContract": {
             "source": "50c0e3f794",
             "state": "Explicit forwarding contract prepared; integrated gate pending"
+          },
+          "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
+          "recheckCondition": "A source-equivalent annotation path or demonstrated control for the scan-time variance.",
+          "qualification": {
+            "nogo": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2",
+            "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
           }
         }
       }
@@ -192327,5 +192341,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T01:16:30.981401+00:00"
+  "updatedAt": "2026-12-06T02:06:05.648555+00:00"
 }
