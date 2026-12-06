@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T11:03:50.593331+00:00",
+    "updatedAt": "2026-12-06T11:12:36.083051+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45930,14 +45930,14 @@
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
       "status": "open",
-      "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T11:03:50.593331+00:00",
+      "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
+      "updatedAt": "2026-12-06T11:12:36.083051+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
-        "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Compare the retained candidate coverage inventories with successful exact legacy products. The SDK sandbox restored NoGo and the normal link passed. Isolate legacy coverage genrules to prevent their shared working directory conflict, and retain each mode independently.",
+        "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
+        "nextAction": "Identify a more stable same-worker syscall and lifecycle control before candidate performance comparisons. Reuse both completed static inventories.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46040,7 +46040,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Materially different, substantiated workload/control evidence or contributor/source disposition; no automatic repeated A/A or candidate comparison.",
+        "recheckCondition": "A concrete worker/control improvement, new source or reviewer feedback.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47402,13 +47402,14 @@
           "baselineFallback": "https://app.buildbuddy.io/invocation/ddc8bd89-0784-4fee-82d5-d05778445b57",
           "previousBaselineSetup": "https://app.buildbuddy.io/invocation/952af555-333c-455e-b01c-40e37c6d6265",
           "builderPreflight": "https://app.buildbuddy.io/invocation/df1cfc27-ba2a-47fe-a5ca-4d9755432443",
-          "baselineResult": "The pinned Docker builder supplied both cross toolchains, but fork validation failed in legacy NoGo before linking: Go 1.27.3 archives contained packages absent from the analyzer source set. Both exact upstream coverage jobs passed. Their outputs are not in the public job artifacts.",
+          "baselineResult": "Both legacy Sentry coverage modes built in the pinned cross-toolchain image with the Go SDK and coverage genrules sandboxed. Inventory hashes match both artifact manifests.",
           "canonicalCoverage": [
             "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a0-46b5-ae06-f603d280648c",
             "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a1-4c9f-9912-a4736d045d86"
           ],
           "legacyNoGoDiagnostic": "https://app.buildbuddy.io/invocation/3f6aa8c0-146a-4af6-a680-cf465f28e451",
-          "legacySandboxResult": "The pinned builder passed NoGo after sandboxing GoStdlib and GoStdlibList. The normal Sentry link passed. Legacy race coverage failed when parallel local genrules shared .gocache. The partial success did not retain a normal inventory because the collection stopped on the combined build failure."
+          "legacySandboxResult": "The pinned builder passed NoGo after sandboxing GoStdlib and GoStdlibList. The normal Sentry link passed. Legacy race coverage failed when parallel local genrules shared .gocache. The partial success did not retain a normal inventory because the collection stopped on the combined build failure.",
+          "comparisonResult": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift."
         }
       },
       "evidence": [
@@ -47543,6 +47544,14 @@
         {
           "label": "Retained baseline guest and report artifact",
           "url": "https://github.com/tamird/gvisor/actions/runs/45810571304/artifacts/15112412051"
+        },
+        {
+          "label": "Legacy normal and race inventories",
+          "url": "https://app.buildbuddy.io/invocation/bceb00f3-f7f0-491c-a750-b71ef61d1fe9"
+        },
+        {
+          "label": "Candidate normal and race inventories",
+          "url": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6"
         }
       ],
       "number": 16507,
@@ -47583,7 +47592,7 @@
           "https://github.com/tamird/gvisor/commit/c71526cea11bd81898c588264c0940d1fb33e511"
         ]
       },
-      "recheckCondition": "A concrete report/KCOV producer and exact A/B release-provenance plan, substantive source-bound evidence, and an explicitly authorized next step."
+      "recheckCondition": "A concrete worker/control improvement, new source or reviewer feedback."
     },
     {
       "id": "branch:reproducible-debian-changelog",
@@ -193011,5 +193020,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T11:03:50.593331+00:00"
+  "updatedAt": "2026-12-06T11:12:36.083051+00:00"
 }
