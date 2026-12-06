@@ -52,6 +52,7 @@ nogo(
     visibility = ["//visibility:public"],
     deps = [
         "//tools/checkaligned",
+        "//tools/checkconst",
         "//tools/checkimports",
         "@org_golang_x_tools//go/analysis/passes/appends",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
