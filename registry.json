@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T02:06:05.648555+00:00",
+    "updatedAt": "2026-12-06T02:23:48.191955+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3567,7 +3567,7 @@
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
       "updatedAt": "2026-12-05T13:50:27.145932+00:00",
-      "summary": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed FirstPass4067/Pipeline56559 pending. No duplicate outreach or source decision.",
+      "summary": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed First Pass 4067 passed. No duplicate outreach or source decision.",
       "followup": {
         "owner": "root",
         "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
@@ -3690,6 +3690,10 @@
         {
           "label": "Passing First Pass",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3820"
+        },
+        {
+          "label": "Exact head 3a3b58292: First Pass 4067 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4067"
         }
       ],
       "refinement": {
@@ -95701,7 +95705,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
+      "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4087 passed. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
       "evidence": [
         {
           "label": "Uncached owner tests and both architecture analyzers",
@@ -95802,6 +95806,10 @@
         {
           "label": "Verified exact amendment notice",
           "url": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7446782063"
+        },
+        {
+          "label": "Exact head f6204b22f: First Pass 4087 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4087"
         }
       ],
       "settledReviews": [
@@ -120708,7 +120716,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Exact approved c7fa3456b7 delivered at 73cf9dbdba with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound. Float32/Complex64 NaN payload and signed-zero preservation qualified; replacement description measurements and artifact links were published and byte-verified.",
+      "summary": "Exact approved c7fa3456b7 delivered at 73cf9dbdba with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4089 passed. Existing qualification and independent conditions remain source-bound. Float32/Complex64 NaN payload and signed-zero preservation qualified; replacement description measurements and artifact links were published and byte-verified.",
       "evidence": [
         {
           "label": "Published single-commit PR #17472",
@@ -120745,6 +120753,10 @@
         {
           "label": "Verified exact amendment notice",
           "url": "https://github.com/gvisor/gvisor/pull/17472#issuecomment-7446781369"
+        },
+        {
+          "label": "Exact head 73cf9dbdb: First Pass 4089 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4089"
         }
       ],
       "followup": {
@@ -133574,6 +133586,10 @@
         {
           "label": "Verified patch-equivalent17861 rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7442932236"
+        },
+        {
+          "label": "Exact head 922e91ec0: First Pass 4078 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4078"
         }
       ]
     },
@@ -138790,6 +138806,10 @@
         {
           "label": "Published two-commit stack",
           "url": "https://github.com/gvisor/gvisor/pull/18042"
+        },
+        {
+          "label": "Exact head b01b74536: First Pass 4097 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4097"
         }
       ]
     },
@@ -146683,11 +146703,15 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound.",
+      "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4090 passed. Existing qualification and independent conditions remain source-bound.",
       "evidence": [
         {
           "label": "Verified native publication",
           "url": "https://github.com/gvisor/gvisor/pull/18240"
+        },
+        {
+          "label": "Exact head a024ee5ff: First Pass 4090 passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4090"
         }
       ],
       "followup": {
@@ -169719,8 +169743,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T02:06:05.648555+00:00",
-      "summary": "Root owns global function-level Checklocks suppression removal at 58a573da9. Native NoGo passed all 899 targets. Twelve CPU-pinned samples per case still show temporary-file scan spikes up to 22.9 ms. Checkpoint performance qualification remains open. Resolve remaining RWMutex analyzer gaps next, then revisit try-acquire.",
+      "updatedAt": "2026-12-06T02:23:48.191955+00:00",
+      "summary": "Root owns global function-level Checklocks suppression removal at 58a573da9. All 899 NoGo targets, ARM64 FIFO/TBF, and native lint and lint-cc passed. CPU-pinned checkpoint trials still show temporary-file stalls. The diagnostic reproduced a 23.29 ms save and unreliable thread CPU accounting. Performance qualification remains open. Resolve remaining RWMutex analyzer gaps next, then revisit try-acquire.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170145,6 +170169,18 @@
         {
           "label": "CPU-pinned checkpoint repeatability, 12 samples per case",
           "url": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
+        },
+        {
+          "label": "ARM64 FIFO and TBF correctness",
+          "url": "https://app.buildbuddy.io/invocation/4f31c730-4c00-4ad2-8ff8-97ff270a075c"
+        },
+        {
+          "label": "Native lint and lint-cc",
+          "url": "https://app.buildbuddy.io/invocation/0e3c2dba-f3ad-437f-9305-17174593060e"
+        },
+        {
+          "label": "Checkpoint wall and thread CPU diagnostic",
+          "url": "https://app.buildbuddy.io/invocation/31197129-305c-41af-a8a7-3459d7d91752"
         }
       ],
       "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
@@ -170156,7 +170192,7 @@
       "followup": {
         "globalFunctionIgnoreRemoval": {
           "owner": "root",
-          "state": "All 899 NoGo targets passed; checkpoint performance gate remains open.",
+          "state": "NoGo, targeted correctness and lint passed. Checkpoint performance remains open.",
           "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
           "preflightProjection": "cb9966c831",
           "run": 47581586266,
@@ -170167,7 +170203,7 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Determine whether the existing callback contracts can preserve the checkpoint scan path. If runtime changes remain necessary, establish repeatability before comparing candidate timing.",
+          "nextAction": "Hold candidate comparisons until a quiet runner or a demonstrated control resolves the same-source checkpoint stalls. Retain the existing evidence; do not repeat the same probe.",
           "order": [
             "Remove function-level suppression",
             "Resolve remaining RWMutex analyzer gaps",
@@ -170202,7 +170238,7 @@
             "state": "Explicit forwarding contract prepared; integrated gate pending"
           },
           "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
-          "recheckCondition": "A source-equivalent annotation path or demonstrated control for the scan-time variance.",
+          "recheckCondition": "A runner with reliable timing and reproducible same-source disk results, or an analyzer change that preserves the original checkpoint runtime.",
           "qualification": {
             "nogo": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2",
             "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
@@ -182835,7 +182871,7 @@
       "status": "active",
       "group": "bazel",
       "owner": "root",
-      "updatedAt": "2026-11-11T17:14:06+00:00",
+      "updatedAt": "2026-12-06T02:23:48.191955+00:00",
       "summary": "The rules_go bootstrap needs a published rules_shell module that provides the file-backed shell toolchain proposed in #64. The native worker experiment pinned the PR’s source directly.",
       "findings": [
         {
@@ -182882,7 +182918,7 @@
           ]
         }
       ],
-      "nextStep": "Watch for #64 to land and for the first published rules_shell module that includes the file-backed interpreter.",
+      "nextStep": "Fabian Meumertzheim owns the conflicted rules_shell #64 at aa4ad1622. Recheck when its author updates the head, then when a published rules_shell release contains the file-backed interpreter.",
       "evidence": [
         {
           "label": "Proposed file-backed execution toolchain",
@@ -182927,7 +182963,7 @@
       "status": "active",
       "group": "bazel",
       "owner": "root",
-      "updatedAt": "2026-11-13T02:57:50.464249+00:00",
+      "updatedAt": "2026-12-06T02:23:48.191955+00:00",
       "summary": "On empty AMD64 and ARM64 Linux workers, rules_go 0.65 could not start its SDK builder wrapper. Supplying the interpreter as an execution-platform tool produced builder, pack and covdata on both workers. The supplier change depends on rules_shell #64 and a release containing its API.",
       "findings": [
         {
@@ -183012,7 +183048,7 @@
           ]
         }
       ],
-      "nextStep": "Rules_shell v0.10.0 is published, but prerequisite #64 remains OPEN/unmerged, so no released-prerequisite trigger exists. Retain rules_go2b0358c4e until a published rules_shell release contains #64; then perform the existing qualification and release/adoption sequence. No rebuild or outreach is triggered now.",
+      "nextStep": "Rules_shell v0.10.0 is published. Prerequisite #64 remains open and conflicted at aa4ad1622. Keep rules_go 2b0358c4e pending the first release containing the proposed API.",
       "evidence": [
         {
           "label": "rules_go 0.65 integration with the execution-platform interpreter",
@@ -192341,5 +192377,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T02:06:05.648555+00:00"
+  "updatedAt": "2026-12-06T02:23:48.191955+00:00"
 }
