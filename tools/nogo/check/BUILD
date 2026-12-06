@@ -17,10 +17,8 @@ go_library(
     visibility = ["//tools/nogo:__subpackages__"],
     deps = [
         "//runsc/flag",
-        "//tools/checkaligned",
         "//tools/checkconst",
         "//tools/checkescape",
-        "//tools/checkimports",
         "//tools/checklinkname",
         "//tools/checklocks",
         "//tools/nogo/facts",
@@ -40,7 +38,6 @@ go_library(
         "@org_golang_x_tools//go/analysis/passes/directive:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/errorsas:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/httpresponse:go_default_library",
-        "@org_golang_x_tools//go/analysis/passes/inline:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/loopclosure:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/nilfunc:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/nilness:go_default_library",
