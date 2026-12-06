@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:05:48.051Z",
+    "updatedAt": "2026-12-06T23:07:17.955Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17301,7 +17301,9 @@
             "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
             "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
             "evidence": "https://app.buildbuddy.io/invocation/a2e47ade-c889-4ef0-afd0-de106cc3ef68",
-            "result": "Default AMD64 selects both passing checks, and default ARM64 selects the standard passing check while excluding the incompatible TLDK test. Both invocations use the normal unit tag filters without caller TLDK flags."
+            "result": "Default AMD64 selects both passing checks, and default ARM64 selects the standard passing check while excluding the incompatible TLDK test. Both invocations use the normal unit tag filters without caller TLDK flags.",
+            "publicPR": "https://github.com/gvisor/gvisor/pull/18261",
+            "publicHead": "9f1a069e31c29aac20dbc552610856678da8e5b2"
           },
           "overlayFixtureFix": {
             "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
@@ -148248,12 +148250,12 @@
       "group": "analysis",
       "repo": "tamird/rules_go",
       "ref": "review/nogo-assembly-nolint-shared",
-      "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+      "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
       "title": "Honor NoGo suppressions in Go assembly",
-      "url": "https://github.com/tamird/rules_go/commit/ee756268a",
+      "url": "https://github.com/tamird/rules_go/commit/6c1860fda",
       "summary": "Go and assembly share directive parsing, per-analyzer range registration and diagnostic filtering.",
       "status": "Published as rules_go #4826",
-      "updatedAt": "2026-12-06T22:41:14.568Z",
+      "updatedAt": "2026-12-06T23:07:17.955Z",
       "links": [
         {
           "label": "rules_go #4826",
@@ -148270,10 +148272,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "nextAction": "Follow the native PR record for the test-only amendment and review.",
+        "sourceHead": "6c1860fda98e53e63e77e85f49837dc03a061595",
+        "nextAction": "Follow native CI and review on #4826.",
         "recheckCondition": "New check, review, head or merge event.",
-        "curatedAt": "2026-12-06T22:41:14.568Z",
+        "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published"
       }
     },
@@ -148308,13 +148310,17 @@
       "group": "rbe",
       "repo": "tamird/gvisor",
       "ref": "review/sentry-deps-bazel-config",
-      "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
+      "head": "9f1a069e31c29aac20dbc552610856678da8e5b2",
       "title": "Configure the TLDK Sentry dependency check in Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
+      "url": "https://github.com/tamird/gvisor/commit/9f1a069e3",
       "summary": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T22:55:36.207Z",
+      "status": "Published as gVisor #18261",
+      "updatedAt": "2026-12-06T23:07:17.955Z",
       "links": [
+        {
+          "label": "gVisor #18261",
+          "url": "https://github.com/gvisor/gvisor/pull/18261"
+        },
         {
           "label": "Final unit-lane qualification",
           "url": "https://app.buildbuddy.io/invocation/a2e47ade-c889-4ef0-afd0-de106cc3ef68"
@@ -148338,22 +148344,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4ac4528c0e5511a0935f9864f47264540d000fe6",
-        "nextAction": "Open the PR after exact approval of the compatibility correction.",
-        "recheckCondition": "Contributor decision or equivalent upstream fix.",
-        "curatedAt": "2026-12-06T22:55:36.207Z",
-        "stage": "Awaiting publication decision"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
-        "title": "Configure the TLDK Sentry dependency check in Bazel",
-        "body": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
-        "summary": "Open the corrected revision? Since approved 7df4dce13, the transition moved from the generic dependency checker to plugin-owned Starlark and the typed setting became a bool_flag so the existing --config=plugin-tldk alias still works. Default AMD64 selected and passed both tests; default ARM64 passed the standard test and skipped the incompatible TLDK test. Results reused the remote test cache. Both configured AMD64 graph paths resolved the same TLDK library.",
-        "requestedAt": "2026-12-06T22:55:36.207Z"
+        "sourceHead": "9f1a069e31c29aac20dbc552610856678da8e5b2",
+        "nextAction": "Follow exact-head CI and maintainer review on #18261.",
+        "recheckCondition": "New check, review, source revision or merge.",
+        "curatedAt": "2026-12-06T23:07:17.955Z",
+        "stage": "Published"
       }
     },
     {
@@ -148395,11 +148390,15 @@
       "number": 4826,
       "title": "Honor NoGo suppressions in Go assembly",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4826",
-      "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+      "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
       "status": "open",
-      "updatedAt": "2026-12-06T23:02:16.135Z",
-      "summary": "A test-only revision addresses the same-line directive coverage gap in the current-head review.",
+      "updatedAt": "2026-12-06T23:07:17.955Z",
+      "summary": "The approved trailing-directive test amendment is published and the review received its reply.",
       "links": [
+        {
+          "label": "Published test-coverage reply",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4826#issuecomment-7466721875"
+        },
         {
           "label": "Current-head review",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4826#pullrequestreview-6213673940"
@@ -148409,24 +148408,13 @@
           "url": "https://app.buildbuddy.io/invocation/12e8e73f-624f-4dbf-99a6-fc878b520878"
         }
       ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
-        "baseHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "url": "https://github.com/tamird/rules_go/commit/6c1860fda",
-        "title": "Cover a trailing assembly directive in #4826",
-        "body": "Add a trailing directive to the existing assembly fixture. The diagnostic on that line is suppressed, and the adjacent unsuppressed diagnostic remains visible.",
-        "summary": "Amend #4826 with the three-line fixture adjustment? The existing remote integration test passed.",
-        "requestedAt": "2026-12-06T23:02:16.135Z",
-        "replyBody": "Added a trailing directive to the existing fixture and kept the adjacent unsuppressed diagnostic as a control.\n\nPosted by Codex on behalf of @tamird."
-      },
       "followup": {
         "owner": "root",
-        "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "stage": "Awaiting publication decision",
-        "nextAction": "Push the exact approved test-only change and reply on #4826.",
-        "recheckCondition": "Contributor decision, PR head change or new review."
+        "sourceHead": "6c1860fda98e53e63e77e85f49837dc03a061595",
+        "stage": "Published",
+        "nextAction": "Follow exact-head CI and maintainer review.",
+        "recheckCondition": "New check, review, source revision or merge.",
+        "curatedAt": "2026-12-06T23:07:17.955Z"
       }
     }
   ],
@@ -193862,5 +193850,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:05:48.051Z"
+  "updatedAt": "2026-12-06T23:07:17.955Z"
 }
