@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T05:50:12.461261+00:00",
+    "updatedAt": "2026-12-06T06:01:45.019443+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T05:50:12.461261+00:00",
+    "registryDate": "2026-12-06T06:01:45.019443+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -141347,20 +141347,16 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
+      "head": "5411eecb1c4ac19374c788f6507a278b4ad33d41",
       "title": "x/tools analyzer stack (36 commits)",
-      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
+      "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...5411eecb1c4ac19374c788f6507a278b4ad33d41",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
-      "summary": "The template-rendering precursor is open as #18247. The first native analyzer migration moves framepointer, atomicalign, reflectvaluecompare, and scannererr to rules_go. Dual-architecture validation is running.",
+      "updatedAt": "2026-12-06T06:01:45.019443+00:00",
+      "summary": "24 analyzers now run under native rules_go NoGo in the fork candidate. All 899 selected targets passed on both architectures with ValidateNogo actions observed.",
       "links": [
         {
-          "label": "Read the exact refreshed 36-commit x/tools source",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c"
-        },
-        {
-          "label": "Immutable source comparison",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79"
+          "label": "Review the exact current source range",
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...5411eecb1c4ac19374c788f6507a278b4ad33d41"
         },
         {
           "label": "Native gVisor package probe",
@@ -141421,6 +141417,34 @@
         {
           "label": "Native analyzer corpus on ARM64",
           "url": "https://app.buildbuddy.io/invocation/698d21cd-3390-4d56-8c1c-81925649645b"
+        },
+        {
+          "label": "24 native checks on AMD64",
+          "url": "https://app.buildbuddy.io/invocation/864c90c9-b299-4db4-af14-1ad0c79f75e0"
+        },
+        {
+          "label": "24 native checks on ARM64",
+          "url": "https://app.buildbuddy.io/invocation/7158d5af-3895-4aa0-9485-7646a210bcde"
+        },
+        {
+          "label": "Assembly suppression candidate follows rules_go #4822",
+          "url": "https://github.com/tamird/rules_go/commit/4ebd10254"
+        },
+        {
+          "label": "Assembly suppression tests",
+          "url": "https://app.buildbuddy.io/invocation/ad0b2b10-3ba5-46f4-a299-880c1fa43013"
+        },
+        {
+          "label": "Declared analyzer inputs candidate follows rules_go #4822",
+          "url": "https://github.com/tamird/rules_go/commit/d7406411a"
+        },
+        {
+          "label": "ReadFile and IgnoredFiles regression",
+          "url": "https://app.buildbuddy.io/invocation/8e5599c5-0a64-4f69-88b7-ca041876db3f"
+        },
+        {
+          "label": "Remaining assembly diagnostic inventory",
+          "url": "https://app.buildbuddy.io/invocation/a0e6372c-c540-4df5-adfc-41d42bce3f9e"
         }
       ],
       "evidence": [
@@ -141519,11 +141543,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
-        "stage": "Rework source analysis around rules_go NoGo",
-        "nextAction": "Verify the native four-analyzer corpus, then move the remaining analyzer groups while preserving their diagnostics.",
-        "recheckCondition": "Native architecture runs complete or supplier review arrives.",
+        "sourceHead": "5411eecb1c4ac19374c788f6507a278b4ad33d41",
+        "curatedAt": "2026-12-06T06:01:45.019443+00:00",
+        "stage": "Native NoGo migration in qualification",
+        "nextAction": "Move the remaining assembly exceptions using the targeted diagnostics. Preserve checkconst and checkescape coverage. Reuse the rules_go input metadata patch for modernize and keep module-dependent importcomment on its existing driver until native module metadata is available.",
+        "recheckCondition": "The assembly diagnostics finish or the rules_go supplier PRs advance.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147284,8 +147308,8 @@
       "url": "https://github.com/google/gvisor/pull/18247",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
-      "summary": "Open and mergeable. DCO passed. All six rendered files matched on both architectures. Upstream checks are running.",
+      "updatedAt": "2026-12-06T06:01:45.019443+00:00",
+      "summary": "Open and mergeable. DCO, AMD64 and ARM64 tests, and source checks passed. Generate and First Pass are pending.",
       "evidence": [
         {
           "label": "Verified production render outputs",
@@ -147295,10 +147319,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3512c53df6df335a75bd9c61eadea2861119d193",
-        "observedAt": "2026-12-06T05:50:12.461261+00:00",
+        "observedAt": "2026-12-06T06:01:45.019443+00:00",
         "curatedAt": "2026-12-06T05:50:12.461261+00:00",
         "stage": "Published; upstream CI and review",
-        "nextAction": "Check upstream CI and respond to review.",
+        "nextAction": "Read Generate and First Pass when they finish and respond to required review.",
         "recheckCondition": "Required checks complete or new feedback arrives."
       }
     }
@@ -192626,5 +192650,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T05:50:12.461261+00:00"
+  "updatedAt": "2026-12-06T06:01:45.019443+00:00"
 }
