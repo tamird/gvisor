@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:02:17.083Z",
+    "updatedAt": "2026-12-06T22:07:32.568Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17278,6 +17278,16 @@
           "remoteHits": 1891,
           "actualRemote": 2404,
           "scope": "No same-run or old full mixed-matrix clearance. Current-source 12-leaf green remains separate."
+        },
+        "hermeticARM64UnitQualification": {
+          "owner": "root",
+          "head": "5c36bd94611b01659cb98b94f578b472dcf34b50",
+          "preflight": "https://app.buildbuddy.io/invocation/360d9955-b57c-4481-94f9-ed6ede7e1ff8",
+          "preflightResult": "375 test targets analyzed and zero actions executed. Bazel test --nobuild returns an error because it cannot start tests.",
+          "run": "https://app.buildbuddy.io/invocation/079ce836-1023-4229-8c55-36c68b5f4063",
+          "nextAction": "Collect build and TestRunner results from the one submitted native BuildBuddy run.",
+          "recheckCondition": "Terminal BuildBuddy result.",
+          "scope": "Public Makefile unit-test selection with ARM64 RBE, shared cache, cgroup v2, minimal downloads, and the existing NoGo and KVM tag exclusions."
         }
       },
       "evidence": [
@@ -147980,8 +147990,8 @@
       "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
       "title": "Build gVisor with Bazel 9.3.3",
       "status": "#18242 approved; GitHub merge state blocked",
-      "updatedAt": "2026-12-06T21:47:01.568Z",
-      "summary": "Ayush and Fernando approved the current head. All eight checks listed by the public master rules passed. GitHub reports MERGEABLE with merge state BLOCKED, and the API does not identify the remaining condition.",
+      "updatedAt": "2026-12-06T22:07:32.568Z",
+      "summary": "Ayush and Fernando approved the current head. All nine contexts GitHub marks as required on this PR passed, including generate. GitHub reports MERGEABLE with merge state BLOCKED, and the API does not identify the remaining condition.",
       "evidence": [
         {
           "label": "Exact-source version and tests",
@@ -193697,5 +193707,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:02:17.083Z"
+  "updatedAt": "2026-12-06T22:07:32.568Z"
 }
