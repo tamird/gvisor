@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:56:41Z",
+    "updatedAt": "2026-12-06T17:58:22Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141511,12 +141511,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "4d88782f1462366f9da0434cfc8f0f64d3bc15c3",
+      "head": "31720f7ed84d773ba044d324a65a2a00a262e522",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...4d88782f1",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...31720f7ed",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T17:56:41Z",
-      "summary": "Six checks passed the native NoGo cutover. The three standalone PRs are open with passing DCO. The approved rules_go pin changes seven selected Go modules and the rules_go archive, so the verified dependency license inventory must be refreshed before opening its PR.",
+      "updatedAt": "2026-12-06T17:58:22Z",
+      "summary": "Six checks passed the native NoGo cutover. The refreshed octopus uses the exact published prerequisite heads. The rules_go upgrade is open and all 226 dependency licenses verified on its branch.",
       "links": [
         {
           "label": "Output-path split",
@@ -141531,8 +141531,8 @@
           "url": "https://github.com/gvisor/gvisor/pull/18257"
         },
         {
-          "label": "Approved rules_go upgrade",
-          "url": "https://github.com/tamird/gvisor/commit/56d291817"
+          "label": "rules_go upgrade PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18258"
         },
         {
           "label": "License inventory drift",
@@ -141725,6 +141725,10 @@
         {
           "label": "Canonical license inventory refresh",
           "url": "https://app.buildbuddy.io/invocation/0e0ef514-6d02-4265-a6e8-4d1d781ed09f"
+        },
+        {
+          "label": "Combined cutover license verification",
+          "url": "https://app.buildbuddy.io/invocation/9f2713f3-5f58-403c-8285-6944edd87a51"
         }
       ],
       "evidence": [
@@ -141834,8 +141838,8 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Finish dependency license verification and standalone reviews. Migrate remaining analyzers as their existing policies can be carried across.",
-        "recheckCondition": "Terminal license refresh result or standalone review milestone.",
+        "nextAction": "Verify the refreshed cutover and continue moving analyzers as their existing policies can be carried across.",
+        "recheckCondition": "Combined license verification or prerequisite review.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -193314,5 +193318,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:56:41Z"
+  "updatedAt": "2026-12-06T17:58:22Z"
 }
