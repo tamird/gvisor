@@ -27,28 +27,22 @@ import (
 	"golang.org/x/tools/go/analysis/passes/buildtag"
 	"golang.org/x/tools/go/analysis/passes/cgocall"
 	"golang.org/x/tools/go/analysis/passes/composite"
-	"golang.org/x/tools/go/analysis/passes/copylock"
 	"golang.org/x/tools/go/analysis/passes/errorsas"
 	"golang.org/x/tools/go/analysis/passes/httpresponse"
 	"golang.org/x/tools/go/analysis/passes/loopclosure"
-	"golang.org/x/tools/go/analysis/passes/lostcancel"
 	"golang.org/x/tools/go/analysis/passes/nilfunc"
 	"golang.org/x/tools/go/analysis/passes/nilness"
 	"golang.org/x/tools/go/analysis/passes/printf"
 	"golang.org/x/tools/go/analysis/passes/shadow"
 	"golang.org/x/tools/go/analysis/passes/shift"
-	"golang.org/x/tools/go/analysis/passes/stdmethods"
 	"golang.org/x/tools/go/analysis/passes/stringintconv"
-	"golang.org/x/tools/go/analysis/passes/structtag"
 	"golang.org/x/tools/go/analysis/passes/tests"
 	"golang.org/x/tools/go/analysis/passes/unmarshal"
 	"golang.org/x/tools/go/analysis/passes/unreachable"
 	"golang.org/x/tools/go/analysis/passes/unsafeptr"
 	"golang.org/x/tools/go/analysis/passes/unusedresult"
-	"gvisor.dev/gvisor/tools/checkaligned"
 	"gvisor.dev/gvisor/tools/checkconst"
 	"gvisor.dev/gvisor/tools/checkescape"
-	"gvisor.dev/gvisor/tools/checkimports"
 	"gvisor.dev/gvisor/tools/checklinkname"
 	"gvisor.dev/gvisor/tools/checklocks"
 	"honnef.co/go/tools/analysis/lint"
@@ -151,19 +145,15 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{buildtag.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{cgocall.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{composite.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{copylock.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{errorsas.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{httpresponse.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{loopclosure.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{lostcancel.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilfunc.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilness.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{printf.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{shift.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{stdmethods.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{stringintconv.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{shadow.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{structtag.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{tests.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unmarshal.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unreachable.Analyzer})
@@ -171,10 +161,8 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
 	register(allAnalyzers, checkescape.Analyzer)
 	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{checkimports.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklinkname.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checklocks.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{checkaligned.Analyzer})
 
 	for _, analyzers := range [][]*lint.Analyzer{
 		quickfix.Analyzers,

@@ -1,3 +1,4 @@
+load("@io_bazel_rules_go//go:def.bzl", "nogo")
 load("//tools:defs.bzl", "bzl_library", "go_binary", "go_reset_target", "select_goarch", "select_goos")
 load("//tools/nogo:defs.bzl", "nogo_stdlib", "nogo_target")
 
@@ -38,4 +39,18 @@ bzl_library(
     name = "defs_bzl",
     srcs = ["defs.bzl"],
     visibility = ["//visibility:private"],
+)
+
+nogo(
+    name = "source_analyzers",
+    config = "source_analyzers.json",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//tools/checkaligned",
+        "//tools/checkimports",
+        "@org_golang_x_tools//go/analysis/passes/copylock",
+        "@org_golang_x_tools//go/analysis/passes/lostcancel",
+        "@org_golang_x_tools//go/analysis/passes/stdmethods",
+        "@org_golang_x_tools//go/analysis/passes/structtag",
+    ],
 )
