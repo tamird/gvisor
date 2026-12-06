@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:32:44.476Z",
+    "updatedAt": "2026-12-06T22:41:14.568Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17308,6 +17308,12 @@
             "url": "https://github.com/tamird/gvisor/commit/877f4485c",
             "evidence": "https://app.buildbuddy.io/invocation/bbd8bd88-740b-490b-9da0-dbdd4d0d0142",
             "result": "Both filesystem assertions passed on default managed OCI on AMD64 and ARM64. No worker routing change is needed for this fixture failure."
+          },
+          "capabilityRoute": {
+            "head": "3cf0de3e9daad1000c361dbd18220ba1e35e81f0",
+            "result": "With the existing #17861 route, four of five originally failing ARM64 targets passed. runsc/sandbox got past network namespace creation and still failed three route assertions.",
+            "evidence": "https://app.buildbuddy.io/invocation/a29b17fe-0611-4fc4-ab47-47e9d719a30d",
+            "recheckCondition": "Actual route-fixture fix or worker environment change."
           }
         }
       },
@@ -148231,9 +148237,13 @@
       "title": "Honor NoGo suppressions in Go assembly",
       "url": "https://github.com/tamird/rules_go/commit/ee756268a",
       "summary": "Go and assembly share directive parsing, per-analyzer range registration and diagnostic filtering.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T22:01:10.844Z",
+      "status": "Published as rules_go #4826",
+      "updatedAt": "2026-12-06T22:41:14.568Z",
       "links": [
+        {
+          "label": "rules_go #4826",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4826"
+        },
         {
           "label": "Passing revised custom analyzer test",
           "url": "https://app.buildbuddy.io/invocation/43016951-95d7-455b-a890-890cba4f7517"
@@ -148246,21 +148256,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "nextAction": "Open the rules_go PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent supplier support.",
-        "curatedAt": "2026-12-06T22:01:10.844Z",
-        "stage": "Awaiting publication decision"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
-        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
-        "url": "https://github.com/tamird/rules_go/commit/ee756268a",
-        "title": "Honor NoGo suppressions in Go assembly",
-        "body": "Go and assembly use the same parser, analyzer selection and diagnostic filtering. Only the comment-to-range step differs. Go uses AST nodes, while assembly associates a standalone comment with the next line and a trailing comment with its own line.",
-        "summary": "Open the revised rules_go assembly suppression PR? The existing custom-analyzer test passed and checks that an adjacent unsuppressed diagnostic still appears.",
-        "requestedAt": "2026-12-06T22:01:10.844Z"
+        "nextAction": "Follow native CI and maintainer review on rules_go #4826.",
+        "recheckCondition": "New check, review, head or merge event.",
+        "curatedAt": "2026-12-06T22:41:14.568Z",
+        "stage": "Published"
       }
     },
     {
@@ -148296,32 +148295,27 @@
       "ref": "review/sentry-deps-plugin-config",
       "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
       "title": "Check Sentry dependencies in the plugin configuration",
-      "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
-      "summary": "The default unit lane checks the optional TLDK binary without its cgo configuration. This fails on ARM64 before the dependency test can run. Include the plugin binary when the network plugin is enabled and run the same dependency check from the TLDK lane.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T22:28:17.182Z",
+      "url": "https://github.com/tamird/gvisor/commit/7df4dce132",
+      "summary": "Tamir requested Bazel-owned configuration with no Makefile logic. The revised test gets TLDK settings in its Bazel graph and shares the allowlist with the normal dependency test.",
+      "status": "Revision in qualification",
+      "updatedAt": "2026-12-06T22:41:14.568Z",
       "links": [
+        {
+          "label": "Configured graph admission",
+          "url": "https://app.buildbuddy.io/invocation/7c556fa2-cff6-4cb5-8a7a-2eb64394e2ea"
+        },
         {
           "label": "Three passing configurations",
           "url": "https://app.buildbuddy.io/invocation/7cbc179c-2972-470b-95db-dbfe3fc5396d"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
-        "title": "Check Sentry dependencies in the plugin configuration",
-        "body": "The default unit lane checks the optional TLDK binary without its cgo configuration. This fails on ARM64 before the dependency test can run. Include the plugin binary when the network plugin is enabled and run the same dependency check from the TLDK lane.",
-        "summary": "Open this three-file gVisor PR? The dependency test passed on default AMD64 and ARM64, and on configured AMD64 TLDK. The changed BUILD files pass Buildifier and two independent reviews found no blockers.",
-        "requestedAt": "2026-12-06T22:28:17.182Z"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "13c35fc12b41475d501acb4185fcd989f55177b1",
-        "nextAction": "Open the PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent upstream fix."
+        "nextAction": "Validate both dependency tests in a single AMD64 invocation with no caller-side plugin config. Verify ordinary ARM64 still selects the standard test.",
+        "recheckCondition": "Exact revised qualification result.",
+        "curatedAt": "2026-12-06T22:41:14.568Z",
+        "stage": "Qualification"
       }
     },
     {
@@ -148330,34 +148324,29 @@
       "group": "rbe",
       "repo": "tamird/gvisor",
       "ref": "review/sandboxsetup-overlay-fixture",
-      "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
+      "head": "bfd54d4bd5626f8bd71150688548d1e3e741a14e",
       "title": "Give the mount options test a tmpfs backing filesystem",
       "url": "https://github.com/tamird/gvisor/commit/877f4485c",
       "summary": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T22:32:44.476Z",
+      "status": "Published as gVisor #18260",
+      "updatedAt": "2026-12-06T22:41:14.568Z",
       "links": [
+        {
+          "label": "gVisor #18260",
+          "url": "https://github.com/gvisor/gvisor/pull/18260"
+        },
         {
           "label": "Both existing sandboxsetup suites",
           "url": "https://app.buildbuddy.io/invocation/bbd8bd88-740b-490b-9da0-dbdd4d0d0142"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/877f4485c",
-        "title": "Give the mount options test a tmpfs backing filesystem",
-        "body": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
-        "summary": "Open this test-only gVisor PR? The existing sandbox setup suite passed on AMD64 and ARM64. xUnit output confirms that TestAdjustMountOptions executed both filesystem cases on each architecture. Two independent reviews found no blockers.",
-        "requestedAt": "2026-12-06T22:32:44.476Z"
-      },
       "followup": {
         "owner": "root",
-        "sourceHead": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
-        "nextAction": "Open the test-only PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent upstream fix."
+        "sourceHead": "bfd54d4bd5626f8bd71150688548d1e3e741a14e",
+        "nextAction": "Follow native CI and maintainer review on gVisor #18260.",
+        "recheckCondition": "New check, review, head or merge event.",
+        "curatedAt": "2026-12-06T22:41:14.568Z",
+        "stage": "Published"
       }
     }
   ],
@@ -193793,5 +193782,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:32:44.476Z"
+  "updatedAt": "2026-12-06T22:41:14.568Z"
 }
