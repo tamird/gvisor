@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T04:14:16.631153+00:00",
+    "updatedAt": "2026-12-06T04:35:15.410454+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141351,8 +141351,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T02:42:00.945689+00:00",
-      "summary": "Exact36-commit x/tools analyzer source series1f0f3547c is ready for source review: audit/register first, then enable each analyzer while removing matching temporary NoGo exclusions with fixes; no sanity changes. ARM64 KVM and broader performance remain independent agent gates. Source review does not authorize upstream opening or merge.",
+      "updatedAt": "2026-12-06T04:35:15.410454+00:00",
+      "summary": "Revising the analyzer series after first-commit feedback. Rehost ordinary source analysis on rules_go NoGo and use its named inline suppressions. The exact 36-commit comparison remains available as the prior revision. Existing ARM64 KVM and performance gates remain open.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -141439,15 +141439,31 @@
         {
           "label": "StartupEmpty paired A/A and A/B (amd64)",
           "url": "https://github.com/tamird/gvisor/actions/runs/47601614999/artifacts/15966559119"
+        },
+        {
+          "label": "Native Checklocks positive and negative suppression controls",
+          "url": "https://app.buildbuddy.io/invocation/949d6abc-c6fe-436c-8bc5-1da8e4ccf58c"
+        },
+        {
+          "label": "rules_go suite registration integration test",
+          "url": "https://app.buildbuddy.io/invocation/0dcbcca2-47b0-4ec2-834f-eb401bdeb1fe"
+        },
+        {
+          "label": "Dual-driver facts conflict",
+          "url": "https://app.buildbuddy.io/invocation/c99f77b8-b512-434a-bbe1-3290cf97e919"
+        },
+        {
+          "label": "Dual-architecture native source rehost follow-up",
+          "url": "https://app.buildbuddy.io/invocation/7ecc0467-60f1-4d9b-ba49-9ec79e454be3"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
-        "stage": "Exact36-commit source review requested; independent qualification gates retained",
-        "nextAction": "Tamir reviews exact1f0f3547c 36-commit source series. Root continues outstanding ARM64 KVM and broader performance qualification as independent agent gates; upstream opening remains a separate action after qualification.",
-        "recheckCondition": "Exact source-review decision or material independent qualification evidence.",
+        "curatedAt": "2026-12-06T04:35:15.410454+00:00",
+        "stage": "Rework source analysis around rules_go NoGo",
+        "nextAction": "Root validates native source-check parity, preserves checkescape archive analysis, and prepares a new review range. Move applicable suppressions next to their source and audit fieldalignment layout exceptions.",
+        "recheckCondition": "Native gVisor parity evidence or a replacement source range is ready.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142384,18 +142400,6 @@
           "result": "StartupEmpty: 132.5 vs 133.7 ms, p=0.207, n=24 per arm. Same exact candidate runtime and 50 distinct processes; cleanup passed.",
           "scope": "Same-source AMD64 empty startup only. Before/after timing, broader startup workloads, and ARM64 KVM remain open."
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "baseHead": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-        "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
-        "title": "Review the exact x/tools analyzer source series?",
-        "summary": "Source review of the exact36-commit series; publication stays separate.",
-        "body": "Review this exact 36-commit source series; upstream opening remains a separate action after qualification.\n\nSource comparison: https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79\n\nThe series audits/registers the analyzers first. Each enabling commit removes its matching temporary NoGo exclusion with the required fixes. It makes no sanity-test changes. Existing dual-ISA899-target and33-case FUSE artifacts, exact seven-case syscall measurements and graph benchmark evidence remain source-bound.\n\nOutstanding ARM64 KVM and broader performance qualification remain independent agent gates. Reviewing this source does not grant upstream publication or merge, or claim those gates are green.",
-        "requestedAt": "2026-12-05T13:39:58.811349+00:00",
-        "approvalScope": "Review this exact 36-commit source series; upstream opening remains a separate action after qualification."
       }
     },
     {
@@ -192446,5 +192450,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T04:14:16.631153+00:00"
+  "updatedAt": "2026-12-06T04:35:15.410454+00:00"
 }
