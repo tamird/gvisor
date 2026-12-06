@@ -221,14 +221,18 @@ func (c *Constants) walkScope(pass *analysis.Pass, parents []string, scope *type
 	}
 }
 
-// extractFacts finds all local facts.
-func extractFacts(pass *analysis.Pass) {
-	c := Constants{
+func newConstants() Constants {
+	return Constants{
 		Alignments: make(map[string]int64),
 		Offsets:    make(map[string]int64),
 		Sizes:      make(map[string]int64),
 		Values:     make(map[string]string),
 	}
+}
+
+// extractFacts finds all local facts.
+func extractFacts(pass *analysis.Pass) {
+	c := newConstants()
 
 	// Accumulate all facts.
 	c.walkScope(pass, make([]string, 0, 128), pass.Pkg.Scope())
@@ -319,8 +323,16 @@ func buildExpected(pass *analysis.Pass, pos func() token.Pos, factName, pkgName,
 		ok bool
 	)
 	if !pass.ImportPackageFact(pkg, &c) {
-		pass.Reportf(pos(), "constant package facts for %q are unavailable", pkg.Path())
-		return "", false
+		// rules_go builds the standard library without NoGo facts. The
+		// imported compiler types still describe the ABI layout.
+		root, _, _ := strings.Cut(objName, ".")
+		object := pkg.Scope().Lookup(root)
+		if pkg.Path() != "internal/abi" || object == nil {
+			pass.Reportf(pos(), "constant package facts for %q are unavailable", pkg.Path())
+			return "", false
+		}
+		c = newConstants()
+		c.walkObject(pass, []string{root}, object)
 	}
 
 	// Finally, format appropriately.
