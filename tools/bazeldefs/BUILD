@@ -1,9 +1,42 @@
 load("//tools:defs.bzl", "bzl_library")
+load(":cc.bzl", "using_llvm")
 
 package(
     default_applicable_licenses = ["//:license"],
     default_visibility = ["//:sandbox"],
     licenses = ["notice"],
+)
+
+# Shared by ordinary and namespace-dependent remote test actions.
+_RBE_EXEC_PROPERTIES = {
+    "OSFamily": "linux",
+    "container-image": "docker://docker.io/library/ubuntu@sha256:b8b6ee6aa931ecd9d0d952abc34dc0e5f7c6a30c6bb71b079fe399fde0329c02",
+    "workload-isolation-type": "oci",
+}
+
+# These also serve as host platforms. Preserve the Go cgo constraints while
+# adding worker routing for compilation and host-configured test actions.
+platform(
+    name = "rbe_linux_amd64",
+    exec_properties = dict(
+        _RBE_EXEC_PROPERTIES,
+        Arch = "amd64",
+    ),
+    parents = ["@io_bazel_rules_go//go/toolchain:linux_amd64_cgo"],
+)
+
+platform(
+    name = "rbe_linux_arm64",
+    exec_properties = dict(
+        _RBE_EXEC_PROPERTIES,
+        Arch = "arm64",
+    ),
+    parents = ["@io_bazel_rules_go//go/toolchain:linux_arm64_cgo"],
+)
+
+config_setting(
+    name = "rbe",
+    define_values = {"rbe": "true"},
 )
 
 bzl_library(
@@ -54,6 +87,50 @@ platform(
     ],
     visibility = ["//visibility:public"],
 )
+
+using_llvm(name = "using_llvm")
+
+# Use LLVM's musl sysroot for static cgo links on the project platforms and
+# on an unmodified Linux host. Do not replace a custom target or toolchain.
+[
+    config_setting(
+        name = "static_cgo_link_" + name,
+        constraint_values = [
+            "@platforms//cpu:" + cpu,
+            "@platforms//os:linux",
+        ],
+        flag_values = {":using_llvm": "True"},
+        values = options,
+    )
+    for name, cpu, options in [
+        (
+            "amd64",
+            "x86_64",
+            {"platforms": "//tools/bazeldefs:linux_amd64"},
+        ),
+        (
+            "arm64",
+            "aarch64",
+            {"platforms": "//tools/bazeldefs:linux_arm64"},
+        ),
+        (
+            "native_amd64",
+            "x86_64",
+            {
+                "host_platform": "@bazel_tools//tools:host_platform",
+                "platforms": "@bazel_tools//tools:host_platform",
+            },
+        ),
+        (
+            "native_arm64",
+            "aarch64",
+            {
+                "host_platform": "@bazel_tools//tools:host_platform",
+                "platforms": "@bazel_tools//tools:host_platform",
+            },
+        ),
+    ]
+]
 
 config_setting(
     name = "amd64",
