@@ -43,6 +43,24 @@ var (
 // +checklocks:globalMu
 var standaloneGlobal int
 
+var globalLocker sync.Locker = new(sync.Mutex)
+
+// +checklocks:globalLocker
+var interfaceGuardedGlobal int
+
+func testGlobalLocker() {
+	mu := new(sync.Mutex)
+	globalLocker = mu
+	mu.Lock()
+	interfaceGuardedGlobal = 1
+	globalLocker.Unlock()
+
+	mu.Lock()
+	globalLocker = new(sync.Mutex)
+	interfaceGuardedGlobal = 2 // +checklocksfail
+	mu.Unlock()
+}
+
 // +checkatomic
 var standaloneAtomicGlobal int32
 
@@ -240,3 +258,16 @@ type invalidGlobalMutex = sync.Mutex
 
 // +checklocks:invalidGlobalMutex
 func testGlobalTypeGuard() {} // +checklocksfail=does not have a match
+
+func testInterfaceMapKeyGuards(locks map[any]*sync.Mutex, v uint64) {
+	type first uint64
+	type second uint64
+	var key any = first(v)
+
+	locks[key].Lock()
+	locks[key].Unlock()
+
+	locks[key].Lock()
+	locks[second(v)].Unlock() // +checklocksfail
+	locks[key].Unlock()
+}
