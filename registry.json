@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:30:09.798Z",
+    "updatedAt": "2026-12-06T19:34:15.625Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -170705,7 +170705,7 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T13:49:34.604680+00:00",
+      "updatedAt": "2026-12-06T19:34:15.625Z",
       "summary": "Checklocks candidate ac83a7d66 passed the scoped Go suites on both architectures, systrap mount and pivot-root, and directfs splice. The exact baseline reproduced overlay splice startup EBUSY. In 24 lifecycle samples per arm, benchstat detected no candidate difference in empty-container startup, checkpoint or restore. Candidate startup interval was ±9%.",
       "findings": [
         {
@@ -171231,7 +171231,7 @@
       "followup": {
         "globalFunctionIgnoreRemoval": {
           "owner": "root",
-          "state": "Original checkpoint scan restored; focused NoGo and runtime tests passed.",
+          "state": "The review revision restores the original checkpoint scanner and explains the line-level suppression at its synchronous callback. Focused NoGo and checkpoint allocator checks passed on the equivalent projection.",
           "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
           "preflightProjection": "cb9966c831",
           "run": 47581586266,
@@ -171242,7 +171242,7 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Review the function-wide suppression removal at 58a573da94. Reuse the 899-target ARM64 NoGo result and collect the AMD64 hermetic NoGo result on 54f6d1dd9. Keep explicit try-acquire behind function-level suppression removal and the remaining RWMutex work.",
+          "nextAction": "Review ac83a7d66, including the checkpoint-preserving follow-up. The 899-target ARM64 result and the running AMD64 hermetic qualification cover the preceding source at 58a573da94 except for build projections. Use the focused checkpoint checks for the only changed Go file at ac83a7d66.",
           "order": [
             "Remove function-level suppression",
             "Resolve remaining RWMutex analyzer gaps",
@@ -171276,8 +171276,8 @@
             "source": "50c0e3f794",
             "state": "Explicit forwarding contract prepared; integrated gate pending"
           },
-          "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
-          "recheckCondition": "A runner with reliable timing and reproducible same-source disk results, or an analyzer change that preserves the original checkpoint runtime.",
+          "sourceHead": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
+          "recheckCondition": "AMD64 BuildBuddy completion, substantive source changes, or independent review findings.",
           "qualification": {
             "nogo": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2",
             "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5",
@@ -193432,5 +193432,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:30:09.798Z"
+  "updatedAt": "2026-12-06T19:34:15.625Z"
 }
