@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T20:03:21.158Z",
+    "updatedAt": "2026-12-06T20:12:24.520Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141934,6 +141934,18 @@
         {
           "label": "NoGo configuration test with the stale exclusions removed",
           "url": "https://app.buildbuddy.io/invocation/c130fdeb-3e84-494f-b0b9-5f80cf0b00b7"
+        },
+        {
+          "label": "Five mapped-address suppressions passed native NoGo on AMD64 and ARM64",
+          "url": "https://app.buildbuddy.io/invocation/a89483d9-7881-4e8c-8402-3547d8850c94"
+        },
+        {
+          "label": "State IPC cursor passed functional tests on AMD64 and ARM64",
+          "url": "https://app.buildbuddy.io/invocation/7cf7219f-3203-4ae5-b012-54e85f77ab06"
+        },
+        {
+          "label": "State IPC native NoGo passed with one verified suppression",
+          "url": "https://app.buildbuddy.io/invocation/d9581327-2521-4c12-b5f9-194322679cc9"
         }
       ],
       "followup": {
@@ -148068,20 +148080,39 @@
         {
           "label": "Published reply",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7463851830"
+        },
+        {
+          "label": "New review finding about report truncation",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4824#pullrequestreview-6212878655"
+        },
+        {
+          "label": "Builder integration preserved existing report",
+          "url": "https://app.buildbuddy.io/invocation/52aca608-d0dc-452c-9791-12eae0f43ab9"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf",
-        "observedAt": "2026-12-06T19:57:29.793Z",
-        "curatedAt": "2026-12-06T19:57:29.793Z",
-        "nextAction": "Follow native CI and new reviewer feedback on the amended head.",
-        "recheckCondition": "Native CI completes or new review feedback arrives.",
-        "stage": "Amendment and reply published"
+        "observedAt": "2026-12-06T20:12:24.520Z",
+        "curatedAt": "2026-12-06T20:12:24.520Z",
+        "nextAction": "After source approval, verify the current head, amend the PR, and reply to the new review finding.",
+        "recheckCondition": "Contributor decision or a new review or head change.",
+        "stage": "Amendment ready"
       },
       "head": "4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf",
-      "updatedAt": "2026-12-06T19:57:29.793Z",
-      "summary": "The approved CodeRabbit fix is published and the finding has a reply. No inline threads remain open. Native CI is pending on the amended head."
+      "updatedAt": "2026-12-06T20:12:24.520Z",
+      "summary": "A new CodeRabbit review found that a NUL byte in a response-file GOROOT can cause info to truncate an existing report before failing. The fix moves validation before opening the report; the direct reproducer and both builder tests passed.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "title": "Amend rules_go #4824 to reject invalid GOROOT early",
+        "head": "d4855a8d99c4dc77ee2d04b1db59b44b29005085",
+        "baseHead": "4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf",
+        "url": "https://github.com/tamird/rules_go/commit/d4855a8d9",
+        "summary": "A new CodeRabbit review found that a NUL byte in a response-file GOROOT can cause info to truncate an existing report before failing. The fix moves validation before opening the report; the direct reproducer and both builder tests passed.",
+        "body": "Reject NUL bytes in GOROOT before opening the info report. The real builder left an existing report byte-identical when given an invalid response file. Environment and cgo builder tests passed.\n\n```sh\ngit range-diff 4da9dc51f^! d4855a8d9^!\n```",
+        "requestedAt": "2026-12-06T20:12:24.520Z"
+      }
     }
   ],
   "edges": [
@@ -193501,5 +193532,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T20:03:21.158Z"
+  "updatedAt": "2026-12-06T20:12:24.520Z"
 }
