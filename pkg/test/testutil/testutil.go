@@ -763,6 +763,7 @@ func WaitUntilRead(r io.Reader, want string, timeout time.Duration) error {
 // readUntil owns the scanner and result channel. Its single result can be
 // published even after the waiter has canceled and stopped receiving.
 func readUntil(r io.Reader, want string, cancel <-chan struct{}) <-chan bool {
+	//nolint:scannererr // EOF and read errors both mean the match failed.
 	sc := bufio.NewScanner(r)
 	result := make(chan bool, 1)
 	go func() {
