@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:15:23.648Z",
+    "updatedAt": "2026-12-06T18:21:12Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "Functional tests passed. The same-source loss control showed no detectable arm or time shift, with ±10–11% arm uncertainty.",
-      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
+      "summary": "The AMD64 systrap loss comparison used 24 alternating 30-second pairs at 5% loss and 10 ms RTT. Receiver throughput was 6.115 ± 5% Mb/s on the baseline and 6.250 ± 5% Mb/s on bc404f57c (benchstat p=0.064). The public PR is conflicted.",
+      "updatedAt": "2026-12-06T18:21:12Z",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44617,9 +44617,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
-        "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "Functional tests passed. The same-source loss control showed no detectable arm or time shift, with ±10–11% arm uncertainty.",
-        "nextAction": "Evaluate receiver-throughput stability in the 30-second loss control before a candidate comparison.",
+        "observedAt": "2026-12-06T18:21:12Z",
+        "disposition": "The AMD64 systrap loss comparison used 24 alternating 30-second pairs at 5% loss and 10 ms RTT. Receiver throughput was 6.115 ± 5% Mb/s on the baseline and 6.250 ± 5% Mb/s on bc404f57c (benchstat p=0.064). The public PR is conflicted.",
+        "nextAction": "Reconcile the measured fork candidate with the current upstream base and review the functional delta before requesting contributor approval.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44638,10 +44638,12 @@
           "https://github.com/tamird/gvisor/actions/runs/47674024508",
           "https://app.buildbuddy.io/invocation/c0ad3f8e-fc04-4dad-a739-0126dd218e7f",
           "https://app.buildbuddy.io/invocation/990e78f8-155d-44fa-83ba-cbd5fd2b1d29",
-          "https://github.com/tamird/gvisor/actions/runs/47677566378"
+          "https://github.com/tamird/gvisor/actions/runs/47677566378",
+          "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
+          "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A qualified loss comparison or a change to the public head.",
+        "recheckCondition": "Exact candidate review, changed base, or new upstream feedback.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-06T16:36:45.251230+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -44668,6 +44670,15 @@
             "ociError": "The private /proc mount failed with EPERM.",
             "hostedSmoke": "https://github.com/tamird/gvisor/actions/runs/47673291735",
             "sameSource": "https://github.com/tamird/gvisor/actions/runs/47674024508"
+          },
+          "lossComparison": {
+            "workload": "AMD64 systrap, 5% netem loss, 10 ms RTT, 30-second transfers, 24 alternating pairs on one host",
+            "baseline": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+            "candidate": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
+            "result": "6.115 ± 5% vs 6.250 ± 5% Mb/s (p=0.064, n=24 per arm)",
+            "sameSource": "https://app.buildbuddy.io/invocation/7c29d8c9-5582-49be-bf39-31ca8e3fe9d0",
+            "samples": "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
+            "benchstat": "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954"
           }
         }
       },
@@ -193363,5 +193374,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:15:23.648Z"
+  "updatedAt": "2026-12-06T18:21:12Z"
 }
