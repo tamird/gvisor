@@ -28,12 +28,15 @@ import (
 	"go/token"
 	"go/types"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 
 	"golang.org/x/tools/go/analysis"
+	"golang.org/x/tools/go/gcexportdata"
 )
 
 var (
@@ -50,6 +53,17 @@ var Analyzer = &analysis.Analyzer{
 	Run:  run,
 	FactTypes: []analysis.Fact{
 		(*Constants)(nil),
+	},
+}
+
+// FactsAnalyzer exports the layout facts used by assembly templates.
+var FactsAnalyzer = &analysis.Analyzer{
+	Name:      Analyzer.Name,
+	Doc:       "exports layout facts for assembly templates",
+	FactTypes: Analyzer.FactTypes,
+	Run: func(pass *analysis.Pass) (any, error) {
+		extractFacts(pass)
+		return nil, nil
 	},
 }
 
@@ -221,14 +235,18 @@ func (c *Constants) walkScope(pass *analysis.Pass, parents []string, scope *type
 	}
 }
 
-// extractFacts finds all local facts.
-func extractFacts(pass *analysis.Pass) {
-	c := Constants{
+func newConstants() Constants {
+	return Constants{
 		Alignments: make(map[string]int64),
 		Offsets:    make(map[string]int64),
 		Sizes:      make(map[string]int64),
 		Values:     make(map[string]string),
 	}
+}
+
+// extractFacts finds all local facts.
+func extractFacts(pass *analysis.Pass) {
+	c := newConstants()
 
 	// Accumulate all facts.
 	c.walkScope(pass, make([]string, 0, 128), pass.Pkg.Scope())
@@ -303,6 +321,26 @@ func matchRegexp(pass *analysis.Pass, pos func() token.Pos, re *regexp.Regexp, t
 	return m, m != nil
 }
 
+// loadCompilerABI probes the complete SDK archive. The dependency's copy
+// of internal/abi only contains declarations reachable from its own exports.
+var loadCompilerABI = sync.OnceValues(func() (*types.Package, error) {
+	stdlibDir, ok := os.LookupEnv("GO_NOGO_STDLIB_DIR")
+	if !ok || stdlibDir == "" {
+		return nil, fmt.Errorf("nogo did not supply the SDK archive directory")
+	}
+	path := filepath.Join(stdlibDir, "internal", "abi.a")
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	reader, err := gcexportdata.NewReader(file)
+	if err != nil {
+		return nil, err
+	}
+	return gcexportdata.Read(reader, token.NewFileSet(), make(map[string]*types.Package), "internal/abi")
+})
+
 // buildExpected builds the expected value.
 func buildExpected(pass *analysis.Pass, pos func() token.Pos, factName, pkgName, objName string) (string, bool) {
 	// First, resolve the package.
@@ -319,8 +357,18 @@ func buildExpected(pass *analysis.Pass, pos func() token.Pos, factName, pkgName,
 		ok bool
 	)
 	if !pass.ImportPackageFact(pkg, &c) {
-		pass.Reportf(pos(), "constant package facts for %q are unavailable", pkg.Path())
-		return "", false
+		if pkg.Path() != "internal/abi" {
+			pass.Reportf(pos(), "constant package facts for %q are unavailable", pkg.Path())
+			return "", false
+		}
+		exported, err := loadCompilerABI()
+		if err != nil {
+			pass.Reportf(pos(), "reading internal/abi compiler export data: %v", err)
+			return "", false
+		}
+		root, _, _ := strings.Cut(objName, ".")
+		c = newConstants()
+		c.walkObject(pass, []string{root}, exported.Scope().Lookup(root))
 	}
 
 	// Finally, format appropriately.
