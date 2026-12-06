@@ -311,9 +311,11 @@ func (s *Stack) lockSrcAndDst(ctx context.Context, linkAttrs map[uint16]nlmsg.By
 	return ns, nil
 }
 
+// unlockSrcAndDst releases the locks acquired by lockSrcAndDst. Checklocks
+// cannot express the optional destination lock reached through ns.Stack().
 func (s *Stack) unlockSrcAndDst(ctx context.Context, ns *inet.Namespace) {
 	if ns == nil {
-		s.linkMu.Unlock()
+		s.linkMu.Unlock() // +checklocksignore: lockSrcAndDst acquired linkMu.
 		return
 	}
 	dst := ns.Stack().(*Stack)
@@ -323,11 +325,11 @@ func (s *Stack) unlockSrcAndDst(ctx context.Context, ns *inet.Namespace) {
 	}
 
 	if s.id < dst.id {
-		dst.linkMu.NestedUnlock(netstackLinkLockDeststack)
-		s.linkMu.Unlock()
+		dst.linkMu.NestedUnlock(netstackLinkLockDeststack) // +checklocksignore: lockSrcAndDst acquired both locks.
+		s.linkMu.Unlock()                                  // +checklocksignore
 	} else {
-		s.linkMu.NestedUnlock(netstackLinkLockDeststack)
-		dst.linkMu.Unlock()
+		s.linkMu.NestedUnlock(netstackLinkLockDeststack) // +checklocksignore: lockSrcAndDst acquired both locks.
+		dst.linkMu.Unlock()                              // +checklocksignore
 	}
 	ns.DecRef(ctx)
 }
