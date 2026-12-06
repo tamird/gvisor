@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:53:19.428742+00:00",
+    "updatedAt": "2026-12-06T14:07:05.331181+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44470,8 +44470,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "The published repair keeps the original SACK recovery boundary and promptly replaces a lost repair when a fresh SACK identifies it. A repeated SACK alone does not trigger a retransmission. Tamir marked the qualified single-commit head ready for review on November 8.",
-      "updatedAt": "2026-12-05T09:17:14.918387+00:00",
+      "summary": "Public cbe9181a4 conflicts with master. The existing substantive candidate applies cleanly and keeps the same patch at fork bc404f57c. The TCP package, NoGo, RACK, SACK and delayed-ACK tests passed. A broad source-bound performance comparison remains open.",
+      "updatedAt": "2026-12-06T14:07:05.331181+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44565,6 +44565,14 @@
         {
           "label": "Tamir marked ffac28a03 ready for review",
           "url": "https://github.com/google/gvisor/pull/16495#event-35504395605"
+        },
+        {
+          "label": "Exact current-base substantive SACK candidate",
+          "url": "https://github.com/tamird/gvisor/commit/bc404f57c"
+        },
+        {
+          "label": "Five AMD64 functional and NoGo targets passed",
+          "url": "https://app.buildbuddy.io/invocation/a2dac28c-128a-4d31-937b-1c80b53a0c30"
         }
       ],
       "links": [
@@ -44586,8 +44594,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "The RACK adaptation’s code passed546 functional cases plus two Nogo targets per architecture and canonical source checks; both code reviewers found no remaining issue. Prose correction428e8fdf fixes the false two-assertion/cwnd claim with a tree identical to testedC515. Broad performance/A-A remains open; this is not yet the first human source-publication question and the publiccbe source has not been replaced.",
-        "nextAction": "The approved prose correction already exists at 428e8fdf14d80191228e081e00f761aa0ac70815; no metadata/prose edit remains. Preserve exact code/input evidence. Root closes the required broad performance/A-A gate before any qualified-source publication review; no public source push is inferred.",
+        "disposition": "Public cbe9181a4 conflicts with master. The existing substantive candidate applies cleanly and keeps the same patch at fork bc404f57c. The TCP package, NoGo, RACK, SACK and delayed-ACK tests passed. A broad source-bound performance comparison remains open.",
+        "nextAction": "Preserve the public head. Use an admitted repeatable worker for the broad same-source control, then current-base A/B before source publication review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44600,9 +44608,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1470#01a1eada-1d1b-4771-883c-45447a638bea"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Valid source-bound broad performance/A/A evidence or substantive new source/review guidance; prose correction 428e8fdf is complete.",
+        "recheckCondition": "A repeatable benchmark worker is admitted or relevant source or review changes.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-11-26T00:39:54.598989+00:00",
+        "curatedAt": "2026-12-06T14:07:05.331181+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "owner": "root",
@@ -44699,7 +44707,8 @@
               "limits": "No result, equivalence, stall-reproduction or publication conclusion"
             }
           ]
-        }
+        },
+        "candidateHead": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d"
       },
       "dcoAmendment": {
         "oldHead": "ffac28a03554b62419747c41f389bdc9bfe303d9",
@@ -131944,7 +131953,9 @@
           "state": "Build succeeded. Static AMD64 executor SHA-256 62b9d57667700059912685351b5950f045d94df54d268d6d343f562025b4746b matches the retained READY pilot image label and description. OCI admission payload also READY. No pilot VMs, persistent disks or Cloud Routers remain.",
           "nextAction": "Reuse the retained private images after the enforcing profile is reviewed. The stock-profile audit captured a bind denial and two recursive slave propagation denials. Verify the named policy on the OCI fixture before the CUDA and KVM runs.",
           "recheckCondition": "Reviewed candidate policy or new worker evidence.",
-          "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant."
+          "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
+          "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
+          "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap."
         },
         "arm64KVMHostAlternatives": {
           "local": "The current Mac is Apple M1. Apple exposes nested virtualization at M3 and later, so the current macOS host cannot supply the ARM64 Linux guest KVM route.",
@@ -132470,6 +132481,10 @@
         {
           "label": "BuildBuddy Docker daemon support for Firecracker",
           "url": "https://www.buildbuddy.io/docs/rbe-platforms/#docker-daemon-support"
+        },
+        {
+          "label": "Active private executor bootstrap and correct retained payload checksum",
+          "url": "https://github.com/tamird/gvisor/commit/7e648ac37"
         }
       ],
       "additionalReviews": []
@@ -193208,5 +193223,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:53:19.428742+00:00"
+  "updatedAt": "2026-12-06T14:07:05.331181+00:00"
 }
