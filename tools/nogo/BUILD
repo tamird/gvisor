@@ -44,6 +44,7 @@ bzl_library(
 nogo(
     name = "source_analyzers",
     analyzer_suites = {
+        "//tools/nogo/modernizers": "Analyzers",
         "@org_golang_x_tools//go/analysis/passes/modernize": "Suite",
     },
     config = "config.json",
