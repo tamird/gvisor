@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T07:04:14.098829+00:00",
+    "updatedAt": "2026-12-06T07:09:08.813430+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T07:04:14.098829+00:00",
+    "registryDate": "2026-12-06T07:09:08.813430+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -115931,8 +115931,8 @@
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T21:05:40.641398+00:00",
-      "summary": "Exact 421cba014b now has DCO, both Do 47420316681 checks and First Pass 3969 SUCCESS. Manning remains requested/review required. Latest native mergeability was UNKNOWN (prior MERGEABLE verified); keep that unresolved rather than asserting readiness. Root owns normal follow-up; no retry or duplicate watcher.",
+      "updatedAt": "2026-12-06T07:09:08.813430+00:00",
+      "summary": "Mergeable at 421cba014 with Manning's approval. CI passed. The maintainer-approval check is still pending.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -115980,7 +115980,7 @@
         "sourceHead": "421cba014b4740cfe0e15813f30937913be8241f",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Exact 421cba014b now has DCO, both Do 47420316681 checks and First Pass 3969 SUCCESS. Manning remains requested/review required. Latest native mergeability was UNKNOWN (prior MERGEABLE verified); keep that unresolved rather than asserting readiness. Root owns normal follow-up; no retry or duplicate watcher.",
-        "nextAction": "Follow the existing Manning request and normal native mergeability/review events. DCO, both Do checks and First Pass 3969 passed. Latest mergeability read is UNKNOWN, with prior MERGEABLE retained historically; no retry or automatic merge.",
+        "nextAction": "Follow the pending maintainer-approval check and respond to further feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
@@ -115993,7 +115993,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive Manning feedback or normal native mergeability/remaining-gate change.",
+        "recheckCondition": "Maintainer-approval status changes, a review lands, or the head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -116025,7 +116025,7 @@
             "scope": "Historical source/old quota observation; source rebound by delivered equivalent recovery."
           }
         ],
-        "curatedAt": "2026-12-04T21:05:40.641398+00:00",
+        "curatedAt": "2026-12-06T07:09:08.813430+00:00",
         "deliveredRequiredCheckRecovery": {
           "oldHead": "b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
           "head": "421cba014b4740cfe0e15813f30937913be8241f",
@@ -138315,14 +138315,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
       "status": "open",
-      "summary": "The approved global-guard patch is stacked on the published unused-suppression cleanup at b01b745369. Both patches match their approved versions. Earlier 897-target qualification covers the same analyzer patch; native checks follow on the published head.",
-      "updatedAt": "2026-12-06T00:29:20.451804+00:00",
+      "summary": "Native checks and First Pass passed on the published stack at b01b74536. The PR is mergeable and awaiting maintainer review.",
+      "updatedAt": "2026-12-06T07:09:08.813430+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
-        "nextAction": "Root follows native CI and maintainer review on #18042.",
-        "recheckCondition": "Native CI or maintainer review changes.",
-        "curatedAt": "2026-12-06T00:29:20.451804+00:00",
+        "nextAction": "Respond to maintainer review when it arrives.",
+        "recheckCondition": "New feedback, head change, or required-check regression.",
+        "curatedAt": "2026-12-06T07:09:08.813430+00:00",
         "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -138494,7 +138494,7 @@
           "owner": "root",
           "whitespaceCorrection": "Only formatter-requested inter-token whitespace; git diff -w exits0"
         },
-        "stage": "Approved stack published on #18042",
+        "stage": "Required CI passed; upstream review pending",
         "historicalNativeMilestones": [
           {
             "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -141351,12 +141351,20 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T07:04:14.098829+00:00",
+      "updatedAt": "2026-12-06T07:09:08.813430+00:00",
       "summary": "Native asmdecl and modernize are qualified on AMD64 and ARM64. Each architecture retains 836 passing results and passes all 63 previously nonpassing targets on the corrected fork revision. Buildifier and two independent source reviews passed. The folded review branch has the identical source tree. The native importcomment probe passed on AMD64 using a declared go.mod. The migration projection removes the legacy registration and plumbing, and its focused tests, ARM64 build, and formatting passed. The rules_go module-input fixture passed. The fieldalignment declaration directives and HostLayout guard passed focused checks. The 899-target diagnostic build finished on both architectures with 532 distinct fieldalignment locations: 380 authored, 113 generated protobuf, and 39 other generated. No findings remain at the 20 annotated declarations or in the previously diagnosed FUSE ABI file. This build collected diagnostics with validation enforcement disabled. Native checkconst still lacks facts or complete type exports for four internal/abi assertions in pkg/state.",
       "links": [
         {
           "label": "Review the exact current source range",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...e57a53880c3a64d684dbd28cd1ca39d2414b2529"
+        },
+        {
+          "label": "Four additional modernizers on native NoGo",
+          "url": "https://github.com/tamird/gvisor/commit/b5812fb97"
+        },
+        {
+          "label": "Additional modernizers dual-architecture validation",
+          "url": "https://app.buildbuddy.io/invocation/8bfe2450-b0f7-4b02-ba31-9d7b60976b84"
         },
         {
           "label": "Native checkconst fact-transfer probe",
@@ -141608,10 +141616,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e57a53880c3a64d684dbd28cd1ca39d2414b2529",
-        "curatedAt": "2026-12-06T07:04:14.098829+00:00",
+        "curatedAt": "2026-12-06T07:09:08.813430+00:00",
         "stage": "Fieldalignment corpus inventoried",
         "nextAction": "Classify 380 authored findings and identify generator-specific layout contracts. Keep checkconst in the legacy driver while resolving missing standard-library types or facts for the state package.",
-        "recheckCondition": "A focused fieldalignment batch is qualified, the checkconst facts path is proved, or a rules_go prerequisite advances.",
+        "recheckCondition": "The additional modernizers build finishes, a fieldalignment batch is ready, or a rules_go prerequisite advances.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -192714,5 +192722,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T07:04:14.098829+00:00"
+  "updatedAt": "2026-12-06T07:09:08.813430+00:00"
 }
