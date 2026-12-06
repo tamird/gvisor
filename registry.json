@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:57:29.793Z",
+    "updatedAt": "2026-12-06T20:03:21.158Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -80149,7 +80149,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T17:01:33.464570+00:00",
+      "updatedAt": "2026-12-06T20:03:21.158Z",
       "summary": "An action that calls go tool objdump can compile objdump inside its private cache. A declared SDK executable lets all analyzers reuse one build, or the prebuilt command when the selected Go SDK ships it. The Linux presubmit ran all 508 applicable targets across the original run and one isolated timeout recovery.",
       "evidence": [
         {
@@ -80196,16 +80196,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "aec31ccc81c407a63d5f6f5a3bdd7840f2d35bde",
-        "observedAt": "2026-12-06T16:54:54.492897+00:00",
+        "observedAt": "2026-12-06T20:03:21.158Z",
         "disposition": "Buildkite 9308 passed. The edited Nov 3 reply keeps the executable rule as scoped and defers optional SDK prebuilding. Awaiting reviewer attention.",
-        "nextAction": "Tamir can ask Fabian to review #4772 as scoped.",
-        "recheckCondition": "Fabian responds, the native head changes, or a review arrives.",
+        "nextAction": "Await maintainer review of the executable SDK rule as scoped. Fabian’s optional SDK prebuilding question already has a measured reply.",
+        "recheckCondition": "A maintainer replies, requests a revision, or the native head or checks change.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154",
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6602869919",
           "https://buildkite.com/bazel/rules-go-golang/builds/9308"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "stage": "Awaiting maintainer review",
+        "curatedAt": "2026-12-06T20:03:21.158Z"
       }
     },
     {
@@ -126084,7 +126086,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4774",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T16:54:54.492897+00:00",
+      "updatedAt": "2026-12-06T20:03:21.158Z",
       "summary": "Upstream Buildkite 9402 passed on 346925e82. GitHub reports the PR mergeable, with no human reviews or outstanding review requests.",
       "evidence": [
         {
@@ -126148,18 +126150,18 @@
         "providerHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
         "mergeable": "MERGEABLE",
         "sourceHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
-        "observedAt": "2026-12-06T16:54:54.492897+00:00",
+        "observedAt": "2026-12-06T20:03:21.158Z",
         "disposition": "Buildkite 9402 passed. No review request is outstanding. Fabian was tagged on Dec 3 after the update for the landed FIPS snapshot changes.",
-        "nextAction": "Include a brief request for Fabian to review the declared-source and FIPS integration in the same Slack ping.",
-        "recheckCondition": "Fabian responds, the native head changes, or a review arrives.",
+        "nextAction": "Await maintainer review of the declared standard-library sources and FIPS integration. Fabian was tagged on December 3.",
+        "recheckCondition": "A maintainer replies, requests a revision, or the native head or checks change.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/bazel-contrib/rules_go/blob/10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3/go/tools/builders/stdliblist_test.go",
           "https://buildkite.com/bazel/rules-go-golang/builds/9402"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-12-03T16:22:52.632651+00:00",
-        "stage": "Published; upstream review"
+        "curatedAt": "2026-12-06T20:03:21.158Z",
+        "stage": "Awaiting maintainer review"
       }
     },
     {
@@ -141548,7 +141550,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T19:01:33.004Z",
+      "updatedAt": "2026-12-06T20:03:21.158Z",
       "summary": "The seven-check cutover passed eight AMD64 tests and the relevant ARM64 builds on the hermetic compiler projection with shared cache enabled. The broader unsafeptr diagnostic is running on that projection.",
       "links": [
         {
@@ -141818,6 +141820,10 @@
       ],
       "evidence": [
         {
+          "label": "Completed ARM64 LLVM unsafeptr diagnostics across 41 analyzed targets",
+          "url": "https://app.buildbuddy.io/invocation/6d38ec04-1474-4428-bfe4-485ef5ef85e8"
+        },
+        {
           "label": "Read the exact refreshed 36-commit x/tools source",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c"
         },
@@ -141935,7 +141941,7 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Collect the ARM64 result before changing unsafeptr policy. AMD64 completed with 49 distinct diagnostics and no compiler-header failures. Review Go pointer arithmetic separately from addresses returned by Linux interfaces such as io_setup and mmap.",
+        "nextAction": "The hermetic unsafeptr run found 49 AMD64 and 42 ARM64 diagnostic positions, all covered by existing exclusions, with no compiler-header failures. Use this inventory to keep Go pointers typed and justify line-level suppression of unavoidable OS-address conversions.",
         "recheckCondition": "Terminal dual-architecture analyzer diagnostic or prerequisite merge.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -142905,7 +142911,8 @@
           "result": "https://app.buildbuddy.io/invocation/9a25f871-14e9-45ae-ab84-4f28e98c4c75",
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
-        }
+        },
+        "observedAt": "2026-12-06T20:03:21.158Z"
       },
       "ref": "review/nogo-rules-go-cutover"
     },
@@ -193494,5 +193501,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:57:29.793Z"
+  "updatedAt": "2026-12-06T20:03:21.158Z"
 }
