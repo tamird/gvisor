@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:56:23.028410+00:00",
+    "updatedAt": "2026-12-06T09:04:57.687794+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147187,18 +147187,26 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T08:07:09.107741+00:00",
-      "summary": "BuildBuddy #14431 remains in maintainer review. The retained 03:55Z enforcing docker-default admission probe passed rootless re-exec and then failed while changing mount propagation during runsc chroot setup. Its logs contain no matching AppArmor denial, so the remaining permission failure is unattributed. The private pilot project has no instances, disks or routers.",
+      "updatedAt": "2026-12-06T09:04:57.687794+00:00",
+      "summary": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains.",
       "evidence": [
         {
           "label": "Verified exact supplier publication",
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+        },
+        {
+          "label": "Moby 29.1.3 profile explicit mount deny",
+          "url": "https://github.com/moby/moby/blob/fbf3ed25f/vendor/github.com/moby/profiles/apparmor/template.go#L44"
+        },
+        {
+          "label": "Ubuntu documents silent explicit AppArmor denials",
+          "url": "https://ubuntu.com/os/docs/latest/how-to/security/apparmor/"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "curatedAt": "2026-12-06T08:07:09.107741+00:00",
+        "curatedAt": "2026-12-06T09:04:57.687794+00:00",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
@@ -147331,9 +147339,10 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow the upstream profile-selection review. Attribute the mount-propagation failure at the small provider fixture before scheduling GPU/KVM workloads.",
-        "recheckCondition": "New supplier feedback or a bounded admission probe that adds evidence about the propagation failure.",
-        "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance."
+        "nextAction": "Evaluate an enforcing worker policy for the observed OCI setup operations and qualify it on the small runtime fixture first. Keep GPU/KVM smoke held until that admission passes.",
+        "recheckCondition": "Verified enforcing profile admission or upstream supplier review.",
+        "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
+        "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
       }
     },
     {
@@ -192891,5 +192900,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:56:23.028410+00:00"
+  "updatedAt": "2026-12-06T09:04:57.687794+00:00"
 }
