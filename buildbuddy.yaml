@@ -2,6 +2,7 @@
 # reviewed tamird/gvisor commit. No push or pull request triggers.
 actions:
   - name: Device pilot
+    container_image: ubuntu-24.04
     timeout: 20m
     steps:
       - run: |
@@ -47,6 +48,7 @@ actions:
           PYTHON
 
   - name: Bazel matrix
+    container_image: ubuntu-24.04
     timeout: 2h
     steps:
       - run: |
