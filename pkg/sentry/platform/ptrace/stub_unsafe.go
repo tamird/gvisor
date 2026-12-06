@@ -40,6 +40,7 @@ func stubInit() {
 	// Grab the existing stub.
 	stubBegin := addrOfStub()
 	stubLen := int(safecopy.FindEndAddress(stubBegin) - stubBegin)
+	//nolint:unsafeptr // Assembly supplies the address of the stub text.
 	stubSlice := unsafe.Slice((*byte)(unsafe.Pointer(stubBegin)), stubLen)
 	mapLen := uintptr(stubLen)
 	if offset := mapLen % hostarch.PageSize; offset != 0 {
@@ -72,6 +73,7 @@ func stubInit() {
 		}
 
 		// Copy the stub to the address.
+		//nolint:unsafeptr // The target page is backed by mmap.
 		targetSlice := unsafe.Slice((*byte)(unsafe.Pointer(addr)), stubLen)
 		copy(targetSlice, stubSlice)
 

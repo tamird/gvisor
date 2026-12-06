@@ -28,7 +28,7 @@ func MapSlice(addr, size, prot, flags, fd, offset uintptr) ([]byte, error) {
 		return nil, err
 	}
 
-	return unsafe.Slice((*byte)(unsafe.Pointer(addr)), int(size)), nil
+	return unsafe.Slice((*byte)(unsafe.Pointer(addr)), int(size)), nil //nolint:unsafeptr // MapFile returns an mmap address.
 }
 
 // UnmapSlice unmaps a mapping returned by MapSlice.

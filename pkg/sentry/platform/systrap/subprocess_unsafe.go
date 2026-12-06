@@ -57,6 +57,7 @@ func spinloop()
 // that exists in s.contexts.
 func (s *subprocess) getThreadContextFromID(cid uint64) *sysmsg.ThreadContext {
 	tcSlot := s.threadContextRegion + uintptr(cid)*sysmsg.AllocatedSizeofThreadContextStruct
+	//nolint:unsafeptr // The slot belongs to the mapped context region.
 	return (*sysmsg.ThreadContext)(unsafe.Pointer(tcSlot))
 }
 
@@ -76,6 +77,7 @@ func mmapContextQueueForSentry(memoryFile *pgalloc.MemoryFile, opts pgalloc.Allo
 		panic(fmt.Sprintf("mmap failed for subprocess context memory region: %v", errno))
 	}
 
+	//nolint:unsafeptr // The queue is backed by mmap.
 	return fr, (*contextQueue)(unsafe.Pointer(addr))
 }
 
