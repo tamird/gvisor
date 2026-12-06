@@ -97,13 +97,6 @@ func vCPUPtr(addr uintptr) *vCPU {
 	return (*vCPU)(unsafe.Pointer(addr))
 }
 
-// bytePtr returns a bytePtr for the given address.
-//
-//go:nosplit
-func bytePtr(addr uintptr) *byte {
-	return (*byte)(unsafe.Pointer(addr))
-}
-
 // uintptrValue returns a uintptr for the given address.
 //
 //go:nosplit
