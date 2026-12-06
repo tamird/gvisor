@@ -112,6 +112,7 @@ func TestKernelNISV(t *testing.T) {
 		// (triggering _KVM_EXIT_ARM_NISV -> ext_dabt -> VM exit to Host EL0), the
 		// resumed LDP instruction succeeds in Host EL0.
 		addr := ioeventfdMMIO.mapping
+		//nolint:unsafeptr // The test address comes from mmap.
 		mem := unsafe.Slice((*byte)(unsafe.Pointer(addr)), hostarch.PageSize)
 		if err := unix.Mprotect(mem, unix.PROT_READ|unix.PROT_WRITE); err != nil {
 			t.Fatalf("mprotect failed: %v", err)

@@ -26,7 +26,7 @@ import (
 	"gvisor.dev/gvisor/pkg/safecopy"
 )
 
-func testSafecopy(t *testing.T, mapSize uintptr, fileSize uintptr, testFunc func(t *testing.T, c *vCPU, addr uintptr)) {
+func testSafecopy(t *testing.T, mapSize uintptr, fileSize uintptr, testFunc func(t *testing.T, c *vCPU, addr unsafe.Pointer)) {
 	memfd, err := memutil.CreateMemFD(fmt.Sprintf("kvm_test_%d", os.Getpid()), 0)
 	if err != nil {
 		t.Errorf("error creating memfd: %v", err)
@@ -57,7 +57,8 @@ func testSafecopy(t *testing.T, mapSize uintptr, fileSize uintptr, testFunc func
 				t.Fatalf("error mapping file: %v", errno)
 			}
 			mappings[i] = addr
-			testFunc(t, c, addr)
+			//nolint:unsafeptr // The test address comes from mmap.
+			testFunc(t, c, unsafe.Pointer(addr))
 		}
 		return false
 	})
@@ -68,10 +69,10 @@ var mapSize = faultBlockSize
 func TestSafecopySigbus(t *testing.T) {
 	fileSize := mapSize - hostarch.PageSize
 	buf := make([]byte, hostarch.PageSize)
-	testSafecopy(t, mapSize, fileSize, func(t *testing.T, c *vCPU, addr uintptr) {
-		want := safecopy.BusError{addr + fileSize}
+	testSafecopy(t, mapSize, fileSize, func(t *testing.T, c *vCPU, addr unsafe.Pointer) {
+		want := safecopy.BusError{uintptr(addr) + fileSize}
 		bluepill(c)
-		_, err := safecopy.CopyIn(buf, unsafe.Pointer(addr+fileSize))
+		_, err := safecopy.CopyIn(buf, unsafe.Add(addr, fileSize))
 		if err != want {
 			t.Errorf("expected error: got %v, want %v", err, want)
 		}
@@ -80,15 +81,15 @@ func TestSafecopySigbus(t *testing.T) {
 
 func TestSafecopy(t *testing.T) {
 	fileSize := mapSize
-	testSafecopy(t, mapSize, fileSize, func(t *testing.T, c *vCPU, addr uintptr) {
+	testSafecopy(t, mapSize, fileSize, func(t *testing.T, c *vCPU, addr unsafe.Pointer) {
 		want := uint32(0x12345678)
 		bluepill(c)
-		_, err := safecopy.SwapUint32(unsafe.Pointer(addr+fileSize-8), want)
+		_, err := safecopy.SwapUint32(unsafe.Add(addr, fileSize-8), want)
 		if err != nil {
 			t.Errorf("unexpected error: %v", err)
 		}
 		bluepill(c)
-		val, err := safecopy.LoadUint32(unsafe.Pointer(addr + fileSize - 8))
+		val, err := safecopy.LoadUint32(unsafe.Add(addr, fileSize-8))
 		if err != nil {
 			t.Errorf("unexpected error: %v", err)
 		}

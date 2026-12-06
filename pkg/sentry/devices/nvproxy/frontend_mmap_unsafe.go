@@ -61,5 +61,6 @@ func (mf *frontendFDMemmapFile) MapInternal(fr memmap.FileRange, at hostarch.Acc
 	// PROT_WRITE on a read-only mapping will succeed at mmap time but fault at
 	// write time. Thus, these mappings should use safecopy (i.e.
 	// BlockFromUnsafePointer rather than BlockFromSafePointer).
+	//nolint:unsafeptr // The address comes from the driver’s mmap.
 	return safemem.BlockSeqOf(safemem.BlockFromUnsafePointer(unsafe.Pointer(mf.mmapInternal+uintptr(fr.Start)), int(fr.Length()))), nil
 }

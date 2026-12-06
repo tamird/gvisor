@@ -23,5 +23,5 @@ var RTMemoryStatsSize = unsafe.Sizeof(RTMemoryStats{})
 
 // RTMemoryStatsPointer casts addr to a RTMemoryStats pointer.
 func RTMemoryStatsPointer(addr uintptr) *RTMemoryStats {
-	return (*RTMemoryStats)(unsafe.Pointer(addr))
+	return (*RTMemoryStats)(unsafe.Pointer(addr)) //nolint:unsafeptr // Callers supply an mmap address.
 }

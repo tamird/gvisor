@@ -28,6 +28,7 @@ func (c *chunkInfo) sliceAt(fr memmap.FileRange) []byte {
 	if c.mapping == 0 {
 		panic("MemoryFile chunk has no mapping")
 	}
+	//nolint:unsafeptr // The chunk is backed by mmap.
 	return unsafe.Slice((*byte)(unsafe.Pointer(c.mapping+uintptr(fr.Start&chunkMask))), fr.Length())
 }
 

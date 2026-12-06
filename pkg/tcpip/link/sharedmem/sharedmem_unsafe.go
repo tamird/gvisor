@@ -47,7 +47,7 @@ func getBuffer(fd int) ([]byte, error) {
 		return nil, fmt.Errorf("failed to map memory for buffer fd: %d, error: %s", fd, err)
 	}
 
-	b := unsafe.Slice((*byte)(unsafe.Pointer(addr)), int(s.Size))
+	b := unsafe.Slice((*byte)(unsafe.Pointer(addr)), int(s.Size)) //nolint:unsafeptr // MapFile returns an mmap address.
 
 	return b, nil
 }

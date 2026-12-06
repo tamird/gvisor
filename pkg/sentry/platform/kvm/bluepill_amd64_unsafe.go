@@ -231,6 +231,8 @@ func bluepill(c *vCPU) {
 //
 //go:nosplit
 func bluepillUserHandler(frame uintptr) {
+	//nolint:unsafeptr // The signal trampoline supplies the frame address.
 	bluepillHandler(unsafe.Pointer(frame))
+	//nolint:unsafeptr // The return uses the same signal frame.
 	sigframe.Sigreturn((*arch.UContext64)(unsafe.Pointer(frame)))
 }

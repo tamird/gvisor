@@ -60,6 +60,7 @@ func CallWithSignalFrame(signalStack *linux.SignalStack, handlerAddr uintptr, si
 
 	p := uintptr(signalStack.Addr + signalStack.Size)
 	stack := p - ctxOffset
+	//nolint:unsafeptr // The address comes from the signal stack descriptor.
 	sigframe := (*arch.UContext64)(unsafe.Pointer(stack))
 	sigframe.MContext.Rax = rax
 	sigframe.Stack = *signalStack

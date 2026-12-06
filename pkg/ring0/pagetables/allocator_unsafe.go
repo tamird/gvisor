@@ -49,5 +49,6 @@ func physicalFor(ptes *PTEs) uintptr {
 //
 //go:nosplit
 func fromPhysical(physical uintptr) *PTEs {
+	//nolint:unsafeptr // RuntimeAllocator.used keeps the page table reachable.
 	return (*PTEs)(unsafe.Pointer(physical))
 }

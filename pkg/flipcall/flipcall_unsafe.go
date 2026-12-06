@@ -41,10 +41,12 @@ const (
 )
 
 func (ep *Endpoint) connState() *atomicbitops.Uint32 {
+	//nolint:unsafeptr // The packet window is backed by mmap.
 	return (*atomicbitops.Uint32)(unsafe.Pointer(ep.packet))
 }
 
 func (ep *Endpoint) dataLen() *atomicbitops.Uint32 {
+	//nolint:unsafeptr // The packet window is backed by mmap.
 	return (*atomicbitops.Uint32)(unsafe.Pointer(ep.packet + 4))
 }
 
@@ -62,6 +64,7 @@ func (ep *Endpoint) dataLen() *atomicbitops.Uint32 {
 //     have written. In other words, writers should avoid reading from Data() at
 //     all.
 func (ep *Endpoint) Data() []byte {
+	//nolint:unsafeptr // The packet window is backed by mmap.
 	ptr := unsafe.Pointer(ep.packet + PacketHeaderBytes)
 	return unsafe.Slice((*byte)(ptr), int(ep.dataCap))
 }

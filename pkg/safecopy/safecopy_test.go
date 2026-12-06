@@ -581,13 +581,13 @@ func TestZeroOutLengthsFault(t *testing.T) {
 								t.Fatalf("Madvise failed: %v", err)
 							}
 						}
-						dst := uintptr(unsafe.Pointer(&m[start]))
+						dst := unsafe.Pointer(&m[start])
 						fault := uintptr(unsafe.Pointer(&m[faultAt]))
-						if f, _ := memclr(dst, uintptr(c.length), true); f != fault {
+						if f, _ := memclr(uintptr(dst), uintptr(c.length), true); f != fault {
 							t.Errorf("memclr: got fault %#x, want %#x", f, fault)
 						}
 						copy(m[start:faultAt], ones)
-						n, err := ZeroOut(unsafe.Pointer(dst), uintptr(c.length))
+						n, err := ZeroOut(dst, uintptr(c.length))
 						if want := uintptr(faultAt - start); n != want {
 							t.Errorf("Unexpected write length: got %v, want %v", n, want)
 						}
@@ -624,9 +624,9 @@ func TestSwapUint32SegvError(t *testing.T) {
 	// Test that SwapUint32 returns a SegvError when reaching a page that
 	// signals SIGSEGV.
 	withSegvErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := SwapUint32(unsafe.Pointer(secondPage), 1)
-		if want := (SegvError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := SwapUint32(secondPage, 1)
+		if want := (SegvError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})
@@ -636,9 +636,9 @@ func TestSwapUint32BusError(t *testing.T) {
 	// Test that SwapUint32 returns a BusError when reaching a page that
 	// signals SIGBUS.
 	withBusErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := SwapUint32(unsafe.Pointer(secondPage), 1)
-		if want := (BusError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := SwapUint32(secondPage, 1)
+		if want := (BusError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})
@@ -648,9 +648,9 @@ func TestSwapUint64SegvError(t *testing.T) {
 	// Test that SwapUint64 returns a SegvError when reaching a page that
 	// signals SIGSEGV.
 	withSegvErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := SwapUint64(unsafe.Pointer(secondPage), 1)
-		if want := (SegvError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := SwapUint64(secondPage, 1)
+		if want := (SegvError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})
@@ -660,9 +660,9 @@ func TestSwapUint64BusError(t *testing.T) {
 	// Test that SwapUint64 returns a BusError when reaching a page that
 	// signals SIGBUS.
 	withBusErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := SwapUint64(unsafe.Pointer(secondPage), 1)
-		if want := (BusError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := SwapUint64(secondPage, 1)
+		if want := (BusError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})
@@ -672,9 +672,9 @@ func TestCompareAndSwapUint32SegvError(t *testing.T) {
 	// Test that CompareAndSwapUint32 returns a SegvError when reaching a page
 	// that signals SIGSEGV.
 	withSegvErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := CompareAndSwapUint32(unsafe.Pointer(secondPage), 0, 1)
-		if want := (SegvError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := CompareAndSwapUint32(secondPage, 0, 1)
+		if want := (SegvError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})
@@ -684,9 +684,9 @@ func TestCompareAndSwapUint32BusError(t *testing.T) {
 	// Test that CompareAndSwapUint32 returns a BusError when reaching a page
 	// that signals SIGBUS.
 	withBusErrorTestMapping(t, func(mapping []byte) {
-		secondPage := uintptr(unsafe.Pointer(&mapping[pageSize]))
-		_, err := CompareAndSwapUint32(unsafe.Pointer(secondPage), 0, 1)
-		if want := (BusError{secondPage}); err != want {
+		secondPage := unsafe.Pointer(&mapping[pageSize])
+		_, err := CompareAndSwapUint32(secondPage, 0, 1)
+		if want := (BusError{uintptr(secondPage)}); err != want {
 			t.Errorf("Unexpected error: got %v, want %v", err, want)
 		}
 	})

@@ -26,8 +26,9 @@ import (
 )
 
 func (t *syscallThread) initRequestReplyAddresses(sentryStackAddr uintptr) {
-	// These are safe as these addresses are mmapped and never moved/gced.
+	//nolint:unsafeptr // The request is in the shared stack mapping.
 	sentryMessage := (*syscallSentryMessage)(unsafe.Pointer(sentryStackAddr))
+	//nolint:unsafeptr // The reply is in the shared stack mapping.
 	stubMessage := (*syscallStubMessage)(unsafe.Pointer(sentryStackAddr + syscallStubMessageOffset))
 	atomic.StoreUint32(&sentryMessage.state, 0)
 

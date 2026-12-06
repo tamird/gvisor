@@ -21,7 +21,7 @@ import (
 )
 
 func (ev Eventfd) mmioPtr() unsafe.Pointer {
-	return unsafe.Pointer(ev.mmioAddr)
+	return unsafe.Pointer(ev.mmioAddr) //nolint:unsafeptr // The MMIO address refers to a host mapping.
 }
 
 // nonBlockingWrite writes the given buffer to a file descriptor. It fails if
