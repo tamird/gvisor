@@ -36,6 +36,7 @@ func throw(s string)
 //
 //go:nosplit
 func vCPUPtr(addr uintptr) *vCPU {
+	//nolint:unsafeptr // The machine keeps the vCPU reachable while its address is in the signal context.
 	return (*vCPU)(unsafe.Pointer(addr))
 }
 
