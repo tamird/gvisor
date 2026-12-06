@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:51:20.769930+00:00",
+    "updatedAt": "2026-12-06T08:56:23.028410+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -136780,14 +136780,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
-      "summary": "#16874 ce03236ee5 First Pass 3932 remains failed. State timeout consumed the suite-wide 60s budget; exact #18189 fixture integration passed in isolation. HostFS failures imported an unsupported directory fd as stdio; #18235 uses /dev/null and passed fresh cgroupv2 boot tests. Wait for both PR landings, then one equivalent rebase/recheck; exact #16874 combined integration remains unverified. Manning review remains required.",
+      "updatedAt": "2026-12-06T08:56:23.028410+00:00",
+      "summary": "First Pass 3932 failed on ce03236ee5. Fork integration 7e81489bc combined the exact #16874 patch with pending #18189 and #18235 on current master. Fresh cgroupv2 state and boot tests passed in 23.6s and 1.9s. Both prerequisites remain open.",
       "followup": {
         "owner": "root",
         "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "#16874 ce03236ee5 First Pass 3932 remains failed. State timeout consumed the suite-wide 60s budget; exact #18189 fixture integration passed in isolation. HostFS failures imported an unsupported directory fd as stdio; #18235 uses /dev/null and passed fresh cgroupv2 boot tests. Wait for both PR landings, then one equivalent rebase/recheck; exact #16874 combined integration remains unverified. Manning review remains required.",
-        "nextAction": "Wait for both #18235 and #18189 to land, then perform one eligible equivalent rebase and fresh cgroupv2 First Pass recheck. Preserve existing approvals and Manning request.",
-        "recheckCondition": "Both fixture prerequisites land, or material exact-source feedback changes the diagnosis.",
+        "disposition": "First Pass 3932 failed on ce03236ee5. Fork integration 7e81489bc combined the exact #16874 patch with pending #18189 and #18235 on current master. Fresh cgroupv2 state and boot tests passed in 23.6s and 1.9s. Both prerequisites remain open.",
+        "nextAction": "Check the landed prerequisite trees when both merge, then perform one eligible rebase and verify First Pass on the public head.",
+        "recheckCondition": "Both prerequisite landings or an exact-source change.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -136813,7 +136813,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-12-05T22:26:43.812180+00:00",
+        "curatedAt": "2026-12-06T08:56:23.028410+00:00",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -137151,7 +137151,8 @@
             "limits": "No equivalent fresh #16874 cgroupv2 result or worker-policy cause claim"
           },
           "recheck": "Both landings before one rebase/recheck, avoiding separate First Pass attempts."
-        }
+        },
+        "candidateHead": "7e81489bc97e21fd6622014c2a3cc111447a5c81"
       },
       "settledReviews": [
         {
@@ -137203,6 +137204,14 @@
         {
           "label": "#18235 fresh cgroupv2 boot test passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b"
+        },
+        {
+          "label": "Combined fork source",
+          "url": "https://github.com/tamird/gvisor/commit/7e81489bc"
+        },
+        {
+          "label": "Fresh combined state and boot tests",
+          "url": "https://app.buildbuddy.io/invocation/cbaa0919-c6bc-49bf-8f33-03f4a8f60c1a"
         }
       ],
       "reviewDecision": "REVIEW_REQUIRED",
@@ -140733,8 +140742,8 @@
       "group": "tests",
       "status": "open",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-04T17:20:32.792102+00:00",
-      "summary": "State-map fixture deduplication #18189 remains open at 5eca0b4be8. Its own First Pass 3938 passed; Etienne and Manning are already requested. The #16874 state-suite timeouts are relevant comparison evidence, but no causal diagnosis or successful fix transfer to ce03236ee5 is established. Exact-tree qualification remains scoped to #18189.",
+      "updatedAt": "2026-12-06T08:56:23.028410+00:00",
+      "summary": "Ayush approved exact 5eca0b4be8. First Pass 3938 passed. The maintainer-approval and main-pipeline checks were pending at the live read.",
       "evidence": [
         {
           "label": "Published state-map fix",
@@ -140747,15 +140756,19 @@
         {
           "label": "Separate-source state-suite failure evidence; no transfer established",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3932"
+        },
+        {
+          "label": "Ayush exact-head approval",
+          "url": "https://github.com/gvisor/gvisor/pull/18189#pullrequestreview-6209548305"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
-        "curatedAt": "2026-12-04T17:20:32.792102+00:00",
+        "curatedAt": "2026-12-06T08:56:23.028410+00:00",
         "disposition": "State-map fixture deduplication #18189 remains open at 5eca0b4be8. Its own First Pass 3938 passed; Etienne and Manning are already requested. The #16874 state-suite timeouts are relevant comparison evidence, but no causal diagnosis or successful fix transfer to ce03236ee5 is established. Exact-tree qualification remains scoped to #18189.",
-        "nextAction": "Root follows #18189 native checks/review and evaluates the independent #16874 timeout evidence without assuming causality or transferring the passing result. Preserve both existing reviewer requests; no duplicate CI or outreach.",
-        "recheckCondition": "Exact-head review/CI/landing event or substantive state-suite diagnosis.",
+        "nextAction": "Follow the existing reviewer requests, required checks and landing.",
+        "recheckCondition": "Exact-head review, CI or landing change.",
         "publication": {
           "approvedSource": "e12a8ad23367abc7225e956f95485b10a77a6777",
           "head": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
@@ -192878,5 +192891,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:51:20.769930+00:00"
+  "updatedAt": "2026-12-06T08:56:23.028410+00:00"
 }
