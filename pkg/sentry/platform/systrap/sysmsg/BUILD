@@ -1,6 +1,6 @@
 load("@bazel_lib//lib:run_binary.bzl", "run_binary")
 load("//tools:arch.bzl", "arch_genrule", "select_arch")
-load("//tools:defs.bzl", "cc_binary", "go_library")
+load("//tools:defs.bzl", "freestanding_cc_binary", "go_library")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -9,8 +9,9 @@ package(
 
 # The stub runs inside a sandboxed process. It has no C runtime and must
 # contain only position-independent code and data in the layout in pie.lds.S.
-cc_binary(
-    name = "sighandler.built-in.bin.o",
+freestanding_cc_binary(
+    name = "sighandler_object",
+    out = "sighandler.built-in.bin.o",
     srcs = [
         "atomic.h",
         "sysmsg.h",
@@ -57,6 +58,8 @@ cc_binary(
         "-default_link_flags",
         "-pie",
     ],
+    # The stub uses libc's signal and ucontext types for the kernel signal frame.
+    libc_headers = True,
     link_extra_lib = None,
     linkopts = [
         "-nostdlib",
@@ -67,17 +70,10 @@ cc_binary(
         "-Wl,-z,noexecstack",
         "-Wl,-T,$(execpath pie.lds.S)",
     ],
-    linkstatic = True,
     local_defines = select_arch(
         amd64 = ["PAGE_SIZE=4096"],
         arm64 = [],
     ),
-    stamp = 0,
-)
-
-alias(
-    name = "sighandler_object",
-    actual = ":sighandler.built-in.bin.o",
 )
 
 run_binary(
