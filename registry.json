@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:20:38.591Z",
+    "updatedAt": "2026-12-06T19:30:09.798Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -171242,7 +171242,7 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Review and qualify the remaining changes in the function-wide suppression removal independently of the restored checkpoint scan. Keep RWMutex and try-acquire sequencing intact. Replace the one checkpoint exception after Checklocks can express the synchronous callback entry state.",
+          "nextAction": "Review the function-wide suppression removal at 58a573da94. Reuse the 899-target ARM64 NoGo result and collect the AMD64 hermetic NoGo result on 54f6d1dd9. Keep explicit try-acquire behind function-level suppression removal and the remaining RWMutex work.",
           "order": [
             "Remove function-level suppression",
             "Resolve remaining RWMutex analyzer gaps",
@@ -171280,7 +171280,8 @@
           "recheckCondition": "A runner with reliable timing and reproducible same-source disk results, or an analyzer change that preserves the original checkpoint runtime.",
           "qualification": {
             "nogo": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2",
-            "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
+            "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5",
+            "amd64HermeticNogo": "https://app.buildbuddy.io/invocation/7238d487-b670-4ad6-9b07-a88235daf261"
           },
           "checkpointPreservingRevision": {
             "head": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
@@ -192381,12 +192382,12 @@
       "repo": "google/gvisor",
       "group": "analysis",
       "title": "Reject unused line-level checklocks annotations",
-      "head": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
+      "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
-      "summary": "Final production #18042 a3016dd0db is qualified and FirstPass3992 SUCCESS. Historical remaining147 audit47421612453 was terminal88pass/59fail on instrumented ancestry; no audit wait remains. Current action is exact #18042 comment-only cleanup decision, then approved pointer/global-guard stack relocation as needed.",
-      "nextStep": "Follow the exact pending #18042 cleanup decision, then rebase the approved pointer/global-guard stack as needed. Preserve final production qualification and distinct historical instrumented audit; no waiting on47421612453 or new run.",
+      "updatedAt": "2026-12-06T19:30:09.798Z",
+      "summary": "PR #18042 now includes the cleanup and pointer/global lock-guard stack. Native checks and First Pass passed on b01b74536. The PR is mergeable and awaits maintainer review.",
+      "nextStep": "Follow the published #18042 stack. Respond to maintainer feedback or a check or mergeability change.",
       "findings": [
         {
           "text": "The canonical corpus has 894 clean validator XML cases total across its target-architecture transitions: 891 fresh and 3 cached test results. This is not 894 fresh cases per architecture. Each native host driver has 22 clean cases plus one owning validator.",
@@ -192418,11 +192419,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
-        "disposition": "Final production #18042 a3016dd0db is qualified and FirstPass3992 SUCCESS. Historical remaining147 audit47421612453 was terminal88pass/59fail on instrumented ancestry; no audit wait remains. Current action is exact #18042 comment-only cleanup decision, then approved pointer/global-guard stack relocation as needed.",
-        "nextAction": "Follow the exact pending #18042 cleanup decision, then rebase the approved pointer/global-guard stack as needed. Preserve final production qualification and distinct historical instrumented audit; no waiting on47421612453 or new run.",
+        "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
+        "disposition": "PR #18042 now includes the cleanup and pointer/global lock-guard stack. Native checks and First Pass passed on b01b74536. The PR is mergeable and awaits maintainer review.",
+        "nextAction": "Follow the published #18042 stack. Respond to maintainer feedback or a check or mergeability change.",
         "recheckCondition": "Normal native CI/mergeability or substantive maintainer review event.",
-        "curatedAt": "2026-12-05T15:57:31.289653+00:00",
+        "curatedAt": "2026-12-06T19:30:09.798Z",
         "qualification": {
           "validators": 894,
           "freshTests": 891,
@@ -193431,5 +193432,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:20:38.591Z"
+  "updatedAt": "2026-12-06T19:30:09.798Z"
 }
