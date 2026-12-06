@@ -144,3 +144,21 @@ benchmark_test(
         "//test/metricsviz",
     ],
 )
+
+sh_test(
+    name = "startup_admission_test",
+    srcs = ["startup_admission.sh"],
+    args = [
+        "$(rootpath //test/benchmarks/harness:syscall_comparison_host_docker)",
+        "$(rootpath //tools/benchmark/paired:products.json)",
+        "$(rootpath :startup_test)",
+    ],
+    data = [
+        ":startup_test",
+        "//test/benchmarks/harness:syscall_comparison_host_docker",
+        "//tools/benchmark/paired:products.json",
+    ],
+    local = True,
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+)

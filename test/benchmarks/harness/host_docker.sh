@@ -92,10 +92,6 @@ fi
 comparison=false
 if test "${1:-}" = --compare; then
   shift
-  if ! $checkpoint_mode && ! $network_mode && ! $memory_mode && ! $syscall_mode && ! $filesystem_mode; then
-    echo "--compare requires --startup, --network, --memory, --syscall, --ruby, or --filesystem" >&2
-    exit 1
-  fi
   comparison=true
 fi
 products=
