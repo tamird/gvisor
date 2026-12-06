@@ -1609,6 +1609,6 @@ func (e *Endpoint) notifyProcessor() {
 		return
 	}
 	processor := e.protocol.dispatcher.selectProcessor(e.ID)
-	e.mu.Unlock()
+	e.mu.Unlock() // +checklocksforce: The successful TryLock acquired mu.
 	processor.queueEndpoint(e)
 }
