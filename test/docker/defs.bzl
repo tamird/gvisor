@@ -166,6 +166,7 @@ def owned_docker_test(name, cohort = None, data = [], args = [], runtime_variant
       **kwargs: Remaining go_test arguments.
     """
     tests = []
+    tests_without_kvm = []
     variants = runtime_variants if runtime_variants != None else [struct(name = "", args = [])]
     for variant in variants:
         variant_cohort = getattr(variant, "cohort", cohort)
@@ -210,6 +211,8 @@ def owned_docker_test(name, cohort = None, data = [], args = [], runtime_variant
             **owned_kwargs
         )
         tests.append(test)
+        if "requires-kvm" not in owned_kwargs["tags"]:
+            tests_without_kvm.append(test)
     if runtime_variants != None and name + "_owned" not in tests:
         native.test_suite(
             name = name + "_owned",
@@ -217,6 +220,14 @@ def owned_docker_test(name, cohort = None, data = [], args = [], runtime_variant
             tags = ["manual"],
             visibility = kwargs.get("visibility"),
         )
+
+        if tests_without_kvm and tests_without_kvm != tests:
+            native.test_suite(
+                name = name + "_owned_without_kvm",
+                tests = tests_without_kvm,
+                tags = ["manual"],
+                visibility = kwargs.get("visibility"),
+            )
 
 def _docker_command_test_impl(ctx):
     command = ctx.executable.command
