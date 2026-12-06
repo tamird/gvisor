@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:32:55.254Z",
+    "updatedAt": "2026-12-06T23:39:36.160Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90108,7 +90108,7 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-06T23:15:45.757Z",
+      "updatedAt": "2026-12-06T23:39:36.160Z",
       "summary": "Approved PR head a3ca22afe conflicts with master. The existing repair preserves ARM64 runtime page-size handling and the combined ELF generator. Its AMD64 and ARM64 builds and remote systrap signal tests passed; the same-source timing control failed.",
       "evidence": [
         {
@@ -90281,7 +90281,7 @@
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
         "observedAt": "2026-12-06T23:13:20.671Z",
         "disposition": "Existing qualified repair e41a383df is available on the fork. Its parent and current master have identical sysmsg inputs; the full trees differ. A newly drafted equivalent port is superseded by this qualified repair. No duplicate build or benchmark was dispatched.",
-        "nextAction": "Reuse the qualified rule on the next necessary integration refresh. Keep performance gated on demonstrated same-source stability before candidate timing, and qualify changed consumer inputs before delivery.",
+        "nextAction": "Run the original paired same-source timing control on the admitted native BuildBuddy Firecracker route using digest-verified cached products. Only advance candidate timing after a stable control.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -90322,9 +90322,10 @@
           "https://github.com/google/gvisor/pull/17067#issuecomment-7139245011",
           "https://github.com/google/gvisor/commit/e597012bfea79de2a377822696c3c22a3cc7dbeb",
           "https://github.com/tamird/gvisor/actions/runs/47560037367/artifacts/15949463285",
-          "https://github.com/tamird/gvisor/commit/e41a383df"
+          "https://github.com/tamird/gvisor/commit/e41a383df",
+          "https://app.buildbuddy.io/invocation/ccae7e36-a7c9-45db-9547-c58556ef49e5"
         ],
-        "recheckCondition": "A genuinely quieter worker, a demonstrated timing confound with a fix, or a source or prerequisite change affecting the integration.",
+        "recheckCondition": "Terminal same-source control for the original two syscallbench rows or a change to the candidate inputs.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -90407,7 +90408,8 @@
             "scope": "Performance hold; no unchanged retry",
             "recheck": "Genuinely quiet environment or demonstrated confound controlled"
           }
-        }
+        },
+        "nativeBenchmarkAdmission": "Managed Firecracker Docker loaded the pinned systrap runtime and ran both original rows once from digest-verified baseline products. Functional admission only."
       },
       "dcoAmendment": {
         "oldHead": "005743727b3d80d373085133b5da9cd906cc9d7c",
@@ -148141,11 +148143,11 @@
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-sync-typed-atomics",
       "title": "Use typed atomics for the Gate and SeqCount counters",
-      "status": "Needs contributor review",
-      "head": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
-      "url": "https://github.com/tamird/gvisor/commit/09376b57b",
-      "updatedAt": "2026-12-06T23:29:38.258Z",
-      "summary": "Sync tests, NoGo on both architectures, and two independent reviews passed. The AMD64 same-source control was stable. Benchstat detected no significant differences in the five existing Gate and SeqCount workloads, with 24 samples per arm. The current commit changes only the message from the qualified revision.",
+      "status": "Published as gVisor #18262",
+      "head": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
+      "url": "https://github.com/gvisor/gvisor/pull/18262",
+      "updatedAt": "2026-12-06T23:39:36.160Z",
+      "summary": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads.",
       "evidence": [
         {
           "label": "Native analyzer comparison on both architectures",
@@ -148162,28 +148164,18 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "On contributor approval, add DCO and open the PR.",
-        "recheckCondition": "Contributor decision or a changed integration input.",
+        "nextAction": "Follow exact-head checks and substantive maintainer feedback on #18262.",
+        "recheckCondition": "Required check result, substantive feedback, source change, or merge.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
           "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d",
           "https://app.buildbuddy.io/invocation/a8791e50-4801-4d61-846b-69dc88d0aaa2",
-          "https://app.buildbuddy.io/invocation/7be2729d-5b4c-4698-a144-497361997702"
+          "https://app.buildbuddy.io/invocation/7be2729d-5b4c-4698-a144-497361997702",
+          "https://github.com/gvisor/gvisor/pull/18262"
         ],
-        "sourceHead": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
-        "observedAt": "2026-12-06T23:29:38.258Z",
-        "disposition": "Sync tests, NoGo on both architectures, and two independent reviews passed. The AMD64 same-source control was stable. Benchstat detected no significant differences in the five existing Gate and SeqCount workloads, with 24 samples per arm. The current commit changes only the message from the qualified revision."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "09376b57b04f21ce62c8c2eb8e2fb91c9540a486",
-        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
-        "title": "Use typed atomics for the Gate and SeqCount counters",
-        "body": "The counters use atomic operations exclusively. Give them typed atomic\nfields so Checklocks recognizes those accesses without annotations.",
-        "url": "https://github.com/tamird/gvisor/commit/09376b57b",
-        "requestedAt": "2026-12-06T23:29:38.258Z",
-        "summary": "Open the one-commit PR? The typed counters preserve the existing operations and layout. Tests and independent review passed. [AMD64 benchstat](https://app.buildbuddy.io/invocation/7be2729d-5b4c-4698-a144-497361997702) reports no significant changes in five existing benchmarks."
+        "sourceHead": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
+        "observedAt": "2026-12-06T23:39:36.160Z",
+        "disposition": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads."
       }
     },
     {
@@ -193880,5 +193872,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:32:55.254Z"
+  "updatedAt": "2026-12-06T23:39:36.160Z"
 }
