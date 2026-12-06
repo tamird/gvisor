@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T11:15:07.244269+00:00",
+    "updatedAt": "2026-12-06T11:36:27.811627+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114621,8 +114621,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T10:41:07.163849+00:00",
-      "summary": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
+      "updatedAt": "2026-12-06T11:36:27.811627+00:00",
+      "summary": "The exact public head f069808da is conflicted. Fork candidate 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer iperf control completed 24 pairs and detected no arm or time difference. Exact baseline and candidate are in functional preflight before the timed same-path comparison.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114651,14 +114651,22 @@
         {
           "label": "Native timer and SACK results, Linux and gVisor keepalive packet tests",
           "url": "https://github.com/tamird/gvisor/actions/runs/43299873539/artifacts/13982666321"
+        },
+        {
+          "label": "24-pair fixed-transfer iperf same-source control",
+          "url": "https://app.buildbuddy.io/invocation/4c28ee4f-c952-48bc-a3eb-fbb3106f69ea"
+        },
+        {
+          "label": "Exact baseline and candidate runtime-path preflight",
+          "url": "https://app.buildbuddy.io/invocation/3d28fd13-70d0-406c-a07d-38650e2909ed"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public f069808da remains conflicted. Fork candidate 8bf3b74b3 on current master passed tcp_test. In 24 paired visits against master, connection setup used 150 vs 163 allocations and 1.78% fewer bytes, with no detected setup or delayed-ACK timing difference. All four maintained bulk netstack cases completed; the sole nominal throughput change was -0.84% for unbatched non-RACK (p=0.029 before correcting for four cases). Disposable Docker runner passed systrap smoke and verified runtime removal. Iperf upload and download smoke passed with both builds and the same pinned image. The same-source container control is in flight.",
-        "nextAction": "Read the fixed-count same-source run for 24 complete pairs and both workloads, evaluate arm and temporal drift from its retained benchstat output and CPU counters, then apply the existing candidate admission gate.",
+        "disposition": "The exact public head f069808da is conflicted. Fork candidate 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer iperf control completed 24 pairs and detected no arm or time difference. Exact baseline and candidate are in functional preflight before the timed same-path comparison.",
+        "nextAction": "Advance to a same-path candidate throughput comparison if the preflight proves both releases execute correctly and leave no containers behind. Use both transfer directions and inspect time drift.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114683,7 +114691,7 @@
           "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Terminal iperf control, changed source or substantive review.",
+        "recheckCondition": "Exact dual-release preflight reaches terminal state or native source changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114802,7 +114810,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Evidence-backed source/measurement assessment or substantive source/review evidence."
+      "recheckCondition": "Exact dual-release preflight reaches terminal state or native source changes."
     },
     {
       "id": "pr:17287",
@@ -170350,7 +170358,7 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T11:15:07.244269+00:00",
+      "updatedAt": "2026-12-06T11:36:27.811627+00:00",
       "summary": "The function-wide Checklocks suppression removal at ac83a7d66 keeps the original checkpoint scan with one line-level exception. Focused pgalloc tests and independent review passed. VFS, overlay, pipe, sync and locking suites passed on both architectures. Three systrap mount and pivot-root targets passed on AMD64.",
       "findings": [
         {
@@ -170732,7 +170740,7 @@
           ]
         }
       ],
-      "nextStep": "Qualify the remaining runtime changes for performance using relevant existing workloads after stable same-source controls. Keep the RWMutex and try-acquire work sequenced after function-wide suppression removal.",
+      "nextStep": "Consume the same-worker lifecycle comparison when it finishes. The completed identical-release control detected no adjusted arm, order or time effect over 24 pairs. Its ±2–4% median intervals limit sensitivity to small regressions. The separate pipe and network paths still need scoped performance evidence.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170829,9 +170837,21 @@
         {
           "label": "AMD64 systrap mount and pivot-root",
           "url": "https://app.buildbuddy.io/invocation/9dae6da7-a49c-45ab-b25b-a38e7ed4c401"
+        },
+        {
+          "label": "Startup, checkpoint and restore smoke with verified Docker cleanup",
+          "url": "https://app.buildbuddy.io/invocation/27482b8a-4c4a-45fd-9544-b9d69fef90af"
+        },
+        {
+          "label": "24-pair lifecycle same-source benchstat",
+          "url": "https://app.buildbuddy.io/invocation/915801be-60c4-4750-b095-32580c4d7fe9"
+        },
+        {
+          "label": "Co-located lifecycle baseline controls and candidate comparison",
+          "url": "https://app.buildbuddy.io/invocation/a6995aae-75ce-4832-805a-3bc0bd8fa993"
         }
       ],
-      "recheckCondition": "A source-bound performance result, a diagnosed control limitation, or new source or reviewer feedback.",
+      "recheckCondition": "Comparison reaches terminal state or source/review evidence changes.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
@@ -193032,5 +193052,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T11:15:07.244269+00:00"
+  "updatedAt": "2026-12-06T11:36:27.811627+00:00"
 }
