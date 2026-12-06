@@ -33,6 +33,8 @@ TEXT ·native(SB),NOSPLIT|NOFRAME,$0-24
 TEXT ·xgetbv(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ reg+0(FP), CX
 	BYTE $0x0f; BYTE $0x01; BYTE $0xd0;
+	//nolint:asmdecl // Write the low half of the 64-bit return value.
 	MOVL AX, ret+8(FP)
+	//nolint:asmdecl // Write the high half of the 64-bit return value.
 	MOVL DX, ret+12(FP)
 	RET

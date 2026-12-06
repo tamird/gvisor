@@ -493,7 +493,9 @@ TEXT ·HaltEl1SvcAndResume(SB),NOSPLIT,$0
 // HaltEl1ExceptionAndResume calls Hooks.KernelException and resume.
 TEXT ·HaltEl1ExceptionAndResume(SB),NOSPLIT,$0
 	MRS TPIDR_EL1, RSV_REG
+	//nolint:asmdecl // The exception entry supplies vector in its own frame.
 	MOVD vector+0(FP), R3
+	//nolint:asmdecl // Pass vector through the exception frame.
 	MOVD R3, 16(RSP)            // Second argument (vector).
 	MOVD CPU_SELF(RSV_REG), R3  // Load vCPU.
 	MOVD R3, 8(RSP)             // First argument (vCPU).

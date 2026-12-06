@@ -367,6 +367,7 @@ TEXT ·sysret(SB),NOSPLIT|NOFRAME,$0-32
 	WRITE_CR3()                         // Switch to userCR3.
 	POPQ AX                             // Restore AX.
 	POPQ SP                             // Restore SP.
+	//nolint:asmdecl // The next entry writes the return value.
 	SYSRET64()
 	// sysenter or exception will write our return value and return to our
 	// caller.
@@ -407,6 +408,7 @@ TEXT ·iret(SB),NOSPLIT|NOFRAME,$0-32
 	POPQ AX	                            // Get userCR3.
 	WRITE_CR3()                         // Switch to userCR3.
 	POPQ AX                             // Restore AX.
+	//nolint:asmdecl // The next entry writes the return value.
 	IRET()
 	// sysenter or exception will write our return value and return to our
 	// caller.
