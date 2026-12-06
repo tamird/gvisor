@@ -340,13 +340,16 @@ func (vfs *VirtualFilesystem) MountDisconnected(ctx context.Context, creds *auth
 // operation.
 //
 // +checklocks:vfs.mountMu
+// +checklocksrelease:mp.dentry.mu
 func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, mp VirtualDentry, tryMove bool) error {
-	cleanup := cleanup.Make(func() {
-		vfs.cleanupGroupIDs(mnt.submountsLocked()) // +checklocksforce
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
-	})
-	defer cleanup.Clean()
+	abort := true
+	defer func() {
+		if abort {
+			vfs.cleanupGroupIDs(mnt.submountsLocked())
+			mp.dentry.mu.Unlock()
+			vfs.delayDecRef(mp)
+		}
+	}()
 	// This is equivalent to checking for SB_NOUSER in Linux, which is set on all
 	// anon mounts and sentry-internal filesystems like pipefs.
 	if mp.mount.neverConnected() {
@@ -376,7 +379,7 @@ func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, 
 			return err
 		}
 	}
-	cleanup.Release()
+	abort = false
 
 	if mp.mount.isShared {
 		for _, m := range mnt.submountsLocked() {
