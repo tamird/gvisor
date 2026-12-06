@@ -407,10 +407,8 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 		if fr.Length() == 0 {
 			return
 		}
-		chunks := f.chunksLoad()
-		for chunkStart := fr.Start &^ chunkMask; chunkStart < fr.End; chunkStart += chunkSize {
-			chunkFR := fr.Intersect(memmap.FileRange{Start: chunkStart, End: chunkStart + chunkSize})
-			bs := chunks[chunkStart/chunkSize].sliceAt(chunkFR)
+		f.forEachChunk(fr, func(chunk *chunkInfo, chunkFR memmap.FileRange) bool {
+			bs := chunk.sliceAt(chunkFR)
 			pageSize := int(hostarch.PageSize)
 			for pgoff := 0; pgoff < len(bs); pgoff += pageSize {
 				pg := bs[pgoff : pgoff+pageSize]
@@ -439,9 +437,32 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 			// observe f.isSaving and return. Assume that maseg is not
 			// invalidated while f.mu is unlocked, since it should still be the
 			// case that nothing is concurrently trying to mutate f.
-			f.mu.Unlock()
+			f.mu.Unlock() // +checklocksignore: SaveTo holds f.mu on entry to the synchronous chunk callback.
 			f.mu.Lock()
+			return true
+		})
+	}
+	scanPossiblyCommittedRange := func(fr memmap.FileRange) error {
+		if dataSeeker == nil {
+			scanRange(fr, false /* wasCommitted */)
+			return nil
 		}
+		for fr.Length() != 0 {
+			data, err := dataSeeker.dataAtOrAfter(fr.Start)
+			if err != nil {
+				return err
+			}
+			hole := memmap.FileRange{fr.Start, min(data.Start, fr.End)}
+			if hole.Length() != 0 {
+				alreadyUncommittedBytes += hole.Length()
+				hostHoleBytes += hole.Length()
+				maseg = updateAddRange(maseg, hole, false /* wasCommitted */, false /* nowCommitted */)
+			}
+			dataFR := memmap.FileRange{hole.End, min(data.End, fr.End)}
+			scanRange(dataFR, false /* wasCommitted */)
+			fr.Start = dataFR.End
+		}
+		return nil
 	}
 	var scanErr error
 	for maseg.Ok() {
@@ -467,25 +488,8 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 			maseg = updateAddRange(maseg, fr, true /* wasCommitted */, true /* nowCommitted */)
 		case wasCommitted:
 			scanRange(fr, true /* wasCommitted */)
-		case dataSeeker == nil:
-			scanRange(fr, false /* wasCommitted */)
 		default:
-			for fr.Length() != 0 {
-				data, err := dataSeeker.dataAtOrAfter(fr.Start)
-				if err != nil {
-					scanErr = err
-					break
-				}
-				hole := memmap.FileRange{fr.Start, min(data.Start, fr.End)}
-				if hole.Length() != 0 {
-					alreadyUncommittedBytes += hole.Length()
-					hostHoleBytes += hole.Length()
-					maseg = updateAddRange(maseg, hole, false /* wasCommitted */, false /* nowCommitted */)
-				}
-				dataFR := memmap.FileRange{hole.End, min(data.End, fr.End)}
-				scanRange(dataFR, false /* wasCommitted */)
-				fr.Start = dataFR.End
-			}
+			scanErr = scanPossiblyCommittedRange(fr)
 		}
 		// We need to flush batched updates to f.memAcct whenever potentially
 		// reaching the end of a segment, in order to maintain the invariant
