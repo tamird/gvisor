@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T20:20:13.891Z",
+    "updatedAt": "2026-12-06T20:24:50.266Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148092,6 +148092,10 @@
         {
           "label": "Published reply to the report truncation finding",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7464197938"
+        },
+        {
+          "label": "Local GOTOOLCHAIN consolidation passed the launcher integration",
+          "url": "https://app.buildbuddy.io/invocation/87b3e3f7-f825-4f34-bd28-7b57742eacf4"
         }
       ],
       "followup": {
@@ -148099,12 +148103,12 @@
         "sourceHead": "d4855a8d99c4dc77ee2d04b1db59b44b29005085",
         "observedAt": "2026-12-06T20:20:13.891Z",
         "curatedAt": "2026-12-06T20:20:13.891Z",
-        "nextAction": "Follow native CI and subsequent review feedback on the amended head.",
-        "recheckCondition": "Native CI completes or further reviewer feedback arrives.",
-        "stage": "Amendment and reply published"
+        "nextAction": "Review local ed7d1797b in ~/code/rules-go-review-env. The combined command to create and push a new fork review branch was rejected by automatic review as an unapproved PR amendment. The public head remains d4855a8d9.",
+        "recheckCondition": "Approval of the exact local amendment, a new public review, or native CI completes.",
+        "stage": "Validated local amendment"
       },
       "head": "d4855a8d99c4dc77ee2d04b1db59b44b29005085",
-      "updatedAt": "2026-12-06T20:20:13.891Z",
+      "updatedAt": "2026-12-06T20:24:50.266Z",
       "summary": "The approved GOROOT validation is published. The response-file reproducer preserved the existing report. The new finding has a reply, no inline threads are open, and native CI is pending."
     }
   ],
@@ -193525,5 +193529,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T20:20:13.891Z"
+  "updatedAt": "2026-12-06T20:24:50.266Z"
 }
