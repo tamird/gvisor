@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:31:08.224164+00:00",
+    "updatedAt": "2026-12-06T14:38:46.156980+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2416,12 +2416,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-06T14:31:08.224164+00:00",
-      "summary": "Public #15064 still conflicts. PacketMmapTest.MmapCopy passed without a skip on native Linux, using the exact public-head gtest binary in a private loopback namespace. The prior systrap pass is retained. Native proof covers SOCK_RAW. Feature-wide performance and the public conflict remain open.",
+      "updatedAt": "2026-12-06T14:38:46.156980+00:00",
+      "summary": "The public head conflicts. The patch-equivalent fork rebase passes the packet unit suite and all 17 amd64 systrap/directfs cases, including MmapCopy. Native Linux SOCK_RAW MmapCopy passed on the public head. Performance and release qualification remain open.",
       "followup": {
-        "disposition": "Public #15064 still conflicts. PacketMmapTest.MmapCopy passed without a skip on native Linux, using the exact public-head gtest binary in a private loopback namespace. The prior systrap pass is retained. Native proof covers SOCK_RAW. Feature-wide performance and the public conflict remain open.",
+        "disposition": "The public head conflicts. The patch-equivalent fork rebase passes the packet unit suite and all 17 amd64 systrap/directfs cases, including MmapCopy. Native Linux SOCK_RAW MmapCopy passed on the public head. Performance and release qualification remain open.",
         "owner": "root",
-        "nextAction": "Reuse the exact native SOCK_RAW result. Continue qualification of the remaining feature behavior and performance before public source review. Preserve the held rebase and release conditions.",
+        "nextAction": "Check existing packet mmap workloads for a shared-worker before/after measurement and qualify the release before proposing the public update.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2437,13 +2437,15 @@
           "https://github.com/tamird/gvisor/actions/runs/44677579344",
           "https://github.com/tamird/gvisor/actions/runs/44677584539",
           "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
-          "https://github.com/tamird/gvisor/actions/runs/44677579344/artifacts/14602419781"
+          "https://github.com/tamird/gvisor/actions/runs/44677579344/artifacts/14602419781",
+          "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
+          "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
         "observedAt": "2026-11-20T00:43:57.063788+00:00",
         "recheckCondition": "Additional exact behavioral or performance evidence, a changed public head, or source review.",
-        "curatedAt": "2026-12-06T14:31:08.224164+00:00",
+        "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -2477,17 +2479,17 @@
           "provenance": "Root native merge-tree/source verification"
         },
         "localHeldRebase": {
-          "head": "b5dfa412876112201e54cf4a098f4562a3b2e27c",
-          "ref": "review/pr15064-include-rebase",
-          "parent": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
-          "scope": "Exact zero-context added/deleted lines across all seven paths; diff--check clean, root verified",
+          "head": "4abb5f1228c04a85070b16f9012732405e0f1dbf",
+          "ref": "qualification/pr15064-current-base",
+          "parent": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+          "scope": "Identical added and deleted lines across seven paths",
           "signed": false,
-          "DCO": false,
-          "pushed": false,
-          "link": null,
-          "publication": "Held under existing release/feature-performance/source-publication conditions; SHA text only"
+          "DCO": true,
+          "pushed": true,
+          "link": "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
+          "publication": "Fork qualification"
         },
-        "stage": "Native admission unresolved; systrap pass retained; local rebase held"
+        "stage": "Current-base functional qualification passed on amd64"
       },
       "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
       "evidence": [
@@ -2498,6 +2500,14 @@
         {
           "label": "Exact-head native Linux MmapCopy passed without skips",
           "url": "https://app.buildbuddy.io/invocation/523f5707-0561-4198-b505-7264cf9b9988"
+        },
+        {
+          "label": "Patch-equivalent fork rebase",
+          "url": "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf"
+        },
+        {
+          "label": "Packet unit tests and 17 systrap/directfs cases",
+          "url": "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006"
         }
       ],
       "dcoAmendment": {
@@ -193269,5 +193279,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:31:08.224164+00:00"
+  "updatedAt": "2026-12-06T14:38:46.156980+00:00"
 }
