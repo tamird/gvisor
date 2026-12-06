@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:39:32.996Z",
+    "updatedAt": "2026-12-06T19:49:48.605Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147699,13 +147699,13 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
       "ref": "proposal/nogo-analyzer-suites",
-      "head": "00d3ae5845cbab032d9bf7a520daeb16ab3e7391",
+      "head": "533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec",
       "title": "Register analyzer suites in nogo",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T05:50:12.461261+00:00",
-      "summary": "The same analyzer can be registered directly and through a suite. Keep its first registration by pointer and validate distinct analyzers. The validated amendment is published.",
+      "updatedAt": "2026-12-06T19:49:48.605Z",
+      "summary": "CodeRabbit left a finding in the review body. The verified fix is on the fork and ready for source review.",
       "evidence": [
         {
           "label": "Focused regression",
@@ -147722,21 +147722,40 @@
         {
           "label": "Inline finding",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550"
+        },
+        {
+          "label": "Review finding",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6211971872"
+        },
+        {
+          "label": "Fork validation",
+          "url": "https://app.buildbuddy.io/invocation/a6d742cd-2b0a-43f5-bc4d-29d135e592dc"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "00d3ae5845cbab032d9bf7a520daeb16ab3e7391",
+        "sourceHead": "533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec",
         "stage": "Amendment published",
-        "nextAction": "Check upstream Buildkite and read further review on this head.",
-        "recheckCondition": "Native CI completes or review feedback arrives on this head.",
-        "curatedAt": "2026-12-06T05:50:12.461261+00:00",
-        "observedAt": "2026-12-06T05:50:12.461261+00:00",
+        "nextAction": "After approval, verify the unchanged public head, amend the PR and reply to the review body.",
+        "recheckCondition": "Contributor decision or a new native review or head change.",
+        "curatedAt": "2026-12-06T19:49:48.605Z",
+        "observedAt": "2026-12-06T19:49:48.605Z",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+        "baseHead": "533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec",
+        "url": "https://github.com/tamird/rules_go/commit/4edec08fc",
+        "title": "Amend rules_go #4821",
+        "summary": "Reject distinct archives with the same analyzer import path when suites are configured. The existing suite and nolint integration tests passed.",
+        "body": "Reject distinct archives with the same analyzer import path when suites are configured. The existing suite and nolint integration tests passed.\n\n```sh\ngit range-diff 533a92c70^! 4edec08fc^!\n```\n\nProposed response\n\nNoGo now rejects distinct archives sharing an analyzer import path when suites are configured. Repeated references to the same archive are allowed. The suite and nolint integration tests passed.\n\nPosted by Codex on behalf of @tamird.",
+        "requestedAt": "2026-12-06T19:49:48.605Z"
       }
     },
     {
@@ -148013,6 +148032,49 @@
           "https://app.buildbuddy.io/invocation/6e5bb518-9426-4b7e-ab79-e7987864da77",
           "https://app.buildbuddy.io/invocation/7656d7da-4d38-4e19-8d75-25b36b5104af"
         ]
+      }
+    },
+    {
+      "id": "pr:bazel-contrib/rules_go:4824",
+      "type": "pr",
+      "repo": "bazel-contrib/rules_go",
+      "number": 4824,
+      "ref": "review/child-command-environments-next",
+      "title": "Scope builder environment settings to child commands",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
+      "group": "rbe",
+      "status": "open",
+      "evidence": [
+        {
+          "label": "Review finding",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4824#pullrequestreview-6212300825"
+        },
+        {
+          "label": "Fork validation",
+          "url": "https://app.buildbuddy.io/invocation/6644f69b-69a6-436e-ba17-1e073996fb82"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "3fbd7ee0540e7a28292568c5fccaca3b4b393620",
+        "observedAt": "2026-12-06T19:49:48.605Z",
+        "curatedAt": "2026-12-06T19:49:48.605Z",
+        "nextAction": "After approval, verify the unchanged public head, amend the PR and reply to the review body.",
+        "recheckCondition": "Contributor decision or a new native review or head change."
+      },
+      "head": "3fbd7ee0540e7a28292568c5fccaca3b4b393620",
+      "updatedAt": "2026-12-06T19:49:48.605Z",
+      "summary": "CodeRabbit left a finding in the review body. The verified fix is on the fork and ready for source review.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf",
+        "baseHead": "3fbd7ee0540e7a28292568c5fccaca3b4b393620",
+        "url": "https://github.com/tamird/rules_go/commit/4da9dc51f",
+        "title": "Amend rules_go #4824",
+        "summary": "Use Cmd.Environ for verbose diagnostics, so the output shows the effective child environment. Environment and cgo builder tests passed.",
+        "body": "Use Cmd.Environ for verbose diagnostics, so the output shows the effective child environment. Environment and cgo builder tests passed.\n\n```sh\ngit range-diff 3fbd7ee05^! 4da9dc51f^!\n```\n\nProposed response\n\nVerbose diagnostics now use Cmd.Environ, so overridden values disappear from the log. The environment and cgo builder tests passed.\n\nPosted by Codex on behalf of @tamird.",
+        "requestedAt": "2026-12-06T19:49:48.605Z"
       }
     }
   ],
@@ -193433,5 +193495,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:39:32.996Z"
+  "updatedAt": "2026-12-06T19:49:48.605Z"
 }
