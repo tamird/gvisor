@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T09:29:22.564577+00:00",
+    "updatedAt": "2026-12-06T09:34:39.258517+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8560,7 +8560,7 @@
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-profile-setting",
       "group": "rbe",
       "status": "extraction needed",
-      "summary": "Upstream delivery needs smaller Bazel-native extraction units. The reviewed architecture keeps qualify.sh and the Python selector as temporary fork comparison tooling; durable behavior should use configured test owners and native suites. These existing component branches remain evidence/comparison inputs, not independently ready upstream PRs. The individual source cuts still need implementation and review.\n\nPublished source a9d9d4b77 replaces the cgroup-v1 define with a default-off boolean setting and is included in qualification. Eight zero-action analyses bind both canonical owners to their action configurations and preserve arguments and worker properties. Parent ef299288 remains failed because its comparator expected test_env in aquery output; saved options and pinned Bazel semantics independently establish the configured CGROUPV2=false setting. The earlier empty cached dump is retained separately. This precursor does not yet provide per-target cgroup profiles or runtime-environment proof.",
+      "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -8574,17 +8574,12 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "The extraction needs an actual cgroup-v1 worker/fixture and outer TestRunner configuration that supplies the host mode. Keep c65a28969’s CGROUPV2 test-cache discriminator; deleting it globally or publishing a flag-only change would not establish equivalent coverage. Preserve the existing component and bounded qualification; present the implemented extraction for review when these prerequisites are met.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "nextAction": "Extract the existing standalone cgroup-v1 configuration and Bazel-owned test suites from the fork. Keep CGROUPV2 in the cache key and preserve disposable AMD64 placement. Keep the mixed-invocation implementation on the fork until the frontend can be shared without a local dependency patch.",
+        "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544950+00:00",
-        "curatedAt": "2026-11-28T15:50:45.545257+00:00",
-        "extractionPrerequisite": {
-          "source": "c65a28969e954258f29835228810e7a5392a1f4e",
-          "evidence": "https://github.com/gvisor/gvisor/commit/c65a28969",
-          "reason": "CGROUPV2 deliberately partitions test-result cache by actual host mode. The a9d9 setting and 0db5 selection extraction still need an actual v1 worker/fixture and the outer TestRunner configuration that supplies that mode. Keep the discriminator; a global cache-key deletion or flag-only PR would not establish equivalent coverage."
-        }
+        "curatedAt": "2026-12-06T09:34:39.258517+00:00"
       },
-      "updatedAt": "2026-11-28T15:50:45.545257+00:00"
+      "updatedAt": "2026-12-06T09:34:39.258517+00:00"
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -8687,7 +8682,7 @@
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-test-selection",
       "group": "rbe",
       "status": "extraction needed",
-      "summary": "Upstream delivery needs smaller Bazel-native extraction units. The reviewed architecture keeps qualify.sh and the Python selector as temporary fork comparison tooling; durable behavior should use configured test owners and native suites. These existing component branches remain evidence/comparison inputs, not independently ready upstream PRs. The individual source cuts still need implementation and review.\n\nPublished component 0db5008e34e96b57be34499eae18e3795059fb7b descends from historical qualification c327900462e558a1a610e8a44e168ba0098dd2eb. Independent saved-byte reconciliation closes its graph proof, preserving the non-layout assertions across 981 owners, 1,025 TestRunner actions, 21 legacy comparisons and 43 metadata owners. The original dependency-fetch and script-import parents remain failed; compact parent c4b20db6 also remains failed because its comparator treated generated executable/bootstrap spellings as behavior changes. No runtime result follows from these graph checks. Reviewed composition rbe-cgroup-integration at 5b649d4766a2d0df1e1984063d3a3e7be7a2963b is directly atop prior primary ff47eae257 and is now published as primary qualification. Runtime parent daf277fd-0641-43a8-98ec-25b3fce05558 passed its 23-owner cohort on integrated 5b649d4766: all owners ran remotely and uncached, with 21 v1 profiles and two ordinary controls. Saved mount and cleanup evidence is verified, one existing Python skip remains, and independent runtime peer review closed PASS before primary promotion. This is not the full unit-v1 lane. Combined-selector parent 16ababb2-e0a6-4e88-b8ca-3fec5efdfd57 remains FAILED_METHOD: its final test-to-aquery substitution omitted build_tests_only, allowing the default -nogo filter to exclude 829 labels. Independently reconciled saved call 10 proves the exact 1,811-test profile union, and call 11 separately proves 2,147 non-test roots with matching common configs and universe. Those separate graph calls do not prove a single combined test command; the bounded runtime result is recorded separately. The earlier Nogo reclassification diagnosis was incorrect. The later full eight-lane cohort ca76d203 independently passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent remains FAILED because one PIDFD selftest reached its 45-second limit (352 of 353 owners passed).",
+      "summary": "The integrated fork ran 21 cgroup-v1 test owners and two ordinary controls remotely and uncached, with mount and cleanup evidence and one existing Python skip. The later eight-lane cohort passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent failed on a PIDFD selftest timeout. Source: https://github.com/tamird/gvisor/commit/5b649d476. Bounded runtime evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558. with_cfg 1.1.0 and upstream main lack the outer test frontend extension used to set run_under on the actual TestRunner. Release: https://github.com/fmeum/with_cfg.bzl/releases/tag/v1.1.0.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -8701,17 +8696,12 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "The extraction needs an actual cgroup-v1 worker/fixture and outer TestRunner configuration that supplies the host mode. Keep c65a28969’s CGROUPV2 test-cache discriminator; deleting it globally or publishing a flag-only change would not establish equivalent coverage. Preserve the existing component and bounded qualification; present the implemented extraction for review when these prerequisites are met.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "nextAction": "Extract the existing standalone cgroup-v1 configuration and Bazel-owned test suites from the fork. Keep CGROUPV2 in the cache key and preserve disposable AMD64 placement. Keep the mixed-invocation implementation on the fork until the frontend can be shared without a local dependency patch.",
+        "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
-        "curatedAt": "2026-11-28T15:50:45.545257+00:00",
-        "extractionPrerequisite": {
-          "source": "c65a28969e954258f29835228810e7a5392a1f4e",
-          "evidence": "https://github.com/gvisor/gvisor/commit/c65a28969",
-          "reason": "CGROUPV2 deliberately partitions test-result cache by actual host mode. The a9d9 setting and 0db5 selection extraction still need an actual v1 worker/fixture and the outer TestRunner configuration that supplies that mode. Keep the discriminator; a global cache-key deletion or flag-only PR would not establish equivalent coverage."
-        }
+        "curatedAt": "2026-12-06T09:34:39.258517+00:00"
       },
-      "updatedAt": "2026-11-28T15:50:45.545257+00:00"
+      "updatedAt": "2026-12-06T09:34:39.258517+00:00"
     },
     {
       "id": "branch:rbe-artifact-selection",
@@ -192909,5 +192899,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T09:29:22.564577+00:00"
+  "updatedAt": "2026-12-06T09:34:39.258517+00:00"
 }
