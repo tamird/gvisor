@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:48:37.198Z",
+    "updatedAt": "2026-12-06T22:55:36.207Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -17298,10 +17298,10 @@
             "cgroup": "docprocessor_test, sandboxexec/sandbox:sandbox_test and sandbox_py_test fail writing cgroup.subtree_control on a read-only filesystem."
           },
           "sentryDependencyFix": {
-            "head": "13c35fc12b41475d501acb4185fcd989f55177b1",
-            "url": "https://github.com/tamird/gvisor/commit/13c35fc12",
-            "evidence": "https://app.buildbuddy.io/invocation/7cbc179c-2972-470b-95db-dbfe3fc5396d",
-            "result": "The previously failing target passes in default ARM64, default AMD64 and configured AMD64 TLDK. The original full-lane counts are unchanged."
+            "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
+            "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
+            "evidence": "https://app.buildbuddy.io/invocation/a2e47ade-c889-4ef0-afd0-de106cc3ef68",
+            "result": "Default AMD64 selects both passing checks, and default ARM64 selects the standard passing check while excluding the incompatible TLDK test. Both invocations use the normal unit tag filters without caller TLDK flags."
           },
           "overlayFixtureFix": {
             "head": "877f4485c155324b97687c6a5b385b6cd92fb4b4",
@@ -148294,12 +148294,16 @@
       "repo": "tamird/gvisor",
       "ref": "review/sentry-deps-bazel-config",
       "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
-      "title": "Check Sentry dependencies in the plugin configuration",
+      "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
-      "summary": "Tamir approved 7df4dce13. The follow-up keeps TLDK configuration in a plugin-owned rule and makes the flag usable by the existing --config=plugin-tldk alias. Both graph paths select the same configured TLDK library.",
-      "status": "Revision in qualification",
-      "updatedAt": "2026-12-06T22:48:37.198Z",
+      "summary": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-06T22:55:36.207Z",
       "links": [
+        {
+          "label": "Final unit-lane qualification",
+          "url": "https://app.buildbuddy.io/invocation/a2e47ade-c889-4ef0-afd0-de106cc3ef68"
+        },
         {
           "label": "Final graph and legacy caller preflight",
           "url": "https://app.buildbuddy.io/invocation/21ab35f6-51c2-40dc-8011-a1b542d5f4c9"
@@ -148320,10 +148324,21 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4ac4528c0e5511a0935f9864f47264540d000fe6",
-        "nextAction": "Collect the existing wildcard result, then expose the exact corrected source for review.",
-        "recheckCondition": "Terminal test result or new contributor feedback.",
-        "curatedAt": "2026-12-06T22:48:37.198Z",
-        "stage": "Qualification"
+        "nextAction": "Open the PR after exact approval of the compatibility correction.",
+        "recheckCondition": "Contributor decision or equivalent upstream fix.",
+        "curatedAt": "2026-12-06T22:55:36.207Z",
+        "stage": "Awaiting publication decision"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "4ac4528c0e5511a0935f9864f47264540d000fe6",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/4ac4528c0",
+        "title": "Configure the TLDK Sentry dependency check in Bazel",
+        "body": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
+        "summary": "Open the corrected revision? Since approved 7df4dce13, the transition moved from the generic dependency checker to plugin-owned Starlark and the typed setting became a bool_flag so the existing --config=plugin-tldk alias still works. Default AMD64 selected and passed both tests; default ARM64 passed the standard test and skipped the incompatible TLDK test. Results reused the remote test cache. Both configured AMD64 graph paths resolved the same TLDK library.",
+        "requestedAt": "2026-12-06T22:55:36.207Z"
       }
     },
     {
@@ -193790,5 +193805,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:48:37.198Z"
+  "updatedAt": "2026-12-06T22:55:36.207Z"
 }
