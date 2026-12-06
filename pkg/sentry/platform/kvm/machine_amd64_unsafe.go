@@ -129,6 +129,7 @@ func (c *vCPU) setTSCFreq(freq uintptr) error {
 
 // setTSCOffset sets the TSC offset.
 func (c *vCPU) setTSCOffset(offset uint64) error {
+	//nolint:fieldalignment // KVM_SET_DEVICE_ATTR requires flags/group/attr/addr at offsets 0/4/8/16.
 	da := struct {
 		flags uint32
 		group uint32

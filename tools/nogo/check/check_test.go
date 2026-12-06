@@ -30,6 +30,7 @@ import (
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/gcexportdata"
 	"gvisor.dev/gvisor/pkg/zip"
+	"gvisor.dev/gvisor/tools/nogo/checklayout"
 	"gvisor.dev/gvisor/tools/nogo/facts"
 	"gvisor.dev/gvisor/tools/nogo/flags"
 )
@@ -72,11 +73,7 @@ func TestIgnoredFileDirectives(t *testing.T) {
 
 func TestFieldAlignmentLayouts(t *testing.T) {
 	analyzers := make(map[*analysis.Analyzer]analyzer)
-	for a, runner := range allAnalyzers {
-		if a.Name == "fieldalignment" {
-			register(analyzers, runner)
-		}
-	}
+	register(analyzers, &plainAnalyzer{checklayout.Analyzer})
 	const source = `package sample
 import renamed "structs"
 type Marker = renamed.HostLayout
@@ -94,7 +91,7 @@ type host struct {
 		p *int
 	}
 }
-type notHost struct { // report
+type definedHost struct {
 	_ Different
 	n uint64
 	p *int
@@ -139,10 +136,12 @@ func localType() {
 	if err := os.WriteFile(filename, []byte(source), 0600); err != nil {
 		t.Fatal(err)
 	}
-	// The marker is identified by its declared type, including through aliases.
+	// Match the underlying type used by the standard library's marker.
 	structs := types.NewPackage("structs", "structs")
+	inner := types.NewNamed(types.NewTypeName(token.NoPos, structs, "hostLayout", nil), types.NewStruct(nil, nil), nil)
 	marker := types.NewTypeName(token.NoPos, structs, "HostLayout", nil)
-	types.NewNamed(marker, types.NewStruct(nil, nil), nil)
+	field := types.NewField(token.NoPos, structs, "_", inner, false)
+	types.NewNamed(marker, types.NewStruct([]*types.Var{field}, nil), nil)
 	structs.Scope().Insert(marker)
 	structs.MarkComplete()
 	i := &importer{

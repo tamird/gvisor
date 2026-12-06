@@ -70,6 +70,7 @@ type inner struct {
 	Field int32
 }
 
+//nolint:fieldalignment // These fixtures test declaration-order binary encoding and padding.
 type outer struct {
 	Int8   int8
 	Int16  int16
@@ -153,6 +154,7 @@ func BenchmarkReadWrite(b *testing.B) {
 	}
 }
 
+//nolint:fieldalignment // These fixtures test declaration-order binary encoding and padding.
 type outerPadding struct {
 	_ int8
 	_ int16

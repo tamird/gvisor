@@ -107,6 +107,7 @@ func MapKeyHasher(m any) func(unsafe.Pointer, uintptr) uintptr {
 }
 
 // maptype is equivalent to the beginning of internal/abi.MapType.
+//nolint:fieldalignment // maptype mirrors Go's internal/abi.MapType prefix used by MapKeyHasher.
 type maptype struct {
 	size       uintptr
 	ptrdata    uintptr

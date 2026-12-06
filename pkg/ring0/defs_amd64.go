@@ -103,6 +103,7 @@ type KernelArchState struct {
 // kernelEntry contains minimal CPU-specific arch state
 // that can be mapped at the upper of the address space.
 // Malicious APP might steal info from it via CPU bugs.
+//nolint:fieldalignment // kernelEntry offsets are fixed by entry_amd64.s and bluepill_amd64.s.
 type kernelEntry struct {
 	// stack is the stack used for interrupts on this CPU.
 	stack [256]byte
@@ -145,6 +146,7 @@ const (
 )
 
 // CPUArchState contains CPU-specific arch state.
+//nolint:fieldalignment // CPUArchState offsets are fixed by entry_amd64.s.
 type CPUArchState struct {
 	// errorCode is the error code from the last exception.
 	errorCode uintptr
