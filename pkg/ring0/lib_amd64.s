@@ -193,7 +193,9 @@ TEXT ·readCR2(SB),NOSPLIT|NOFRAME,$0-8
 TEXT ·xgetbv(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ reg+0(FP), CX
 	BYTE $0x0f; BYTE $0x01; BYTE $0xd0;
+	//nolint:asmdecl // Write the low half of the 64-bit return value.
 	MOVL AX, ret+8(FP)
+	//nolint:asmdecl // Write the high half of the 64-bit return value.
 	MOVL DX, ret+12(FP)
 	RET
 
@@ -205,7 +207,9 @@ TEXT ·xgetbv(SB),NOSPLIT|NOFRAME,$0-16
 //
 TEXT ·wrmsr(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ reg+0(FP), CX
+	//nolint:asmdecl // Load the low half of the 64-bit argument.
 	MOVL value+8(FP), AX
+	//nolint:asmdecl // Load the high half of the 64-bit argument.
 	MOVL value+12(FP), DX
 	BYTE $0x0f; BYTE $0x30;
 	RET
@@ -219,7 +223,9 @@ TEXT ·wrmsr(SB),NOSPLIT|NOFRAME,$0-16
 TEXT ·rdmsr(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ reg+0(FP), CX
 	BYTE $0x0f; BYTE $0x32;
+	//nolint:asmdecl // Write the low half of the 64-bit return value.
 	MOVL AX, ret+8(FP)
+	//nolint:asmdecl // Write the high half of the 64-bit return value.
 	MOVL DX, ret+12(FP)
 	RET
 
