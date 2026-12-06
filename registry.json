@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:01:10.844Z",
+    "updatedAt": "2026-12-06T22:02:17.083Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84152,6 +84152,16 @@
           "remoteCacheHits": 1904,
           "remoteProcesses": 318,
           "scope": "Focused combined integration proof only; exact standalone source asks unchanged, no upstream publication or broader qualification inferred."
+        },
+        "lisafsDestructorCleanup": {
+          "head": "f588474886ddea3a5e4c5583b204d6ed98650768",
+          "baseHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
+          "url": "https://github.com/tamird/gvisor/commit/f58847488",
+          "qualification": "https://app.buildbuddy.io/invocation/9ce2d4b1-a17b-4424-ad41-247b2314256c",
+          "result": "LisaFS NoGo and fd_test passed on AMD64 and ARM64 using the exact published callback checker. Two independent reviews found no blockers.",
+          "owner": "root",
+          "nextAction": "Refresh the standalone comment-only cleanup after #16868 lands and prepare its publication decision.",
+          "recheckCondition": "Callback prerequisite lands or changes."
         }
       },
       "dcoAmendment": {
@@ -193687,5 +193697,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:01:10.844Z"
+  "updatedAt": "2026-12-06T22:02:17.083Z"
 }
