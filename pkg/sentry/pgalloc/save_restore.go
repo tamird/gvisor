@@ -648,6 +648,7 @@ func (d *hostFileDataSeeker) dataAtOrAfter(off uint64) (memmap.FileRange, error)
 }
 
 // AsyncPagesFileSave holds async page saving state for a single pages file.
+//nolint:fieldalignment // These AIO structs separate caller and async-goroutine state by cache line.
 type AsyncPagesFileSave struct {
 	mu apfsMutex
 
@@ -1340,6 +1341,7 @@ func (f *MemoryFile) LoadFrom(ctx context.Context, r io.Reader, opts *LoadOpts) 
 }
 
 // AsyncPagesFileLoad holds async page loading state for a single pages file.
+//nolint:fieldalignment // These AIO structs separate caller and async-goroutine state by cache line.
 type AsyncPagesFileLoad struct {
 	mu apflMutex
 
@@ -1445,6 +1447,7 @@ func (apfl *AsyncPagesFileLoad) err() error {
 }
 
 // asyncMemoryFileLoad holds async page loading state for a single MemoryFile.
+//nolint:fieldalignment // These AIO structs separate caller and async-goroutine state by cache line.
 type asyncMemoryFileLoad struct {
 	// Immutable fields:
 	f            *MemoryFile

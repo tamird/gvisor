@@ -52,6 +52,7 @@ nogo(
     deps = [
         "//tools/checkaligned",
         "//tools/checkimports",
+        "//tools/nogo/checklayout",
         "@org_golang_x_tools//go/analysis/passes/appends",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/atomicalign",

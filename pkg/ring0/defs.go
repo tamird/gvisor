@@ -60,6 +60,7 @@ type Hooks interface {
 }
 
 // CPU is the per-CPU struct.
+//nolint:fieldalignment // CPU offsets, including self at zero, are fixed by hardware entry assembly.
 type CPU struct {
 	// self is a self reference.
 	//
