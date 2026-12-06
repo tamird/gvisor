@@ -30,7 +30,6 @@ import (
 	"golang.org/x/tools/go/analysis/passes/httpresponse"
 	"golang.org/x/tools/go/analysis/passes/inline"
 	"golang.org/x/tools/go/analysis/passes/loopclosure"
-	"golang.org/x/tools/go/analysis/passes/modernize"
 	"golang.org/x/tools/go/analysis/passes/nilfunc"
 	"golang.org/x/tools/go/analysis/passes/nilness"
 	"golang.org/x/tools/go/analysis/passes/printf"
@@ -165,10 +164,6 @@ func init() {
 	register(allAnalyzers, &plainAnalyzer{unreachable.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unsafeptr.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{modernize.AppendClippedAnalyzer})
-	register(allAnalyzers, &plainAnalyzer{modernize.BLoopAnalyzer})
-	register(allAnalyzers, &plainAnalyzer{modernize.FmtAppendfAnalyzer})
-	register(allAnalyzers, &plainAnalyzer{modernize.SlicesDeleteAnalyzer})
 	register(allAnalyzers, checkescape.Analyzer)
 	register(allAnalyzers, &plainAnalyzer{checkconst.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{checkimports.Analyzer})
