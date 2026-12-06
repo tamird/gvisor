@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T02:42:00.945689+00:00",
+    "updatedAt": "2026-12-06T02:55:03.532539+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129097,7 +129097,7 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier source is delivered as BuildBuddy #14431. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
+      "summary": "The BYO pilot retains BuildBuddy Cloud and uses the existing private payload disk route for patched executor 1c60760e5. The exact static build is running. Existing workers and images are absent. Enforcing worker profiles need host admission before the two Spot device tests; provider merge is not required for private qualification.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-11-25T13:09:11.551551+00:00",
@@ -131814,9 +131814,18 @@
           "arm64": "https://app.buildbuddy.io/invocation/3032dda4-125e-4df8-a0e9-258bdc906d5d",
           "result": "Managed workflow VM ran Bazel. Pipe and synchronization passed on both architectures using RBE and shared cache.",
           "nextAction": "Use the reusable manual fork action for supported correctness qualification. Device qualification still requires the existing enforcing-profile prerequisite."
+        },
+        "privatePatchedExecutorPilot": {
+          "owner": "root",
+          "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+          "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
+          "state": "Exact static AMD64 executor build running. Current project inventory: no instances or custom images.",
+          "nextAction": "Verify executor ELF and checksum. Validate a reviewed named enforcing profile with rootless runsc on a disposable host before registering the private Spot workers. Use the established private disk transport and verify actual placement, one passing CUDA and one passing KVM test, and teardown.",
+          "recheckCondition": "Terminal executor build or concrete enforcing-profile admission evidence.",
+          "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant."
         }
       },
-      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
+      "updatedAt": "2026-12-06T02:55:03.532539+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -132259,6 +132268,18 @@
         {
           "label": "Exact Linux provider admission: BEP and XML pass",
           "url": "https://github.com/tamird/gvisor/actions/runs/47573016503/artifacts/15954794989"
+        },
+        {
+          "label": "Private patched executor build",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47600332300"
+        },
+        {
+          "label": "Bazel 9.3.3 full NoGo: 874 pass, 25 build failures on previous runner",
+          "url": "https://app.buildbuddy.io/invocation/ea2f0a95-7c42-4de4-b504-1a4ebdac6dce"
+        },
+        {
+          "label": "Corrected runner: all 25 affected Bazel 9.3.3 NoGo targets pass",
+          "url": "https://app.buildbuddy.io/invocation/36f18dc2-008a-4015-b710-1c9a5a87c9ae"
         }
       ],
       "additionalReviews": []
@@ -141382,6 +141403,10 @@
         {
           "label": "Exact same-worker graph A/A then A/B",
           "url": "https://github.com/tamird/gvisor/actions/runs/47506990995/artifacts/15927616241"
+        },
+        {
+          "label": "Exact StartupEmpty admission and same-source control",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47599721849/artifacts/15965484825"
         }
       ],
       "followup": {
@@ -141601,7 +141626,13 @@
           "noCreateOrQuotaRequest": true,
           "separateFromPaidBYOPilot": true,
           "userDecision": null,
-          "owner": "root"
+          "owner": "root",
+          "alternatives": {
+            "physical": "An existing smaller ARM64 Linux host may qualify; 96 vCPUs is a GCE SKU size, not a gVisor requirement.",
+            "apple": "An existing M3+ host with macOS 15+ can expose nesting to a Linux guest with KVM enabled. This Mac is an M1.",
+            "admission": "Require an accessible /dev/kvm, a compatible 48-bit VA kernel, and a fresh TestKVMBoot pass with the ARM64 release. No such host or passing smoke is verified.",
+            "docs": "https://github.com/apple/container/blob/main/docs/container-machine.md#nested-virtualization-and-custom-kernels"
+          }
         },
         "historicalSourceCandidates": [
           {
@@ -142314,6 +142345,12 @@
             "matchedAllocationCI": "Includes zero",
             "interpretation": "Reporting methods differ; no allocation conclusion beyond the method, no replacement of matched intervals or broader approval/hold retirement"
           }
+        },
+        "startupControl": {
+          "admission": "https://github.com/tamird/gvisor/actions/runs/47599160878",
+          "control": "https://github.com/tamird/gvisor/actions/runs/47599721849/artifacts/15965484825",
+          "result": "StartupEmpty: 132.5 vs 133.7 ms, p=0.207, n=24 per arm. Same exact candidate runtime and 50 distinct processes; cleanup passed.",
+          "scope": "Same-source AMD64 empty startup only. Before/after timing, broader startup workloads, and ARM64 KVM remain open."
         }
       },
       "contributorReview": {
@@ -192377,5 +192414,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T02:42:00.945689+00:00"
+  "updatedAt": "2026-12-06T02:55:03.532539+00:00"
 }
