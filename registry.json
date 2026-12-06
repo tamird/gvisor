@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T22:07:32.568Z",
+    "updatedAt": "2026-12-06T22:11:13.264Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147934,8 +147934,8 @@
       "head": "768998768263ac4ba515424dc301d6a3a904b2f1",
       "title": "Expose target SDK archives through NoGo analyzer flags",
       "url": "https://github.com/tamird/rules_go/commit/768998768",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T22:01:10.844Z",
+      "status": "Published as rules_go #4825",
+      "updatedAt": "2026-12-06T22:11:13.264Z",
       "summary": "SDK flag has a separate append; the existing configured analyzer fixture opens internal/abi.a.",
       "evidence": [
         {
@@ -147950,15 +147950,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "768998768263ac4ba515424dc301d6a3a904b2f1",
-        "curatedAt": "2026-12-06T22:01:10.844Z",
-        "stage": "Awaiting publication decision",
-        "nextAction": "Open the rules_go PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent supplier support.",
+        "curatedAt": "2026-12-06T22:11:13.264Z",
+        "stage": "Published",
+        "nextAction": "Follow native CI and maintainer review on #4825.",
+        "recheckCondition": "New check, review, head or merge event.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         ]
       },
       "links": [
+        {
+          "label": "rules_go #4825",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4825"
+        },
         {
           "label": "Passing revised custom analyzer test",
           "url": "https://app.buildbuddy.io/invocation/2193d961-31c4-40ec-baf8-fbea489e5186"
@@ -147967,18 +147971,7 @@
           "label": "Dual-architecture checkconst consumer qualification",
           "url": "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "768998768263ac4ba515424dc301d6a3a904b2f1",
-        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
-        "url": "https://github.com/tamird/rules_go/commit/768998768",
-        "title": "Expose target SDK archives through NoGo analyzer flags",
-        "body": "An analyzer can opt in with analyzer_flags mapping its stdlib-dir flag to ${stdlib_dir}. The builder passes the configured SDK archive directory in its existing parameter file. This lets gVisor checkconst open internal/abi.a even when the analyzed package does not import internal/abi.",
-        "summary": "Open the revised rules_go SDK archive PR? The existing custom-analyzer test passed with the SDK flag configured and opened the actual internal/abi.a from inside the NoGo action.",
-        "requestedAt": "2026-12-06T22:01:10.844Z"
-      }
+      ]
     },
     {
       "id": "branch:bazel-9-3-3",
@@ -193707,5 +193700,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T22:07:32.568Z"
+  "updatedAt": "2026-12-06T22:11:13.264Z"
 }
