@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:39:36.160Z",
+    "updatedAt": "2026-12-06T23:53:17.659Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90108,8 +90108,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-06T23:39:36.160Z",
-      "summary": "Approved PR head a3ca22afe conflicts with master. The existing repair preserves ARM64 runtime page-size handling and the combined ELF generator. Its AMD64 and ARM64 builds and remote systrap signal tests passed; the same-source timing control failed.",
+      "updatedAt": "2026-12-06T23:53:17.659Z",
+      "summary": "The public head conflicts. The repaired ELF build passed both architecture builds and systrap signal checks. The pinned AMD64 source comparison cleared the original timing gate. The upstream amendment remains blocked by the freestanding link rule in #16522.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -90279,9 +90279,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "observedAt": "2026-12-06T23:13:20.671Z",
-        "disposition": "Existing qualified repair e41a383df is available on the fork. Its parent and current master have identical sysmsg inputs; the full trees differ. A newly drafted equivalent port is superseded by this qualified repair. No duplicate build or benchmark was dispatched.",
-        "nextAction": "Run the original paired same-source timing control on the admitted native BuildBuddy Firecracker route using digest-verified cached products. Only advance candidate timing after a stable control.",
+        "observedAt": "2026-12-06T23:53:17.659Z",
+        "disposition": "The public head conflicts. The repaired ELF build passed both architecture builds and systrap signal checks. The pinned AMD64 source comparison cleared the original timing gate. The upstream amendment remains blocked by the freestanding link rule in #16522.",
+        "nextAction": "After #16522 lands, integrate its freestanding rule, preserve the current runtime layout and ELF producer, and requalify changed compiler or runtime inputs before source review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -90323,9 +90323,12 @@
           "https://github.com/google/gvisor/commit/e597012bfea79de2a377822696c3c22a3cc7dbeb",
           "https://github.com/tamird/gvisor/actions/runs/47560037367/artifacts/15949463285",
           "https://github.com/tamird/gvisor/commit/e41a383df",
-          "https://app.buildbuddy.io/invocation/ccae7e36-a7c9-45db-9547-c58556ef49e5"
+          "https://app.buildbuddy.io/invocation/ccae7e36-a7c9-45db-9547-c58556ef49e5",
+          "https://app.buildbuddy.io/invocation/2f385de9-75af-48de-8db3-4a42fe72ad9a",
+          "https://app.buildbuddy.io/invocation/9798391c-47cc-4aa3-80ad-51b31c5da7f8",
+          "https://app.buildbuddy.io/invocation/45bbc79d-5ed6-443e-ba7f-27a8d1290323"
         ],
-        "recheckCondition": "Terminal same-source control for the original two syscallbench rows or a change to the candidate inputs.",
+        "recheckCondition": "#16522 lands or upstream feedback changes the internal compiler contract.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -90409,7 +90412,16 @@
             "recheck": "Genuinely quiet environment or demonstrated confound controlled"
           }
         },
-        "nativeBenchmarkAdmission": "Managed Firecracker Docker loaded the pinned systrap runtime and ran both original rows once from digest-verified baseline products. Functional admission only."
+        "nativeBenchmarkAdmission": "Managed Firecracker Docker loaded the pinned systrap runtime and ran both original rows once from digest-verified baseline products. Functional admission only.",
+        "nativePerformance": {
+          "baseline": "30495865982c2eb0e1f7c479a12c399dcc9af751",
+          "candidate": "f50edf8209f8aa090524d244e483cc49665da8ce",
+          "control": "https://app.buildbuddy.io/invocation/2f385de9-75af-48de-8db3-4a42fe72ad9a",
+          "comparison": "https://app.buildbuddy.io/invocation/9798391c-47cc-4aa3-80ad-51b31c5da7f8",
+          "benchstat": "https://app.buildbuddy.io/invocation/45bbc79d-5ed6-443e-ba7f-27a8d1290323",
+          "result": "Pinned Firecracker AMD64 on CPUs 2–3, 24 fresh alternating pairs per stage. Same-source paired intervals were inside ±5% and included zero for both rows. Benchstat found getpid unchanged and optimized getpid −0.95% (p=0.023).",
+          "scope": "Two original syscallbench rows and AMD64 only. Qualification projections retain their exact artifact identity. All source and private-import boundaries remain."
+        }
       },
       "dcoAmendment": {
         "oldHead": "005743727b3d80d373085133b5da9cd906cc9d7c",
@@ -193872,5 +193884,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:39:36.160Z"
+  "updatedAt": "2026-12-06T23:53:17.659Z"
 }
