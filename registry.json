@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T19:01:33.004Z",
+    "updatedAt": "2026-12-06T19:16:50.741Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9979,6 +9979,18 @@
       "head": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
       "evidence": [
         {
+          "label": "Hermetic LLVM AMD64 zlib and linewriter build with 929 remotely executed actions",
+          "url": "https://app.buildbuddy.io/invocation/c18b2eee-2cbb-4548-a5bc-3f1d769bc39c"
+        },
+        {
+          "label": "Matching ARM64 remote execution smoke",
+          "url": "https://app.buildbuddy.io/invocation/4678b203-b555-4234-9457-8b23ff8ad753"
+        },
+        {
+          "label": "Canonical license audit passed for 226 dependencies on the hermetic NoGo projection",
+          "url": "https://app.buildbuddy.io/invocation/7a8ed381-b708-4e07-ab78-3beb6ff7e2c0"
+        },
+        {
           "label": "Regenerated source pins, 250-entry catalog, and native ABI and installer results",
           "url": "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096"
         },
@@ -10897,9 +10909,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
-        "disposition": "The parser prerequisite landed. The released LLVM 0.8.27 compiler cross-built the 4 KiB and 64 KiB ARM64 releases on AMD64 and both passed in their matching guests. With #16507 applied, all eight coverage binaries now build and run on their target architecture or under emulation.",
-        "observedAt": "2026-11-13T16:22:06+00:00",
-        "nextAction": "In parallel, get internal freestanding adapter review on #16522, resolve the runtime-layout conflict and performance hold on #17067, and clear the pending master approval on #17444. #16516 and #16586 are already merged. Then refresh the approved Coral removal against master and qualify it.",
+        "disposition": "The fork-only RBE projection at 5c36bd946 built zlib and linewriter on AMD64 with 929 remotely executed actions and local fallback disabled. The matching ARM64 smoke is queued. The underlying hermetic NoGo projection passed the 226-dependency license audit.",
+        "observedAt": "2026-12-06T19:16:50.741Z",
+        "nextAction": "Use the qualified LLVM/RBE projection for affected builds. Reconcile the ARM64 smoke on completion. Upstream Coral removal depends on internal adapter review on #16522, stable runtime comparison on #17067, and master approval on #17444.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096",
           "https://github.com/tamird/gvisor/actions/runs/43454981075/artifacts/14054775395",
@@ -10926,7 +10938,10 @@
           "https://app.buildbuddy.io/invocation/9a9f222c-945f-4fab-bc89-da1f87736fa6",
           "https://app.buildbuddy.io/invocation/7f9adeac-89ce-480f-ac5e-da7959a3a2dd",
           "https://github.com/tamird/gvisor/commit/fac571a55",
-          "https://app.buildbuddy.io/invocation/ad8c1c4e-1ad7-48a4-b7dd-63ba0af2205c"
+          "https://app.buildbuddy.io/invocation/ad8c1c4e-1ad7-48a4-b7dd-63ba0af2205c",
+          "https://app.buildbuddy.io/invocation/c18b2eee-2cbb-4548-a5bc-3f1d769bc39c",
+          "https://app.buildbuddy.io/invocation/4678b203-b555-4234-9457-8b23ff8ad753",
+          "https://app.buildbuddy.io/invocation/7a8ed381-b708-4e07-ab78-3beb6ff7e2c0"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -193412,5 +193427,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T19:01:33.004Z"
+  "updatedAt": "2026-12-06T19:16:50.741Z"
 }
