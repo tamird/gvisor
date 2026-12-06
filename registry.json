@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T15:58:39.361534+00:00",
+    "updatedAt": "2026-12-06T16:09:02.046071+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141484,12 +141484,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "3a77071230e33a9688aa75b01f54dbede73ea3b5",
+      "head": "b047e51c9d55b318daf8a25660ab9aaa66b4dd46",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3a7707123",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...b047e51c9",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T15:58:39.361534+00:00",
-      "summary": "The cutover starts with the dependency bump and renderer split. Native rules_go Checklocks passes the existing fixtures on both ISA targets and rejects an unannotated alias access. Repository-wide activation exposes existing suppressed findings; legacy validation remains active.",
+      "updatedAt": "2026-12-06T16:09:02.046071+00:00",
+      "summary": "The cutover contains the dependency bump, renderer split and verified linewriter field annotation. Native Checklocks passes its fixtures on both architectures. An isolated supplier prototype verifies joint file and diagnostic filtering for residual legacy exceptions.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141777,10 +141777,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T15:58:39.361534+00:00",
+        "curatedAt": "2026-12-06T16:09:02.046071+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Resolve the existing Checklocks warnings through source annotations and analyzer support where possible, preserve residual diagnostic policy, then qualify the native replacement across the corpus.",
-        "recheckCondition": "Targeted fixes or a source-equivalent native filtering path are available.",
+        "nextAction": "Translate the remaining Checklocks policy into the native configuration and compare whole-corpus findings while retaining the legacy gate.",
+        "recheckCondition": "Native configuration and matched whole-corpus results.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -141970,7 +141970,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "The cutover starts with the dependency bump and renderer split. Native rules_go Checklocks passes the existing fixtures on both ISA targets and rejects an unannotated alias access. Repository-wide activation exposes existing suppressed findings; legacy validation remains active.",
+        "disposition": "The cutover contains the dependency bump, renderer split and verified linewriter field annotation. Native Checklocks passes its fixtures on both architectures. An isolated supplier prototype verifies joint file and diagnostic filtering for residual legacy exceptions.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -142734,6 +142734,15 @@
           "head": "14f907800d90f91b543be90b2b6a5a72c0e70a2a",
           "fixture": "https://app.buildbuddy.io/invocation/1d4e6510-8abc-4f30-9619-0793abf1ae2f",
           "unrestricted": "https://app.buildbuddy.io/invocation/fce09475-71f3-4701-a9a0-a785663c63b3"
+        },
+        "annotation": {
+          "commit": "https://github.com/tamird/gvisor/commit/b047e51c9",
+          "qualification": "https://app.buildbuddy.io/invocation/d230a93c-774a-4aa8-a5c5-56fe66ba6d8b"
+        },
+        "nativeDiagnosticPolicy": {
+          "prototype": "https://github.com/tamird/rules_go/commit/aa8f87d6c",
+          "qualification": "https://app.buildbuddy.io/invocation/ab137beb-8989-4803-a5f2-24db4c63949d",
+          "scope": "Temporary fixture verified both match dimensions. No configuration in the public source changed."
         }
       },
       "ref": "audit/x-tools-native-nogo-checkconst"
@@ -193272,5 +193281,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T15:58:39.361534+00:00"
+  "updatedAt": "2026-12-06T16:09:02.046071+00:00"
 }
