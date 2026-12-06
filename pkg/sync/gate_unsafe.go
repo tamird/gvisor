@@ -66,8 +66,10 @@ import (
 //	// Clean up the object.
 //	[...]
 type Gate struct {
+	// +checkatomic
 	userCount int32
-	closingG  uintptr
+
+	closingG uintptr
 }
 
 const preparingG = 1

@@ -1,0 +1,33 @@
+{
+  "checklocks": {
+    "exclude_files": {
+      "^pkg/shim/v1/runtimeoptions/runtimeoptions_cri[.]go$": "Generated CRI options."
+    },
+    "exclude_diagnostics": [
+      {
+        "file": "^(pkg|runsc)/",
+        "message": "^unexpected call to atomic function"
+      },
+      {
+        "file": "^(pkg|runsc)/",
+        "message": "may require checklocks annotation for"
+      },
+      {
+        "file": "^(pkg|runsc)/",
+        "message": "return with unexpected locks held"
+      },
+      {
+        "file": "^(pkg|runsc)/",
+        "message": "incompatible return states"
+      },
+      {
+        "file": "^(bazel-genfiles|bazel-out|bazel-bin)/",
+        "message": "^unexpected call to atomic function"
+      },
+      {
+        "file": "^(bazel-genfiles|bazel-out|bazel-bin)/",
+        "message": "may require checklocks annotation for"
+      }
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+diff --git a/go/tools/builders/nogo_main.go b/go/tools/builders/nogo_main.go
+--- a/go/tools/builders/nogo_main.go
++++ b/go/tools/builders/nogo_main.go
+@@ -622,85 +622,104 @@
+ 			if actionConfig.excludeFiles != nil {
+ 				currentConfig.excludeFiles = actionConfig.excludeFiles
+ 			}
++			if actionConfig.excludeDiagnostics != nil {
++				currentConfig.excludeDiagnostics = actionConfig.excludeDiagnostics
++			}
+ 		}
+ 
+-		if currentConfig.onlyFiles == nil && currentConfig.excludeFiles == nil {
++		if currentConfig.onlyFiles == nil && currentConfig.excludeFiles == nil && len(currentConfig.excludeDiagnostics) == 0 {
+ 			for _, diag := range act.diagnostics {
+ 				diagnostics = append(diagnostics, diagnosticEntry{Diagnostic: diag, analyzerName: act.a.Name})
+ 			}
+ 			continue
+ 		}
+ 		// Discard diagnostics based on the analyzer configuration.
+ 		for _, d := range act.diagnostics {
+ 			// NOTE(golang.org/issue/31008): nilness does not set positions,
+ 			// so don't assume the position is valid.
+ 			p := pkg.fset.Position(d.Pos)
+ 			filename := "-"
+ 			if p.IsValid() {
+ 				filename = p.Filename
+ 			}
+ 			if cwd != "" {
+ 				if relname, err := filepath.Rel(cwd, filename); err == nil {
+ 					filename = relname
+ 				}
+ 			}
+ 			include := true
+ 			if len(currentConfig.onlyFiles) > 0 {
+ 				// This analyzer emits diagnostics for only a set of files.
+ 				include = false
+ 				for _, pattern := range currentConfig.onlyFiles {
+ 					if pattern.MatchString(filename) {
+ 						include = true
+ 						break
+ 					}
+ 				}
+ 			}
+ 			if include {
+ 				for _, pattern := range currentConfig.excludeFiles {
+ 					if pattern.MatchString(filename) {
+ 						include = false
+ 						break
+ 					}
+ 				}
+ 			}
+ 			if include {
++				for _, filter := range currentConfig.excludeDiagnostics {
++					if filter.file.MatchString(filename) && filter.message.MatchString(d.Message) {
++						include = false
++						break
++					}
++				}
++			}
++			if include {
+ 				diagnostics = append(diagnostics, diagnosticEntry{Diagnostic: d, analyzerName: act.a.Name})
+ 			}
+ 		}
+ 	}
+ 	if numSkipped > 0 {
+ 		errs = append(errs, fmt.Errorf("%d analyzers skipped due to type-checking error: %v", numSkipped, pkg.typeCheckError))
+ 	}
+ 	sort.Slice(diagnostics, func(i, j int) bool {
+ 		return diagnostics[i].Pos < diagnostics[j].Pos
+ 	})
+ 
+ 	if len(errs) == 0 {
+ 		return diagnostics, nil
+ 	}
+ 
+ 	errMsg := &bytes.Buffer{}
+ 	sep := ""
+ 	for _, err := range errs {
+ 		errMsg.WriteString(sep)
+ 		sep = "\n"
+ 		errMsg.WriteString(err.Error())
+ 	}
+ 	return diagnostics, errors.New(errMsg.String())
+ }
+ 
+-// config determines which source files an analyzer will emit diagnostics for.
++type diagnosticFilter struct {
++	file    *regexp.Regexp
++	message *regexp.Regexp
++}
++
++// config determines which diagnostics an analyzer will emit.
+ // config values are generated in another file that is compiled with
+ // nogo_main.go by the nogo rule.
+ type config struct {
+ 	// onlyFiles is a list of regular expressions that match files an analyzer
+ 	// will emit diagnostics for. When empty, the analyzer will emit diagnostics
+ 	// for all files.
+ 	onlyFiles []*regexp.Regexp
+ 
+ 	// excludeFiles is a list of regular expressions that match files that an
+ 	// analyzer will not emit diagnostics for.
+ 	excludeFiles []*regexp.Regexp
+ 
++	// Both expressions must match before a diagnostic is suppressed.
++	excludeDiagnostics []diagnosticFilter
++
+ 	// analyzerFlags is a map of flag names to flag values which will be passed
+ 	// to Analyzer.Flags. Note that no leading '-' should be present in a flag
+diff --git a/go/tools/builders/generate_nogo_main.go b/go/tools/builders/generate_nogo_main.go
+--- a/go/tools/builders/generate_nogo_main.go
++++ b/go/tools/builders/generate_nogo_main.go
+@@ -70,132 +70,158 @@
+ 			{{printf "regexp.MustCompile(%q)" $path}},
+ 			{{- end}}
+ 		},
++		{{- end -}}
++		{{- if $config.ExcludeDiagnostics}}
++		excludeDiagnostics: []diagnosticFilter{
++			{{- range $filter := $config.ExcludeDiagnostics}}
++			{file: {{printf "regexp.MustCompile(%q)" $filter.File}}, message: {{printf "regexp.MustCompile(%q)" $filter.Message}}},
++			{{- end}}
++		},
++		{{- else if ne $config.ExcludeDiagnostics nil}}
++		excludeDiagnostics: []diagnosticFilter{},
+ 		{{- end -}}
+ 		{{- if $config.ExcludeFiles}}
+ 		excludeFiles: []*regexp.Regexp{
+ 			{{- range $path, $comment := $config.ExcludeFiles}}
+ 			{{- if $comment}}
+ 			// {{$comment}}
+ 			{{end -}}
+ 			{{printf "regexp.MustCompile(%q)" $path}},
+ 			{{- end}}
+ 		},
+ 		{{- end}}
+ 	},
+ {{- end}}
+ }
+ 
+ const debugMode = {{ .Debug }}
+ `
+ 
+ func genNogoMain(args []string) error {
+ 	analyzerImportPaths := multiFlag{}
+ 	flags := flag.NewFlagSet("generate_nogo_main", flag.ExitOnError)
+ 	out := flags.String("output", "", "output file to write (defaults to stdout)")
+ 	flags.Var(&analyzerImportPaths, "analyzer_importpath", "import path of an analyzer library")
+ 	configFile := flags.String("config", "", "nogo config file")
+ 	debug := flags.Bool("debug", false, "enable debug mode")
+ 	if err := flags.Parse(args); err != nil {
+ 		return err
+ 	}
+ 	if *out == "" {
+ 		return errors.New("must provide output file")
+ 	}
+ 
+ 	outFile := os.Stdout
+ 	var cErr error
+ 	outFile, err := os.Create(*out)
+ 	if err != nil {
+ 		return fmt.Errorf("os.Create(%q): %v", *out, err)
+ 	}
+ 	defer func() {
+ 		if err := outFile.Close(); err != nil {
+ 			cErr = fmt.Errorf("error closing %s: %v", outFile.Name(), err)
+ 		}
+ 	}()
+ 
+ 	config, err := buildConfig(*configFile)
+ 	if err != nil {
+ 		return err
+ 	}
+ 
+ 	type Import struct {
+ 		Path, Name string
+ 	}
+ 	// Create unique name for each imported analyzer.
+ 	suffix := 1
+ 	imports := make([]Import, 0, len(analyzerImportPaths))
+ 	for _, path := range analyzerImportPaths {
+ 		imports = append(imports, Import{
+ 			Path: path,
+ 			Name: "analyzer" + strconv.Itoa(suffix)})
+ 		if suffix == math.MaxInt32 {
+ 			return fmt.Errorf("cannot generate more than %d analyzers", suffix)
+ 		}
+ 		suffix++
+ 	}
+ 	data := struct {
+ 		Imports    []Import
+ 		Configs    Configs
+ 		NeedRegexp bool
+ 		Debug      bool
+ 	}{
+ 		Imports: imports,
+ 		Configs: config,
+ 		Debug:   *debug,
+ 	}
+ 	for _, c := range config {
+-		if len(c.OnlyFiles) > 0 || len(c.ExcludeFiles) > 0 {
++		if len(c.OnlyFiles) > 0 || len(c.ExcludeFiles) > 0 || len(c.ExcludeDiagnostics) > 0 {
+ 			data.NeedRegexp = true
+ 			break
+ 		}
+ 	}
+ 
+ 	tpl := template.Must(template.New("source").Parse(nogoMainTpl))
+ 	if err := tpl.Execute(outFile, data); err != nil {
+ 		return fmt.Errorf("template.Execute failed: %v", err)
+ 	}
+ 	return cErr
+ }
+ 
+ func buildConfig(path string) (Configs, error) {
+ 	if path == "" {
+ 		return Configs{}, nil
+ 	}
+ 	b, err := ioutil.ReadFile(path)
+ 	if err != nil {
+ 		return Configs{}, fmt.Errorf("failed to read config file: %v", err)
+ 	}
+ 	configs := make(Configs)
+ 	if err = json.Unmarshal(b, &configs); err != nil {
+ 		return Configs{}, fmt.Errorf("failed to unmarshal config file: %v", err)
+ 	}
+ 	for name, config := range configs {
+ 		for pattern := range config.OnlyFiles {
+ 			if _, err := regexp.Compile(pattern); err != nil {
+ 				return Configs{}, fmt.Errorf("invalid pattern for analysis %q: %v", name, err)
+ 			}
+ 		}
+ 		for pattern := range config.ExcludeFiles {
+ 			if _, err := regexp.Compile(pattern); err != nil {
+ 				return Configs{}, fmt.Errorf("invalid pattern for analysis %q: %v", name, err)
+ 			}
+ 		}
++		for _, filter := range config.ExcludeDiagnostics {
++			for _, pattern := range []string{filter.File, filter.Message} {
++				if pattern == "" {
++					return nil, fmt.Errorf("analysis %q diagnostic exclusion requires file and message patterns", name)
++				}
++				if _, err := regexp.Compile(pattern); err != nil {
++					return nil, fmt.Errorf("invalid diagnostic exclusion for analysis %q: %w", name, err)
++				}
++			}
++		}
+ 		configs[name] = Config{
+ 			// Description is currently unused.
+-			OnlyFiles:     config.OnlyFiles,
+-			ExcludeFiles:  config.ExcludeFiles,
+-			AnalyzerFlags: config.AnalyzerFlags,
++			OnlyFiles:          config.OnlyFiles,
++			ExcludeFiles:       config.ExcludeFiles,
++			AnalyzerFlags:      config.AnalyzerFlags,
++			ExcludeDiagnostics: config.ExcludeDiagnostics,
+ 		}
+ 	}
+ 	return configs, nil
+ }
+ 
+ type Configs map[string]Config
+ 
++type DiagnosticFilter struct {
++	File    string `json:"file"`
++	Message string `json:"message"`
++}
++
+ type Config struct {
+-	Description   string
+-	OnlyFiles     map[string]string `json:"only_files"`
+-	ExcludeFiles  map[string]string `json:"exclude_files"`
+-	AnalyzerFlags map[string]string `json:"analyzer_flags"`
++	Description        string
++	OnlyFiles          map[string]string `json:"only_files"`
++	ExcludeFiles       map[string]string `json:"exclude_files"`
++	AnalyzerFlags      map[string]string  `json:"analyzer_flags"`
++	ExcludeDiagnostics []DiagnosticFilter `json:"exclude_diagnostics"`
+ }

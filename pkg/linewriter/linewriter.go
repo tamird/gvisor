@@ -34,6 +34,8 @@ type Writer struct {
 	// emit flushes individual lines and is fixed after construction.
 	// Write calls it synchronously with Mutex held, so it must not reenter
 	// this Writer. checklocks cannot recover that owner through the function.
+	//
+	// +checklocks:Mutex
 	emit func(p []byte)
 }
 

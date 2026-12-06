@@ -9,6 +9,7 @@ package(
 
 nogo(
     name = "source_analyzers",
+    config = "native-checklocks.json",
     visibility = ["//visibility:public"],
     deps = ["//tools/checklocks"],
 )

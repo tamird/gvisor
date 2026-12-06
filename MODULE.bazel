@@ -48,6 +48,7 @@ single_version_override(
         "//tools:rules_cgo.patch",
         "//tools:rules_go_export.patch",
         "//tools:rules_go_nogo_x_tools_053.patch",
+        "//tools:rules_go_nogo_diagnostic_filter.patch",
     ],
     version = "0.65.0",
 )
@@ -506,7 +507,10 @@ go_sdk.from_file(
     patch_strip = 1,
     patches = ["//tools:go_types_memoize.patch"],
 )
-go_sdk.nogo(nogo = "//tools/nogo:source_analyzers")
+go_sdk.nogo(
+    includes = ["//pkg:__subpackages__", "//runsc:__subpackages__", "//tools/checklocks/test:__subpackages__"],
+    nogo = "//tools/nogo:source_analyzers",
+)
 use_repo(go_sdk, "go_sdk")
 
 go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
