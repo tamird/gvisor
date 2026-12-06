@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:07:05.331181+00:00",
+    "updatedAt": "2026-12-06T14:10:30.747713+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129273,7 +129273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "https://github.com/tamird/gvisor/actions/runs/47602336410"
         ],
-        "curatedAt": "2026-12-06T10:47:41.881951+00:00",
+        "curatedAt": "2026-12-06T14:10:30.747713+00:00",
         "supersededExecutionBlocker": {
           "nextAction": "Root consumes each existing decision independently: open the cache 86cffbf72 PR, replace the issue body with the current measured-scope draft, and open the Go export f8500dffe PR. Canonical lint coverage is reconciled through unchanged-input parent evidence. Deliver approved changes through the existing authorized routes; the unpublished Go export fork ref still needs its SSH/HTTPS execution blocker to clear.",
           "recordedAt": "2026-11-24T06:29:20.083295+00:00",
@@ -131968,6 +131968,14 @@
           ],
           "result": "The two stock Raspberry Pi configurations enable KVM but select 39-bit VA or 47-bit VA with 16 KiB pages. Neither meets the current gVisor KVM guard. A smaller physical host remains plausible with a suitable configured kernel. No eligible host is verified.",
           "recheck": "Admit an available ARM64 Linux host with /dev/kvm, a supported page size and the required virtual address space, then run one actual gVisor KVM smoke."
+        },
+        "arm64AppleCandidate": {
+          "owner": "root",
+          "kernelConfig": "https://github.com/apple/containerization/blob/7f1c3b9d060ea9f578103758f8b9dbf2fbccd5f7/kernel/config-arm64",
+          "finding": "Apple documents nested virtualization on M3 or later with macOS 15 or later. The pinned custom Linux recipe enables KVM, 48-bit VA and /proc/config.gz. The default guest kernel lacks KVM. The custom recipe omits AppArmor from its LSM list.",
+          "nextAction": "On an eligible host, verify /dev/kvm, the running guest configuration and a real runsc KVM boot. Verify enforcing AppArmor separately before registering a pilot executor.",
+          "recheckCondition": "Access to an eligible M3-or-later Mac or a qualifying physical ARM64 Linux worker.",
+          "scope": "Repository configuration and host documentation verified. No host allocated, no runtime admission or worker-pool claim."
         }
       },
       "updatedAt": "2026-12-06T12:04:26.948742+00:00",
@@ -132485,6 +132493,14 @@
         {
           "label": "Active private executor bootstrap and correct retained payload checksum",
           "url": "https://github.com/tamird/gvisor/commit/7e648ac37"
+        },
+        {
+          "label": "Pinned Apple ARM64 KVM and 48-bit VA kernel configuration",
+          "url": "https://github.com/apple/containerization/blob/7f1c3b9d060ea9f578103758f8b9dbf2fbccd5f7/kernel/config-arm64"
+        },
+        {
+          "label": "Apple nested KVM guest prerequisites",
+          "url": "https://github.com/apple/container/blob/main/docs/container-machine.md#nested-virtualization-and-custom-kernels"
         }
       ],
       "additionalReviews": []
@@ -193223,5 +193239,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:07:05.331181+00:00"
+  "updatedAt": "2026-12-06T14:10:30.747713+00:00"
 }
