@@ -1,0 +1,224 @@
+diff --git a/go/private/actions/compilepkg.bzl b/go/private/actions/compilepkg.bzl
+index ddce30ab..bc7cedff 100644
+--- a/go/private/actions/compilepkg.bzl
++++ b/go/private/actions/compilepkg.bzl
+@@ -261,6 +261,10 @@ def _run_nogo(
+         # nogo_main.go normalizes it before type checking.
+         nogo_args.add("-go_version", go_version)
+     nogo_args.add("-nogo", nogo.executable)
++    module = go.nogo_module
++    if module != None and module.owner.workspace_name == go.label.workspace_name:
++        inputs_direct.append(module)
++        nogo_args.add("-module_go_mod", module)
+ 
+     # This action runs nogo and produces the facts files for downstream nogo actions.
+     # It is important that this action doesn't fail if nogo produces findings, which allows users
+diff --git a/go/private/context.bzl b/go/private/context.bzl
+index 3fb201b0..af826c5d 100644
+--- a/go/private/context.bzl
++++ b/go/private/context.bzl
+@@ -72,6 +72,7 @@ load(
+     "EXPLICIT_PATH",
+     "EXPORT_PATH",
+     "GoArchive",
++    "GoNogoModule",
+     "GoConfigInfo",
+     "GoContextInfo",
+     "GoInfo",
+@@ -776,6 +777,7 @@ def go_context(
+         pathtype = pathtype,
+         cgo_tools = cgo_tools,
+         nogo = ctx.attr._nogo[DefaultInfo].files_to_run if hasattr(ctx.attr, "_nogo") else None,
++        nogo_module = ctx.attr._nogo[GoNogoModule].file if hasattr(ctx.attr, "_nogo") and GoNogoModule in ctx.attr._nogo else None,
+         coverdata = go_context_info.coverdata if go_context_info else None,
+         coverage_enabled = ctx.configuration.coverage_enabled,
+         coverage_instrumented = ctx.coverage_instrumented(),
+diff --git a/go/private/providers.bzl b/go/private/providers.bzl
+index 538a8b9b..48ee8b4c 100644
+--- a/go/private/providers.bzl
++++ b/go/private/providers.bzl
+@@ -18,6 +18,8 @@
+ # See go/providers.rst#GoInfo for full documentation.
+ GoInfo = provider()
+ 
++GoNogoModule = provider(fields = {"file": "Declared go.mod file for NoGo"})
++
+ # This compiled form of a package used in transitive dependencies.
+ # This is a configuration specific provider.
+ # See go/providers.rst#GoArchiveData for full documentation.
+diff --git a/go/private/rules/nogo.bzl b/go/private/rules/nogo.bzl
+index 07cc80a4..8d8da4f5 100644
+--- a/go/private/rules/nogo.bzl
++++ b/go/private/rules/nogo.bzl
+@@ -27,6 +27,7 @@ load(
+     "//go/private:providers.bzl",
+     "EXPORT_PATH",
+     "GoArchive",
++    "GoNogoModule",
+ )
+ load(
+     "//go/private/rules:transition.bzl",
+@@ -89,7 +90,7 @@ def _nogo_impl(ctx):
+         files = depset([executable]),
+         runfiles = runfiles,
+         executable = executable,
+-    )]
++    ), GoNogoModule(file = ctx.file.go_mod)]
+ 
+ _nogo = go_rule(
+     implementation = _nogo_impl,
+@@ -100,6 +101,7 @@ _nogo = go_rule(
+         "config": attr.label(
+             allow_single_file = True,
+         ),
++        "go_mod": attr.label(allow_single_file = True),
+         "debug": attr.bool(
+             default = False,
+         ),
+@@ -109,6 +111,7 @@ _nogo = go_rule(
+         "_go_context_data": attr.label(default = "//:go_context_data"),
+         "_go_config": attr.label(default = "//:go_config"),
+         "_diff_deps": attr.label_list(default = [
++            "@org_golang_x_mod//modfile",
+             "@com_github_aymanbagabas_go_udiff//:go_default_library",
+         ]),
+         "_stdlib": attr.label(default = "//:stdlib"),
+diff --git a/go/tools/builders/nogo.go b/go/tools/builders/nogo.go
+--- a/go/tools/builders/nogo.go
++++ b/go/tools/builders/nogo.go
+@@ -23,7 +23,7 @@
+ 	var unfilteredSrcs, ignoreSrcs, recompileInternalDeps multiFlag
+ 	var deps, facts archiveMultiFlag
+ 	var importPath, packagePath, nogoPath, packageListPath, goVersion string
+-	var testFilter string
++	var testFilter, moduleFile string
+ 	var outFactsPath, outPath string
+ 	var coverMode string
+ 	var factsOnly bool
+@@ -38,6 +38,7 @@
+ 	fs.Var(&recompileInternalDeps, "recompile_internal_deps", "The import path of the direct dependencies that needs to be recompiled.")
+ 	fs.StringVar(&coverMode, "cover_mode", "", "The coverage mode to use. Empty if coverage instrumentation should not be added.")
+ 	fs.StringVar(&testFilter, "testfilter", "off", "Controls test package filtering")
++	fs.StringVar(&moduleFile, "module_go_mod", "", "Declared go.mod for the analyzed package")
+ 	fs.StringVar(&nogoPath, "nogo", "", "The nogo binary")
+ 	fs.StringVar(&goVersion, "go_version", "", "The SDK Go version to forward to nogo, without the leading 'go' prefix (for example 1.24.3).")
+ 	fs.StringVar(&outFactsPath, "out_facts", "", "The file to emit serialized nogo facts to")
+@@ -92,10 +93,10 @@
+ 			otherFiles = append(otherFiles, file.filename)
+ 		}
+ 	}
+-	return runNogo(workDir, nogoPath, goSrcs, otherFiles, srcs.excludedFiles, ignoreSrcs, facts, factsOnly, importPath, importcfgPath, goVersion, outFactsPath, outPath)
++	return runNogo(workDir, nogoPath, goSrcs, otherFiles, srcs.excludedFiles, ignoreSrcs, facts, factsOnly, importPath, importcfgPath, goVersion, moduleFile, outFactsPath, outPath)
+ }
+ 
+-func runNogo(workDir string, nogoPath string, srcs, otherFiles, excludedFiles, ignores []string, facts []archive, factsOnly bool, packagePath, importcfgPath, goVersion, outFactsPath, outDirPath string) error {
++func runNogo(workDir string, nogoPath string, srcs, otherFiles, excludedFiles, ignores []string, facts []archive, factsOnly bool, packagePath, importcfgPath, goVersion, moduleFile, outFactsPath, outDirPath string) error {
+ 	if len(srcs) == 0 {
+ 		// emit_compilepkg expects a nogo facts file, even if it's empty.
+ 		err := os.WriteFile(outFactsPath, nil, 0o666)
+@@ -111,6 +112,9 @@
+ 	args = append(args, "-importcfg", importcfgPath)
+ 	if goVersion != "" {
+ 		args = append(args, "-go_version", goVersion)
++	}
++	if moduleFile != "" {
++		args = append(args, "-module_go_mod", moduleFile)
+ 	}
+ 	for _, fact := range facts {
+ 		args = append(args, "-fact", fmt.Sprintf("%s=%s", fact.importPath, fact.file))
+diff --git a/go/tools/builders/nogo_main.go b/go/tools/builders/nogo_main.go
+--- a/go/tools/builders/nogo_main.go
++++ b/go/tools/builders/nogo_main.go
+@@ -40,6 +40,7 @@
+ 	"sync"
+ 	"text/scanner"
+ 
++	"golang.org/x/mod/modfile"
+ 	"golang.org/x/tools/go/analysis"
+ 	"golang.org/x/tools/go/gcexportdata"
+ 	"golang.org/x/tools/internal/facts"
+@@ -78,6 +79,7 @@
+ 	factsOnly := flags.Bool("facts_only", false, "If true, only facts are emitted, no analyzers are run")
+ 	importcfg := flags.String("importcfg", "", "The import configuration file")
+ 	goVersion := flags.String("go_version", "", "The SDK Go version from rules_go, without the leading 'go' prefix (for example 1.24.3); nogo normalizes it for go/types")
++	moduleFile := flags.String("module_go_mod", "", "Declared go.mod for the analyzed package")
+ 	packagePath := flags.String("p", "", "The package path (importmap) of the package being compiled")
+ 	xPath := flags.String("x", "", "The archive file where serialized facts should be written")
+ 	nogoFixDir := flags.String("fix_dir", "", "The path of the directory to store the nogo fixes in")
+@@ -95,7 +97,11 @@
+ 
+ 	normalizedGoVersion := normalizeGoVersion(*goVersion)
+ 
+-	diagnostics, pkg, err := checkPackage(analyzers, *packagePath, normalizedGoVersion, packageFile, importMap, factMap, *factsOnly, srcs, ignores, otherFiles, excludedFiles)
++	module, err := readModule(*moduleFile, *packagePath)
++	if err != nil {
++		return err, nogoError
++	}
++	diagnostics, pkg, err := checkPackage(analyzers, *packagePath, normalizedGoVersion, module, packageFile, importMap, factMap, *factsOnly, srcs, ignores, otherFiles, excludedFiles)
+ 	if err != nil {
+ 		return fmt.Errorf("error running analyzers: %v", err), nogoError
+ 	}
+@@ -230,12 +236,38 @@
+ 	return nil
+ }
+ 
++func readModule(path, packagePath string) (*analysis.Module, error) {
++	if path == "" {
++		return nil, nil
++	}
++	data, err := os.ReadFile(path)
++	if err != nil {
++		return nil, fmt.Errorf("reading module metadata: %w", err)
++	}
++	file, err := modfile.ParseLax(path, data, nil)
++	if err != nil {
++		return nil, err
++	}
++	if file.Module == nil {
++		return nil, fmt.Errorf("%s: missing module directive", path)
++	}
++	name := file.Module.Mod.Path
++	if packagePath != name && !strings.HasPrefix(packagePath, name+"/") {
++		return nil, nil
++	}
++	module := &analysis.Module{Path: name, Main: true, GoMod: path, Dir: filepath.Dir(path)}
++	if file.Go != nil {
++		module.GoVersion = "go" + file.Go.Version
++	}
++	return module, nil
++}
++
+ // checkPackage runs all the given analyzers on the specified package and
+ // returns the source code diagnostics that the must be printed in the build log.
+ // It returns an empty string if no source code diagnostics need to be printed.
+ //
+ // This implementation was adapted from that of golang.org/x/tools/go/checker/internal/checker.
+-func checkPackage(analyzers []*analysis.Analyzer, packagePath, goVersion string, packageFile, importMap, factMap map[string]string, factsOnly bool, filenames, ignoreFiles, otherFiles, excludedFiles []string) ([]diagnosticEntry, *goPackage, error) {
++func checkPackage(analyzers []*analysis.Analyzer, packagePath, goVersion string, module *analysis.Module, packageFile, importMap, factMap map[string]string, factsOnly bool, filenames, ignoreFiles, otherFiles, excludedFiles []string) ([]diagnosticEntry, *goPackage, error) {
+ 	// Register fact types and establish dependencies between analyzers.
+ 	actions := make(map[*analysis.Analyzer]*action)
+ 	var visit func(a *analysis.Analyzer) *action
+@@ -313,6 +345,7 @@
+ 			pkg.readableFiles[filename] = struct{}{}
+ 		}
+ 	}
++	pkg.module = module
+ 	for _, act := range actions {
+ 		act.pkg = pkg
+ 	}
+@@ -544,6 +577,7 @@
+ 		AllPackageFacts:   func() []analysis.PackageFact { return act.pkg.facts.AllPackageFacts(factFilter) },
+ 		AllObjectFacts:    func() []analysis.ObjectFact { return act.pkg.facts.AllObjectFacts(factFilter) },
+ 		TypesSizes:        typesSizes,
++		Module:            act.pkg.module,
+ 	}
+ 	act.pass = pass
+ 
+@@ -615,6 +649,7 @@
+ 
+ // A goPackage describes a loaded Go package.
+ type goPackage struct {
++	module *analysis.Module
+ 	// fset provides position information for types, typesInfo, and syntax.
+ 	// It is set only when types is set.
+ 	fset *token.FileSet

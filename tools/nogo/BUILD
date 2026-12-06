@@ -47,6 +47,7 @@ nogo(
         "@org_golang_x_tools//go/analysis/passes/modernize": "Suite",
     },
     config = "config.json",
+    go_mod = "//:go.mod",
     visibility = ["//visibility:public"],
     deps = [
         "@org_golang_x_tools//go/analysis/passes/appends",
