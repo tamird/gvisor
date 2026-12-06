@@ -31,7 +31,6 @@ import (
 	"github.com/google/subcommands"
 	"golang.org/x/mod/modfile"
 	"golang.org/x/term"
-	"golang.org/x/tools/go/analysis"
 	yaml "gopkg.in/yaml.v2"
 	"gvisor.dev/gvisor/runsc/flag"
 	"gvisor.dev/gvisor/tools/nogo/check"
@@ -151,9 +150,8 @@ func (c *checkCommon) execute(fn func() (check.FindingSet, facts.Serializer, err
 
 // Check implements subcommands.Command for the "check" command.
 type Check struct {
-	Package    string
-	Binary     string
-	ModuleFile string
+	Package string
+	Binary  string
 	checkCommon
 }
 
@@ -182,7 +180,6 @@ func (*Check) Usage() string {
 func (c *Check) SetFlags(fs *flag.FlagSet) {
 	c.setFlags(fs, "check")
 	fs.StringVar(&c.Package, "package", "", "package for analysis (required)")
-	fs.StringVar(&c.ModuleFile, "module-go-mod", "", "go.mod for the checked package's main module")
 }
 
 // Execute implements subcommands.Command.Execute.
@@ -190,30 +187,9 @@ func (c *Check) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) subc
 	if c.Package == "" {
 		c.Package = "main" // Default, no imports.
 	}
-	var module *analysis.Module
-	if c.ModuleFile != "" {
-		m, err := readModFile(c.ModuleFile)
-		if err != nil {
-			return failure("reading module: %v", err)
-		}
-		if m.Module == nil {
-			return failure("module directive not found in %s", c.ModuleFile)
-		}
-		module = &analysis.Module{
-			Path:    m.Module.Mod.Path,
-			Version: m.Module.Mod.Version,
-			Main:    true,
-			Dir:     filepath.Dir(c.ModuleFile),
-			GoMod:   c.ModuleFile,
-		}
-		if m.Go != nil {
-			module.GoVersion = "go" + m.Go.Version
-		}
-	}
-
 	// Perform the analysis.
 	if err := c.execute(func() (check.FindingSet, facts.Serializer, error) {
-		return check.Package(c.Package /* path */, fs.Args() /* srcs */, module)
+		return check.Package(c.Package /* path */, fs.Args() /* srcs */)
 	}); err != nil {
 		return failure("%v", err)
 	}

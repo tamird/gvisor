@@ -61,7 +61,7 @@ func TestIgnoredFileDirectives(t *testing.T) {
 		cache:     make(map[string]*importerEntry),
 		analyzers: analyzers,
 	}
-	_, findings, _, err := i.checkPackage("sample", []string{source, ignored}, nil)
+	_, findings, _, err := i.checkPackage("sample", []string{source, ignored})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -152,7 +152,7 @@ func localType() {
 		},
 		analyzers: analyzers,
 	}
-	_, findings, _, err := i.checkPackage("sample", []string{filename}, nil)
+	_, findings, _, err := i.checkPackage("sample", []string{filename})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -170,59 +170,6 @@ func localType() {
 	}
 	if len(want) != 0 {
 		t.Errorf("missing fieldalignment findings at lines: %v", want)
-	}
-}
-
-func TestModuleImportComments(t *testing.T) {
-	analyzers := make(map[*analysis.Analyzer]analyzer)
-	for a, runner := range allAnalyzers {
-		if a.Name == "importcomment" {
-			register(analyzers, runner)
-		}
-	}
-	dir := t.TempDir()
-	source := filepath.Join(dir, "source.go")
-	dep := filepath.Join(dir, "dep.go")
-	for filename, contents := range map[string]string{
-		source: "package sample // import \"example.com/sample\"\nimport _ \"example.com/dep\"\n",
-		dep:    "package dep // import \"example.com/dep\"\n",
-	} {
-		if err := os.WriteFile(filename, []byte(contents), 0600); err != nil {
-			t.Fatal(err)
-		}
-	}
-	for _, tc := range []struct {
-		module *analysis.Module
-		name   string
-		want   int
-	}{
-		{module: &analysis.Module{Path: "example.com/sample", Main: true}, name: "module", want: 1},
-		{name: "no module"},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			i := &importer{
-				fset:      token.NewFileSet(),
-				sources:   map[string][]string{"example.com/dep": {dep}},
-				cache:     make(map[string]*importerEntry),
-				imports:   make(map[string]*types.Package),
-				analyzers: analyzers,
-			}
-			_, findings, _, err := i.checkPackage("example.com/sample", []string{source}, tc.module)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if len(findings) != tc.want {
-				t.Fatalf("findings = %v, want %d importcomment findings", findings, tc.want)
-			}
-			for _, f := range findings {
-				if f.Category != "importcomment" || f.Position.Filename != source {
-					t.Errorf("unexpected finding: %v", f)
-				}
-			}
-			if entry := i.cache["example.com/dep"]; entry == nil || len(entry.findings) != 0 {
-				t.Errorf("module metadata leaked to imported package: %+v", entry)
-			}
-		})
 	}
 }
 
@@ -305,7 +252,7 @@ func TestDeclaredFactsErrors(t *testing.T) {
 				analyzers: map[*analysis.Analyzer]analyzer{a: &plainAnalyzer{a}},
 			}
 			// An empty package exercises fact loading without SDK imports.
-			_, findings, _, err := i.checkPackage("test", nil, nil)
+			_, findings, _, err := i.checkPackage("test", nil)
 			if tc.wantText != "" {
 				if err == nil || !strings.Contains(err.Error(), tc.wantText) {
 					t.Fatalf("checkPackage() error = %v, want %q (findings: %v)", err, tc.wantText, findings)
@@ -402,7 +349,7 @@ func use() {
 }
 `, importPath, value)
 				const consumerPath = "gvisor.dev/gvisor/consumer"
-				_, findings, _, err := i.checkPackage(consumerPath, writePackage(consumerPath, source), nil)
+				_, findings, _, err := i.checkPackage(consumerPath, writePackage(consumerPath, source))
 				if err != nil {
 					t.Fatal(err)
 				}
