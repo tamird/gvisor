@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T10:47:41.881951+00:00",
+    "updatedAt": "2026-12-06T11:03:50.593331+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -45931,13 +45931,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-      "updatedAt": "2026-12-06T10:47:41.881951+00:00",
+      "updatedAt": "2026-12-06T11:03:50.593331+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "Prepared e2101026eb remains performance-held. Initial worker-scoped A/A completed 150 fresh processes and all ten report/startup/syscall leaves, but report/startup resolution remains weak. The later same-worker syscall control 45825464797 ran all seven leaves; uncacheable fork early/late median rose 1151.680 to 1168.148 microseconds (+1.43%) and crossed the predeclared drift threshold. Conditional candidate A/B did not start. Functional inputs and current AMD64 normal static parity remain verified; no source-publication approval or performance acceptance.",
-        "nextAction": "Reuse the saved candidate inventories. Find an authorized path to the exact baseline products from the passing canonical worker, or isolate the legacy SDK source/archive mismatch in a targeted check before rebuilding. Preserve the runtime performance gate.",
+        "nextAction": "Compare the retained candidate coverage inventories with successful exact legacy products. The SDK sandbox restored NoGo and the normal link passed. Isolate legacy coverage genrules to prevent their shared working directory conflict, and retain each mode independently.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46375,7 +46375,7 @@
           "proofSHA256": "8cfa9665fca33bd1625d96c7b184d3b8454523fbfe87c0b7bd9744d867d14c0b",
           "recheckCondition": "Root permanent-mechanism decision, same-operation execution-review result or actual fidelity evidence."
         },
-        "curatedAt": "2026-12-06T10:47:41.881951+00:00",
+        "curatedAt": "2026-12-06T11:03:50.593331+00:00",
         "permanentBazelFirstLayer": {
           "testSource": "340e1072aa5a3d47e01ff68dffea34f91be4a9f4",
           "ciSource": "fa452727d8d6af2399f8644f9d64a40dc5d902ae",
@@ -47398,7 +47398,7 @@
           "inventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
           "candidateInventory": "https://app.buildbuddy.io/invocation/8f1f9114-aca2-4e54-8803-feb963245bf6",
           "candidateInventoryResult": "Candidate binaries matched their reference hashes. The normal and race inventories contain 118,618 and 118,620 positions respectively, including 2,418 generated protobuf positions each.",
-          "baselineQualification": "https://app.buildbuddy.io/invocation/cdbaf228-118e-44ad-8cd5-7308d9d0ec4e",
+          "baselineQualification": "https://app.buildbuddy.io/invocation/bceb00f3-f7f0-491c-a750-b71ef61d1fe9",
           "baselineFallback": "https://app.buildbuddy.io/invocation/ddc8bd89-0784-4fee-82d5-d05778445b57",
           "previousBaselineSetup": "https://app.buildbuddy.io/invocation/952af555-333c-455e-b01c-40e37c6d6265",
           "builderPreflight": "https://app.buildbuddy.io/invocation/df1cfc27-ba2a-47fe-a5ca-4d9755432443",
@@ -47406,7 +47406,9 @@
           "canonicalCoverage": [
             "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a0-46b5-ae06-f603d280648c",
             "https://buildkite.com/gvisor/pipeline/builds/56589#01a24aa3-47a1-4c9f-9912-a4736d045d86"
-          ]
+          ],
+          "legacyNoGoDiagnostic": "https://app.buildbuddy.io/invocation/3f6aa8c0-146a-4af6-a680-cf465f28e451",
+          "legacySandboxResult": "The pinned builder passed NoGo after sandboxing GoStdlib and GoStdlibList. The normal Sentry link passed. Legacy race coverage failed when parallel local genrules shared .gocache. The partial success did not retain a normal inventory because the collection stopped on the combined build failure."
         }
       },
       "evidence": [
@@ -170339,8 +170341,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T08:46:33.255250+00:00",
-      "summary": "Function-wide Checklocks suppression removal at 58a573da9 passed all 899 NoGo targets, ARM64 FIFO/TBF and native lint. The native ext4 checkpoint control used identical binaries for 24 pairs. Sparse tempfiles and memfd cases had timing intervals of 2–6%, while fully written tempfiles still reached ±31%. The exact disk behavior gate remains unresolved.",
+      "updatedAt": "2026-12-06T11:03:50.593331+00:00",
+      "summary": "The function-wide Checklocks suppression removal now has a fork revision with the original checkpoint scan. A single unlock carries a line-level exception for the synchronous callback. The focused pgalloc analyzer and correctness tests passed, and independent review verified the original scanner behavior. Earlier disk-backed timing results remain evidence for the superseded scanner rewrite.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170721,7 +170723,7 @@
           ]
         }
       ],
-      "nextStep": "Preserve the fully written disk-backed workload. Investigate a materially different measurement host or retain the checkpoint code shape if existing Checklocks capabilities can express its lock state. The synchronous callback supplier #16868 does not currently prove forEachChunk through ordinary helper calls. Keep RWMutex and try-acquire sequencing intact.",
+      "nextStep": "Review and qualify the remaining changes in the function-wide suppression removal independently of the restored checkpoint scan. Keep RWMutex and try-acquire sequencing intact. Replace the one checkpoint exception after Checklocks can express the synchronous callback entry state.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170817,7 +170819,7 @@
       "followup": {
         "globalFunctionIgnoreRemoval": {
           "owner": "root",
-          "state": "NoGo, targeted correctness and lint passed. Checkpoint performance remains open.",
+          "state": "Original checkpoint scan restored; focused NoGo and runtime tests passed.",
           "baseline": "0ae8348b34432f896c5f8247af32d62d581c01f5",
           "preflightProjection": "cb9966c831",
           "run": 47581586266,
@@ -170828,7 +170830,7 @@
             "oldAnalyzerFixtures": 4
           },
           "scope": "Initial all-function-doc removal preflight, not a passing final qualification or published source",
-          "nextAction": "Hold candidate comparisons until a quiet runner or a demonstrated control resolves the same-source checkpoint stalls. Retain the existing evidence; do not repeat the same probe.",
+          "nextAction": "Review and qualify the remaining changes in the function-wide suppression removal independently of the restored checkpoint scan. Keep RWMutex and try-acquire sequencing intact. Replace the one checkpoint exception after Checklocks can express the synchronous callback entry state.",
           "order": [
             "Remove function-level suppression",
             "Resolve remaining RWMutex analyzer gaps",
@@ -170867,6 +170869,13 @@
           "qualification": {
             "nogo": "https://app.buildbuddy.io/invocation/4df43361-579a-482f-9bf9-6b248d214bc2",
             "checkpointRepeatability": "https://app.buildbuddy.io/invocation/be84efb3-5052-4414-98c5-3c2100943ae5"
+          },
+          "checkpointPreservingRevision": {
+            "head": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
+            "source": "https://github.com/tamird/gvisor/commit/ac83a7d66",
+            "diagnostic": "https://app.buildbuddy.io/invocation/e9c7d26e-d924-4cd8-93c6-279a41326f58",
+            "qualification": "https://app.buildbuddy.io/invocation/8373c51d-6380-43e9-98be-84650172c9e2",
+            "scope": "The qualification projection used the same source and line directive with earlier explanatory wording. The source-only amendment clarifies the comment. Comparing save_restore.go against the original shows only the line-level annotation; pgalloc.go keeps the releaseLocked contract."
           }
         }
       }
@@ -193002,5 +193011,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T10:47:41.881951+00:00"
+  "updatedAt": "2026-12-06T11:03:50.593331+00:00"
 }
