@@ -6,8 +6,27 @@ repository's target toolchains and architecture configurations.
 
 ## Run qualification on BuildBuddy
 
-In the fork's BuildBuddy Workflows page, dispatch **Bazel qualification** for
-the trusted branch and exact commit to test. Set these environment inputs:
+Dispatch **Bazel qualification** through BuildBuddy's
+[ExecuteWorkflow API](https://www.buildbuddy.io/docs/enterprise-api/#executeworkflow).
+Use the trusted fork branch and exact commit to test. For a full NoGo run, send
+this request with the existing BuildBuddy API credential:
+
+```json
+{
+  "repo_url": "https://github.com/tamird/gvisor",
+  "branch": "qualification/buildbuddy-native-nogo",
+  "commit_sha": "REPLACE_WITH_EXACT_COMMIT",
+  "action_names": ["Bazel qualification"],
+  "async": true,
+  "env": {
+    "QUALIFICATION_ARCH": "amd64",
+    "QUALIFICATION_TARGETS": "//...",
+    "QUALIFICATION_SUITE": "nogo"
+  }
+}
+```
+
+The qualification action accepts these environment inputs:
 
 | Input | Value |
 | --- | --- |
