@@ -576,11 +576,13 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 	if err != nil {
 		return err
 	}
-	mpCleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
-	})
-	defer mpCleanup.Clean()
+	unlockMountpoint := true
+	defer func() {
+		if unlockMountpoint {
+			mp.dentry.mu.Unlock()
+			vfs.delayDecRef(mp)
+		}
+	}()
 
 	// Is the source mount in our mount namespace?
 	if vfs.validInMountNS(ctx, sourceMnt) {
@@ -622,7 +624,7 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 		}
 	}
 
-	mpCleanup.Release()
+	unlockMountpoint = false
 	return vfs.attachTreeLocked(ctx, sourceVd.mount, mp, true /* tryMove */)
 }
 
@@ -868,11 +870,13 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	if err != nil {
 		return err
 	}
-	cleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
-	})
-	defer cleanup.Clean()
+	unlockMountpoint := true
+	defer func() {
+		if unlockMountpoint {
+			mp.dentry.mu.Unlock()
+			vfs.delayDecRef(mp)
+		}
+	}()
 	// sourceVd.mount must not be umounted, regardless of the filesystem type
 	if sourceVd.mount.umounted {
 		return linuxerr.EINVAL
@@ -900,7 +904,7 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	if err != nil {
 		return err
 	}
-	cleanup.Release()
+	unlockMountpoint = false
 
 	vfs.delayDecRef(clone)
 	clone.locked = false
@@ -1731,8 +1735,12 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	}
 	vfs.delayDecRef(putOld)
 
-	cleanup := cleanup.Make(func() { putOld.dentry.mu.Unlock() })
-	defer cleanup.Clean()
+	unlockPutOld := true
+	defer func() {
+		if unlockPutOld {
+			putOld.dentry.mu.Unlock()
+		}
+	}()
 	// Neither new_root nor put_old can be on the same mount as the current
 	// root mount.
 	if newRoot.mount == oldRoot.mount || putOld.mount == oldRoot.mount {
@@ -1776,7 +1784,7 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	if putOld.mount.root == putOld.dentry && putOld.mount.isShared {
 		return newRoot, oldRoot, linuxerr.EINVAL
 	}
-	cleanup.Release()
+	unlockPutOld = false
 
 	vfs.mounts.seq.BeginWrite()
 	mp := vfs.disconnectLocked(newRoot.mount)
