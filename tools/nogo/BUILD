@@ -43,13 +43,13 @@ bzl_library(
 
 nogo(
     name = "source_analyzers",
-    config = "source_analyzers.json",
     visibility = ["//visibility:public"],
     deps = [
         "//tools/checkaligned",
         "//tools/checkimports",
         "@org_golang_x_tools//go/analysis/passes/copylock",
         "@org_golang_x_tools//go/analysis/passes/lostcancel",
+        "@org_golang_x_tools//go/analysis/passes/nilness",
         "@org_golang_x_tools//go/analysis/passes/stdmethods",
         "@org_golang_x_tools//go/analysis/passes/structtag",
     ],
