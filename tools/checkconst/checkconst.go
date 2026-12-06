@@ -312,8 +312,11 @@ func matchRegexp(pass *analysis.Pass, pos func() token.Pos, re *regexp.Regexp, t
 // loadCompilerABI probes the complete SDK archive. The dependency's copy
 // of internal/abi only contains declarations reachable from its own exports.
 func loadCompilerABI() (*types.Package, error) {
-	suffix := os.Getenv("GOOS") + "_" + os.Getenv("GOARCH")
-	path := filepath.Join(os.Getenv("GOROOT"), "pkg", suffix, "internal", "abi.a")
+	stdlibDir, ok := os.LookupEnv("GO_NOGO_STDLIB_DIR")
+	if !ok || stdlibDir == "" {
+		return nil, fmt.Errorf("nogo did not supply the SDK archive directory")
+	}
+	path := filepath.Join(stdlibDir, "internal", "abi.a")
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, err
