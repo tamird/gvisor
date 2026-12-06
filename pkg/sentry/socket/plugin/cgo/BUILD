@@ -8,6 +8,7 @@ package(
 config_setting(
     name = "network_plugins",
     values = {"define": "network_plugins=true"},
+    visibility = ["//runsc/cmd/sentry:__pkg__"],
 )
 
 go_library(

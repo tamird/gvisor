@@ -163,6 +163,8 @@ deps_test(
     targets = [
         ":gvisor_sentry",
         ":gvisor_sentry-race",
-        ":gvisor_sentry_plugin_stack",
-    ],
+    ] + select({
+        "//pkg/sentry/socket/plugin/cgo:network_plugins": [":gvisor_sentry_plugin_stack"],
+        "//conditions:default": [],
+    }),
 )
