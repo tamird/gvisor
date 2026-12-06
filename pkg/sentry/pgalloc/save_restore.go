@@ -407,8 +407,10 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 		if fr.Length() == 0 {
 			return
 		}
-		f.forEachChunk(fr, func(chunk *chunkInfo, chunkFR memmap.FileRange) bool {
-			bs := chunk.sliceAt(chunkFR)
+		chunks := f.chunksLoad()
+		for chunkStart := fr.Start &^ chunkMask; chunkStart < fr.End; chunkStart += chunkSize {
+			chunkFR := fr.Intersect(memmap.FileRange{Start: chunkStart, End: chunkStart + chunkSize})
+			bs := chunks[chunkStart/chunkSize].sliceAt(chunkFR)
 			pageSize := int(hostarch.PageSize)
 			for pgoff := 0; pgoff < len(bs); pgoff += pageSize {
 				pg := bs[pgoff : pgoff+pageSize]
@@ -439,8 +441,7 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 			// case that nothing is concurrently trying to mutate f.
 			f.mu.Unlock()
 			f.mu.Lock()
-			return true
-		})
+		}
 	}
 	scanPossiblyCommittedRange := func(fr memmap.FileRange) error {
 		if dataSeeker == nil {
