@@ -12,8 +12,9 @@ subnet. Terraform creates outbound NAT with the first worker and removes it
 when the worker map is empty. Enable one profile at a time to check registration
 before starting both.
 Startup verifies the BuildBuddy executor against its pinned checksum and
-installs crun. Set `executor_image` to the private image that contains
-`executor.bin` in an ISO9660 filesystem. Use boot images with Python 3.11 or
+installs crun. Set `executor_payload.image` to the private image that contains
+`executor.bin` in an ISO9660 filesystem and `executor_payload.sha256` to the
+digest of that binary. Use boot images with Python 3.11 or
 newer, a default route, and iptables with host NAT support. Set each worker's
 `apparmor_profile` to an enforcing OCI profile already loaded by its boot
 image.

@@ -20,7 +20,6 @@ from urllib.request import Request, urlopen
 
 METADATA = "http://metadata.google.internal/computeMetadata/v1"
 EXECUTOR = Path("/usr/local/bin/buildbuddy-executor")
-EXECUTOR_SHA256 = "ef7df253ce1e85c530eef218aa9a26c0f367c8daca6879b7e27a20c3705edabe"
 CRUN = Path("/usr/local/bin/crun")
 BUILDBUDDY_HOST = "remote.buildbuddy.io"
 
@@ -69,6 +68,10 @@ apparmor_profile = metadata("instance/attributes/gvisor-rbe-aa-profile")
 profiles = Path("/sys/kernel/security/apparmor/profiles").read_text().splitlines()
 if f"{apparmor_profile} (enforce)" not in profiles:
     raise SystemExit(f"AppArmor profile {apparmor_profile!r} is not loaded in enforce mode")
+
+executor_sha256 = metadata("instance/attributes/gvisor-rbe-executor-sha256")
+if not re.fullmatch(r"[0-9a-f]{64}", executor_sha256):
+    raise SystemExit("Executor payload requires a lowercase SHA-256 digest")
 
 secret = metadata("instance/attributes/gvisor-rbe-key-version")
 if not re.fullmatch(r"projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*", secret):
@@ -127,7 +130,7 @@ with TemporaryDirectory(dir="/run") as mount, TemporaryDirectory(dir=EXECUTOR.pa
     finally:
         subprocess.run(["umount", mount], check=True, timeout=15)
     with executable.open("rb") as binary:
-        if hashlib.file_digest(binary, "sha256").hexdigest() != EXECUTOR_SHA256:
+        if hashlib.file_digest(binary, "sha256").hexdigest() != executor_sha256:
             raise SystemExit("Executor payload SHA-256 mismatch")
     executable.chmod(0o755)
     executable.replace(EXECUTOR)

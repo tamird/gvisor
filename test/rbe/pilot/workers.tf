@@ -20,10 +20,18 @@ variable "subnet" {
   })
 }
 
-variable "executor_image" {
-  type        = string
-  description = "Private Compute Engine image containing the pinned executor."
-  default     = null
+variable "executor_payload" {
+  description = "Private Compute Engine image and SHA-256 of the executor it contains."
+  type = object({
+    image  = string
+    sha256 = string
+  })
+  default = null
+
+  validation {
+    condition     = var.executor_payload == null ? true : can(regex("^[0-9a-f]{64}$", var.executor_payload.sha256))
+    error_message = "The executor payload requires a lowercase SHA-256 digest."
+  }
 }
 
 variable "workers" {
@@ -106,7 +114,7 @@ resource "google_compute_instance_template" "worker" {
     auto_delete  = true
     device_name  = "executor-payload"
     mode         = "READ_WRITE"
-    source_image = var.executor_image
+    source_image = var.executor_payload.image
   }
 
   network_interface {
@@ -121,10 +129,11 @@ resource "google_compute_instance_template" "worker" {
   metadata_startup_script = file("${path.module}/start-worker.sh")
 
   metadata = {
-    block-project-ssh-keys = "TRUE"
-    gvisor-rbe-pool        = "gvisor-${each.key}"
-    gvisor-rbe-key-version = each.value.executor_key_version
-    gvisor-rbe-aa-profile  = each.value.apparmor_profile
+    block-project-ssh-keys     = "TRUE"
+    gvisor-rbe-pool            = "gvisor-${each.key}"
+    gvisor-rbe-key-version     = each.value.executor_key_version
+    gvisor-rbe-aa-profile      = each.value.apparmor_profile
+    gvisor-rbe-executor-sha256 = var.executor_payload.sha256
   }
 
   dynamic "advanced_machine_features" {
@@ -150,8 +159,8 @@ resource "google_compute_instance_template" "worker" {
     create_before_destroy = true
 
     precondition {
-      condition     = can(regex("^projects/${var.project}/global/images/[^/]+$", var.executor_image))
-      error_message = "Set executor_image to a pinned image in the pilot project."
+      condition     = can(regex("^projects/${var.project}/global/images/[^/]+$", var.executor_payload.image))
+      error_message = "Set executor_payload to a pinned image in the pilot project and its executor digest."
     }
   }
 }
