@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:05:05.744277+00:00",
+    "updatedAt": "2026-12-06T08:07:09.107741+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147163,8 +147163,8 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-05T23:20:34.588645+00:00",
-      "summary": "Exact approved 1c60760e5e delivered as BuildBuddy #14431 with valid signature; no DCO requirement identified. Native MERGEABLE/REVIEW_REQUIRED. Three Darwin contexts require approving review before execution; other contexts pending. Provider/crun evidence and reviewed operator-loaded device-profile gate remain separate.",
+      "updatedAt": "2026-12-06T08:07:09.107741+00:00",
+      "summary": "BuildBuddy #14431 remains in maintainer review. The retained 03:55Z enforcing docker-default admission probe passed rootless re-exec and then failed while changing mount propagation during runsc chroot setup. Its logs contain no matching AppArmor denial, so the remaining permission failure is unattributed. The private pilot project has no instances, disks or routers.",
       "evidence": [
         {
           "label": "Verified exact supplier publication",
@@ -147174,7 +147174,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "curatedAt": "2026-12-06T08:05:05.744277+00:00",
+        "curatedAt": "2026-12-06T08:07:09.107741+00:00",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
@@ -147307,8 +147307,8 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow the upstream profile-selection review. The private pilot GCP project has no instances, disks or routers. Recover exact denial/admission evidence and confirm the existing enforcing profile on the pinned worker image before retrying device smoke.",
-        "recheckCondition": "Changed native review/check, supplier landing or device-policy readiness.",
+        "nextAction": "Follow the upstream profile-selection review. Attribute the mount-propagation failure at the small provider fixture before scheduling GPU/KVM workloads.",
+        "recheckCondition": "New supplier feedback or a bounded admission probe that adds evidence about the propagation failure.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance."
       }
     },
@@ -192810,5 +192810,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:05:05.744277+00:00"
+  "updatedAt": "2026-12-06T08:07:09.107741+00:00"
 }
