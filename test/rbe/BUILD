@@ -1,3 +1,4 @@
+load("//test/runner:defs.bzl", "KVM_TEST_EXEC_PROPERTIES")
 load("//tools:defs.bzl", "go_test")
 
 package(
@@ -10,13 +11,7 @@ go_test(
     size = "small",
     srcs = ["kvm_test.go"],
     data = ["//:release"],
-    exec_properties = {
-        "test.Pool": "gvisor-kvm",
-        "test.dockerUser": "root",
-        "test.network": "off",
-        "test.use-self-hosted-executors": "true",
-        "test.workload-isolation-type": "oci",
-    },
+    exec_properties = KVM_TEST_EXEC_PROPERTIES,
     tags = ["manual"],
     deps = ["//pkg/test/testutil"],
 )

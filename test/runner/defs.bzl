@@ -2,6 +2,17 @@
 
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
 
+# The pilot pool exposes /dev/kvm. The test execution group requests it
+# without routing the runner or syscall test compilation to that pool.
+# https://www.buildbuddy.io/docs/rbe-platforms/#target-level-execution-properties
+KVM_TEST_EXEC_PROPERTIES = {
+    "test.Pool": "gvisor-kvm",
+    "test.dockerUser": "root",
+    "test.network": "off",
+    "test.use-self-hosted-executors": "true",
+    "test.workload-isolation-type": "oci",
+}
+
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
     platform: ",".join(sorted([
@@ -101,6 +112,7 @@ def _syscall_test(
         in_sandbox_cgroup = "v1",
         requires_atime = False,
         add_host_random = False,
+        exec_properties = {},
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -213,6 +225,9 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
+    if platform == "kvm":
+        exec_properties = KVM_TEST_EXEC_PROPERTIES | exec_properties
+
     # Call the rule above.
     _runner_test(
         name = name,
@@ -221,6 +236,7 @@ def _syscall_test(
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
         tags = tags,
+        exec_properties = exec_properties,
         **kwargs
     )
 
