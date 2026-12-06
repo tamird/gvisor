@@ -41,14 +41,19 @@ bazel_dep(name = "cel-spec", version = "0.25.1")
 governance = use_extension("//governance/tools/maintainers:repositories.bzl", "governance")
 use_repo(governance, "governance_areas")
 
-single_version_override(
+# TODO(https://github.com/bazel-contrib/rules_go/commit/e3e6e2df4,
+# https://github.com/bazel-contrib/rules_go/commit/e5a457da8): Restore the
+# version override when a release includes both fixes.
+archive_override(
     module_name = "rules_go",
     patch_strip = 1,
     patches = [
         "//tools:rules_cgo.patch",
         "//tools:rules_go_export.patch",
     ],
-    version = "0.65.0",
+    sha256 = "67457c1586e5c178a9bef568d8186efc81c631884b678d6af844872dcdf96aed",
+    strip_prefix = "rules_go-e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
+    urls = ["https://github.com/bazel-contrib/rules_go/archive/e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6.tar.gz"],
 )
 
 single_version_override(
@@ -88,13 +93,6 @@ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.defaults(python_version = "3.11")
 python.toolchain(python_version = "3.11")
 
-### Crosstool
-coral_crosstool_extension = use_extension("//tools/bazeldefs:extensions/coral_crosstool.bzl", "coral_crosstool_extension")
-use_repo(coral_crosstool_extension, "coral_crosstool")
-
-crosstool = use_extension("//tools/bazeldefs:extensions/crosstool.bzl", "crosstool_extension")
-use_repo(crosstool, "crosstool")
-
 ### Linux headers
 # Select current UAPI declarations independently of libc and test platforms.
 kernel_headers = use_extension("@llvm//kernel/extension:kernel_headers.bzl", "kernel_headers")
@@ -106,17 +104,23 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 
 http_archive(
     name = "libpluginstack",
-    build_file = "//external/tools/plugin-stack:plugin-stack.BUILD",
+    build_file = "//external/tools/plugin-stack:upstream/tldk/BUILD",
     patch_args = ["-p1"],
-    patches = ["//external/tools/plugin-stack:tldk-build.patch"],
+    patches = [
+        "//external/tools/plugin-stack:tldk-build.patch",
+        "//external/tools/plugin-stack:tldk-musl.patch",
+    ],
     sha256 = "00bc2824cbc3024c4e5514ebac7ecab6598dd60e444af9dfeece079bc5b96980",
     strip_prefix = "tldk-cec8ff773c2ee609a1fcbc389aecb4dbb4e3bb88",
     urls = ["https://github.com/alipay/tldk/archive/cec8ff773c2ee609a1fcbc389aecb4dbb4e3bb88.tar.gz"],
 )
 
+# TLDK's DPDK 18.11 patch adds virtio-user's fd and vhost_fd arguments for
+# the sandbox's packet socket and /dev/vhost-net. Port those arguments before
+# upgrading DPDK.
 http_archive(
     name = "plugin_dpdk",
-    build_file = "//external/tools/plugin-stack:dpdk.BUILD",
+    build_file = "//external/tools/plugin-stack:upstream/dpdk/BUILD",
     patch_args = ["-p1"],
     patches = [
         "@libpluginstack//:dpdk/dpdk-v18.11_patches/0001-ip_frag-fix-IPv6-when-MTU-sizes-not-aligned-to-8.patch",
@@ -125,6 +129,7 @@ http_archive(
         "@libpluginstack//:dpdk/dpdk-v18.11_patches/0004-TLDK-v2-compatible-with-tldk-working-as-plugin-stack.patch",
         "@libpluginstack//:dpdk/dpdk-v18.11_patches/0005-vfio-fix-use-after-free-with-multiprocess.patch",
         "//external/tools/plugin-stack:dpdk-build.patch",
+        "//external/tools/plugin-stack:dpdk-musl.patch",
     ],
     sha256 = "0026a9bc67f37f07969101bdf72fd5921169b4744f765118e5db57cace645bee",
     strip_prefix = "dpdk-18.11",
@@ -493,9 +498,7 @@ img_pull(
 )
 
 ### Toolchains
-register_toolchains("//:cc_toolchain_k8")
-
-register_toolchains("//:cc_toolchain_aarch64")
+register_toolchains("@llvm//toolchain:all")
 
 ### Go
 go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
@@ -505,6 +508,7 @@ go_sdk.from_file(
     patch_strip = 1,
     patches = ["//tools:go_types_memoize.patch"],
 )
+go_sdk.nogo(nogo = "//tools/nogo:source_analyzers")
 use_repo(go_sdk, "go_sdk")
 
 go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
@@ -659,38 +663,38 @@ go_deps.module(
 )
 go_deps.module(
     path = "golang.org/x/crypto",
-    sum = "h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=",
-    version = "v0.57.0",
+    sum = "h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=",
+    version = "v0.59.0",
 )
 go_deps.module(
     path = "golang.org/x/mod",
-    sum = "h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=",
-    version = "v0.41.0",
+    sum = "h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=",
+    version = "v0.43.0",
 )
 go_deps.module(
     path = "golang.org/x/sync",
-    sum = "h1:KameEIfc1IkluZyXWLn39Wd4tURc6GbCiISGiZm2bQk=",
-    version = "v0.23.0",
+    sum = "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+    version = "v0.25.0",
 )
 go_deps.module(
     path = "golang.org/x/sys",
-    sum = "h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=",
-    version = "v0.48.0",
+    sum = "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+    version = "v0.50.0",
 )
 go_deps.module(
     path = "golang.org/x/tools",
-    sum = "h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=",
-    version = "v0.51.0",
+    sum = "h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=",
+    version = "v0.53.0",
 )
 go_deps.module(
     path = "golang.org/x/term",
-    sum = "h1:3+OXuTbaKDgwk8jTi3aSLHRlmWqHEUDUtxnbFigO4YE=",
-    version = "v0.46.0",
+    sum = "h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=",
+    version = "v0.48.0",
 )
 go_deps.module(
     path = "golang.org/x/net",
-    sum = "h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=",
-    version = "v0.60.0",
+    sum = "h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=",
+    version = "v0.63.0",
 )
 go_deps.module(
     path = "github.com/google/go-cmp",
@@ -754,8 +758,8 @@ go_deps.module(
 )
 go_deps.module(
     path = "honnef.co/go/tools",
-    sum = "h1:4bH5o3b5ZULQ4UrBmP+63W9r7qIkqJClEA9ko5YKx+I=",
-    version = "v0.5.1",
+    sum = "h1:+jPbCzuYxYrcoOvCecYUFDj+XJQRmzIhJmlbpps21Zk=",
+    version = "v0.8.2",
 )
 go_deps.module(
     path = "cloud.google.com/go",
@@ -1034,8 +1038,8 @@ go_deps.module(
 )
 go_deps.module(
     path = "golang.org/x/telemetry",
-    sum = "h1:DftxASHKl6JolFPqoN+2WrFO53JvkHwRXvFqf8gsivA=",
-    version = "v0.0.0-20260924152758-ed294f943157",
+    sum = "h1:juaHO1dWannznOvpnfdTIjkqPDBsG9OcdkOBTBlcUCA=",
+    version = "v0.0.0-20261116191925-e77a43154acb",
 )
 go_deps.module(
     path = "golang.org/x/xerrors",
