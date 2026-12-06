@@ -69,6 +69,7 @@ type Gate struct {
 	// +checkatomic
 	userCount int32
 
+	// +checkatomic
 	closingG uintptr
 }
 
@@ -143,8 +144,8 @@ func (g *Gate) Close() {
 		return
 	}
 	// WaitReasonSemacquire/TraceBlockSync are consistent with WaitGroup.
-	gopark(gateCommit, gohacks.Noescape(unsafe.Pointer(&g.closingG)), WaitReasonSemacquire, TraceBlockSync, 0)
-	RaceAcquire(unsafe.Pointer(&g.closingG))
+	gopark(gateCommit, gohacks.Noescape(unsafe.Pointer(&g.closingG)), WaitReasonSemacquire, TraceBlockSync, 0) // +checklocksignore: gateCommit receives the address and uses it only for an atomic compare-and-swap.
+	RaceAcquire(unsafe.Pointer(&g.closingG)) // +checklocksignore: The address identifies the synchronization event.
 }
 
 //go:norace
