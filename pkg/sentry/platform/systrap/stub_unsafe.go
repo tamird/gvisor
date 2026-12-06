@@ -98,15 +98,15 @@ func copySeccompRulesToStub(instrs []bpf.Instruction, stubAddr, size uintptr) {
 		panic("not enough space for sysmsg seccomp rules")
 	}
 
+	//nolint:unsafeptr // The instruction storage is in the stub mapping.
 	targetSlice := unsafe.Slice((*bpf.Instruction)(unsafe.Pointer(progPtr)), len(instrs))
 
 	copy(targetSlice, instrs)
 
-	// stubSysmsgRules and progPtr are addresses from a stub mapping which
-	// is mapped once and never moved, so it is safe to use unsafe.Pointer
-	// this way for them.
+	//nolint:unsafeptr // The program header is in the stub mapping.
 	sockProg := (*linux.SockFprog)(unsafe.Pointer(stubAddr))
 	sockProg.Len = uint16(len(instrs))
+	//nolint:unsafeptr // The filter points into the stub mapping.
 	sockProg.Filter = (*linux.BPFInstruction)(unsafe.Pointer(progPtr))
 	// Make the seccomp rules stub read-only.
 	if errno := hostsyscall.RawSyscallErrno(
@@ -233,6 +233,7 @@ func stubInit() {
 	// Grab the existing stub.
 	procStubBegin := addrOfInitStubProcess()
 	procStubLen := int(safecopy.FindEndAddress(procStubBegin) - procStubBegin)
+	//nolint:unsafeptr // Assembly supplies the address of the stub text.
 	procStubSlice := unsafe.Slice((*byte)(unsafe.Pointer(procStubBegin)), procStubLen)
 	mapLen, _ := hostarch.PageRoundUp(uintptr(procStubLen))
 
@@ -320,6 +321,7 @@ func stubInit() {
 	stubContextRegion += uintptr(gap)
 
 	// Copy the stub to the address.
+	//nolint:unsafeptr // The destination is backed by mmap.
 	targetSlice := unsafe.Slice((*byte)(unsafe.Pointer(stubStart)), procStubLen)
 	copy(targetSlice, procStubSlice)
 	stubInitProcess = stubStart
@@ -339,6 +341,7 @@ func stubInit() {
 	}
 	stubSysmsgRules += stubStart
 	stubSyscallRules += stubStart
+	//nolint:unsafeptr // The sysmsg destination is inside the stub mapping.
 	targetSlice = unsafe.Slice((*byte)(unsafe.Pointer(stubSysmsgStart)), stubSysmsgLen)
 	copy(targetSlice, sysmsg.SighandlerBlob)
 

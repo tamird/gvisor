@@ -33,17 +33,14 @@ func (p *sysmsgThread) unmapStackFromSentry() {
 }
 
 func (p *sysmsgThread) setMsg(addr uintptr) {
-	// add is always from the stub mapping which is mapped once and never
-	// moved, so it is safe to use unsafe.Pointer here.
+	//nolint:unsafeptr // The message is in the stub mapping.
 	p.msg = (*sysmsg.Msg)(unsafe.Pointer(addr))
 }
 
 func (p *sysmsgThread) init(sentryAddr, guestAddr uintptr) error {
 	t := p.thread
 	// Set the sysmsg signal stack.
-	//
-	// sentryAddr is from the stub mapping which is mapped once and never
-	// moved, so it is safe to use unsafe.Pointer here.
+	//nolint:unsafeptr // The signal stack is in the stub mapping.
 	alt := (*linux.SignalStack)(unsafe.Pointer(sentryAddr))
 	*alt = linux.SignalStack{}
 	alt.Addr = uint64(guestAddr)
