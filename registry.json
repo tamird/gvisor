@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T16:21:10.498674+00:00",
+    "updatedAt": "2026-12-06T16:36:45.251230+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "The fork candidate passed functional tests and the controlled 24-pair no-loss comparison. Benchstat found no detectable upload or download throughput change. Loss qualification needs a worker with netem and the benchmark’s private mount/network namespaces.",
-      "updatedAt": "2026-12-06T16:21:10.498674+00:00",
+      "summary": "Functional tests passed; the controlled no-loss run detected no throughput difference. The hosted loss smoke completed. The 24-pair same-source loss control is running.",
+      "updatedAt": "2026-12-06T16:36:45.251230+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44618,8 +44618,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "The fork candidate passed functional tests and the controlled 24-pair no-loss comparison. Benchstat found no detectable upload or download throughput change. Loss qualification needs a worker with netem and the benchmark’s private mount/network namespaces.",
-        "nextAction": "Verify a worker with both netem and namespace support, run the existing loss benchmark’s admission and A/A, then compare the candidate under loss.",
+        "disposition": "Functional tests passed; the controlled no-loss run detected no throughput difference. The hosted loss smoke completed. The 24-pair same-source loss control is running.",
+        "nextAction": "Analyze receiver throughput with benchstat after the same-source loss run. Start the candidate loss comparison only if the control is stable.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44633,12 +44633,14 @@
           "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
           "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea",
           "https://app.buildbuddy.io/invocation/8feaa509-c34e-40f2-9ad6-722df3783242",
-          "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d"
+          "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d",
+          "https://github.com/tamird/gvisor/actions/runs/47673291735",
+          "https://github.com/tamird/gvisor/actions/runs/47674024508"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A worker passes the exact netem and mount-namespace preflight or the public source changes.",
+        "recheckCondition": "Loss control reaches a terminal result or the public PR head changes.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T16:21:10.498674+00:00",
+        "curatedAt": "2026-12-06T16:36:45.251230+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "source": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -44660,7 +44662,9 @@
             "firecracker": "https://app.buildbuddy.io/invocation/8feaa509-c34e-40f2-9ad6-722df3783242",
             "firecrackerError": "The kernel rejected the requested netem qdisc after installing tools and creating the veth pair.",
             "oci": "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d",
-            "ociError": "The private /proc mount failed with EPERM."
+            "ociError": "The private /proc mount failed with EPERM.",
+            "hostedSmoke": "https://github.com/tamird/gvisor/actions/runs/47673291735",
+            "sameSource": "https://github.com/tamird/gvisor/actions/runs/47674024508"
           }
         }
       },
@@ -44686,7 +44690,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Valid source-bound broad performance/A/A evidence or substantive new source/review guidance; prose correction 428e8fdf is complete."
+      "recheckCondition": "Loss control reaches a terminal result or the public PR head changes."
     },
     {
       "id": "pr:16499",
@@ -193304,5 +193308,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T16:21:10.498674+00:00"
+  "updatedAt": "2026-12-06T16:36:45.251230+00:00"
 }
