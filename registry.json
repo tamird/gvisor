@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:37:04Z",
+    "updatedAt": "2026-12-06T18:39:52.567Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44481,13 +44481,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "fixes/tcp-interrupted-sack-recovery",
-      "head": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
+      "head": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
       "title": "Keep timed-out SACK recovery from restarting",
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "Reviewed fork candidate preserves the interrupted SACK recovery boundary on the current RACK implementation. Five focused TCP targets passed. No statistically significant throughput change in the tested loss workload. The older public head is conflicted.",
-      "updatedAt": "2026-12-06T18:33:16.497Z",
+      "summary": "Published the approved RACK recovery update. GitHub reports mergeable and DCO passed. Five focused tests and the 24-pair benchmark apply to the identical tree. Reviewers were notified.",
+      "updatedAt": "2026-12-06T18:39:52.567Z",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44616,10 +44616,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
-        "observedAt": "2026-12-06T18:21:12Z",
-        "disposition": "Reviewed fork candidate preserves the interrupted SACK recovery boundary on the current RACK implementation. Five focused TCP targets passed. No statistically significant throughput change in the tested loss workload. The older public head is conflicted.",
-        "nextAction": "Amend the older public PR after source approval.",
+        "sourceHead": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
+        "observedAt": "2026-12-06T18:39:52.567Z",
+        "disposition": "Published the approved RACK recovery update. GitHub reports mergeable and DCO passed. Five focused tests and the 24-pair benchmark apply to the identical tree. Reviewers were notified.",
+        "nextAction": "Follow upstream checks and existing review requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44641,10 +44641,11 @@
           "https://github.com/tamird/gvisor/actions/runs/47677566378",
           "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
           "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954",
-          "https://app.buildbuddy.io/invocation/45c43805-cad6-4cce-b0d4-991f72f02519"
+          "https://app.buildbuddy.io/invocation/45c43805-cad6-4cce-b0d4-991f72f02519",
+          "https://github.com/gvisor/gvisor/pull/16495#issuecomment-7462675866"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "Contributor decision, integration conflict, or new upstream feedback.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "New CI result, reviewer feedback or conflicts.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-06T18:33:16.497Z",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -44655,7 +44656,7 @@
           "control": "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
           "candidate": "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
         },
-        "candidateHead": "4a5e83c7dc09033a127ff874af886149e2e6e02b",
+        "candidateHead": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
         "candidatePerformance": {
           "source": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
           "baseline": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -44705,18 +44706,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A qualified loss comparison or a change to the public head.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "4a5e83c7dc09033a127ff874af886149e2e6e02b",
-        "baseHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
-        "url": "https://github.com/tamird/gvisor/commit/4a5e83c7d",
-        "requestedAt": "2026-12-06T18:33:16.497Z",
-        "title": "Amend #16495 with the reviewed SACK recovery revision",
-        "summary": "Update the conflicted SACK recovery PR to 4a5e83c7d?",
-        "body": "The fork revision integrates with current upstream and preserves the tested tree. TCP, RACK, SACK, delayed ACK, and NoGo targets passed. Two focused source reviews found no blockers. The 24-pair 5% loss comparison was 6.115 ± 5% vs 6.250 ± 5% Mb/s (p=0.064).\n\n```sh\ngit range-diff cbe9181a4^! 4a5e83c7d^!\n```"
-      }
+      "recheckCondition": "A qualified loss comparison or a change to the public head."
     },
     {
       "id": "pr:16499",
@@ -141534,16 +141524,16 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
+      "head": "814970cdaa6e77f06fb010e2431526b68f33fc91",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...e6a11ab71",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T18:37:04Z",
-      "summary": "The six-check cutover passed native NoGo and its combined license audit. #18254 replaces the closed renderer optimization #18247. #18259 is the standalone x/tools and Staticcheck update. #18258 documents the overlapping license rows.",
+      "updatedAt": "2026-12-06T18:39:52.567Z",
+      "summary": "The fork cutover now moves seven source analyzers in one commit, including inline-only nilness. Its source tree is identical to the qualified revision. Prerequisite PRs remain open.",
       "links": [
         {
-          "label": "Inline-only nilness revision",
-          "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184"
+          "label": "Squashed seven-analyzer cutover",
+          "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda"
         },
         {
           "label": "Inline-only nilness qualification",
@@ -147953,31 +147943,20 @@
       "group": "analysis",
       "ref": "review/nogo-native-nilness-inline",
       "head": "f05c5c18487aecb982eb5056cdaa3e6ac0b8bd9e",
-      "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...814970cda",
       "title": "Run nilness through rules_go NoGo",
-      "status": "awaiting contributor review",
-      "updatedAt": "2026-12-06T18:31:31.838Z",
-      "summary": "Native nilness uses one statement-level directive at the deliberate KVM fault. BigQuery and CRI need no exemptions, so the native exclusions file is removed.",
+      "status": "Integrated into fork cutover",
+      "updatedAt": "2026-12-06T18:39:52.567Z",
+      "summary": "Approved source was squashed into 814970cda. The qualified tree is identical.",
       "followup": {
         "owner": "root",
-        "nextAction": "Integrate the inline-only revision into the native cutover after source approval.",
-        "recheckCondition": "Contributor decision or prerequisite merge.",
+        "nextAction": "Follow the native NoGo cutover.",
+        "recheckCondition": "Cutover prerequisite merge or new feedback.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dd21a33b-6fa1-451e-a5f5-1ad394de35e4",
           "https://app.buildbuddy.io/invocation/6e5bb518-9426-4b7e-ab79-e7987864da77",
           "https://app.buildbuddy.io/invocation/7656d7da-4d38-4e19-8d75-25b36b5104af"
         ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "f05c5c18487aecb982eb5056cdaa3e6ac0b8bd9e",
-        "baseHead": "e6a11ab71b7e5df2dbfb7e7b438b2a721f2594a3",
-        "url": "https://github.com/tamird/gvisor/compare/e6a11ab71...f05c5c184",
-        "requestedAt": "2026-12-06T18:31:31.838Z",
-        "title": "Run nilness through rules_go NoGo",
-        "summary": "Include the inline-only nilness revision in the native NoGo cutover?",
-        "body": "The unsuppressed run found only the intentional nil store in the KVM test. The inline revision removed the native exclusions file. AMD64 KVM, BigQuery and CRI Go targets built, six focused tests passed, ARM64 builds passed, and both focused reviews passed. The unrelated C++ proto target selected by a wildcard failed on worker GCC header paths."
       }
     }
   ],
@@ -193396,5 +193375,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:37:04Z"
+  "updatedAt": "2026-12-06T18:39:52.567Z"
 }
