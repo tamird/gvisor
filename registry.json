@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T16:09:02.046071+00:00",
+    "updatedAt": "2026-12-06T16:21:10.498674+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44486,8 +44486,8 @@
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "The fork candidate clears the public conflict and passed TCP, NoGo, RACK, SACK and delayed-ACK tests. The current-base systrap iperf control retained 24 pairs. Benchstat found no detectable arm or time drift. The candidate comparison is dispatched.",
-      "updatedAt": "2026-12-06T15:19:32.265481+00:00",
+      "summary": "The fork candidate passed functional tests and the controlled 24-pair no-loss comparison. Benchstat found no detectable upload or download throughput change. Loss qualification needs a worker with netem and the benchmark’s private mount/network namespaces.",
+      "updatedAt": "2026-12-06T16:21:10.498674+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -44618,8 +44618,8 @@
         "owner": "root",
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
-        "disposition": "The fork candidate clears the public conflict and passed TCP, NoGo, RACK, SACK and delayed-ACK tests. The current-base systrap iperf control retained 24 pairs. Benchstat found no detectable arm or time drift. The candidate comparison is dispatched.",
-        "nextAction": "Consume the existing systrap A/B result, then evaluate representative loss and application workloads.",
+        "disposition": "The fork candidate passed functional tests and the controlled 24-pair no-loss comparison. Benchstat found no detectable upload or download throughput change. Loss qualification needs a worker with netem and the benchmark’s private mount/network namespaces.",
+        "nextAction": "Verify a worker with both netem and namespace support, run the existing loss benchmark’s admission and A/A, then compare the candidate under loss.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44631,12 +44631,14 @@
           "https://buildkite.com/gvisor/first-pass/builds/1470",
           "https://buildkite.com/gvisor/first-pass/builds/1470#01a1eada-1d1b-4771-883c-45447a638bea",
           "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
-          "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
+          "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea",
+          "https://app.buildbuddy.io/invocation/8feaa509-c34e-40f2-9ad6-722df3783242",
+          "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Candidate run a260e9dc completes or its admission fails.",
+        "recheckCondition": "A worker passes the exact netem and mount-namespace preflight or the public source changes.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T15:19:32.265481+00:00",
+        "curatedAt": "2026-12-06T16:21:10.498674+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "source": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -44645,7 +44647,22 @@
           "control": "https://app.buildbuddy.io/invocation/7c61ef3e-8913-4c10-8ed6-ec5f6ac35243",
           "candidate": "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea"
         },
-        "candidateHead": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d"
+        "candidateHead": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
+        "candidatePerformance": {
+          "source": "bc404f57c293b4de39b6eb874cb00d7b8b771b6d",
+          "baseline": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+          "pairs": 24,
+          "workload": "AMD64 systrap, one iperf connection, fixed-count no-loss upload and download, same worker",
+          "upload": "2.389 vs 2.372 GB/s (p=0.533)",
+          "download": "3.209 vs 3.240 GB/s (p=0.255)",
+          "result": "https://app.buildbuddy.io/invocation/a260e9dc-7a41-48d3-a22a-4f94769f3cea",
+          "lossAdmission": {
+            "firecracker": "https://app.buildbuddy.io/invocation/8feaa509-c34e-40f2-9ad6-722df3783242",
+            "firecrackerError": "The kernel rejected the requested netem qdisc after installing tools and creating the veth pair.",
+            "oci": "https://app.buildbuddy.io/invocation/00610035-1994-4119-b930-fca26835cf3d",
+            "ociError": "The private /proc mount failed with EPERM."
+          }
+        }
       },
       "dcoAmendment": {
         "oldHead": "ffac28a03554b62419747c41f389bdc9bfe303d9",
@@ -141488,8 +141505,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...b047e51c9",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T16:09:02.046071+00:00",
-      "summary": "The cutover contains the dependency bump, renderer split and verified linewriter field annotation. Native Checklocks passes its fixtures on both architectures. An isolated supplier prototype verifies joint file and diagnostic filtering for residual legacy exceptions.",
+      "updatedAt": "2026-12-06T16:21:10.498674+00:00",
+      "summary": "Native Checklocks with the existing file-and-message exceptions passes fixtures and representative packages on AMD64 and ARM64. Both runsc builds reach the native gate and stop on the two synthetic compressio flush callback diagnostics.",
       "links": [
         {
           "label": "Review all 48 commits",
@@ -141777,10 +141794,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c064fb486c614595c4ba2d5d02853356c27bda9a",
-        "curatedAt": "2026-12-06T16:09:02.046071+00:00",
+        "curatedAt": "2026-12-06T16:21:10.498674+00:00",
         "stage": "Integrated analyzer corpus passed with native checkconst",
-        "nextAction": "Translate the remaining Checklocks policy into the native configuration and compare whole-corpus findings while retaining the legacy gate.",
-        "recheckCondition": "Native configuration and matched whole-corpus results.",
+        "nextAction": "Preserve the synchronous pool.schedule lock contract through the callback. Check the existing callback supplier’s supported scope before extending it. Keep the legacy build gate until the broader comparison passes.",
+        "recheckCondition": "A qualified callback-contract revision or new supplier findings.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -141970,7 +141987,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "The cutover contains the dependency bump, renderer split and verified linewriter field annotation. Native Checklocks passes its fixtures on both architectures. An isolated supplier prototype verifies joint file and diagnostic filtering for residual legacy exceptions.",
+        "disposition": "Native Checklocks with the existing file-and-message exceptions passes fixtures and representative packages on AMD64 and ARM64. Both runsc builds reach the native gate and stop on the two synthetic compressio flush callback diagnostics.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -142743,6 +142760,12 @@
           "prototype": "https://github.com/tamird/rules_go/commit/aa8f87d6c",
           "qualification": "https://app.buildbuddy.io/invocation/ab137beb-8989-4803-a5f2-24db4c63949d",
           "scope": "Temporary fixture verified both match dimensions. No configuration in the public source changed."
+        },
+        "nativeChecklocksPolicy": {
+          "head": "6d24da03ba1b29b8802cee1dc7281e23320a1252",
+          "result": "https://app.buildbuddy.io/invocation/9a25f871-14e9-45ae-ab84-4f28e98c4c75",
+          "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
+          "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         }
       },
       "ref": "audit/x-tools-native-nogo-checkconst"
@@ -193281,5 +193304,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T16:09:02.046071+00:00"
+  "updatedAt": "2026-12-06T16:21:10.498674+00:00"
 }
