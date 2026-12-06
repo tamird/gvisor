@@ -1,0 +1,26 @@
+# Manual qualification for exact, trusted commits on tamird/gvisor.
+actions:
+  - name: Bazel qualification
+    timeout: 90m
+    steps:
+      - run: |
+          set -euo pipefail
+          case "${QUALIFICATION_ARCH:?Set QUALIFICATION_ARCH}" in
+            amd64) platform=x86_64 ;;
+            arm64) platform=aarch64 ;;
+            *) echo "Expected amd64 or arm64" >&2; exit 2 ;;
+          esac
+          read -r -a targets <<< "${QUALIFICATION_TARGETS:?Set QUALIFICATION_TARGETS}"
+          (( ${#targets[@]} > 0 ))
+          for target in "${targets[@]}"; do
+            [[ "$target" == //* ]] || { echo "Expected a Bazel label or pattern: $target" >&2; exit 2; }
+          done
+          options=()
+          case "${QUALIFICATION_SUITE:-correctness}" in
+            correctness) ;;
+            nogo) options+=(--test_tag_filters=nogo) ;;
+            *) echo "Expected correctness or nogo" >&2; exit 2 ;;
+          esac
+          bazel test --config=buildbuddy --config="$platform" \
+            --extra_toolchains=@llvm//toolchain:all --keep_going --build_tests_only \
+            --strategy=TestRunner=remote "${options[@]}" "${targets[@]}"
