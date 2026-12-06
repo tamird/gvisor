@@ -32,6 +32,7 @@ func (m *CrossGoroutineMutex) Unlock() {
 
 // TryLock tries to acquire the mutex. It returns true if it succeeds and false
 // otherwise. TryLock does not block.
+// +checklockstryacquire:true:m
 func (m *CrossGoroutineMutex) TryLock() bool {
 	return m.m.TryLock()
 }
@@ -70,6 +71,8 @@ func (m *Mutex) Unlock() {
 
 // TryLock tries to acquire the mutex. It returns true if it succeeds and false
 // otherwise. TryLock does not block.
+//
+// +checklockstryacquire:true:m
 func (m *Mutex) TryLock() bool {
 	// Note lock first to enforce proper locking even if unsuccessful.
 	noteLock(unsafe.Pointer(m))
