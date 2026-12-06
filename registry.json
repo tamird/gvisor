@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T04:49:40.325053+00:00",
+    "updatedAt": "2026-12-06T04:57:26.663308+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T04:49:40.325053+00:00",
+    "registryDate": "2026-12-06T04:57:26.663308+00:00",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -141351,8 +141351,8 @@
       "title": "x/tools analyzer stack (36 commits)",
       "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T04:49:40.325053+00:00",
-      "summary": "Rehosting source analysis on rules_go NoGo. The gVisor probe ran modernize and asmdecl. Assembly exemptions and standard-library facts still need a migration path. checkescape needs the compiled archive.",
+      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
+      "summary": "Rehosting source analysis on rules_go NoGo. The two supplier PRs are open. The compressio preflight confirmed native declaration-level fieldalignment suppressions. Preserve assembly exceptions, standard-library facts for checkconst, and archive analysis for checkescape.",
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
@@ -141367,20 +141367,24 @@
           "url": "https://app.buildbuddy.io/invocation/4dce99f1-cfed-4050-8844-721a7141e40d"
         },
         {
-          "label": "Register analyzer suites in NoGo",
-          "url": "https://github.com/tamird/rules_go/commit/6f2e19d0bacaff2839410a413a6ab1cad7ccc984"
-        },
-        {
           "label": "Register analyzer suites in NoGo validation",
           "url": "https://app.buildbuddy.io/invocation/31366551-5001-418a-bb80-0db00385d119"
         },
         {
-          "label": "Pass non-Go sources to NoGo analyzers",
-          "url": "https://github.com/tamird/rules_go/commit/240de5af268ecd12451f3b67c1efec841357d9e7"
-        },
-        {
           "label": "Pass non-Go sources to NoGo analyzers validation",
           "url": "https://app.buildbuddy.io/invocation/9b826d33-6b49-401a-a06e-a0caf280c033"
+        },
+        {
+          "label": "rules_go analyzer suite PR",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4821"
+        },
+        {
+          "label": "rules_go non-Go input PR",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4822"
+        },
+        {
+          "label": "Native declaration-level fieldalignment suppressions",
+          "url": "https://app.buildbuddy.io/invocation/4a0a57d8-bee6-472f-9b57-32d00cfd1dbd"
         }
       ],
       "evidence": [
@@ -141480,10 +141484,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1f0f3547c82c4bc35e347dbabc50eb173662dd79",
-        "curatedAt": "2026-12-06T04:49:40.325053+00:00",
+        "curatedAt": "2026-12-06T04:57:26.663308+00:00",
         "stage": "Rework source analysis around rules_go NoGo",
-        "nextAction": "Root prepares native source analyzer configuration and retains the existing checkconst and checkescape coverage. Both rules_go patches are ready for source review.",
-        "recheckCondition": "A supplier publication decision or a new gVisor migration candidate.",
+        "nextAction": "Root prepares native source analyzer coverage, keeping the existing binary and standard-library checks available.",
+        "recheckCondition": "New gVisor migration candidate or supplier CI and review feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142420,25 +142424,7 @@
           "result": "StartupEmpty: 132.5 vs 133.7 ms, p=0.207, n=24 per arm. Same exact candidate runtime and 50 distinct processes; cleanup passed.",
           "scope": "Same-source AMD64 empty startup only. Before/after timing, broader startup workloads, and ARM64 KVM remain open."
         }
-      },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Open rules_go PR: Register analyzer suites in NoGo",
-        "summary": "Register suite members before analyzer validation. The existing named-suppression regression passed.",
-        "url": "https://github.com/tamird/rules_go/commit/6f2e19d0bacaff2839410a413a6ab1cad7ccc984",
-        "body": "Approve opening a standalone rules_go PR for 6f2e19d0bacaff2839410a413a6ab1cad7ccc984? https://app.buildbuddy.io/invocation/31366551-5001-418a-bb80-0db00385d119"
-      },
-      "additionalReviews": [
-        {
-          "kind": "information",
-          "status": "pending",
-          "title": "Open rules_go PR: Pass non-Go sources to NoGo analyzers",
-          "summary": "Forward files selected by the compiler’s build filters. The fixture failed before the patch and passed after it.",
-          "url": "https://github.com/tamird/rules_go/commit/240de5af268ecd12451f3b67c1efec841357d9e7",
-          "body": "Approve opening a standalone rules_go PR for 240de5af268ecd12451f3b67c1efec841357d9e7? https://app.buildbuddy.io/invocation/9b826d33-6b49-401a-a06e-a0caf280c033"
-        }
-      ]
+      }
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -147162,6 +147148,62 @@
         "nextAction": "Root follows exact BuildBuddy #14431 native CI and maintainer review. Hardware smoke separately needs a reviewed operator-loaded device enforcing profile.",
         "recheckCondition": "Changed native review/check, supplier landing or device-policy readiness.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance."
+      }
+    },
+    {
+      "id": "pr:bazel-contrib/rules_go:4821",
+      "type": "pr",
+      "repo": "bazel-contrib/rules_go",
+      "number": 4821,
+      "ref": "proposal/nogo-analyzer-suites",
+      "head": "542ecd15b69ba1d11394af8411e1cc6597ce451e",
+      "title": "Register analyzer suites in nogo",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
+      "group": "rbe",
+      "status": "open",
+      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
+      "summary": "Open and mergeable. Focused BuildBuddy regression passed. Upstream Buildkite is pending.",
+      "evidence": [
+        {
+          "label": "Focused regression",
+          "url": "https://app.buildbuddy.io/invocation/31366551-5001-418a-bb80-0db00385d119"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "542ecd15b69ba1d11394af8411e1cc6597ce451e",
+        "stage": "Published; upstream CI and review",
+        "nextAction": "Check the native Buildkite result and respond to upstream review.",
+        "recheckCondition": "Buildkite completes, upstream review arrives, or the head changes.",
+        "curatedAt": "2026-12-06T04:57:26.663308+00:00"
+      }
+    },
+    {
+      "id": "pr:bazel-contrib/rules_go:4822",
+      "type": "pr",
+      "repo": "bazel-contrib/rules_go",
+      "number": 4822,
+      "ref": "proposal/nogo-non-go-sources",
+      "head": "240de5af268ecd12451f3b67c1efec841357d9e7",
+      "title": "Pass non-Go sources to nogo analyzers",
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4822",
+      "group": "rbe",
+      "status": "open",
+      "updatedAt": "2026-12-06T04:57:26.663308+00:00",
+      "summary": "Open and mergeable. Focused BuildBuddy regression passed. Upstream Buildkite is pending.",
+      "evidence": [
+        {
+          "label": "Focused regression",
+          "url": "https://app.buildbuddy.io/invocation/9b826d33-6b49-401a-a06e-a0caf280c033"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "240de5af268ecd12451f3b67c1efec841357d9e7",
+        "stage": "Published; upstream CI and review",
+        "nextAction": "Check the native Buildkite result and respond to upstream review.",
+        "recheckCondition": "Buildkite completes, upstream review arrives, or the head changes.",
+        "curatedAt": "2026-12-06T04:57:26.663308+00:00"
       }
     }
   ],
@@ -192488,5 +192530,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T04:49:40.325053+00:00"
+  "updatedAt": "2026-12-06T04:57:26.663308+00:00"
 }
