@@ -50,6 +50,8 @@ func (d *dentry) canBeCopiedUp() bool {
 // copyUpLocked ensures that d exists on the upper layer, i.e. d.upperVD.Ok().
 //
 // Preconditions: filesystem.renameMu must be locked.
+//
+// +checklocksread:d.fs.renameMu
 func (d *dentry) copyUpLocked(ctx context.Context) error {
 	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, false /* skipData */, false /* mayUnlockRenameMu */)
 }
@@ -59,6 +61,8 @@ func (d *dentry) copyUpLocked(ctx context.Context) error {
 // copied. Compare Linux's fs/overlayfs/copy_up.c:ovl_copy_up_flags().
 //
 // Preconditions: filesystem.renameMu must be locked.
+//
+// +checklocksread:d.fs.renameMu
 func (d *dentry) copyUpForTruncateLocked(ctx context.Context) error {
 	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, true /* skipData */, false /* mayUnlockRenameMu */)
 }
@@ -69,10 +73,16 @@ func (d *dentry) copyUpForTruncateLocked(ctx context.Context) error {
 //
 // Preconditions: filesystem.renameMu must be locked for reading, and the
 // caller must hold a reference on d.
+//
+// +checklocksread:d.fs.renameMu
+// +checklocksexcludewrite:d.fs.renameMu
 func (d *dentry) copyUpForWriteLocked(ctx context.Context) error {
 	return d.copyUpMaybeSyntheticMountpointLocked(ctx, false /* forSyntheticMountpoint */, false /* skipData */, true /* mayUnlockRenameMu */)
 }
 
+// Preconditions: renameMu must be held in shared mode if mayUnlockRenameMu.
+//
+// +checklocksread:d.fs.renameMu
 func (d *dentry) copyUpMaybeSyntheticMountpointLocked(ctx context.Context, forSyntheticMountpoint, skipData, mayUnlockRenameMu bool) error {
 	// Fast path.
 	if d.isCopiedUp() {
