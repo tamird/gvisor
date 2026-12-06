@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T12:37:08.080833+00:00",
+    "updatedAt": "2026-12-06T12:59:34.135897+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114621,8 +114621,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T11:45:05.945772+00:00",
-      "summary": "Public head f069808da is conflicted. Fork 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer 24-pair same-source control detected no arm or time difference. Both releases passed upload/download admission on the same runtime path; the full paired comparison is running.",
+      "updatedAt": "2026-12-06T12:59:34.135897+00:00",
+      "summary": "Public head f069808da is conflicted. Fork 8bf3b74b3 merges cleanly with cc70dfc371 and passes AMD64 delayed-ACK, ACK timing and RACK tests. Connection setup used 150 versus 163 allocations. A 24-pair benchmark detected no throughput difference: upload 1.988 vs 1.986 GB/s (p=.911), download 2.332 vs 2.446 GB/s (p=.690). The intervals leave smaller effects unresolved.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114667,14 +114667,22 @@
         {
           "label": "Exact dual-release 24-pair iperf comparison",
           "url": "https://app.buildbuddy.io/invocation/e04bca0b-1ade-4d6c-b514-b792e8b0c98a"
+        },
+        {
+          "label": "Exact delayed-ACK, ACK timing and RACK tests passed",
+          "url": "https://app.buildbuddy.io/invocation/0c2f5a17-43d3-499e-bfc3-123b7aaf752c"
+        },
+        {
+          "label": "Reconstructed exact release file checksums",
+          "url": "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public head f069808da is conflicted. Fork 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer 24-pair same-source control detected no arm or time difference. Both releases passed upload/download admission on the same runtime path; the full paired comparison is running.",
-        "nextAction": "Read the completed same-path paired benchmark and its baseline and candidate time controls before requesting source publication review.",
+        "disposition": "Public head f069808da is conflicted. Fork 8bf3b74b3 merges cleanly with cc70dfc371 and passes AMD64 delayed-ACK, ACK timing and RACK tests. Connection setup used 150 versus 163 allocations. A 24-pair benchmark detected no throughput difference: upload 1.988 vs 1.986 GB/s (p=.911), download 2.332 vs 2.446 GB/s (p=.690). The intervals leave smaller effects unresolved.",
+        "nextAction": "Review the substantive delayed-ACK reconciliation and the separately measured timer callback change before requesting approval to update the PR.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114696,10 +114704,12 @@
           "https://app.buildbuddy.io/invocation/be7a2d9a-d745-4467-a200-6aad9f9ab606",
           "https://app.buildbuddy.io/invocation/6afd2a96-bebf-4d82-952a-a4cc2363a888",
           "https://app.buildbuddy.io/invocation/ea2ca2f1-e47b-4ed4-97b1-5989c276bd22",
-          "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b"
+          "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b",
+          "https://app.buildbuddy.io/invocation/0c2f5a17-43d3-499e-bfc3-123b7aaf752c",
+          "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Paired benchmark reaches terminal state or exact source changes.",
+        "recheckCondition": "Independent review completes or the exact source changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114725,15 +114735,10 @@
           }
         ],
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "curatedAt": "2026-12-06T10:41:07.163849+00:00",
+        "curatedAt": "2026-12-06T12:59:34.135897+00:00",
         "currentConflictRequirements": {
-          "state": "Substantive source reconciliation remains",
-          "preserve": [
-            "Landed timer changes",
-            "Landed delayed-ACK changes"
-          ],
-          "owner": "root",
-          "scope": "Not a mere base-age rebase; no new source publication or qualification claimed"
+          "state": "Public conflict reconciled on fork; substantive source review remains",
+          "owner": "root"
         },
         "candidateHead": "8bf3b74b3167b3d4d9fc543852da6c67ef32ac47",
         "iperfSameSourceControl": {
@@ -114818,7 +114823,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Paired benchmark reaches terminal state or exact source changes."
+      "recheckCondition": "Independent review completes or the exact source changes."
     },
     {
       "id": "pr:17287",
@@ -145541,13 +145546,13 @@
       "id": "branch:checklocks-direct-trylock",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/checklocks-try-acquire-after-removal",
-      "head": "8367d079ca34996124b3a00f1a14f87447176986",
+      "ref": "review/checklocks-try-acquire",
+      "head": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
       "title": "Track explicit try-acquire annotations",
-      "url": "https://github.com/tamird/gvisor/commit/8367d079ca34996124b3a00f1a14f87447176986",
+      "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...9d3bc8bf7",
       "group": "analysis",
       "status": "Held for prerequisite layering",
-      "updatedAt": "2026-12-06T12:37:08.080833+00:00",
+      "updatedAt": "2026-12-06T12:59:34.135897+00:00",
       "summary": "Integrated explicit try-acquire after function-wide suppression removal. Unknown returns require an explicit line-level assertion for an opaque primitive. The TCP endpoint wrapper and four TCP/tmpfs line suppressions are gone. Focused TCP and tmpfs runtime and NoGo checks passed on AMD64 and ARM64.",
       "evidence": [
         {
@@ -145621,15 +145626,19 @@
         {
           "label": "Bulk TCP same-source control",
           "url": "https://app.buildbuddy.io/invocation/3ce55693-a0eb-46d0-836a-7ea9275a1759"
+        },
+        {
+          "label": "Exact source-only try-acquire series",
+          "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...9d3bc8bf7"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "8367d079ca34996124b3a00f1a14f87447176986",
-        "sourceBase": "a38af43752da8ace428a4451928c48aaf45937f7",
-        "curatedAt": "2026-12-05T23:47:16.513187+00:00",
-        "nextAction": "Check full-corpus NoGo diagnostics on the analyzer layer, then the same-source TCP bulk benchmark stability. Apply results only to their exact inputs and retain the publication dependency on function-wide suppression removal.",
-        "recheckCondition": "NoGo matrix or bulk control completes, prerequisite source changes, or new review evidence.",
+        "sourceHead": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
+        "sourceBase": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
+        "curatedAt": "2026-12-06T12:59:34.135897+00:00",
+        "nextAction": "Collect the existing full ARM64 analyzer result. The source-only comparison matches the qualified patch. The bulk TCP same-source control showed early/late drift, so candidate timing awaits a better-controlled worker.",
+        "recheckCondition": "ARM64 analyzer reaches a terminal result, prerequisite source changes, or a better-controlled worker is available.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -193108,5 +193117,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T12:37:08.080833+00:00"
+  "updatedAt": "2026-12-06T12:59:34.135897+00:00"
 }
