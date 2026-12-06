@@ -471,7 +471,7 @@ there. The five non-KVM configurations can be qualified explicitly:
 
 ```sh
 bazel test --config=rbe --config=x86_64 \
-  --test_tag_filters=-requires-kvm //test/root:sandbox_posture_test_owned
+  //test/root:sandbox_posture_test_owned_without_kvm
 ```
 
 This selects ten test cases and leaves the two cases in
@@ -492,7 +492,7 @@ the existing `benchmarks/alpine` image. Runtime variants come from the public
 platform definitions, with the same `--profile` setting as Make. The full
 `//test/benchmarks/base:startup_test_owned` suite also declares KVM; that variant
 remains unqualified on hosted Firecracker workers and is excluded by this
-profile's `-requires-kvm` filter.
+`//test/benchmarks/base:startup_test_owned_without_kvm` suite.
 
 This is a functional smoke check, with no benchmark uploads or performance
 qualification. Failures remain errors, as in the presubmit pipeline. The
@@ -510,8 +510,8 @@ test/rbe/qualify.sh benchmarks
 `//test/benchmarks:continuous_tests` declares the 20 Docker workload selections
 on systrap, KVM and native runc, plus the direct OCI and shim lifecycle
 benchmarks on systrap and KVM. The hosted lane selects AMD64 systrap and runc:
-42 actions in all. Its `-requires-kvm` filter leaves 22 KVM actions
-unqualified. The full suite remains available to workers with KVM support.
+42 actions in all. The `continuous_tests_without_kvm` suite excludes the 22
+KVM actions. The full suite remains available to workers with KVM support.
 The existing startup smoke targets and their image cohort are separate.
 
 Each benchmark declaration retains the continuous pipeline's filter and
