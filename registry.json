@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:54:31.500Z",
+    "updatedAt": "2026-12-06T17:56:41Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141515,8 +141515,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...4d88782f1",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T17:54:31.500Z",
-      "summary": "Six existing checks passed the native cutover. The output-path split, linewriter guard and bound-call Checklocks changes are open upstream. The pinned rules_go upgrade is approved with citations and its native dependency license audit is running.",
+      "updatedAt": "2026-12-06T17:56:41Z",
+      "summary": "Six checks passed the native NoGo cutover. The three standalone PRs are open with passing DCO. The approved rules_go pin changes seven selected Go modules and the rules_go archive, so the verified dependency license inventory must be refreshed before opening its PR.",
       "links": [
         {
           "label": "Output-path split",
@@ -141535,7 +141535,7 @@
           "url": "https://github.com/tamird/gvisor/commit/56d291817"
         },
         {
-          "label": "Native dependency license audit",
+          "label": "License inventory drift",
           "url": "https://app.buildbuddy.io/invocation/4f1c9883-477a-4086-9a7e-5457455f03b4"
         },
         {
@@ -141721,6 +141721,10 @@
         {
           "label": "Native asmdecl and modernize corpus",
           "url": "https://app.buildbuddy.io/invocation/6bc152b4-4eb8-4ca2-8792-22856621fbf8"
+        },
+        {
+          "label": "Canonical license inventory refresh",
+          "url": "https://app.buildbuddy.io/invocation/0e0ef514-6d02-4265-a6e8-4d1d781ed09f"
         }
       ],
       "evidence": [
@@ -141831,7 +141835,7 @@
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
         "nextAction": "Finish dependency license verification and standalone reviews. Migrate remaining analyzers as their existing policies can be carried across.",
-        "recheckCondition": "License audit result or standalone review milestone.",
+        "recheckCondition": "Terminal license refresh result or standalone review milestone.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -147814,17 +147818,18 @@
       "repo": "tamird/rules_go",
       "group": "bazel",
       "title": "Scope builder environment settings to child commands",
-      "status": "Agent work",
-      "head": "89ec5c79e2600a5e544c6c1114ddb9d5ae797c3b",
+      "status": "Awaiting upstream review",
+      "head": "85ee6a6d12d3b6ec3e6e107ed5e336afc4f658c9",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
-      "updatedAt": "2026-12-06T17:51:50.027Z",
-      "summary": "Opened #4824 at the approved head. Its #4822 conflict is resolved in 85ee6a6d1, preserving the new non-Go inputs. Qualification is running.",
+      "updatedAt": "2026-12-06T17:56:41Z",
+      "summary": "Rebased #4824 on #4822 and preserved its non-Go analyzer inputs. Native NoGo and path-mapping qualification passed. Verified GitHub head, mergeability, and reviewer notice.",
       "followup": {
         "owner": "root",
-        "nextAction": "Verify the conflict resolution qualification, push it with an exact lease, and notify reviewers.",
-        "recheckCondition": "Native qualification finishes.",
+        "nextAction": "Follow upstream CI and review.",
+        "recheckCondition": "New CI result or review.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/e8c124b6-a3f2-4288-a760-59202e15b7ac"
+          "https://app.buildbuddy.io/invocation/e8c124b6-a3f2-4288-a760-59202e15b7ac",
+          "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7462027184"
         ]
       },
       "ref": "review/child-command-environments-next"
@@ -193309,5 +193314,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:54:31.500Z"
+  "updatedAt": "2026-12-06T17:56:41Z"
 }
