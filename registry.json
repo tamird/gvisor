@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T18:33:16.497Z",
+    "updatedAt": "2026-12-06T18:37:04Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141538,7 +141538,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...e6a11ab71",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T18:15:23.648Z",
+      "updatedAt": "2026-12-06T18:37:04Z",
       "summary": "The six-check cutover passed native NoGo and its combined license audit. #18254 replaces the closed renderer optimization #18247. #18259 is the standalone x/tools and Staticcheck update. #18258 documents the overlapping license rows.",
       "links": [
         {
@@ -141764,6 +141764,14 @@
         {
           "label": "Combined cutover license verification",
           "url": "https://app.buildbuddy.io/invocation/9f2713f3-5f58-403c-8285-6944edd87a51"
+        },
+        {
+          "label": "Native NoGo dependency action graph",
+          "url": "https://app.buildbuddy.io/invocation/74aff4f6-c595-4aa6-bc6d-48d41222bcb6"
+        },
+        {
+          "label": "Native all-dependency validation probe",
+          "url": "https://app.buildbuddy.io/invocation/d40f88e4-0cea-454d-944c-b3f1a41c55ba"
         }
       ],
       "evidence": [
@@ -141873,8 +141881,8 @@
         "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Follow upstream prerequisite checks and reviews. Drop shared license rows from the second upgrade after the first lands.",
-        "recheckCondition": "Prerequisite merge, review, or failed check.",
+        "nextAction": "Keep native NoGo workspace-scoped until a migration preserves analyzer-specific dependency coverage and the SDK source checks. On the BigQuery graph, global validation adds 263 external checks and exposes 151 existing third-party findings. The standard library remains a separate build action.",
+        "recheckCondition": "Prerequisite review or evidence of equivalent per-analyzer repository and SDK coverage.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -193388,5 +193396,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T18:33:16.497Z"
+  "updatedAt": "2026-12-06T18:37:04Z"
 }
