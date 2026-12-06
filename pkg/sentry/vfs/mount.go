@@ -488,16 +488,15 @@ func (vfs *VirtualFilesystem) ConnectMountAt(ctx context.Context, creds *auth.Cr
 	defer vfs.unlockMounts(ctx)
 	mp, err := vfs.lockMountpoint(vd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
 	if mp.mount.neverConnected() || mp.mount.umounted {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
+		vfs.unlockMountpoint(mp)
 		return linuxerr.EINVAL
 	}
 	if mp.dentry == mnt.root {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
+		vfs.unlockMountpoint(mp)
 		return linuxerr.EBUSY
 	}
 	return vfs.attachTreeLocked(ctx, mnt, mp, false)
@@ -574,13 +573,13 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 	targetCleanup.Release()
 	mp, err := vfs.lockMountpoint(targetVd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
-	unlockMountpoint := true
+	releaseMountpoint := true
 	defer func() {
-		if unlockMountpoint {
-			mp.dentry.mu.Unlock()
-			vfs.delayDecRef(mp)
+		if releaseMountpoint {
+			vfs.unlockMountpoint(mp)
 		}
 	}()
 
@@ -624,24 +623,23 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 		}
 	}
 
-	unlockMountpoint = false
+	releaseMountpoint = false
 	return vfs.attachTreeLocked(ctx, sourceVd.mount, mp, true /* tryMove */)
 }
 
-// lockMountpoint returns VirtualDentry with a locked Dentry. If vd is a
+// lockMountpoint returns a VirtualDentry with a locked Dentry. If vd is a
 // mountpoint, the method returns a VirtualDentry with a locked Dentry that is
 // the top most mount stacked on that Dentry. This method consumes a reference
-// on vd and returns a VirtualDentry with an extra reference. It is analogous to
-// fs/namespace.c:do_lock_mount() in Linux.
+// on vd and returns a VirtualDentry with an extra reference, including on
+// error. It is analogous to fs/namespace.c:do_lock_mount() in Linux.
 //
 // +checklocks:vfs.mountMu
-func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (VirtualDentry, error) {
+// +checklocksacquire:mp.dentry.mu
+func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (mp VirtualDentry, err error) {
 	vd.dentry.mu.Lock()
 	for {
 		if vd.mount.umounted || vd.dentry.dead {
-			vd.dentry.mu.Unlock()
-			vfs.delayDecRef(vd)
-			return VirtualDentry{}, linuxerr.ENOENT
+			return vd, linuxerr.ENOENT
 		}
 		// vd might have been mounted over between vfs.GetDentryAt() and
 		// vfs.mountMu.Lock().
@@ -670,6 +668,15 @@ func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (VirtualDentry, e
 		vd.dentry.mu.Lock()
 	}
 	return vd, nil
+}
+
+// unlockMountpoint releases the dentry lock and schedules the reference drop.
+//
+// +checklocks:vfs.mountMu
+// +checklocksrelease:mp.dentry.mu
+func (vfs *VirtualFilesystem) unlockMountpoint(mp VirtualDentry) {
+	mp.dentry.mu.Unlock()
+	vfs.delayDecRef(mp)
 }
 
 // CloneMountAt returns a new mount with the same fs, specified root and
@@ -868,13 +875,13 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	targetVd.IncRef() // consumed by lockMountpoint
 	mp, err := vfs.lockMountpoint(targetVd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
-	unlockMountpoint := true
+	releaseMountpoint := true
 	defer func() {
-		if unlockMountpoint {
-			mp.dentry.mu.Unlock()
-			vfs.delayDecRef(mp)
+		if releaseMountpoint {
+			vfs.unlockMountpoint(mp)
 		}
 	}()
 	// sourceVd.mount must not be umounted, regardless of the filesystem type
@@ -904,7 +911,7 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	if err != nil {
 		return err
 	}
-	unlockMountpoint = false
+	releaseMountpoint = false
 
 	vfs.delayDecRef(clone)
 	clone.locked = false
@@ -1731,6 +1738,7 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	defer vfs.unlockMounts(ctx)
 	putOld, err := vfs.lockMountpoint(putOldVd)
 	if err != nil {
+		vfs.unlockMountpoint(putOld)
 		return
 	}
 	vfs.delayDecRef(putOld)
