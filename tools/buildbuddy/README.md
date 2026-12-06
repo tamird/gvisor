@@ -4,6 +4,30 @@ The optional `buildbuddy` configuration enables remote execution and a shared
 action cache. `buildbuddy-cache` enables only the shared cache. Both keep the
 repository's target toolchains and architecture configurations.
 
+## Run qualification on BuildBuddy
+
+In the fork's BuildBuddy Workflows page, dispatch **Bazel qualification** for
+the trusted branch and exact commit to test. Set these environment inputs:
+
+| Input | Value |
+| --- | --- |
+| `QUALIFICATION_ARCH` | `amd64` or `arm64` |
+| `QUALIFICATION_TARGETS` | Space-separated Bazel labels or patterns beginning with `//` |
+| `QUALIFICATION_SUITE` | `correctness` for selected targets, or `nogo` with `//...` for the full NoGo corpus |
+
+The workflow runs `bazel test --keep_going` with shared caching and remote test
+execution. Use the child Bazel invocation for target results and test logs.
+The **Bazel source lint** action runs both repository lint entry points.
+
+For a same-source timing check, **Bazel benchmark repeatability** accepts
+`QUALIFICATION_TARGET` and `QUALIFICATION_BENCHMARK` (a Go benchmark regex).
+It runs 12 fresh test processes pinned to one CPU on the workflow VM and reuses
+remote build outputs. Set `QUALIFICATION_REPETITIONS=1` for a preflight.
+Repeatability is workload-specific. Use a controlled before/after comparison
+after the workload passes same-source repeatability.
+
+## Run Bazel directly
+
 Build the standard Bazel credential helper once:
 
 ```sh
