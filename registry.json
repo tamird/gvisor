@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T14:24:45.158204+00:00",
+    "updatedAt": "2026-12-06T14:31:08.224164+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2416,12 +2416,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
-      "summary": "Public #15064 acf93596 remains conflicting. Stored native run44647566688 failed setup_container fork/exec permission denied before gtest, so gives no socket-pair observation. Separate successor44677579344 explicitly passed systrap PacketMmapTest.MmapCopy; other two successful successors lack test.log. Local include-context repair b5dfa41287 is equivalent across seven paths but unsigned/noDCO/unpushed and held. Existing feature-performance/release/publication limits remain.",
+      "updatedAt": "2026-12-06T14:31:08.224164+00:00",
+      "summary": "Public #15064 still conflicts. PacketMmapTest.MmapCopy passed without a skip on native Linux, using the exact public-head gtest binary in a private loopback namespace. The prior systrap pass is retained. Native proof covers SOCK_RAW. Feature-wide performance and the public conflict remain open.",
       "followup": {
-        "disposition": "Public #15064 acf93596 remains conflicting. Stored native run44647566688 failed setup_container fork/exec permission denied before gtest, so gives no socket-pair observation. Separate successor44677579344 explicitly passed systrap PacketMmapTest.MmapCopy; other two successful successors lack test.log. Local include-context repair b5dfa41287 is equivalent across seven paths but unsigned/noDCO/unpushed and held. Existing feature-performance/release/publication limits remain.",
-        "owner": "packet_copy_feedback",
-        "nextAction": "Existing packet_copy_feedback owner resolves native Linux test admission through established CI before drawing socket-family behavior conclusions. Preserve the positive systrap case and original release/feature-performance/worker/source-publication holds. Local b5 repair is not approved for publication by this update; no unchanged retry, source push or outreach.",
+        "disposition": "Public #15064 still conflicts. PacketMmapTest.MmapCopy passed without a skip on native Linux, using the exact public-head gtest binary in a private loopback namespace. The prior systrap pass is retained. Native proof covers SOCK_RAW. Feature-wide performance and the public conflict remain open.",
+        "owner": "root",
+        "nextAction": "Reuse the exact native SOCK_RAW result. Continue qualification of the remaining feature behavior and performance before public source review. Preserve the held rebase and release conditions.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2442,8 +2442,8 @@
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
         "observedAt": "2026-11-20T00:43:57.063788+00:00",
-        "recheckCondition": "Actual native test admission/behavior evidence, required feature-performance/worker evidence or existing source/publication decision.",
-        "curatedAt": "2026-12-05T04:16:33.804352+00:00",
+        "recheckCondition": "Additional exact behavioral or performance evidence, a changed public head, or source review.",
+        "curatedAt": "2026-12-06T14:31:08.224164+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -2451,7 +2451,9 @@
           "error": "setup_container fork/exec: permission denied",
           "socketPairObservations": false,
           "scope": "Native Linux case did not reach gtest; not a behavioral result",
-          "provenance": "Root retained exact test.log, artifact unexpired"
+          "provenance": "Root retained exact test.log, artifact unexpired",
+          "successor": "https://app.buildbuddy.io/invocation/523f5707-0561-4198-b505-7264cf9b9988",
+          "successorResult": "Native Linux SOCK_RAW, one named gtest passed with no skips. Retained XML. The previous wrapper failed before gtest."
         },
         "retainedSystrapEvidence": {
           "successfulSuccessorRuns": [
@@ -2492,6 +2494,10 @@
         {
           "label": "Published post-16046 rebase",
           "url": "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c"
+        },
+        {
+          "label": "Exact-head native Linux MmapCopy passed without skips",
+          "url": "https://app.buildbuddy.io/invocation/523f5707-0561-4198-b505-7264cf9b9988"
         }
       ],
       "dcoAmendment": {
@@ -193263,5 +193269,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T14:24:45.158204+00:00"
+  "updatedAt": "2026-12-06T14:31:08.224164+00:00"
 }
