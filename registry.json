@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T11:36:27.811627+00:00",
+    "updatedAt": "2026-12-06T11:45:05.945772+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114621,8 +114621,8 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T11:36:27.811627+00:00",
-      "summary": "The exact public head f069808da is conflicted. Fork candidate 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer iperf control completed 24 pairs and detected no arm or time difference. Exact baseline and candidate are in functional preflight before the timed same-path comparison.",
+      "updatedAt": "2026-12-06T11:45:05.945772+00:00",
+      "summary": "Public head f069808da is conflicted. Fork 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer 24-pair same-source control detected no arm or time difference. Both releases passed upload/download admission on the same runtime path; the full paired comparison is running.",
       "evidence": [
         {
           "label": "Published TCP timer wakeup fix",
@@ -114659,14 +114659,22 @@
         {
           "label": "Exact baseline and candidate runtime-path preflight",
           "url": "https://app.buildbuddy.io/invocation/3d28fd13-70d0-406c-a07d-38650e2909ed"
+        },
+        {
+          "label": "Same-path baseline and candidate upload/download preflight passed",
+          "url": "https://app.buildbuddy.io/invocation/c239b820-6f70-417e-984e-9bcf78d65279"
+        },
+        {
+          "label": "Exact dual-release 24-pair iperf comparison",
+          "url": "https://app.buildbuddy.io/invocation/e04bca0b-1ade-4d6c-b514-b792e8b0c98a"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "f069808da1b9876130c7a853fe2fbb9f815d8519",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The exact public head f069808da is conflicted. Fork candidate 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer iperf control completed 24 pairs and detected no arm or time difference. Exact baseline and candidate are in functional preflight before the timed same-path comparison.",
-        "nextAction": "Advance to a same-path candidate throughput comparison if the preflight proves both releases execute correctly and leave no containers behind. Use both transfer directions and inspect time drift.",
+        "disposition": "Public head f069808da is conflicted. Fork 8bf3b74b3 passed tcp_test and reduced connection setup from 163 to 150 allocations against its prerequisite. The fixed-transfer 24-pair same-source control detected no arm or time difference. Both releases passed upload/download admission on the same runtime path; the full paired comparison is running.",
+        "nextAction": "Read the completed same-path paired benchmark and its baseline and candidate time controls before requesting source publication review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -114691,7 +114699,7 @@
           "https://app.buildbuddy.io/invocation/2184df10-781a-452b-ad2f-2805eb1c753b"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Exact dual-release preflight reaches terminal state or native source changes.",
+        "recheckCondition": "Paired benchmark reaches terminal state or exact source changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -114810,7 +114818,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Exact dual-release preflight reaches terminal state or native source changes."
+      "recheckCondition": "Paired benchmark reaches terminal state or exact source changes."
     },
     {
       "id": "pr:17287",
@@ -170358,8 +170366,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T11:36:27.811627+00:00",
-      "summary": "The function-wide Checklocks suppression removal at ac83a7d66 keeps the original checkpoint scan with one line-level exception. Focused pgalloc tests and independent review passed. VFS, overlay, pipe, sync and locking suites passed on both architectures. Three systrap mount and pivot-root targets passed on AMD64.",
+      "updatedAt": "2026-12-06T11:45:05.945772+00:00",
+      "summary": "Checklocks candidate ac83a7d66 passed the scoped Go suites on both architectures, systrap mount and pivot-root, and directfs splice. The exact baseline reproduced overlay splice startup EBUSY. In 24 lifecycle samples per arm, benchstat detected no candidate difference in empty-container startup, checkpoint or restore. Candidate startup interval was ±9%.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170740,7 +170748,7 @@
           ]
         }
       ],
-      "nextStep": "Consume the same-worker lifecycle comparison when it finishes. The completed identical-release control detected no adjusted arm, order or time effect over 24 pairs. Its ±2–4% median intervals limit sensitivity to small regressions. The separate pipe and network paths still need scoped performance evidence.",
+      "nextStep": "Retain both lifecycle and splice outcomes. Overlay splice requires a runner that can remount the test root. Cover remaining executable pipe and filesystem changes before publication review. The TBF per-packet benchmarks exclude the constructor changed by this stack.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170849,9 +170857,21 @@
         {
           "label": "Co-located lifecycle baseline controls and candidate comparison",
           "url": "https://app.buildbuddy.io/invocation/a6995aae-75ce-4832-805a-3bc0bd8fa993"
+        },
+        {
+          "label": "Same-worker startup, checkpoint and restore benchstat, 24 samples per arm",
+          "url": "https://app.buildbuddy.io/invocation/46123649-53f9-424d-8d8b-afe1337306d2"
+        },
+        {
+          "label": "Directfs splice pass and overlay startup failure",
+          "url": "https://app.buildbuddy.io/invocation/39643f24-e851-4ba8-8113-6d72f6a465e2"
+        },
+        {
+          "label": "Exact baseline reproduces overlay EBUSY before splice",
+          "url": "https://app.buildbuddy.io/invocation/2f75a026-8fd8-4a21-868a-0c2da78b1103"
         }
       ],
-      "recheckCondition": "Comparison reaches terminal state or source/review evidence changes.",
+      "recheckCondition": "Overlay runner capability changes, scoped source-bound performance evidence, or substantive source/reviewer feedback.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Coordinate the existing technical nextStep and its blockers; preserve technical ownership, explicit holds and contributor decisions.",
@@ -193052,5 +193072,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T11:36:27.811627+00:00"
+  "updatedAt": "2026-12-06T11:45:05.945772+00:00"
 }
