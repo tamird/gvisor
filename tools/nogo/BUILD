@@ -44,5 +44,8 @@ bzl_library(
 nogo(
     name = "source_analyzers",
     visibility = ["//visibility:public"],
-    deps = ["@org_golang_x_tools//go/analysis/passes/framepointer"],
+    deps = [
+        "@org_golang_x_tools//go/analysis/passes/atomicalign",
+        "@org_golang_x_tools//go/analysis/passes/framepointer",
+    ],
 )
