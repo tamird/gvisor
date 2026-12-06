@@ -20,7 +20,6 @@ import (
 	"reflect"
 
 	"golang.org/x/tools/go/analysis"
-	"golang.org/x/tools/go/analysis/passes/asmdecl"
 	"golang.org/x/tools/go/analysis/passes/assign"
 	"golang.org/x/tools/go/analysis/passes/atomic"
 	"golang.org/x/tools/go/analysis/passes/bools"
@@ -136,7 +135,6 @@ func register(analyzerSet map[*analysis.Analyzer]analyzer, a analyzer) {
 
 func init() {
 	// Standard & internal analyzers.
-	register(allAnalyzers, &plainAnalyzer{asmdecl.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{assign.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{atomic.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{bools.Analyzer})
