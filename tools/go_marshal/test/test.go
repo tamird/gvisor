@@ -24,6 +24,7 @@ import (
 // Type1 is a test data type.
 //
 // +marshal slice:Type1Slice
+//nolint:fieldalignment // Type1 exercises non-packed multi-field and padding marshal layouts.
 type Type1 struct {
 	a    Type2
 	x, y int64 // Multiple field names.
