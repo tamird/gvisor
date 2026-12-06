@@ -28,12 +28,14 @@ import (
 	"go/token"
 	"go/types"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
 
 	"golang.org/x/tools/go/analysis"
+	"golang.org/x/tools/go/gcexportdata"
 )
 
 var (
@@ -307,6 +309,23 @@ func matchRegexp(pass *analysis.Pass, pos func() token.Pos, re *regexp.Regexp, t
 	return m, m != nil
 }
 
+// loadCompilerABI probes the complete SDK archive. The dependency's copy
+// of internal/abi only contains declarations reachable from its own exports.
+func loadCompilerABI() (*types.Package, error) {
+	suffix := os.Getenv("GOOS") + "_" + os.Getenv("GOARCH")
+	path := filepath.Join(os.Getenv("GOROOT"), "pkg", suffix, "internal", "abi.a")
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	reader, err := gcexportdata.NewReader(file)
+	if err != nil {
+		return nil, err
+	}
+	return gcexportdata.Read(reader, token.NewFileSet(), make(map[string]*types.Package), "internal/abi")
+}
+
 // buildExpected builds the expected value.
 func buildExpected(pass *analysis.Pass, pos func() token.Pos, factName, pkgName, objName string) (string, bool) {
 	// First, resolve the package.
@@ -323,16 +342,18 @@ func buildExpected(pass *analysis.Pass, pos func() token.Pos, factName, pkgName,
 		ok bool
 	)
 	if !pass.ImportPackageFact(pkg, &c) {
-		// rules_go builds the standard library without NoGo facts. The
-		// imported compiler types still describe the ABI layout.
-		root, _, _ := strings.Cut(objName, ".")
-		object := pkg.Scope().Lookup(root)
-		if pkg.Path() != "internal/abi" || object == nil {
+		if pkg.Path() != "internal/abi" {
 			pass.Reportf(pos(), "constant package facts for %q are unavailable", pkg.Path())
 			return "", false
 		}
+		exported, err := loadCompilerABI()
+		if err != nil {
+			pass.Reportf(pos(), "reading internal/abi compiler export data: %v", err)
+			return "", false
+		}
+		root, _, _ := strings.Cut(objName, ".")
 		c = newConstants()
-		c.walkObject(pass, []string{root}, object)
+		c.walkObject(pass, []string{root}, exported.Scope().Lookup(root))
 	}
 
 	// Finally, format appropriately.
