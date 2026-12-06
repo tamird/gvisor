@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T12:04:26.948742+00:00",
+    "updatedAt": "2026-12-06T12:37:08.080833+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145541,14 +145541,14 @@
       "id": "branch:checklocks-direct-trylock",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-direct-trylock",
-      "head": "0ae8348b34432f896c5f8247af32d62d581c01f5",
+      "ref": "qualification/checklocks-try-acquire-after-removal",
+      "head": "8367d079ca34996124b3a00f1a14f87447176986",
       "title": "Track explicit try-acquire annotations",
-      "url": "https://github.com/tamird/gvisor/commit/0ae8348b34432f896c5f8247af32d62d581c01f5",
+      "url": "https://github.com/tamird/gvisor/commit/8367d079ca34996124b3a00f1a14f87447176986",
       "group": "analysis",
       "status": "Held for prerequisite layering",
-      "updatedAt": "2026-12-05T23:47:16.513187+00:00",
-      "summary": "Exact 0ae8348b34 opening/DCO ask is retired after the user reordered prerequisites: remove function-level suppression first, close remaining RWMutex analyzer gaps, then revisit try-acquire. Root owns the global migration. Existing fork results are intermediate evidence; no new approval ask or upstream publication.",
+      "updatedAt": "2026-12-06T12:37:08.080833+00:00",
+      "summary": "Integrated explicit try-acquire after function-wide suppression removal. Unknown returns require an explicit line-level assertion for an opaque primitive. The TCP endpoint wrapper and four TCP/tmpfs line suppressions are gone. Focused TCP and tmpfs runtime and NoGo checks passed on AMD64 and ARM64.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -145601,15 +145601,35 @@
         {
           "label": "Final formatting passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/47580063492"
+        },
+        {
+          "label": "Focused analyzer and synchronization checks",
+          "url": "https://app.buildbuddy.io/invocation/77f12e99-26bf-4560-b127-38dedebfb940"
+        },
+        {
+          "label": "TCP and tmpfs runtime and NoGo on AMD64",
+          "url": "https://app.buildbuddy.io/invocation/952300d6-99e6-4745-8bb7-f6570dcc31c4"
+        },
+        {
+          "label": "TCP and tmpfs runtime and NoGo on ARM64",
+          "url": "https://app.buildbuddy.io/invocation/1c34c3fb-2f62-45c6-945c-c43feb6669ba"
+        },
+        {
+          "label": "Full analyzer corpus",
+          "url": "https://app.buildbuddy.io/invocation/32496c53-8386-4fc5-867a-d101e1e0144e"
+        },
+        {
+          "label": "Bulk TCP same-source control",
+          "url": "https://app.buildbuddy.io/invocation/3ce55693-a0eb-46d0-836a-7ea9275a1759"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0ae8348b34432f896c5f8247af32d62d581c01f5",
-        "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "sourceHead": "8367d079ca34996124b3a00f1a14f87447176986",
+        "sourceBase": "a38af43752da8ace428a4451928c48aaf45937f7",
         "curatedAt": "2026-12-05T23:47:16.513187+00:00",
-        "nextAction": "Root completes function-level suppression removal, then remaining RWMutex analyzer gaps, then prepares and qualifies try-acquire on that foundation.",
-        "recheckCondition": "Global removal and remaining RWMutex analyzer prerequisites qualified; revised try-acquire source ready for review.",
+        "nextAction": "Check full-corpus NoGo diagnostics on the analyzer layer, then the same-source TCP bulk benchmark stability. Apply results only to their exact inputs and retain the publication dependency on function-wide suppression removal.",
+        "recheckCondition": "NoGo matrix or bulk control completes, prerequisite source changes, or new review evidence.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -193088,5 +193108,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T12:04:26.948742+00:00"
+  "updatedAt": "2026-12-06T12:37:08.080833+00:00"
 }
