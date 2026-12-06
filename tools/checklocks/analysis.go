@@ -440,8 +440,12 @@ func (pc *passContext) checkGuards(inst almostInst, value, from ssa.Value, acces
 			pc.maybeFail(inst.Pos(), "non-atomic write of field %s, writes must still be atomic with locks held (locks: %s)", accessObj.Name(), ls.String())
 		}
 	case atomicDisallow:
-		// If atomic analysis is not enabled, skip.
 		if !enableAtomic {
+			break
+		}
+		// atomicbitops implements atomic and explicitly racy operations on
+		// its own storage. Its callers still need to follow field contracts.
+		if accessObj.Pkg() == pc.pass.Pkg && pc.pass.Pkg.Path() == "gvisor.dev/gvisor/pkg/atomicbitops" {
 			break
 		}
 		// Check that this is *not* used atomically.
