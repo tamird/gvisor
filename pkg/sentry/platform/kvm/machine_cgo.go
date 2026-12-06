@@ -13,7 +13,6 @@
 // limitations under the License.
 
 //go:build cgo && amd64
-// +build cgo,amd64
 
 package kvm
 
