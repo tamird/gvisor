@@ -55,6 +55,8 @@ func getDataSize(maxRanges, maxParallel uint32, mode int) uint32 {
 
 // ioEndpoint wraps a flipcall.Endpoint used for file I/O with the ability to
 // read/write file I/O fields in the connection packet window.
+// The integer addresses from Endpoint.DataAddr refer to the mmap-backed
+// packet window and are converted to pointers before accessing its fields.
 type ioEndpoint struct {
 	flipcall.Endpoint
 
@@ -68,38 +70,34 @@ func (ioep *ioEndpoint) Destroy() {
 	ioep.Endpoint.Destroy()
 }
 
-func (ioep *ioEndpoint) dataPointer() unsafe.Pointer {
-	return unsafe.Pointer(ioep.DataAddr()) //nolint:unsafeptr // The packet window is backed by mmap.
-}
-
 func (ioep *ioEndpoint) readRequestHeader() *readRequestHeader {
-	return (*readRequestHeader)(ioep.dataPointer())
+	return (*readRequestHeader)(unsafe.Pointer(ioep.DataAddr())) //nolint:unsafeptr
 }
 
 func (ioep *ioEndpoint) writeRequestHeader() *writeRequestHeader {
-	return (*writeRequestHeader)(ioep.dataPointer())
+	return (*writeRequestHeader)(unsafe.Pointer(ioep.DataAddr())) //nolint:unsafeptr
 }
 
 func (ioep *ioEndpoint) ioResponseHeader() *ioResponseHeader {
-	return (*ioResponseHeader)(ioep.dataPointer())
+	return (*ioResponseHeader)(unsafe.Pointer(ioep.DataAddr())) //nolint:unsafeptr
 }
 
 // resetForReadSubmissions prepares ioep to read or write read submissions using
 // calls to ioep.scanReadSubmissionHeader() and ioep.scanFileRanges().
 func (ioep *ioEndpoint) resetForReadSubmissions() {
-	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(readRequestHeader{}))
+	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(readRequestHeader{})) //nolint:unsafeptr
 }
 
 // resetForWriteSubmissions prepares ioep to read or write write submissions using
 // calls to ioep.scanWriteSubmissionHeader() and ioep.scanFileRanges().
 func (ioep *ioEndpoint) resetForWriteSubmissions() {
-	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(writeRequestHeader{}))
+	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(writeRequestHeader{})) //nolint:unsafeptr
 }
 
 // resetForCompletions prepares ioep to read or write I/O completions using
 // calls to ioep.scanCompletion().
 func (ioep *ioEndpoint) resetForCompletions() {
-	ioep.ptr = unsafe.Add(ioep.dataPointer(), unsafe.Sizeof(ioResponseHeader{}))
+	ioep.ptr = unsafe.Pointer(ioep.DataAddr() + unsafe.Sizeof(ioResponseHeader{})) //nolint:unsafeptr
 }
 
 // scanReadSubmissionHeader returns a pointer to the readSubmissionHeader at the
@@ -138,14 +136,11 @@ func (ioep *ioEndpoint) ptrAdd(n uintptr) unsafe.Pointer {
 		panic("stateipc.ioEndpoint.ptr advanced while 0 (missing reset or at end of packet window)")
 	}
 	end := uintptr(ptr) + n
-	dataEnd := ioep.DataEndAddr()
-	if end == dataEnd {
-		ioep.ptr = nil
-		return ptr
-	}
-	if dataStart := ioep.DataAddr(); end > dataEnd || end < dataStart {
+	if dataEnd := ioep.DataEndAddr(); end == dataEnd {
+		end = 0
+	} else if dataStart := ioep.DataAddr(); end > dataEnd || end < dataStart {
 		panic(fmt.Sprintf("stateipc.ioEndpoint.ptr advanced %d bytes to %#x, outside datagram [%#x, %#x)", n, end, dataStart, dataEnd))
 	}
-	ioep.ptr = unsafe.Add(ptr, n)
+	ioep.ptr = unsafe.Pointer(end) //nolint:unsafeptr // end indexes the mapping or is the nil sentinel.
 	return ptr
 }
