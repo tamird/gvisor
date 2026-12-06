@@ -124,17 +124,22 @@ type handshake struct {
 
 // timerHandler returns a clock callback for the handshake backoff timer.
 func timerHandler(e *Endpoint, f func() tcpip.Error) func() {
-	return func() { e.handleTimer(f) }
+	return func() { e.handleTimer(nil, f) }
 }
 
-// handleTimer invokes f with the endpoint mutex held. A timer error closes
-// the connection and notifies waiters. Otherwise, schedule pending segments.
+// handleTimer consumes any pending clock wake and runs a due handler with
+// the endpoint mutex held. The handshake backoff timer passes nil because
+// it tracks its deadline separately.
 //
 // The caller holds no sender RTT mutex. checklocks cannot express that
 // exclusion on the sender captured by f.
-func (e *Endpoint) handleTimer(f func() tcpip.Error) {
+func (e *Endpoint) handleTimer(timer *timer, f func() tcpip.Error) {
 	e.mu.Lock()
-	if err := f(); err != nil {
+	var err tcpip.Error
+	if timer == nil || timer.consumeClockWake() {
+		err = f()
+	}
+	if err != nil {
 		e.lastErrorMu.Lock()
 		// If the handler timed out and we have a lastError recorded (maybe due
 		// to an ICMP message received), promote it to be the hard error.
@@ -1407,6 +1412,12 @@ func (e *Endpoint) handleSegmentLocked(s *segment) (cont bool, err tcpip.Error) 
 	}
 
 	return true, nil
+}
+
+func (e *Endpoint) initKeepaliveTimer() {
+	e.keepalive.timer.init(e.stack.Clock(), func() {
+		e.handleTimer(&e.keepalive.timer, e.keepaliveTimerExpired)
+	})
 }
 
 // keepaliveTimerExpired is called when the keepaliveTimer fires. We send TCP

@@ -19,21 +19,15 @@ import (
 	"time"
 
 	"gvisor.dev/gvisor/pkg/sleep"
-	"gvisor.dev/gvisor/pkg/tcpip"
 	"gvisor.dev/gvisor/pkg/tcpip/faketime"
 )
-
-// newTestTimer lets tests observe the clock wake separately from the TCP
-// handler that would run after acquiring the endpoint mutex.
-func newTestTimer(clock tcpip.Clock, wake func()) timer {
-	return timer{clock: clock, state: timerStateDisabled, callback: wake}
-}
 
 func TestCleanup(t *testing.T) {
 	clock := faketime.NewManualClock()
 	for _, armed := range []bool{false, true} {
 		w := sleep.Waker{}
-		tmr := newTestTimer(clock, w.Assert)
+		var tmr timer
+		tmr.init(clock, w.Assert)
 		if armed {
 			tmr.enable(time.Second)
 		}
@@ -57,7 +51,7 @@ func TestPostponedTimerExpiresOnce(t *testing.T) {
 	clock := faketime.NewManualClock()
 	var wakes, expirations int
 	var tmr timer
-	tmr = newTestTimer(clock, func() {
+	tmr.init(clock, func() {
 		wakes++
 		if tmr.consumeClockWake() {
 			expirations++

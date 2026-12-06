@@ -274,6 +274,25 @@ type rtt struct {
 	TCPRTTState
 }
 
+func (s *sender) initTimers() {
+	clock := s.ep.stack.Clock()
+	s.resendTimer.init(clock, func() {
+		s.ep.handleTimer(&s.resendTimer, s.retransmitTimerExpired)
+	})
+	s.reorderTimer.init(clock, func() {
+		s.ep.handleTimer(&s.reorderTimer, s.rc.reorderTimerExpired)
+	})
+	s.probeTimer.init(clock, func() {
+		s.ep.handleTimer(&s.probeTimer, s.probeTimerExpired)
+	})
+	s.corkTimer.init(clock, func() {
+		s.ep.handleTimer(&s.corkTimer, s.corkTimerExpired)
+	})
+	s.ackTimer.init(clock, func() {
+		s.ep.handleTimer(&s.ackTimer, s.ackTimerExpired)
+	})
+}
+
 // initSender creates a new sender while the endpoint is locked. Its helpers
 // may acquire the new sender's RTT mutex, which cannot be held by the caller.
 // This imposes no exclusion on the previous ep.snd's RTT mutex.
@@ -324,11 +343,7 @@ func initSender(ep *Endpoint, iss, irs seqnum.Value, sndWnd seqnum.Size, mss uin
 		ep.snd.SndWndScale = uint8(sndWndScale)
 	}
 
-	ep.snd.resendTimer.init(ep.snd.ep, ep.snd.retransmitTimerExpired)
-	ep.snd.reorderTimer.init(ep.snd.ep, ep.snd.rc.reorderTimerExpired)
-	ep.snd.probeTimer.init(ep.snd.ep, ep.snd.probeTimerExpired)
-	ep.snd.corkTimer.init(ep.snd.ep, ep.snd.corkTimerExpired)
-	ep.snd.ackTimer.init(ep.snd.ep, ep.snd.ackTimerExpired)
+	ep.snd.initTimers()
 
 	ep.snd.updateMaxPayloadSize(int(ep.snd.ep.route.MTU()), 0)
 	// Initialize SACK Scoreboard after updating max payload size as we use
