@@ -59,8 +59,8 @@ type lockState struct {
 	// bindings substitutes parameters and captured addresses at inline calls.
 	bindings map[ssa.Value]ssa.Value
 
-	// conditions holds the outcomes of branches on immutable parameters.
-	conditions map[*ssa.Parameter]bool
+	// conditions holds branch outcomes for the current evaluation of SSA values.
+	conditions map[ssa.Value]bool
 
 	// stored maps resolved memory addresses to their known contents. Reads
 	// cache the initial contents, so a join can distinguish unchanged memory
@@ -115,7 +115,7 @@ func newLockState() *lockState {
 		lockedMutexes: make(map[string]lockInfo),
 		aliases:       make(map[string]string),
 		bindings:      make(map[ssa.Value]ssa.Value),
-		conditions:    make(map[*ssa.Parameter]bool),
+		conditions:    make(map[ssa.Value]bool),
 		stored:        make(map[string]valueIdentity),
 		memoryIDs:     new(atomic.Uint64),
 		valueIDs:      &valueIDAllocator{ids: make(map[ssa.Value]uint64)},
@@ -408,13 +408,14 @@ func localAddress(addr ssa.Value, seen map[ssa.Value]struct{}) bool {
 	return true
 }
 
-// booleanValue resolves constants, tested parameters and private local snapshots.
+// booleanValue resolves constants, tested conditions and private local snapshots.
 // Unknown conditions still require analysis of both successors.
 func (l *lockState) booleanValue(v ssa.Value) (bool, bool) {
-	switch x := l.bound(v).(type) {
-	case *ssa.Parameter:
-		value, ok := l.conditions[x]
-		return value, ok
+	v = l.bound(v)
+	if value, ok := l.conditions[v]; ok {
+		return value, true
+	}
+	switch x := v.(type) {
 	case *ssa.Const:
 		if x.Value != nil && x.Value.Kind() == constant.Bool {
 			return constant.BoolVal(x.Value), true
@@ -473,7 +474,7 @@ func (l *lockState) intersect(other *lockState) {
 	})
 	maps.DeleteFunc(l.aliases, func(key, value string) bool { return other.aliases[key] != value })
 	maps.DeleteFunc(l.bindings, func(key, value ssa.Value) bool { return other.bindings[key] != value })
-	maps.DeleteFunc(l.conditions, func(key *ssa.Parameter, value bool) bool {
+	maps.DeleteFunc(l.conditions, func(key ssa.Value, value bool) bool {
 		otherValue, ok := other.conditions[key]
 		return !ok || value != otherValue
 	})

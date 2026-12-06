@@ -959,6 +959,13 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
+		if value, ok := inst.(*ssa.BinOp); ok {
+			if _, tracked := ls.conditions[value]; tracked {
+				// A loop can evaluate the same SSA comparison again.
+				ls.modify()
+				delete(ls.conditions, value)
+			}
+		}
 		rv, rls = pc.checkInstruction(inst, ls)
 		if rls != nil {
 			// Inline calls transfer their locks back to the caller. Only
@@ -1036,14 +1043,25 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		}
 	}
 
-	// A captured Boolean may make an inline closure's branch impossible,
-	// such as an idempotent unlock called explicitly and again by defer.
-	var condition *ssa.Parameter
-	var known bool
-	var value bool
+	// A known condition can rule out one successor. Track comparisons
+	// and parameters so a later branch can use the same decision.
+	var condition ssa.Value
+	var value, known, negated bool
 	if branch, ok := block.Instrs[len(block.Instrs)-1].(*ssa.If); ok {
 		value, known = ls.booleanValue(branch.Cond)
-		condition, _ = ls.bound(branch.Cond).(*ssa.Parameter)
+		cond := ls.bound(branch.Cond)
+		for {
+			not, ok := cond.(*ssa.UnOp)
+			if !ok || not.Op != token.NOT {
+				break
+			}
+			cond = ls.bound(not.X)
+			negated = !negated
+		}
+		switch cond.(type) {
+		case *ssa.Parameter, *ssa.BinOp:
+			condition = cond
+		}
 	}
 	// Analyze all possible successors.
 	for i, succ := range block.Succs {
@@ -1055,7 +1073,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		if !known && condition != nil {
 			next = ls.fork()
 			next.modify()
-			next.conditions[condition] = branchValue
+			next.conditions[condition] = branchValue != negated
 		}
 		// Collect possible return values, and make sure that the lock
 		// state aligns with any return value that we may have found
