@@ -762,13 +762,13 @@ func directInvocation(inst ssa.Instruction, fn ssa.Value) bool {
 
 // checkEscapedFunction checks a function without borrowing its caller's locks,
 // even if an earlier inline invocation already analyzed it with those locks.
-func (pc *passContext) checkEscapedFunction(fn *ssa.Function, lff *lockFunctionFacts) {
+func (pc *passContext) checkEscapedFunction(fn *ssa.Function, lff *lockFunctionFacts, pos token.Pos) {
 	if _, ok := pc.escapedFunctions[fn]; ok {
 		return
 	}
 	pc.escapedFunctions[fn] = struct{}{}
 	nlff := lockFunctionFacts{Ignore: lff.Ignore}
-	pc.checkFunction(nil, fn, &nlff, nil, true /* force */)
+	pc.checkFunction(&positionedCall{pos: pos, args: ssa.CallCommon{Value: fn}}, fn, &nlff, nil, true /* force */)
 }
 
 // freshAlloc indicates that v has been allocated within the local scope. There
@@ -818,9 +818,20 @@ type callCommon interface {
 	Value() *ssa.Call
 }
 
+// positionedCall supplies a source position for an SSA-generated call.
+type positionedCall struct {
+	args   ssa.CallCommon
+	result *ssa.Call
+	pos    token.Pos
+}
+
+func (c *positionedCall) Common() *ssa.CallCommon { return &c.args }
+func (c *positionedCall) Value() *ssa.Call        { return c.result }
+func (c *positionedCall) Pos() token.Pos          { return c.pos }
+
 // checkInstruction checks the legality the single instruction based on the
 // current lockState.
-func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionFacts, ls *lockState) (*ssa.Return, *lockState) {
+func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionFacts, ls *lockState, implicitPos token.Pos) (*ssa.Return, *lockState) {
 	// Globals are values, not instructions. Check each use with the current
 	// instruction's lock state.
 	var stackLocal [16]*ssa.Value
@@ -832,7 +843,7 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		if fn, ok := (*v).(*ssa.Function); ok && fn.Object() == nil {
 			// Capturing functions are handled by MakeClosure below.
 			if _, closure := inst.(*ssa.MakeClosure); !closure && !directInvocation(inst, fn) {
-				pc.checkEscapedFunction(fn, lff)
+				pc.checkEscapedFunction(fn, lff, inst.Pos())
 			}
 		}
 		g, ok := (*v).(*ssa.Global)
@@ -869,7 +880,11 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 			pc.checkFieldAccess(x, x.X, x.Field, ls, isWrite(x))
 		}
 	case *ssa.Call:
-		pc.checkCall(x, lff, ls)
+		if !x.Pos().IsValid() && implicitPos.IsValid() && enableWrappers {
+			pc.checkCall(&positionedCall{args: x.Call, result: x, pos: implicitPos}, lff, ls)
+		} else {
+			pc.checkCall(x, lff, ls)
+		}
 	case *ssa.Defer:
 		ls.pushDefer(x)
 	case *ssa.RunDefers:
@@ -897,7 +912,7 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		// assume no lock facts or have any existing lock state. Only
 		// trivial closures are acceptable in this case.
 		clfn := x.Fn.(*ssa.Function)
-		pc.checkEscapedFunction(clfn, lff)
+		pc.checkEscapedFunction(clfn, lff, x.Pos())
 	case *ssa.Return:
 		return x, ls // Valid return state.
 	}
@@ -964,7 +979,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
-		rv, rls = pc.checkInstruction(inst, lff, ls)
+		rv, rls = pc.checkInstruction(inst, lff, ls, implicitPos)
 		if rls != nil {
 			// Inline calls transfer their locks back to the caller. Only
 			// standalone analysis checks a function's exit contract.
