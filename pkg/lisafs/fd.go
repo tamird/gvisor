@@ -105,9 +105,7 @@ func (fd *ControlFD) DecRef(context.Context) {
 // +checklocksread:fd.conn.server.renameMu
 func (fd *ControlFD) DecRefLocked() {
 	fd.controlFDRefs.DecRef(func() {
-		// The destructor runs synchronously with the required rename lock held;
-		// checklocks does not propagate that lock into the callback.
-		fd.destroyLocked() // +checklocksignore
+		fd.destroyLocked()
 	})
 }
 
