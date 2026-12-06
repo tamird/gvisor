@@ -157,13 +157,6 @@ analyzers:
         - '^bazel-out/[^/]+/bin/pkg/sentry/state/stateipc/(destination|source)file_atomicptrmap_unsafe\.go:79:[0-9]+$'
         # Segment nodes keep lookup keys and hasChildren in the first cache line.
         - '^bazel-out/[^/]+/bin/pkg/(segment/test/(gap|int)_set|state/addr_set)\.go:992:[0-9]+$'
-  bloop:
-    internal:
-      exclude:
-        # Measure and StartTimer regions exclude per-iteration setup and cleanup.
-        - '^sandboxexec/sandbox/sandbox_bench_test\.go:(74|107|124|146):[0-9]+$'
-        - '^test/benchmarks/base/startup_test\.go:(42|170|212):[0-9]+$'
-        - '^test/benchmarks/media/ffmpeg_test\.go:42:[0-9]+$'
   directive:
     generated:
       exclude:
