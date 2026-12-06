@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T21:51:03.299Z",
+    "updatedAt": "2026-12-06T21:59:42.365Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -147911,12 +147911,12 @@
       "group": "analysis",
       "repo": "tamird/rules_go",
       "ref": "review/nogo-sdk-flag-after-4822",
-      "head": "0357596866793689aa3700a39bc01eee23d19fb7",
+      "head": "768998768263ac4ba515424dc301d6a3a904b2f1",
       "title": "Expose target SDK archives through NoGo analyzer flags",
-      "url": "https://github.com/tamird/rules_go/commit/035759686",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T21:33:34.414Z",
-      "summary": "gVisor checkconst compares layout assertions with Go runtime definitions such as internal/abi.Type. A package need not import internal/abi, so its import configuration can omit the archive that checkconst needs. Pass the target SDK archive directory in the NoGo parameter file and let analyzers opt in through their flag configuration.",
+      "url": "https://github.com/tamird/rules_go/commit/768998768",
+      "status": "Revised after feedback",
+      "updatedAt": "2026-12-06T21:59:42.365Z",
+      "summary": "SDK flag has a separate append; the existing configured analyzer fixture opens internal/abi.a.",
       "evidence": [
         {
           "label": "Exact rules_go tests",
@@ -147929,27 +147929,20 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0357596866793689aa3700a39bc01eee23d19fb7",
-        "curatedAt": "2026-12-06T21:33:34.414Z",
-        "stage": "Awaiting publication decision",
-        "nextAction": "Open the rules_go supplier PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent supplier support.",
+        "sourceHead": "768998768263ac4ba515424dc301d6a3a904b2f1",
+        "curatedAt": "2026-12-06T21:59:42.365Z",
+        "stage": "Qualification",
+        "nextAction": "Collect the exact revised fixture result and prepare the next source decision.",
+        "recheckCondition": "Terminal qualification or follow-up feedback.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "0357596866793689aa3700a39bc01eee23d19fb7",
-        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
-        "url": "https://github.com/tamird/rules_go/commit/035759686",
-        "title": "Expose target SDK archives through NoGo analyzer flags",
-        "body": "gVisor checkconst compares layout assertions with Go runtime definitions such as internal/abi.Type. A package need not import internal/abi, so its import configuration can omit the archive that checkconst needs. Pass the target SDK archive directory in the NoGo parameter file and let analyzers opt in through their flag configuration.",
-        "summary": "Open the independent rules_go follow-up to #4822? gVisor built ring0, sigframe, fpu and systrap with the native checkconst consumer on AMD64 and ARM64. Assembly template layout facts still come from the legacy driver.",
-        "requestedAt": "2026-12-06T21:33:34.414Z"
-      },
       "links": [
+        {
+          "label": "Exact revised fixture qualification",
+          "url": "https://app.buildbuddy.io/invocation/2193d961-31c4-40ec-baf8-fbea489e5186"
+        },
         {
           "label": "Dual-architecture checkconst consumer qualification",
           "url": "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
@@ -148188,35 +148181,30 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/rules_go",
-      "ref": "review/nogo-assembly-nolint-after-4822",
-      "head": "917dd524b5f4cbd65263d347b4f298486656f8af",
+      "ref": "review/nogo-assembly-nolint-shared",
+      "head": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
       "title": "Honor NoGo suppressions in Go assembly",
-      "url": "https://github.com/tamird/rules_go/commit/917dd524b",
-      "summary": "Asmdecl reports diagnostics on assembly instructions. The Go AST comment map cannot attach suppressions to these locations. Recognize the existing nolint directive in assembly line comments so individual instructions can be exempted without suppressing a whole source file.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T21:24:03.088Z",
+      "url": "https://github.com/tamird/rules_go/commit/ee756268a",
+      "summary": "Go and assembly share directive parsing, per-analyzer range registration and diagnostic filtering.",
+      "status": "Revised after feedback",
+      "updatedAt": "2026-12-06T21:59:42.365Z",
       "links": [
+        {
+          "label": "Exact revised fixture qualification",
+          "url": "https://app.buildbuddy.io/invocation/43016951-95d7-455b-a890-890cba4f7517"
+        },
         {
           "label": "Focused gVisor qualification",
           "url": "https://app.buildbuddy.io/invocation/ee82496b-dc44-40d8-b634-77da717f6558"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "917dd524b5f4cbd65263d347b4f298486656f8af",
-        "baseHead": "e3e6e2df45dddf16b3235d82f7fe7f059c24ffa6",
-        "url": "https://github.com/tamird/rules_go/commit/917dd524b",
-        "title": "Honor NoGo suppressions in Go assembly",
-        "body": "Asmdecl reports diagnostics on assembly instructions. The Go AST comment map cannot attach suppressions to these locations. Recognize the existing nolint directive in assembly line comments so individual instructions can be exempted without suppressing a whole source file.",
-        "summary": "Open a rules_go PR for this one-commit follow-up to #4822? The same gVisor build reported 13 unsuppressed asmdecl diagnostics with #4822 alone. With this follow-up, the affected builds, NoGo and the CPUID and signal-frame tests passed on AMD64 and ARM64.",
-        "requestedAt": "2026-12-06T21:24:03.088Z"
-      },
       "followup": {
         "owner": "root",
-        "sourceHead": "917dd524b5f4cbd65263d347b4f298486656f8af",
-        "nextAction": "Open the supplier PR after approval of the exact source.",
-        "recheckCondition": "Contributor decision or replacement upstream support."
+        "sourceHead": "ee756268abc1b565f9fc91c6517b9c7742c6519d",
+        "nextAction": "Collect the exact revised fixture result and prepare the next source decision.",
+        "recheckCondition": "Terminal qualification or follow-up feedback.",
+        "curatedAt": "2026-12-06T21:59:42.365Z",
+        "stage": "Qualification"
       }
     },
     {
@@ -148228,31 +148216,20 @@
       "head": "03723df26428d79eec60fb79958abbfaa3b745b2",
       "title": "Drop the disabled shadow analyzer",
       "url": "https://github.com/tamird/gvisor/commit/03723df26",
-      "summary": "The legacy NoGo configuration excludes shadow diagnostics from generated, internal, and external sources. Remove the registration and policy so native NoGo does not inherit a disabled check.",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-06T21:38:19.887Z",
+      "summary": "Tamir wants the analyzer to keep running while its findings are suppressed.",
+      "status": "Withdrawn",
+      "updatedAt": "2026-12-06T21:59:42.365Z",
       "links": [
         {
           "label": "NoGo and configuration tests",
           "url": "https://app.buildbuddy.io/invocation/4f41bd4b-3863-49fb-af96-5980888e4168"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "03723df26428d79eec60fb79958abbfaa3b745b2",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/03723df26",
-        "title": "Drop the disabled shadow analyzer",
-        "body": "The legacy NoGo configuration excludes shadow diagnostics from generated, internal, and external sources. Remove the registration and policy so native NoGo does not inherit a disabled check.",
-        "summary": "Open this standalone gVisor PR? Eight deletions remove a check whose diagnostics are already suppressed. The legacy NoGo and configuration tests passed on the hermetic qualification base, and two independent reviewers found no blockers.",
-        "requestedAt": "2026-12-06T21:38:19.887Z"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "03723df26428d79eec60fb79958abbfaa3b745b2",
-        "nextAction": "Open the standalone gVisor PR after exact source approval.",
-        "recheckCondition": "Contributor decision or equivalent cleanup lands."
+        "nextAction": "Keep shadow registered during the NoGo migration.",
+        "recheckCondition": "Revisit diagnostic policy when its findings can be assessed."
       }
     }
   ],
@@ -193688,5 +193665,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T21:51:03.299Z"
+  "updatedAt": "2026-12-06T21:59:42.365Z"
 }
