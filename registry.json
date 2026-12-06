@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T02:55:03.532539+00:00",
+    "updatedAt": "2026-12-06T03:17:22.177602+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129097,13 +129097,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The BYO pilot retains BuildBuddy Cloud and uses the existing private payload disk route for patched executor 1c60760e5. The exact static build is running. Existing workers and images are absent. Enforcing worker profiles need host admission before the two Spot device tests; provider merge is not required for private qualification.",
+      "summary": "Patched executor 1c60760e5 is staged as a private GCE image. Terraform verified both Spot configurations. The exact-provider rootless test is running. Both boot images need an enforcing AppArmor profile before device tests.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-25T13:09:11.551551+00:00",
-        "disposition": "Exact BuildBuddy OCI AppArmor provider candidate 1c60760e5e passed Linux AMD64 TestRun and TestCreateExecRemove with matching BEP/XML results and no skips, effective labels on fresh/reused execution, and invalid-profile rejection. Final reviews clear; exact supplier source is delivered as BuildBuddy #14431. Private payload transport is proven. Device smoke still requires a reviewed operator-loaded enforcing device profile.",
-        "nextAction": "Root follows BuildBuddy #14431 review and separately prepares the reviewed operator-loaded device enforcing profile before hardware smoke.",
-        "recheckCondition": "Exact supplier opening decision or reviewed enforcing device-profile readiness.",
+        "observedAt": "2026-12-06T03:17:22.177602+00:00",
+        "disposition": "Patched executor 1c60760e5 is staged as a private GCE image. Terraform verified both Spot configurations. The exact-provider rootless test is running. Both boot images need an enforcing AppArmor profile before device tests.",
+        "nextAction": "Use the rootless result to qualify the enforcing profile before provisioning either worker. For ARM64, identify a smaller ARM Linux host or M3+ Linux guest, verify /dev/kvm and 48-bit VA support, and run the existing KVM boot test.",
+        "recheckCondition": "Provider test completes or an eligible ARM64 host becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -129141,7 +129141,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47451934964",
           "https://app.buildbuddy.io/invocation/773e3a6b-5127-45d9-b4ce-2be4290440fe",
           "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
-          "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354"
+          "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354",
+          "https://github.com/tamird/gvisor/actions/runs/47600332300",
+          "https://github.com/tamird/gvisor/actions/runs/47602336410"
         ],
         "curatedAt": "2026-12-05T22:00:10.121946+00:00",
         "supersededExecutionBlocker": {
@@ -141328,21 +141330,21 @@
       "links": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c"
         },
         {
           "label": "Immutable source comparison",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79"
         }
       ],
       "evidence": [
         {
           "label": "Read the exact refreshed 36-commit x/tools source",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a"
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d1...1f0f3547c"
         },
         {
           "label": "Immutable source comparison",
-          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab"
+          "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...1f0f3547c82c4bc35e347dbabc50eb173662dd79"
         },
         {
           "label": "Corrected AMD64 nine-target NoGo gate",
@@ -141407,6 +141409,10 @@
         {
           "label": "Exact StartupEmpty admission and same-source control",
           "url": "https://github.com/tamird/gvisor/actions/runs/47599721849/artifacts/15965484825"
+        },
+        {
+          "label": "StartupEmpty paired A/A and A/B (amd64)",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47601614999/artifacts/15966559119"
         }
       ],
       "followup": {
@@ -192414,5 +192420,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T02:55:03.532539+00:00"
+  "updatedAt": "2026-12-06T03:17:22.177602+00:00"
 }
