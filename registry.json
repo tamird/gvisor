@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:29:38.258Z",
+    "updatedAt": "2026-12-06T23:32:55.254Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148333,7 +148333,7 @@
       "url": "https://github.com/tamird/gvisor/commit/9f1a069e3",
       "summary": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
       "status": "Published as gVisor #18261",
-      "updatedAt": "2026-12-06T23:07:17.955Z",
+      "updatedAt": "2026-12-06T23:32:55.254Z",
       "links": [
         {
           "label": "gVisor #18261",
@@ -148363,10 +148363,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "9f1a069e31c29aac20dbc552610856678da8e5b2",
-        "nextAction": "Follow exact-head CI and maintainer review on #18261.",
-        "recheckCondition": "New check, review, source revision or merge.",
+        "nextAction": "Follow substantive maintainer feedback on #18261; incorporate the fix into the maintained RBE matrix after it lands.",
+        "recheckCondition": "Head or required check changes, maintainer feedback, or merge.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
-        "stage": "Published"
+        "stage": "Published",
+        "observedAt": "2026-12-06T23:32:55.254Z",
+        "disposition": "#18261 is mergeable and First Pass passed on this head. Maintainer review is pending.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18261",
+          "https://buildkite.com/gvisor/first-pass/builds/4176"
+        ]
       }
     },
     {
@@ -148380,7 +148386,7 @@
       "url": "https://github.com/tamird/gvisor/commit/877f4485c",
       "summary": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
       "status": "Published as gVisor #18260",
-      "updatedAt": "2026-12-06T22:41:14.568Z",
+      "updatedAt": "2026-12-06T23:32:55.254Z",
       "links": [
         {
           "label": "gVisor #18260",
@@ -148394,10 +148400,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "bfd54d4bd5626f8bd71150688548d1e3e741a14e",
-        "nextAction": "Follow native CI and maintainer review on gVisor #18260.",
-        "recheckCondition": "New check, review, head or merge event.",
+        "nextAction": "Follow substantive maintainer feedback on #18260; incorporate the fix into the maintained RBE matrix after it lands.",
+        "recheckCondition": "Head or required check changes, maintainer feedback, or merge.",
         "curatedAt": "2026-12-06T22:41:14.568Z",
-        "stage": "Published"
+        "stage": "Published",
+        "observedAt": "2026-12-06T23:32:55.254Z",
+        "disposition": "#18260 is mergeable and First Pass passed on this head. Maintainer review is pending.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18260",
+          "https://buildkite.com/gvisor/first-pass/builds/4174"
+        ]
       }
     },
     {
@@ -193868,5 +193880,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:29:38.258Z"
+  "updatedAt": "2026-12-06T23:32:55.254Z"
 }
