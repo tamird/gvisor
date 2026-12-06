@@ -717,7 +717,7 @@ func doRevalidationLisafs(ctx context.Context, vfsObj *vfs.VirtualFilesystem, st
 		// Advance to the first unevaluated dentry and unlock the remaining
 		// dentries.
 		for lastUnlockedDentry++; lastUnlockedDentry < len(state.dentries); lastUnlockedDentry++ {
-			state.dentries[lastUnlockedDentry].inode.metadataMu.Unlock()
+			state.dentries[lastUnlockedDentry].inode.metadataMu.Unlock() // +checklocksignore: The metadata locks for the unprocessed suffix are still held.
 		}
 	}()
 
@@ -739,28 +739,24 @@ func doRevalidationLisafs(ctx context.Context, vfsObj *vfs.VirtualFilesystem, st
 	for i := 0; i < len(state.dentries); i++ {
 		d := state.dentries[i]
 		found := i < len(stats)
-
-		// Note that synthetic dentries will always fail this comparison check.
-		if !found ||
-			d.inode.inoKey != inoKeyFromStatx(&stats[i]) ||
-			(stats[i].Mask&linux.STATX_TYPE != 0 && uint32(stats[i].Mode&linux.FileTypeMask) != d.inode.fileType()) {
-			d.inode.metadataMu.Unlock()
-			lastUnlockedDentry = i
-			if !found && d.inode.isSynthetic() {
-				// We have a synthetic file, and no remote file has arisen to replace
-				// it.
-				return nil
-			}
-			// The file at this path has changed or no longer exists. Mark the
-			// dentry invalidated.
-			d.invalidate(ctx, vfsObj, ds) // +checklocksforce: state.start.inode.fs.renameMu is locked; d shares fs.
+		// Synthetic dentries never match a remote file.
+		matches := found && d.inode.inoKey == inoKeyFromStatx(&stats[i]) &&
+			(stats[i].Mask&linux.STATX_TYPE == 0 || uint32(stats[i].Mode&linux.FileTypeMask) == d.inode.fileType())
+		if matches {
+			d.inode.impl.(*lisafsInode).updateMetadataFromStatxLocked(&stats[i]) // +checklocksforce: The metadata lock at index i is still held.
+		}
+		d.inode.metadataMu.Unlock() // +checklocksignore: The metadata lock at index i is still held.
+		lastUnlockedDentry = i
+		if matches {
+			continue
+		}
+		if !found && d.inode.isSynthetic() {
+			// No remote file has replaced this synthetic file.
 			return nil
 		}
-
-		// The file at this path hasn't changed. Just update cached metadata.
-		d.inode.impl.(*lisafsInode).updateMetadataFromStatxLocked(&stats[i]) // +checklocksforce: see above.
-		d.inode.metadataMu.Unlock()
-		lastUnlockedDentry = i
+		// The file at this path has changed or no longer exists.
+		d.invalidate(ctx, vfsObj, ds) // +checklocksforce: state.start.inode.fs.renameMu is locked; d shares fs.
+		return nil
 	}
 	return nil
 }
