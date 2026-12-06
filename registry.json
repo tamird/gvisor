@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T08:35:01.911980+00:00",
+    "updatedAt": "2026-12-06T08:46:33.255250+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -170169,8 +170169,8 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T07:44:58.508099+00:00",
-      "summary": "Root owns global function-level Checklocks suppression removal at 58a573da9. All 899 NoGo targets, ARM64 FIFO/TBF, and native lint and lint-cc passed. CPU-pinned checkpoint trials still show temporary-file stalls. The diagnostic reproduced a 23.29 ms save and unreliable thread CPU accounting. Performance qualification remains open. Resolve remaining RWMutex analyzer gaps next, then revisit try-acquire.",
+      "updatedAt": "2026-12-06T08:46:33.255250+00:00",
+      "summary": "Function-wide Checklocks suppression removal at 58a573da9 passed all 899 NoGo targets, ARM64 FIFO/TBF and native lint. The native ext4 checkpoint control used identical binaries for 24 pairs. Sparse tempfiles and memfd cases had timing intervals of 2–6%, while fully written tempfiles still reached ±31%. The exact disk behavior gate remains unresolved.",
       "findings": [
         {
           "text": "Unused-line diagnostics and associated source cleanup were delivered in #18042 at a3016dd0db with FirstPass3992 SUCCESS. Current exact comment-only cleanup decision and approved global-guard stack remain separate; no stale opening ask for the delivered diagnostic.",
@@ -170551,7 +170551,7 @@
           ]
         }
       ],
-      "nextStep": "Follow the distinct-waiter fix in #17305. Its futex prerequisite, #16810, merged. Check other lock contracts against the callers that establish them and verify that Nogo diagnoses an omitted guard.",
+      "nextStep": "Preserve the fully written disk-backed workload. Investigate a materially different measurement host or retain the checkpoint code shape if existing Checklocks capabilities can express its lock state. The synchronous callback supplier #16868 does not currently prove forEachChunk through ordinary helper calls. Keep RWMutex and try-acquire sequencing intact.",
       "evidence": [
         {
           "label": "Timekeeper updater: all four lock diagnostics verified",
@@ -170624,6 +170624,18 @@
         {
           "label": "Checkpoint wall and thread CPU diagnostic",
           "url": "https://app.buildbuddy.io/invocation/31197129-305c-41af-a8a7-3459d7d91752"
+        },
+        {
+          "label": "Exact Checklocks source range",
+          "url": "https://github.com/tamird/gvisor/compare/24d414c71...58a573da9"
+        },
+        {
+          "label": "Ext4 sparse-file admission",
+          "url": "https://app.buildbuddy.io/invocation/4bc1f5c8-fcaa-4ed7-841d-f1f1a6b9cdce"
+        },
+        {
+          "label": "Ext4 same-source checkpoint control",
+          "url": "https://app.buildbuddy.io/invocation/3a4e6d99-4cec-4b46-a13c-332b40ab337a"
         }
       ],
       "recheckCondition": "On the existing nextStep trigger, linked PR head/review/check/import or release change, natural failure recurrence, or contributor decision. Existing explicit holds and evidence limits remain binding.",
@@ -192820,5 +192832,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T08:35:01.911980+00:00"
+  "updatedAt": "2026-12-06T08:46:33.255250+00:00"
 }
