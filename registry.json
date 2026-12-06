@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T13:10:19.388502+00:00",
+    "updatedAt": "2026-12-06T13:22:27.557875+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -114686,7 +114686,11 @@
         },
         {
           "label": "Separate optimization with simplified test fixtures",
-          "url": "https://github.com/tamird/gvisor/commit/1e44ad455"
+          "url": "https://github.com/tamird/gvisor/commit/2e0a256fe"
+        },
+        {
+          "label": "Revised optimization fixture passed TCP package tests and Goimports",
+          "url": "https://app.buildbuddy.io/invocation/c3b2e7f0-327b-4c76-8083-f56a1675fd56"
         }
       ],
       "followup": {
@@ -114767,7 +114771,7 @@
           "fixedControl": "https://app.buildbuddy.io/invocation/4c28ee4f-c952-48bc-a3eb-fbb3106f69ea",
           "fixedControlProtocol": "80 million KiB per direction, one warmup pair, 24 retained pairs, 110-minute outer deadline."
         },
-        "optimizationHead": "1e44ad455e5245591c35f09f48619b890833aa90"
+        "optimizationHead": "2e0a256fe2662a2f90e3c1a44cead37c5e2cf63f"
       },
       "settledReviews": [
         {
@@ -131597,12 +131601,12 @@
           }
         ],
         "manualMatrixRoutingGap": {
-          "submittedSource": "1bb6e44989b739e675d2c5e8bf5e73da812a1354",
+          "submittedSource": "7dc3be9e22c41a9224d2d042649d8de701041322",
           "scope": "Follow-on matrix coverage/routing, not an additional smoke-test blocker or a green matrix claim",
-          "finding": "The submitted buildbuddy.yaml selects two manual AMD64 device smoke labels. General //... does not select maintained manual test/gpu workloads; ordinary runsc_kvm variants need capability-based TestRunner routing. Regular GPU targets retain their Docker/CDI worker contract.",
-          "localFollowup": "ac722e8036 (unpublished local source; no hyperlink)",
+          "finding": "The analyzed KVM syscall routing patch is on the active fork pilot branch, which uses Ubuntu 24.04 in both manual actions. Ordinary KVM syscall tests request the private pool; compile actions did not request it in the exact AMD64 graph. Maintained manual GPU coverage and an ARM64 KVM worker remain open.",
+          "localFollowup": "Published to the fork pilot branch in 7dc3be9e22.",
           "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
-          "limits": "Analysis only: no actions executed, source push, hardware smoke or workflow dispatch. ARM64 aquery likewise found8/8 KVM TestRunner actions retain Arch=arm64 plus Pool and0/8 systrap actions have Pool. No ARM worker or tests were admitted; GPU matrix gaps remain independent.",
+          "limits": "Action-graph analysis only. No managed action or device workload executed and no VM provisioned.",
           "owner": "root"
         },
         "scopedExecutorSupplierBuild": {
@@ -132445,6 +132449,14 @@
         {
           "label": "Supplier and pinned-host AppArmor audit disposition",
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+        },
+        {
+          "label": "Exact active fork pilot with KVM TestRunner routing",
+          "url": "https://github.com/tamird/gvisor/commit/7dc3be9e2"
+        },
+        {
+          "label": "Exact AMD64 KVM and systrap action graph",
+          "url": "https://app.buildbuddy.io/invocation/906461d0-3a4c-448b-8063-de20cd912931"
         }
       ],
       "additionalReviews": []
@@ -145576,8 +145588,8 @@
       "url": "https://github.com/tamird/gvisor/compare/ac83a7d66...9d3bc8bf7",
       "group": "analysis",
       "status": "Held for prerequisite layering",
-      "updatedAt": "2026-12-06T12:59:34.135897+00:00",
-      "summary": "Integrated explicit try-acquire after function-wide suppression removal. Unknown returns require an explicit line-level assertion for an opaque primitive. The TCP endpoint wrapper and four TCP/tmpfs line suppressions are gone. Focused TCP and tmpfs runtime and NoGo checks passed on AMD64 and ARM64.",
+      "updatedAt": "2026-12-06T13:22:27.557875+00:00",
+      "summary": "All 899 NoGo targets passed on each ISA for the analyzer layer. ARM64 results span three disjoint runs. Independent review found two uncovered soundness gaps: unsupported conditional calls can lose the lock effect, and the success edge ignores a rejected acquisition.",
       "evidence": [
         {
           "label": "Exact direct try-lock source",
@@ -145658,15 +145670,23 @@
         {
           "label": "ARM64 recovery for the 168 unfinished targets",
           "url": "https://app.buildbuddy.io/invocation/7470b3dc-7d82-4869-905a-2d36b0989641"
+        },
+        {
+          "label": "ARM64 final 118 targets passed with the pinned driver",
+          "url": "https://app.buildbuddy.io/invocation/b1713b55-d229-4a1c-a511-81aea8b5770a"
+        },
+        {
+          "label": "Pinned driver vDSO compiler preflight",
+          "url": "https://app.buildbuddy.io/invocation/1b4aeb60-b1af-4a8f-84b4-84343d6a7fbe"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "9d3bc8bf7798bf493f8c26dcb5faae9f754220ba",
         "sourceBase": "ac83a7d664986256c4d65a898fae54ed6e2ef089",
-        "curatedAt": "2026-12-06T13:10:19.388502+00:00",
-        "nextAction": "Collect the existing recovery for the 168 missing ARM64 targets. The retained log passed the other 731 before runner memory pressure and timeout. The bulk TCP timing hold still requires a better-controlled worker.",
-        "recheckCondition": "The 168-target ARM64 recovery completes, prerequisite source changes, or a better-controlled worker is available.",
+        "curatedAt": "2026-12-06T13:22:27.557875+00:00",
+        "nextAction": "Report unsupported direct conditional acquisitions and rejected success-edge lock updates. Extend the existing fixture for those cases and qualify the revised analyzer.",
+        "recheckCondition": "Revised scoped analyzer and fixtures pass, or the function-suppression prerequisite changes.",
         "scope": {
           "mechanism": "Explicit try-acquire annotation success Boolean/shared-exclusive mode",
           "calls": "Supported immediate SSA branch from static calls",
@@ -193145,5 +193165,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T13:10:19.388502+00:00"
+  "updatedAt": "2026-12-06T13:22:27.557875+00:00"
 }
