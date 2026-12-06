@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T17:34:42.180095+00:00",
+    "updatedAt": "2026-12-06T17:38:47.381445+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44619,7 +44619,7 @@
         "sourceHead": "cbe9181a465bf9a2db17a9494ee9ad7792977f93",
         "observedAt": "2026-11-20T21:38:17.837349+00:00",
         "disposition": "Functional tests passed. The same-source loss control showed no detectable arm or time shift, with ±10–11% arm uncertainty.",
-        "nextAction": "Trace throughput variance before comparing candidate performance under loss.",
+        "nextAction": "Evaluate receiver-throughput stability in the 30-second loss control before a candidate comparison.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -44637,7 +44637,8 @@
           "https://github.com/tamird/gvisor/actions/runs/47673291735",
           "https://github.com/tamird/gvisor/actions/runs/47674024508",
           "https://app.buildbuddy.io/invocation/c0ad3f8e-fc04-4dad-a739-0126dd218e7f",
-          "https://app.buildbuddy.io/invocation/990e78f8-155d-44fa-83ba-cbd5fd2b1d29"
+          "https://app.buildbuddy.io/invocation/990e78f8-155d-44fa-83ba-cbd5fd2b1d29",
+          "https://github.com/tamird/gvisor/actions/runs/47677566378"
         ],
         "mergeable": "CONFLICTING",
         "recheckCondition": "A qualified loss comparison or a change to the public head.",
@@ -141510,11 +141511,11 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "3c9538e2c1dfe4c38f91cf43c571c72f7bf81f57",
+      "head": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3c9538e2c",
+      "url": "https://github.com/tamird/gvisor/compare/cc70dfc37...3fad19c91",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T17:34:42.180095+00:00",
+      "updatedAt": "2026-12-06T17:38:47.381445+00:00",
       "summary": "Separate the driver cutover from the analyzer audit. Native NoGo has distinct output paths and the first two existing source analyzers are qualifying. rules_go #4822 merged and #4821 remains open.",
       "links": [
         {
@@ -141802,10 +141803,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3c9538e2c1dfe4c38f91cf43c571c72f7bf81f57",
+        "sourceHead": "3fad19c91bf2d2d5f5b84d3ad7c64f7b232438cf",
         "curatedAt": "2026-12-06T17:34:42.180095+00:00",
         "stage": "Native driver migration",
-        "nextAction": "Verify dual-architecture native builds for checkaligned and checkimports, then migrate remaining source analyzer policy.",
+        "nextAction": "Verify the native checkaligned/checkimports migration with the upstream x/tools fact decoder backport.",
         "recheckCondition": "Source-driver qualification completes or supplier coverage changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
@@ -147877,6 +147878,49 @@
           "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
           "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d"
         ]
+      }
+    },
+    {
+      "id": "branch:checklocks-inline-wrapper-suppressions",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/checklocks-inline-wrapper-suppressions",
+      "head": "974e718cd0d053af9f62b09b8215a888f62530dc",
+      "url": "https://github.com/tamird/gvisor/commit/974e718cd",
+      "group": "analysis",
+      "status": "awaiting contributor review",
+      "title": "Report bound Checklocks calls at their source",
+      "updatedAt": "2026-12-06T17:38:47.381445+00:00",
+      "summary": "Remove the positionless Checklocks filter and scope suppressions to verified callback diagnostics without hiding the enclosing call's lock check.",
+      "evidence": [
+        {
+          "label": "Exact focused tests",
+          "url": "https://app.buildbuddy.io/invocation/b2d24e03-64cf-4aab-893d-6f0dd7ac2483"
+        },
+        {
+          "label": "Scoped direct-call diagnostic control",
+          "url": "https://app.buildbuddy.io/invocation/d5eaef9d-c890-430e-b9ff-81b43b27b925"
+        },
+        {
+          "label": "Corpus toolchain blockers",
+          "url": "https://app.buildbuddy.io/invocation/cfcf53a4-f5d4-46b9-82f4-1a2c35044c1e"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the standalone PR after contributor approval.",
+        "recheckCondition": "Contributor decision or changed corpus evidence."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "974e718cd0d053af9f62b09b8215a888f62530dc",
+        "baseHead": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
+        "url": "https://github.com/tamird/gvisor/commit/974e718cd",
+        "requestedAt": "2026-12-06T17:38:47.381445+00:00",
+        "title": "Report bound Checklocks calls at their source",
+        "summary": "Open a standalone gVisor PR?",
+        "body": "Ten focused tests and independent review passed. The direct-call negative control retained the mutex diagnostic on amd64 and arm64. The wider sweep remains incomplete because the runner could not build some C and systrap targets."
       }
     }
   ],
@@ -193295,5 +193339,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T17:34:42.180095+00:00"
+  "updatedAt": "2026-12-06T17:38:47.381445+00:00"
 }
