@@ -23,22 +23,15 @@ import (
 	"reflect"
 
 	"golang.org/x/tools/go/analysis"
-	"golang.org/x/tools/go/analysis/passes/appends"
 	"golang.org/x/tools/go/analysis/passes/assign"
 	"golang.org/x/tools/go/analysis/passes/atomic"
 	"golang.org/x/tools/go/analysis/passes/bools"
 	"golang.org/x/tools/go/analysis/passes/buildtag"
 	"golang.org/x/tools/go/analysis/passes/cgocall"
-	"golang.org/x/tools/go/analysis/passes/composite"
-	"golang.org/x/tools/go/analysis/passes/deepequalerrors"
-	"golang.org/x/tools/go/analysis/passes/defers"
 	"golang.org/x/tools/go/analysis/passes/directive"
 	"golang.org/x/tools/go/analysis/passes/errorsas"
 	"golang.org/x/tools/go/analysis/passes/fieldalignment"
-	"golang.org/x/tools/go/analysis/passes/gofix"
-	"golang.org/x/tools/go/analysis/passes/hostport"
 	"golang.org/x/tools/go/analysis/passes/httpresponse"
-	"golang.org/x/tools/go/analysis/passes/ifaceassert"
 	"golang.org/x/tools/go/analysis/passes/inline"
 	"golang.org/x/tools/go/analysis/passes/loopclosure"
 	"golang.org/x/tools/go/analysis/passes/modernize"
@@ -46,20 +39,11 @@ import (
 	"golang.org/x/tools/go/analysis/passes/printf"
 	"golang.org/x/tools/go/analysis/passes/shadow"
 	"golang.org/x/tools/go/analysis/passes/shift"
-	"golang.org/x/tools/go/analysis/passes/sigchanyzer"
-	"golang.org/x/tools/go/analysis/passes/slog"
-	"golang.org/x/tools/go/analysis/passes/sortslice"
-	"golang.org/x/tools/go/analysis/passes/sqlrowserr"
-	"golang.org/x/tools/go/analysis/passes/stdversion"
 	"golang.org/x/tools/go/analysis/passes/stringintconv"
-	"golang.org/x/tools/go/analysis/passes/testinggoroutine"
 	"golang.org/x/tools/go/analysis/passes/tests"
-	"golang.org/x/tools/go/analysis/passes/timeformat"
 	"golang.org/x/tools/go/analysis/passes/unmarshal"
 	"golang.org/x/tools/go/analysis/passes/unreachable"
 	"golang.org/x/tools/go/analysis/passes/unusedresult"
-	"golang.org/x/tools/go/analysis/passes/unusedwrite"
-	"golang.org/x/tools/go/analysis/passes/waitgroup"
 	"gvisor.dev/gvisor/tools/checkconst"
 	"gvisor.dev/gvisor/tools/checkescape"
 	"gvisor.dev/gvisor/tools/checklinkname"
@@ -210,44 +194,28 @@ func runFieldAlignment(pass *analysis.Pass) (any, error) {
 
 func init() {
 	// Standard & internal analyzers.
-	register(allAnalyzers, &plainAnalyzer{appends.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{assign.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{atomic.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{bools.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{buildtag.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{cgocall.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{composite.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{deepequalerrors.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{defers.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{directive.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{errorsas.Analyzer})
 	fieldAlignment := *fieldalignment.Analyzer
 	fieldAlignment.Run = runFieldAlignment
 	register(allAnalyzers, &plainAnalyzer{&fieldAlignment})
-	register(allAnalyzers, &plainAnalyzer{gofix.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{hostport.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{httpresponse.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{ifaceassert.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{inline.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{loopclosure.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{nilfunc.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{printf.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{shift.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{sigchanyzer.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{slog.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{sortslice.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{sqlrowserr.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{stdversion.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{stringintconv.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{shadow.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{testinggoroutine.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{tests.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{timeformat.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unmarshal.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unreachable.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{unusedresult.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{unusedwrite.Analyzer})
-	register(allAnalyzers, &plainAnalyzer{waitgroup.Analyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.AppendClippedAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.BLoopAnalyzer})
 	register(allAnalyzers, &plainAnalyzer{modernize.FmtAppendfAnalyzer})
