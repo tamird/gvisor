@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T13:04:02+00:00",
+    "updatedAt": "2026-12-07T13:09:14+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,7 +251,7 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T13:04:02+00:00",
+      "updatedAt": "2026-12-07T13:09:14+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
@@ -8726,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T13:04:02+00:00",
+      "updatedAt": "2026-12-07T13:09:14+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -46164,13 +46164,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-07T13:04:02+00:00",
+      "updatedAt": "2026-12-07T13:09:14+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-        "nextAction": "Validate a changed same-source performance control before comparing coverage implementations. Reuse ARM64 runtime proof because the reviewed correction produced byte-identical stubs across both libc configurations.",
+        "nextAction": "Admit the pinned AMD64 archive on the existing benchmark worker. Run same-source stability control on the original startup and syscall workloads before building or timing a matched current-base legacy archive.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46273,7 +46273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A materially changed performance control, reviewer feedback, or a compiler prerequisite landing.",
+        "recheckCondition": "Terminal same-source timing control or a change to the candidate, compiler prerequisites, or worker placement.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47676,6 +47676,14 @@
             "state": "Independent review requested using the complete reserved array address for the byte view. The correction compiled with GNU LLVM and musl. Both ELF output digests match the previous runtime-qualified stub builds.",
             "gnu": "https://app.buildbuddy.io/invocation/206065a4-43e0-4064-8735-6623a1517c6f",
             "musl": "https://app.buildbuddy.io/invocation/c731cd65-5329-4349-9e0b-2afe4bee5ccb"
+          },
+          "amd64OpaqueArchive": {
+            "source": "https://github.com/tamird/gvisor/commit/98eeb2714",
+            "target": "//debian:gvisor-release-coverage-tar-bz2",
+            "build": "https://app.buildbuddy.io/invocation/7b76d62e-78a7-415c-a404-128fcce56521",
+            "sha256": "67a29f32ffc4234c4a5502157a3aebdd56d3976d49e77984d0d46c9e3323e16d",
+            "bytes": 46081942,
+            "state": "Canonical AMD64 coverage archive built and passed bzip2 integrity verification. This is the same-source control input. The previous legacy archive was built on an older source base."
           }
         }
       },
@@ -132470,7 +132478,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T13:04:02+00:00",
+      "updatedAt": "2026-12-07T13:09:14+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141765,7 +141773,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T13:04:02+00:00",
+      "updatedAt": "2026-12-07T13:09:14+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -194940,5 +194948,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T13:04:02+00:00"
+  "updatedAt": "2026-12-07T13:09:14+00:00"
 }
