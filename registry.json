@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:13:28.133Z",
+    "updatedAt": "2026-12-07T02:18:16.704Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143251,6 +143251,28 @@
             "nextAction": "Keep source-only validation ahead of compilation and scope the archive dependency to post-compile analysis before trying Checkescape.",
             "recheckCondition": "A scoped action design preserves the existing ill-typed fixture."
           }
+        },
+        "upstreamPrerequisiteCI": {
+          "dependencyBump": {
+            "owner": "root",
+            "pr": "https://github.com/gvisor/gvisor/pull/18259",
+            "head": "cf27418f5c00f3514f52290d94256d28e690e320",
+            "failure": "https://buildkite.com/gvisor/first-pass/builds/4168",
+            "candidate": "https://github.com/tamird/gvisor/commit/269249b97",
+            "evidence": "https://app.buildbuddy.io/invocation/6dc38409-99d4-455b-b69f-1b8fdd495789",
+            "disposition": "First Pass exposed three outdated Staticcheck suppression patterns and two deprecated HTTP test dialers. The one-commit fork candidate carries the source fixes from the qualified analyzer stack and removes the unused Bazel dependency.",
+            "nextAction": "Verify the affected NoGo and functional tests, then present the exact amendment for review.",
+            "recheckCondition": "Focused BuildBuddy run completes or upstream source changes."
+          },
+          "rulesGo": {
+            "owner": "root",
+            "pr": "https://github.com/gvisor/gvisor/pull/18258",
+            "head": "166ec7d383659df4d2d6435fd7ec33c1adafd90a",
+            "failure": "https://buildkite.com/gvisor/first-pass/builds/4166",
+            "disposition": "NoGo reached 898 of 899 with the last test still scheduled when the job timed out. The unit shard separately timed out during TestTruncatedStreams/wire on the last attempt. The log does not establish a source regression.",
+            "nextAction": "Assess the existing baseline for the state and boot timeout signatures before choosing a scoped qualification or requesting a retry.",
+            "recheckCondition": "Matching baseline or new exact-head First Pass result."
+          }
         }
       },
       "ref": "review/x-tools-native-first",
@@ -194088,5 +194110,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:13:28.133Z"
+  "updatedAt": "2026-12-07T02:18:16.704Z"
 }
