@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T12:27:47+00:00",
+    "updatedAt": "2026-12-07T12:30:39+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,7 +251,7 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T12:27:47+00:00",
+      "updatedAt": "2026-12-07T12:30:39+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
@@ -8726,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T12:27:47+00:00",
+      "updatedAt": "2026-12-07T12:30:39+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -46164,7 +46164,7 @@
       "group": "bazel",
       "status": "open",
       "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-07T12:27:47+00:00",
+      "updatedAt": "2026-12-07T12:30:39+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
@@ -132459,7 +132459,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T12:27:47+00:00",
+      "updatedAt": "2026-12-07T12:30:39+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141754,7 +141754,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T12:27:47+00:00",
+      "updatedAt": "2026-12-07T12:30:39+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -141762,7 +141762,7 @@
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "stage": "Published approved source; native checks passed; maintainer review pending",
         "disposition": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
-        "nextAction": "Prepare and qualify the seven-commit refresh with the three newly landed license headers normalized in the HTTPS commit. Obtain source approval for the added changes.",
+        "nextAction": "Tamir reviews the three header substitutions. On approval, add DCO to the refreshed normalization commit and publish the exact seven-commit revision.",
         "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
@@ -142021,7 +142021,8 @@
             "pkg/sentry/control/controlapi/usage_test.go"
           ],
           "evidence": "https://github.com/gvisor/gvisor/actions/runs/47809621089/job/146596353148",
-          "observedAt": "2026-12-07T12:27:47+00:00"
+          "observedAt": "2026-12-07T12:27:47+00:00",
+          "validation": "https://app.buildbuddy.io/invocation/3ff460dc-99ad-417a-9ff6-3ca875c08802"
         }
       },
       "providerObservationPending": true,
@@ -142064,7 +142065,17 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
+        "baseHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+        "url": "https://github.com/tamird/gvisor/commit/aea5c0a1c",
+        "title": "Refresh #18220 with three HTTPS license headers",
+        "summary": "Master added two oomscore files and controlapi/usage_test.go with HTTP license URLs. The first commit normalizes those three URLs. The other six patches match. The fresh header test and cached governance tests passed. Independent review found no blockers.",
+        "body": "git range-diff 4ba00daa1~7..4ba00daa1 aea5c0a1c~7..aea5c0a1c\n\nValidation https://app.buildbuddy.io/invocation/3ff460dc-99ad-417a-9ff6-3ca875c08802"
+      }
     },
     {
       "id": "branch:x-tools-analyzer-stack",
@@ -194918,5 +194929,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T12:27:47+00:00"
+  "updatedAt": "2026-12-07T12:30:39+00:00"
 }
