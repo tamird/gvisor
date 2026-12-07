@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T14:23:53+00:00",
+    "updatedAt": "2026-12-07T14:33:36+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8774,30 +8774,35 @@
       "id": "branch:rbe-checkpoint-test-selection",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-checkpoint-test-selection",
-      "title": "Combine checkpoint syscall profiles",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-checkpoint-test-selection",
+      "ref": "qualification/checkpoint-native-suites",
+      "title": "Select syscall checkpoint tests with Bazel suites",
+      "url": "https://github.com/tamird/gvisor/commit/d54fc384c",
       "group": "rbe",
-      "status": "extraction needed",
-      "summary": "Upstream delivery needs smaller Bazel-native extraction units. The reviewed architecture keeps qualify.sh and the Python selector as temporary fork comparison tooling; durable behavior should use configured test owners and native suites. These existing component branches remain evidence/comparison inputs, not independently ready upstream PRs. The individual source cuts still need implementation and review.\n\nPublished source 8ce3e97d0 composes canonical public checkpoint profiles and is included in qualification. Parent 49857cb9 passes 24 zero-action analyses: 532 AMD64 save/restore owners remain selected, while all 578 ARM64 save/resume owners are explicitly unavailable on current Firecracker capacity. Ordinary and checkpoint combinations retain 1,701 runtime owners, or 2,340 with unit; unit build roots remain intact. One direct three-owner invocation passes ordinary ClockGetres.Timespec, its save variant with two actual restores, and rootless smoke. All three actions were remote, uncached single attempts. Broad syscall/checkpoint runtime remains unqualified.",
+      "status": "Contributor source review requested",
+      "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
       "followup": {
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "rbe-checkpoint-test-selection",
-          "head": "8ce3e97d0ee83d18acbe6dbf1c0c93b9d2502c0d",
-          "observedAt": "2026-11-17T19:58:24.544957+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
         "owner": "root",
-        "nextAction": "Extract the existing Combine checkpoint syscall profiles work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544957+00:00"
+        "observedAt": "2026-12-07T14:33:36+00:00",
+        "sourceHead": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
+        "disposition": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
+        "nextAction": "On approval, publish the standalone PR and follow the first native checkpoint CI execution.",
+        "recheckCondition": "Exact source approval or a change to the checkpoint job or suite membership.",
+        "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
+        "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
+        "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
+        "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6"
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-07T14:33:36+00:00",
+      "head": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
+        "url": "https://github.com/tamird/gvisor/commit/d54fc384c",
+        "title": "Open the Bazel checkpoint suites PR",
+        "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
+        "body": "Selection https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4\nCombined analysis https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255\nBuildifier https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6"
+      }
     },
     {
       "id": "branch:rbe-nogo-test-selection",
