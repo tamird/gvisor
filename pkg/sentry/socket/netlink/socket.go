@@ -117,15 +117,18 @@ type Socket struct {
 	mu sync.Mutex `state:"nosave"`
 
 	// bound indicates that portid is valid.
+	//
 	// +checklocks:mu
 	bound bool
 
 	// portID is the port ID allocated for this socket.
+	//
 	// +checklocks:mu
 	portID int32
 
 	// sendBufferSize is the send buffer "size". We don't actually have a
 	// fixed buffer but only consume this many bytes.
+	//
 	// +checklocks:mu
 	sendBufferSize uint32
 
@@ -133,6 +136,7 @@ type Socket struct {
 	//
 	// TODO(gvisor.dev/issue/1119): We don't actually support filtering,
 	// this is just bookkeeping for tracking add/remove.
+	//
 	// +checklocks:mu
 	filter bool
 }
@@ -142,7 +146,6 @@ var _ transport.Credentialer = (*Socket)(nil)
 var _ inet.NetlinkSocket = (*Socket)(nil)
 
 // New creates a new Socket.
-// +checklocksignore: we don't have to hold locks during initialization.
 func New(t *kernel.Task, skType linux.SockType, protocol Protocol) (*Socket, *syserr.Error) {
 	// Datagram endpoint used to buffer kernel -> user messages.
 	ep := transport.NewConnectionless(t)
@@ -185,7 +188,6 @@ func (s *Socket) NetworkNamespace() *inet.Namespace {
 }
 
 // Release implements vfs.FileDescriptionImpl.Release.
-// +checklocksignore: we don't have to hold locks during Release.
 func (s *Socket) Release(ctx context.Context) {
 	if s.groups.Load() != 0 {
 		s.netns.NetlinkMcastTable().WithTableLocked(func() {
@@ -198,8 +200,9 @@ func (s *Socket) Release(ctx context.Context) {
 	s.connection.Release(ctx)
 	s.ep.Close(ctx)
 
-	if s.bound {
-		s.ports.Release(s.protocol.Protocol(), s.portID)
+	// The last file reference is gone, so the socket can no longer be bound.
+	if s.bound { // +checklocksignore
+		s.ports.Release(s.protocol.Protocol(), s.portID) // +checklocksignore
 	}
 	s.netns.DecRef(ctx)
 }

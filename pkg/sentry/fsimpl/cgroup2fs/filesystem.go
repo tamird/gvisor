@@ -282,26 +282,35 @@ func (fs *filesystem) MountOptions() string {
 }
 
 // LockTree implements kernel.Cgroup2FS.LockTree.
+//
+// +checklocksacquire:fs.treeMu
 func (fs *filesystem) LockTree() {
 	fs.treeMu.Lock()
 }
 
 // UnlockTree implements kernel.Cgroup2FS.UnlockTree.
+//
+// +checklocksrelease:fs.treeMu
 func (fs *filesystem) UnlockTree() {
 	fs.treeMu.Unlock()
 }
 
 // RLockTree implements kernel.Cgroup2FS.RLockTree.
+//
+// +checklocksacquireread:fs.treeMu
 func (fs *filesystem) RLockTree() {
 	fs.treeMu.RLock()
 }
 
 // RUnlockTree implements kernel.Cgroup2FS.RUnlockTree.
+//
+// +checklocksreleaseread:fs.treeMu
 func (fs *filesystem) RUnlockTree() {
 	fs.treeMu.RUnlock()
 }
 
 // StealControllerLocked implements kernel.Cgroup2FS.StealControllerLocked.
+//
 // +checklocks:fs.treeMu
 func (fs *filesystem) StealControllerLocked(ctx context.Context, cType kernel.Cgroup2Ctrl) error {
 	rootCG := fs.root.Inode().(*cgroup)
@@ -309,6 +318,7 @@ func (fs *filesystem) StealControllerLocked(ctx context.Context, cType kernel.Cg
 }
 
 // ReturnControllerLocked implements kernel.Cgroup2FS.ReturnControllerLocked.
+//
 // +checklocks:fs.treeMu
 func (fs *filesystem) ReturnControllerLocked(ctx context.Context, cType kernel.Cgroup2Ctrl) {
 	rootCG := fs.root.Inode().(*cgroup)

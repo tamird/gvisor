@@ -39,7 +39,6 @@ const rwmutexMaxReaders = 1 << 30
 
 // TryRLock locks rw for reading. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
 func (rw *CrossGoroutineRWMutex) TryRLock() bool {
 	if RaceEnabled {
 		RaceDisable()
@@ -68,8 +67,9 @@ func (rw *CrossGoroutineRWMutex) TryRLock() bool {
 // It should not be used for recursive read locking; a blocked Lock call
 // excludes new readers from acquiring the lock. See the documentation on the
 // RWMutex type.
-// +checklocksignore
-func (rw *CrossGoroutineRWMutex) RLock() {
+//
+// +checklocksacquireread:rw
+func (rw *CrossGoroutineRWMutex) RLock() { // +checklocksforce: Acquired by the reader count and writer semaphore.
 	if RaceEnabled {
 		RaceDisable()
 	}
@@ -85,11 +85,8 @@ func (rw *CrossGoroutineRWMutex) RLock() {
 
 // RUnlock undoes a single RLock call.
 //
-// Preconditions:
-//   - rw is locked for reading.
-//
-// +checklocksignore
-func (rw *CrossGoroutineRWMutex) RUnlock() {
+// +checklocksreleaseread:rw
+func (rw *CrossGoroutineRWMutex) RUnlock() { // +checklocksforce: The reader count was decremented.
 	if RaceEnabled {
 		RaceReleaseMerge(unsafe.Pointer(&rw.writerSem))
 		RaceDisable()
@@ -111,7 +108,6 @@ func (rw *CrossGoroutineRWMutex) RUnlock() {
 
 // TryLock locks rw for writing. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
 func (rw *CrossGoroutineRWMutex) TryLock() bool {
 	if RaceEnabled {
 		RaceDisable()
@@ -125,7 +121,7 @@ func (rw *CrossGoroutineRWMutex) TryLock() bool {
 	}
 	// Only proceed if there are no readers.
 	if !atomic.CompareAndSwapInt32(&rw.readerCount, 0, -rwmutexMaxReaders) {
-		rw.w.Unlock()
+		rw.w.Unlock() // +checklocksforce: The writer try-lock succeeded.
 		if RaceEnabled {
 			RaceEnable()
 		}
@@ -140,8 +136,10 @@ func (rw *CrossGoroutineRWMutex) TryLock() bool {
 
 // Lock locks rw for writing. If the lock is already locked for reading or
 // writing, Lock blocks until the lock is available.
-// +checklocksignore
-func (rw *CrossGoroutineRWMutex) Lock() {
+//
+// +checklocksacquire:rw
+// +checklocksbacking:rw.w
+func (rw *CrossGoroutineRWMutex) Lock() { // +checklocksforce: The reader count is negative and all readers have left.
 	if RaceEnabled {
 		RaceDisable()
 	}
@@ -161,11 +159,9 @@ func (rw *CrossGoroutineRWMutex) Lock() {
 
 // Unlock unlocks rw for writing.
 //
-// Preconditions:
-//   - rw is locked for writing.
-//
-// +checklocksignore
-func (rw *CrossGoroutineRWMutex) Unlock() {
+// +checklocksrelease:rw
+// +checklocksbacking:rw.w
+func (rw *CrossGoroutineRWMutex) Unlock() { // +checklocksforce: The reader count no longer excludes new readers.
 	if RaceEnabled {
 		RaceRelease(unsafe.Pointer(&rw.writerSem))
 		RaceRelease(unsafe.Pointer(&rw.readerSem))
@@ -189,11 +185,9 @@ func (rw *CrossGoroutineRWMutex) Unlock() {
 
 // DowngradeLock atomically unlocks rw for writing and locks it for reading.
 //
-// Preconditions:
-//   - rw is locked for writing.
-//
-// +checklocksignore
-func (rw *CrossGoroutineRWMutex) DowngradeLock() {
+// +checklocksdowngrade:rw
+// +checklocksbacking:rw.w
+func (rw *CrossGoroutineRWMutex) DowngradeLock() { // +checklocksforce: The reader count includes this goroutine as a reader.
 	if RaceEnabled {
 		RaceRelease(unsafe.Pointer(&rw.readerSem))
 		RaceDisable()
@@ -231,13 +225,14 @@ func (rw *CrossGoroutineRWMutex) DowngradeLock() {
 //
 // A Mutex must be unlocked by the same goroutine that locked it. This
 // invariant is enforced with the 'checklocks' build tag.
+//
+// +checklocksalias:self=m
 type RWMutex struct {
 	m CrossGoroutineRWMutex
 }
 
 // TryRLock locks rw for reading. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
 func (rw *RWMutex) TryRLock() bool {
 	// Note lock first to enforce proper locking even if unsuccessful.
 	noteLock(unsafe.Pointer(rw))
@@ -253,7 +248,8 @@ func (rw *RWMutex) TryRLock() bool {
 // It should not be used for recursive read locking; a blocked Lock call
 // excludes new readers from acquiring the lock. See the documentation on the
 // RWMutex type.
-// +checklocksignore
+//
+// +checklocksacquireread:rw
 func (rw *RWMutex) RLock() {
 	noteLock(unsafe.Pointer(rw))
 	rw.m.RLock()
@@ -261,11 +257,9 @@ func (rw *RWMutex) RLock() {
 
 // RUnlock undoes a single RLock call.
 //
-// Preconditions:
-//   - rw is locked for reading.
-//   - rw was locked by this goroutine.
+// The caller must have acquired the lock on this goroutine.
 //
-// +checklocksignore
+// +checklocksreleaseread:rw
 func (rw *RWMutex) RUnlock() {
 	rw.m.RUnlock()
 	noteUnlock(unsafe.Pointer(rw))
@@ -273,7 +267,6 @@ func (rw *RWMutex) RUnlock() {
 
 // TryLock locks rw for writing. It returns true if it succeeds and false
 // otherwise. It does not block.
-// +checklocksignore
 func (rw *RWMutex) TryLock() bool {
 	// Note lock first to enforce proper locking even if unsuccessful.
 	noteLock(unsafe.Pointer(rw))
@@ -286,7 +279,8 @@ func (rw *RWMutex) TryLock() bool {
 
 // Lock locks rw for writing. If the lock is already locked for reading or
 // writing, Lock blocks until the lock is available.
-// +checklocksignore
+//
+// +checklocksacquire:rw
 func (rw *RWMutex) Lock() {
 	noteLock(unsafe.Pointer(rw))
 	rw.m.Lock()
@@ -294,11 +288,9 @@ func (rw *RWMutex) Lock() {
 
 // Unlock unlocks rw for writing.
 //
-// Preconditions:
-//   - rw is locked for writing.
-//   - rw was locked by this goroutine.
+// The caller must have acquired the lock on this goroutine.
 //
-// +checklocksignore
+// +checklocksrelease:rw
 func (rw *RWMutex) Unlock() {
 	rw.m.Unlock()
 	noteUnlock(unsafe.Pointer(rw))
@@ -306,10 +298,7 @@ func (rw *RWMutex) Unlock() {
 
 // DowngradeLock atomically unlocks rw for writing and locks it for reading.
 //
-// Preconditions:
-//   - rw is locked for writing.
-//
-// +checklocksignore
+// +checklocksdowngrade:rw
 func (rw *RWMutex) DowngradeLock() {
 	// No note change for DowngradeLock.
 	rw.m.DowngradeLock()
