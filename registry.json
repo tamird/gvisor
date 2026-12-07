@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:51:22.212Z",
+    "updatedAt": "2026-12-07T07:07:05.929Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149132,6 +149132,44 @@
         "summary": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
         "body": "Open a standalone PR for this test-only change? The child eliminates the return migration that failed with ENOENT. The owning compile and Goimports passed, and two independent reviewers found no blockers. Native Docker cases still show the baseline NOFILE failure."
       }
+    },
+    {
+      "id": "branch:checklocks-remove-function-ignore-first",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "fix/checklocks-remove-function-ignore-first",
+      "head": "58a573da949cb0bd27495026f9950856fb36c32a",
+      "title": "Remove function-wide Checklocks ignores",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
+      "group": "analysis",
+      "status": "Qualifying existing source",
+      "updatedAt": "2026-12-07T07:07:05.929Z",
+      "summary": "The 18-commit source stack replaces function-wide Checklocks ignores with analyzer capabilities and narrower annotations. The existing AMD64 run passed all 899 regular NoGo targets; its one failure was the manual fixture designed to fail. The fixture wrapper and four focused runtime targets passed.",
+      "recheckCondition": "ARM64 NoGo completes or the integrated source changes.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
+        "observedAt": "2026-12-07T07:07:05.929Z",
+        "disposition": "The 18-commit source stack replaces function-wide Checklocks ignores with analyzer capabilities and narrower annotations. The existing AMD64 run passed all 899 regular NoGo targets; its one failure was the manual fixture designed to fail. The fixture wrapper and four focused runtime targets passed.",
+        "projection": "54f6d1dd98a8051309b8e204028bc931bf34fb26",
+        "evidence": [
+          "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
+          "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
+          "https://app.buildbuddy.io/invocation/d74b822e-d224-4298-9be6-49bff90d1881",
+          "https://app.buildbuddy.io/invocation/3525ca85-8251-4faa-a556-d65884207dd8",
+          "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb"
+        ],
+        "nextAction": "Collect the in-flight canonical ARM64 NoGo corpus. Then review the 18-commit boundary, changed runtime paths, and remaining RWMutex assertions before delivery review.",
+        "recheckCondition": "ARM64 NoGo completes or the integrated source changes.",
+        "qualification": {
+          "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
+          "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
+          "arm64": {
+            "state": "in flight when recorded",
+            "invocation": "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb"
+          }
+        }
+      }
     }
   ],
   "edges": [
@@ -153433,6 +153471,15 @@
       "reason": "Merged allocator source is satisfied;18218 source must still remove its duplicate and address remaining review.",
       "evidence": [
         "https://github.com/gvisor/gvisor/pull/15368"
+      ]
+    },
+    {
+      "from": "branch:checklocks-remove-function-ignore-first",
+      "to": "branch:checklocks-direct-trylock",
+      "type": "depends_on",
+      "reason": "Finish removing function-level suppressions and address the remaining RWMutex modeling gaps before introducing the try-acquire annotations.",
+      "evidence": [
+        "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9"
       ]
     }
   ],
@@ -194622,5 +194669,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:51:22.212Z"
+  "updatedAt": "2026-12-07T07:07:05.929Z"
 }
