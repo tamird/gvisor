@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:50:54.735Z",
+    "updatedAt": "2026-12-07T22:56:17.359Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57049,7 +57049,7 @@
       "title": "TCP: grow the congestion window only when it is used",
       "url": "https://github.com/google/gvisor/pull/16661",
       "group": "runtime",
-      "summary": "First Pass and DCO passed on the public head. Ayush found two growth-accounting issues. Fork revision 0e5cbb7d8 moves flight accounting to the shared transmit completion path. The cumulative ACK credit boundary remains open.",
+      "summary": "TCP end-to-end tests passed on the provisional SACK flight-accounting change. The unit suite initially panicked because the direct RACK fixture had no congestion controller. The unit suite passed after the fixture initialized Reno in cc3140ff1. The ACK growth-credit finding remains open.",
       "evidence": [
         {
           "label": "Stock gVisor packet trace",
@@ -57090,16 +57090,24 @@
         {
           "label": "TCP functional qualification",
           "url": "https://app.buildbuddy.io/invocation/a1bed0d9-08ae-4361-9753-3495204d929b"
+        },
+        {
+          "label": "Provisional source with RACK fixture correction",
+          "url": "https://github.com/tamird/gvisor/commit/cc3140ff1"
+        },
+        {
+          "label": "TCP unit suite after fixture correction",
+          "url": "https://app.buildbuddy.io/invocation/b1b146e4-5299-4ffe-9d9e-de58f082fede"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T22:50:54.735Z",
+      "updatedAt": "2026-12-07T22:56:17.359Z",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-07T03:24:17.795Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
-        "disposition": "First Pass and DCO passed on the public head. Ayush found two growth-accounting issues. Fork revision 0e5cbb7d8 moves flight accounting to the shared transmit completion path. The cumulative ACK credit boundary remains open.",
-        "nextAction": "Root owns BuildBuddy run 7c6c237c for the existing TCP suites. Resolve ACK credit across flight boundaries, then qualify the combined change with focused cases and matched network measurements.",
+        "disposition": "TCP end-to-end tests passed on the provisional SACK flight-accounting change. The unit suite initially panicked because the direct RACK fixture had no congestion controller. The unit suite passed after the fixture initialized Reno in cc3140ff1. The ACK growth-credit finding remains open.",
+        "nextAction": "Root implements and verifies the partial-flight growth cap and ACK sequence boundary, then qualifies the combined amendment with matched network measurements.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -57110,7 +57118,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1477#01a1ead7-426d-4f0e-a39b-7f54b9cc9111"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal TCP suite result or new reviewer feedback.",
+        "recheckCondition": "Combined source and focused ACK boundary cases are ready, or new reviewer feedback arrives.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -57143,7 +57151,7 @@
           "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
           "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
         },
-        "curatedAt": "2026-12-07T22:50:54.735Z"
+        "curatedAt": "2026-12-07T22:56:17.359Z"
       },
       "dcoAmendment": {
         "oldHead": "677a32859e8f4a54439eaee795b2fa016fbaa913",
