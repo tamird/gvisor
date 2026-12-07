@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:30:46.781+00:00",
+    "updatedAt": "2026-12-07T20:38:17.000+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8149,11 +8149,11 @@
       "summary": "Exact #15189 bfb081f010 received Ayush APPROVED review6203433735 with no body. Native MERGEABLE, but distinct maintainer-approval/master remains PENDING; nybidari/trantoji requests retained. #17929 and #17931 remain open/unmerged on their known exact heads. Follow existing review/dependency conditions, no source or merge action.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-05T14:53:31.556133+00:00",
+      "updatedAt": "2026-12-07T20:38:17.000+00:00",
       "followup": {
-        "disposition": "Exact #15189 bfb081f010 received Ayush APPROVED review6203433735 with no body. Native MERGEABLE, but distinct maintainer-approval/master remains PENDING; nybidari/trantoji requests retained. #17929 and #17931 remain open/unmerged on their known exact heads. Follow existing review/dependency conditions, no source or merge action.",
+        "disposition": "#17929 merged as 62e08be25. Removed its two precursor commits from this stack and preserved the two patch-equivalent #17931 commits and the PR patch. DCO passed, First Pass pending, existing reviewer requests remain.",
         "owner": "root",
-        "nextAction": "Root follows the distinct pending maintainer-approval/master gate, existing nybidari/trantoji requests, and actual #17929/#17931 source/merge changes. No duplicate outreach, rebase or merge.",
+        "nextAction": "Follow the current required checks and assigned maintainer reviews, and restack when #17931 lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15189",
           "https://github.com/tamird/gvisor/actions/runs/42350364656/artifacts/13565357543",
@@ -8186,14 +8186,13 @@
           "https://github.com/tamird/gvisor/actions/runs/47190745484",
           "https://github.com/tamird/gvisor/actions/runs/47190756814"
         ],
-        "sourceHead": "bfb081f010c4af63728319e0487ef666f898dc71",
+        "sourceHead": "de781ad98ec6f126ea32639d65cbe8d8f0cd78c6",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-01T19:07:12.049399+00:00",
-        "recheckCondition": "New substantive exact-head review/check or actual prerequisite source/merge event.",
+        "observedAt": "2026-12-07T20:38:17.000+00:00",
+        "recheckCondition": "First Pass, maintainer review, or landing of #17931.",
         "curatedAt": "2026-12-05T14:53:31.556133+00:00",
         "candidate": {
-          "head": "bfb081f010c4af63728319e0487ef666f898dc71",
-          "base": "351abb289b324e919afe067bd93565b0b5781171",
+          "head": "de781ad98ec6f126ea32639d65cbe8d8f0cd78c6",
           "publication": "Delivered on #15189"
         },
         "deliveryHistory": [
@@ -8525,9 +8524,10 @@
           "owner": "root",
           "observationSource": "Verified refreshed provider2026-12-05T14:50:21.827608Z and root native handoff",
           "scope": "Native exact-head approval is distinct from pending maintainer gate; no merge readiness or prerequisite landing inferred"
-        }
+        },
+        "nativeRebaseNotice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7495296615"
       },
-      "head": "bfb081f010c4af63728319e0487ef666f898dc71",
+      "head": "de781ad98ec6f126ea32639d65cbe8d8f0cd78c6",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -142431,7 +142431,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T08:06:12.902Z",
+      "updatedAt": "2026-12-07T20:38:17.000+00:00",
       "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
         {
@@ -144093,6 +144093,11 @@
             "recheckCondition": "Amendment decision or substantive feedback on #16868.",
             "nativeEvidence": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
           }
+        },
+        "nogoOutputPaths": {
+          "status": "Merged",
+          "commit": "https://github.com/gvisor/gvisor/commit/41ba75c22",
+          "pr": "https://github.com/gvisor/gvisor/pull/18255"
         }
       },
       "ref": "review/x-tools-native-first",
