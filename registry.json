@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T12:00:04+00:00",
+    "updatedAt": "2026-12-07T12:08:26+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,7 +251,7 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T12:00:04+00:00",
+      "updatedAt": "2026-12-07T12:08:26+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
@@ -8726,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T12:00:04+00:00",
+      "updatedAt": "2026-12-07T12:08:26+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -46164,13 +46164,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-07T12:00:04+00:00",
+      "updatedAt": "2026-12-07T12:08:26+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-        "nextAction": "Reuse the existing systrap target-toolchain work to qualify ARM64 on managed BuildBuddy. A native ARM64 job is an alternative when the existing driver can run the exact source and toolchain. Runtime parity and matched performance validation remain pending.",
+        "nextAction": "Qualify the ARM64 static race products once the systrap header dependency works with musl or a declared static GNU sysroot is available. Then verify runtime coverage parity and retain the matched performance gate.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46273,7 +46273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Qualification-ready systrap target-toolchain revision or verified native ARM64 driver admission.",
+        "recheckCondition": "A reviewed ARM64 musl signal-header fix, an available declared static GNU sysroot, or changed source.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47648,14 +47648,17 @@
           "candidate": "https://github.com/tamird/gvisor/commit/b369c6f8e",
           "qualificationSource": "https://github.com/tamird/gvisor/commit/b001192f1",
           "base": "38cbf95d9f41ea8126699f23f46fe0569302b379",
-          "state": "All four AMD64 outputs built on BuildBuddy with the fork-only freestanding stub prerequisite. The two plain targets built with declared LLVM. GNU LLVM lacks static libc, so the race targets used the existing LLVM musl platform and both linked successfully. ARM64, runtime parity and matched performance validation remain pending.",
+          "state": "All four AMD64 coverage products built. After stacking the existing systrap compiler patch, GNU LLVM cross-built both pure ARM64 coverage products and the stub. File inspection verified all three are AArch64 ELFs. The ARM64 musl stub hit duplicate signal context declarations from libc and kernel headers, blocking the two static race coverage builds. Runtime parity and performance qualification remain open.",
           "preflight": "https://app.buildbuddy.io/invocation/762c4e23-f0d9-4028-9cc9-6bb6e770e093",
           "ambientCompilerBuild": "https://app.buildbuddy.io/invocation/9a2c2f98-f5dd-436d-8368-f8fdc20e79d0",
-          "observedAt": "2026-12-07T12:00:04+00:00",
+          "observedAt": "2026-12-07T12:08:26+00:00",
           "amd64PlainBuild": "https://app.buildbuddy.io/invocation/70927de2-c867-477c-8916-6d9f8c421767",
           "amd64RaceBuild": "https://app.buildbuddy.io/invocation/fc5c75f6-42a7-4cc1-adf9-34b13b5f4543",
           "arm64CrossBuild": "https://app.buildbuddy.io/invocation/18763fa5-68ef-47bc-96ec-baa3d47f8a4b",
-          "arm64CrossResult": "The AMD64 driver selected ARM64 source and flags, but systrap genrules invoked x86_64 Clang and rejected -mno-outline-atomics. BuildBuddy rejected a bounded native ARM64 driver preflight because the workflows pool has no registered Linux ARM64 executor."
+          "arm64CrossResult": "The AMD64 driver selected ARM64 source and flags, but systrap genrules invoked x86_64 Clang and rejected -mno-outline-atomics. BuildBuddy rejected a bounded native ARM64 driver preflight because the workflows pool has no registered Linux ARM64 executor.",
+          "arm64Stack": "https://github.com/tamird/gvisor/commit/bae6ef96e",
+          "arm64PlainBuild": "https://app.buildbuddy.io/invocation/2d7b6d11-42c6-41e5-b3e7-98ba310aab50",
+          "arm64RacePreflight": "https://app.buildbuddy.io/invocation/13b86412-7fef-4344-87eb-9366793dcd35"
         }
       },
       "evidence": [
@@ -132449,7 +132452,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T12:00:04+00:00",
+      "updatedAt": "2026-12-07T12:08:26+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141744,7 +141747,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T12:00:04+00:00",
+      "updatedAt": "2026-12-07T12:08:26+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -194897,5 +194900,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T12:00:04+00:00"
+  "updatedAt": "2026-12-07T12:08:26+00:00"
 }
