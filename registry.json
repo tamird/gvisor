@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:58:12.487Z",
+    "updatedAt": "2026-12-07T04:06:02.201Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148875,6 +148875,42 @@
         "body": "Approve amending #18257 to ed7574130? The five focused NoGo targets passed on both architectures. Independent review confirmed the annotations are limited to the observed diagnostics.\n\ngit range-diff e443f9b17^! ed7574130^!",
         "url": "https://github.com/tamird/gvisor/commit/ed7574130"
       }
+    },
+    {
+      "id": "branch:checklocks-log-map-init",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/checklocks-log-map-init",
+      "title": "Initialize the warning set at its declaration",
+      "url": "https://github.com/tamird/gvisor/commit/a2459a90d",
+      "group": "analysis",
+      "status": "Contributor review requested",
+      "head": "a2459a90d71bdf22087f955a53c11a69dccbe386",
+      "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
+      "updatedAt": "2026-12-07T04:06:02.201Z",
+      "recheckCondition": "Tamir decides whether to open the standalone upstream PR, or source changes.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a2459a90d71bdf22087f955a53c11a69dccbe386",
+        "observedAt": "2026-12-07T04:06:02.201Z",
+        "disposition": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
+        "nextAction": "Tamir reviews the exact standalone patch before upstream submission.",
+        "recheckCondition": "Tamir decides whether to open the standalone upstream PR, or source changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/d58b2062-a9fd-4ee3-b452-08bf39922528",
+          "https://app.buildbuddy.io/invocation/6cf3b33f-da44-4de4-ae8f-4bb2d29d19e9"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "a2459a90d71bdf22087f955a53c11a69dccbe386",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/a2459a90d",
+        "title": "Initialize the warning set at its declaration",
+        "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
+        "body": "Open a standalone PR for this two-file change? The warning map is allocated once during package initialization and later accesses retain the mutex guard."
+      }
     }
   ],
   "edges": [
@@ -194361,5 +194397,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:58:12.487Z"
+  "updatedAt": "2026-12-07T04:06:02.201Z"
 }
