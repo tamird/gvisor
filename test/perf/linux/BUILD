@@ -269,7 +269,7 @@ cc_binary(
     srcs = [
         "poll_benchmark.cc",
     ],
-    data = ["poll_visit.py"],
+    data = ["poll_visit.py"] + glob(["poll-baseline/**"]),
     deps = select_gtest() + [
         gbenchmark,
         "//test/util:eventfd_util",

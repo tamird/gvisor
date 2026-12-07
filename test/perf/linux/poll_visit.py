@@ -14,8 +14,10 @@ import tempfile
 outputs = Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"])
 visit = Path(tempfile.mkdtemp(prefix="poll-", dir=outputs))
 raw = visit / "benchmark.json"
-runtime = Path("release/runsc").absolute()
-products = outputs / "products.sha256"
+runtime_dir = Path(sys.argv[1])
+launcher = sys.argv[2:]
+runtime = (runtime_dir / "runsc").absolute()
+products = outputs / f"{runtime_dir.name}-products.sha256"
 if not products.exists():
     with products.open("w") as hashes:
         for path in (runtime, Path("test/perf/linux/poll_benchmark"), Path("test/runner/runner_/runner")):
@@ -23,8 +25,13 @@ if not products.exists():
                 print(hashlib.file_digest(binary, "sha256").hexdigest(), path, file=hashes)
 with (visit / "launcher.log").open("w") as log:
     subprocess.run(
-        [*sys.argv[1:], f"--runsc={runtime}"],
-        env={**os.environ, "BENCHMARK_OUT": str(raw), "TEST_UNDECLARED_OUTPUTS_DIR": str(visit)},
+        [*launcher, f"--runsc={runtime}"],
+        env={
+            **os.environ,
+            "BENCHMARK_OUT": str(raw),
+            "TEST_UNDECLARED_OUTPUTS_DIR": str(visit),
+            "GVISOR_SIDECAR_BINARIES_DIR": str(runtime.parent / "gvisor-bin"),
+        },
         stdout=log,
         stderr=subprocess.STDOUT,
         check=True,
