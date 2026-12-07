@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T21:03:40.229+00:00",
+    "updatedAt": "2026-12-07T21:11:24.203+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -5261,7 +5261,7 @@
       "title": "Stage only the current Python release archives",
       "url": "https://github.com/google/gvisor/pull/16766",
       "status": "open",
-      "updatedAt": "2026-11-26T05:18:26.909421+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Native GitHub reports 0cba97076 OPEN/MERGEABLE/APPROVED; the tracker’s stricter effective review remains REVIEW_REQUIRED. Carzh owns re-import coordination and explicitly requests no author code action. Imports #17222 and #17590 are closed, neither merged. The earlier removal request is implemented/resolved. Historical First Pass 1863 compiler/build deadlines do not establish a Python-release source failure.",
       "evidence": [
         {
@@ -5485,7 +5485,25 @@
           }
         }
       },
-      "recheckCondition": "A new Carzh re-import head or exact-head recurrence with attributable compiler/cache/memory evidence."
+      "recheckCondition": "A new Carzh re-import head or exact-head recurrence with attributable compiler/cache/memory evidence.",
+      "rebaseComparison": {
+        "fromHead": "f4b8a6bd29b925f81da349195f6a14ddb2a8714c",
+        "head": "0cba97076a190364b6d941135b167263f01f74ba",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "approvedPatch": {
+        "head": "0cba97076a190364b6d941135b167263f01f74ba",
+        "approvedHead": "f4b8a6bd29b925f81da349195f6a14ddb2a8714c",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABWB1Llw",
+        "reviewer": "carzh",
+        "submittedAt": "2026-11-04T18:04:38Z",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00",
+        "method": "stable-patch-id",
+        "oldPatchId": "e8a66f2345a0e9a6a2977c54ee4819c83b64097f",
+        "newPatchId": "e8a66f2345a0e9a6a2977c54ee4819c83b64097f"
+      }
     },
     {
       "id": "branch:bazel-clang-tidy-llvm",
@@ -54014,7 +54032,7 @@
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-20T15:15:34.980085+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Existing AMD64/ARM64 counter-oracle and formatting/integration evidence retain their verified source scopes; public 7cc5ad9 remains unchanged. Exact proposed source 8c5ce1e2b4ca0d53d2face2afa95f556831d2ac3 and its existing publication boundary are preserved. Prior handoffs describe a source question, but no original request/approval provenance is currently available; this is root-owned source-bound authorization reconciliation, not an asserted pending user decision, approval or refusal.",
       "evidence": [
         {
@@ -54268,7 +54286,25 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "Verified original request/approval provenance or substantive source/qualification change."
+      "recheckCondition": "Verified original request/approval provenance or substantive source/qualification change.",
+      "rebaseComparison": {
+        "fromHead": "d6275511008e4970b13afec999be79bb8358fd1b",
+        "head": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "approvedPatch": {
+        "head": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
+        "approvedHead": "d6275511008e4970b13afec999be79bb8358fd1b",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABYAcc2A",
+        "reviewer": "EtiennePerot",
+        "submittedAt": "2026-11-14T17:17:30Z",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00",
+        "method": "stable-patch-id",
+        "oldPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e",
+        "newPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e"
+      }
     },
     {
       "id": "pr:16606",
@@ -54489,7 +54525,7 @@
       "url": "https://github.com/google/gvisor/pull/16605",
       "group": "runtime",
       "status": "Open; reviewer feedback applied",
-      "updatedAt": "2026-12-04T14:56:17.388867+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Authorized equivalent rebase and DCO delivered as 25736ed4f8. First Pass3931 and main56468 actually admitted downstream jobs; terminal CI remains pending. Foreign export #17301 and the old source/footer are preserved.",
       "evidence": [
         {
@@ -54785,7 +54821,14 @@
           "settledAt": "2026-12-04T14:56:17.388867+00:00",
           "disposition": "Tamir explicitly approved the previously rejected exact rebase+DCO operation. Delivered and native readback verified; standing authorization was not treated as an unanswered approval."
         }
-      ]
+      ],
+      "rebaseComparison": {
+        "fromHead": "b214855fa038fd770d1dc3e3a3984ba922282104",
+        "head": "25736ed4f87b303f20c876f3c1aaf4d2a9ff4327",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      }
     },
     {
       "id": "branch:file-lock-wait-registration",
@@ -79642,7 +79685,7 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T10:49:50.331334+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Exact #16803 00a9ebfda0 retains approval/fvoznika request and passed Do/DCO, but First Pass 4052 is terminal FAILURE. Three cgroup-v2 failed records include systrap checkpoint exit 128, shard 8 TestMultiContainerGoferKilled and KVM checkpoint exit 128/unreachable. Cause/source attribution remains unestablished; no new source fix or rerun inferred.",
       "evidence": [
         {
@@ -80076,6 +80119,13 @@
           "https://github.com/tamird/gvisor/commit/d6deb3c8b96837af609b38a557590162bbbd979e"
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
+      },
+      "rebaseComparison": {
+        "fromHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
+        "head": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
+        "result": "equivalent",
+        "method": "reviewed-context-only",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
       }
     },
     {
@@ -80089,7 +80139,7 @@
       "url": "https://github.com/google/gvisor/pull/16804",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-20T15:52:49.020424+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Published the patch-equivalent rebase d7c04a518 and notified reviewers. Main pipeline 56109 failed on the previous head while the pre-command hook looked up an obsolete branch. Auto-merge remains enabled.",
       "evidence": [
         {
@@ -80238,12 +80288,12 @@
         }
       ],
       "approvedPatch": {
-        "head": "df7f8f67ad7688435492a84df323d1690053bf86",
+        "head": "d7c04a518eafd22abb3bd44fc47596a01caaae76",
         "approvedHead": "b01b6c0c7ff188126b0ff4e999a74d7baa1a4a98",
-        "reviewId": "PRR_kwDOB9IlXs8AAAABXKfiCQ",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABbLa1cw",
         "reviewer": "relkochta",
-        "submittedAt": "2026-11-10T21:10:13Z",
-        "verifiedAt": "2026-11-13T03:18:19.146599+00:00",
+        "submittedAt": "2026-11-30T19:18:24Z",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00",
         "method": "reviewed-context-only",
         "oldPatchId": "2bcf5bf09ab6e86fb00d2197ff963c16b1091bc6",
         "newPatchId": "e10e10402d00c2d7367dac0d1830533be969e792"
@@ -80270,7 +80320,14 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
       },
-      "recheckCondition": "Substantive requested-review/import response or exact-head CI/admission change."
+      "recheckCondition": "Substantive requested-review/import response or exact-head CI/admission change.",
+      "rebaseComparison": {
+        "fromHead": "b01b6c0c7ff188126b0ff4e999a74d7baa1a4a98",
+        "head": "d7c04a518eafd22abb3bd44fc47596a01caaae76",
+        "result": "equivalent",
+        "method": "reviewed-context-only",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      }
     },
     {
       "id": "pr:bazelbuild/bazel-central-registry:11518",
@@ -98766,7 +98823,7 @@
       "ref": "proposal/runsc-version-line",
       "head": "befeb49f0a05f9a5ae8c06882f1b0dc95f39b654",
       "summary": "The reviewer reports that Google's internal go_test rule rejects x_defs, preventing the runsc package from loading. The amendment finds the declared binary with testutil.FindFile and checks its first version line. It accepts a nonempty workspace tag or build number and rejects VERSION_MISSING.",
-      "updatedAt": "2026-11-19T07:47:10.548489+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -98944,6 +99001,13 @@
         "nextAction": "Footer-only DCO metadata delivery is complete. Follow remaining current-head CI and the existing technical importing-maintainer disposition; do not request permission for the completed metadata operation.",
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
+      },
+      "rebaseComparison": {
+        "fromHead": "3cc89424abd7e0784c8196b175217aae6e47f919",
+        "head": "befeb49f0a05f9a5ae8c06882f1b0dc95f39b654",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
       }
     },
     {
@@ -117492,7 +117556,7 @@
       "url": "https://github.com/google/gvisor/pull/17325",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Equivalent recovery 57b6416d38 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3853 and main 56407 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
       "evidence": [
         {
@@ -118199,7 +118263,25 @@
         "disposition": "Owned equivalent source and DCO delivered; foreign export17437 unchanged."
       },
       "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
-      "reviewDecision": "REVIEW_REQUIRED"
+      "reviewDecision": "REVIEW_REQUIRED",
+      "rebaseComparison": {
+        "fromHead": "e6bba3d9b6b7c2792d2e9b1b2f640f64fc9e6fc0",
+        "head": "57b6416d38658f1c317be2223b8ab7ab5286239a",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "approvedPatch": {
+        "head": "57b6416d38658f1c317be2223b8ab7ab5286239a",
+        "approvedHead": "e6bba3d9b6b7c2792d2e9b1b2f640f64fc9e6fc0",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABXMElMA",
+        "reviewer": "manninglucas",
+        "submittedAt": "2026-11-10T23:29:18Z",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00",
+        "method": "stable-patch-id",
+        "oldPatchId": "d693b99103aa58e62559ceb8b9af1d3e8d8680f5",
+        "newPatchId": "d693b99103aa58e62559ceb8b9af1d3e8d8680f5"
+      }
     },
     {
       "id": "pr:bazelbuild/bazel:32541",
@@ -118544,7 +118626,7 @@
       "url": "https://github.com/google/gvisor/pull/17370",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-18T12:19:41.750038+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "On a fresh Linux namespace, bind accepted both 127.0.0.1 and the unassigned 192.0.2.77 while lo was down and had no addresses. The test now checks the addresses actually assigned to lo before bringing it up. Both native cases passed. Assigning a loopback address in advance made the test fail on the unexpected AF_INET entry. Both systrap cases passed on the same source tree.",
       "evidence": [
         {
@@ -118689,6 +118771,24 @@
         "evidence": [
           "https://github.com/tamird/gvisor/commit/e9b31eddd7345586a03db99ec501ff4f2a5cc887"
         ]
+      },
+      "rebaseComparison": {
+        "fromHead": "40d0c6717988e289c3819b366cc46d1797ccccbc",
+        "head": "e9b31eddd7345586a03db99ec501ff4f2a5cc887",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "approvedPatch": {
+        "head": "e9b31eddd7345586a03db99ec501ff4f2a5cc887",
+        "approvedHead": "40d0c6717988e289c3819b366cc46d1797ccccbc",
+        "reviewId": "PRR_kwDOB9IlXs8AAAABXPb2vA",
+        "reviewer": "milantracy",
+        "submittedAt": "2026-11-11T06:18:35Z",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00",
+        "method": "stable-patch-id",
+        "oldPatchId": "57279dded70db11702d060fe8b17d91411d86a0b",
+        "newPatchId": "57279dded70db11702d060fe8b17d91411d86a0b"
       }
     },
     {
@@ -120390,7 +120490,7 @@
       "url": "https://github.com/google/gvisor/pull/17445",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-18T12:19:41.750038+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "The published revision returns completed Docker stdout and stderr alongside read and inspect errors. Its native Linux controls retained output on both cancellation and timeout.",
       "followup": {
         "owner": "root",
@@ -120597,6 +120697,13 @@
         "evidence": [
           "https://github.com/tamird/gvisor/commit/94c7a5be59a53b5bb8dd4221a12b51e60fca2409"
         ]
+      },
+      "rebaseComparison": {
+        "fromHead": "4cd80a062199ce7ddab3e8e73e6e05900a09f530",
+        "head": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
+        "result": "equivalent",
+        "method": "stable-patch-id",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
       }
     },
     {
@@ -124837,7 +124944,7 @@
       "title": "unix: block connect(2) while the accept queue is full",
       "url": "https://github.com/google/gvisor/pull/17083",
       "status": "open",
-      "updatedAt": "2026-11-19T02:51:50.481387+00:00",
+      "updatedAt": "2026-12-07T21:11:24.203+00:00",
       "summary": "Current-head First Pass1756 still fails C++ include-cleaner after three attempts:11direct-header findings in accept_bind.cc. The failed KVM fork shard passed on retry; author header changes remain due.",
       "evidence": [
         {
@@ -124884,7 +124991,7 @@
         "sourceHead": "aa175bd84686b4585c413e2fabb36f1457cd52db",
         "observedAt": "2026-11-23T04:16:53.896263+00:00",
         "disposition": "Current foreign-author aa175bd846 now has native checks and FirstPass2386 SUCCESS. This clears the old-head bootstrap/check status wait, not the sensitive current-source review or broader qualification. Prior e034 source evidence remains historically bound; no foreign-source edit or review approval is inferred.",
-        "nextAction": "Root follows the foreign author’s actual review/import events; implementation remains author-owned. Preserve sensitive-review boundaries and do not repeat completed CI, send duplicate outreach or change source.",
+        "nextAction": "Current source adds test headers and a logging dependency compared with the older export. Preserve the active maintainer requests and wait for review of the updated source.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17552",
           "https://buildkite.com/gvisor/internal/builds/36539",
@@ -124894,7 +125001,7 @@
           "https://buildkite.com/gvisor/pipeline/builds/55646",
           "https://github.com/google/gvisor/commit/909c3dce2edc3a9ff9525168d9c71e17a91f7321"
         ],
-        "recheckCondition": "Exact aa175 head/base/check/review or actual import event.",
+        "recheckCondition": "New maintainer review or a matching export.",
         "providerHead": "aa175bd84686b4585c413e2fabb36f1457cd52db",
         "latestSourceTriage": {
           "oldHead": "65afc4e121b577d5675faba0b77ae8edea9c5c63",
@@ -124956,6 +125063,13 @@
             "sha256": "4dc58ba3f345bb408280dbc8a6d9c12050720133c38cc9637450a0525fcf2a33"
           }
         }
+      },
+      "rebaseComparison": {
+        "fromHead": "65afc4e121b577d5675faba0b77ae8edea9c5c63",
+        "head": "aa175bd84686b4585c413e2fabb36f1457cd52db",
+        "result": "changed",
+        "method": "range-diff",
+        "verifiedAt": "2026-12-07T21:11:24.203+00:00"
       }
     },
     {

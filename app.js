@@ -182,7 +182,10 @@ function landedPatch(node) {
 }
 function rebaseNeedsComparison(node) {
   const pr = node?.github;
-  return pr?.status === "open" && pr.githubReviewDecision === "APPROVED"
+  const comparison = node?.rebaseComparison;
+  const compared = comparison?.head === pr?.head && ["equivalent", "changed"].includes(comparison?.result)
+    && pr?.imports?.some(item => item.sourceHead === comparison.fromHead);
+  return !compared && pr?.status === "open" && pr.githubReviewDecision === "APPROVED"
     && effectiveReviewDecision(pr) === "REVIEW_REQUIRED" && !approvedPatch(node) && !reviewedExport(node) && !pr.revisionChanged
     && !(node.reapproval?.head === pr.head && node.reapproval.kind === "content-amendment")
     && pr.imports?.some(item => item.sourceHead !== pr.head)
@@ -759,7 +762,7 @@ function attentionReasons(node, owner) {
     add("landed-source-open", `The exact source patch is already present on upstream ${landed.upstreamHead.slice(0, 12)}: replaying it left tree ${landed.upstreamTree.slice(0, 12)} unchanged. No import, approval or merge action is needed. The source PR remains open on GitHub.`);
     return ATTENTION_REASONS.flatMap(definition => reasons.filter(reason => reason.id === definition.id));
   }
-  if (rebaseNeedsComparison(node)) add("agent-rebase-check", "Approval predates the rebase. Compare the reviewed patch with the current head before requesting another review.");
+  if (rebaseNeedsComparison(node)) add("agent-rebase-check", "The approval predates the current head and the export was built from older source. Compare that source patch with the current patch to determine whether a fresh review is needed.");
   if (importStatus && FAILURE_STATES.has(importStatus.state)) add("maintainer-import-failed", `import/copybara: ${importStatus.state}. Internal error details are not public.`);
   if (contexts.some(check => check.purpose === "reviewer-assignment" && FAILURE_STATES.has(check.state)))
     add("maintainer-assignment", "Reviewer assignment failed; this is separate from source validation.");

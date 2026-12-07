@@ -2865,6 +2865,11 @@ test('a closed export of a verified unchanged patch calls for re-import, not rev
   Object.assign(attempt, { sourceHead: old, matchesSourceHead: false, status: 'closed' });
   pr.imports = [attempt];
   assert.deepEqual(idsFor(node), ['agent-rebase-check']);
+  node.rebaseComparison = { head: pr.head, fromHead: old, result: 'equivalent' };
+  assert.deepEqual(idsFor(node), ['maintainer-review']);
+  node.rebaseComparison.head = 'd'.repeat(40);
+  assert.deepEqual(idsFor(node), ['agent-rebase-check']);
+  delete node.rebaseComparison;
   node.approvedPatch = { head: pr.head, approvedHead: old, reviewId: 'review-1', reviewer: 'reviewer',
     submittedAt: '2026-10-09T12:00:00Z', verifiedAt: '2026-10-13T10:00:00Z',
     method: 'stable-patch-id', oldPatchId: 'c'.repeat(40), newPatchId: 'c'.repeat(40) };
