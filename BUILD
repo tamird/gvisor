@@ -2,9 +2,10 @@ load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_license//rules:license.bzl", "license")
+load("//external/tools/plugin-stack:defs.bzl", "plugin_runtime_binary")
 load("//tools:defs.bzl", "build_test", "gazelle", "go_export", "go_path")
 load("//tools:gazelle.bzl", "GAZELLE_PACKAGES")
-load("//tools:release.bzl", "RELEASE_RUNSC", "RELEASE_SIDECARS", "release_files")
+load("//tools:release.bzl", "RELEASE_RUNSC", "RELEASE_SIDECARS", "release_files", "release_sidecars")
 load("//tools/nogo:defs.bzl", "nogo_config")
 load("//tools/yamltest:defs.bzl", "yaml_test")
 load("//website:defs.bzl", "doc")
@@ -50,6 +51,27 @@ release_files(
     runsc = RELEASE_RUNSC,
     sidecars = RELEASE_SIDECARS,
     visibility = ["//visibility:public"],
+)
+
+plugin_runtime_binary(
+    name = "plugin_runtime_runsc",
+    srcs = ["//runsc:runsc-plugin-stack"],
+    tags = ["manual"],
+)
+
+plugin_runtime_binary(
+    name = "plugin_runtime_sentry",
+    srcs = ["//runsc/cmd/sentry:gvisor_sentry_plugin_stack"],
+    tags = ["manual"],
+)
+
+release_files(
+    name = "plugin_release",
+    bins = ["//shim:containerd-shim-runsc-v1"],
+    runsc = ":plugin_runtime_runsc",
+    sidecars = release_sidecars({":plugin_runtime_sentry": "gvisor_sentry_plugin_stack"}),
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//cpu:x86_64"],
 )
 
 nogo_config(
