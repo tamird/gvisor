@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T01:08:47.345Z",
+    "updatedAt": "2026-12-07T01:15:04.933Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,8 +143145,8 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Consume the full cached follow-up corpus and review any remaining distinct diagnostics.",
-          "recheckCondition": "Both combined corpus runs complete.",
+          "nextAction": "Fold the qualified corrections into the analyzer series behind the native NoGo migration and refresh the review range.",
+          "recheckCondition": "Review range finalized or a supplier input changes.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
@@ -143178,9 +143178,17 @@
               "https://app.buildbuddy.io/invocation/6ed4236a-f697-4fab-94a5-ad48b4bf16de",
               "https://app.buildbuddy.io/invocation/e7e13217-5e4f-493b-ba78-3855ea2935d4"
             ],
-            "disposition": "Both systrap builds pass with a source annotation on the C-shared queue type. The annotation preserves the fixed-width fields checked by C offset assertions.",
-            "nextAction": "Consume the full cached follow-up corpus and review any remaining distinct diagnostics.",
-            "recheckCondition": "Both combined corpus runs complete."
+            "disposition": "Both systrap builds pass. Both full corpus runs passed 898 of 899 checks; the sole failure was ST1000 on checklayout.",
+            "nextAction": "Carry the qualified queue annotation and checklayout documentation into the audit split.",
+            "recheckCondition": "Integration into the review stack or any changed analyzer input."
+          },
+          "checklayout": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/commit/0a3d009cd",
+            "evidence": "https://app.buildbuddy.io/invocation/afbed8b2-8999-428c-b60e-662797c8f2cd",
+            "disposition": "The existing check_test_nogo fixture passed after adding the missing package documentation. Its reported diagnostics previously covered both target architectures.",
+            "nextAction": "Reuse the 898 passing results from each architecture and fold this documentation into the fieldalignment commit.",
+            "recheckCondition": "Review series rebuilt on the selected supplier pins."
           }
         }
       },
@@ -194009,5 +194017,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T01:08:47.345Z"
+  "updatedAt": "2026-12-07T01:15:04.933Z"
 }
