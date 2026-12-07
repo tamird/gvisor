@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:35:10.531Z",
+    "updatedAt": "2026-12-07T00:48:56.366Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115597,10 +115597,10 @@
       "title": "Unregister only successful poll waiters",
       "url": "https://github.com/google/gvisor/pull/17295",
       "group": "runtime",
-      "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
+      "head": "0f2974cd7ec3f1db8e3f79bc353d175a38152370",
       "status": "open",
-      "updatedAt": "2026-12-07T00:35:10.531Z",
-      "summary": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
+      "updatedAt": "2026-12-07T00:48:56.366Z",
+      "summary": "Published the approved poll amendment with DCO on 0f2974cd7. The pinned AMD64 systrap A/A passed. The matched A/B covered 24 pairs of all ten cases. Benchstat reported PollAllEvents/2 −2.8% and no significant difference in the other nine.",
       "evidence": [
         {
           "label": "Merged Unix socket waiter rollback (#16739)",
@@ -115696,12 +115696,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
-        "owner": "fd_review",
-        "nextAction": "Root consumes the one full matched comparison before delivery.",
+        "sourceHead": "0f2974cd7ec3f1db8e3f79bc353d175a38152370",
+        "owner": "root",
+        "nextAction": "Follow exact-head CI and the existing maintainer requests. The prior changes-requested state remains.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "recheckCondition": "Terminal A/B result or substantive upstream feedback.",
+        "observedAt": "2026-12-07T00:48:56.366Z",
+        "recheckCondition": "Native CI result or substantive review on the verified head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -115727,7 +115727,9 @@
           "https://github.com/tamird/gvisor/commit/2cd4172ad",
           "https://app.buildbuddy.io/invocation/bc737f74-6ad6-42d8-a012-6dd8a45b01f9",
           "https://app.buildbuddy.io/invocation/0693ff9f-c17c-4ac6-b328-7df2812ca05a",
-          "https://app.buildbuddy.io/invocation/61fe73c9-4aac-4ad8-a707-2f025fd765a1"
+          "https://app.buildbuddy.io/invocation/61fe73c9-4aac-4ad8-a707-2f025fd765a1",
+          "https://app.buildbuddy.io/invocation/f39cbdd6-b596-4ff7-b41e-6f5366d14f31",
+          "https://github.com/gvisor/gvisor/pull/17295#issuecomment-7468282321"
         ],
         "attentionDispositions": [
           {
@@ -115752,7 +115754,7 @@
             }
           }
         ],
-        "disposition": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
+        "disposition": "Published the approved poll amendment with DCO on 0f2974cd7. The pinned AMD64 systrap A/A passed. The matched A/B covered 24 pairs of all ten cases. Benchstat reported PollAllEvents/2 −2.8% and no significant difference in the other nine.",
         "curatedAt": "2026-12-03T20:54:44.547592+00:00",
         "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66",
         "pinnedControl": {
@@ -115772,9 +115774,10 @@
           "baseline": "https://github.com/tamird/gvisor/commit/2cd4172ad",
           "preflight": "https://app.buildbuddy.io/invocation/0693ff9f-c17c-4ac6-b328-7df2812ca05a",
           "comparison": "https://app.buildbuddy.io/invocation/61fe73c9-4aac-4ad8-a707-2f025fd765a1",
-          "disposition": "All six matched dry runs passed ten cases with verified CPU 0 launch affinity. The runtime hashes differ as expected; the launcher and benchmark hashes match. Both runtimes retain their own complete sidecar releases.",
-          "nextAction": "Read the retained 24-pair result and produce benchstat for the ten original workloads.",
-          "recheckCondition": "Terminal result from the existing A/B invocation."
+          "disposition": "Completed both 24-pair stages with matching benchmark and launcher hashes. Benchstat reported no significant regression.",
+          "nextAction": "Reuse the measurement evidence at review.",
+          "recheckCondition": "Runtime source or workload changes.",
+          "benchstat": "https://app.buildbuddy.io/invocation/f39cbdd6-b596-4ff7-b41e-6f5366d14f31"
         }
       },
       "dcoAmendment": {
@@ -141657,7 +141660,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:35:10.531Z",
+      "updatedAt": "2026-12-07T00:48:56.366Z",
       "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
@@ -142137,7 +142140,9 @@
           "https://github.com/tamird/gvisor/commit/c41237997",
           "https://app.buildbuddy.io/invocation/063202dc-3b35-42d4-a8c9-43564dbdeffc",
           "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1",
-          "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a"
+          "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a",
+          "https://app.buildbuddy.io/invocation/16f8743a-23d7-4633-8959-c7adf6bb1cbc",
+          "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -143124,6 +143129,18 @@
             "evidence": "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a",
             "result": "Field-level checkatomic verified the three raw atomic calls. The focused gate still rejected the two unsafe.Pointer conversions at the park and race-acquire calls. Keep the probe fork-only while the checker contract is evaluated."
           }
+        },
+        "fullAuditSupplierIntegration": {
+          "owner": "root",
+          "source": "https://github.com/tamird/gvisor/commit/447d60e84",
+          "supplier": "https://github.com/tamird/rules_go/commit/f86767ded",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/16f8743a-23d7-4633-8959-c7adf6bb1cbc",
+            "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
+          ],
+          "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
+          "nextAction": "Use the qualified supplier in broader compiler and diagnostic coverage. Evaluate the RWMutex fields in the separately tracked lock contract work.",
+          "recheckCondition": "Broader corpus result or substantive supplier feedback."
         }
       },
       "ref": "review/nogo-native-asmdecl"
@@ -193951,5 +193968,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:35:10.531Z"
+  "updatedAt": "2026-12-07T00:48:56.366Z"
 }
