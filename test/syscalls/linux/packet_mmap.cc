@@ -435,6 +435,15 @@ TEST(PacketMmapTest, SetRingAfterMmapFails) {
               SyscallFailsWithErrno(EBUSY));
 }
 
+TEST(PacketMmapTest, CopyThresholdRequiresPacketSocket) {
+  FileDescriptor sock =
+      ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_INET, SOCK_DGRAM, 0));
+  const int threshold = 1;
+  EXPECT_THAT(setsockopt(sock.get(), SOL_PACKET, PACKET_COPY_THRESH, &threshold,
+                         sizeof(threshold)),
+              SyscallFailsWithErrno(ENOPROTOOPT));
+}
+
 TEST(PacketMmapTest, MmapCopy) {
   SKIP_IF(!ASSERT_NO_ERRNO_AND_VALUE(
       HavePacketSocketCapability(SOCK_RAW, ETH_P_ALL)));

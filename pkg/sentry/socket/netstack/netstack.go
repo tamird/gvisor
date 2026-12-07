@@ -2987,6 +2987,9 @@ func (s *sock) setSockOptIP(t *kernel.Task, ep commonEndpoint, name int, optVal 
 func (s *sock) setSockOptPacket(t *kernel.Task, ep commonEndpoint, name int, optVal []byte) *syserr.Error {
 	switch name {
 	case linux.PACKET_COPY_THRESH:
+		if s.family != linux.AF_PACKET {
+			return syserr.ErrProtocolNotAvailable
+		}
 		if len(optVal) != sizeOfInt32 {
 			return syserr.ErrInvalidArgument
 		}
