@@ -196,7 +196,12 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	slot := -1
 	for i, param := range fn.Params {
 		if sig, ok := param.Type().Underlying().(*types.Signature); ok {
-			if callback != nil || sig.Params().Len() != 0 || sig.Results().Len() != 0 {
+			if callback != nil || sig.Params().Len() != 0 {
+				return nil
+			}
+			// A range iterator consumes the yield result but returns none.
+			// Keep its lock-preservation check instead of inlining the helper.
+			if sig.Results().Len() != 0 && !types.Identical(sig.Results(), fn.Signature.Results()) {
 				return nil
 			}
 			callback, slot = param, i

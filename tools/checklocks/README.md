@@ -268,8 +268,9 @@ and its mode, and the lock is not held after the helper returns.
 
 When an acyclic same-package helper has one zero-argument function
 parameter that it only calls or compares with nil, checklocks can analyze
-its body with the caller's argument identities. This accounts for locks
-acquired inside the helper and conditional destructor callbacks. Helpers
+its body with the caller's argument identities. A callback with results
+requires the helper to have matching result types. This lets the analyzer
+track locks acquired inside a helper that forwards a result. Helpers
 that save the callback or call another unknown function value do not use
 this analysis.
 
