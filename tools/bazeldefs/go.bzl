@@ -11,7 +11,6 @@ load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_rules", "tes
 gazelle = _gazelle
 
 go_reset_target = _go_reset_target
-go_cov = native.genrule
 go_export = _run_binary
 cov_available = True
 
@@ -129,6 +128,27 @@ def go_configured_target(rule):
     if type(child) == "list" and len(child) == 1:
         child = child[0]
     return child if type(child) == "Target" else None
+
+go_cov, _go_cov_transition = with_cfg(
+    go_binary,
+    executable = True,
+    extra_providers = [GoLibrary, GoArchive],
+).set("collect_code_coverage", True).set(
+    "instrumentation_filter",
+    # Exclude the coverage runtime itself and low-level platform code. In
+    # sleep, sync, and syncevent, //go:norace doesn't stop coverage from
+    # inserting atomic counter updates. Under -race those atomics call
+    # into the race detector where it cannot safely run. Reconsider these
+    # exclusions when Go can suppress those calls:
+    # https://github.com/golang/go/issues/43007
+    #
+    # Race builds need different seccomp filters. They build them at
+    # startup so ordinary runsc binaries needn't embed race-only filters.
+    # bpf.Optimize restarts its passes after each change. Instrumenting
+    # that loop sends each block's atomic counter update through the race
+    # detector and can add tens of seconds to sandbox startup.
+    "^//,-//pkg/(sentry/platform|ring0|coverage|sleep|sync|syncevent|bpf)",
+).build()
 
 def go_importpath(target):
     """Returns the importpath for the target."""

@@ -74,6 +74,7 @@ bzl_library(
     deps = [
         ":defs_bzl",
         ":test_architectures_bzl",
+        "@with_cfg.bzl//:with_cfg",
     ],
 )
 
