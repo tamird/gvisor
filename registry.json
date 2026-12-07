@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:18:02+00:00",
+    "updatedAt": "2026-12-07T10:37:04+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8672,7 +8672,7 @@
       "title": "Represent the cgroup mode as a build setting",
       "url": "https://github.com/tamird/gvisor/compare/0be5c425a...d3b378501",
       "group": "rbe",
-      "status": "Standalone unit and systrap lifecycle controls passed",
+      "status": "Standalone unit and systrap passed; Docker reservation assertion failed",
       "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
@@ -8687,9 +8687,9 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the existing private Docker daemon and its declared runtime and image configuration as a separate prerequisite. The existing TestCgroupV1 fixture already consumes the daemon config and Alpine archive; reuse both. Leave unrelated Docker suites and the mixed-invocation with_cfg patch out of this extraction.",
-        "recheckCondition": "The standalone projection contains the existing private daemon and the declared Alpine archive, so its unchanged TestCgroupV1 assertions can run without an installed host daemon.",
-        "observedAt": "2026-12-07T10:16:00+00:00",
+        "nextAction": "Trace the memory reservation on create before assessing the separate update preservation patch. Compare the retained fixture evidence from the previously qualified integrated branch with the exact new Docker and runsc inputs. Keep the assertion and use the existing fork projection branches.",
+        "recheckCondition": "Evidence identifies whether Docker supplied the reservation on create and which runtime or worker input differs. Complete focused Docker qualification before any upstream proposal.",
+        "observedAt": "2026-12-07T10:37:04+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
           "base": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
@@ -8703,6 +8703,12 @@
             "outcome": "Bazel analyzed the container target, then exhausted Java heap at 4,319 of 5,191 actions on the 400-job configuration. The lifecycle test did not start.",
             "recoveryInvocation": "https://app.buildbuddy.io/invocation/7acd6082-0b4f-4277-a786-ae9d02669f07",
             "recoveryOutcome": "Same source and lifecycle filter passed on systrap with fresh test execution, legacy controller output, and cleanup. The 7.63 GB coordinator used a 4 GiB Java heap and 50 jobs. Bazel finished in 95.232 seconds with 2,712 remote cache hits. No KVM or full container suite claim."
+          },
+          "dockerQualification": {
+            "head": "cdd8b0e2f5560a67f9e791994bd19d45641f853f",
+            "source": "https://github.com/tamird/gvisor/compare/d3b378501...cdd8b0e2f",
+            "invocation": "https://app.buildbuddy.io/invocation/cdc39cc1-799c-42ed-8073-6885fa6428dd",
+            "result": "The private Docker 24.0.9 daemon started with cgroupfs/1 and staged runsc, loaded the pinned Alpine archive, ran TestCgroupV1 and shut down. The memory soft limit read as 9223372036854771712 before and after the update instead of 524288000. The test failed and the worker skipped the existing blkio assertion."
           }
         }
       },
@@ -194862,5 +194868,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:18:02+00:00"
+  "updatedAt": "2026-12-07T10:37:04+00:00"
 }
