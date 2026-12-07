@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T07:35:08.511Z",
+    "updatedAt": "2026-12-07T07:50:37.552Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149137,21 +149137,21 @@
       "id": "branch:checklocks-remove-function-ignore-first",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-preserve-checkpoint-scanner",
-      "head": "2a7145b1cd29c6556169f2c39e2d95b43b9acd0b",
+      "ref": "review/checklocks-preserve-task-cleanup",
+      "head": "edac72f49675d4293f16714bec5a6403ef98a4fe",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c719...2a7145b1c",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c719...edac72f49",
       "group": "analysis",
-      "status": "Checkpoint timing difference under investigation",
-      "updatedAt": "2026-12-07T07:35:08.511Z",
-      "summary": "Restored the original checkpoint scanner with a single line suppression. Focused NoGo and pgalloc tests passed. The previous dense disk-backed slowdown did not recur. Committed-zero exit-after-save measured +6.34% on this comparison; attribution remains open.",
-      "recheckCondition": "A localized runtime or compiler difference that explains the timing shift, or changed source.",
+      "status": "Remaining lock transfers in review",
+      "updatedAt": "2026-12-07T07:50:37.552Z",
+      "summary": "The stack preserves the original checkpoint scanner and task-creation cleanup order with line-level Checklocks suppressions. Kernel NoGo for both ISAs, kernel unit tests and four cgroup v2 systrap shards passed on the task-cleanup revision. Prior exit-after-save timing remains unexplained.",
+      "recheckCondition": "Remaining runtime lock-transfer review, a relevant changed input for checkpoint timing, or callback support that can replace the suppressions.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2a7145b1cd29c6556169f2c39e2d95b43b9acd0b",
-        "observedAt": "2026-12-07T07:35:08.511Z",
-        "disposition": "Restored the original checkpoint scanner with a single line suppression. Focused NoGo and pgalloc tests passed. The previous dense disk-backed slowdown did not recur. Committed-zero exit-after-save measured +6.34% on this comparison; attribution remains open.",
-        "projection": "0a4f5059cd7be93afaa8f63569491d4be705a57b",
+        "sourceHead": "edac72f49675d4293f16714bec5a6403ef98a4fe",
+        "observedAt": "2026-12-07T07:50:37.552Z",
+        "disposition": "The stack preserves the original checkpoint scanner and task-creation cleanup order with line-level Checklocks suppressions. Kernel NoGo for both ISAs, kernel unit tests and four cgroup v2 systrap shards passed on the task-cleanup revision. Prior exit-after-save timing remains unexplained.",
+        "projection": "15abd52428c8bab09482609eb4ae8546ee4e5e88",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
           "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
@@ -149163,10 +149163,14 @@
           "https://github.com/tamird/gvisor/compare/24d414c719...2a7145b1c",
           "https://app.buildbuddy.io/invocation/a973e8cd-9ff9-4879-9dbb-1e98101c71a2",
           "https://app.buildbuddy.io/invocation/bf09305d-802d-4824-bd2c-03fe8e308ce7",
-          "https://app.buildbuddy.io/invocation/69371221-4104-4998-b4fb-33b6514780c0"
+          "https://app.buildbuddy.io/invocation/69371221-4104-4998-b4fb-33b6514780c0",
+          "https://github.com/tamird/gvisor/compare/24d414c719...edac72f49",
+          "https://app.buildbuddy.io/invocation/27cc185b-75f2-4eb8-bcea-aeb6411b8480",
+          "https://app.buildbuddy.io/invocation/fe133559-2a76-451f-93bb-358fb14634f2",
+          "https://app.buildbuddy.io/invocation/98c7d7ae-e9fe-4468-86c5-66a68e8c35ac"
         ],
-        "nextAction": "The cached executables have different .text hashes. Localize a relevant difference before considering more timing. Review task creation and remaining lock transfers independently.",
-        "recheckCondition": "A localized runtime or compiler difference that explains the timing shift, or changed source.",
+        "nextAction": "Review remaining runtime lock transfers, starting with restore. Keep checkpoint timing evidence on its measured source; compare again only after a relevant input changes.",
+        "recheckCondition": "Remaining runtime lock-transfer review, a relevant changed input for checkpoint timing, or callback support that can replace the suppressions.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149175,7 +149179,8 @@
             "invocation": "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb",
             "targetsPassed": 899,
             "bazelInvocation": "https://app.buildbuddy.io/invocation/6de17a2f-4cf5-42c1-8d4e-7f509065cf07"
-          }
+          },
+          "taskCleanup": "Original release order restored. Kernel NoGo passed for amd64 and arm64. Kernel units and four cgroup v2 systrap shards passed on amd64."
         },
         "performance": {
           "checkpointSave": {
@@ -149207,7 +149212,8 @@
             "control": "All six paired A/A timing intervals included zero.",
             "denseTempdir": "2.557m ± 2% vs 2.532m ± 1%, p=0.362",
             "committedZeroExit": "18.55m ± 2% vs 19.73m ± 1%, +6.34%, p<0.001",
-            "scope": "The scanner source matches baseline apart from the suppression comment. This compares complete executables and does not isolate the source of the timing difference."
+            "scope": "The scanner source matches baseline apart from the suppression comment. This compares complete executables and does not isolate the source of the timing difference.",
+            "localization": "Same 24 paired logs: scan medians 16.85 ms and 18.10 ms, paired median +1.25 ms. Metadata and page writes shifted by less than 0.01 ms, with no decommit syscalls. Normalized instructions match in all compared scan functions; address and unexamined callee effects remain possible."
           }
         }
       }
@@ -194710,5 +194716,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T07:35:08.511Z"
+  "updatedAt": "2026-12-07T07:50:37.552Z"
 }
