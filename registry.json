@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:17:25.626Z",
+    "updatedAt": "2026-12-07T06:31:43.220Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2434,7 +2434,7 @@
       "followup": {
         "disposition": "Public head conflicts. Patch-equivalent fork source passed packet unit tests and all 17 amd64 systrap/directfs packet-mmap cases. The same patch built both //:release variants on the hermetic LLVM RBE projection. Packet-mmap performance remains open.",
         "owner": "root",
-        "nextAction": "Admit a shared-worker packet-capture workload that actually truncates mapped frames. Verify which threshold mode it exercises before comparing latency, allocations or throughput. Reuse the release products and retain the public amendment hold.",
+        "nextAction": "Reuse the signed-package extraction and candidate release. Admit actual mapped-ring truncation by retaining the PACKET_RX_RING receipt; require a positive captured size at most the snaplen and below the full packet length. Then run the shared-worker A/A control before a comparison.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2455,12 +2455,13 @@
           "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006",
           "https://github.com/tamird/gvisor/commit/55ffb3813",
           "https://app.buildbuddy.io/invocation/741bf195-60c7-4096-a594-09b594b47eca",
-          "https://app.buildbuddy.io/invocation/e86166de-fb2a-4d80-9822-6749f9fc0d4f"
+          "https://app.buildbuddy.io/invocation/e86166de-fb2a-4d80-9822-6749f9fc0d4f",
+          "https://app.buildbuddy.io/invocation/d53ea18c-7e3e-44cd-b862-4de7bbac78be"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-07T06:17:25.626Z",
-        "recheckCondition": "Meaningful packet-mmap workload admission, public head change, or an updated performance decision.",
+        "observedAt": "2026-12-07T06:31:43.220Z",
+        "recheckCondition": "Verified receive-ring setup and truncation, or changed source/performance decision.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -2520,7 +2521,15 @@
         "benchmarkCoverage": {
           "existingProxy": "Raw AF_PACKET with ordinary socket receive; no PACKET_RX_RING setup.",
           "candidateApplication": "libpcap can use a mapped receive ring but its Linux backend does not set PACKET_COPY_THRESH. It would need admission proving actual truncation for the disabled-copy comparison; the enabled-copy path needs a workload that opts in.",
-          "evidence": "https://github.com/the-tcpdump-group/libpcap/blob/master/pcap-linux.c"
+          "evidence": "https://github.com/the-tcpdump-group/libpcap/blob/master/pcap-linux.c",
+          "capturePreflight": {
+            "projection": "55ffb38132916f518a2edc601cf1da1a40879478",
+            "invocation": "https://app.buildbuddy.io/invocation/d53ea18c-7e3e-44cd-b862-4de7bbac78be",
+            "tool": "Ubuntu archive tcpdump 4.9.3/libpcap 1.9.1 extracted without host package-install hooks.",
+            "input": "Loopback UDP, 1006-byte payload, requested snaplen 128, immediate mode.",
+            "result": "Capture completed and produced a PCAP record with 122 captured bytes and 1048 original bytes. The probe assertion wrongly required exactly 128 captured bytes and exited 1. No socket trace was captured, so the exact receive-ring geometry and truncation point remain unverified.",
+            "setupHistory": "First runner lacked a package index. Two installs stalled after configuring tcpdump at the libc trigger; direct extraction avoided the trigger. The first extraction assumed bin instead of the package’s sbin path."
+          }
         }
       },
       "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
@@ -2584,7 +2593,7 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "Meaningful packet-mmap workload admission, public head change, or an updated performance decision."
+      "recheckCondition": "Verified receive-ring setup and truncation, or changed source/performance decision."
     },
     {
       "id": "pr:15062",
@@ -194571,5 +194580,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:17:25.626Z"
+  "updatedAt": "2026-12-07T06:31:43.220Z"
 }
