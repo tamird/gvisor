@@ -158,10 +158,7 @@ func archPhysicalRegions(physicalRegions []physicalRegion) []physicalRegion {
 				continue
 			}
 			if rdStart > start {
-				newEnd := rdStart
-				if end < rdStart {
-					newEnd = end
-				}
+				newEnd := min(end, rdStart)
 				addValidRegion(&pr, start, newEnd-start, pr.mmio, false)
 				start = rdStart
 				continue

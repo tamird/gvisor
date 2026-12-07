@@ -35,9 +35,9 @@ const fullStatMask = linux.STATX_TYPE | linux.STATX_MODE | linux.STATX_UID | lin
 type stubLayerFS struct {
 	vfs.FilesystemImpl
 	vfsfs          vfs.Filesystem
-	devMinor       uint32
-	inoOffset      uint64
 	gotCreds       *auth.Credentials
+	inoOffset      uint64
+	devMinor       uint32
 	gotSync        uint32
 	returnMask     uint32
 	requireInoMask bool
@@ -54,12 +54,12 @@ func (stubLayerFSType) GetFilesystem(context.Context, *vfs.VirtualFilesystem, *a
 type stubLayerDentry struct {
 	vfs.DentryImpl
 	vfsd      vfs.Dentry
-	devMinor  uint32 // overrides fs.devMinor when non-zero
+	children  map[string]*stubLayerDentry
 	ino       uint64
-	mode      uint16
+	devMinor  uint32 // overrides fs.devMinor when non-zero
 	rdevMajor uint32
 	rdevMinor uint32
-	children  map[string]*stubLayerDentry
+	mode      uint16
 }
 
 func newStubDentry(ino uint64, mode uint16) *stubLayerDentry {
@@ -418,11 +418,11 @@ func TestLookupAndRestoreMergedDirStatxIno(t *testing.T) {
 	})
 
 	for _, tc := range []struct {
-		name  string
 		child *stubLayerDentry
+		name  string
 	}{
-		{"lower_nondir_missing_statx_ino", newStubDentry(42, linux.S_IFREG|0644)},
-		{"lower_whiteout_missing_statx_ino", newStubDentry(42, linux.S_IFCHR|0644)},
+		{child: newStubDentry(42, linux.S_IFREG|0644), name: "lower_nondir_missing_statx_ino"},
+		{child: newStubDentry(42, linux.S_IFCHR|0644), name: "lower_whiteout_missing_statx_ino"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx, creds, vfsObj, _, rootVD := mountPair(t, linux.STATX_TYPE, false, tc.child)

@@ -40,9 +40,9 @@ type restoreBaseTestFS struct {
 	FilesystemImpl
 	vfsfs Filesystem
 
-	name       string
-	order      *[]string
 	restoreErr error
+	order      *[]string
+	name       string
 }
 
 func newRestoreBaseTestFS(vfsObj *VirtualFilesystem, name string, order *[]string) *restoreBaseTestFS {
@@ -72,8 +72,8 @@ type restoreStackedTestFS struct {
 
 func newRestoreStackedTestFS(vfsObj *VirtualFilesystem, name string, depth int, order *[]string) *restoreStackedTestFS {
 	fs := &restoreStackedTestFS{
-		restoreBaseTestFS: restoreBaseTestFS{name: name, order: order},
-		depth:             depth,
+		name: name, order: order,
+		depth: depth,
 	}
 	fs.vfsfs.Init(vfsObj, restoreTestFSType{name: name}, fs)
 	return fs
@@ -93,7 +93,7 @@ func (fs *restorePlainTestFS) Release(context.Context) {}
 func TestCompleteRestoreStackDepthOrder(t *testing.T) {
 	ctx := contexttest.Context(t)
 	// Repeat to defeat randomized Go map iteration order over vfs.filesystems.
-	for iter := 0; iter < 50; iter++ {
+	for iter := range 50 {
 		var vfsObj VirtualFilesystem
 		if err := vfsObj.Init(ctx); err != nil {
 			t.Fatalf("vfsObj.Init: %v", err)
@@ -134,8 +134,8 @@ func TestCompleteRestoreStackDepthOrder(t *testing.T) {
 
 func TestCompleteRestoreErrorPropagated(t *testing.T) {
 	for _, tc := range []struct {
-		name           string
 		depErr         error
+		name           string
 		wantCorruption bool
 	}{
 		{
@@ -150,7 +150,7 @@ func TestCompleteRestoreErrorPropagated(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx := contexttest.Context(t)
-			for iter := 0; iter < 10; iter++ {
+			for iter := range 10 {
 				var vfsObj VirtualFilesystem
 				if err := vfsObj.Init(ctx); err != nil {
 					t.Fatalf("vfsObj.Init: %v", err)

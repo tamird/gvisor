@@ -261,10 +261,6 @@ type Sandbox struct {
 	// +checklocks:statusMu
 	status unix.WaitStatus `nojson:"true"`
 
-	// netgoferStopped is closed when a child netgofer process has been reaped by
-	// reapNetgoferBackground.
-	netgoferStopped chan struct{} `nojson:"true"`
-
 	// FSRestore indicates whether filesystem restore files were donated to the
 	// sandbox during creation.
 	FSRestore bool `json:"fsRestore"`

@@ -53,6 +53,10 @@ type machine struct {
 	// available is notified when vCPUs are available.
 	available sync.Cond
 
+	// reservedAvailable is notified when a vCPU is released while
+	// getForPageTables callers wait.
+	reservedAvailable sync.Cond
+
 	// shadowVDSO is a binary-patched copy of the host [vdso] mapped at vdsoVirt
 	// in the guest page tables when tscOffset != 0.
 	shadowVDSO []byte
@@ -85,10 +89,6 @@ type machine struct {
 	// for page table updates (see getForPageTables). They are never in
 	// vCPUsByTID, and they are free when their state is vCPUReady.
 	userVCPUs int
-
-	// reservedAvailable is notified when a vCPU is released while
-	// getForPageTables callers wait.
-	reservedAvailable sync.Cond
 
 	// reservedWaiters is the number of getForPageTables callers that wait on
 	// reservedAvailable.
