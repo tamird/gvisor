@@ -699,64 +699,30 @@ func TestEnumerateAndFetchQemuLicenseSource(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Successful Fetch classifies the complete MIT fixture returned by the fake
-	// upstream and preserves LicenseSource.
 	httpClient = &http.Client{
 		Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
-			if req.URL.String() != source {
-				return &http.Response{StatusCode: http.StatusNotFound, Body: io.NopCloser(strings.NewReader(""))}, nil
-			}
-			return &http.Response{
-				StatusCode: http.StatusOK,
-				Body:       io.NopCloser(strings.NewReader(udiffMIT)),
-			}, nil
+			t.Errorf("unexpected request for %s", req.URL)
+			return nil, errors.New("unexpected request")
 		}),
 	}
 	if err := Fetch(paths); err != nil {
-		t.Fatalf("Fetch() = %v, want nil", err)
+		t.Fatal(err)
 	}
 	got, err := readEntries(yamlPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].LicenseSource != source || !slices.Equal(got[0].License, Licenses{"MIT"}) {
-		t.Fatalf("readEntries after Fetch = %+v, want preserved LicenseSource and MIT", got)
+	if len(got) != 1 || got[0].LicenseSource != source || !slices.Equal(got[0].License, seed[0].License) {
+		t.Fatalf("readEntries after Fetch = %+v, want preserved audit %+v", got, seed)
 	}
 
-	// Failing notice classification fails Fetch while keeping the explicit entry on disk.
-	httpClient = &http.Client{
-		Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
-			return &http.Response{
-				StatusCode: http.StatusOK,
-				Body:       io.NopCloser(strings.NewReader("unrecognized license text")),
-			}, nil
-		}),
-	}
-	if err := Fetch(paths); err == nil {
-		t.Fatal("Fetch() succeeded on unclassified notice, want error")
-	}
-	got, err = readEntries(yamlPath)
-	if err != nil {
+	// A different archive hash invalidates the audit before discovery.
+	seed[0].SHA256 = strings.Repeat("f", 64)
+	if err := writeEntries(yamlPath, seed); err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].LicenseSource != source {
-		t.Fatalf("readEntries after failed Fetch = %+v, want preserved explicit entry", got)
-	}
-
-	// HTTP failure on explicit notice also fails closed.
-	httpClient = &http.Client{
-		Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
-			return &http.Response{StatusCode: http.StatusNotFound, Body: io.NopCloser(strings.NewReader(""))}, nil
-		}),
-	}
-	if _, err := fetchLicense(dep{name: depName, kind: kindArchive, url: artifact, sha256: sha}, seed[0]); err == nil {
-		t.Fatal("fetchLicense() succeeded on 404 notice, want error")
-	}
-	// Invalid license_source fails before HTTP.
-	badEntry := seed[0]
-	badEntry.LicenseSource = "https://example.com/bad"
-	if _, err := fetchLicense(dep{name: depName, kind: kindArchive, url: artifact, sha256: sha}, badEntry); err == nil {
-		t.Fatal("fetchLicense() succeeded on invalid license_source, want error")
+	if err := Fetch(paths); err == nil || !strings.Contains(err.Error(), "re-audit") {
+		t.Fatalf("Fetch() = %v, want re-audit error", err)
 	}
 }
 

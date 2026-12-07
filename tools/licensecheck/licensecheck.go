@@ -26,9 +26,8 @@
 //
 // Entries whose license cannot be fetched automatically (e.g.
 // @google_root_pem) are maintained by hand: Fetch preserves an existing entry
-// whenever fetching fails. Explicit license_source notices are re-fetched on
-// every audit and fail closed if the notice or its artifact binding is invalid.
-// Terms audited from the artifact itself are retained while its pin matches.
+// whenever fetching fails. Fetch retains artifact audits with explicit notice
+// sources or local LicenseRefs and rejects invalid bindings before discovery.
 package licensecheck
 
 import (
@@ -172,8 +171,8 @@ const (
 # Check completeness with ARGS=--mode=verify.
 # Entries whose license cannot be fetched automatically are maintained by hand and preserved
 # by --mode=fetch, so you can hand-edit the file for these.
-# license_source selects an immutable upstream notice for a pinned binary artifact;
-# changing its artifact URL/hash requires renewing that explicit source audit.
+# license_source cites the upstream notice for a reviewed binary artifact. Fetch
+# retains that audit while the artifact URL, SHA256, and notice commit match.
 # A local LicenseRef records terms reviewed from the artifact itself.
 # Re-audit these terms when the artifact URL or SHA256 changes.
 `
@@ -181,7 +180,7 @@ const (
 	fetchWorkers = 8
 )
 
-// Fetch retrieves the license of every dependency and rewrites the YAML file.
+// Fetch updates the YAML catalog, retaining existing pinned artifact audits.
 func Fetch(p Paths) error {
 	deps, err := enumerate(p)
 	if err != nil {
@@ -211,9 +210,9 @@ func fetch(p Paths, deps []dep) error {
 	reviewed := make(map[string]Entry)
 	for _, d := range deps {
 		e := oldByName[d.name]
-		// Discovery emits only known licenses. Check any other recorded
-		// terms before discovery can overwrite a reviewed or malformed entry.
-		if !slices.ContainsFunc(e.License, func(l License) bool {
+		// Preserve artifact audits bound to an explicit upstream notice.
+		// Also validate identifiers that discovery cannot emit.
+		if e.LicenseSource == "" && !slices.ContainsFunc(e.License, func(l License) bool {
 			_, ok := registry.ids[l]
 			return !ok
 		}) {
@@ -241,7 +240,7 @@ func fetch(p Paths, deps []dep) error {
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			f, err := fetchLicense(d, oldByName[d.name])
+			f, err := fetchLicense(d)
 			results[i] = result{f, err}
 		}(i, d)
 	}
@@ -258,11 +257,7 @@ func fetch(p Paths, deps []dep) error {
 		}
 		r := results[i]
 		if r.err != nil {
-			if e := oldByName[d.name]; e.LicenseSource != "" {
-				// Keep the explicit source so a later audit cannot silently
-				// fall back to the builder repository's license.
-				entries = append(entries, e)
-			} else if e, ok := oldByName[d.name]; ok && len(e.License) > 0 {
+			if e, ok := oldByName[d.name]; ok && len(e.License) > 0 {
 				fmt.Fprintf(os.Stderr, "%-60s %s (kept existing entry: %v)\n", d.name, e.License, r.err)
 				entries = append(entries, e)
 				continue
@@ -272,13 +267,12 @@ func fetch(p Paths, deps []dep) error {
 			continue
 		}
 		e := Entry{
-			Dependency:    d.name,
-			Version:       d.source(),
-			Retrieved:     today,
-			Commit:        r.fetched.commit,
-			SHA256:        r.fetched.sha256,
-			License:       r.fetched.license,
-			LicenseSource: oldByName[d.name].LicenseSource,
+			Dependency: d.name,
+			Version:    d.source(),
+			Retrieved:  today,
+			Commit:     r.fetched.commit,
+			SHA256:     r.fetched.sha256,
+			License:    r.fetched.license,
 		}
 		if o, ok := oldByName[d.name]; ok && o.Version == e.Version && o.SHA256 == e.SHA256 {
 			// Commit lookup is best-effort. A missing response does not
@@ -770,22 +764,7 @@ type fetched struct {
 
 // fetchLicense returns the upstream commit, artifact hash, and licenses of a
 // dependency.
-func fetchLicense(d dep, previous Entry) (*fetched, error) {
-	commit, err := licenseSourceCommit(d, previous)
-	if err != nil {
-		return nil, err
-	}
-	if commit != "" {
-		body, err := httpGet(previous.LicenseSource, nil)
-		if err != nil {
-			return nil, err
-		}
-		licenses, err := classify(string(body))
-		if err != nil {
-			return nil, err
-		}
-		return &fetched{commit: commit, sha256: d.sha256, license: licenses}, nil
-	}
+func fetchLicense(d dep) (*fetched, error) {
 	if d.kind == kindGoModule {
 		return fetchGoModule(d.name, d.version)
 	}

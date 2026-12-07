@@ -4,8 +4,8 @@
 # Check completeness with ARGS=--mode=verify.
 # Entries whose license cannot be fetched automatically are maintained by hand and preserved
 # by --mode=fetch, so you can hand-edit the file for these.
-# license_source selects an immutable upstream notice for a pinned binary artifact;
-# changing its artifact URL/hash requires renewing that explicit source audit.
+# license_source cites the upstream notice for a reviewed binary artifact. Fetch
+# retains that audit while the artifact URL, SHA256, and notice commit match.
 # A local LicenseRef records terms reviewed from the artifact itself.
 # Re-audit these terms when the artifact URL or SHA256 changes.
 - dependency: abseil-cpp
