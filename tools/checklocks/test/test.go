@@ -53,7 +53,7 @@ type twoLocksStruct struct {
 // twoLocksDoubleGuardStruct has two locks and a single field with two guards.
 type twoLocksDoubleGuardStruct struct {
 	mu       sync.Mutex
-	secondMu sync.Mutex // +checklocksignore: mu is inferred as requisite.
+	secondMu sync.Mutex // +checklocksfail=may require checklocks annotation for mu
 	// +checklocks:mu
 	// +checklocks:secondMu
 	doubleGuardedField int

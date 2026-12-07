@@ -139,9 +139,7 @@ func (pc *passContext) extractAnnotations(s string, fns map[string]func(p string
 
 // extractLineFailures extracts all line-based exceptions.
 //
-// Note that this applies only to individual line exemptions, and does not
-// consider function-wide exemptions, or specific field exemptions, which are
-// extracted separately as part of the saved facts for those objects.
+// Declaration annotations are validated separately while collecting facts.
 func (pc *passContext) extractLineFailures() {
 	for _, f := range pc.pass.Files {
 		for _, cg := range f.Comments {
