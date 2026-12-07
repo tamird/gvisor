@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:37:19.372Z",
+    "updatedAt": "2026-12-07T02:47:10.473Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143281,15 +143281,24 @@
           "pr": "https://github.com/gvisor/gvisor/pull/18257",
           "head": "e443f9b17971eff66b0991516c0245a45c89ee46",
           "failure": "https://buildkite.com/gvisor/first-pass/builds/4163",
-          "candidate": "https://github.com/tamird/gvisor/commit/10986d86d",
+          "candidate": "https://github.com/tamird/gvisor/commit/ed7574130",
           "qualificationSource": "https://github.com/tamird/gvisor/commit/2100ade2e",
           "evidence": [
             "https://app.buildbuddy.io/invocation/d79c2caa-cb75-4b1a-a237-6485091c4b18",
             "https://app.buildbuddy.io/invocation/4f9f208d-2cf2-45e7-b6f6-a3296f985389"
           ],
-          "disposition": "First Pass found four now-positioned diagnostics in existing callbacks. The fork amendment documents three verified synchronous lock contracts and the timer test’s deliberate lock handoff with diagnostic-specific inline annotations.",
-          "nextAction": "Verify the four affected NoGo targets and existing fixture, then present the exact amendment for review. Continue replacing the synchronous exceptions through callback inference.",
-          "recheckCondition": "Both focused runs complete or the upstream head changes."
+          "disposition": "All five focused Checklocks targets passed on both architectures. Two independent reviews confirmed the four annotations match their specific diagnostics. Final SHA clarifies the commit message with identical source.",
+          "nextAction": "Tamir reviews the exact four-comment amendment before updating #18257.",
+          "recheckCondition": "Amendment decision or upstream head changes."
+        },
+        "callbackResultInference": {
+          "owner": "root",
+          "source": "https://github.com/tamird/gvisor/commit/8a447faab",
+          "baseline": "https://app.buildbuddy.io/invocation/5330d7fb-7cbe-4868-a113-e4e72073b4c5",
+          "candidate": "https://app.buildbuddy.io/invocation/9df9a1df-053d-412e-8d9c-dc056724081d",
+          "disposition": "In the matched AMD64 systrap build, accepting result-returning local callbacks removed precisely the createSysmsgThreadLocked diagnostic from the Checklocks output. Both builds still fail on existing native Checklocks diagnostics elsewhere.",
+          "nextAction": "Review the result and escape semantics and exercise the focused analyzer fixture before using the capability to retire the systrap annotation.",
+          "recheckCondition": "Focused inference validation or substantive feedback on #16868."
         }
       },
       "ref": "review/x-tools-native-first",
@@ -148735,6 +148744,49 @@
         "summary": "Update three SA1019 patterns and pass the HTTP dial context through both existing tests.",
         "body": "Approve amending #18259 to 00fd49010? Affected NoGo passed on both architectures. Both HTTP tests passed on AMD64, Goimports and scoped Buildifier passed, and independent review found no blockers.\n\ngit range-diff cf27418f5^! 00fd49010^!",
         "url": "https://github.com/tamird/gvisor/commit/00fd49010"
+      }
+    },
+    {
+      "id": "pr:18257",
+      "type": "pr",
+      "number": 18257,
+      "group": "analysis",
+      "repo": "google/gvisor",
+      "head": "e443f9b17971eff66b0991516c0245a45c89ee46",
+      "title": "Report bound Checklocks calls at their source",
+      "url": "https://github.com/google/gvisor/pull/18257",
+      "status": "open",
+      "updatedAt": "2026-12-07T02:47:10.473Z",
+      "summary": "All five focused Checklocks targets passed on both architectures. Two independent reviews confirmed the four annotations match their specific diagnostics. Final SHA clarifies the commit message with identical source.",
+      "links": [
+        {
+          "label": "First Pass diagnostics",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4163"
+        },
+        {
+          "label": "AMD64 Checklocks validation",
+          "url": "https://app.buildbuddy.io/invocation/d79c2caa-cb75-4b1a-a237-6485091c4b18"
+        },
+        {
+          "label": "ARM64 Checklocks validation",
+          "url": "https://app.buildbuddy.io/invocation/4f9f208d-2cf2-45e7-b6f6-a3296f985389"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e443f9b17971eff66b0991516c0245a45c89ee46",
+        "nextAction": "Tamir reviews the exact four-comment amendment before updating #18257.",
+        "recheckCondition": "Amendment decision or upstream head changes."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "ed75741309d720156736c101f3b90f5f697a19bd",
+        "baseHead": "e443f9b17971eff66b0991516c0245a45c89ee46",
+        "title": "Amend #18257 to address four positioned Checklocks findings",
+        "summary": "Document the existing lock contracts at the four callback sites that First Pass flagged.",
+        "body": "Approve amending #18257 to ed7574130? The five focused NoGo targets passed on both architectures. Independent review confirmed the annotations are limited to the observed diagnostics.\n\ngit range-diff e443f9b17^! ed7574130^!",
+        "url": "https://github.com/tamird/gvisor/commit/ed7574130"
       }
     }
   ],
@@ -194170,5 +194222,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:37:19.372Z"
+  "updatedAt": "2026-12-07T02:47:10.473Z"
 }
