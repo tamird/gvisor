@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:27:52.602Z",
+    "updatedAt": "2026-12-07T04:56:36.185Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -52920,7 +52920,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T04:27:52.602Z",
+      "updatedAt": "2026-12-07T04:56:36.185Z",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -53007,9 +53007,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
-        "observedAt": "2026-12-07T04:27:52.602Z",
-        "disposition": "First Pass 4187 admitted workers. KVM restored TSC assertion and Docker sandbox cgroup ENOENT failed on the first attempts. Their retries were running. The TSC failure matches the existing #17544 investigation by test and assertion.",
-        "nextAction": "Follow the existing First Pass 4187 retries. Keep the Docker cgroup failure distinct from the TSC fixture.",
+        "observedAt": "2026-12-07T04:56:36.185Z",
+        "disposition": "Exact-head First Pass 4187 passed. Both failed attempts passed on retry.",
+        "nextAction": "Follow existing maintainer review and import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16597",
           "https://github.com/tamird/gvisor/commit/e46a1e757",
@@ -53045,7 +53045,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass 4187 terminal result, review, import, or source change.",
+        "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -53134,7 +53134,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "First Pass 4187 terminal result, review, import, or source change."
+      "recheckCondition": "Maintainer review, import, remaining required check, or source change."
     },
     {
       "id": "pr:16598",
@@ -124491,14 +124491,14 @@
       "url": "https://github.com/google/gvisor/pull/17544",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-07T04:27:52.602Z",
+      "updatedAt": "2026-12-07T04:56:36.185Z",
       "followup": {
         "sourceHead": "f14e5f4f6bce22e8f7e74517b504ba988ce041a0",
         "owner": "root",
-        "nextAction": "Follow First Pass 4188 and maintainer review of the existing fixture change.",
+        "nextAction": "Follow existing maintainer review and import.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T04:27:52.602Z",
-        "recheckCondition": "Exact-head check, review, import, or source change.",
+        "observedAt": "2026-12-07T04:56:36.185Z",
+        "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17544",
           "https://github.com/tamird/gvisor/commit/1819499c62ac98b182e567f6cf398fca63a7ce89",
@@ -124532,7 +124532,7 @@
             }
           }
         ],
-        "disposition": "The KVM restore TSC assertion recurred in First Pass 4187. Patch-equivalent #17544 rebase delivered, DCO passed, and First Pass 4188 is pending."
+        "disposition": "Exact-head First Pass 4188 passed."
       },
       "dcoAmendment": {
         "oldHead": "1819499c62ac98b182e567f6cf398fca63a7ce89",
@@ -124556,7 +124556,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head check, review, import, or source change."
+      "recheckCondition": "Maintainer review, import, remaining required check, or source change."
     },
     {
       "id": "pr:17545",
@@ -148933,6 +148933,44 @@
         "title": "Initialize the warning set at its declaration",
         "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
         "body": "Open a standalone PR for this two-file change? The warning map is allocated once during package initialization and later accesses retain the mutex guard."
+      }
+    },
+    {
+      "id": "branch:root-device-probe-child",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/root-device-probe-child",
+      "title": "Run the device cgroup probe in a child process",
+      "url": "https://github.com/tamird/gvisor/commit/e35f7919a",
+      "group": "tests",
+      "status": "Contributor review requested",
+      "head": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
+      "summary": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
+      "updatedAt": "2026-12-07T04:56:36.185Z",
+      "recheckCondition": "Tamir reviews the exact source, or a matched Docker environment becomes available.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
+        "observedAt": "2026-12-07T04:56:36.185Z",
+        "disposition": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
+        "nextAction": "Tamir reviews the exact test-only patch for a standalone PR.",
+        "recheckCondition": "Tamir reviews the exact source, or a matched Docker environment becomes available.",
+        "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537",
+          "https://app.buildbuddy.io/invocation/5d1a4edb-71f2-479f-a5e1-fe2333c5338e",
+          "https://app.buildbuddy.io/invocation/35cc3afb-afb7-4b07-b6d5-42d63b0245af",
+          "https://app.buildbuddy.io/invocation/893a5be8-445a-4d34-a5d8-b55998602164"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
+        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+        "url": "https://github.com/tamird/gvisor/commit/e35f7919a",
+        "title": "Run the device cgroup probe in a child process",
+        "summary": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
+        "body": "Open a standalone PR for this test-only change? The child eliminates the return migration that failed with ENOENT. The owning compile and Goimports passed, and two independent reviewers found no blockers. Native Docker cases still show the baseline NOFILE failure."
       }
     }
   ],
@@ -194424,5 +194462,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:27:52.602Z"
+  "updatedAt": "2026-12-07T04:56:36.185Z"
 }
