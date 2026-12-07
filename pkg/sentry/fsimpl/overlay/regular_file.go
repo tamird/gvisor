@@ -212,7 +212,7 @@ func (fd *regularFileFD) SetStat(ctx context.Context, opts vfs.SetStatOptions) e
 		}
 		renameIdx := d.fs.renameLockIndex()
 		d.fs.renameMu.NestedRLock(renameIdx)
-		err := d.copyUpForWriteLocked(ctx)
+		err := d.fs.copyUpForWriteLocked(ctx, d)
 		d.fs.renameMu.NestedRUnlock(renameIdx)
 		if err != nil {
 			return err

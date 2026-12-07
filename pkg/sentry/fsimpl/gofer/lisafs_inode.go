@@ -287,7 +287,7 @@ func (i *lisafsInode) updateMetadataLocked(ctx context.Context, h handle) error 
 	err := h.fdLisa.StatTo(ctx, &stat)
 	if handleMuRLocked {
 		// handleMu must be released before updateMetadataFromStatxLocked().
-		i.handleMu.RUnlock()
+		i.handleMu.RUnlock() // +checklocksforce: handleMuRLocked records the shared acquisition above.
 	}
 	if err != nil {
 		return err
@@ -298,6 +298,7 @@ func (i *lisafsInode) updateMetadataLocked(ctx context.Context, h handle) error 
 
 // updateMetadataFromStatxLocked is called to update d's metadata after an update
 // from the remote filesystem.
+//
 // +checklocks:i.inode.metadataMu
 func (i *lisafsInode) updateMetadataFromStatxLocked(stat *lisafs.Statx) {
 	if stat.Mask&linux.STATX_TYPE != 0 {
@@ -430,7 +431,7 @@ func (i *lisafsInode) getRemoteChildAndWalkPathLocked(ctx context.Context, rp re
 	curParentUnlock := func() {
 		curParent.childrenMu.Unlock()
 		if curParent != startParent {
-			curParent.opMu.RUnlock()
+			curParent.opMu.RUnlock() // +checklocksforce: curParentLock acquired opMu for this parent.
 		}
 	}
 	var ret *dentry
@@ -717,7 +718,7 @@ func doRevalidationLisafs(ctx context.Context, vfsObj *vfs.VirtualFilesystem, st
 		// Advance to the first unevaluated dentry and unlock the remaining
 		// dentries.
 		for lastUnlockedDentry++; lastUnlockedDentry < len(state.dentries); lastUnlockedDentry++ {
-			state.dentries[lastUnlockedDentry].inode.metadataMu.Unlock()
+			state.dentries[lastUnlockedDentry].inode.metadataMu.Unlock() // +checklocksignore: The metadata locks for the unprocessed suffix are still held.
 		}
 	}()
 
@@ -744,7 +745,7 @@ func doRevalidationLisafs(ctx context.Context, vfsObj *vfs.VirtualFilesystem, st
 		if !found ||
 			d.inode.inoKey != inoKeyFromStatx(&stats[i]) ||
 			(stats[i].Mask&linux.STATX_TYPE != 0 && uint32(stats[i].Mode&linux.FileTypeMask) != d.inode.fileType()) {
-			d.inode.metadataMu.Unlock()
+			d.inode.metadataMu.Unlock() // +checklocksignore: The metadata lock at index i is still held.
 			lastUnlockedDentry = i
 			if !found && d.inode.isSynthetic() {
 				// We have a synthetic file, and no remote file has arisen to replace
@@ -759,7 +760,7 @@ func doRevalidationLisafs(ctx context.Context, vfsObj *vfs.VirtualFilesystem, st
 
 		// The file at this path hasn't changed. Just update cached metadata.
 		d.inode.impl.(*lisafsInode).updateMetadataFromStatxLocked(&stats[i]) // +checklocksforce: see above.
-		d.inode.metadataMu.Unlock()
+		d.inode.metadataMu.Unlock()                                          // +checklocksignore: The metadata lock at index i is still held.
 		lastUnlockedDentry = i
 	}
 	return nil
