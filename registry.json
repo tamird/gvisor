@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:48:24.397Z",
+    "updatedAt": "2026-12-07T03:58:12.487Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -174361,9 +174361,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-06T04:14:16.631153+00:00",
-      "lastReviewedAt": "2026-12-06T03:52:39.947027+00:00",
-      "summary": "Reconciled the 03:52 UTC snapshot and current changed feedback. #16770 has exact-head approval and a repeated native Packetimpact failure on main CI. The #18230 TPU workflow request is awaiting a verified route after the existing clarification. #18218 awaits the author revision. #17853 retains the new review request after dismissal. Existing performance holds, source decisions and execution rejections remain in effect.",
+      "updatedAt": "2026-12-07T03:58:12.487Z",
+      "lastReviewedAt": "2026-12-07T03:55:47.982412+00:00",
+      "summary": "Daily feedback reconciled through the 03:55Z snapshot. Current-head approvals are reflected in native review state. The reviewed supplier bot findings are on older heads and native reads showed no unresolved threads on #4821, #4824 or #4826. No incoming review requests.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -174891,6 +174891,15 @@
             {
               "label": "Maintainer capacity context; no agent retry",
               "url": "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7428339536"
+            }
+          ]
+        },
+        {
+          "text": "Reviewed 69 changed-work entries using the live provider and scoped native reads. Seven gVisor PRs received nine exact-head approvals in the interval. The #17295 dismissal concerns its superseded head. Existing exact source decisions and supplier waits remain open.",
+          "evidence": [
+            {
+              "label": "Provider snapshot used for the daily pass",
+              "url": "https://github.com/tamird/gvisor/actions/runs/47745331511"
             }
           ]
         }
@@ -194352,5 +194361,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:48:24.397Z"
+  "updatedAt": "2026-12-07T03:58:12.487Z"
 }
