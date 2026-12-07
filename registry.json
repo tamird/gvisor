@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:07:41.976Z",
+    "updatedAt": "2026-12-07T03:10:48.517Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -55963,10 +55963,10 @@
       ],
       "followup": {
         "owner": "root",
-        "observedAt": "2026-10-29T13:07:09.135795+00:00",
+        "observedAt": "2026-12-07T03:10:48.517Z",
         "sourceHead": "622eb5998d707a85023bb3ca4c8ecb2409b8d6c9",
-        "disposition": "Published as #16664",
-        "nextAction": "Follow maintainer review, checks and import on #16664.",
+        "disposition": "The public PR owns CI and review at the equivalent rebased head.",
+        "nextAction": "Follow the public #16664 record.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16664",
           "https://github.com/tamird/gvisor/commit/622eb5998d707a85023bb3ca4c8ecb2409b8d6c9"
@@ -56461,8 +56461,8 @@
         "owner": "root",
         "observedAt": "2026-12-07T03:07:41.976Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
-        "disposition": "Patch-equivalent rebase restored the required First Pass run. GitHub reports the new head as mergeable and DCO passed. First Pass 4182 has started.",
-        "nextAction": "Follow current-head First Pass 4182 and maintainer feedback. Use its admission evidence before refreshing the other congestion-control checks.",
+        "disposition": "First Pass 4182 uploaded the pipeline and started test jobs on the rebased head.",
+        "nextAction": "Follow First Pass 4182 and current-head review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -56503,7 +56503,8 @@
           "base": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
           "patchId": "a3a51c7df82d8a1c660f8cba9bb011449cd2bdd0",
           "build": "https://buildkite.com/gvisor/first-pass/builds/4182",
-          "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388"
+          "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
+          "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
         }
       },
       "dcoAmendment": {
@@ -57021,11 +57022,11 @@
       "repo": "google/gvisor",
       "number": 16664,
       "ref": "review/tcp-congestion-control-selection",
-      "head": "c2b841cf88b8c8ae4c226e7c4c4a22493ace9d19",
+      "head": "3204512ba6f61ff59664b4b6fd2cd1e73e6b5d67",
       "title": "tcp: preserve sender state when selecting congestion control",
       "url": "https://github.com/google/gvisor/pull/16664",
       "group": "runtime",
-      "summary": "Reselecting CUBIC reset gVisor’s window from 7 packets to 10 after loss. Switching after a peer FIN changed the option name but left the old sender active. Linux and corrected gVisor preserve the window and use the selected controller for the next loss.",
+      "summary": "Patch-equivalent rebase restarted First Pass under the current fork pipeline. GitHub verified the new head is mergeable and passed DCO.",
       "evidence": [
         {
           "label": "Six established-socket cases on Linux and gVisor",
@@ -57053,13 +57054,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-07T03:10:48.517Z",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "sourceHead": "c2b841cf88b8c8ae4c226e7c4c4a22493ace9d19",
-        "disposition": "Contributor-approved change published",
-        "nextAction": "Follow #16661 First Pass 4182 for current fork pipeline admission, then refresh this PR’s obsolete First Pass check if admission succeeds.",
+        "observedAt": "2026-12-07T03:10:48.517Z",
+        "sourceHead": "3204512ba6f61ff59664b4b6fd2cd1e73e6b5d67",
+        "disposition": "Patch-equivalent rebase restarted First Pass under the current fork pipeline. GitHub verified the new head is mergeable and passed DCO.",
+        "nextAction": "Follow exact-head First Pass 4183 and maintainer review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16664",
           "https://github.com/tamird/gvisor/commit/622eb5998d707a85023bb3ca4c8ecb2409b8d6c9",
@@ -57069,7 +57070,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1478#01a1ead9-baa2-4729-914a-348473b320a5"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Verified #16661 admission or a new exact-head check or review.",
+        "recheckCondition": "First Pass 4183 changes state or new feedback arrives.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -57092,7 +57093,15 @@
               ]
             }
           }
-        ]
+        ],
+        "rebaseDelivery": {
+          "previousHead": "c2b841cf88b8c8ae4c226e7c4c4a22493ace9d19",
+          "head": "3204512ba6f61ff59664b4b6fd2cd1e73e6b5d67",
+          "base": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+          "patchId": "5eeb99d1f493459c154b18abb806dc8e2c0f2073",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/4183",
+          "notice": "https://github.com/gvisor/gvisor/pull/16664#issuecomment-7470524124"
+        }
       },
       "dcoAmendment": {
         "oldHead": "622eb5998d707a85023bb3ca4c8ecb2409b8d6c9",
@@ -57114,7 +57123,17 @@
           "https://github.com/tamird/gvisor/commit/c2b841cf88b8c8ae4c226e7c4c4a22493ace9d19"
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
-      }
+      },
+      "links": [
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4183"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16664#issuecomment-7470524124"
+        }
+      ]
     },
     {
       "id": "pr:16665",
@@ -82430,10 +82449,10 @@
       "followup": {
         "sourceHead": "9b9d9e39f0999c963abed74dbcac045e8b40e588",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 9b9d9e39f0999c963abed74dbcac045e8b40e588; observed 2026-11-17T19:29:29.454062+00:00): build 1495 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Refresh the stale quota-rejected check when the two current congestion-control First Pass builds settle. A clean merge-tree check passed against 4db828fa1.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Builds 4182 and 4183 settle or #16820 receives new exact-head feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16820",
           "https://github.com/tamird/gvisor/commit/0ae0847e45b90d952eed624131819e83e1b810d4",
@@ -194277,5 +194296,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:07:41.976Z"
+  "updatedAt": "2026-12-07T03:10:48.517Z"
 }
