@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T15:08:25+00:00",
+    "updatedAt": "2026-12-07T15:25:56+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -46173,9 +46173,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
-        "observedAt": "2026-12-07T14:14:14+00:00",
-        "disposition": "Published the rules_go coverage revision with DCO. All four variants linked on both architectures. ARM64 KCOV reported Sentry and generated protobuf coverage. Matched AMD64 startup and getpid showed no detectable change; getpidopt measured +0.32% (paired 95% interval −0.05% to +0.81%).",
-        "nextAction": "Follow Etienne’s re-request and current-head CI.",
+        "observedAt": "2026-12-07T15:25:56+00:00",
+        "disposition": "First Pass 4241 has one failed AMD64 syscall shard. It timed out cloning github.com over HTTPS before reaching the test command; no failed Bazel target was recorded. Etienne’s review request remains active.",
+        "nextAction": "Follow the single shard retry through the upstream Buildkite owner. No Buildkite write credential is available in this session.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46278,7 +46278,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A new review or required check completes.",
+        "recheckCondition": "The failed shard is retried, the required check changes, or a maintainer responds.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47741,12 +47741,18 @@
             }
           }
         },
-        "stage": "Published; maintainer review and CI pending",
+        "stage": "Published; maintainer review and First Pass shard retry pending",
         "latestContributorDecision": {
           "approvedHead": "8a954441aee27dd27734e72dccf5f488271aadd8",
           "publishedHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
           "reviewerNotice": "https://github.com/gvisor/gvisor/pull/16507#issuecomment-7484736362",
           "benchstat": "https://app.buildbuddy.io/invocation/c5b19410-efa3-40ab-b286-01f3e10c74bf"
+        },
+        "latestFirstPass": {
+          "head": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4241#01a250da-4ddd-4e01-9033-ae24b84cd031",
+          "state": "checkout network timeout",
+          "shard": 8
         }
       },
       "evidence": [
@@ -149417,14 +149423,14 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
       "group": "analysis",
       "status": "Revising after contributor review",
-      "updatedAt": "2026-12-07T14:52:27+00:00",
-      "summary": "Review received. The working series has unused-suppression checking first, followed by function- and field-wide ignore removal and the overlay caller. It drops the mountpoint rewrites. Validate each commit before returning the revised range for review.",
+      "updatedAt": "2026-12-07T15:25:56+00:00",
+      "summary": "The revised series starts with unused directive checks, removes function- and declaration-wide ignores, and pairs Boolean correlation with overlay’s lock contracts. VFS keeps cleanup.Make and the mountpoint ownership API. The focused unit tests passed before formatting changes. Per-commit NoGo is running on the patch-equivalent hermetic projection.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "c362f5dc9d0c24dbcc25908be43cd43a7ee5e728",
-        "observedAt": "2026-12-07T14:52:27+00:00",
-        "disposition": "Review received. The working series has unused-suppression checking first, followed by function- and field-wide ignore removal and the overlay caller. It drops the mountpoint rewrites. Validate each commit before returning the revised range for review.",
+        "sourceHead": "902aeae1aee8c2c5098f6cee4dc1cb3c471c6317",
+        "observedAt": "2026-12-07T15:25:56+00:00",
+        "disposition": "The revised series starts with unused directive checks, removes function- and declaration-wide ignores, and pairs Boolean correlation with overlay’s lock contracts. VFS keeps cleanup.Make and the mountpoint ownership API. The focused unit tests passed before formatting changes. Per-commit NoGo is running on the patch-equivalent hermetic projection.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149448,7 +149454,7 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Finish per-commit NoGo and formatting, confirm pipe and overlay behavior, and review the revised source.",
+        "nextAction": "Observe the existing per-commit NoGo run. Address remaining diagnostics and verify the revised pipe path before asking for source review.",
         "recheckCondition": "Terminal validation or a revised source input.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
@@ -149534,8 +149540,9 @@
             }
           }
         },
-        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...c362f5dc9",
-        "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7"
+        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...902aeae1a",
+        "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
+        "validation": "https://app.buildbuddy.io/invocation/b74205e3-3068-4708-8be7-90779b5865ab"
       }
     }
   ],
