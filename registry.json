@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:15:23.399Z",
+    "updatedAt": "2026-12-07T00:22:59.150Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141641,7 +141641,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:15:23.399Z",
+      "updatedAt": "2026-12-07T00:22:59.150Z",
       "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
@@ -142096,8 +142096,8 @@
         "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native driver migration",
-        "nextAction": "Follow #18254, #18255, #18256 and #18258 to unblock the seven-check cutover. Keep asmdecl behind rules_go #4826, archive-backed checks behind #4825, and the suite registration behind #4821. Native Checklocks separately depends on #16868.",
-        "recheckCondition": "A named prerequisite lands or substantive review changes the proposed integration.",
+        "nextAction": "Advance the native NoGo corpus and analyzer suite on the qualified fork integration while upstream reviews proceed. Retain separate feedback and publication tracking for each prerequisite.",
+        "recheckCondition": "Combined corpus result, changed supplier head, or substantive upstream feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142112,7 +142112,12 @@
           "https://github.com/tamird/gvisor/actions/runs/47476209735/artifacts/15913738360",
           "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462",
           "https://github.com/tamird/gvisor/compare/23fc717bb...0422bcea0",
-          "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051"
+          "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
+          "https://github.com/tamird/rules_go/commit/060e319d8",
+          "https://github.com/tamird/gvisor/commit/d7ea93c14",
+          "https://app.buildbuddy.io/invocation/39e7632d-9f1e-4921-98a7-813f85c802b5",
+          "https://app.buildbuddy.io/invocation/efb95b5c-e8c1-4ffd-b9c1-304a6e6adb87",
+          "https://app.buildbuddy.io/invocation/b81f56d4-6c02-48e6-8fed-479ae00781ca"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -143070,7 +143075,20 @@
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
         "observedAt": "2026-12-07T00:15:23.399Z",
-        "ref": "review/nogo-native-asmdecl"
+        "ref": "review/nogo-native-asmdecl",
+        "supplierIntegration": {
+          "owner": "root",
+          "source": "https://github.com/tamird/gvisor/commit/d7ea93c14",
+          "supplier": "https://github.com/tamird/rules_go/commit/060e319d8",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/39e7632d-9f1e-4921-98a7-813f85c802b5",
+            "https://app.buildbuddy.io/invocation/efb95b5c-e8c1-4ffd-b9c1-304a6e6adb87",
+            "https://app.buildbuddy.io/invocation/b81f56d4-6c02-48e6-8fed-479ae00781ca"
+          ],
+          "disposition": "Fork octopus combines rules_go #4821, #4825 and #4826 on merged #4822. Supplier custom and nolint fixtures passed. The hermetic downstream projection builds ring0, arch, sysmsg and CPUID on AMD64 and ARM64 with asmdecl and SDK-archive checkconst enabled.",
+          "nextAction": "Use the pinned supplier archive for the next NoGo corpus and analyzer-suite migration; integrate callback support on the fork where it is needed.",
+          "recheckCondition": "A combined corpus result, changed supplier head, or substantive upstream feedback."
+        }
       },
       "ref": "review/nogo-native-asmdecl"
     },
@@ -193897,5 +193915,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:15:23.399Z"
+  "updatedAt": "2026-12-07T00:22:59.150Z"
 }
