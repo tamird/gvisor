@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:52:09.377Z",
+    "updatedAt": "2026-12-07T08:56:44.315Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149216,13 +149216,13 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
       "group": "analysis",
       "status": "Remaining lock transfers in review",
-      "updatedAt": "2026-12-07T08:52:09.377Z",
+      "updatedAt": "2026-12-07T08:56:44.315Z",
       "summary": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
       "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
       "followup": {
         "owner": "root",
         "sourceHead": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
-        "observedAt": "2026-12-07T08:52:09.377Z",
+        "observedAt": "2026-12-07T08:56:44.315Z",
         "disposition": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
         "projection": "b70688c50d1d07d7fb56d5c133715a3c55218357",
         "evidence": [
@@ -149247,7 +149247,7 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Retain the pipe refactor and its exact functional and timing evidence. Continue review of the other runtime changes; reopen checkpoint timing on a relevant changed input.",
+        "nextAction": "Keep the original scanner and the passing splice comparison. Reuse previous mount and overlay tests for the identical source subtrees. Attribute the remaining whole-stack checkpoint signal only if a relevant linked-code difference is found.",
         "recheckCondition": "Remaining runtime lock-transfer review, new source, or a changed checkpoint measurement input.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
@@ -149270,6 +149270,13 @@
             "scope": "Direct kernel pipe operation with refill and drain. Existing systrap splice syscall tests add functional coverage.",
             "measurements": "https://app.buildbuddy.io/invocation/466181a8-2a18-4e43-ac68-fd0da1039db7",
             "benchstat": "https://app.buildbuddy.io/invocation/10a1f6ea-da9b-4747-89c5-11955fe53c1d"
+          },
+          "mountOverlayReuse": {
+            "source": "ac83a7d66",
+            "scope": "Trees under pkg/sentry/vfs, pkg/sentry/fsimpl/overlay and pkg/sentry/fsimpl/gofer are byte-identical to the current qualification head. Earlier coverage is tied to those implementations; the current projection also changes toolchain and other paths.",
+            "mount": "https://app.buildbuddy.io/invocation/9dae6da7-a49c-45ab-b25b-a38e7ed4c401",
+            "amd64": "https://app.buildbuddy.io/invocation/3ea90cd0-c71c-4560-bfe7-0f1cf1bee4f2",
+            "arm64": "https://app.buildbuddy.io/invocation/759ea8fb-47b1-4038-89fc-bb99cc4776d8"
           }
         },
         "performance": {
@@ -149303,7 +149310,14 @@
             "denseTempdir": "2.557m ± 2% vs 2.532m ± 1%, p=0.362",
             "committedZeroExit": "18.55m ± 2% vs 19.73m ± 1%, +6.34%, p<0.001",
             "scope": "The scanner source matches baseline apart from the suppression comment. This compares complete executables and does not isolate the source of the timing difference.",
-            "localization": "Same 24 paired logs: scan medians 16.85 ms and 18.10 ms, paired median +1.25 ms. Metadata and page writes shifted by less than 0.01 ms, with no decommit syscalls. Normalized instructions match in all compared scan functions; address and unexamined callee effects remain possible."
+            "localization": "Same 24 paired logs: scan medians 16.85 ms and 18.10 ms, paired median +1.25 ms. Metadata and page writes shifted by less than 0.01 ms, with no decommit syscalls. Normalized instructions match in all compared scan functions; address and unexamined callee effects remain possible.",
+            "isolatedSuppression": {
+              "candidate": "b70688c50d1d07d7fb56d5c133715a3c55218357",
+              "control": "Identical source with only the single-line scanner annotation removed.",
+              "binarySha256": "08ad4ca5b3fdf0be122671c3f663acb44e7a4e67b00f8fe0b50a51a814fa447c",
+              "result": "Full benchmark binary and .text are byte-identical, including the binary from the prior measured candidate. The scanner annotation cannot explain the earlier whole-stack difference.",
+              "validation": "https://app.buildbuddy.io/invocation/288f0bb1-2ffb-4911-82f3-3741c89f0f7a"
+            }
           }
         }
       }
@@ -194806,5 +194820,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:52:09.377Z"
+  "updatedAt": "2026-12-07T08:56:44.315Z"
 }
