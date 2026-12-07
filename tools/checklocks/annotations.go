@@ -113,8 +113,8 @@ func (pc *passContext) markExemptionUsed(key positionKey) bool {
 	return true
 }
 
-// consumeExpectedFailure records a diagnostic expected by a test fixture.
-func (pc *passContext) consumeExpectedFailure(pos token.Pos, fmtStr string, args ...any) bool {
+// maybeFail checks a potential failure against a specific failure map.
+func (pc *passContext) maybeFail(pos token.Pos, fmtStr string, args ...any) {
 	if fd, ok := pc.failures[pc.positionKey(pos)]; ok {
 		msg := fmt.Sprintf(fmtStr, args...)
 		index := slices.IndexFunc(fd.wants, func(want string) bool {
@@ -122,16 +122,8 @@ func (pc *passContext) consumeExpectedFailure(pos token.Pos, fmtStr string, args
 		})
 		if index != -1 {
 			fd.wants = slices.Delete(fd.wants, index, index+1)
-			return true
+			return
 		}
-	}
-	return false
-}
-
-// maybeFail checks a potential failure against a specific failure map.
-func (pc *passContext) maybeFail(pos token.Pos, fmtStr string, args ...any) {
-	if pc.consumeExpectedFailure(pos, fmtStr, args...) {
-		return
 	}
 	key := pc.positionKey(pos)
 	if exemption, ok := pc.exemptions[key]; ok &&

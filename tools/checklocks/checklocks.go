@@ -70,12 +70,13 @@ type objectObservations struct {
 	total  int
 }
 
-// passContext is a pass with additional expected failures.
+// lineExemption selects a diagnostic and retains its position until used.
 type lineExemption struct {
 	pos     token.Pos
 	message string
 }
 
+// passContext is a pass with additional expected failures.
 type passContext struct {
 	pass             *analysis.Pass
 	failures         map[positionKey]*failData
@@ -222,18 +223,17 @@ func run(pass *analysis.Pass) (any, error) {
 		pc.checkInferred()
 	}
 
+	pc.checkFailures()
 	for _, exemption := range pc.exemptions {
-		if exemption.pos.IsValid() && !pc.consumeExpectedFailure(exemption.pos, "unused line checklocksignore") {
+		if exemption.pos.IsValid() {
 			pc.pass.Reportf(exemption.pos, "unused line checklocksignore")
 		}
 	}
 	for _, pos := range pc.forced {
-		if pos.IsValid() && !pc.consumeExpectedFailure(pos, "unused line checklocksforce") {
+		if pos.IsValid() {
 			pc.pass.Reportf(pos, "unused line checklocksforce")
 		}
 	}
-
-	pc.checkFailures()
 
 	return nil, nil
 }

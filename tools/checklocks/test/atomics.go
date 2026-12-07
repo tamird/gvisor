@@ -22,8 +22,7 @@ import (
 )
 
 type atomicStruct struct {
-	/* +checklocksignore=unexpected call to atomic function */ /* +checklocksfail=unused line checklocksignore */
-	accessedNormally                                           int32
+	accessedNormally int32
 
 	// +checkatomic
 	accessedAtomically int32
