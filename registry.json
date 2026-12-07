@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T23:35:25.709Z",
+    "updatedAt": "2026-12-07T23:44:46.388Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -32191,14 +32191,14 @@
       "url": "https://github.com/google/gvisor/pull/16098",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-07T22:22:07.838Z",
-      "summary": "Same patch rebased and verified mergeable. The rebase retains upstream’s separate NoGo facts and runner output paths. The rebase notice is posted.",
+      "updatedAt": "2026-12-07T23:44:46.388Z",
+      "summary": "First Pass 4348 and DCO passed on the exact rebased head. Kerumeto remains requested.",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "353f399d2aab3c8514899933811a9b06e0c49845",
         "observedAt": "2026-12-07T03:16:17.858Z",
-        "disposition": "Same patch rebased and verified mergeable. The rebase retains upstream’s separate NoGo facts and runner output paths. The rebase notice is posted.",
-        "nextAction": "Follow required checks and the existing Kerumeto review request.",
+        "disposition": "First Pass 4348 and DCO passed on the exact rebased head. Kerumeto remains requested.",
+        "nextAction": "Follow the existing Kerumeto review request.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16098",
           "https://github.com/tamird/gvisor/commit/66eb27741",
@@ -32233,7 +32233,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3941"
         ],
         "mergeable": "UNKNOWN",
-        "recheckCondition": "Required checks finish, feedback arrives, or the head changes.",
+        "recheckCondition": "Required checks finish, reviewer feedback arrives, or the head changes.",
         "preparedRevision": {
           "head": "f09702e855ccb3a0da8708479b3563d56da82768",
           "base": "b29c8320a862a77f4c55894d00c56eb5850c8066",
@@ -32255,7 +32255,7 @@
           ],
           "publication": "Final metadata-only certification revision published 06b8ee2c46ca4f71c261da86f7b1905032e8b08f; qualified prepared tree unchanged"
         },
-        "curatedAt": "2026-12-07T22:22:07.838Z",
+        "curatedAt": "2026-12-07T23:44:46.388Z",
         "publicationConditionHistory": [
           {
             "policyCommit": "9ad3ba91c673248c8e522cbca3c37087375b3b25",
@@ -33339,6 +33339,10 @@
         {
           "label": "Verified equivalent rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/16098#issuecomment-7415722163"
+        },
+        {
+          "label": "First Pass on exact rebased head",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4348"
         }
       ],
       "refinement": {
@@ -103776,13 +103780,13 @@
       "repo": "google/gvisor",
       "number": 17208,
       "ref": "proposal/checkpoint-inspector-format-tests",
-      "head": "1b2101f3140e48037dcae628350e081dbb3d6f07",
+      "head": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
       "title": "Inspect inline MemoryFiles in Sentry checkpoint dumps",
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T22:00:04.028+00:00",
-      "summary": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
+      "updatedAt": "2026-12-07T23:44:46.388Z",
+      "summary": "Rebased the same patch onto master after First Pass 4336 timed out in three different generated map cases. The new base includes #18189 map-test deduplication. GitHub verified the new head is mergeable and First Pass has started.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -103887,6 +103891,10 @@
         {
           "label": "Buffer candidate same-binary A/A stopped both A/B modes",
           "url": "https://github.com/tamird/gvisor/actions/runs/47536041529/artifacts/15939760647"
+        },
+        {
+          "label": "Verified rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17208#issuecomment-7499740382"
         }
       ],
       "settledReviews": [
@@ -103930,10 +103938,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1b2101f3140e48037dcae628350e081dbb3d6f07",
+        "sourceHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
         "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "The source-identical approved amendment is published. DCO passed and First Pass is pending.",
-        "nextAction": "Follow native CI and existing reviewer requests.",
+        "disposition": "Rebased the same patch onto master after First Pass 4336 timed out in three different generated map cases. The new base includes #18189 map-test deduplication. GitHub verified the new head is mergeable and First Pass has started.",
+        "nextAction": "Follow First Pass on the new head and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -103989,7 +103997,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI, review or merge activity.",
+        "recheckCondition": "Required checks finish, reviewer feedback arrives, or the head changes.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -104639,7 +104647,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-05T15:57:31.289653+00:00",
+        "curatedAt": "2026-12-07T23:44:46.388Z",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
