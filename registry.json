@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T11:27:51+00:00",
+    "updatedAt": "2026-12-07T11:32:34+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,12 +251,12 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T04:24:23.614Z",
+      "updatedAt": "2026-12-07T11:32:34+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
         "owner": "root",
-        "nextAction": "Tamir reviews the exact audit-preservation amendment. Follow the existing internal-policy and import hold.",
+        "nextAction": "Resume the approved amendment when the maintainer confirms the internal policy exception.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/23b8ddf0a",
           "https://github.com/tamird/gvisor/actions/runs/43014384411",
@@ -329,7 +329,13 @@
               ]
             }
           }
-        ]
+        ],
+        "approvedAmendment": {
+          "head": "14dceef61db5e803a18c02e61e3965c4e86788bf",
+          "url": "https://github.com/tamird/gvisor/commit/14dceef61",
+          "approvedAt": "2026-12-07T11:32:34+00:00",
+          "state": "Source approved. Publication awaits maintainer confirmation of the internal policy exception."
+        }
       },
       "head": "d279425e0defee09168de15f54f82b63f1e2a8a9",
       "evidence": [
@@ -522,17 +528,7 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7110402134"
         }
       ],
-      "recheckCondition": "Source decision, maintainer confirmation for the internal exception, or source change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "14dceef61db5e803a18c02e61e3965c4e86788bf",
-        "baseHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "url": "https://github.com/tamird/gvisor/commit/14dceef61",
-        "title": "Preserve QEMU license audits in #15146",
-        "summary": "Fetch preserves audited entries tied to matching archive and notice pins. Changed bindings stop before discovery. The existing license suite and scoped Goimports passed; independent review caught stale generated documentation, which was fixed and requalified.",
-        "body": "Review the one-commit amendment for the public Fetch mismatch. Fetch treats the pinned notice as audit evidence and does not re-download it. The internal policy hold remains with the maintainer; publication stays held until it clears."
-      }
+      "recheckCondition": "Maintainer confirmation of the internal policy exception or a change to the PR head."
     },
     {
       "id": "pr:15145",
@@ -8730,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T11:27:51+00:00",
+      "updatedAt": "2026-12-07T11:32:34+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -132327,13 +132323,13 @@
           "owner": "root",
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
-          "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
-          "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
+          "state": "The private Spot fixture verified the enforcing AppArmor transition for the pinned runsc. Rootless startup stopped at CAP_SETFCAP. Temporary cloud resources were deleted.",
+          "nextAction": "Review rootless runtime requirements and the enforcing policy before another fixture run. GPU and KVM smoke tests require a successful rootless preflight.",
+          "recheckCondition": "A reviewed fixture or executor configuration that addresses the startup denial.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
-          "observedAt": "2026-12-07T11:04:24+00:00",
+          "observedAt": "2026-12-07T11:32:34+00:00",
           "hostedDriverPreflight": {
             "source": "e081815a360bdb1f6e5ae5c1ca4b948d4e032369",
             "evidence": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb",
@@ -132415,7 +132411,7 @@
           "dedicatedProfileFixture": {
             "source": "https://github.com/tamird/buildbuddy/commit/0b92959ab",
             "artifactInvocation": "https://app.buildbuddy.io/invocation/c51cb681-029b-4391-96b8-796ac689c409",
-            "result": "Bazel built the existing OCI test with the administrator-owned release path and dedicated profile input. The binary and runfiles are retained as a BuildBuddy artifact; the enforcing setup transition and full rootless startup have not been exercised with it."
+            "result": "GCE instance 1838152508593874624 logged the exec transition from gvisor-pilot-action to gvisor-pilot-setup under enforcing AppArmor. Startup then failed with a CAP_SETFCAP denial and fixture status 1. Temporary VM, disks, NAT, router, image and bucket were removed."
           }
         },
         "arm64KVMHostAlternatives": {
@@ -132440,7 +132436,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T08:27:59.096Z",
+      "updatedAt": "2026-12-07T11:32:34+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141735,7 +141731,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T11:27:51+00:00",
+      "updatedAt": "2026-12-07T11:32:34+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -194888,5 +194884,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T11:27:51+00:00"
+  "updatedAt": "2026-12-07T11:32:34+00:00"
 }
