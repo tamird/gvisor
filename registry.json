@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:06:02.201Z",
+    "updatedAt": "2026-12-07T04:08:20.587Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3799,13 +3799,13 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-07T03:35:35.425Z",
+      "updatedAt": "2026-12-07T04:08:20.587Z",
       "summary": "The published context-only rebase 65a54cd87 is mergeable. All 200 added and removed lines match the previous change after accounting for indentation, and the surrounding restore guard remains intact. All three Nogo targets passed using native macOS Bazel launchers, each checking Linux AMD64 and ARM64 findings. Native Linux Bazel passed all five targets uncached. All six abstract socket namespace cases passed in systrap with 142 restore invocations. Each of the three Nogo owners passed its Linux AMD64 and ARM64 checks. The initial Go transport invocation returned PASS with empty nonverbose XML. A second, uncached run of that package produced 13 passing XML records with no skips, including TestEnqueueRightsOwnership and all seven of its subcases.\n\nEarlier qualification:\n\nThe requested post-#16046 rebase is published at 048d2635a582 on master 077ee528716d, which contains 82aa7f55a. Independent review verified patch equivalence. Earlier validation, approvals and reviewer requests retain their original source identities; this rebase does not claim fresh approval or passing current-head CI.\n\nPreserved earlier source record:\n\nThe user-approved Unix-only change is delivered at a76235cf8 and PR #14338 is ready for maintainer review. Seven fresh unit, race and analyzer actions passed before delivery. The original b912f6375 source and nine residual TCP/UDP/fragmentation paths remain preserved; no contributor decision remains for this delivery. Current-head GitHub checks and review are tracked separately.\n\nEarlier observations:\n\nThe separate Unix-only proposal at a76235cf8 has passed its seven-action validation and independent reviews. The user has been asked to review that exact proposal and authorize replacing this broad draft. This live b912f6375 PR remains draft and unchanged; its proposed-update link carries the separate contributor decision.\n\nEarlier observations:\n\nA separate public proposal at a76235cf8 contains the narrowed Unix ownership scope. Its seven-action validation was accepted; the proposed-update link opens that exact source. The live b912f6375 PR remains draft and unchanged.\n\nEarlier observations:\n\nThe requested readiness audit confirms all seven original replacement PRs (#14354 and #14366–#14371) have merged, and prerequisite #14237 landed through #15208. The remaining Unix ownership scope is being separated from the broad b912f6375 patch and revalidated; unrelated residual TCP/UDP/fragmentation edits are being preserved. The live PR remains draft until the narrowed review unit is ready. No new contributor decision has been requested.\n\nEarlier observations:\n\nThe authorized October 2/3 rebase is published at b912f6375382d99e0d2bea545e816857120ec8b5 on then-current master b65c70734a1bc7df49d000b911848b3ad2a9cce0. The requested attributed comment to @EtiennePerot is verified at https://github.com/google/gvisor/pull/14338#issuecomment-5963583912. Current checks and feedback are recorded in the GitHub snapshot; mergeability does not establish review or CI completion. The independently reviewed rebase preserves the broad unlanded topic scope and newer master contracts, removing already-landed overlap. The PR remains draft; no new runtime or import-readiness claim is made.",
       "followup": {
-        "disposition": "Patch-equivalent rebase delivered after First Pass 4183 passed on retry and 4184 admitted jobs. GitHub reports MERGEABLE and DCO passed. First Pass 4185 is pending.",
+        "disposition": "Patch-equivalent rebase delivered. Exact-head First Pass 4185 and DCO passed.",
         "owner": "root",
         "sourceHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
-        "nextAction": "Follow First Pass 4185, existing maintainer review and import.",
+        "nextAction": "Follow maintainer review and import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14338",
           "https://github.com/google/gvisor/pull/14338#issuecomment-6080694275",
@@ -3824,8 +3824,8 @@
           "https://github.com/gvisor/gvisor/pull/14338#issuecomment-7470924673"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T03:35:35.425Z",
-        "recheckCondition": "Build 4185 admission or terminal result, review, or source change.",
+        "observedAt": "2026-12-07T04:08:20.587Z",
+        "recheckCondition": "Review, remaining required check, import, or source event.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -3947,7 +3947,7 @@
           "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
         }
       },
-      "recheckCondition": "Build 4185 admission or terminal result, review, or source change."
+      "recheckCondition": "Review, remaining required check, import, or source event."
     },
     {
       "id": "pr:14237",
@@ -52902,12 +52902,12 @@
       "repo": "google/gvisor",
       "number": 16597,
       "ref": "review/rseq-native-cc",
-      "head": "ebd4fe7f691f7903c0efaeab5f0113958b4193e3",
+      "head": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-07T04:08:20.587Z",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -52993,10 +52993,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "ebd4fe7f691f7903c0efaeab5f0113958b4193e3",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The folded correction is published. The previous approval and export #17474 refer to the earlier revision.",
-        "nextAction": "Follow the checks and maintainer review of e46a1e757 and an updated import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source ebd4fe7f691f7903c0efaeab5f0113958b4193e3; observed 2026-11-17T19:29:29.454062+00:00): build 1475 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Earlier executed failure remains open under investigation:ci-flake-checkpoint-dump: TestCheckpointRestoreCrossEngineChained/systrap/wire_to_graph_to_wire: hop 0 statefile dump failed, exit 128; error printing state: unreachable. Unknown for this exact source and retained checkpoint; shared failure signature is not proof of the previously diagnosed cause. Next: Preserve original checkpoint artifact and compare with existing #17208 investigation; inspect the first exact-source run including that fix after CI prerequisites clear. Recheck: First upstream run containing #17208, or new evidence from the retained failing checkpoint.",
+        "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
+        "observedAt": "2026-12-07T04:08:20.587Z",
+        "disposition": "Patch-equivalent rebase delivered after two current First Pass runs passed. DCO passed and GitHub reports MERGEABLE. First Pass 4187 is pending. Prior checkpoint-dump failure remains part of the existing investigation.",
+        "nextAction": "Follow current-head First Pass, existing review and updated import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16597",
           "https://github.com/tamird/gvisor/commit/e46a1e757",
@@ -53025,10 +53025,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098d-47fb-b410-33d174d7b62a",
           "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098d-4178-ba41-7de24279d6c4",
           "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0988-4a4f-8f71-7256581a6612",
-          "https://storage.googleapis.com/gvisor-buildkite/01a1ead1-7a40-48b4-87a5-02f5e6b59d12/01a1ead4-0988-4a4f-8f71-7256581a6612/home/agent-111726-185446/.cache/bazel/_bazel_agent-111726-185446/1189817af69d6d8b7cbd167a6e8b43ff/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/container/container_test/shard_5_of_8/test.log"
+          "https://storage.googleapis.com/gvisor-buildkite/01a1ead1-7a40-48b4-87a5-02f5e6b59d12/01a1ead4-0988-4a4f-8f71-7256581a6612/home/agent-111726-185446/.cache/bazel/_bazel_agent-111726-185446/1189817af69d6d8b7cbd167a6e8b43ff/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/container/container_test/shard_5_of_8/test.log",
+          "https://buildkite.com/gvisor/first-pass/builds/4187",
+          "https://github.com/gvisor/gvisor/pull/16597#issuecomment-7471440660"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Build 4187 admission or terminal result, review, import, or source change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -53116,7 +53118,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "recheckCondition": "Build 4187 admission or terminal result, review, import, or source change."
     },
     {
       "id": "pr:16598",
@@ -58125,13 +58128,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T03:48:24.397Z",
+      "updatedAt": "2026-12-07T04:08:20.587Z",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T03:48:24.397Z",
+        "observedAt": "2026-12-07T04:08:20.587Z",
         "sourceHead": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
-        "disposition": "Patch-equivalent rebase delivered. GitHub reports MERGEABLE and DCO passed. First Pass 4186 is pending.",
-        "nextAction": "Follow First Pass 4186, existing maintainer review and import.",
+        "disposition": "Patch-equivalent rebase delivered. Exact-head First Pass 4186 and DCO passed.",
+        "nextAction": "Follow maintainer review and import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16666",
           "https://github.com/tamird/gvisor/commit/5edf5d13c7a6749df466add29d8811260edb4cda",
@@ -58146,7 +58149,7 @@
           "https://github.com/gvisor/gvisor/pull/16666#issuecomment-7471127300"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Build 4186 admission or terminal result, review, or source change.",
+        "recheckCondition": "Review, remaining required check, import, or source event.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -58193,7 +58196,7 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Build 4186 admission or terminal result, review, or source change."
+      "recheckCondition": "Review, remaining required check, import, or source event."
     },
     {
       "id": "pr:16667",
@@ -194397,5 +194400,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:06:02.201Z"
+  "updatedAt": "2026-12-07T04:08:20.587Z"
 }
