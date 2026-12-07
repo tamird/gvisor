@@ -197,6 +197,12 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     to the caller's lock state.
 *   `+checklocksacquireread`: A read variant of `+checklocksacquire`.
 *   `+checklocksreleaseread`: A read variant of `+checklocksrelease`.
+*   `+checklocksdowngrade`: The lock is held exclusively on entry and held
+    for reading on return.
+*   `+checklocksbacking`: A private implementation lock that is held
+    exclusively whenever the function's declared lock is held exclusively at
+    entry or return. This applies to a single public acquire, release, or
+    downgrade contract. Callers only see the public lock.
 
 For examples of these cases see the tests.
 
@@ -216,6 +222,11 @@ type example struct {
 
 The alias above means `example.inner.mu` is treated as the same lock as
 `example.mu` anywhere a value of type `example` is used.
+
+A forwarding mutex wrapper can use `+checklocksalias:self=mu` to identify its
+own lock with the direct value field `mu`. The wrapper and field must support
+the same lock modes. Annotate the forwarding methods with their lock effects
+so Checklocks can verify the calls to the backing lock.
 
 #### Anonymous Functions and Closures
 
@@ -320,22 +331,9 @@ when their arguments are evaluated.
 ## Ignoring and Forcing
 
 From time to time, it may be necessary to ignore results produced by the
-analyzer. These can be disabled on a per-field, per-function or per-line basis.
+analyzer. These can be disabled on a per-field or per-line basis.
 
 For fields, only lock suggestions may be ignored. See below for details.
-
-For functions, the `+checklocksignore` annotation can be applied. This prevents
-any local analysis from taking place. Note that the other annotations can still
-be applied to the function, which will enforce assertions in caller analysis.
-For example:
-
-```go
-// +checklocks:ts.mu
-// +checklocksignore
-func foo(ts *testStruct) {
-  ts.guardedField = 1
-}
-```
 
 For individual lines, the `+checklocksforce` annotation can be applied after the
 statement. This does not simply ignore the line, rather it *forces* the
@@ -347,6 +345,10 @@ func foo(ts *testStruct) {
   ts.guardedField = 1 // +checklocksforce: don't care about locking.
 }
 ```
+
+A force on a return can assert a declared release or downgrade performed by a
+primitive. Place it on the closing brace for an implicit return. The analyzer
+still checks the private backing lock and any other locks held at that return.
 
 In general, both annotations should be highly discouraged. It should be possible
 to avoid their use by factoring functions in such a way that annotations can be

@@ -48,9 +48,7 @@ func (t *testMethods) MethodExclude() {
 }
 
 // +checklocksignore
-func (t *testMethods) methodIgnore() {
-	t.guardedField = 2
-}
+func (t *testMethods) methodIgnore() {} // +checklocksfail=not valid on functions
 
 func testMethodCallsValid(tc *testMethods) {
 	tc.methodValid()

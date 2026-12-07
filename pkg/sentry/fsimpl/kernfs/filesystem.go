@@ -252,6 +252,7 @@ type syntheticMountpointWriter interface {
 //   - parent.isDir().
 //
 // Postcondition: Caller must call fs.processDeferredDecRefs*.
+// +checklocks:parent.dirMu
 func checkCreateOrFindExistingLocked(ctx context.Context, creds *auth.Credentials, name string, parent *Dentry, forSyntheticMountpoint bool) (*Dentry, error) {
 	// Order of checks is important. First check if parent directory can be
 	// executed, then check for existence, and lastly check if mount is writable.
@@ -314,6 +315,7 @@ func checkCreateOrFindExistingLocked(ctx context.Context, creds *auth.Credential
 //   - parent.isDir().
 //
 // Postcondition: Caller must call fs.processDeferredDecRefs*.
+// +checklocks:parent.dirMu
 func checkCreateLocked(ctx context.Context, creds *auth.Credentials, name string, parent *Dentry, forSyntheticMountpoint bool) error {
 	existing, err := checkCreateOrFindExistingLocked(ctx, creds, name, parent, forSyntheticMountpoint)
 	if err != nil {
