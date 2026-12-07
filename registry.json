@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:00:04.028+00:00",
+    "updatedAt": "2026-12-07T22:01:32.494+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149776,7 +149776,7 @@
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-07T21:42:12.098+00:00",
+      "updatedAt": "2026-12-07T22:01:32.494+00:00",
       "summary": "First Pass 4163 failed 128 NoGo targets on the public head. The four-comment amendment passed all 899 NoGo targets on the carried AMD64 RBE projection (894 executed, 5 cached), plus five focused targets on each architecture.",
       "links": [
         {
@@ -149799,8 +149799,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
-        "nextAction": "Address named-conversion diagnostic locations and selective declaration suppression.",
-        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "nextAction": "Review the exact amendment. When integrating unused-ignore enforcement, adjust the atomic fixture’s intentionally unmatched selector.",
+        "recheckCondition": "Contributor review or published head change.",
         "observedAt": "2026-12-07T21:42:12.098+00:00",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
@@ -149808,7 +149808,19 @@
           "pullRequest": "https://github.com/gvisor/gvisor/pull/18257",
           "decision": "Approved and delivered with DCO."
         },
-        "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299"
+        "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
+        "disposition": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "bc1bd40f739fabcbb884e40efa9ff7ab5b9f7443",
+        "baseHead": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
+        "url": "https://github.com/tamird/gvisor/commit/bc1bd40f7",
+        "title": "Amend #18257 to keep callback and ignore scopes distinct",
+        "summary": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.",
+        "body": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.\n\nhttps://app.buildbuddy.io/invocation/8f276256-26ee-4bf8-a042-83b302b6f599\nhttps://app.buildbuddy.io/invocation/be53a064-87f7-4372-9485-18dae5d24807\n\n```sh\ngit range-diff 9fc5d3b64^! bc1bd40f7^!\n```",
+        "requestedAt": "2026-12-07T22:01:32.494+00:00"
       }
     },
     {
