@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:13:40.709Z",
+    "updatedAt": "2026-12-07T00:15:23.399Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141641,8 +141641,8 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-06T23:17:30.045Z",
-      "summary": "The seven-check cutover and unsafeptr migration are qualified. rules_go #4822 merged. Both architectures passed focused asmdecl validation with a fork revision of the assembly-directive change; #4826 is open on its amended head.",
+      "updatedAt": "2026-12-07T00:15:23.399Z",
+      "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
           "label": "Focused asmdecl qualification with supplier fix",
@@ -142096,8 +142096,8 @@
         "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native driver migration",
-        "nextAction": "Advance the native NoGo cutover before the analyzer stack. Recheck downstream dependency adoption as rules_go #4821, #4825, and #4826 land; retain the gVisor #16868 callback prerequisite for native Checklocks.",
-        "recheckCondition": "Supplier or callback prerequisite lands, or substantive review changes a migration input.",
+        "nextAction": "Follow #18254, #18255, #18256 and #18258 to unblock the seven-check cutover. Keep asmdecl behind rules_go #4826, archive-backed checks behind #4825, and the suite registration behind #4821. Native Checklocks separately depends on #16868.",
+        "recheckCondition": "A named prerequisite lands or substantive review changes the proposed integration.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142110,7 +142110,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47475332867/artifacts/15913902264",
           "https://github.com/tamird/gvisor/actions/runs/47475758189/artifacts/15913692293",
           "https://github.com/tamird/gvisor/actions/runs/47476209735/artifacts/15913738360",
-          "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462"
+          "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462",
+          "https://github.com/tamird/gvisor/compare/23fc717bb...0422bcea0",
+          "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -142287,7 +142289,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "Native Checklocks with the existing file-and-message exceptions passes fixtures and representative packages on AMD64 and ARM64. Both runsc builds reach the native gate and stop on the two synthetic compressio flush callback diagnostics.",
+        "disposition": "The first cutover uses merged rules_go #4822. gVisor #18254, #18255, #18256 and #18258 are open. Additional supplier work gates the assembly, SDK-archive and analyzer-suite migrations rather than the initial seven-check scope.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -143067,10 +143069,10 @@
           "blockingDiagnostics": "Positionless missing-lock reports when passing Writer.flush as a bound callback to pool.schedule in Writer.Close. Legacy Checklocks excludes positionless findings.",
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
-        "observedAt": "2026-12-06T21:05:16.577Z",
+        "observedAt": "2026-12-07T00:15:23.399Z",
         "ref": "review/nogo-native-asmdecl"
       },
-      "ref": "review/nogo-rules-go-cutover-slimvm"
+      "ref": "review/nogo-native-asmdecl"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -193895,5 +193897,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:13:40.709Z"
+  "updatedAt": "2026-12-07T00:15:23.399Z"
 }
