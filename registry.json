@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T21:42:12.098+00:00",
+    "updatedAt": "2026-12-07T21:45:12.685+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -103737,7 +103737,7 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T20:30:46.781+00:00",
+      "updatedAt": "2026-12-07T21:45:12.685+00:00",
       "summary": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
       "evidence": [
         {
@@ -103888,8 +103888,8 @@
         "owner": "root",
         "sourceHead": "4d352dc169c3e3547217d48ffd1fe22c40201038",
         "observedAt": "2026-12-07T20:30:46.781+00:00",
-        "disposition": "KVM and systrap correctness passed. The frame-aligned graph buffer candidate a9b89245c failed the timing A/A control for both modes (text interval −1.149% to −0.075%; HTML −1.917% to −0.185%). The run stopped before A/B. The prior measured graph printer regression remains open.",
-        "nextAction": "Follow current-head First Pass and maintainer review. Reuse correctness and prior profile evidence. Recheck printer performance only after a material implementation or measurement-control change. Follow existing review.",
+        "disposition": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.",
+        "nextAction": "Review the exact dependency amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -103945,7 +103945,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes.",
+        "recheckCondition": "Contributor review or published head change.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -104931,7 +104931,18 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes."
+      "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "ea382c5a80b246439c2af2126b7268d6400521e4",
+        "baseHead": "4d352dc169c3e3547217d48ffd1fe22c40201038",
+        "url": "https://github.com/tamird/gvisor/commit/ea382c5a8",
+        "title": "Amend #17208 to allow its checkpoint metadata dependencies",
+        "summary": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.",
+        "body": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/5ba9ebd4-2567-4056-be47-41d4e13c31b9\n\n```sh\ngit range-diff 4d352dc16^! ea382c5a8^!\n```",
+        "requestedAt": "2026-12-07T21:45:12.685+00:00"
+      }
     },
     {
       "id": "pr:17209",
