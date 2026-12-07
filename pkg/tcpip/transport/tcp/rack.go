@@ -499,11 +499,8 @@ func (rc *rackControl) recover(retransmitHead bool) {
 		// before a SACK reveals a later hole.
 		retransmitHead = snd.writeList.Front().lost
 	}
-	if retransmitHead {
-		snd.resendSegment()
-	}
+	dataSent := retransmitHead && snd.resendSegment()
 
-	var dataSent bool
 	// Iterate the writeList and retransmit the segments which are marked
 	// as lost by RACK.
 	for seg := snd.writeList.Front(); seg != nil && seg.xmitCount > 0; seg = seg.Next() {

@@ -557,9 +557,9 @@ func (s *sender) updateRTO(rtt time.Duration) {
 	}
 }
 
-// resendSegment resends the first unacknowledged segment.
+// resendSegment reports whether it retransmitted the first unacknowledged segment.
 // +checklocks:s.ep.mu
-func (s *sender) resendSegment() {
+func (s *sender) resendSegment() bool {
 	// Resend the segment.
 	if seg := s.writeList.Front(); seg != nil {
 		if seg.payloadSize() > s.MaxPayloadSize {
@@ -583,7 +583,9 @@ func (s *sender) resendSegment() {
 
 		// Run SetPipe() as per RFC 6675 section 5 Step 4.4
 		s.SetPipe()
+		return true
 	}
+	return false
 }
 
 // retransmitTimerExpired is called when the retransmit timer expires, and

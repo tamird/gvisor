@@ -107,17 +107,18 @@ func (sr *sackRecovery) handleSACKRecovery(limit int, end seqnum.Value) (dataSen
 // +checklocksexclude:sr.s.rtt.rttMutex
 func (sr *sackRecovery) DoRecovery(rcvdSeg *segment, fastRetransmit bool) {
 	snd := sr.s
-	if fastRetransmit {
-		snd.resendSegment()
-	}
+	retransmitted := fastRetransmit && snd.resendSegment()
 
 	// We are in fast recovery mode. Ignore the ack if it's out of range.
 	if ack := rcvdSeg.ackNumber; !ack.InRange(snd.SndUna, snd.SndNxt+1) {
+		if retransmitted {
+			snd.recordWindowUse(true)
+		}
 		return
 	}
 
 	// RFC 6675 recovery algorithm step C 1-5.
 	end := snd.SndUna.Add(snd.SndWnd)
 	dataSent := sr.handleSACKRecovery(snd.MaxPayloadSize, end)
-	snd.postXmit(dataSent, true /* shouldScheduleProbe */)
+	snd.postXmit(dataSent || retransmitted, true /* shouldScheduleProbe */)
 }
