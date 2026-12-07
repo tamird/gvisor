@@ -56,6 +56,12 @@ var Analyzer = &analysis.Analyzer{
 	},
 }
 
+var stdlibDir string
+
+func init() {
+	Analyzer.Flags.StringVar(&stdlibDir, "stdlib-dir", "", "directory of target Go standard library archives")
+}
+
 // FactsAnalyzer exports the layout facts used by assembly templates.
 var FactsAnalyzer = &analysis.Analyzer{
 	Name:      Analyzer.Name,
@@ -324,8 +330,7 @@ func matchRegexp(pass *analysis.Pass, pos func() token.Pos, re *regexp.Regexp, t
 // loadCompilerABI probes the complete SDK archive. The dependency's copy
 // of internal/abi only contains declarations reachable from its own exports.
 var loadCompilerABI = sync.OnceValues(func() (*types.Package, error) {
-	stdlibDir, ok := os.LookupEnv("GO_NOGO_STDLIB_DIR")
-	if !ok || stdlibDir == "" {
+	if stdlibDir == "" {
 		return nil, fmt.Errorf("nogo did not supply the SDK archive directory")
 	}
 	path := filepath.Join(stdlibDir, "internal", "abi.a")
