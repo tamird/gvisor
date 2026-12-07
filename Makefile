@@ -106,6 +106,7 @@ endif
 ##   be used here to tweak the installation:
 ##     RUNTIME         - The name of the installed runtime (default: $BRANCH_NAME).
 ##     RUNTIME_DIR     - Where the runtime will be installed (default: temporary directory with the $RUNTIME).
+##     RUNTIME_RELEASE_TARGET - The Bazel fileset to install (default: //:release).
 ##     RUNTIME_BIN     - The runtime binary (default: $RUNTIME_DIR/runsc).
 ##     RUNTIME_LOG_DIR - The logs directory (default: $RUNTIME_DIR/logs).
 ##     RUNTIME_LOGS    - The log pattern (default: $RUNTIME_LOG_DIR/runsc.log.%TEST%.%TIMESTAMP%.%COMMAND%).
@@ -120,9 +121,9 @@ else
 RUNTIME     ?= $(BRANCH_NAME)
 endif
 RUNTIME_DIR           ?= $(shell dirname $(shell mktemp -u))/$(RUNTIME)
+RUNTIME_RELEASE_TARGET ?= //:release
 RUNSC_TARGET          ?= //runsc
 RUNTIME_BIN           ?= $(RUNTIME_DIR)/runsc
-EXTRA_SIDECAR_TARGETS ?= # Extra binaries to install under gvisor-bin/.
 RUNTIME_LOG_DIR       ?= $(RUNTIME_DIR)/logs
 RUNTIME_LOGS          ?= $(RUNTIME_LOG_DIR)/runsc.log.%TEST%.%TIMESTAMP%.%COMMAND%
 RUNTIME_ARGS          ?=
@@ -139,9 +140,12 @@ endif
 $(RUNTIME_BIN): # See below.
 	@mkdir -p -m 0755 "$(RUNTIME_DIR)" && chmod a+rx "$(RUNTIME_DIR)"
 ifeq (,$(STAGED_BINARIES))
-	@$(call copy,//:release,$(RUNTIME_DIR))
-	@$(if $(filter-out //runsc,$(RUNSC_TARGET)),$(call copy,$(RUNSC_TARGET),$(RUNTIME_BIN)))
-	@$(if $(EXTRA_SIDECAR_TARGETS),$(call copy,$(EXTRA_SIDECAR_TARGETS),$(RUNTIME_DIR)/gvisor-bin))
+	@$(call copy,$(RUNTIME_RELEASE_TARGET),$(RUNTIME_DIR))
+	@$(if $(filter-out //runsc,$(RUNSC_TARGET)),\
+	  $(call copy,$(RUNSC_TARGET),$(RUNTIME_BIN)),\
+	  $(if $(and $(filter //:plugin_release,$(RUNTIME_RELEASE_TARGET)),\
+	    $(filter-out $(abspath $(RUNTIME_DIR)/runsc),$(abspath $(RUNTIME_BIN)))),\
+	    mkdir -p -m 0755 "$(dir $(RUNTIME_BIN))" && cp -fa "$(RUNTIME_DIR)/runsc" "$(RUNTIME_BIN)"))
 else
 	@gcloud storage cat "${STAGED_BINARIES}" | \
 	  tar -C "$(RUNTIME_DIR)" -zxvf - && \
@@ -511,8 +515,7 @@ plugin-network-tests: integration-test-images $(RUNTIME_BIN)
 	@$(call install_runtime,$(RUNTIME)-dpdk,--network=plugin)
 	@$(call test_runtime_cached,$(RUNTIME)-dpdk, --test_arg=-test.run=ConnectToSelf //test/e2e:integration_test)
 
-plugin-network-tests: RUNSC_TARGET=--config plugin-tldk //runsc:runsc-plugin-stack
-plugin-network-tests: EXTRA_SIDECAR_TARGETS=--config plugin-tldk //runsc/cmd/sentry:gvisor_sentry_plugin_stack
+plugin-network-tests: RUNTIME_RELEASE_TARGET=//:plugin_release
 
 overlay-tests: integration-test-images $(RUNTIME_BIN)
 	@$(call install_runtime_noreload,$(RUNTIME)-overlay,--overlay2=all:dir=/tmp)
