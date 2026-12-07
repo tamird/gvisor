@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:21:29.592+00:00",
+    "updatedAt": "2026-12-07T20:25:54.392+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -186,32 +186,50 @@
   ],
   "nodes": [
     {
+      "id": "pr:18282",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18282,
+      "title": "Declare the shared cgroup tree mutex",
+      "url": "https://github.com/google/gvisor/pull/18282",
+      "group": "analysis",
+      "status": "open",
+      "head": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
+        "observedAt": "2026-12-07T20:25:54.392+00:00",
+        "disposition": "The approved source-identical DCO revision is open. Ayush and Frederic have native review requests. DCO passed and First Pass is pending.",
+        "nextAction": "Follow required CI and maintainer feedback.",
+        "recheckCondition": "CI, review, conflict or merge."
+      },
+      "updatedAt": "2026-12-07T20:25:54.392+00:00"
+    },
+    {
       "id": "branch:cgroup-parent-tree-lock",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/cgroup-parent-tree-lock",
-      "head": "a39988ee33685454dd459cbd5798c448b80afe54",
+      "head": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
       "title": "Describe the shared parent cgroup tree mutex",
       "url": "https://github.com/tamird/gvisor/commit/a39988ee3",
       "group": "analysis",
-      "status": "Contributor review requested",
+      "status": "Published as google/gvisor#18282",
       "owner": "root",
       "summary": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
-      "updatedAt": "2026-12-07T20:01:40.349+00:00",
+      "updatedAt": "2026-12-07T20:25:54.392+00:00",
       "recheckCondition": "Source approval or review feedback.",
       "evidence": {
         "qualification": "https://app.buildbuddy.io/invocation/6e4b22d2-80fd-40e2-a68a-bdfeed968ea2",
         "format": "https://app.buildbuddy.io/invocation/682a9a55-dcf0-479d-b0d1-926094756f4f"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a39988ee33685454dd459cbd5798c448b80afe54",
-        "url": "https://github.com/tamird/gvisor/commit/a39988ee3",
-        "title": "Open the parent cgroup tree mutex PR",
-        "summary": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
-        "body": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
-        "requestedAt": "2026-12-07T20:01:40.349+00:00"
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
+        "observedAt": "2026-12-07T20:25:54.392+00:00",
+        "disposition": "The approved source-identical DCO revision is open. Ayush and Frederic have native review requests. DCO passed and First Pass is pending.",
+        "nextAction": "Follow required CI and maintainer feedback.",
+        "recheckCondition": "CI, review, conflict or merge."
       }
     },
     {
@@ -8759,9 +8777,14 @@
         "owner": "root",
         "nextAction": "Extract the existing Combine target-owned qualification lanes work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544939+00:00"
+        "observedAt": "2026-11-17T19:58:24.544939+00:00",
+        "packetimpactMembership": {
+          "source": "https://github.com/tamird/gvisor/commit/c67388e54",
+          "evidence": "https://app.buildbuddy.io/invocation/31ff49aa-1668-4e91-81e9-11b34cd1a4d0",
+          "disposition": "Current master and the explicit-list patch both pass strict suite expansion and select the same 41 native and 41 netstack labels. Carry explicit membership with the architecture variant change that introduces the non-test helpers."
+        }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-07T20:25:54.392+00:00"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
