@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T11:32:34+00:00",
+    "updatedAt": "2026-12-07T11:45:55+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,7 +251,7 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T11:32:34+00:00",
+      "updatedAt": "2026-12-07T11:45:55+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
@@ -8726,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T11:32:34+00:00",
+      "updatedAt": "2026-12-07T11:45:55+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -46164,13 +46164,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-06T11:12:36.083051+00:00",
+      "updatedAt": "2026-12-07T11:45:55+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-        "nextAction": "Identify a more stable same-worker syscall and lifecycle control before candidate performance comparisons. Reuse both completed static inventories.",
+        "nextAction": "Finish the AMD64 qualification on the declared LLVM toolchain, then check ARM64 and coverage runtime parity. Retain the performance hold until a matched stability control passes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46273,7 +46273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A concrete worker/control improvement, new source or reviewer feedback.",
+        "recheckCondition": "Terminal managed BuildBuddy result for the LLVM qualification source or a changed performance control.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47643,6 +47643,15 @@
           "legacyNoGoDiagnostic": "https://app.buildbuddy.io/invocation/3f6aa8c0-146a-4af6-a680-cf465f28e451",
           "legacySandboxResult": "The pinned builder passed NoGo after sandboxing GoStdlib and GoStdlibList. The normal Sentry link passed. Legacy race coverage failed when parallel local genrules shared .gocache. The partial success did not retain a normal inventory because the collection stopped on the combined build failure.",
           "comparisonResult": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift."
+        },
+        "currentRefresh": {
+          "candidate": "https://github.com/tamird/gvisor/commit/b369c6f8e",
+          "qualificationSource": "https://github.com/tamird/gvisor/commit/b001192f1",
+          "base": "38cbf95d9f41ea8126699f23f46fe0569302b379",
+          "state": "The refreshed candidate preserves the previously validated generated protobuf coverage patch, four manual targets and dedicated First Pass job. BuildBuddy loaded all four labels. AMD64 with the ambient GCC toolchain built one of four targets and reported undeclared GCC headers in the vDSO. The next build selects the existing declared LLVM toolchain and carries the pilot freestanding stub prerequisite.",
+          "preflight": "https://app.buildbuddy.io/invocation/762c4e23-f0d9-4028-9cc9-6bb6e770e093",
+          "ambientCompilerBuild": "https://app.buildbuddy.io/invocation/9a2c2f98-f5dd-436d-8368-f8fdc20e79d0",
+          "observedAt": "2026-12-07T11:45:55+00:00"
         }
       },
       "evidence": [
@@ -132436,7 +132445,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T11:32:34+00:00",
+      "updatedAt": "2026-12-07T11:45:55+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141731,7 +141740,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T11:32:34+00:00",
+      "updatedAt": "2026-12-07T11:45:55+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -194884,5 +194893,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T11:32:34+00:00"
+  "updatedAt": "2026-12-07T11:45:55+00:00"
 }
