@@ -52,6 +52,7 @@ func newRACKTestContext(clock tcpip.Clock, resolution time.Duration) *rackTestCo
 	}
 	ctx.snd.writeList.set = make(map[*segment]struct{})
 	ctx.snd.reorderTimer.init(clock, func() {})
+	ctx.snd.cc = newRenoCC(&ctx.snd)
 	ctx.snd.rc.init(&ctx.snd, 0)
 	return ctx
 }
