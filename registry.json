@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T19:09:36+00:00",
+    "updatedAt": "2026-12-07T19:17:28+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,39 @@
     }
   ],
   "nodes": [
+    {
+      "id": "branch:cgroup-freeze-credit-lock-contract",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/cgroup-freeze-credit-lock-contract",
+      "title": "Check the cgroup freeze-credit update under tasksMu",
+      "url": "https://github.com/tamird/gvisor/commit/f7cae36ad",
+      "group": "analysis",
+      "status": "Contributor source review requested",
+      "summary": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
+      "head": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
+      "updatedAt": "2026-12-07T19:17:28+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
+        "observedAt": "2026-12-07T19:17:28+00:00",
+        "disposition": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
+        "nextAction": "Open the standalone precursor on approval, then fold its removal of the credits forces out of the unused-suppression series.",
+        "recheckCondition": "Contributor decision or change to the cgroup lock contract.",
+        "runtime": "https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8",
+        "nogo": "https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442",
+        "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538"
+      },
+      "contributorReview": {
+        "status": "pending",
+        "kind": "proposal",
+        "head": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
+        "url": "https://github.com/tamird/gvisor/commit/f7cae36ad",
+        "title": "Open the cgroup freeze-credit Checklocks precursor PR",
+        "summary": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
+        "body": "Existing freeze-credit unit tests https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8\nDeclared LLVM NoGo https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442\nFormatting https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538"
+      }
+    },
     {
       "id": "pr:18276",
       "type": "pr",
