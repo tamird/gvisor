@@ -357,8 +357,10 @@ func (k *Kernel) NewThreadGroup(pidns *PIDNamespace, sh *SignalHandlers, termina
 
 // signalLock atomically locks tg.SignalHandlers().mu and returns the
 // SignalHandlers.
-func (tg *ThreadGroup) signalLock() *SignalHandlers {
-	sh := tg.SignalHandlers()
+//
+// +checklocksacquire:sh.mu
+func (tg *ThreadGroup) signalLock() (sh *SignalHandlers) {
+	sh = tg.SignalHandlers()
 	for {
 		sh.mu.Lock()
 		sh2 := tg.SignalHandlers()

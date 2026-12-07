@@ -1495,7 +1495,9 @@ MainLoop:
 	}
 }
 
-// Preconditions: f.mu must be locked; it may be unlocked and reacquired.
+// releaseLocked may temporarily release f.mu.
+//
+// +checklocks:f.mu
 func (f *MemoryFile) releaseLocked(fr memmap.FileRange, huge bool) {
 	defer func() {
 		maseg := f.memAcct.LowerBoundSegmentSplitBefore(fr.Start)
@@ -1819,6 +1821,7 @@ func (f *MemoryFile) UpdateUsage(memCgIDs map[uint32]struct{}) error {
 // pages, and updates memory accounting to reflect newly-committed pages.
 //
 // Precondition: f.mu must be held; it may be unlocked and reacquired.
+//
 // +checklocks:f.mu
 func (f *MemoryFile) updateUsageLocked(memCgIDs map[uint32]struct{}) error {
 	// Track if anything changed to elide the merge. f.SaveTo() holds an
@@ -1884,7 +1887,7 @@ func (f *MemoryFile) updateUsageLocked(memCgIDs map[uint32]struct{}) error {
 			// unlock f.mu while mincore runs.
 			lastCommitSeq := f.commitSeq
 			f.commitSeq++
-			f.mu.Unlock()
+			f.mu.Unlock() // +checklocksignore: forEachChunk invokes this callback with f.mu held.
 			err := mincore(s, buf)
 			f.mu.Lock()
 			if err != nil {

@@ -486,7 +486,15 @@ func spliceOrTee(ctx context.Context, dst, src *VFSPipeFD, count int64, removeFr
 		return 0, linuxerr.EINVAL
 	}
 
-	firstLocked, secondLocked := lockTwoPipes(dst.pipe, src.pipe)
+	// Acquire both locks in address order and release in reverse order.
+	dstFirst := pipeAddressLess(dst.pipe, src.pipe)
+	if dstFirst {
+		dst.pipe.mu.Lock()
+		src.pipe.mu.NestedLock(pipeLockPipe)
+	} else {
+		src.pipe.mu.Lock()
+		dst.pipe.mu.NestedLock(pipeLockPipe)
+	}
 	srcs, srcErr := src.pipe.readableBlocksLocked(0, count)
 	n, err := dst.pipe.writeLocked(count, func(dsts safemem.BlockSeq) (uint64, error) {
 		// Report source errors only after writeLocked has checked the destination.
@@ -498,8 +506,13 @@ func spliceOrTee(ctx context.Context, dst, src *VFSPipeFD, count int64, removeFr
 	if n > 0 && removeFromSrc {
 		src.pipe.consumeLocked(n)
 	}
-	secondLocked.mu.NestedUnlock(pipeLockPipe)
-	firstLocked.mu.Unlock()
+	if dstFirst {
+		src.pipe.mu.NestedUnlock(pipeLockPipe)
+		dst.pipe.mu.Unlock()
+	} else {
+		dst.pipe.mu.NestedUnlock(pipeLockPipe)
+		src.pipe.mu.Unlock()
+	}
 
 	if n > 0 {
 		dst.pipe.queue.Notify(waiter.ReadableEvents)

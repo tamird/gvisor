@@ -276,7 +276,7 @@ func (i *directfsInode) openHandle(flags uint32) (handle, error) {
 // +checklocksread:d.inode.fs.renameMu
 func (i *directfsInode) ensureLisafsControlFD(ctx context.Context, d *dentry) error {
 	i.handleMu.Lock()
-	defer d.inode.handleMu.Unlock()
+	defer i.handleMu.Unlock()
 	if i.controlFDLisa.Ok() {
 		return nil
 	}
@@ -355,7 +355,7 @@ func (i *directfsInode) updateMetadataLocked(h handle) error {
 	err := unix.Statx(int(h.fd), "", unix.AT_EMPTY_PATH, unix.STATX_BASIC_STATS|unix.STATX_BTIME, &stat)
 	if handleMuRLocked {
 		// handleMu must be released before updateMetadataFromStatxLocked().
-		i.handleMu.RUnlock()
+		i.handleMu.RUnlock() // +checklocksforce: handleMuRLocked records the shared acquisition above.
 	}
 	if err != nil {
 		return err
@@ -366,6 +366,7 @@ func (i *directfsInode) updateMetadataLocked(h handle) error {
 
 // updateMetadataFromStatxLocked is called to update d's metadata after an update
 // from the remote filesystem.
+//
 // +checklocks:i.inode.metadataMu
 func (i *directfsInode) updateMetadataFromStatxLocked(stat *unix.Statx_t) {
 	if got, want := uint32(stat.Mode)&unix.S_IFMT, i.inode.fileType(); got != want {

@@ -367,6 +367,7 @@ type Endpoint struct {
 
 	// pendingProcessing is true if this endpoint is queued for processing
 	// to a TCP processor.
+	//
 	// +checklocks:pendingProcessingMu
 	pendingProcessing bool `state:"nosave"`
 
@@ -379,12 +380,14 @@ type Endpoint struct {
 	// hardError is meaningful only when state is stateError. It stores the
 	// error to be returned when read/write syscalls are called and the
 	// endpoint is in this state.
+	//
 	// +checklocks:mu
 	hardError tcpip.Error
 
 	lastErrorMu lastErrorMutex `state:"nosave"`
 
 	// lastError is the last error reported by the endpoint.
+	//
 	// +checklocks:lastErrorMu
 	lastError tcpip.Error
 
@@ -449,6 +452,7 @@ type Endpoint struct {
 	// h stores a reference to the current handshake state if the endpoint is in
 	// the SYN-SENT or SYN-RECV states, in which case endpoint == endpoint.h.ep.
 	// nil otherwise.
+	//
 	// +checklocks:mu
 	h *handshake
 
@@ -691,6 +695,7 @@ func (e *Endpoint) isOwnedByUser() bool {
 // The assumption behind spinning here being that background packet processing
 // should not be holding the lock for long and spinning reduces latency as we
 // avoid an expensive sleep/wakeup of the syscall goroutine).
+//
 // +checklocksacquire:e.mu
 func (e *Endpoint) LockUser() {
 	const iterations = 5
@@ -702,7 +707,7 @@ func (e *Endpoint) LockUser() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock()
+				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
 				e.ownedByUser.Store(1)
 				return
 			}
@@ -722,7 +727,7 @@ func (e *Endpoint) LockUser() {
 			// If socket is owned by the user then just go to sleep
 			// as the lock could be held for a reasonably long time.
 			if e.ownedByUser.Load() == 1 {
-				e.mu.Lock()
+				e.mu.Lock() // +checklocksignore: The failed TryLock did not acquire mu.
 				e.ownedByUser.Store(1)
 				return
 			}
@@ -746,6 +751,7 @@ func (e *Endpoint) LockUser() {
 // held then such packets are queued up to be processed.
 //
 // Precondition: e.LockUser() must have been called before calling e.UnlockUser()
+//
 // +checklocksrelease:e.mu
 // +checklocksexclude:e.segmentQueue.mu
 // +checklocksexclude:e.pendingProcessingMu
@@ -780,12 +786,14 @@ func (e *Endpoint) UnlockUser() {
 }
 
 // StopWork halts packet processing. Only to be used in tests.
+//
 // +checklocksacquire:e.mu
 func (e *Endpoint) StopWork() {
 	e.mu.Lock()
 }
 
 // ResumeWork resumes packet processing. Only to be used in tests.
+//
 // +checklocksrelease:e.mu
 func (e *Endpoint) ResumeWork() {
 	e.mu.Unlock()
@@ -794,6 +802,7 @@ func (e *Endpoint) ResumeWork() {
 // TryLock is a helper that calls TryLock on the endpoint's mutex and
 // adds the necessary checklocks annotations.
 // TODO(b/226403629): Remove this once checklocks understands TryLock.
+//
 // +checklocksacquire:e.mu
 func (e *Endpoint) TryLock() bool {
 	return e.mu.TryLock() // +checklocksforce: TryLock.
@@ -1138,6 +1147,7 @@ func (e *Endpoint) closeLocked() {
 }
 
 // closeNoShutdown closes the endpoint without doing a full shutdown.
+//
 // +checklocks:e.mu
 func (e *Endpoint) closeNoShutdownLocked() {
 	// For listening sockets, we always release ports inline so that they
@@ -1233,6 +1243,7 @@ func (e *Endpoint) closePendingAcceptableConnectionsLocked() {
 }
 
 // cleanupLocked frees all resources associated with the endpoint.
+//
 // +checklocks:e.mu
 func (e *Endpoint) cleanupLocked() {
 	if e.snd != nil {
@@ -1456,6 +1467,7 @@ func (e *Endpoint) LastError() tcpip.Error {
 
 // LastErrorLocked reads and clears lastError.
 // Only to be used in tests.
+//
 // +checklocks:e.mu
 func (e *Endpoint) LastErrorLocked() tcpip.Error {
 	return e.lastErrorLocked()
@@ -1599,6 +1611,7 @@ func (e *Endpoint) checkReadLocked() tcpip.Error {
 // and also returns the number of bytes that can be written at this
 // moment. If the endpoint is not writable then it returns an error
 // indicating the reason why it's not writable.
+//
 // +checklocks:e.mu
 // +checklocks:e.sndQueueInfo.sndQueueMu
 func (e *Endpoint) isEndpointWritableLocked() (int, tcpip.Error) {
@@ -1633,6 +1646,7 @@ func (e *Endpoint) isEndpointWritableLocked() (int, tcpip.Error) {
 }
 
 // readFromPayloader reads a slice from the Payloader.
+//
 // +checklocks:e.mu
 // +checklocks:e.sndQueueInfo.sndQueueMu
 // +checklocksexclude:e.segmentQueue.mu
@@ -1673,6 +1687,7 @@ func (e *Endpoint) readFromPayloader(p tcpip.Payloader, opts tcpip.WriteOptions,
 }
 
 // queueSegment reads data from the payloader and returns a segment to be sent.
+//
 // +checklocks:e.mu
 // +checklocksexclude:e.segmentQueue.mu
 // +checklocksexclude:e.pendingProcessingMu
@@ -1748,6 +1763,7 @@ func (e *Endpoint) Write(p tcpip.Payloader, opts tcpip.WriteOptions) (int64, tcp
 
 // selectWindowLocked returns the new window without checking for shrinking or scaling
 // applied.
+//
 // +checklocks:e.mu
 // +checklocks:e.rcvQueueMu
 func (e *Endpoint) selectWindowLocked(rcvBufSize int) (wnd seqnum.Size) {
@@ -1772,6 +1788,7 @@ func (e *Endpoint) selectWindowLocked(rcvBufSize int) (wnd seqnum.Size) {
 }
 
 // selectWindow invokes selectWindowLocked after acquiring e.rcvQueueMu.
+//
 // +checklocks:e.mu
 func (e *Endpoint) selectWindow() (wnd seqnum.Size) {
 	e.rcvQueueMu.Lock()
@@ -2375,6 +2392,7 @@ func (e *Endpoint) GetSockOpt(opt tcpip.GettableSocketOption) tcpip.Error {
 
 // checkV4MappedLocked determines the effective network protocol and converts
 // addr to its canonical form.
+//
 // +checklocks:e.mu
 func (e *Endpoint) checkV4MappedLocked(addr tcpip.FullAddress, bind bool) (tcpip.FullAddress, tcpip.NetworkProtocolNumber, tcpip.Error) {
 	unwrapped, netProto, err := e.TransportEndpointInfo.AddrNetProtoLocked(addr, e.ops.GetV6Only(), bind)
@@ -2545,6 +2563,7 @@ func (e *Endpoint) registerEndpoint(addr tcpip.FullAddress, netProto tcpip.Netwo
 }
 
 // connect connects the endpoint to its peer.
+//
 // +checklocks:e.mu
 // +checklocksexclude:e.segmentQueue.mu
 func (e *Endpoint) connect(addr tcpip.FullAddress, handshake bool) tcpip.Error {
@@ -3252,6 +3271,7 @@ func (e *Endpoint) coalesceLocked(s *segment) bool {
 
 // receiveBufferAvailableLocked calculates how many bytes are still available
 // in the receive buffer.
+//
 // +checklocks:e.rcvQueueMu
 func (e *Endpoint) receiveBufferAvailableLocked(rcvBufSize int) int {
 	// We may use more bytes than the buffer size when the receive buffer

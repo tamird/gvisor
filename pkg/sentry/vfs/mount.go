@@ -343,7 +343,7 @@ func (vfs *VirtualFilesystem) MountDisconnected(ctx context.Context, creds *auth
 func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, mp VirtualDentry, tryMove bool) error {
 	cleanup := cleanup.Make(func() {
 		vfs.cleanupGroupIDs(mnt.submountsLocked()) // +checklocksforce
-		mp.dentry.mu.Unlock()
+		mp.dentry.mu.Unlock()                      // +checklocksignore: attachTreeLocked receives mp with its dentry locked.
 		vfs.delayDecRef(mp)
 	})
 	defer cleanup.Clean()
@@ -399,7 +399,7 @@ func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, 
 	}
 	vfs.connectLocked(mnt, mp, mp.mount.ns)
 	vfs.mounts.seq.EndWrite()
-	mp.dentry.mu.Unlock()
+	mp.dentry.mu.Unlock() // +checklocksignore: attachTreeLocked receives mp with its dentry locked.
 	vfs.commitChildren(ctx, mnt)
 
 	var owner *auth.UserNamespace
@@ -488,12 +488,12 @@ func (vfs *VirtualFilesystem) ConnectMountAt(ctx context.Context, creds *auth.Cr
 		return err
 	}
 	if mp.mount.neverConnected() || mp.mount.umounted {
-		mp.dentry.mu.Unlock()
+		mp.dentry.mu.Unlock() // +checklocksignore: lockMountpoint returns with the dentry locked on success.
 		vfs.delayDecRef(mp)
 		return linuxerr.EINVAL
 	}
 	if mp.dentry == mnt.root {
-		mp.dentry.mu.Unlock()
+		mp.dentry.mu.Unlock() // +checklocksignore: lockMountpoint returns with the dentry locked on success.
 		vfs.delayDecRef(mp)
 		return linuxerr.EBUSY
 	}
@@ -574,8 +574,8 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 		return err
 	}
 	mpCleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
+		mp.dentry.mu.Unlock() // +checklocksignore: lockMountpoint locked the dentry before this cleanup was registered.
+		vfs.delayDecRef(mp)   // +checklocksforce
 	})
 	defer mpCleanup.Clean()
 
@@ -866,8 +866,8 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 		return err
 	}
 	cleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
+		mp.dentry.mu.Unlock() // +checklocksignore: lockMountpoint locked the dentry before this cleanup was registered.
+		vfs.delayDecRef(mp)   // +checklocksforce
 	})
 	defer cleanup.Clean()
 	// sourceVd.mount must not be umounted, regardless of the filesystem type
@@ -1159,6 +1159,7 @@ func (vfs *VirtualFilesystem) shouldUmount(mnt *Mount, opts *umountRecursiveOpti
 // umountTreeLocked marks mnt and its descendants as umounted.
 //
 // umountTreeLocked is analogous to Linux's fs/namespace.c:umount_tree().
+//
 // +checklocks:vfs.mountMu
 func (vfs *VirtualFilesystem) umountTreeLocked(mnt *Mount, opts *umountRecursiveOptions) {
 	if opts.propagate {
@@ -1728,7 +1729,9 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	}
 	vfs.delayDecRef(putOld)
 
-	cleanup := cleanup.Make(func() { putOld.dentry.mu.Unlock() })
+	cleanup := cleanup.Make(func() {
+		putOld.dentry.mu.Unlock() // +checklocksignore: lockMountpoint locked the dentry before this cleanup was registered.
+	})
 	defer cleanup.Clean()
 	// Neither new_root nor put_old can be on the same mount as the current
 	// root mount.
@@ -1786,7 +1789,7 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 
 	putOld.IncRef()
 	vfs.connectLocked(oldRoot.mount, putOld, putOld.mount.ns)
-	putOld.dentry.mu.Unlock()
+	putOld.dentry.mu.Unlock() // +checklocksignore: lockMountpoint returned putOld with its dentry locked.
 
 	rootMp.dentry.mu.Lock()
 	vfs.connectLocked(newRoot.mount, rootMp, rootMp.mount.ns)

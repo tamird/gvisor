@@ -162,10 +162,6 @@ func (pc *passContext) checkAtomicCall(inst ssa.Instruction, value ssa.Value, ar
 			}
 			return
 		}
-		var lff lockFunctionFacts // Check for exemption.
-		if obj := fn.Object(); obj != nil && pc.pass.ImportObjectFact(obj, &lff) && lff.Ignore {
-			return
-		}
 		if path := pkg.Path(); path != "sync/atomic" && path != "gvisor.dev/gvisor/pkg/atomicbitops" {
 			if ar != nonAtomic && (immediate || !pc.forceAt(inst.Pos())) {
 				// This is an illegal call to a non-atomic package function.
@@ -340,9 +336,6 @@ func isImmediateFieldRead(inst almostInst, allowRacyLoad bool) bool {
 // This also enforces atomicity constraints for fields that must be accessed
 // atomically. The parameter isWrite indicates whether this field is used
 // downstream for a write operation.
-//
-// Note that this function is not called if lff.Ignore is true, since it cannot
-// discover any local anonymous functions or closures.
 func (pc *passContext) checkGuards(inst almostInst, value, from ssa.Value, accessObj types.Object, ls *lockState, isWrite bool) {
 	var (
 		lgf         lockGuardFacts
@@ -517,14 +510,13 @@ func (pc *passContext) checkGlobalAccess(inst ssa.Instruction, g *ssa.Global, ls
 	}, g, g, g.Object(), ls, isWrite)
 }
 
-func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lockState) {
+func (pc *passContext) checkCall(call callCommon, ls *lockState) {
 	// See: https://godoc.org/golang.org/x/tools/go/ssa#CallCommon
 	//
 	// "invoke" mode: Method is non-nil, and Value is the underlying value.
 	if fn := call.Common().Method; fn != nil {
 		var nlff lockFunctionFacts
 		pc.importLockFunctionFacts(fn, &nlff)
-		nlff.Ignore = nlff.Ignore || lff.Ignore // Inherit ignore.
 		pc.checkFunctionCall(call, fn, &nlff, ls)
 		return
 	}
@@ -548,13 +540,10 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 	//     function call.
 	switch fn := call.Common().Value.(type) {
 	case *ssa.Function:
-		nlff := lockFunctionFacts{
-			Ignore: lff.Ignore, // Inherit ignore.
-		}
+		var nlff lockFunctionFacts
 		if obj := fn.Object(); obj != nil {
 			tf := obj.(*types.Func)
 			pc.importLockFunctionFacts(tf, &nlff)
-			nlff.Ignore = nlff.Ignore || lff.Ignore // See above.
 			pc.checkFunctionCall(call, tf, &nlff, ls)
 		} else {
 			// Anonymous functions have no facts, and cannot be
@@ -567,28 +556,43 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 		// Note that creating and then invoking closures locally is
 		// allowed, but analysis of passing closures is done when
 		// checking individual instructions.
-		pc.checkClosure(call, fn, lff, ls)
+		pc.checkClosure(call, fn, ls)
 	default:
 		return
 	}
 }
 
-// postFunctionCallUpdate updates all conditions.
-func (pc *passContext) postFunctionCallUpdate(call callCommon, lff *lockFunctionFacts, ls *lockState) {
+// postFunctionCallUpdate applies declared effects and reports whether they
+// change the lock identified by receiverKey.
+func (pc *passContext) postFunctionCallUpdate(
+	pos token.Pos,
+	lff *lockFunctionFacts,
+	ls *lockState,
+	resolve func(functionGuardInfo) resolvedValue,
+	receiverKey string,
+) (receiverUpdated bool) {
 	// Release all locks not still held.
 	for fieldName, fg := range lff.HeldOnEntry {
-		if _, ok := lff.HeldOnExit[fieldName]; ok {
+		exit, retained := lff.HeldOnExit[fieldName]
+		if retained && fg.Exclusive == exit.Exclusive {
 			continue
 		}
-		r := fg.Resolver.resolveCall(pc, ls, call.Common().Args, call.Value())
+		r := resolve(fg)
 		if !r.valid() {
 			// See above: this cannot be forced.
-			pc.maybeFail(call.Pos(), "field %s cannot be resolved", fieldName)
+			pc.maybeFail(pos, "field %s cannot be resolved", fieldName)
 			continue
 		}
-		if s, ok := ls.unlockField(r, fg.Exclusive); !ok && !lff.Ignore {
-			if !pc.forceAt(call.Pos()) {
-				pc.maybeFail(call.Pos(), "attempt to release %s (%s), but not held (locks: %s)", fieldName, s, ls.String())
+		if retained {
+			key, _ := ls.downgradeField(r)
+			receiverUpdated = receiverUpdated || key == receiverKey
+			continue
+		}
+		s, ok := ls.unlockField(r, fg.Exclusive)
+		receiverUpdated = receiverUpdated || s == receiverKey
+		if !ok {
+			if !pc.forceAt(pos) {
+				pc.maybeFail(pos, "attempt to release %s (%s), but not held (locks: %s)", fieldName, s, ls.String())
 			}
 		}
 	}
@@ -599,17 +603,20 @@ func (pc *passContext) postFunctionCallUpdate(call callCommon, lff *lockFunction
 			continue
 		}
 		// Acquire the lock per the annotation.
-		r := fg.Resolver.resolveCall(pc, ls, call.Common().Args, call.Value())
+		r := resolve(fg)
 		if !r.valid() {
-			pc.maybeFail(call.Pos(), "field %s cannot be resolved", fieldName)
+			pc.maybeFail(pos, "field %s cannot be resolved", fieldName)
 			continue
 		}
-		if s, ok := ls.lockField(r, fg.Exclusive); !ok && !lff.Ignore {
-			if !pc.forceAt(call.Pos()) {
-				pc.maybeFail(call.Pos(), "attempt to acquire %s (%s), but already held (locks: %s)", fieldName, s, ls.String())
+		s, ok := ls.lockField(r, fg.Exclusive)
+		receiverUpdated = receiverUpdated || s == receiverKey
+		if !ok {
+			if !pc.forceAt(pos) {
+				pc.maybeFail(pos, "attempt to acquire %s (%s), but already held (locks: %s)", fieldName, s, ls.String())
 			}
 		}
 	}
+	return receiverUpdated
 }
 
 // exclusiveStr returns a string describing exclusive requirements.
@@ -654,7 +661,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			continue
 		}
 		if s, ok := ls.isHeld(r, fg.Exclusive); ok {
-			if !lff.Ignore && !pc.forceAt(callPos) {
+			if !pc.forceAt(callPos) {
 				if fg.Exclusive {
 					pc.maybeFail(callPos, "must not hold %s exclusively (%s) to call %s, but held (locks: %s)", fieldName, s, fn.Name(), ls.String())
 				} else {
@@ -672,7 +679,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			continue
 		}
 		if s, ok := ls.isHeld(r, fg.Exclusive); !ok {
-			if !lff.Ignore && !pc.forceAt(callPos) {
+			if !pc.forceAt(callPos) {
 				pc.maybeFail(callPos, "must hold %s %s (%s) to call %s, but not held (locks: %s)", fieldName, exclusiveStr(fg.Exclusive), s, fn.Name(), ls.String())
 			} else {
 				// Force the lock to be acquired.
@@ -681,21 +688,25 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 		}
 	}
 
-	// Update all lock state accordingly.
-	pc.postFunctionCallUpdate(call, lff, ls)
-
-	// Check if it's a method dispatch for something in the sync package.
-	// See: https://godoc.org/golang.org/x/tools/go/ssa#Function
-
-	if (lockerRE.MatchString(fn.FullName()) || mutexRE.MatchString(fn.FullName())) && len(args) > 0 {
-		rv := makeResolvedValue(args[0], nil)
+	// Explicit transitions on the receiver take precedence over the built-in
+	// effect. A precondition or effect on a different lock does not.
+	var receiverKey string
+	var rv resolvedValue
+	syncMethod := len(args) > 0 && (lockerRE.MatchString(fn.FullName()) || mutexRE.MatchString(fn.FullName()))
+	if syncMethod {
+		rv = makeResolvedValue(args[0], nil)
+		key, _ := rv.valueAndObject(ls)
+		receiverKey = ls.aliasKey(key)
+	}
+	receiverUpdated := pc.postFunctionCallUpdate(callPos, lff, ls, resolve, receiverKey)
+	if syncMethod && !receiverUpdated {
 		isExclusive := false
 		switch fn.Name() {
 		case "Lock", "NestedLock":
 			isExclusive = true
 			fallthrough
 		case "RLock", "NestedRLock":
-			if s, ok := ls.lockField(rv, isExclusive); !ok && !lff.Ignore {
+			if s, ok := ls.lockField(rv, isExclusive); !ok {
 				if !pc.forceAt(callPos) {
 					// Double locking a mutex that is already locked.
 					pc.maybeFail(callPos, "%s already locked (locks: %s)", s, ls.String())
@@ -705,7 +716,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			isExclusive = true
 			fallthrough
 		case "RUnlock", "NestedRUnlock":
-			if s, ok := ls.unlockField(rv, isExclusive); !ok && !lff.Ignore {
+			if s, ok := ls.unlockField(rv, isExclusive); !ok {
 				if !pc.forceAt(callPos) {
 					// Unlocking something that is already unlocked.
 					pc.maybeFail(callPos, "%s already unlocked or locked differently (locks: %s)", s, ls.String())
@@ -713,7 +724,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 			}
 		case "DowngradeLock":
 			if s, ok := ls.downgradeField(rv); !ok {
-				if !lff.Ignore && !pc.forceAt(callPos) {
+				if !pc.forceAt(callPos) {
 					// Downgrading something that may not be downgraded.
 					pc.maybeFail(callPos, "%s already unlocked or not exclusive (locks: %s)", s, ls.String())
 				}
@@ -724,7 +735,7 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 
 // checkClosure forks the lock state, and creates a binding for the FreeVars of
 // the closure. This allows the analysis to resolve the closure.
-func (pc *passContext) checkClosure(call callCommon, fn *ssa.MakeClosure, lff *lockFunctionFacts, ls *lockState) {
+func (pc *passContext) checkClosure(call callCommon, fn *ssa.MakeClosure, ls *lockState) {
 	clls := ls.fork()
 	clfn := fn.Fn.(*ssa.Function)
 	for i, fv := range clfn.FreeVars {
@@ -734,9 +745,7 @@ func (pc *passContext) checkClosure(call callCommon, fn *ssa.MakeClosure, lff *l
 	// Note that this is *not* a call to check function call, which checks
 	// against the function preconditions. Instead, this does a fresh
 	// analysis of the function from source code with a different state.
-	nlff := lockFunctionFacts{
-		Ignore: lff.Ignore, // Inherit ignore.
-	}
+	var nlff lockFunctionFacts
 	ls.returnFrom(pc.checkFunction(call, clfn, &nlff, clls, true /* force */))
 }
 
@@ -755,12 +764,12 @@ func directInvocation(inst ssa.Instruction, fn ssa.Value) bool {
 
 // checkEscapedFunction checks a function without borrowing its caller's locks,
 // even if an earlier inline invocation already analyzed it with those locks.
-func (pc *passContext) checkEscapedFunction(fn *ssa.Function, lff *lockFunctionFacts) {
+func (pc *passContext) checkEscapedFunction(fn *ssa.Function) {
 	if _, ok := pc.escapedFunctions[fn]; ok {
 		return
 	}
 	pc.escapedFunctions[fn] = struct{}{}
-	nlff := lockFunctionFacts{Ignore: lff.Ignore}
+	var nlff lockFunctionFacts
 	pc.checkFunction(nil, fn, &nlff, nil, true /* force */)
 }
 
@@ -813,7 +822,7 @@ type callCommon interface {
 
 // checkInstruction checks the legality the single instruction based on the
 // current lockState.
-func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionFacts, ls *lockState) (*ssa.Return, *lockState) {
+func (pc *passContext) checkInstruction(inst ssa.Instruction, ls *lockState) (*ssa.Return, *lockState) {
 	// Globals are values, not instructions. Check each use with the current
 	// instruction's lock state.
 	var stackLocal [16]*ssa.Value
@@ -825,11 +834,11 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		if fn, ok := (*v).(*ssa.Function); ok && fn.Object() == nil {
 			// Capturing functions are handled by MakeClosure below.
 			if _, closure := inst.(*ssa.MakeClosure); !closure && !directInvocation(inst, fn) {
-				pc.checkEscapedFunction(fn, lff)
+				pc.checkEscapedFunction(fn)
 			}
 		}
 		g, ok := (*v).(*ssa.Global)
-		if !ok || lff.Ignore {
+		if !ok {
 			continue
 		}
 		store, ok := inst.(*ssa.Store)
@@ -854,20 +863,20 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 			ls.load(x)
 		}
 	case *ssa.Field:
-		if !freshAlloc(x.X) && !lff.Ignore {
+		if !freshAlloc(x.X) {
 			pc.checkFieldAccess(x, x.X, x.Field, ls, false)
 		}
 	case *ssa.FieldAddr:
-		if !freshAlloc(x.X) && !lff.Ignore {
+		if !freshAlloc(x.X) {
 			pc.checkFieldAccess(x, x.X, x.Field, ls, isWrite(x))
 		}
 	case *ssa.Call:
-		pc.checkCall(x, lff, ls)
+		pc.checkCall(x, ls)
 	case *ssa.Defer:
 		ls.pushDefer(x)
 	case *ssa.RunDefers:
 		for d := ls.popDefer(); d != nil; d = ls.popDefer() {
-			pc.checkCall(d, lff, ls)
+			pc.checkCall(d, ls)
 		}
 	case *ssa.MakeClosure:
 		if refs := x.Referrers(); refs != nil {
@@ -890,7 +899,7 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		// assume no lock facts or have any existing lock state. Only
 		// trivial closures are acceptable in this case.
 		clfn := x.Fn.(*ssa.Function)
-		pc.checkEscapedFunction(clfn, lff)
+		pc.checkEscapedFunction(clfn)
 	case *ssa.Return:
 		return x, ls // Valid return state.
 	}
@@ -957,7 +966,14 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	}
 	ls := parent.fork()
 	for _, inst := range block.Instrs {
-		rv, rls = pc.checkInstruction(inst, lff, ls)
+		if value, ok := inst.(*ssa.BinOp); ok {
+			if _, tracked := ls.conditions[value]; tracked {
+				// A loop can evaluate the same SSA comparison again.
+				ls.modify()
+				delete(ls.conditions, value)
+			}
+		}
+		rv, rls = pc.checkInstruction(inst, ls)
 		if rls != nil {
 			// Inline calls transfer their locks back to the caller. Only
 			// standalone analysis checks a function's exit contract.
@@ -972,6 +988,31 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 				continue
 			}
 			failed := false
+			if lff.BackingExit != nil {
+				backing := lff.BackingExit.resolveStatic(pc, ls, fn, rv)
+				if !backing.valid() {
+					pc.maybeFail(rvPos, "backing lock cannot be resolved")
+					failed = true
+				} else if key, ok := rls.unlockField(backing, true /* exclusive */); !ok {
+					pc.maybeFail(rvPos, "return without holding backing lock %s exclusively", key)
+					failed = true
+				}
+			}
+			for name, entry := range lff.HeldOnEntry {
+				guard := entry.Resolver.resolveStatic(pc, ls, fn, rv)
+				if !guard.valid() {
+					continue
+				}
+				if _, held := rls.isHeld(guard, entry.Exclusive); !held {
+					continue
+				}
+				exit, retained := lff.HeldOnExit[name]
+				if !retained && pc.forceAt(rvPos) {
+					rls.unlockField(guard, entry.Exclusive)
+				} else if retained && entry.Exclusive && !exit.Exclusive && pc.forceAt(rvPos) {
+					rls.downgradeField(guard)
+				}
+			}
 			// Validate held locks.
 			for fieldName, fg := range lff.HeldOnExit {
 				r := fg.Resolver.resolveStatic(pc, ls, fn, rv)
@@ -980,8 +1021,15 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 					pc.maybeFail(rvPos, "lock %s cannot be resolved", fieldName)
 					continue
 				}
+				if entry, ok := lff.HeldOnEntry[fieldName]; ok && entry.Exclusive && !fg.Exclusive {
+					if key, held := rls.isHeld(r, true /* exclusiveRequired */); held {
+						pc.maybeFail(rvPos, "lock %s (%s) still held exclusively after downgrade", fieldName, key)
+						failed = true
+						continue
+					}
+				}
 				if s, ok := rls.isHeld(r, fg.Exclusive); !ok {
-					if !lff.Ignore && !pc.forceAt(rvPos) {
+					if !pc.forceAt(rvPos) {
 						pc.maybeFail(rvPos, "lock %s (%s) not held %s (locks: %s)", fieldName, s, exclusiveStr(fg.Exclusive), rls.String())
 						failed = true
 					} else {
@@ -991,36 +1039,52 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 				}
 			}
 			// Check for other locks, but only if the above didn't trip.
-			if !failed && rls.count() != len(lff.HeldOnExit) && !lff.Ignore {
+			if !failed && rls.count() != len(lff.HeldOnExit) {
 				pc.maybeFail(rvPos, "return with unexpected locks held (locks: %s)", rls.String())
 			}
 		}
 	}
 
-	// A captured Boolean may make an inline closure's branch impossible,
-	// such as an idempotent unlock called explicitly and again by defer.
-	successors := block.Succs
+	// A known condition can rule out one successor. Track comparisons
+	// and parameters so a later branch can use the same decision.
+	var condition ssa.Value
+	var value, known, negated bool
 	if branch, ok := block.Instrs[len(block.Instrs)-1].(*ssa.If); ok {
-		if value, known := ls.booleanValue(branch.Cond); known {
-			if value {
-				successors = successors[:1]
-			} else {
-				successors = successors[1:]
+		value, known = ls.booleanValue(branch.Cond)
+		cond := ls.bound(branch.Cond)
+		for {
+			not, ok := cond.(*ssa.UnOp)
+			if !ok || not.Op != token.NOT {
+				break
 			}
+			cond = ls.bound(not.X)
+			negated = !negated
+		}
+		switch cond.(type) {
+		case *ssa.Parameter, *ssa.BinOp:
+			condition = cond
 		}
 	}
 	// Analyze all possible successors.
-	for _, succ := range successors {
+	for i, succ := range block.Succs {
+		branchValue := i == 0
+		if known && branchValue != value {
+			continue
+		}
+		next := ls
+		if !known && condition != nil {
+			next = ls.fork()
+			next.modify()
+			next.conditions[condition] = branchValue != negated
+		}
 		// Collect possible return values, and make sure that the lock
 		// state aligns with any return value that we may have found
 		// above. Note that checkBasicBlock will recursively analyze
 		// the lock state to ensure that Releases and Acquires are
 		// respected.
-		if pls := pc.checkBasicBlock(fn, succ, lff, ls, seen, rg, implicitPos, inline); pls != nil {
+		if pls := pc.checkBasicBlock(fn, succ, lff, next, seen, rg, implicitPos, inline); pls != nil {
 			if rls != nil && !rls.hasSameLocks(pls) {
-				if !lff.Ignore && !pc.forceAt(fn.Pos()) {
-					pc.maybeFail(fn.Pos(), "incompatible return states (first: %s, second: %s)", rls.String(), pls.String())
-				}
+				pc.maybeFail(fn.Pos(), "incompatible return states (first: %s, second: %s)", rls.String(), pls.String())
 			}
 			if rls == nil {
 				rls = pls.fork()
@@ -1075,6 +1139,14 @@ func (pc *passContext) checkFunction(call callCommon, fn *ssa.Function, lff *loc
 	for _, fv := range fn.FreeVars {
 		pc.applyTypeAliases(ls, fv)
 	}
+	if lff.BackingEntry != nil {
+		backing := lff.BackingEntry.resolveStatic(pc, ls, fn, call.Value())
+		if !backing.valid() {
+			pc.maybeFail(fn.Pos(), "backing lock cannot be resolved")
+		} else {
+			ls.lockField(backing, true /* exclusive */)
+		}
+	}
 
 	for fieldName, fg := range lff.HeldOnEntry {
 		// The first is the method object itself so we skip that when looking
@@ -1085,7 +1157,7 @@ func (pc *passContext) checkFunction(call callCommon, fn *ssa.Function, lff *loc
 			pc.maybeFail(fn.Pos(), "lock %s cannot be resolved", fieldName)
 			continue
 		}
-		if s, ok := ls.lockField(r, fg.Exclusive); !ok && !lff.Ignore {
+		if s, ok := ls.lockField(r, fg.Exclusive); !ok {
 			// This can only happen if the same value is declared
 			// multiple times, and should be caught by the earlier
 			// fact scanning. Keep it here as a sanity check.

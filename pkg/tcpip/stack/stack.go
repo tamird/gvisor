@@ -91,6 +91,7 @@ type Stack struct {
 	routeMu routeStackRWMutex `state:"nosave"`
 
 	// routeTable is a list of routes sorted by prefix length, longest (most specific) first.
+	//
 	// +checklocks:routeMu
 	routeTable tcpip.RouteList `state:"nosave"`
 
@@ -111,6 +112,7 @@ type Stack struct {
 
 	// preservedNICs and preservedRoutes hold virtual NICs (such as tun/tap) and
 	// their routes across save and restore.
+	//
 	// +checklocks:mu
 	preservedNICs map[tcpip.NICID]*nic
 	// +checklocks:mu
@@ -2640,11 +2642,15 @@ func (s *Stack) SetNFTables(nft NFTablesInterface) {
 }
 
 // LockNFTablesUpdate locks the stack's nftables update mutex for netlink batch modification.
+//
+// +checklocksacquire:s.nftablesUpdateMu
 func (s *Stack) LockNFTablesUpdate() {
 	s.nftablesUpdateMu.Lock()
 }
 
 // UnlockNFTablesUpdate unlocks the stack's nftables update mutex.
+//
+// +checklocksrelease:s.nftablesUpdateMu
 func (s *Stack) UnlockNFTablesUpdate() {
 	s.nftablesUpdateMu.Unlock()
 }

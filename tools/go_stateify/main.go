@@ -436,6 +436,8 @@ func main() {
 						return predeclared[basic], fmt.Sprintf("(*%s)(&%s.%s)", basic, recv, name)
 					}
 					hasValues := false
+					// Checkpoint ownership covers these direct field accesses.
+					const stateFieldAccess = " // +checklocksignore: Serialization owns the field.\n"
 					emitLoadValue := func(name, typName string) {
 						fmt.Fprintf(outputFile, "	stateSourceObject.LoadValueTo(%d, (*%s)(nil), %s)\n", fields[name], typName, recv)
 						hasValues = true
@@ -446,13 +448,13 @@ func main() {
 					}
 					emitLoad := func(name string, typ ast.Expr) {
 						if suffix, arg := typedField(name, typ); suffix != "" {
-							fmt.Fprintf(outputFile, "	stateSourceObject.Load%s(%d, %s)\n", suffix, fields[name], arg)
+							fmt.Fprintf(outputFile, "	stateSourceObject.Load%s(%d, %s)"+stateFieldAccess, suffix, fields[name], arg)
 							return
 						}
-						fmt.Fprintf(outputFile, "	stateSourceObject.Load(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSourceObject.Load(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitLoadWait := func(name string, _ ast.Expr) {
-						fmt.Fprintf(outputFile, "	stateSourceObject.LoadWait(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSourceObject.LoadWait(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitComputeValue := func(name, typName string) {
 						used.requireType(typName, f, simpleMethods[method{ts.Name.Name, "save" + camelCased(name)}], simpleMethods[method{ts.Name.Name, "load" + camelCased(name)}])
@@ -466,13 +468,15 @@ func main() {
 					}
 					emitSave := func(name string, typ ast.Expr, wait bool) {
 						if suffix, arg := typedField(name, typ); suffix != "" && !wait {
-							fmt.Fprintf(outputFile, "	stateSinkObject.Save%s(%d, %s)\n", suffix, fields[name], arg)
+							fmt.Fprintf(outputFile, "	stateSinkObject.Save%s(%d, %s)"+stateFieldAccess, suffix, fields[name], arg)
 							return
 						}
-						fmt.Fprintf(outputFile, "	stateSinkObject.Save(%d, &%s.%s)\n", fields[name], recv, name)
+						fmt.Fprintf(outputFile, "	stateSinkObject.Save(%d, &%s.%s)"+stateFieldAccess, fields[name], recv, name)
 					}
 					emitZeroCheck := func(name string) {
-						fmt.Fprintf(outputFile, "	if !%sIsZeroValue(&%s.%s) { %sFailf(\"%s is %%#v, expected zero\", &%s.%s) }\n", statePrefix, recv, name, statePrefix, name, recv, name)
+						fmt.Fprintf(outputFile, "\tif !%sIsZeroValue(&%s.%s) {"+stateFieldAccess, statePrefix, recv, name)
+						fmt.Fprintf(outputFile, "\t\t%sFailf(\"%s is %%#v, expected zero\", &%s.%s)"+stateFieldAccess, statePrefix, name, recv, name)
+						fmt.Fprintln(outputFile, "\t}")
 					}
 
 					// Generate the type name method.
@@ -516,9 +520,8 @@ func main() {
 					// implementations to be order-dependent.
 					if generateSaverLoader {
 						used.add("context", packageImport{path: "context"})
-						fmt.Fprintf(outputFile, "// +checklocksignore\n")
 						fmt.Fprintf(outputFile, "func (%s *%s) StateSave(stateSinkObject %sSink) {\n", recv, ts.Name.Name, statePrefix)
-						fmt.Fprintf(outputFile, "	%s.beforeSave()\n", recv)
+						fmt.Fprintf(outputFile, "\t%s.beforeSave() // +checklocksignore: The saved object is quiesced.\n", recv)
 						scanFields(x, scanFunctions{zerovalue: emitZeroCheck})
 						scanFields(x, scanFunctions{value: emitComputeValue})
 						scanFields(x, scanFunctions{
@@ -543,7 +546,6 @@ func main() {
 					//
 					// N.B. See the comment above for the save method.
 					if generateSaverLoader {
-						fmt.Fprintf(outputFile, "// +checklocksignore\n")
 						fmt.Fprintf(outputFile, "func (%s *%s) StateLoad(ctx context.Context, stateSourceObject %sSource) {\n", recv, ts.Name.Name, statePrefix)
 						scanFields(x, scanFunctions{normal: emitLoad, wait: emitLoadWait})
 						scanFields(x, scanFunctions{value: emitLoadValue})
@@ -559,7 +561,6 @@ func main() {
 						// Generate the methods called by LoadValueTo and
 						// AfterLoadTo.
 						if hasValues {
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateLoadValue(ctx context.Context, stateSlot int, stateValue any) {\n", recv, ts.Name.Name)
 							fmt.Fprintf(outputFile, "	switch stateSlot {\n")
 							scanFields(x, scanFunctions{value: emitLoadValueCase})
@@ -567,7 +568,6 @@ func main() {
 							fmt.Fprintf(outputFile, "}\n\n")
 						}
 						if hasAfterLoad {
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateAfterLoad(ctx context.Context) {\n", recv, ts.Name.Name)
 							fmt.Fprintf(outputFile, "	%s.afterLoad(ctx)\n", recv)
 							fmt.Fprintf(outputFile, "}\n\n")
@@ -619,11 +619,9 @@ func main() {
 						fmt.Fprintf(outputFile, "}\n\n")
 						if generateSaverLoader {
 							used.add("context", packageImport{path: "context"})
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateSave(stateSinkObject %sSink) {\n", recv, ts.Name.Name, statePrefix)
 							fmt.Fprintf(outputFile, "	(*%s)(%s).StateSave(stateSinkObject)\n", typeName, recv)
 							fmt.Fprintf(outputFile, "}\n\n")
-							fmt.Fprintf(outputFile, "// +checklocksignore\n")
 							fmt.Fprintf(outputFile, "func (%s *%s) StateLoad(ctx context.Context, stateSourceObject %sSource) {\n", recv, ts.Name.Name, statePrefix)
 							fmt.Fprintf(outputFile, "	(*%s)(%s).StateLoad(ctx, stateSourceObject)\n", typeName, recv)
 							fmt.Fprintf(outputFile, "}\n\n")

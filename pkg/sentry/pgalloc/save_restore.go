@@ -437,7 +437,7 @@ func (f *MemoryFile) SaveTo(ctx context.Context, w io.Writer, opts *SaveOpts) er
 			// observe f.isSaving and return. Assume that maseg is not
 			// invalidated while f.mu is unlocked, since it should still be the
 			// case that nothing is concurrently trying to mutate f.
-			f.mu.Unlock()
+			f.mu.Unlock() // +checklocksignore: forEachChunk runs this callback with f.mu held.
 			f.mu.Lock()
 			return true
 		})

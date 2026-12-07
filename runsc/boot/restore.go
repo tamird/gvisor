@@ -476,7 +476,7 @@ func (r *restorer) restore(l *Loader) error {
 	// l.hostFS, matching Loader.run.
 	l.mu.Lock()
 	cu := cleanup.Make(func() {
-		l.mu.Unlock()
+		l.mu.Unlock() // +checklocksignore: restore acquires l.mu before registering this cleanup.
 	})
 	defer cu.Clean()
 	if err := l.installSeccompFilters(hostFS); err != nil {
