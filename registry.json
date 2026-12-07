@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T14:52:27+00:00",
+    "updatedAt": "2026-12-07T15:08:25+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149039,6 +149039,38 @@
       "head": "c5bf1874cdeea45ce1660331d2b12882442e8497",
       "updatedAt": "2026-12-06T21:16:06.527Z",
       "summary": "The approved amendment centralizes GOTOOLCHAIN in workspaceCommand and caps caller-owned environment slices before appending."
+    },
+    {
+      "id": "branch:rules-go-unused-nolint",
+      "type": "branch",
+      "repo": "tamird/rules_go",
+      "ref": "proposal/strict-unused-nolint",
+      "title": "Let NoGo report unused nolint directives",
+      "url": "https://github.com/tamird/rules_go/commit/982562e9d",
+      "group": "analysis",
+      "status": "Contributor source review requested",
+      "head": "982562e9de8c4f49b6225106648842f8598937f0",
+      "summary": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
+      "updatedAt": "2026-12-07T15:08:25+00:00",
+      "followup": {
+        "owner": "root",
+        "observedAt": "2026-12-07T15:08:25+00:00",
+        "sourceHead": "982562e9de8c4f49b6225106648842f8598937f0",
+        "disposition": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
+        "nextAction": "After source approval, open the stacked supplier PR and prepare gVisor adoption using the existing integration branch.",
+        "recheckCondition": "Contributor review, source change, or rules_go #4826 lands.",
+        "validation": "https://app.buildbuddy.io/invocation/a3d232ed-dfe4-4207-b68c-5d65091ae3b0",
+        "prerequisite": "https://github.com/bazel-contrib/rules_go/pull/4826"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "982562e9de8c4f49b6225106648842f8598937f0",
+        "url": "https://github.com/tamird/rules_go/commit/982562e9d",
+        "title": "Open the rules_go unused NoGo suppression PR",
+        "summary": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
+        "body": "Linux integration tests https://app.buildbuddy.io/invocation/a3d232ed-dfe4-4207-b68c-5d65091ae3b0"
+      }
     },
     {
       "id": "branch:rules-go-assembly-nolint",
