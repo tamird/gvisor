@@ -1,6 +1,7 @@
 load("@llvm//platforms:common.bzl", "SUPPORTED_EXECS")
 load("@llvm//toolchain:selects.bzl", "platform_resource_dir")
 load("//tools:defs.bzl", "bzl_library")
+load(":platforms.bzl", "CGROUP_V1_TEST_PROPERTIES")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -30,17 +31,7 @@ platform(
 # reused. Compile actions inherit the ordinary AMD64 OCI worker properties.
 platform(
     name = "rbe_linux_amd64_cgroup_v1",
-    exec_properties = {
-        "test.EstimatedCPU": "4",
-        "test.EstimatedFreeDiskBytes": "20GB",
-        "test.EstimatedMemory": "4GB",
-        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
-        "test.dockerUser": "root",
-        "test.network": "external",
-        "test.network-enable-ipv6": "true",
-        "test.recycle-runner": "false",
-        "test.workload-isolation-type": "firecracker",
-    },
+    exec_properties = CGROUP_V1_TEST_PROPERTIES,
     parents = [":rbe_linux_amd64"],
 )
 

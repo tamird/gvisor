@@ -13,6 +13,9 @@
 # limitations under the License.
 
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//test/docker:daemon.bzl", "docker_daemon_config")
+load("//tools/bazeldefs:platforms.bzl", "CGROUP_V1_TEST_PROPERTIES")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -25,6 +28,42 @@ sh_binary(
     testonly = True,
     srcs = ["cgroup_v1.sh"],
     tags = ["manual"],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ] + select({
+        "//tools/bazeldefs:rbe": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+)
+
+docker_daemon_config(
+    name = "cgroup_v1_docker_config",
+    testonly = True,
+    images = ["//test/docker:images_basic_alpine_amd64_tar"],
+    tags = ["manual"],
+)
+
+# Fork-only proof using the existing root test and daemon lifecycle.
+sh_test(
+    name = "cgroup_v1_fixture_test",
+    size = "large",
+    srcs = ["cgroup_v1_fixture.sh"],
+    args = [
+        "$(rootpath :cgroup_v1)",
+        "$(rootpath //test/root:root_test)",
+        "$(rootpath :cgroup_v1_docker_config)",
+    ],
+    data = [
+        ":cgroup_v1",
+        ":cgroup_v1_docker_config",
+        "//test/root:root_test",
+    ],
+    exec_properties = CGROUP_V1_TEST_PROPERTIES,
+    tags = [
+        "manual",
+        "no-local",
+    ],
     target_compatible_with = [
         "@platforms//os:linux",
         "@platforms//cpu:x86_64",

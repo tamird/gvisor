@@ -1,5 +1,18 @@
 """Platforms and remote syscall test requirements."""
 
+# Test actions own guest-wide cgroup bindings until their VM is discarded.
+CGROUP_V1_TEST_PROPERTIES = {
+    "test.EstimatedCPU": "4",
+    "test.EstimatedFreeDiskBytes": "20GB",
+    "test.EstimatedMemory": "4GB",
+    "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
+    "test.dockerUser": "root",
+    "test.network": "external",
+    "test.network-enable-ipv6": "true",
+    "test.recycle-runner": "false",
+    "test.workload-isolation-type": "firecracker",
+}
+
 def syscall_test_exec_properties(platform):
     """Returns defaults for remote syscall test execution.
 

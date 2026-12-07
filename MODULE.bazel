@@ -8,6 +8,7 @@ bazel_dep(name = "gazelle", version = "0.51.3", repo_name = "bazel_gazelle")
 bazel_dep(name = "rules_license", version = "1.0.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
+bazel_dep(name = "rules_oci", version = "2.3.0")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.24")
 bazel_dep(name = "libbpf", version = "1.7.0")
@@ -780,4 +781,19 @@ go_deps.gazelle_override(
         "gazelle:proto disable_global",
     ],
     path = "k8s.io/apimachinery",
+)
+
+oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
+# images/basic/alpine, built by tools/images.mk as 1ce68c8160724eb9.
+oci.pull(
+    name = "docker_image_basic_alpine_amd64",
+    digest = "sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221",
+    image = "us-central1-docker.pkg.dev/gvisor-presubmit/gvisor-presubmit-images/basic/alpine_x86_64",
+    platforms = ["linux/amd64"],
+)
+
+use_repo(
+    oci,
+    "docker_image_basic_alpine_amd64",
+    "docker_image_basic_alpine_amd64_linux_amd64",
 )

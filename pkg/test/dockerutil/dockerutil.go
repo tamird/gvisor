@@ -90,32 +90,58 @@ func PrintDockerConfig() {
 	log.Printf("Docker config (from %v):\n--------\n%v\n--------\n", *config, string(configBytes))
 }
 
-func getDockerVersion() (int, int) {
-	cmd := exec.Command(dockerCLIPath(), "version", "--format", "{{.Server.Version}}")
+func dockerVersion() (int, int, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, dockerCLIPath(), "version", "--format", "{{.Server.Version}}")
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
-		log.Fatalf("error running %q: %s: %s", cmd, err, stderr.String())
+		return 0, 0, fmt.Errorf("error running %q: %w: %s", cmd, err, stderr.String())
 	}
 	version := strings.TrimSpace(stdout.String())
 	parts := strings.Split(version, ".")
 	if len(parts) < 3 {
-		log.Fatalf("invalid %q output: %s", cmd, version)
+		return 0, 0, fmt.Errorf("invalid %q output: %s", cmd, version)
 	}
-	major, _ := strconv.Atoi(parts[0])
-	minor, _ := strconv.Atoi(parts[1])
-	return major, minor
+	major, err := strconv.Atoi(parts[0])
+	if err != nil {
+		return 0, 0, fmt.Errorf("invalid Docker major version %q: %w", version, err)
+	}
+	minor, err := strconv.Atoi(parts[1])
+	if err != nil {
+		return 0, 0, fmt.Errorf("invalid Docker minor version %q: %w", version, err)
+	}
+	return major, minor, nil
 }
 
 // EnsureSupportedDockerVersion checks if correct docker is installed.
 //
 // This logs directly to stderr, as it is typically called from a Main wrapper.
 func EnsureSupportedDockerVersion() {
-	major, minor := getDockerVersion()
-	if major < 17 || (major == 17 && minor < 9) {
-		log.Fatalf("Docker version 17.09.0 or greater is required, found: %02d.%02d", major, minor)
+	if err := checkSupportedDockerVersion(); err != nil {
+		log.Fatal(err)
 	}
+}
+
+func checkSupportedDockerVersion() error {
+	major, minor, err := dockerVersion()
+	if err != nil {
+		return err
+	}
+	if major < 17 || (major == 17 && minor < 9) {
+		return fmt.Errorf("unsupported Docker version %02d.%02d: requires 17.09.0 or later", major, minor)
+	}
+	return nil
+}
+
+func getDockerVersion() (int, int) {
+	major, minor, err := dockerVersion()
+	if err != nil {
+		log.Fatal(err)
+	}
+	return major, minor
 }
 
 // EnsureDockerExperimentalEnabled ensures that Docker has experimental features enabled.
