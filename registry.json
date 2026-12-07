@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:41:01.356Z",
+    "updatedAt": "2026-12-07T06:47:21.130Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2430,11 +2430,11 @@
       "status": "open",
       "reviewDecision": "",
       "updatedAt": "2026-12-06T14:38:46.156980+00:00",
-      "summary": "Public head conflicts. Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding; native Linux and all 18 systrap cases passed. Dual-ISA release builds cover the prior runtime-equivalent packet receive path. Loopback tcpdump verified mapped-ring capture with default copy disabled; timing is open.",
+      "summary": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
       "followup": {
-        "disposition": "Public head conflicts. Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding; native Linux and all 18 systrap cases passed. Dual-ISA release builds cover the prior runtime-equivalent packet receive path. Loopback tcpdump verified mapped-ring capture with default copy disabled; timing is open.",
+        "disposition": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
         "owner": "root",
-        "nextAction": "Reuse the admitted tcpdump route for a matched same-source A/A performance control. The TCP capture preflight covers default copy-disabled mode. Preserve the public amendment hold until performance and source review.",
+        "nextAction": "Reuse the admitted packet ring workload. Reduce sender/receiver overhead in the primary timing metric or collect Sentry CPU per captured packet before repeating the same-source control. Retain distinct enabled-copy coverage and public source-review gates.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2460,12 +2460,13 @@
           "https://app.buildbuddy.io/invocation/a3cbad00-dea6-4980-ac6a-e15050c19938",
           "https://app.buildbuddy.io/invocation/ddb73218-51d4-46b2-b085-ef01f5aeca54",
           "https://app.buildbuddy.io/invocation/ef1150a5-9947-46a9-bf3e-57bc7083c090",
-          "https://github.com/tamird/gvisor/commit/9f089c36b"
+          "https://github.com/tamird/gvisor/commit/9f089c36b",
+          "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-07T06:41:01.356Z",
-        "recheckCondition": "Same-source measurement stability, verified copy-enabled workload, or public head change.",
+        "observedAt": "2026-12-07T06:47:21.130Z",
+        "recheckCondition": "A changed measurement input with a credible precision improvement, enabled-copy workload admission, or public source change.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -2542,6 +2543,22 @@
             "ringSetup": "PACKET_RX_RING and MAP_SHARED mmap succeeded on the same descriptor",
             "copyThreshold": "tcpdump did not set PACKET_COPY_THRESH",
             "scope": "Default copy-disabled mode functional admission only; no timing or copy-enabled workload."
+          },
+          "sameSourceControl": {
+            "source": "55ffb38132916f518a2edc601cf1da1a40879478",
+            "invocation": "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a",
+            "runner": "Native BuildBuddy Linux AMD64; same runsc, workload, and pinned logical CPU in both arms.",
+            "workload": "4096 loopback UDP captures per visit, 1006-byte payload, 128-byte snapshot, mapped ring, default disabled copy, zero kernel drops.",
+            "preflight": "Two measured admission pairs plus one warmup pair.",
+            "pairs": 24,
+            "benchstat": "PacketRingCapture 70.19µ ± 4% vs 72.25µ ± 2%; p=0.480, n=24.",
+            "pairedMedianPercent": 0.7143,
+            "bootstrap95Percent": [
+              -2.4787,
+              5.3424
+            ],
+            "comparisons": 0,
+            "scope": "The paired interval includes zero and is too wide to resolve a small effect. Complete end-to-end send-and-capture timing, not isolated kernel CPU. No baseline-versus-candidate result."
           }
         },
         "compatibilityReview": {
@@ -2614,7 +2631,7 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "Same-source measurement stability, verified copy-enabled workload, or public head change."
+      "recheckCondition": "A changed measurement input with a credible precision improvement, enabled-copy workload admission, or public source change."
     },
     {
       "id": "pr:15062",
@@ -147125,9 +147142,9 @@
       "title": "Test statefile output permissions with effective DAC capabilities dropped",
       "url": "https://github.com/google/gvisor/pull/18238",
       "group": "runtime",
-      "status": "open",
+      "status": "merged",
       "updatedAt": "2026-12-05T13:50:27.145932+00:00",
-      "summary": "Exact #18238 3733d4ca1a is MERGEABLE with DCO and FirstPass4066 SUCCESS. Existing Etienne/riverafernando requests remain; approved source delivery is complete, normal review next.",
+      "summary": "Root statefile tests landed on upstream master as 894bceec3.",
       "evidence": [
         {
           "label": "Verified ready native publication",
@@ -147150,22 +147167,11 @@
           "verifiedBy": "Root exact native delivery readback",
           "owner": "root"
         },
-        "nextAction": "Root follows existing Etienne/riverafernando requests and actual native CI/review; no duplicate decision or outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Complete. Existing root-device-probe work is tracked independently.",
+        "recheckCondition": "None after merge.",
         "qualificationScope": "Prior exact test-side root/nonroot four-case proof reused through identical source; no new CI outcome inferred.",
-        "latestNativeMilestone": {
-          "head": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
-          "DCO": "SUCCESS",
-          "FirstPass": {
-            "build": 4066,
-            "state": "SUCCESS"
-          },
-          "mergeable": "MERGEABLE",
-          "reviewRequests": [
-            "EtiennePerot",
-            "riverafernando"
-          ]
-        }
+        "latestNativeMilestone": "Root statefile tests landed on upstream master as 894bceec3.",
+        "mergeCommit": "894bceec3eceb9e2170da7eae325db733a98c709"
       }
     },
     {
@@ -148539,9 +148545,9 @@
       "head": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
       "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
       "title": "Build gVisor with Bazel 9.3.3",
-      "status": "#18242 approved; GitHub merge state blocked",
+      "status": "Merged as #18242",
       "updatedAt": "2026-12-06T22:07:32.568Z",
-      "summary": "Ayush and Fernando approved the current head. All nine contexts GitHub marks as required on this PR passed, including generate. GitHub reports MERGEABLE with merge state BLOCKED, and the API does not identify the remaining condition.",
+      "summary": "Bazel 9.3.3 landed on upstream master as 1f6c1d3ba. The version file behind .bazelversion contains 9.3.3.",
       "evidence": [
         {
           "label": "Exact-source version and tests",
@@ -148564,11 +148570,12 @@
         "owner": "root",
         "sourceHead": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
         "curatedAt": "2026-12-06T21:47:01.568Z",
-        "nextAction": "Follow the native merge-state transition or maintainer explanation on #18242.",
-        "recheckCondition": "Merge, explicit remaining requirement, or new head, review or check state.",
-        "disposition": "Published on #18242 at the exact proposed SHA. First Pass 4138 and pipeline 56583 passed. Ayush approved the current head and the existing Rivera review request is outstanding.",
+        "nextAction": "Use the landed pin on new qualification projections. Keep the older fork-pinned receipts with their original sources.",
+        "recheckCondition": "New qualification projection or new Bazel version work.",
+        "disposition": "Bazel 9.3.3 landed on upstream master as 1f6c1d3ba. The version file behind .bazelversion contains 9.3.3.",
         "publishedURL": "https://github.com/gvisor/gvisor/pull/18242",
-        "observedAt": "2026-12-06T21:47:01.568Z"
+        "observedAt": "2026-12-07T06:47:21.130Z",
+        "mergeCommit": "1f6c1d3ba780414f77d373ef9cf3da185c6740f5"
       }
     },
     {
@@ -194601,5 +194608,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:41:01.356Z"
+  "updatedAt": "2026-12-07T06:47:21.130Z"
 }
