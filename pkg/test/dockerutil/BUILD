@@ -42,11 +42,11 @@ go_library(
         "//pkg/test/testutil",
         "//runsc/cgroup",
         "//runsc/specutils",
+        "@com_github_docker_docker//api/types:go_default_library",
         "@com_github_docker_docker//api/types/checkpoint:go_default_library",
         "@com_github_docker_docker//api/types/container:go_default_library",
         "@com_github_docker_docker//api/types/mount:go_default_library",
         "@com_github_docker_docker//api/types/network:go_default_library",
-        "@com_github_docker_docker//api/types:go_default_library",
         "@com_github_docker_docker//client:go_default_library",
         "@com_github_docker_docker//pkg/stdcopy:go_default_library",
         "@com_github_docker_go_connections//nat:go_default_library",
@@ -85,7 +85,7 @@ write_file(
     out = "runtime_variants.json",
     content = [json.encode({
         "docker": [
-            struct(name = name, args = args)
+            {"name": name, "args": args}
             for name, args in RUNTIME_VARIANTS.items()
         ],
     })],
