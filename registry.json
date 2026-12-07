@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T16:53:45+00:00",
+    "updatedAt": "2026-12-07T17:07:22+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -111788,12 +111788,12 @@
       "repo": "bazel-contrib/bazel-gazelle",
       "number": 2510,
       "ref": "fix/defer-gazelle-runner-go-env",
-      "head": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
+      "head": "2ee8e24c0c82bf8bdd7efc9409f145631bf9311a",
       "title": "Load the Go environment when analyzing a runner",
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-13T17:12:07.110740+00:00",
+      "updatedAt": "2026-12-07T17:07:22+00:00",
       "summary": "Loading def.bzl evaluated the generated Go environment before a WORKSPACE query could return //:gazelle. The query succeeds when the runner resolves the Go environment during analysis. The Bzlmod and WORKSPACE runner scripts stayed byte-identical, including target-specific environment overrides. For gVisor’s external AF_XDP target, scoping gVisor’s own Go overrides in #17555 also lets the released Gazelle 0.51.3 load the rule. This comparison covers that target on LLVM 0.8.27 with #16804.",
       "evidence": [
         {
@@ -111935,10 +111935,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
-        "observedAt": "2026-11-10T23:26:20+00:00",
-        "disposition": "Answered Jay and published c534b7cb8. The unchanged WORKSPACE loadfiles regression passed with the revised Gazelle; the PR description also links the original downstream ARM64 vDSO build failure.",
-        "nextAction": "Await maintainer review of the published revision and reply.",
+        "sourceHead": "2ee8e24c0c82bf8bdd7efc9409f145631bf9311a",
+        "observedAt": "2026-12-07T17:07:22+00:00",
+        "disposition": "Rebased the same runner-environment patch onto ecf801e, preserving the new Go environment calculation. Gazelle runner tests passed. GitHub confirmed the new head is mergeable and the rebase notice is posted.",
+        "nextAction": "Follow exact-head checks and maintainer review.",
         "evidence": [
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-6781073457",
           "https://github.com/tamird/gvisor/blob/2eaef0c7d/.github/qualification/supplier_gazelle.py#L48-L66",
@@ -111948,12 +111948,14 @@
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-6782048764",
           "https://github.com/tamird/gvisor/actions/runs/42922160423/artifacts/13812556771",
           "https://github.com/tamird/bazel-gazelle/commit/c534b7cb8",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510"
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
+          "https://app.buildbuddy.io/invocation/74f12cb8-31a5-44e5-9a3e-35f1840c9b1c",
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7489791476"
         ],
-        "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
+        "currentStateObservedAt": "2026-12-07T17:07:22+00:00",
         "providerHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "recheckCondition": "New CI result, review, conflict, or import.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
       },
       "refinement": {
