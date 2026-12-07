@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:57:19.152Z",
+    "updatedAt": "2026-12-07T06:00:54.848Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132192,7 +132192,7 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Recover the exact AppArmor audit source, target and flags before writing the enforcing profile. The retained summary has only the operation classes, and Cloud Logging returned no matching audit records. The pinned runsc source identifies two recursive propagation call sites; that does not identify the kernel-audited path for either denial.",
+          "nextAction": "Recover exact audit source, target and flags. If retention cannot supply them, capture them from one bounded N2 audit-only run, after checking noncompute bill exposure and ensuring the audit receipt is retained before teardown. Then construct and qualify the reviewed enforcing profile.",
           "recheckCondition": "Original serial audit artifact is recovered or the existing small fixture can capture the exact audit fields under the remaining Spot ceiling.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
@@ -132203,6 +132203,25 @@
             "evidence": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb",
             "observedAt": "2026-12-07T04:59:31.012Z",
             "result": "Root probe found no /dev/kvm or NVIDIA control/device node, and no AppArmor kernel module or profile interface. This applies to the sampled hosted driver."
+          },
+          "computeSpendEstimate": {
+            "observedAt": "2026-12-07T06:00:54.848Z",
+            "region": "us-central1",
+            "window": "14 days",
+            "n2": {
+              "spotLifetimes": 14,
+              "insertToDeleteMinutes": 69.55,
+              "referenceUsdPerHour": 0.194236,
+              "pricing": "https://cloud.google.com/products/compute/pricing/general-purpose?hl=en"
+            },
+            "g2": {
+              "spotLifetimes": 6,
+              "insertToDeleteMinutes": 35.76,
+              "referenceUsdPerHour": 0.7068,
+              "pricing": "https://compute.info/vm/google-cloud/g2-standard-4/"
+            },
+            "conservativeComputeEstimateUsd": 0.65,
+            "scope": "Compute API audit insert-start to delete-complete, estimated using on-demand reference rates for the observed Spot VMs. No unmatched creates and live instance inventory is empty. Storage, network, taxes and any unrecorded charges are outside this estimate."
           }
         },
         "arm64KVMHostAlternatives": {
@@ -194525,5 +194544,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:57:19.152Z"
+  "updatedAt": "2026-12-07T06:00:54.848Z"
 }
