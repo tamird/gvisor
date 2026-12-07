@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:42:10.709Z",
+    "updatedAt": "2026-12-07T05:50:25.811Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -20018,10 +20018,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Exact15634 RACK remote proof remains. Full PacketImpact81/82 AMD64 and80/82 ARM64: native TCP assertion reproduced without SACK delta; ARM baseline/exact-source isolates passed71.4s, so full-suite IPv6 remains environment/suite-sensitive, not82/82. Standalone worker waits policy/native-TCP diagnosis;275 throughput hold separate.",
+        "disposition": "Public f11f74a17 conflicts with the landed lazy SACK scoreboard allocation. Fork candidate 8c1cea47b preserves lazy allocation and handles absent trees in both added readers. Focused AMD64 correctness and NoGo passed. Earlier PacketImpact worker and throughput holds still apply.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
-        "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "nextAction": "Root follows #17861 policy and independently reproduced native TCP assertion for standalone0c81717d14. ARM isolated baseline/exact-source both PASS, full-suite IPv6 remains environment/suite-sensitive. Keep15634 throughput hold separate; no new card, suite rerun or publication.",
+        "observedAt": "2026-12-07T05:50:25.811Z",
+        "nextAction": "Review the incremental nil-tree adaptation and qualify current inputs where prior PacketImpact and performance evidence does not carry. Keep prior standalone worker/policy hold. This repair needs source review before updating the PR.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -20059,7 +20059,10 @@
           "https://github.com/tamird/gvisor/commit/d015e4c537be52d4a0bbeda2cd04c3f54efa8d0d",
           "https://github.com/tamird/gvisor/actions/runs/41253178508/artifacts/13061718262",
           "https://github.com/tamird/gvisor/actions/runs/40997495310/artifacts/12951717490",
-          "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902"
+          "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902",
+          "https://github.com/tamird/gvisor/commit/8c1cea47b",
+          "https://app.buildbuddy.io/invocation/36f899d9-ffe5-4639-819d-a43f55856007",
+          "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234"
         ],
         "mergeable": "CONFLICTING",
         "recheckCondition": "Original PacketImpact owner terminal reporting result or substantive source/performance diagnosis.",
@@ -20372,6 +20375,15 @@
           "candidateNewAccountingHelper": "Not sampled",
           "interpretation": "Does not support speculative scoreboard optimization; no attribution of throughput result",
           "scope": "One profile visit per arm, not new timing qualification"
+        },
+        "conflictRepair": {
+          "candidate": "https://github.com/tamird/gvisor/commit/8c1cea47b",
+          "projection": "a30d884898d1834f81bf4f70fe44d96f492aa023",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/36f899d9-ffe5-4639-819d-a43f55856007",
+            "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234"
+          ],
+          "result": "AMD64 TCP unit, NoGo, RACK e2e and SACK scoreboard e2e passed. The first invocation exited 1 for a scoreboard label in the wrong package; the corrected label passed independently."
         }
       },
       "outreachReviewClock": {
@@ -20406,7 +20418,7 @@
         "priorOwner": "netstack owner",
         "historicalOutreachClockHead": "679d14eed77a4ce6029065d88248c8ce0902c270"
       },
-      "recheckCondition": "Existing owner’s accepted A/A handle/terminal receipt or substantive source/review evidence."
+      "recheckCondition": "Candidate review, changed PacketImpact worker or throughput evidence, or public source changes."
     },
     {
       "id": "pr:15618",
@@ -194502,5 +194514,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:42:10.709Z"
+  "updatedAt": "2026-12-07T05:50:25.811Z"
 }
