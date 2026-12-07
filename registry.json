@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T11:04:24+00:00",
+    "updatedAt": "2026-12-07T11:13:58+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8725,29 +8725,29 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "test-cgroup-v1-native-reservation",
-      "head": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+      "head": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
       "title": "Compare cgroup-v1 memory reservations with the host",
-      "url": "https://github.com/tamird/gvisor/commit/dc668a7c5",
+      "url": "https://github.com/tamird/gvisor/commit/9cdaafe8d",
       "group": "rbe",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-07T10:54:38+00:00",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+        "sourceHead": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
         "nextAction": "Open the one-commit test-only gVisor PR after exact contributor approval and add the authorized DCO trailer.",
         "recheckCondition": "Contributor approval or source revision.",
-        "observedAt": "2026-12-07T10:54:38+00:00"
+        "observedAt": "2026-12-07T11:13:58+00:00"
       },
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+        "head": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
         "baseHead": "38cbf95d9f41ea8126699f23f46fe0569302b379",
-        "url": "https://github.com/tamird/gvisor/commit/dc668a7c5",
+        "url": "https://github.com/tamird/gvisor/commit/9cdaafe8d",
         "title": "Compare cgroup-v1 memory reservations with the host",
         "summary": "Open a one-file gVisor PR? Fresh TestCgroupV1 passed against the current runtime base under Docker cgroupfs/1. Two independent reviewers found no blocker in the patch-equivalent test change.",
-        "body": "Linux kernels can accept writes to memory.soft_limit_in_bytes and always return the maximum. Probe the native readback in an empty cgroup and compare the container with it before and after the update. The test continues to request a 500 MiB reservation. Current-base qualification: https://app.buildbuddy.io/invocation/538a11cc-90a0-4b1a-96d9-9568ba269ae0",
-        "requestedAt": "2026-12-07T10:54:38+00:00"
+        "body": "Linux commit a3417097f made writes to memory.soft_limit_in_bytes inert and made reads return the maximum. The commit message and test comment now cite the ABI change. The test still requests 500 MiB and compares native and container readbacks on create and update. The citation revision changes comments and prose only, so the current-base test result is retained. https://app.buildbuddy.io/invocation/538a11cc-90a0-4b1a-96d9-9568ba269ae0",
+        "requestedAt": "2026-12-07T11:13:58+00:00"
       }
     },
     {
@@ -83897,12 +83897,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "148324dfb1d41af3c4317fc6461c97e770e076c3",
+      "head": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-07T03:03:02.542Z",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "summary": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
       "evidence": [
         {
@@ -84145,9 +84145,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
-        "nextAction": "Review the one-commit #16868 amendment, then retire the systrap allowance in the dependent migration.",
-        "sourceHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
+        "nextAction": "Follow current-head CI and maintainer feedback on #16868.",
+        "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
+        "observedAt": "2026-12-07T11:13:58+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
           "https://github.com/gvisor/gvisor/pull/16868",
@@ -84163,7 +84163,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Amendment decision or substantive feedback on #16868.",
+        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -84454,6 +84454,12 @@
           "owner": "root",
           "nextAction": "Refresh the standalone comment-only cleanup after #16868 lands and prepare its publication decision.",
           "recheckCondition": "Callback prerequisite lands or changes."
+        },
+        "latestContributorDecision": {
+          "approvedHead": "9e11c3dbb3715b71f00c1b1ef40cab365c4ff0e0",
+          "publishedHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/16868",
+          "decision": "Approved and delivered with DCO."
         }
       },
       "dcoAmendment": {
@@ -84477,16 +84483,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
-        "head": "9e11c3dbb3715b71f00c1b1ef40cab365c4ff0e0",
-        "title": "Amend #16868 to infer result-returning callbacks",
-        "summary": "Matching result types preserves the range iterator’s lock check and removes the systrap false positive.",
-        "body": "Approve amending #16868 to 9e11c3dbb? The existing Checklocks fixture, systrap NoGo and scoped Goimports passed. The native comparison removes the systrap finding; unrelated native diagnostics remain. Independent reviewers found no source blockers.\n\ngit range-diff 148324dfb^! 9e11c3dbb^!",
-        "url": "https://github.com/tamird/gvisor/commit/9e11c3dbb"
       },
       "links": [
         {
@@ -132420,6 +132416,11 @@
           "readOnlyReleasePreflight": {
             "instanceId": "6339125428455419659",
             "result": "The existing OCI provider mounted the checked release at /buildbuddy-execroot/release using its administrator-owned mount flag. In the container the fixture verified the read-only mount and docker-default (enforce); the runtime digest was unchanged. Rootless startup still exited 128 after the sandbox exited during loopback setup. The VM, boot and payload disks, and temporary NAT/router were removed."
+          },
+          "dedicatedProfileFixture": {
+            "source": "https://github.com/tamird/buildbuddy/commit/0b92959ab",
+            "artifactInvocation": "https://app.buildbuddy.io/invocation/c51cb681-029b-4391-96b8-796ac689c409",
+            "result": "Bazel built the existing OCI test with the administrator-owned release path and dedicated profile input. The binary and runfiles are retained as a BuildBuddy artifact; the enforcing setup transition and full rootless startup have not been exercised with it."
           }
         },
         "arm64KVMHostAlternatives": {
@@ -142035,8 +142036,8 @@
         "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
         "baseHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
         "title": "Amend #18220 to refresh four new license headers",
-        "summary": "Keep upstream's deleted test absent and apply the existing HTTPS normalization to four new test-file headers.",
-        "body": "Approve amending #18220 to 4ba00daa1? The rebase preserves Etienne's reviewed changes on surviving files. The first commit also updates four license URLs in tests added on master. Governance and the full header check passed.\n\nhttps://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2\n\nhttps://github.com/tamird/gvisor/compare/3f3b3d787...4ba00daa1a\n\ngit range-diff 3f3b3d787..3c64d1a829 3f3b3d787..4ba00daa1",
+        "summary": "Only the first commit adds four HTTPS substitutions in newly landed test-file headers. The checker tip and six later patches are patch-equivalent.",
+        "body": "Compare the candidate with the unchanged rebase to see the four added substitutions.\n\ngit diff 3c64d1a829 4ba00daa1\n\nThe current checker flags those four headers unless the first commit normalizes them.",
         "url": "https://github.com/tamird/gvisor/commit/4ba00daa1"
       }
     },
@@ -149111,11 +149112,11 @@
       "number": 18259,
       "group": "analysis",
       "repo": "google/gvisor",
-      "head": "cf27418f5c00f3514f52290d94256d28e690e320",
+      "head": "45fd3e57220c0450f0b4198abb90e019f9c6b17d",
       "title": "Update x/tools and Staticcheck for Go analysis",
       "url": "https://github.com/google/gvisor/pull/18259",
       "status": "open",
-      "updatedAt": "2026-12-07T02:33:44.822Z",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "summary": "AMD64 and ARM64 affected NoGo checks passed. Both changed HTTP tests passed on AMD64. Goimports and scoped Buildifier passed. Independent reviews were clear; the final fork SHA changes only the subject from qualified 269249b97.",
       "links": [
         {
@@ -149133,19 +149134,16 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "cf27418f5c00f3514f52290d94256d28e690e320",
-        "nextAction": "Tamir reviews the exact amendment before updating #18259.",
-        "recheckCondition": "Amendment decision or upstream head changes."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "00fd490107a5d68774203ba9ddce01b8f51dfaba",
-        "baseHead": "cf27418f5c00f3514f52290d94256d28e690e320",
-        "title": "Amend #18259 to fix Staticcheck upgrade diagnostics",
-        "summary": "Update three SA1019 patterns and pass the HTTP dial context through both existing tests.",
-        "body": "Approve amending #18259 to 00fd49010? Affected NoGo passed on both architectures. Both HTTP tests passed on AMD64, Goimports and scoped Buildifier passed, and independent review found no blockers.\n\ngit range-diff cf27418f5^! 00fd49010^!",
-        "url": "https://github.com/tamird/gvisor/commit/00fd49010"
+        "sourceHead": "45fd3e57220c0450f0b4198abb90e019f9c6b17d",
+        "nextAction": "Follow current-head CI and maintainer feedback on #18259.",
+        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "observedAt": "2026-12-07T11:13:58+00:00",
+        "latestContributorDecision": {
+          "approvedHead": "00fd490107a5d68774203ba9ddce01b8f51dfaba",
+          "publishedHead": "45fd3e57220c0450f0b4198abb90e019f9c6b17d",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18259",
+          "decision": "Approved and delivered with DCO."
+        }
       }
     },
     {
@@ -149154,11 +149152,11 @@
       "number": 18257,
       "group": "analysis",
       "repo": "google/gvisor",
-      "head": "e443f9b17971eff66b0991516c0245a45c89ee46",
+      "head": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-07T02:47:10.473Z",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "summary": "First Pass 4163 failed 128 NoGo targets on the public head. The four-comment amendment passed all 899 NoGo targets on the carried AMD64 RBE projection (894 executed, 5 cached), plus five focused targets on each architecture.",
       "links": [
         {
@@ -149180,19 +149178,16 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e443f9b17971eff66b0991516c0245a45c89ee46",
-        "nextAction": "Tamir reviews the exact four-comment amendment before updating #18257.",
-        "recheckCondition": "Amendment decision or upstream head changes."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ed75741309d720156736c101f3b90f5f697a19bd",
-        "baseHead": "e443f9b17971eff66b0991516c0245a45c89ee46",
-        "title": "Amend #18257 to address four positioned Checklocks findings",
-        "summary": "Document the existing lock contracts at the four callback sites that First Pass flagged.",
-        "body": "Approve amending #18257 to ed7574130? All 899 NoGo targets passed on the AMD64 RBE projection, and the five focused targets passed on both architectures.\n\nhttps://app.buildbuddy.io/invocation/f67f354a-5178-4ce0-9796-7d54e441a07e\n\ngit range-diff e443f9b17^! ed7574130^!",
-        "url": "https://github.com/tamird/gvisor/commit/ed7574130"
+        "sourceHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
+        "nextAction": "Follow current-head CI and maintainer feedback on #18257.",
+        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "observedAt": "2026-12-07T11:13:58+00:00",
+        "latestContributorDecision": {
+          "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
+          "publishedHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18257",
+          "decision": "Approved and delivered with DCO."
+        }
       }
     },
     {
@@ -149201,34 +149196,30 @@
       "repo": "tamird/gvisor",
       "ref": "review/checklocks-log-map-init",
       "title": "Initialize the warning set at its declaration",
-      "url": "https://github.com/tamird/gvisor/commit/a2459a90d",
+      "url": "https://github.com/gvisor/gvisor/pull/18269",
       "group": "analysis",
-      "status": "Contributor review requested",
-      "head": "a2459a90d71bdf22087f955a53c11a69dccbe386",
+      "status": "Published as #18269",
+      "head": "1f9c763767888c26b3561141b2d726527708db78",
       "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
-      "updatedAt": "2026-12-07T04:06:02.201Z",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "recheckCondition": "Tamir decides whether to open the standalone upstream PR, or source changes.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a2459a90d71bdf22087f955a53c11a69dccbe386",
-        "observedAt": "2026-12-07T04:06:02.201Z",
+        "sourceHead": "1f9c763767888c26b3561141b2d726527708db78",
+        "observedAt": "2026-12-07T11:13:58+00:00",
         "disposition": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
-        "nextAction": "Tamir reviews the exact standalone patch before upstream submission.",
-        "recheckCondition": "Tamir decides whether to open the standalone upstream PR, or source changes.",
+        "nextAction": "Follow current-head CI and maintainer feedback on #18269.",
+        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/d58b2062-a9fd-4ee3-b452-08bf39922528",
           "https://app.buildbuddy.io/invocation/6cf3b33f-da44-4de4-ae8f-4bb2d29d19e9"
-        ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a2459a90d71bdf22087f955a53c11a69dccbe386",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/a2459a90d",
-        "title": "Initialize the warning set at its declaration",
-        "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
-        "body": "Open a standalone PR for this two-file change? The warning map is allocated once during package initialization and later accesses retain the mutex guard."
+        ],
+        "latestContributorDecision": {
+          "approvedHead": "a2459a90d71bdf22087f955a53c11a69dccbe386",
+          "publishedHead": "1f9c763767888c26b3561141b2d726527708db78",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18269",
+          "decision": "Approved and delivered with DCO."
+        }
       }
     },
     {
@@ -149237,36 +149228,32 @@
       "repo": "tamird/gvisor",
       "ref": "qualification/root-device-probe-child",
       "title": "Run the device cgroup probe in a child process",
-      "url": "https://github.com/tamird/gvisor/commit/e35f7919a",
+      "url": "https://github.com/gvisor/gvisor/pull/18270",
       "group": "tests",
-      "status": "Contributor review requested",
-      "head": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
+      "status": "Published as #18270",
+      "head": "4415993f05d0e5d3d39be94564ec3464963aeca0",
       "summary": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
-      "updatedAt": "2026-12-07T04:56:36.185Z",
+      "updatedAt": "2026-12-07T11:13:58+00:00",
       "recheckCondition": "Tamir reviews the exact source, or a matched Docker environment becomes available.",
       "followup": {
         "owner": "root",
-        "sourceHead": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
-        "observedAt": "2026-12-07T04:56:36.185Z",
+        "sourceHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+        "observedAt": "2026-12-07T11:13:58+00:00",
         "disposition": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
-        "nextAction": "Tamir reviews the exact test-only patch for a standalone PR.",
-        "recheckCondition": "Tamir reviews the exact source, or a matched Docker environment becomes available.",
+        "nextAction": "Follow current-head CI and maintainer feedback on #18270.",
+        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537",
           "https://app.buildbuddy.io/invocation/5d1a4edb-71f2-479f-a5e1-fe2333c5338e",
           "https://app.buildbuddy.io/invocation/35cc3afb-afb7-4b07-b6d5-42d63b0245af",
           "https://app.buildbuddy.io/invocation/893a5be8-445a-4d34-a5d8-b55998602164"
-        ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
-        "baseHead": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
-        "url": "https://github.com/tamird/gvisor/commit/e35f7919a",
-        "title": "Run the device cgroup probe in a child process",
-        "summary": "The root-test parent stays in its original cgroup while a child performs the existing device checks. The native candidate ran nine posture cases without device-probe errors. Docker cases showed the same NOFILE mismatch as the unmodified parent.",
-        "body": "Open a standalone PR for this test-only change? The child eliminates the return migration that failed with ENOENT. The owning compile and Goimports passed, and two independent reviewers found no blockers. Native Docker cases still show the baseline NOFILE failure."
+        ],
+        "latestContributorDecision": {
+          "approvedHead": "e35f7919a9b2cfcc59aba3be889f401cd2fc791d",
+          "publishedHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18270",
+          "decision": "Approved and delivered with DCO."
+        }
       }
     },
     {
@@ -194906,5 +194893,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T11:04:24+00:00"
+  "updatedAt": "2026-12-07T11:13:58+00:00"
 }
