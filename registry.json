@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:06:54.321Z",
+    "updatedAt": "2026-12-07T02:08:42.254Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141658,9 +141658,9 @@
       "repo": "tamird/gvisor",
       "head": "7fcdaa3b4563f73478368022f19be8097bef8d83",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/004add9051faca9c751bd0bd57757536e65738d6...7fcdaa3b4563f73478368022f19be8097bef8d83",
+      "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T02:06:54.321Z",
+      "updatedAt": "2026-12-07T02:08:42.254Z",
       "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
         {
@@ -142131,8 +142131,8 @@
         "sourceHead": "7fcdaa3b4563f73478368022f19be8097bef8d83",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native-first analyzer qualification",
-        "nextAction": "Review the standalone migration and analyzer series with their current supplier prerequisites. Preserve separate runtime and performance gates for relevant changes.",
-        "recheckCondition": "Review feedback, changed supplier pin, or new source.",
+        "nextAction": "Review the exact analyzer range. Track the five open gVisor prerequisites separately and retain the runtime gates on affected changes.",
+        "recheckCondition": "Source feedback or a supplier or prerequisite head changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -143252,7 +143252,17 @@
           }
         }
       },
-      "ref": "review/x-tools-native-first"
+      "ref": "review/x-tools-native-first",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "7fcdaa3b4563f73478368022f19be8097bef8d83",
+        "baseHead": "004add9051faca9c751bd0bd57757536e65738d6",
+        "title": "Review all 47 x/tools analyzer commits",
+        "summary": "The analyzer audit follows the standalone native NoGo migration. The paired AMD64 and ARM64 NoGo corpora each passed 900 targets.",
+        "body": "Review the analyzer audit and per-check migrations at this exact comparison. The standalone native NoGo migration is linked separately. This is a source-feedback request; supplier prerequisites and runtime gates remain open.",
+        "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4"
+      }
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -194077,5 +194087,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:06:54.321Z"
+  "updatedAt": "2026-12-07T02:08:42.254Z"
 }
