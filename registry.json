@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:45:10+00:00",
+    "updatedAt": "2026-12-07T10:54:38+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8687,9 +8687,9 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Separate the host-ABI test change from the larger fork-only daemon projection before seeking upstream publication review. Keep the standalone cgroup profile and mixed-invocation dependency as separate delivery scopes.",
-        "recheckCondition": "A focused test proposal exists on current upstream, and the compiler prerequisite or qualified release frontend changes for the standalone RBE path.",
-        "observedAt": "2026-12-07T10:45:10+00:00",
+        "nextAction": "Follow the separate upstream test-only proposal. After its decision, keep the private-daemon qualification projection fork-only and follow compiler and worker prerequisites for the complete standalone RBE profile.",
+        "recheckCondition": "Contributor decision on the isolated test or landing of the compiler and worker prerequisites.",
+        "observedAt": "2026-12-07T10:54:38+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
           "base": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
@@ -8709,13 +8709,46 @@
             "source": "https://github.com/tamird/gvisor/compare/d3b378501...6bba84f92",
             "invocation": "https://app.buildbuddy.io/invocation/ace9040d-9f8a-4f95-b4b8-b644aa989a32",
             "previousInvocation": "https://app.buildbuddy.io/invocation/cdc39cc1-799c-42ed-8073-6885fa6428dd",
-            "result": "Fresh TestCgroupV1 passed under Docker 24.0.9 with cgroupfs/1 and the pinned declared Alpine archive. Retained create and update logs show runsc wrote 524288000. The new native write returned the same kernel default, so the assertion checks host behavior on both old and inert kernels. Both independent test reviews found no blocker. This qualifies one Docker test, not the whole Docker matrix."
+            "result": "Fresh TestCgroupV1 passed under Docker 24.0.9 with cgroupfs/1 and the pinned declared Alpine archive. Retained create and update logs show runsc wrote 524288000. The new native write returned the same kernel default, so the assertion checks host behavior on both old and inert kernels. Both independent test reviews found no blocker. This qualifies one Docker test, not the whole Docker matrix.",
+            "currentBaseHead": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+            "currentBaseInvocation": "https://app.buildbuddy.io/invocation/538a11cc-90a0-4b1a-96d9-9568ba269ae0",
+            "qualificationHead": "2ba7648dafc515e779800dd62ed9c4d284c8938f"
           }
         }
       },
       "updatedAt": "2026-12-07T10:18:02+00:00",
       "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch.",
       "head": "d3b378501beed0c357a65e38a0113ca07b4471a9"
+    },
+    {
+      "id": "branch:test-cgroup-v1-native-reservation",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "test-cgroup-v1-native-reservation",
+      "head": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+      "title": "Compare cgroup-v1 memory reservations with the host",
+      "url": "https://github.com/tamird/gvisor/commit/dc668a7c5",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-07T10:54:38+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+        "nextAction": "Open the one-commit test-only gVisor PR after exact contributor approval and add the authorized DCO trailer.",
+        "recheckCondition": "Contributor approval or source revision.",
+        "observedAt": "2026-12-07T10:54:38+00:00"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "dc668a7c52e763bcaedce076e1021f34ee292fb6",
+        "baseHead": "38cbf95d9f41ea8126699f23f46fe0569302b379",
+        "url": "https://github.com/tamird/gvisor/commit/dc668a7c5",
+        "title": "Compare cgroup-v1 memory reservations with the host",
+        "summary": "Open a one-file gVisor PR? Fresh TestCgroupV1 passed against the current runtime base under Docker cgroupfs/1. Two independent reviewers found no blocker in the patch-equivalent test change.",
+        "body": "Linux kernels can accept writes to memory.soft_limit_in_bytes and always return the maximum. Probe the native readback in an empty cgroup and compare the container with it before and after the update. The test continues to request a 500 MiB reservation. Current-base qualification: https://app.buildbuddy.io/invocation/538a11cc-90a0-4b1a-96d9-9568ba269ae0",
+        "requestedAt": "2026-12-07T10:54:38+00:00"
+      }
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -194869,5 +194902,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:45:10+00:00"
+  "updatedAt": "2026-12-07T10:54:38+00:00"
 }
