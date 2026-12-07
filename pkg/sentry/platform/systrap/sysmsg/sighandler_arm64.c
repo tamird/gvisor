@@ -13,7 +13,6 @@
 // limitations under the License.
 
 #define _GNU_SOURCE
-#include <asm/sigcontext.h>
 #include <asm/unistd.h>
 #include <errno.h>
 #include <linux/audit.h>
@@ -27,6 +26,11 @@
 #include <sys/prctl.h>
 #include <sys/ucontext.h>
 #include <sys/user.h>
+
+// musl declares the ARM64 signal context records in <signal.h>.
+#ifndef FPSIMD_MAGIC
+#include <asm/sigcontext.h>
+#endif
 
 #include "atomic.h"
 #include "sysmsg.h"
@@ -163,7 +167,7 @@ void __export_sighandler(int signo, siginfo_t* siginfo, void* _ucontext) {
       break;
     }
     case SIGSEGV: {
-      unsigned char* base = &ucontext->uc_mcontext.__reserved[0];
+      unsigned char* base = (unsigned char*)ucontext->uc_mcontext.__reserved;
       size_t offset = 0;
       while (1) {
         struct _aarch64_ctx* head = (struct _aarch64_ctx*)(base + offset);
