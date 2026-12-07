@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:24:23.614Z",
+    "updatedAt": "2026-12-07T04:27:52.602Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -52920,7 +52920,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T04:08:20.587Z",
+      "updatedAt": "2026-12-07T04:27:52.602Z",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -53007,9 +53007,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
-        "observedAt": "2026-12-07T04:08:20.587Z",
-        "disposition": "Patch-equivalent rebase delivered after two current First Pass runs passed. DCO passed and GitHub reports MERGEABLE. First Pass 4187 is pending. Prior checkpoint-dump failure remains part of the existing investigation.",
-        "nextAction": "Follow current-head First Pass, existing review and updated import.",
+        "observedAt": "2026-12-07T04:27:52.602Z",
+        "disposition": "First Pass 4187 admitted workers. KVM restored TSC assertion and Docker sandbox cgroup ENOENT failed on the first attempts. Their retries were running. The TSC failure matches the existing #17544 investigation by test and assertion.",
+        "nextAction": "Follow the existing First Pass 4187 retries. Keep the Docker cgroup failure distinct from the TSC fixture.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16597",
           "https://github.com/tamird/gvisor/commit/e46a1e757",
@@ -53040,10 +53040,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0988-4a4f-8f71-7256581a6612",
           "https://storage.googleapis.com/gvisor-buildkite/01a1ead1-7a40-48b4-87a5-02f5e6b59d12/01a1ead4-0988-4a4f-8f71-7256581a6612/home/agent-111726-185446/.cache/bazel/_bazel_agent-111726-185446/1189817af69d6d8b7cbd167a6e8b43ff/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/container/container_test/shard_5_of_8/test.log",
           "https://buildkite.com/gvisor/first-pass/builds/4187",
-          "https://github.com/gvisor/gvisor/pull/16597#issuecomment-7471440660"
+          "https://github.com/gvisor/gvisor/pull/16597#issuecomment-7471440660",
+          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc3c-40da-8245-fe0881a141e1",
+          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Build 4187 admission or terminal result, review, import, or source change.",
+        "recheckCondition": "First Pass 4187 terminal result, review, import, or source change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -53132,7 +53134,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Build 4187 admission or terminal result, review, import, or source change."
+      "recheckCondition": "First Pass 4187 terminal result, review, import, or source change."
     },
     {
       "id": "pr:16598",
@@ -124484,25 +124486,28 @@
       "repo": "google/gvisor",
       "number": 17544,
       "ref": "proposal/checkpoint-tsc-sample",
-      "head": "f86e554218282050092d90e1bf78b2a52ef5d443",
+      "head": "f14e5f4f6bce22e8f7e74517b504ba988ce041a0",
       "title": "Check TSC samples taken after restore",
       "url": "https://github.com/google/gvisor/pull/17544",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "updatedAt": "2026-12-07T04:27:52.602Z",
       "followup": {
-        "sourceHead": "f86e554218282050092d90e1bf78b2a52ef5d443",
+        "sourceHead": "f14e5f4f6bce22e8f7e74517b504ba988ce041a0",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source f86e554218282050092d90e1bf78b2a52ef5d443; observed 2026-11-17T19:29:29.454062+00:00): build 1599 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Follow First Pass 4188 and maintainer review of the existing fixture change.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-07T04:27:52.602Z",
+        "recheckCondition": "Exact-head check, review, import, or source change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17544",
           "https://github.com/tamird/gvisor/commit/1819499c62ac98b182e567f6cf398fca63a7ce89",
           "https://github.com/tamird/gvisor/commit/f86e554218282050092d90e1bf78b2a52ef5d443",
           "https://buildkite.com/gvisor/first-pass/builds/1599",
-          "https://buildkite.com/gvisor/first-pass/builds/1599#01a1eae2-d94d-4954-90fa-7be844f82525"
+          "https://buildkite.com/gvisor/first-pass/builds/1599#01a1eae2-d94d-4954-90fa-7be844f82525",
+          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc3c-40da-8245-fe0881a141e1",
+          "https://buildkite.com/gvisor/first-pass/builds/4188",
+          "https://github.com/gvisor/gvisor/pull/17544#issuecomment-7471768086"
         ],
         "attentionDispositions": [
           {
@@ -124526,7 +124531,8 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "The KVM restore TSC assertion recurred in First Pass 4187. Patch-equivalent #17544 rebase delivered, DCO passed, and First Pass 4188 is pending."
       },
       "dcoAmendment": {
         "oldHead": "1819499c62ac98b182e567f6cf398fca63a7ce89",
@@ -124549,7 +124555,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "recheckCondition": "Exact-head check, review, import, or source change."
     },
     {
       "id": "pr:17545",
@@ -186387,7 +186394,7 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-12T10:24:30+00:00",
+      "updatedAt": "2026-12-07T04:27:52.602Z",
       "summary": "On KVM, TestCheckpointRestoreAdjustedTSC treated a sample written after restore as a new measurement. The guest had already read its monotonic clock before checkpoint. The next sample showed the expected TSC increase.",
       "findings": [
         {
@@ -186434,6 +186441,10 @@
         {
           "label": "Published gVisor PR #17544 at 1819499c6",
           "url": "https://github.com/google/gvisor/pull/17544"
+        },
+        {
+          "label": "KVM RDTSC backward assertion before the sampler fix",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc3c-40da-8245-fe0881a141e1"
         }
       ],
       "settledReviews": [
@@ -194413,5 +194424,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:24:23.614Z"
+  "updatedAt": "2026-12-07T04:27:52.602Z"
 }
