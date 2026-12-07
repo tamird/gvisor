@@ -36,12 +36,9 @@ go_test(
     ],
     library = ":root",
     pure = True,
-    # The private-daemon fixture uses this target as an executable input.
-    # Keep installed-daemon runs local while allowing RBE to compile that input.
-    tags = ["manual"] + select({
-        "//tools/bazeldefs:rbe": [],
-        "//conditions:default": ["local"],
-    }),
+    # Make runs the test binary with sudo for an installed daemon. The
+    # private-daemon fixture can compile this same executable remotely.
+    tags = ["manual"],
     visibility = ["//:sandbox"],
     deps = [
         "//pkg/cleanup",
