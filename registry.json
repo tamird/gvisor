@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:47:21.130Z",
+    "updatedAt": "2026-12-07T06:51:22.212Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2434,7 +2434,7 @@
       "followup": {
         "disposition": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
         "owner": "root",
-        "nextAction": "Reuse the admitted packet ring workload. Reduce sender/receiver overhead in the primary timing metric or collect Sentry CPU per captured packet before repeating the same-source control. Retain distinct enabled-copy coverage and public source-review gates.",
+        "nextAction": "Reuse the verified release, capture workload and correctness evidence. Reopen timing when an isolated receive-path metric or a justified higher-precision workload is available. Preserve separate copy-enabled coverage and public review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2461,12 +2461,13 @@
           "https://app.buildbuddy.io/invocation/ddb73218-51d4-46b2-b085-ef01f5aeca54",
           "https://app.buildbuddy.io/invocation/ef1150a5-9947-46a9-bf3e-57bc7083c090",
           "https://github.com/tamird/gvisor/commit/9f089c36b",
-          "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a"
+          "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a",
+          "https://app.buildbuddy.io/invocation/589da2d0-7daf-4074-b88c-52c35da4fab0"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-07T06:47:21.130Z",
-        "recheckCondition": "A changed measurement input with a credible precision improvement, enabled-copy workload admission, or public source change.",
+        "observedAt": "2026-12-07T06:51:22.212Z",
+        "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -2559,6 +2560,19 @@
             ],
             "comparisons": 0,
             "scope": "The paired interval includes zero and is too wide to resolve a small effect. Complete end-to-end send-and-capture timing, not isolated kernel CPU. No baseline-versus-candidate result."
+          },
+          "sentryCPUPreflight": {
+            "source": "55ffb38132916f518a2edc601cf1da1a40879478",
+            "invocation": "https://app.buildbuddy.io/invocation/589da2d0-7daf-4074-b88c-52c35da4fab0",
+            "visits": 1,
+            "captures": 4096,
+            "elapsedProfileMs": 237.31,
+            "totalSampledCPUMs": 130,
+            "packetMmapSampledMs": 10,
+            "sampledPath": "Endpoint.Readiness → ringBuffer.prevFrameStatus",
+            "receiveHandlerSamples": 0,
+            "pin": "Unpinned diagnostic visit; do not compare the wall time with the pinned study.",
+            "scope": "CPU profile collected correctly. Sampling at this workload length is insufficient to attribute the change in truncated-packet handling."
           }
         },
         "compatibilityReview": {
@@ -2631,7 +2645,7 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "A changed measurement input with a credible precision improvement, enabled-copy workload admission, or public source change."
+      "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change."
     },
     {
       "id": "pr:15062",
@@ -194608,5 +194622,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:47:21.130Z"
+  "updatedAt": "2026-12-07T06:51:22.212Z"
 }
