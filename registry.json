@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:44:17.871Z",
+    "updatedAt": "2026-12-07T03:48:24.397Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58093,7 +58093,7 @@
       "repo": "google/gvisor",
       "number": 16666,
       "ref": "review/tcp-restore-gso-route",
-      "head": "718e0616e8fb5295b88691f7d2a9171bd4a2c9df",
+      "head": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
       "title": "Restore TCP segmentation settings for the new route",
       "url": "https://github.com/google/gvisor/pull/16666",
       "group": "runtime",
@@ -58125,13 +58125,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T03:44:17.871Z",
+      "updatedAt": "2026-12-07T03:48:24.397Z",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T03:44:17.871Z",
-        "sourceHead": "718e0616e8fb5295b88691f7d2a9171bd4a2c9df",
-        "disposition": "First Pass 2187 failed during upload before tests ran. Local candidate fd3bdaddb is patch-equivalent on 4db828fa1 and retains DCO.",
-        "nextAction": "Push the exact-lease refresh when First Pass 4184 or 4185 finishes. Follow the existing reviewer and import queues.",
+        "observedAt": "2026-12-07T03:48:24.397Z",
+        "sourceHead": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
+        "disposition": "Patch-equivalent rebase delivered. GitHub reports MERGEABLE and DCO passed. First Pass 4186 is pending.",
+        "nextAction": "Follow First Pass 4186, existing maintainer review and import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16666",
           "https://github.com/tamird/gvisor/commit/5edf5d13c7a6749df466add29d8811260edb4cda",
@@ -58141,10 +58141,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1481#01a1ead5-9b9d-422b-9cbe-b174b47993e9",
           "https://buildkite.com/gvisor/first-pass/builds/1481#01a1ead1-ddf5-454c-be0b-03d900e80c2a",
           "https://github.com/gvisor/gvisor/pull/16666#issuecomment-7054651074",
-          "https://buildkite.com/gvisor/first-pass/builds/2187#01a1fb9a-ec9a-465d-ab9a-99b4cb720cae"
+          "https://buildkite.com/gvisor/first-pass/builds/2187#01a1fb9a-ec9a-465d-ab9a-99b4cb720cae",
+          "https://buildkite.com/gvisor/first-pass/builds/4186",
+          "https://github.com/gvisor/gvisor/pull/16666#issuecomment-7471127300"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "One of First Pass 4184 or 4185 is terminal, or master/PR head changes.",
+        "recheckCondition": "Build 4186 admission or terminal result, review, or source change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -58191,7 +58193,7 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "One of First Pass 4184 or 4185 is terminal, or master/PR head changes."
+      "recheckCondition": "Build 4186 admission or terminal result, review, or source change."
     },
     {
       "id": "pr:16667",
@@ -82413,7 +82415,7 @@
       "url": "https://github.com/google/gvisor/pull/16820",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T03:34:00.346Z",
+      "updatedAt": "2026-12-07T03:48:24.397Z",
       "summary": "After a pause in forward data, ACKs sent for reverse traffic let stock gVisor burst 50 segments. Linux and the corrected sender sent 10. All three sent 10 when the peer was quiet. Rebasing on 3847ed738 preserved the approved two-file change and master’s TestTCPInfoOptions. All nine cases passed on Linux and on the revised gVisor source with fresh TestRunners and no skips.",
       "evidence": [
         {
@@ -82456,10 +82458,10 @@
       "followup": {
         "sourceHead": "21ad3521887dabccb6a5d986c2138929ee94f0f8",
         "owner": "root",
-        "nextAction": "Follow First Pass 4184 and maintainer review.",
+        "nextAction": "Follow existing maintainer review and remaining exact-head checks.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T03:34:00.346Z",
-        "recheckCondition": "Build 4184 admission or terminal result, review, or source change.",
+        "observedAt": "2026-12-07T03:48:24.397Z",
+        "recheckCondition": "Review, required check, or source change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16820",
           "https://github.com/tamird/gvisor/commit/0ae0847e45b90d952eed624131819e83e1b810d4",
@@ -82492,7 +82494,7 @@
             }
           }
         ],
-        "disposition": "Patch-equivalent rebase delivered. GitHub reports MERGEABLE and DCO passed. First Pass 4184 is pending."
+        "disposition": "Patch-equivalent rebase delivered. DCO and exact-head First Pass 4184 passed."
       },
       "dcoAmendment": {
         "oldHead": "0ae0847e45b90d952eed624131819e83e1b810d4",
@@ -82516,7 +82518,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Build 4184 admission or terminal result, review, or source change."
+      "recheckCondition": "Review, required check, or source change."
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14022",
@@ -190083,6 +190085,15 @@
               "url": "https://github.com/tamird/gvisor/commit/dd2d336d7"
             }
           ]
+        },
+        {
+          "text": "The fork qualification overlay carries the approved Bazel 9.3.3 pin. The native driver reported 9.3.3, inherited chunking and built //tools/checklocks.",
+          "evidence": [
+            {
+              "label": "Native Bazel 9.3.3 driver with inherited chunking and successful Checklocks build",
+              "url": "https://app.buildbuddy.io/invocation/e1f4948b-e17f-457c-a1d0-50fd1ed073f6"
+            }
+          ]
         }
       ],
       "title": "Use permanent Bazel owners and shared qualification caching",
@@ -190090,7 +190101,7 @@
       "group": "rbe",
       "owner": "root",
       "technicalOwner": "root",
-      "updatedAt": "2026-12-07T03:44:17.871Z",
+      "updatedAt": "2026-12-07T03:48:24.397Z",
       "summary": "Actual remote execution remains proved by canonical release 44967257331. Native zip-enabled retention is now proved by run 44977041157/artifact 14736282398: the whitelisted coverage test.outputs/outputs.zip is 100,110 bytes, SHA256 722f1a8392d67ae733ca667ef6cc3a6ec46d38e6803bbd4a49a6c9807786b10a, matching native testResult digest/size. It contains metadata.json and the actual 770,129-byte .cov.txt report, whose digest matches metadata. This closes retention only for the exercised --zip_undeclared_test_outputs configuration, not default zip-false calls or every producer. The reviewed fork-only timeout repair a92cff80b23559cd75cad6b1f02adfd029060533 is now delivered and exact-master verified after normal SSH recovery. New qualification run/test jobs allow90minutes; build/query remains15 and existing jobs pinned to the older workflow keep30minutes. No credentials, hooks, configuration or approval boundaries changed.",
       "nextStep": "Use delivered master a92cff80 for future qualification run/test jobs. Existing running jobs retain their pinned30-minute cap; the current source collection and sole observer continue unchanged. Keep exact exercised ZIP retention limits and existing source/publication prerequisites; no workflow publication authorization blocker remains.",
       "recheckCondition": "Actual LLVM startup/caller/source-review evidence and user direction, followed by a compatible upstream release/pin.",
@@ -190583,6 +190594,14 @@
         {
           "label": "Native BuildBuddy cached runsc build with SplitBlob trace",
           "url": "https://app.buildbuddy.io/invocation/9cd6e972-0c0d-46c6-85a3-283e0135d713"
+        },
+        {
+          "label": "Native Bazel 9.3.3 driver with inherited chunking and successful Checklocks build",
+          "url": "https://app.buildbuddy.io/invocation/e1f4948b-e17f-457c-a1d0-50fd1ed073f6"
+        },
+        {
+          "label": "Fork qualification overlay with the approved Bazel 9.3.3 pin",
+          "url": "https://github.com/tamird/gvisor/commit/e081815a3"
         }
       ],
       "followup": {
@@ -194333,5 +194352,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:44:17.871Z"
+  "updatedAt": "2026-12-07T03:48:24.397Z"
 }
