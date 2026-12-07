@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T18:14:56+00:00",
+    "updatedAt": "2026-12-07T18:30:08+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8793,24 +8793,26 @@
       "title": "Stage the plugin test runtime from one Bazel fileset",
       "url": "https://github.com/tamird/gvisor/commit/d276cf338",
       "group": "rbe",
-      "status": "Staging verified; device test in qualification",
+      "status": "Staging verified; device test blocked by release downloads",
       "summary": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
       "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-      "updatedAt": "2026-12-07T18:14:56+00:00",
+      "updatedAt": "2026-12-07T18:30:08+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "observedAt": "2026-12-07T18:14:56+00:00",
+        "observedAt": "2026-12-07T18:30:08+00:00",
         "disposition": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
-        "nextAction": "Consume the sole device run, then prepare source review if the original ConnectToSelf test passes. Its predecessor admitted both devices and Docker, but the integration image preloader hit the existing fsstress static GNU link failure; the new projection carries the existing musl image fix.",
-        "recheckCondition": "Terminal result of the single device qualification.",
+        "nextAction": "Reuse the verified staging products and musl fsstress image. Before another device test, verify the device-capable worker can fetch the pinned LLVM and bazel-lib release assets or import the existing verified artifacts. Then run the unchanged ConnectToSelf test; the prior runs stopped before test execution.",
+        "recheckCondition": "Verified pinned-release availability or verified artifact transport to a device-capable worker.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "followupQualification": "The custom path and executable identity checks passed before cleanup prompted on a write-protected file in https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156.",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
         "deviceAttempt": "https://github.com/tamird/gvisor/actions/runs/47887001465",
-        "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47888234622",
-        "deviceSource": "https://github.com/tamird/gvisor/commit/4c5a782d8",
-        "fallbackInstaller": "https://github.com/tamird/gvisor/commit/764fc463b"
+        "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47889671189",
+        "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6",
+        "fallbackInstaller": "https://github.com/tamird/gvisor/commit/764fc463b",
+        "staticImageProof": "https://app.buildbuddy.io/invocation/6d5f89f2-3fd7-4559-a1cd-4a32dd5b64f5",
+        "deviceBlocker": "Another device host admitted both devices and Docker. GitHub returned HTTP 403 for pinned LLVM musl, LLVM source and bazel-lib release files while staging Alpine, before ConnectToSelf."
       }
     },
     {
@@ -111821,7 +111823,7 @@
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T17:07:22+00:00",
+      "updatedAt": "2026-12-07T18:30:08+00:00",
       "summary": "Loading def.bzl evaluated the generated Go environment before a WORKSPACE query could return //:gazelle. The query succeeds when the runner resolves the Go environment during analysis. The Bzlmod and WORKSPACE runner scripts stayed byte-identical, including target-specific environment overrides. For gVisor’s external AF_XDP target, scoping gVisor’s own Go overrides in #17555 also lets the released Gazelle 0.51.3 load the rule. This comparison covers that target on LLVM 0.8.27 with #16804.",
       "evidence": [
         {
@@ -111964,9 +111966,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "2ee8e24c0c82bf8bdd7efc9409f145631bf9311a",
-        "observedAt": "2026-12-07T17:07:22+00:00",
-        "disposition": "Rebased the same runner-environment patch onto ecf801e, preserving the new Go environment calculation. Gazelle runner tests passed. GitHub confirmed the new head is mergeable and the rebase notice is posted.",
-        "nextAction": "Follow exact-head checks and maintainer review.",
+        "observedAt": "2026-12-07T18:30:08+00:00",
+        "disposition": "The matched downstream ARM64 vDSO reproducer uses original gVisor 69e89d7a3 and Bazel 9.3.1. Gazelle master ecf801e01 after #2520 still rejects the non-root go_deps override; exact PR head 2ee8e24c0 builds and verifies the same AArch64 ELF. Jay received both outcomes and the macro-loading versus runner-analysis explanation. Upstream CI passed all 32 checks.",
+        "nextAction": "Follow Jay’s response and maintainer review of the verified source.",
         "evidence": [
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-6781073457",
           "https://github.com/tamird/gvisor/blob/2eaef0c7d/.github/qualification/supplier_gazelle.py#L48-L66",
@@ -111978,12 +111980,14 @@
           "https://github.com/tamird/bazel-gazelle/commit/c534b7cb8",
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
           "https://app.buildbuddy.io/invocation/74f12cb8-31a5-44e5-9a3e-35f1840c9b1c",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7489791476"
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7489791476",
+          "https://app.buildbuddy.io/invocation/033edcba-d7f4-4abe-8ec4-3d3ed6f62374",
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7492045378"
         ],
         "currentStateObservedAt": "2026-12-07T17:07:22+00:00",
         "providerHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI result, review, conflict, or import.",
+        "recheckCondition": "New reviewer response, source or check change, or merge.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
       },
       "refinement": {
