@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T01:49:31.806Z",
+    "updatedAt": "2026-12-07T02:00:11.350Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,8 +143145,8 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Consume the full cached corpus for the reordered stack and address distinct failures.",
-          "recheckCondition": "Both BuildBuddy corpus runs complete or a supplier input changes.",
+          "nextAction": "Retest KVM, sandbox, VFS, and overlay before folding into their owning analyzer commits.",
+          "recheckCondition": "Targeted BuildBuddy run or original ARM64 corpus completes.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
@@ -143206,13 +143206,28 @@
               "https://app.buildbuddy.io/invocation/cbc1fa65-ff06-44fe-a4d7-bfe1cb463a73",
               "https://app.buildbuddy.io/invocation/fdf06eb8-9e64-474a-ba52-86794557fa21"
             ],
-            "disposition": "Linewriter and sigframe passed the native-first preflight. Reordering two existing fixture structs cleared the sole remaining fieldalignment failure; the retest passed. No new test cases.",
-            "nextAction": "Consume the full cached corpus for the reordered stack and address distinct failures.",
-            "recheckCondition": "Both BuildBuddy corpus runs complete or a supplier input changes.",
+            "disposition": "AMD64 corpus: 798 passed and 102 failed to build. The replay duplicated the sandbox netgoferStopped declaration. KVM and the new restore-test fixtures also produced analyzer diagnostics. ARM64 still has its original completion observer.",
+            "nextAction": "Retest KVM, sandbox, VFS, and overlay before folding into their owning analyzer commits.",
+            "recheckCondition": "Targeted BuildBuddy run or original ARM64 corpus completes.",
             "corpus": [
               "https://app.buildbuddy.io/invocation/7ea3375c-66bf-42bc-80ef-841eb7fbc7c7",
               "https://app.buildbuddy.io/invocation/0c0ca9fc-317a-42c1-a8df-5ac941deeaf4"
-            ]
+            ],
+            "repair": {
+              "owner": "root",
+              "source": "https://github.com/tamird/gvisor/commit/c56942e1c",
+              "evidence": "https://app.buildbuddy.io/invocation/886ebf13-2aa9-4a45-bc0c-49328fe3a63a",
+              "nextAction": "Retest KVM, sandbox, VFS, and overlay before folding into their owning analyzer commits.",
+              "recheckCondition": "Targeted BuildBuddy run or original ARM64 corpus completes."
+            }
+          },
+          "packageArchive": {
+            "owner": "root",
+            "source": "https://github.com/tamird/rules_go/commit/c7f1857e",
+            "evidence": "https://app.buildbuddy.io/invocation/9a7917e0-816c-4b95-8886-f99e57caf5d7",
+            "disposition": "The carried package archive reaches analyzers via an explicit flag. The existing supplier fixture failed because requiring the archive prevented NoGo's type-error diagnostics when GoCompilePkg failed first.",
+            "nextAction": "Keep source-only validation ahead of compilation and scope the archive dependency to post-compile analysis before trying Checkescape.",
+            "recheckCondition": "A scoped action design preserves the existing ill-typed fixture."
           }
         }
       },
@@ -194041,5 +194056,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T01:49:31.806Z"
+  "updatedAt": "2026-12-07T02:00:11.350Z"
 }
