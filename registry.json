@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:07:58.403+00:00",
+    "updatedAt": "2026-12-07T20:21:29.592+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -4201,12 +4201,12 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-03T19:54:59.719998+00:00",
+      "updatedAt": "2026-12-07T20:21:29.592+00:00",
       "summary": "Source review of 81b4b4a9b is complete. The final revision linked and passed four tests per architecture, six NoGo targets and formatting. On 24 matched same-binary pairs, median B/A was +3.39% for FDLookupAndDecRef and +5.70% for NewFDAt, exceeding the ±0.5% stability bound.",
       "followup": {
         "disposition": "Source review of 81b4b4a9b is complete. The final revision linked and passed four tests per architecture, six NoGo targets and formatting. On 24 matched same-binary pairs, median B/A was +3.39% for FDLookupAndDecRef and +5.70% for NewFDAt, exceeding the ±0.5% stability bound.",
         "owner": "stack_review",
-        "nextAction": "Hold candidate throughput comparisons until a materially different measurement setup meets same-source stability. The linked AMD64 KVM handler uses a direct load; the ARM64 link omitted that handler.",
+        "nextAction": "Etienne’s changes-requested review remains open. The thread asks for a CI guard at stack-sensitive inline call sites. The existing two-ISA compiler evidence verifies representative sites; await his response on guard scope. The separate two-consumer candidate remains held for an AA-stable performance environment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/12483#issuecomment-3751204872",
           "https://github.com/google/gvisor/pull/12483#issuecomment-4603409011",
@@ -4232,8 +4232,8 @@
         ],
         "sourceHead": "17197905852cdebf53a1f60b9de9652ced640e7c",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-18T20:00:58.033079+00:00",
-        "recheckCondition": "A stable worker becomes available or a reviewer requests a source-only decision.",
+        "observedAt": "2026-12-07T20:21:29.592+00:00",
+        "recheckCondition": "Maintainer response on inlining guard scope or a materially different stable worker.",
         "curatedAt": "2026-12-03T19:54:59.719998+00:00",
         "historicalEvidenceCorrection": {
           "curatedAt": "2026-11-18T12:19:41.750038+00:00",
@@ -8980,22 +8980,22 @@
       "title": "Select syscall checkpoint tests with Bazel suites",
       "url": "https://github.com/tamird/gvisor/commit/c322f088a",
       "group": "rbe",
-      "status": "Published as google/gvisor#18276",
+      "status": "Merged as #18276",
       "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T19:09:36+00:00",
+        "observedAt": "2026-12-07T20:21:29.592+00:00",
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "disposition": "The exact DCO commit was published after the execution override; GitHub verified it is mergeable.",
-        "nextAction": "Follow checks and feedback on the canonical PR.",
-        "recheckCondition": "CI, review, conflict or merge.",
+        "nextAction": "Use the upstream checkpoint suites in combined Bazel qualification.",
+        "recheckCondition": "A dependent test lane adopts the suites.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
         "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
         "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
         "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6",
         "upstream": "https://github.com/google/gvisor/pull/18276"
       },
-      "updatedAt": "2026-12-07T19:09:36+00:00",
+      "updatedAt": "2026-12-07T20:21:29.592+00:00",
       "head": "c322f088ac2d05856653664ef88993cb943bd324"
     },
     {
