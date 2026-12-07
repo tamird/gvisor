@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T14:39:45+00:00",
+    "updatedAt": "2026-12-07T14:52:27+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141853,10 +141853,10 @@
         "owner": "root",
         "sourceHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
-        "stage": "Published; current-head CI and maintainer review pending",
+        "stage": "Required CI passed; maintainer review pending",
         "disposition": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
-        "nextAction": "Follow native CI and the existing maintainer review requests.",
-        "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
+        "nextAction": "Follow existing maintainer requests on the green head.",
+        "recheckCondition": "New maintainer review or PR state change.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -142095,7 +142095,7 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-07T14:09:15+00:00",
+        "observedAt": "2026-12-07T14:52:27+00:00",
         "latestContributorDecision": {
           "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
           "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
@@ -149384,15 +149384,15 @@
       "title": "Remove function-wide Checklocks ignores",
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
       "group": "analysis",
-      "status": "Contributor source review requested",
-      "updatedAt": "2026-12-07T09:18:44.698Z",
-      "summary": "The 16-commit stack replaces function-wide Checklocks ignores with lock contracts and scoped exceptions. Independent reviewers found a backing-annotation loophole and an unnecessary lisafs branch rewrite; both were fixed and reviewed. Focused NoGo, Gofer tests and source lint passed.",
+      "status": "Revising after contributor review",
+      "updatedAt": "2026-12-07T14:52:27+00:00",
+      "summary": "Review received. The working series has unused-suppression checking first, followed by function- and field-wide ignore removal and the overlay caller. It drops the mountpoint rewrites. Validate each commit before returning the revised range for review.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
-        "observedAt": "2026-12-07T09:18:44.698Z",
-        "disposition": "The 16-commit stack replaces function-wide Checklocks ignores with lock contracts and scoped exceptions. Independent reviewers found a backing-annotation loophole and an unnecessary lisafs branch rewrite; both were fixed and reviewed. Focused NoGo, Gofer tests and source lint passed.",
+        "sourceHead": "c362f5dc9d0c24dbcc25908be43cd43a7ee5e728",
+        "observedAt": "2026-12-07T14:52:27+00:00",
+        "disposition": "Review received. The working series has unused-suppression checking first, followed by function- and field-wide ignore removal and the overlay caller. It drops the mountpoint rewrites. Validate each commit before returning the revised range for review.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149416,8 +149416,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Tamir reviews the exact source range. Preserve scoped validation and check fresh upstream prerequisites before publication.",
-        "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
+        "nextAction": "Finish per-commit NoGo and formatting, confirm pipe and overlay behavior, and review the revised source.",
+        "recheckCondition": "Terminal validation or a revised source input.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149501,17 +149501,9 @@
               "scope": "Generator-only comparison, single AMD64 worker. Earlier whole-stack result remains in its original scope."
             }
           }
-        }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
-        "title": "Review the Checklocks function-wide suppression removal",
-        "summary": "Review the complete 16-commit stack, including the backing-lock fix and original lisafs control flow.",
-        "body": "Review the exact 16-commit source range. The focused Checklocks fixture, production mutexes, Gofer tests and final source lint passed. The isolated generator comparison did not reproduce the earlier checkpoint timing signal. The isolated pipe comparison passed both same-source controls and showed no slowdown in the tested workload."
+        },
+        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...c362f5dc9",
+        "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7"
       }
     }
   ],
