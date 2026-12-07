@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:44:29.440Z",
+    "updatedAt": "2026-12-07T22:46:05.881Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148956,8 +148956,8 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-07T08:27:59.096Z",
-      "summary": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains.",
+      "updatedAt": "2026-12-07T22:46:05.881Z",
+      "summary": "Open and mergeable at 1c60760e5. GitHub rejected the native review request for OCI maintainer bduffany with HTTP 404. Three Darwin checks require maintainer approval. The host-profile evidence still shows bind and propagation denials with enforcement active; CUDA and KVM smoke have yet to run.",
       "evidence": [
         {
           "label": "Verified exact supplier publication",
@@ -148975,7 +148975,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
-        "curatedAt": "2026-12-06T09:04:57.687794+00:00",
+        "curatedAt": "2026-12-07T22:46:05.881Z",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
@@ -149108,10 +149108,10 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
-        "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
+        "nextAction": "Follow BuildBuddy maintainer review and CI admission. Verify the enforcing setup profile and ordinary-action mount denial before dispatching either device smoke.",
+        "recheckCondition": "Maintainer review or CI admission, or new enforcing-profile evidence.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
-        "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
+        "disposition": "Open and mergeable at 1c60760e5. GitHub rejected the native review request for OCI maintainer bduffany with HTTP 404. Three Darwin checks require maintainer approval. The host-profile evidence still shows bind and propagation denials with enforcement active; CUDA and KVM smoke have yet to run."
       }
     },
     {
