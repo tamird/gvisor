@@ -119,7 +119,9 @@ type testMethodsWithEmbedded struct {
 
 	// +checklocks:mu
 	guardedField int
-	p            *testMethodsWithParameters // +checklocksignore: Inferred as protected by mu.
+
+	// +checklocks:mu
+	p *testMethodsWithParameters
 }
 
 // +checklocks:t.mu

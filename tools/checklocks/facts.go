@@ -40,12 +40,11 @@ func (*atomicAlignment) AFact() {}
 // atomicDisposition is saved per field.
 //
 // This represents how the field must be accessed. It must either
-// be non-atomic (default), atomic or ignored.
+// be non-atomic (default) or atomic.
 type atomicDisposition int
 
 const (
 	atomicDisallow atomicDisposition = iota
-	atomicIgnore
 	atomicRequired
 )
 
@@ -792,23 +791,14 @@ func (pc *passContext) fillLockGuardFacts(obj types.Object, cg *ast.CommentGroup
 				lgf.ReadAny = true
 			},
 			checkAtomicAnnotation: func(string) {
-				switch lgf.AtomicDisposition {
-				case atomicRequired:
+				if lgf.AtomicDisposition == atomicRequired {
 					pc.maybeFail(obj.Pos(), "annotation is redundant, already atomic required")
-				case atomicIgnore:
-					pc.maybeFail(obj.Pos(), "annotation is contradictory, already atomic ignored")
 				}
 				lgf.AtomicDisposition = atomicRequired
 			},
 			checkLocksIgnore: func(string) {
-				pc.markExemptionUsed(pc.positionKey(l.Pos()))
-				switch lgf.AtomicDisposition {
-				case atomicIgnore:
-					pc.maybeFail(obj.Pos(), "annotation is redundant, already atomic ignored")
-				case atomicRequired:
-					pc.maybeFail(obj.Pos(), "annotation is contradictory, already atomic required")
-				}
-				lgf.AtomicDisposition = atomicIgnore
+				delete(pc.exemptions, pc.positionKey(l.Pos()))
+				pc.maybeFail(obj.Pos(), "checklocksignore is not valid on declarations")
 			},
 			checkLocksAnnotation: func(guardName string) {
 				// Check for a duplicate annotation.
@@ -839,15 +829,9 @@ func (pc *passContext) fillLockGuardFacts(obj types.Object, cg *ast.CommentGroup
 
 // exportLockGuardFacts validates and exports facts after all declaration comments are read.
 func (pc *passContext) exportLockGuardFacts(obj types.Object, lgf *lockGuardFacts) {
-	if lgf.ReadAny {
-		if len(lgf.GuardedBy) == 0 {
-			pc.maybeFail(obj.Pos(), "checklocksreadany requires at least one checklocks guard")
-			lgf.ReadAny = false
-		}
-		if lgf.AtomicDisposition == atomicIgnore {
-			pc.maybeFail(obj.Pos(), "checklocksreadany cannot be combined with checklocksignore")
-			lgf.ReadAny = false
-		}
+	if lgf.ReadAny && len(lgf.GuardedBy) == 0 {
+		pc.maybeFail(obj.Pos(), "checklocksreadany requires at least one checklocks guard")
+		lgf.ReadAny = false
 	}
 	// Save only if there is something meaningful.
 	if len(lgf.GuardedBy) > 0 || lgf.AtomicDisposition != atomicDisallow {

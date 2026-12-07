@@ -117,11 +117,6 @@ type invalidReadAnyGuards struct {
 	// +checklocks:mu
 	// +checklocksreadany:mu
 	argument int // +checklocksfail=does not take arguments
-
-	// +checklocks:mu
-	// +checklocksreadany
-	// +checklocksignore
-	ignored int // +checklocksfail=cannot be combined
 }
 
 // +checklocksreadany
