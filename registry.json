@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:47:10.473Z",
+    "updatedAt": "2026-12-07T02:56:58.449Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143297,8 +143297,23 @@
           "baseline": "https://app.buildbuddy.io/invocation/5330d7fb-7cbe-4868-a113-e4e72073b4c5",
           "candidate": "https://app.buildbuddy.io/invocation/9df9a1df-053d-412e-8d9c-dc056724081d",
           "disposition": "In the matched AMD64 systrap build, accepting result-returning local callbacks removed precisely the createSysmsgThreadLocked diagnostic from the Checklocks output. Both builds still fail on existing native Checklocks diagnostics elsewhere.",
-          "nextAction": "Review the result and escape semantics and exercise the focused analyzer fixture before using the capability to retire the systrap annotation.",
-          "recheckCondition": "Focused inference validation or substantive feedback on #16868."
+          "nextAction": "Verify the existing range, destructor and systrap cases before requesting review.",
+          "recheckCondition": "Focused BuildBuddy run finishes or #16868 changes.",
+          "fixtureFinding": {
+            "source": "https://github.com/tamird/gvisor/commit/024565dc5",
+            "nativeValidation": "https://app.buildbuddy.io/invocation/ca2cdfbe-4134-42c9-aa9d-2fdbd9314e8c",
+            "fixture": "https://app.buildbuddy.io/invocation/8e7ece9b-e14c-4545-9eda-ffa277604409",
+            "disposition": "Running the owning legacy fixture directly exposed a range-iterator regression: inlining consumed the yield result and bypassed the existing callback lock-preservation diagnostic. The fork-only Gate conversion findings were separate."
+          },
+          "narrowed": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/commit/43761f761",
+            "qualificationSource": "https://github.com/tamird/gvisor/commit/6c6d43731",
+            "evidence": "https://app.buildbuddy.io/invocation/9bb65119-9c7f-4ef7-973f-645dbc4b1c1c",
+            "disposition": "Only result-returning callbacks whose helper has matching result types become eligible. The existing destructor fixture now exercises both guarded and unguarded result-returning calls. This revision is on #16868's source rather than the separate native Gate probe.",
+            "nextAction": "Verify the existing range, destructor and systrap cases before requesting review.",
+            "recheckCondition": "Focused BuildBuddy run finishes or #16868 changes."
+          }
         }
       },
       "ref": "review/x-tools-native-first",
@@ -194222,5 +194237,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:47:10.473Z"
+  "updatedAt": "2026-12-07T02:56:58.449Z"
 }
