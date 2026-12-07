@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:22:07.838Z",
+    "updatedAt": "2026-12-07T22:23:51.412Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -138003,14 +138003,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T08:56:23.028410+00:00",
-      "summary": "First Pass 3932 failed on ce03236ee5. Fork integration 7e81489bc combined the exact #16874 patch with pending #18189 and #18235 on current master. Fresh cgroupv2 state and boot tests passed in 23.6s and 1.9s. Both prerequisites remain open.",
+      "updatedAt": "2026-12-07T22:23:51.412Z",
+      "summary": "Approved and conflicting at ce03236ee5. #18189 merged. #18235 has green First Pass and awaits review. Upstream #17240 removed the per-block address bounds this patch uses, so the encoder change needs adaptation and renewed validation.",
       "followup": {
         "owner": "root",
         "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "First Pass 3932 failed on ce03236ee5. Fork integration 7e81489bc combined the exact #16874 patch with pending #18189 and #18235 on current master. Fresh cgroupv2 state and boot tests passed in 23.6s and 1.9s. Both prerequisites remain open.",
-        "nextAction": "Check the landed prerequisite trees when both merge, then perform one eligible rebase and verify First Pass on the public head.",
-        "recheckCondition": "Both prerequisite landings or an exact-source change.",
+        "disposition": "Approved and conflicting at ce03236ee5. #18189 merged. #18235 has green First Pass and awaits review. Upstream #17240 removed the per-block address bounds this patch uses, so the encoder change needs adaptation and renewed validation.",
+        "nextAction": "After #18235 lands, adapt the growth logic to the object-level range, verify the existing state tests and compare affected checkpoint performance.",
+        "recheckCondition": "#18235 lands, or #16874 receives new exact-head feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -138036,7 +138036,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-12-06T08:56:23.028410+00:00",
+        "curatedAt": "2026-12-07T22:23:51.412Z",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -141975,10 +141975,10 @@
       "title": "Exercise each generated state map type once",
       "url": "https://github.com/google/gvisor/pull/18189",
       "group": "tests",
-      "status": "open",
+      "status": "merged",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-06T08:56:23.028410+00:00",
-      "summary": "Ayush approved exact 5eca0b4be8. First Pass 3938 passed. The maintainer-approval and main-pipeline checks were pending at the live read.",
+      "updatedAt": "2026-12-07T22:23:51.412Z",
+      "summary": "Merged as b6faa3ae5 on upstream master. First Pass passed before merge.",
       "evidence": [
         {
           "label": "Published state-map fix",
@@ -142000,10 +142000,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
-        "curatedAt": "2026-12-06T08:56:23.028410+00:00",
-        "disposition": "State-map fixture deduplication #18189 remains open at 5eca0b4be8. Its own First Pass 3938 passed; Etienne and Manning are already requested. The #16874 state-suite timeouts are relevant comparison evidence, but no causal diagnosis or successful fix transfer to ce03236ee5 is established. Exact-tree qualification remains scoped to #18189.",
-        "nextAction": "Follow the existing reviewer requests, required checks and landing.",
-        "recheckCondition": "Exact-head review, CI or landing change.",
+        "curatedAt": "2026-12-07T22:23:51.412Z",
+        "disposition": "Merged as b6faa3ae5 on upstream master. First Pass passed before merge.",
+        "nextAction": "None. #16874 tracks the remaining integration work.",
+        "recheckCondition": "Upstream revert or follow-up regression.",
         "publication": {
           "approvedSource": "e12a8ad23367abc7225e956f95485b10a77a6777",
           "head": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
