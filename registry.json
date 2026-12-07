@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:56:17.359Z",
+    "updatedAt": "2026-12-07T22:59:45.532Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139585,17 +139585,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
+      "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "First Pass passed on the open, mergeable PR. The fork revision addressing Ayush’s interface map key finding passed the Checklocks suite and is ready for source review.",
-      "updatedAt": "2026-12-07T22:37:04.818Z",
+      "summary": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
+      "updatedAt": "2026-12-07T22:59:45.532Z",
       "followup": {
         "owner": "root",
-        "disposition": "The qualified interface map key fix is folded into the full amended tip 42a30049d.",
-        "nextAction": "Tamir reviews the complete amended tip. Root publishes the approved amendment and replies to Ayush.",
-        "recheckCondition": "Tamir’s decision, a new review finding, or a published head change.",
-        "curatedAt": "2026-12-07T22:37:04.818Z",
-        "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
+        "disposition": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
+        "nextAction": "Follow First Pass and the outstanding review requests.",
+        "recheckCondition": "Required check completes, reviewer responds, or the PR head changes.",
+        "curatedAt": "2026-12-07T22:59:45.532Z",
+        "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -140052,7 +140052,7 @@
           "FirstPass": "Pending/running at owner handoff; normal root follow-up",
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7446780666"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058"
       },
       "settledReviews": [
         {
@@ -140101,6 +140101,23 @@
           "outcome": "approved",
           "at": "2026-12-05T22:33:37.567886+00:00",
           "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18042 at 810adaee5e028ca587f344bdb5daa508c90d5fdd."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "baseHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
+          "url": "https://github.com/tamird/gvisor/commit/42a30049d",
+          "title": "Review the amended global lock guard commit for #18042",
+          "summary": "Keep different dynamic key types distinct when Checklocks resolves map entries.",
+          "body": "The complete amended tip includes the global lock guard changes and the interface map key fix. The amended tree exactly matches the revision that passed the existing Checklocks suite on BuildBuddy. Separately boxed equal keys may be treated as distinct.\n\nhttps://app.buildbuddy.io/invocation/b80b5b1a-394d-4d01-b09a-0f8e0a3422ad\n\n```sh\ngit range-diff b01b74536^! 42a30049d^!\n```",
+          "reviewCommand": "git range-diff b01b74536^! 42a30049d^!",
+          "requestedAt": "2026-12-07T22:37:04.818Z",
+          "head": "42a30049dada443ad9eee4597677c9f8a9e84e19",
+          "outcome": "delivered",
+          "approvalOutcome": "approved",
+          "publishedHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
+          "at": "2026-12-07T22:59:45.532Z"
         }
       ],
       "evidence": [
@@ -140132,19 +140149,7 @@
           "label": "Exact head b01b74536: First Pass 4097 passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4097"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
-        "url": "https://github.com/tamird/gvisor/commit/42a30049d",
-        "title": "Review the amended global lock guard commit for #18042",
-        "summary": "Keep different dynamic key types distinct when Checklocks resolves map entries.",
-        "body": "The complete amended tip includes the global lock guard changes and the interface map key fix. The amended tree exactly matches the revision that passed the existing Checklocks suite on BuildBuddy. Separately boxed equal keys may be treated as distinct.\n\nhttps://app.buildbuddy.io/invocation/b80b5b1a-394d-4d01-b09a-0f8e0a3422ad\n\n```sh\ngit range-diff b01b74536^! 42a30049d^!\n```",
-        "reviewCommand": "git range-diff b01b74536^! 42a30049d^!",
-        "requestedAt": "2026-12-07T22:37:04.818Z",
-        "head": "42a30049dada443ad9eee4597677c9f8a9e84e19"
-      }
+      ]
     },
     {
       "id": "pr:18044",
@@ -149809,12 +149814,12 @@
       "number": 18257,
       "group": "analysis",
       "repo": "google/gvisor",
-      "head": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
+      "head": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-07T22:01:32.494+00:00",
-      "summary": "First Pass 4163 failed 128 NoGo targets on the public head. The four-comment amendment passed all 899 NoGo targets on the carried AMD64 RBE projection (894 executed, 5 cached), plus five focused targets on each architecture.",
+      "updatedAt": "2026-12-07T22:59:45.532Z",
+      "summary": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -149835,9 +149840,9 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
-        "nextAction": "Review the exact amendment. When integrating unused-ignore enforcement, adjust the atomic fixture’s intentionally unmatched selector.",
-        "recheckCondition": "Contributor review or published head change.",
+        "sourceHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
+        "nextAction": "Follow First Pass and the outstanding review requests.",
+        "recheckCondition": "Required check completes, reviewer responds, or the PR head changes.",
         "observedAt": "2026-12-07T21:42:12.098+00:00",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
@@ -149846,19 +149851,28 @@
           "decision": "Approved and delivered with DCO."
         },
         "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
-        "disposition": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR."
+        "disposition": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
+        "curatedAt": "2026-12-07T22:59:45.532Z",
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "bc1bd40f739fabcbb884e40efa9ff7ab5b9f7443",
-        "baseHead": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
-        "url": "https://github.com/tamird/gvisor/commit/bc1bd40f7",
-        "title": "Amend #18257 to keep callback and ignore scopes distinct",
-        "summary": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.",
-        "body": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.\n\nhttps://app.buildbuddy.io/invocation/8f276256-26ee-4bf8-a042-83b302b6f599\nhttps://app.buildbuddy.io/invocation/be53a064-87f7-4372-9485-18dae5d24807\n\n```sh\ngit range-diff 9fc5d3b64^! bc1bd40f7^!\n```",
-        "requestedAt": "2026-12-07T22:01:32.494+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "head": "bc1bd40f739fabcbb884e40efa9ff7ab5b9f7443",
+          "baseHead": "9fc5d3b641fc3a7c541e840b29adcceb6246bbe8",
+          "url": "https://github.com/tamird/gvisor/commit/bc1bd40f7",
+          "title": "Amend #18257 to keep callback and ignore scopes distinct",
+          "summary": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.",
+          "body": "Trace positionless named function conversions to their consuming instructions, and keep selective ignores out of declaration-wide facts. The existing Checklocks fixture and three production NoGo targets passed on the hermetic projection. Independent review found no blockers for this PR.\n\nhttps://app.buildbuddy.io/invocation/8f276256-26ee-4bf8-a042-83b302b6f599\nhttps://app.buildbuddy.io/invocation/be53a064-87f7-4372-9485-18dae5d24807\n\n```sh\ngit range-diff 9fc5d3b64^! bc1bd40f7^!\n```",
+          "requestedAt": "2026-12-07T22:01:32.494+00:00",
+          "outcome": "delivered",
+          "approvalOutcome": "approved",
+          "publishedHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131",
+          "at": "2026-12-07T22:59:45.532Z"
+        }
+      ]
     },
     {
       "id": "branch:checklocks-log-map-init",
