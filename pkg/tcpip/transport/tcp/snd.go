@@ -1111,6 +1111,7 @@ func (s *sender) disableZeroWindowProbing() {
 // +checklocks:s.ep.mu
 // +checklocksexclude:s.rtt.rttMutex
 func (s *sender) postXmit(dataSent bool, shouldScheduleProbe bool) {
+	s.recordWindowUse(dataSent)
 	if dataSent {
 		// We sent data, so we should stop the keepalive timer to ensure
 		// that no keepalives are sent while there is pending data.
@@ -1153,9 +1154,11 @@ func (s *sender) cwndLimited() bool {
 }
 
 // +checklocks:s.ep.mu
-func (s *sender) recordWindowUse() {
+func (s *sender) recordWindowUse(dataSent bool) {
 	full := s.Outstanding >= s.SndCwnd
-	if !s.SndUna.LessThan(s.cwndUseEnd) || full || (!s.cwndUseFull && s.Outstanding > s.cwndUsePeak) {
+	// A write that sends nothing must not reclassify a flight after cwnd
+	// changes. Once the recorded flight drains, clear its growth credit.
+	if !s.SndUna.LessThan(s.cwndUseEnd) || (dataSent && (full || (!s.cwndUseFull && s.Outstanding > s.cwndUsePeak))) {
 		s.cwndUseEnd = s.SndNxt
 		s.cwndUsePeak = s.Outstanding
 		s.cwndUseFull = full
@@ -1206,7 +1209,6 @@ func (s *sender) sendData() {
 		s.updateWriteNext(seg.Next())
 	}
 
-	s.recordWindowUse()
 	s.postXmit(dataSent, true /* shouldScheduleProbe */)
 }
 
