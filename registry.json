@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T01:44:24.483Z",
+    "updatedAt": "2026-12-07T01:49:31.806Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,8 +143145,8 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Consume the three-target preflight before widening qualification. Continue migration of remaining checks that rely on the legacy driver.",
-          "recheckCondition": "Native BuildBuddy preflight finishes or a supplier pin changes.",
+          "nextAction": "Consume the full cached corpus for the reordered stack and address distinct failures.",
+          "recheckCondition": "Both BuildBuddy corpus runs complete or a supplier input changes.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
@@ -143200,12 +143200,19 @@
           "nativeFirst": {
             "owner": "root",
             "migration": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
-            "source": "https://github.com/tamird/gvisor/compare/004add9051...1efe11dca",
-            "qualificationSource": "https://github.com/tamird/gvisor/commit/c23d12e41",
-            "evidence": "https://app.buildbuddy.io/invocation/cbc1fa65-ff06-44fe-a4d7-bfe1cb463a73",
-            "disposition": "Replayed the analyzer series after the standalone migration. The existing sanity test file is unchanged. The replay keeps the newer KVM accounting, sandbox status fields and linewriter lock contract.",
-            "nextAction": "Consume the three-target preflight before widening qualification. Continue migration of remaining checks that rely on the legacy driver.",
-            "recheckCondition": "Native BuildBuddy preflight finishes or a supplier pin changes."
+            "source": "https://github.com/tamird/gvisor/compare/004add9051...499c90c16",
+            "qualificationSource": "https://github.com/tamird/gvisor/commit/5340da1ee",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/cbc1fa65-ff06-44fe-a4d7-bfe1cb463a73",
+              "https://app.buildbuddy.io/invocation/fdf06eb8-9e64-474a-ba52-86794557fa21"
+            ],
+            "disposition": "Linewriter and sigframe passed the native-first preflight. Reordering two existing fixture structs cleared the sole remaining fieldalignment failure; the retest passed. No new test cases.",
+            "nextAction": "Consume the full cached corpus for the reordered stack and address distinct failures.",
+            "recheckCondition": "Both BuildBuddy corpus runs complete or a supplier input changes.",
+            "corpus": [
+              "https://app.buildbuddy.io/invocation/7ea3375c-66bf-42bc-80ef-841eb7fbc7c7",
+              "https://app.buildbuddy.io/invocation/0c0ca9fc-317a-42c1-a8df-5ac941deeaf4"
+            ]
           }
         }
       },
@@ -194034,5 +194041,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T01:44:24.483Z"
+  "updatedAt": "2026-12-07T01:49:31.806Z"
 }
