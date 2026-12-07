@@ -4,8 +4,8 @@
 # Check completeness with ARGS=--mode=verify.
 # Entries whose license cannot be fetched automatically are maintained by hand and preserved
 # by --mode=fetch, so you can hand-edit the file for these.
-# license_source selects an immutable upstream notice for a pinned binary artifact;
-# changing its artifact URL/hash requires renewing that explicit source audit.
+# license_source cites the upstream notice for a reviewed binary artifact. Fetch
+# retains that audit while the artifact URL, SHA256, and notice commit match.
 # A local LicenseRef records terms reviewed from the artifact itself.
 # Re-audit these terms when the artifact URL or SHA256 changes.
 - dependency: abseil-cpp
@@ -517,6 +517,12 @@
   retrieved: "2026-08-27"
   commit: a9779d139771f6a06fc983b18e0efd23ca30222f
   sha256: fc8cbe2239683199e677cb39f9303ae8d4a365f3c8cd8a2dcfa1f14c41bcff88
+  license: BSD-3-Clause
+- dependency: github.com/google/licensecheck
+  version: v0.3.1
+  retrieved: "2026-09-30"
+  commit: 16aaea36649f556bae5a5ee972c247f58a0de1c4
+  sha256: 0df7b4ca172de6ee28c525815e21fb5c2014f1e8dbe8879d099b1e019691ca7c
   license: BSD-3-Clause
 - dependency: github.com/google/pprof
   version: v0.0.0-20240711041743-f6c9dda6c6da
@@ -1105,12 +1111,12 @@
   license: Apache-2.0
 - dependency: kythe_release
   version: https://github.com/kythe/kythe/releases/download/v0.0.74/kythe-v0.0.74.tar.gz
-  retrieved: "2026-08-27"
+  retrieved: "2026-09-30"
   commit: a182743b6a2315c3ffdd43ed6f008434948f2adc
   sha256: 52a9c6e8111237043b8d0b6127637f0eb8d2ba3a776e4749b036e911ec3529ce
   license:
     - Apache-2.0
-    - MIT
+    - NCSA
 - dependency: libbpf
   version: https://github.com/libbpf/libbpf/archive/refs/tags/v1.7.0.tar.gz
   retrieved: "2026-09-26"
