@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:35:35.425Z",
+    "updatedAt": "2026-12-07T03:44:17.871Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58125,13 +58125,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-21T01:10:25.460Z",
+      "updatedAt": "2026-12-07T03:44:17.871Z",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-21T01:03:19.304590+00:00",
+        "observedAt": "2026-12-07T03:44:17.871Z",
         "sourceHead": "718e0616e8fb5295b88691f7d2a9171bd4a2c9df",
-        "disposition": "The approved current-base rebase 718e0616e8fb5295b88691f7d2a9171bd4a2c9df is published by exact lease; native source is OPEN/MERGEABLE and DCO passes. Rebase notice7054651074 is posted. First Pass2187 is independently diagnosed as pre-agent admission rejection: exit80, stack_errored=true, agent_id=null and author1535036 rolling30-day360,000-compute-minute quota. No target ran. Lint, Gazelle and file-header checks pass; Go generation44847099663 is successful. Existing source/runtime/performance limits remain separate.",
-        "nextAction": "Follow the existing exact-head reviewer/import and actor-owned CI watches. Recheck admission only after actual provider recovery or a new source/check event; no retry, duplicate notification or automatic merge.",
+        "disposition": "First Pass 2187 failed during upload before tests ran. Local candidate fd3bdaddb is patch-equivalent on 4db828fa1 and retains DCO.",
+        "nextAction": "Push the exact-lease refresh when First Pass 4184 or 4185 finishes. Follow the existing reviewer and import queues.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16666",
           "https://github.com/tamird/gvisor/commit/5edf5d13c7a6749df466add29d8811260edb4cda",
@@ -58144,7 +58144,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/2187#01a1fb9a-ec9a-465d-ab9a-99b4cb720cae"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Genuine exact-head review/import/check change or independently evidenced quota clearance.",
+        "recheckCondition": "One of First Pass 4184 or 4185 is terminal, or master/PR head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -58191,7 +58191,7 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Genuine exact-head review/import/check change or independently evidenced quota clearance."
+      "recheckCondition": "One of First Pass 4184 or 4185 is terminal, or master/PR head changes."
     },
     {
       "id": "pr:16667",
@@ -168017,7 +168017,7 @@
       "title": "Build on scratch workers with no undeclared tools",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-11-13T14:38:55+00:00",
+      "updatedAt": "2026-12-07T03:44:17.871Z",
       "summary": "One Bazel invocation built the nine-executable gVisor release for AMD64 and ARM64 on native workers whose image contains no executable files. All 6,319 AMD64 and 6,690 ARM64 recorded spawns ran remotely without cache hits. The CLI and Sentry in each archive matched their direct build outputs. Both original archives then booted a rootless systrap guest on native Linux. Each guest ran the extracted Sentry, printed its CPU architecture, and exited successfully.",
       "findings": [
         {
@@ -170975,7 +170975,7 @@
           ]
         }
       ],
-      "nextStep": "Rules_shell v0.10.0 is published, but prerequisite #64 remains OPEN/unmerged, so no released-prerequisite trigger exists. Retain rules_go2b0358c4e until a published rules_shell release contains #64; then perform the existing qualification and release/adoption sequence. No rebuild or outreach is triggered now.",
+      "nextStep": "Rules_shell #64 is open and conflicted. Retain the qualified fork pin 2b0358c4e until an upstream release includes the shell subrule; then use the existing qualification and adoption sequence.",
       "evidence": [
         {
           "label": "Both optimized release layouts from tool-free AMD64 workers",
@@ -190070,13 +190070,27 @@
     },
     {
       "id": "investigation:bazel-shared-qualification",
-      "findings": [],
+      "findings": [
+        {
+          "text": "The shared fork qualification config now enables remote-cache chunking. A fresh AMD64 driver built runsc with 1,261 remote cache hits and recorded one SplitBlob call. Transfer savings and splice writes were not measured.",
+          "evidence": [
+            {
+              "label": "Native BuildBuddy run",
+              "url": "https://app.buildbuddy.io/invocation/9cd6e972-0c0d-46c6-85a3-283e0135d713"
+            },
+            {
+              "label": "Fork qualification config",
+              "url": "https://github.com/tamird/gvisor/commit/dd2d336d7"
+            }
+          ]
+        }
+      ],
       "title": "Use permanent Bazel owners and shared qualification caching",
       "status": "active",
       "group": "rbe",
       "owner": "root",
       "technicalOwner": "root",
-      "updatedAt": "2026-11-23T18:24:45.555294+00:00",
+      "updatedAt": "2026-12-07T03:44:17.871Z",
       "summary": "Actual remote execution remains proved by canonical release 44967257331. Native zip-enabled retention is now proved by run 44977041157/artifact 14736282398: the whitelisted coverage test.outputs/outputs.zip is 100,110 bytes, SHA256 722f1a8392d67ae733ca667ef6cc3a6ec46d38e6803bbd4a49a6c9807786b10a, matching native testResult digest/size. It contains metadata.json and the actual 770,129-byte .cov.txt report, whose digest matches metadata. This closes retention only for the exercised --zip_undeclared_test_outputs configuration, not default zip-false calls or every producer. The reviewed fork-only timeout repair a92cff80b23559cd75cad6b1f02adfd029060533 is now delivered and exact-master verified after normal SSH recovery. New qualification run/test jobs allow90minutes; build/query remains15 and existing jobs pinned to the older workflow keep30minutes. No credentials, hooks, configuration or approval boundaries changed.",
       "nextStep": "Use delivered master a92cff80 for future qualification run/test jobs. Existing running jobs retain their pinned30-minute cap; the current source collection and sole observer continue unchanged. Keep exact exercised ZIP retention limits and existing source/publication prerequisites; no workflow publication authorization blocker remains.",
       "recheckCondition": "Actual LLVM startup/caller/source-review evidence and user direction, followed by a compatible upstream release/pin.",
@@ -190561,6 +190575,14 @@
         {
           "label": "Delivered qualification timeout repair",
           "url": "https://github.com/tamird/gvisor/commit/a92cff80b23559cd75cad6b1f02adfd029060533"
+        },
+        {
+          "label": "Fork-only shared cache chunking configuration",
+          "url": "https://github.com/tamird/gvisor/commit/dd2d336d7"
+        },
+        {
+          "label": "Native BuildBuddy cached runsc build with SplitBlob trace",
+          "url": "https://app.buildbuddy.io/invocation/9cd6e972-0c0d-46c6-85a3-283e0135d713"
         }
       ],
       "followup": {
@@ -194311,5 +194333,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:35:35.425Z"
+  "updatedAt": "2026-12-07T03:44:17.871Z"
 }
