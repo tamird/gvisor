@@ -36,10 +36,12 @@ go_test(
     ],
     library = ":root",
     pure = True,
-    tags = [
-        "local",
-        "manual",
-    ],
+    # The private-daemon fixture uses this target as an executable input.
+    # Keep installed-daemon runs local while allowing RBE to compile that input.
+    tags = ["manual"] + select({
+        "//tools/bazeldefs:rbe": [],
+        "//conditions:default": ["local"],
+    }),
     visibility = ["//:sandbox"],
     deps = [
         "//pkg/cleanup",
