@@ -164,18 +164,20 @@ func testCubicWindowGrowthAfterPacketLoss(t *testing.T, recovery string, segment
 }
 
 // TestSlowStartWindowUse sends one flight into an open receive window, then
-// ACKs its segments individually. Small flights cannot grow cwnd. A flight
-// using more than half the window can probe up to twice its size; a full
-// flight continues to earn growth even as its last packets are acknowledged.
+// ACKs its segments individually or cumulatively. A partial flight can grow
+// the window up to twice its size. A cumulative ACK that crosses a full
+// flight's end earns growth only for packets through that boundary.
 func TestSlowStartWindowUse(t *testing.T) {
 	for _, cc := range []string{"cubic", "reno"} {
-		for _, tc := range []struct{ flight, want int }{
-			{1, tcp.InitialCwnd},
-			{tcp.InitialCwnd / 2, tcp.InitialCwnd},
-			{tcp.InitialCwnd/2 + 1, tcp.InitialCwnd + 2},
-			{tcp.InitialCwnd, 2 * tcp.InitialCwnd},
+		for _, tc := range []struct{ flight, want, ackEvery, extra int }{
+			{1, tcp.InitialCwnd, 1, 0},
+			{tcp.InitialCwnd / 2, tcp.InitialCwnd, 1, 0},
+			{tcp.InitialCwnd/2 + 1, tcp.InitialCwnd + 2, 1, 0},
+			{tcp.InitialCwnd/2 + 1, tcp.InitialCwnd + 2, tcp.InitialCwnd/2 + 1, 0},
+			{tcp.InitialCwnd, 2 * tcp.InitialCwnd, 1, 0},
+			{tcp.InitialCwnd, 2 * tcp.InitialCwnd, tcp.InitialCwnd - 1, tcp.InitialCwnd - 2},
 		} {
-			t.Run(fmt.Sprintf("%s/flight_%d", cc, tc.flight), func(t *testing.T) {
+			t.Run(fmt.Sprintf("%s/flight_%d/ack_%d", cc, tc.flight, tc.ackEvery), func(t *testing.T) {
 				const mss = 32
 				clock := faketime.NewManualClock()
 				c := context.NewWithOpts(t, context.Options{EnableV4: true, Clock: clock, MTU: header.IPv4MinimumSize + header.TCPMinimumSize + mss})
@@ -185,25 +187,36 @@ func TestSlowStartWindowUse(t *testing.T) {
 					t.Fatal(err)
 				}
 				c.CreateConnected(789, 30000, -1)
-				data := make([]byte, tc.flight*mss)
-				if n, err := c.EP.Write(bytes.NewReader(data), tcpip.WriteOptions{}); err != nil || n != int64(len(data)) {
-					t.Fatalf("Write: got (%d, %v), want (%d, nil)", n, err, len(data))
+				data := make([]byte, (tc.flight+tc.extra)*mss)
+				send := func(start, end int) {
+					payload := data[start*mss : end*mss]
+					if n, err := c.EP.Write(bytes.NewReader(payload), tcpip.WriteOptions{}); err != nil || n != int64(len(payload)) {
+						t.Fatalf("Write: got (%d, %v), want (%d, nil)", n, err, len(payload))
+					}
+					for i := start; i < end; i++ {
+						c.ReceiveAndCheckPacket(data, i*mss, mss)
+					}
 				}
-				for i := range tc.flight {
-					c.ReceiveAndCheckPacket(data, i*mss, mss)
-				}
-				for i := range tc.flight {
+				acknowledge := func(i int) {
 					clock.Advance(time.Millisecond)
-					c.SendAck(790, (i+1)*mss)
+					c.SendAck(790, i*mss)
 					c.Stack().Pause()
 					c.Stack().Resume()
 				}
+				send(0, tc.flight)
+				for i := tc.ackEvery; i < tc.flight; i += tc.ackEvery {
+					acknowledge(i)
+				}
+				if tc.extra != 0 {
+					send(tc.flight, tc.flight+tc.extra)
+				}
+				acknowledge(tc.flight + tc.extra)
 				var info tcpip.TCPInfoOption
 				if err := c.EP.GetSockOpt(&info); err != nil {
 					t.Fatal(err)
 				}
 				if got := int(info.SndCwnd); got != tc.want {
-					t.Errorf("after ACKing %d segments cwnd = %d, want %d", tc.flight, got, tc.want)
+					t.Errorf("after ACKing %d segments cwnd = %d, want %d", tc.flight+tc.extra, got, tc.want)
 				}
 			})
 		}

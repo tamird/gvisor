@@ -1746,9 +1746,13 @@ func (s *sender) handleRcvdSegment(rcvdSeg *segment) {
 
 		// Remove all acknowledged data from the write list.
 		acked := s.SndUna.Size(ack)
+		var creditLeft seqnum.Size
+		if s.cwndLimited() && s.SndUna.LessThan(s.cwndUseEnd) {
+			creditLeft = min(acked, s.SndUna.Size(s.cwndUseEnd))
+		}
 		s.SndUna = ack
 		ackLeft := acked
-		originalOutstanding := s.Outstanding
+		ackedPackets := 0
 		for ackLeft > 0 {
 			// We use logicalLen here because we can have FIN
 			// segments (which are always at the end of list) that
@@ -1760,11 +1764,25 @@ func (s *sender) handleRcvdSegment(rcvdSeg *segment) {
 			}
 
 			datalen := seg.logicalLen()
+			packetCount := s.pCount(seg, s.MaxPayloadSize)
+			var credit int
+			switch {
+			case creditLeft == 0:
+			case creditLeft >= datalen:
+				credit = packetCount
+			default:
+				// Count only whole packets removed from this segment by
+				// the qualifying part of the ACK, as for a partial ACK.
+				remaining := seg.payloadSize() - int(creditLeft)
+				suffix := max(1, (remaining+s.MaxPayloadSize-1)/s.MaxPayloadSize)
+				credit = packetCount - suffix
+			}
+			creditLeft -= min(creditLeft, datalen)
 			if datalen > ackLeft {
-				prevCount := s.pCount(seg, s.MaxPayloadSize)
 				seg.TrimFront(ackLeft)
 				seg.sequenceNumber.UpdateForward(ackLeft)
-				s.Outstanding -= prevCount - s.pCount(seg, s.MaxPayloadSize)
+				s.Outstanding -= packetCount - s.pCount(seg, s.MaxPayloadSize)
+				ackedPackets += credit
 				break
 			}
 
@@ -1784,9 +1802,10 @@ func (s *sender) handleRcvdSegment(rcvdSeg *segment) {
 			// the segment was not previously SACKED as these have
 			// already been accounted for in SetPipe().
 			if !s.ep.SACKPermitted || !s.ep.scoreboard.IsSACKED(seg.sackBlock()) {
-				s.Outstanding -= s.pCount(seg, s.MaxPayloadSize)
+				s.Outstanding -= packetCount
+				ackedPackets += credit
 			} else {
-				s.SackedOut -= s.pCount(seg, s.MaxPayloadSize)
+				s.SackedOut -= packetCount
 			}
 			seg.DecRef()
 			ackLeft -= datalen
@@ -1804,11 +1823,10 @@ func (s *sender) handleRcvdSegment(rcvdSeg *segment) {
 		// If we are not in fast recovery then update the congestion
 		// window based on the number of acknowledged packets.
 		if !s.FastRecovery.Active {
-			// Without evidence that the window was used, retain the RTT
-			// sample but give the ACK no congestion-window growth credit.
-			ackedPackets := 0
-			if s.cwndLimited() {
-				ackedPackets = originalOutstanding - s.Outstanding
+			// A partial flight can grow the window to twice its peak.
+			if !s.cwndUseFull {
+				ackedPackets = min(ackedPackets, max(0, 2*s.cwndUsePeak-s.SndCwnd))
+				ackedPackets = min(ackedPackets, max(0, s.Ssthresh-s.SndCwnd))
 			}
 			s.cc.Update(ackedPackets, bestRTT, rcvdSeg.rcvdTime)
 			if s.FastRecovery.Last.LessThan(s.SndUna) {
