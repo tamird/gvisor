@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T16:09:51+00:00",
+    "updatedAt": "2026-12-07T16:24:11+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8745,12 +8745,12 @@
       "id": "branch:rbe-plugin-test-selection",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-plugin-test-selection",
-      "title": "Own plugin settings in the target graph",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-plugin-test-selection",
+      "ref": "qualification/plugin-single-setting",
+      "title": "Select TLDK with one Bazel build setting",
+      "url": "https://github.com/tamird/gvisor/commit/62b932e9a",
       "group": "rbe",
-      "status": "extraction needed",
-      "summary": "Upstream delivery needs smaller Bazel-native extraction units. The reviewed architecture keeps qualify.sh and the Python selector as temporary fork comparison tooling; durable behavior should use configured test owners and native suites. These existing component branches remain evidence/comparison inputs, not independently ready upstream PRs. The individual source cuts still need implementation and review.\n\nPublished source b8901e603 owns plugin settings in the graph and is included in qualification. The plugin build retains opt/strip=sometimes while network tests retain fastbuild/strip=never; ordinary smoke remains plugin-free. Parent 4e1e11b5 passes the plugin build with smoke and the existing TestDumpStack regression. Canonical neutral, unit and syscall loading preserve the network owners, whose runtime remains unqualified. Initial HTTP500 and subsequent action-query method failures remain recorded; neither receives runtime credit. No plugin-network, vhost-net, KVM or ARM runtime pass is claimed.",
+      "status": "Contributor source review requested",
+      "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -8764,11 +8764,26 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the existing Own plugin settings in the target graph work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544953+00:00"
+        "nextAction": "On approval, open the standalone configuration prerequisite. Reuse the existing integration evidence to move plugin build and runtime settings to their owning targets when scoped separately.",
+        "recheckCondition": "Contributor decision or a change to the plugin build entry point.",
+        "observedAt": "2026-12-07T16:24:11+00:00",
+        "sourceHead": "62b932e9ae052b5b26643e117e6bb239cb67015a",
+        "disposition": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
+        "priorIntegration": "https://github.com/tamird/gvisor/commit/b8901e603",
+        "selectionProof": "https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0",
+        "optimizedBuild": "https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90"
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-07T16:24:11+00:00",
+      "head": "62b932e9ae052b5b26643e117e6bb239cb67015a",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "62b932e9ae052b5b26643e117e6bb239cb67015a",
+        "url": "https://github.com/tamird/gvisor/commit/62b932e9a",
+        "title": "Open the single TLDK Bazel setting PR",
+        "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
+        "body": "Enabled and disabled configuration plus cgo build https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0\nOptimized plugin binary https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90"
+      }
     },
     {
       "id": "branch:rbe-checkpoint-test-selection",
