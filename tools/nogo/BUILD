@@ -49,6 +49,7 @@ nogo(
         "//tools/checkaligned",
         "//tools/checkconst",
         "//tools/checkimports",
+        "//tools/checklocks",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
         "@org_golang_x_tools//go/analysis/passes/copylock",
         "@org_golang_x_tools//go/analysis/passes/lostcancel",
