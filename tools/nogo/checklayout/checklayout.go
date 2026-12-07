@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package checklayout checks struct field alignment while preserving the
+// layout of types annotated for stateify.
 package checklayout
 
 import (
