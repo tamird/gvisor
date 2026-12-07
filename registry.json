@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:46:05.881Z",
+    "updatedAt": "2026-12-07T22:50:54.735Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57049,7 +57049,7 @@
       "title": "TCP: grow the congestion window only when it is used",
       "url": "https://github.com/google/gvisor/pull/16661",
       "group": "runtime",
-      "summary": "Patch-equivalent rebase restored the required First Pass run. GitHub reports the new head as mergeable and DCO passed. First Pass 4182 has started.",
+      "summary": "First Pass and DCO passed on the public head. Ayush found two growth-accounting issues. Fork revision 0e5cbb7d8 moves flight accounting to the shared transmit completion path. The cumulative ACK credit boundary remains open.",
       "evidence": [
         {
           "label": "Stock gVisor packet trace",
@@ -57082,16 +57082,24 @@
         {
           "label": "Published checklocks comment spacing; code unchanged",
           "url": "https://github.com/tamird/gvisor/commit/677a32859"
+        },
+        {
+          "label": "Provisional send-path fix",
+          "url": "https://github.com/tamird/gvisor/commit/0e5cbb7d8"
+        },
+        {
+          "label": "TCP functional qualification",
+          "url": "https://app.buildbuddy.io/invocation/a1bed0d9-08ae-4361-9753-3495204d929b"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T03:24:17.795Z",
+      "updatedAt": "2026-12-07T22:50:54.735Z",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-07T03:24:17.795Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
-        "disposition": "First Pass 4182 passed all 29 jobs on the exact refreshed head.",
-        "nextAction": "Follow maintainer review and remaining required checks.",
+        "disposition": "First Pass and DCO passed on the public head. Ayush found two growth-accounting issues. Fork revision 0e5cbb7d8 moves flight accounting to the shared transmit completion path. The cumulative ACK credit boundary remains open.",
+        "nextAction": "Root owns BuildBuddy run 7c6c237c for the existing TCP suites. Resolve ACK credit across flight boundaries, then qualify the combined change with focused cases and matched network measurements.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -57102,7 +57110,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1477#01a1ead7-426d-4f0e-a39b-7f54b9cc9111"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New review, check, or source event.",
+        "recheckCondition": "Terminal TCP suite result or new reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -57134,7 +57142,8 @@
           "build": "https://buildkite.com/gvisor/first-pass/builds/4182",
           "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
           "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
-        }
+        },
+        "curatedAt": "2026-12-07T22:50:54.735Z"
       },
       "dcoAmendment": {
         "oldHead": "677a32859e8f4a54439eaee795b2fa016fbaa913",
