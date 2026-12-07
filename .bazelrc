@@ -90,6 +90,7 @@ build:rbe-common --define=rbe=true
 build:rbe-common --spawn_strategy=remote
 build:rbe-common --noremote_local_fallback
 build:rbe-common --remote_cache_compression
+build:rbe-common --experimental_remote_cache_chunking
 test:rbe-common --strategy=TestRunner=remote
 
 build:rbe --config=rbe-common
