@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:24:47.270Z",
+    "updatedAt": "2026-12-07T02:33:44.822Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143258,11 +143258,11 @@
             "pr": "https://github.com/gvisor/gvisor/pull/18259",
             "head": "cf27418f5c00f3514f52290d94256d28e690e320",
             "failure": "https://buildkite.com/gvisor/first-pass/builds/4168",
-            "candidate": "https://github.com/tamird/gvisor/commit/269249b97",
+            "candidate": "https://github.com/tamird/gvisor/commit/00fd49010",
             "evidence": "https://app.buildbuddy.io/invocation/6dc38409-99d4-455b-b69f-1b8fdd495789",
-            "disposition": "AMD64: all six affected NoGo targets and both HTTP tests passed. Repository Goimports passed. Repository Buildifier stopped on pre-existing formatting in the qualification-only systrap overlay before ARM64 ran.",
-            "nextAction": "Consume the independent ARM64 and scoped Buildifier gates before asking for amendment review.",
-            "recheckCondition": "Recovered ARM64 and scoped Buildifier run completes.",
+            "disposition": "AMD64 and ARM64 affected NoGo checks passed. Both changed HTTP tests passed on AMD64. Goimports and scoped Buildifier passed. Independent reviews were clear; the final fork SHA changes only the subject from qualified 269249b97.",
+            "nextAction": "Tamir reviews the exact amendment before updating #18259.",
+            "recheckCondition": "Amendment decision or upstream head changes.",
             "arm64AndFormatting": "https://app.buildbuddy.io/invocation/6b1191b2-48bd-431c-a7fc-ecefc11ffc9f"
           },
           "rulesGo": {
@@ -148677,6 +148677,49 @@
         "nextAction": "Follow exact-head CI and maintainer review.",
         "recheckCondition": "New check, review, source revision or merge.",
         "curatedAt": "2026-12-06T23:07:17.955Z"
+      }
+    },
+    {
+      "id": "pr:18259",
+      "type": "pr",
+      "number": 18259,
+      "group": "analysis",
+      "repo": "google/gvisor",
+      "head": "cf27418f5c00f3514f52290d94256d28e690e320",
+      "title": "Update x/tools and Staticcheck for Go analysis",
+      "url": "https://github.com/google/gvisor/pull/18259",
+      "status": "open",
+      "updatedAt": "2026-12-07T02:33:44.822Z",
+      "summary": "AMD64 and ARM64 affected NoGo checks passed. Both changed HTTP tests passed on AMD64. Goimports and scoped Buildifier passed. Independent reviews were clear; the final fork SHA changes only the subject from qualified 269249b97.",
+      "links": [
+        {
+          "label": "First Pass diagnostics",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4168"
+        },
+        {
+          "label": "AMD64 NoGo and HTTP tests",
+          "url": "https://app.buildbuddy.io/invocation/6dc38409-99d4-455b-b69f-1b8fdd495789"
+        },
+        {
+          "label": "ARM64 NoGo and scoped Buildifier",
+          "url": "https://app.buildbuddy.io/invocation/6b1191b2-48bd-431c-a7fc-ecefc11ffc9f"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "cf27418f5c00f3514f52290d94256d28e690e320",
+        "nextAction": "Tamir reviews the exact amendment before updating #18259.",
+        "recheckCondition": "Amendment decision or upstream head changes."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "00fd490107a5d68774203ba9ddce01b8f51dfaba",
+        "baseHead": "cf27418f5c00f3514f52290d94256d28e690e320",
+        "title": "Amend #18259 to fix Staticcheck upgrade diagnostics",
+        "summary": "Update three SA1019 patterns and pass the HTTP dial context through both existing tests.",
+        "body": "Approve amending #18259 to 00fd49010? Affected NoGo passed on both architectures. Both HTTP tests passed on AMD64, Goimports and scoped Buildifier passed, and independent review found no blockers.\n\ngit range-diff cf27418f5^! 00fd49010^!",
+        "url": "https://github.com/tamird/gvisor/commit/00fd49010"
       }
     }
   ],
@@ -194112,5 +194155,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:24:47.270Z"
+  "updatedAt": "2026-12-07T02:33:44.822Z"
 }
