@@ -220,16 +220,16 @@ func (c *cubicState) updateSlowStart(packetsAcked int) int {
 //
 // +checklocks:c.s.ep.mu
 // +checklocksexclude:c.s.rtt.rttMutex
-func (c *cubicState) Update(packetsAcked int, rtt time.Duration, ackTime tcpip.MonotonicTime) {
+func (c *cubicState) Update(packetsAcked int, rtt time.Duration, ackTime tcpip.MonotonicTime, fullFlight bool) {
 	slowStart := c.s.SndCwnd < c.s.Ssthresh
 	if c.s.Ssthresh == InitialSsthresh && slowStart {
 		c.updateHyStart(rtt, ackTime)
 	}
 	if slowStart {
 		packetsAcked = c.updateSlowStart(packetsAcked)
-		if packetsAcked == 0 {
-			return
-		}
+	}
+	if !fullFlight || packetsAcked == 0 {
+		return
 	}
 	c.s.rtt.Lock()
 	srtt := c.s.rtt.TCPRTTState.SRTT

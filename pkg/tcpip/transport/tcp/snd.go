@@ -91,10 +91,11 @@ type congestionControl interface {
 
 	// Update processes a cumulative ACK. packetsAcked counts packets eligible
 	// for congestion window growth; it is zero when the flight was too small
-	// to earn growth. rtt is the RTT sample, or unknownRTT if unavailable.
+	// to earn growth. A partial flight can earn credit only in slow start.
+	// rtt is the RTT sample, or unknownRTT if unavailable.
 	// ackTime is the ACK's ingress timestamp, so time spent in the stack
 	// does not distort measurements such as CUBIC HyStart's ACK train.
-	Update(packetsAcked int, rtt time.Duration, ackTime tcpip.MonotonicTime)
+	Update(packetsAcked int, rtt time.Duration, ackTime tcpip.MonotonicTime, fullFlight bool)
 
 	// PostRecovery is invoked when the sender is exiting a fast retransmit/
 	// recovery phase. This provides congestion control algorithms a way
@@ -1828,9 +1829,8 @@ func (s *sender) handleRcvdSegment(rcvdSeg *segment) {
 			// A partial flight can grow the window to twice its peak.
 			if !s.cwndUseFull {
 				ackedPackets = min(ackedPackets, max(0, 2*s.cwndUsePeak-s.SndCwnd))
-				ackedPackets = min(ackedPackets, max(0, s.Ssthresh-s.SndCwnd))
 			}
-			s.cc.Update(ackedPackets, bestRTT, rcvdSeg.rcvdTime)
+			s.cc.Update(ackedPackets, bestRTT, rcvdSeg.rcvdTime, s.cwndUseFull)
 			if s.FastRecovery.Last.LessThan(s.SndUna) {
 				s.state = tcpip.Open
 				// Update RACK when we are exiting fast or RTO

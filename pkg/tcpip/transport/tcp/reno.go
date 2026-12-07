@@ -84,15 +84,15 @@ func (r *renoState) reduceSlowStartThreshold() {
 // Update implements congestionControl.Update.
 //
 // +checklocks:r.s.ep.mu
-func (r *renoState) Update(packetsAcked int, _ time.Duration, _ tcpip.MonotonicTime) {
+func (r *renoState) Update(packetsAcked int, _ time.Duration, _ tcpip.MonotonicTime, fullFlight bool) {
 	if packetsAcked == 0 {
 		return
 	}
 	if r.s.SndCwnd < r.s.Ssthresh {
 		packetsAcked = r.updateSlowStart(packetsAcked)
-		if packetsAcked == 0 {
-			return
-		}
+	}
+	if !fullFlight || packetsAcked == 0 {
+		return
 	}
 	r.updateCongestionAvoidance(packetsAcked)
 }

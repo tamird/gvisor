@@ -72,13 +72,13 @@ func TestCubicCongestionAvoidanceLimitsGrowth(t *testing.T) {
 			// could buy two segments, so they distinguish a stale-credit burst
 			// from the permitted one-segment increase.
 			clock.Advance(rtt)
-			c.Update(test.pendingSegments, rtt, clock.NowMonotonic())
+			c.Update(test.pendingSegments, rtt, clock.NowMonotonic(), true /* fullFlight */)
 			// Make the time-based target much larger than the actual window.
 			// Two newly acknowledged segments may add at most one segment
 			// (RFC 9438 section 4.2). Earlier credit may add one more segment,
 			// but must not all become immediately spendable at the new rate.
 			clock.Advance(time.Minute)
-			c.Update(2, rtt, clock.NowMonotonic())
+			c.Update(2, rtt, clock.NowMonotonic(), true /* fullFlight */)
 			if got, want := c.s.SndCwnd, windowAfterLoss+test.maxGrowth; got > want {
 				t.Fatalf("2 newly acknowledged segments with %d pending credits grew cwnd from %d to %d, want <= %d", test.pendingSegments, windowAfterLoss, got, want)
 			}
@@ -95,7 +95,7 @@ func TestCubicCongestionAvoidanceNeedsAcknowledgments(t *testing.T) {
 	c.HandleLossDetected()
 	c.s.leaveRecovery()
 	clock.Advance(rtt)
-	c.Update(3, rtt, clock.NowMonotonic())
+	c.Update(3, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	windowBeforeZeroACK := c.s.SndCwnd
 	creditBeforeZeroACK := c.s.SndCAAckCount
 	estimateBeforeZeroACK := c.WEst
@@ -103,7 +103,7 @@ func TestCubicCongestionAvoidanceNeedsAcknowledgments(t *testing.T) {
 	// Advancing time raises the target, but without new ACKs neither the
 	// actual window nor the saved credit may change.
 	clock.Advance(time.Minute)
-	c.Update(0, rtt, clock.NowMonotonic())
+	c.Update(0, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.SndCwnd, windowBeforeZeroACK; got != want {
 		t.Errorf("no newly acknowledged segments: cwnd=%d, want unchanged %d", got, want)
 	}
@@ -124,7 +124,7 @@ func TestCubicRecoveryDiscardsACKCredit(t *testing.T) {
 	c.HandleLossDetected()
 	c.s.leaveRecovery()
 	clock.Advance(rtt)
-	c.Update(3, rtt, clock.NowMonotonic())
+	c.Update(3, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.SndCAAckCount, 0; got <= want {
 		t.Fatalf("cubic growth credit = %d, want > %d", got, want)
 	}
@@ -135,7 +135,7 @@ func TestCubicRecoveryDiscardsACKCredit(t *testing.T) {
 	clock.Advance(time.Minute)
 	// One newly acknowledged segment cannot buy a segment even at the maximum growth rate.
 	// Retaining the three pre-recovery credits would incorrectly allow growth.
-	c.Update(1, rtt, clock.NowMonotonic())
+	c.Update(1, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.SndCwnd, windowAfterSecondLoss; got != want {
 		t.Fatalf("first acknowledged segment after recovery grew cwnd from %d to %d", want, got)
 	}
@@ -153,7 +153,7 @@ func TestCubicHyStartInitializesCongestionAvoidance(t *testing.T) {
 	c.CurrRTT = 2 * rtt
 	c.SampleCount = nRTTSample - 1
 	clock.Advance(rtt)
-	c.Update(1, 2*rtt, clock.NowMonotonic())
+	c.Update(1, 2*rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.Ssthresh, c.s.SndCwnd; got != want {
 		t.Fatalf("HyStart threshold = %d, want current window %d", got, want)
 	}
@@ -178,7 +178,7 @@ func TestCubicFriendlyEstimateUsesACKs(t *testing.T) {
 		c.HandleLossDetected()
 		c.s.leaveRecovery()
 		clock.Advance(elapsed)
-		c.Update(packetsAcked, rtt, clock.NowMonotonic())
+		c.Update(packetsAcked, rtt, clock.NowMonotonic(), true /* fullFlight */)
 		return c.WEst
 	}
 	first := estimate(0, 1)
@@ -202,13 +202,13 @@ func TestCubicFriendlyEstimateAbovePriorWindow(t *testing.T) {
 	// Loss reduced the window from 10 to 7. Six acknowledged windows
 	// regain the three lost segments at the initial Reno-friendly rate.
 	for range 6 {
-		c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic())
+		c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	}
 	if got, want := c.WEst, c.WLastMax; got < want {
 		t.Fatalf("Reno estimate = %f, want >= pre-loss window %f", got, want)
 	}
 	previous := c.WEst
-	c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic())
+	c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.WEst-previous, float64(1); got != want {
 		t.Fatalf("estimate increase above the prior window = %f, want %f", got, want)
 	}
@@ -225,17 +225,17 @@ func TestCubicFriendlyRegionConsumesOldCredit(t *testing.T) {
 	// Raise the cubic curve above the estimate so these ACKs first earn
 	// cubic credit. A full window of ACKs then crosses into the friendly region.
 	clock.Advance(100 * time.Millisecond)
-	c.Update(3, rtt, clock.NowMonotonic())
+	c.Update(3, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.SndCAAckCount, 0; got <= want {
 		t.Fatalf("cubic growth credit = %d, want > %d", got, want)
 	}
-	c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic())
+	c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.WC, c.WEst; got >= want {
 		t.Fatalf("cubic window = %f, want < Reno-friendly estimate %f", got, want)
 	}
 	initial := c.s.SndCwnd
 	clock.Advance(time.Minute)
-	c.Update(1, rtt, clock.NowMonotonic())
+	c.Update(1, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.s.SndCwnd, initial; got != want {
 		t.Fatalf("returning to the cubic region reused ACK credit: window=%d, want %d", got, want)
 	}
@@ -268,7 +268,7 @@ func TestCubicSlowStartPreservesExcessACKs(t *testing.T) {
 		defer c.s.ep.mu.Unlock()
 		c.s.Ssthresh = c.s.SndCwnd + 1
 		for _, n := range acks {
-			c.Update(n, rtt, clock.NowMonotonic())
+			c.Update(n, rtt, clock.NowMonotonic(), true /* fullFlight */)
 		}
 		return c.s.SndCwnd, c.WEst
 	}
@@ -294,7 +294,7 @@ func TestCubicRTOPreservesPriorWindow(t *testing.T) {
 	c.s.leaveRecovery()
 	prior := float64(c.s.SndCwnd)
 	c.HandleRTOExpired()
-	c.Update(c.s.Ssthresh-c.s.SndCwnd, rtt, clock.NowMonotonic())
+	c.Update(c.s.Ssthresh-c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 	if got, want := c.WLastMax, prior; got != want {
 		t.Fatalf("prior window after RTO slow start = %f, want %f", got, want)
 	}
@@ -323,7 +323,7 @@ func TestCubicApplicationLimitedTime(t *testing.T) {
 			clock.Advance(pause / 2)
 			c.SetApplicationLimited(false)
 			clock.Advance(rtt)
-			c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic())
+			c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 			return c.s.SndCwnd
 		}
 		if got, want := window(10*time.Second), window(0); got != want {
@@ -345,7 +345,7 @@ func TestCubicWindowRestartPreservesPeak(t *testing.T) {
 			c.s.SndCwnd = 7
 			if recovery == "timeout" {
 				c.HandleRTOExpired()
-				c.Update(c.s.Ssthresh-c.s.SndCwnd, rtt, clock.NowMonotonic())
+				c.Update(c.s.Ssthresh-c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 			} else {
 				c.HandleLossDetected()
 				c.s.leaveRecovery()
@@ -353,7 +353,7 @@ func TestCubicWindowRestartPreservesPeak(t *testing.T) {
 			peak := c.WMax
 			clock.Advance(time.Minute)
 			for range 3 {
-				c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic())
+				c.Update(c.s.SndCwnd, rtt, clock.NowMonotonic(), true /* fullFlight */)
 			}
 			if got, want := c.s.SndCwnd, InitialCwnd; got <= want {
 				t.Fatalf("grown window = %d, want > restart window %d", got, want)
@@ -453,11 +453,16 @@ func TestHyStartAckTrainOK(t *testing.T) {
 		}
 	}
 
-	// 3 ms---triggers HyStart setting Ssthresh
+	// At 3 ms HyStart exits slow start. The partial flight cannot earn
+	// congestion-avoidance credit on this ACK.
 	fClock.Advance(time.Millisecond)
-	uut.updateHyStart(d1, fClock.NowMonotonic())
-	if snd.Ssthresh == InitialSsthresh {
-		t.Fatal("HyStart SHOULD be triggered")
+	snd.SndCwnd = InitialCwnd
+	uut.Update(2, d1, fClock.NowMonotonic(), false /* fullFlight */)
+	if snd.Ssthresh != InitialCwnd {
+		t.Fatalf("HyStart threshold = %d, want %d", snd.Ssthresh, InitialCwnd)
+	}
+	if uut.WEst != float64(InitialCwnd) {
+		t.Errorf("congestion avoidance estimate = %g, want %d", uut.WEst, InitialCwnd)
 	}
 }
 
