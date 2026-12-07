@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:57:16.242Z",
+    "updatedAt": "2026-12-07T01:04:40.243Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,15 +143145,24 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Consume the existing two-ISA corpus batch with its structured diagnostics before proposing the next audit split.",
-          "recheckCondition": "Broader corpus result or substantive supplier feedback.",
+          "nextAction": "Check the carried ReadFile fix against two previously failing dependencies. Handle raw Go/C queue words without changing their layout for an analyzer suggestion.",
+          "recheckCondition": "Focused ReadFile and ARM64 corpus results, or substantive supplier feedback.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
             "amd64": "https://app.buildbuddy.io/invocation/bc1c56a4-955b-48c5-833a-35d59ea1267c",
             "arm64": "https://app.buildbuddy.io/invocation/38340671-9e5d-4301-a553-a0e72ac05f7f",
-            "disposition": "Existing hermetic toolchains and RBE configuration are carried onto the full audit. Analyzer registrations, config and checkconst source match the focused qualified revision.",
-            "recheckCondition": "Both repository NoGo corpus runs reach a terminal state."
+            "disposition": "AMD64: 803 tests passed and 96 failed to build. Inline panics on declared source reads because the combined driver lacks Pass.ReadFile. Systrap has eight atomictypes findings on fields shared with the C stub. ARM64 is still under the existing completion watch.",
+            "recheckCondition": "ARM64 terminal result and the focused ReadFile run."
+          },
+          "readFile": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/commit/46796c1dc",
+            "supplier": "https://github.com/tamird/rules_go/commit/37342a6a",
+            "evidence": "https://app.buildbuddy.io/invocation/35dd759f-2325-449a-b800-e0c95604ca10",
+            "disposition": "Reuses the existing rules_go ReadFile patch. The focused native RBE run builds x/net/context and x/tools/astutil, both of which hit the inline panic in the AMD64 corpus.",
+            "nextAction": "Verify the focused build before expanding qualification.",
+            "recheckCondition": "Focused BuildBuddy run completes."
           }
         }
       },
@@ -193982,5 +193991,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:57:16.242Z"
+  "updatedAt": "2026-12-07T01:04:40.243Z"
 }
