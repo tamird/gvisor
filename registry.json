@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T17:07:22+00:00",
+    "updatedAt": "2026-12-07T17:46:24+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8783,6 +8783,29 @@
         "title": "Open the single TLDK Bazel setting PR",
         "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
         "body": "Enabled and disabled configuration plus cgo build https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0\nOptimized plugin binary https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90"
+      }
+    },
+    {
+      "id": "branch:plugin-release-staging",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/plugin-release-staging",
+      "title": "Stage the plugin test runtime from one Bazel fileset",
+      "url": "https://github.com/tamird/gvisor/commit/d276cf338",
+      "group": "rbe",
+      "status": "Qualifying reviewed launcher-path and sidecar fixes",
+      "summary": "The plugin network test now stages one Bazel release fileset instead of building and copying three targets. On the LLVM projection the ten staged files matched the expected layout and the launcher ran. Independent review caught custom launcher and race-sidecar regressions. They are addressed in the fork revision, including scoping the custom-path copy to the plugin caller.",
+      "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
+      "updatedAt": "2026-12-07T17:46:24+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
+        "observedAt": "2026-12-07T17:46:24+00:00",
+        "disposition": "The plugin network test now stages one Bazel release fileset instead of building and copying three targets. On the LLVM projection the ten staged files matched the expected layout and the launcher ran. Independent review caught custom launcher and race-sidecar regressions. They are addressed in the fork revision, including scoping the custom-path copy to the plugin caller.",
+        "nextAction": "Consume the existing staging follow-up and reuse the linked products. Verify custom launcher and race sidecars, then validate the existing plugin network test wherever the worker supplies its device and Docker requirements.",
+        "recheckCondition": "Terminal result of the existing follow-up or compatible plugin test worker admission.",
+        "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
+        "followupQualification": "https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156"
       }
     },
     {
@@ -153929,6 +153952,12 @@
       "to": "branch:plugin-build-owner",
       "type": "depends_on",
       "reason": "The plugin build transition sets the TLDK build setting introduced in the prerequisite."
+    },
+    {
+      "from": "branch:plugin-build-owner",
+      "to": "branch:plugin-release-staging",
+      "type": "depends_on",
+      "reason": "The runtime staging target reuses the shared plugin configuration from the plugin build prerequisite."
     }
   ],
   "investigations": [
