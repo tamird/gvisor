@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:59:31.012Z",
+    "updatedAt": "2026-12-07T05:08:10.599Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -103106,7 +103106,7 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
+      "updatedAt": "2026-12-07T05:08:10.599Z",
       "summary": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
       "evidence": [
         {
@@ -103308,7 +103308,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1665",
           "https://github.com/tamird/gvisor/actions/runs/44243638873",
           "https://github.com/tamird/gvisor/actions/runs/44244417672",
-          "https://github.com/tamird/gvisor/actions/runs/44350079319"
+          "https://github.com/tamird/gvisor/actions/runs/44350079319",
+          "https://github.com/tamird/gvisor/actions/runs/47753672080"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "Changed read-path implementation/diagnosis with bounded-input correctness and scoped performance evidence; no automatic rerun.",
@@ -104237,6 +104238,13 @@
           "allocationObservation": "Revised preflight B/B about3.8MB/op more than old candidate B/B on identical input; descriptive across separate runs",
           "state": "Unsuccessful candidate; no unchanged rerun",
           "scope": "No A/B timing claim; existing KVM/performance/review holds remain, public440 unchanged"
+        },
+        "currentKVMAdmission": {
+          "source": "61414a13305d4c158e56bbe77877cf5ba3a5de7d",
+          "run": "https://github.com/tamird/gvisor/actions/runs/47753672080",
+          "observedAt": "2026-12-07T05:08:10.599Z",
+          "result": "The workflow built the checkpoint test and selected both KVM chains. Both stopped during sandbox creation because /dev/kvm was absent in their execution environment. No guest boot or checkpoint dump ran.",
+          "nextAction": "Recheck only on a verified device-capable TestRunner or an existing hosted run whose own preflight proves /dev/kvm admission."
         }
       },
       "refinement": {
@@ -194472,5 +194480,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:59:31.012Z"
+  "updatedAt": "2026-12-07T05:08:10.599Z"
 }
