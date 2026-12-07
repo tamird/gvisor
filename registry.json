@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:10:48.517Z",
+    "updatedAt": "2026-12-07T03:16:17.858Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -31719,14 +31719,14 @@
       "url": "https://github.com/google/gvisor/pull/16098",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T01:35:57.843058+00:00",
+      "updatedAt": "2026-12-07T03:16:17.858Z",
       "summary": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; mergeability is UNKNOWN. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "edabb5f29d03c3e09aae0c922d85d294d32397b5",
-        "observedAt": "2026-11-26T03:11:06.030918+00:00",
-        "disposition": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; mergeability is UNKNOWN. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
-        "nextAction": "Root follows kerumeto review and actual native mergeability resolution. Preserve private compiler/import/performance limits and existing qualified scope; no source refresh, duplicate outreach or requalification.",
+        "observedAt": "2026-12-07T03:16:17.858Z",
+        "disposition": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; GitHub reports MERGEABLE. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
+        "nextAction": "Follow the existing kerumeto review request and native CI. Private compiler and import validation remain separate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16098",
           "https://github.com/tamird/gvisor/commit/66eb27741",
@@ -53761,7 +53761,7 @@
       "url": "https://github.com/google/gvisor/pull/16606",
       "group": "analysis",
       "status": "merged",
-      "updatedAt": "2026-11-06T23:37:40.578Z",
+      "updatedAt": "2026-12-07T03:16:17.858Z",
       "summary": "A pipe splice uses the same cursor across I/O callbacks. Both splice directions hold the pipe mutex from the cursor reset through the callbacks. The annotations let Nogo check those field accesses. AMD64 and ARM64 analyzers and four native systrap splice cases passed.",
       "evidence": [
         {
@@ -53785,16 +53785,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "7022c23618d6fc91c8b08594d9dd3bfa4af327a9",
-        "observedAt": "2026-10-28T17:17:22.041+00:00",
-        "disposition": "Reviewed and opened upstream",
-        "nextAction": "Follow upstream checks and maintainer review on #16606.",
+        "observedAt": "2026-12-07T03:16:17.858Z",
+        "disposition": "Merged at the tracked source head.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16606",
           "https://app.buildbuddy.io/invocation/4a9a3fbd-d196-46dc-a233-15ad67ca6316",
           "https://app.buildbuddy.io/invocation/edefa6df-e704-46e7-b4ed-73e4e7ac4f6c",
           "https://github.com/tamird/gvisor/commit/fc328dc0b24cf21da8b08dd6e84f10203a867859"
         ]
-      }
+      },
+      "recheckCondition": "Reopen only on a reported regression."
     },
     {
       "id": "pr:16602",
@@ -194296,5 +194297,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:10:48.517Z"
+  "updatedAt": "2026-12-07T03:16:17.858Z"
 }
