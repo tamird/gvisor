@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T15:25:56+00:00",
+    "updatedAt": "2026-12-07T15:49:45+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -80863,23 +80863,23 @@
       "repo": "google/gvisor",
       "number": 14999,
       "ref": "feat/so-peergroups",
-      "head": "2b096ecc6cbe58cb80521653e28c60bf8fee3661",
+      "head": "ae0e0c248b475aef6a2282ae066d9f87d24a12e8",
       "title": "Implement SO_PEERGROUPS for Unix sockets",
       "url": "https://github.com/google/gvisor/pull/14999",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-26T14:47:52.575095+00:00",
-      "summary": "Current #14999 source 2b096ecc has a genuinely unsigned sole introduced commit, confirmed by DCO check137211965199. Author anzal1 owns certification; this is separate from DCO2 wrong-base handling. Existing source-review reconciliation and historical bdf qualification remain scoped; no additional outreach.",
+      "updatedAt": "2026-12-07T15:49:45+00:00",
+      "summary": "DCO passed on the author’s refreshed source. Council review requested atomic listener credential publication, separating peer group storage from SCM messages, sharing STREAM and SEQPACKET test setup, and extending existing SO_PEERCRED coverage. First Pass 4240 timed out in build, NoGo and cgroupv2; its failed syscall shard passed retry.",
       "followup": {
-        "owner": "root",
+        "owner": "anzal1 for source; root follows review",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "bdf1068d1ad7ecd626d71553e361402f966e223d",
         "mergeable": "MERGEABLE",
-        "sourceHead": "2b096ecc6cbe58cb80521653e28c60bf8fee3661",
-        "observedAt": "2026-11-24T05:47:43.330769+00:00",
-        "disposition": "Current #14999 source 2b096ecc has a genuinely unsigned sole introduced commit, confirmed by DCO check137211965199. Author anzal1 owns certification; this is separate from DCO2 wrong-base handling. Existing source-review reconciliation and historical bdf qualification remain scoped; no additional outreach.",
-        "nextAction": "Root continues the existing current-source reviewer reconciliation. Source author anzal1 owns certification of the sole unsigned introduced commit 2b096ecc; the existing DCO check already requests its sign-off. Recheck an actual author head change, without extra outreach. Preserve prior bdf qualification as historical and independent review/source boundaries; this is not a DCO2 wrong-base failure.",
-        "recheckCondition": "Actual author head/sign-off update, substantive review response or new exact-source check evidence.",
+        "sourceHead": "ae0e0c248b475aef6a2282ae066d9f87d24a12e8",
+        "observedAt": "2026-12-07T15:49:45+00:00",
+        "disposition": "DCO passed on the author’s refreshed source. Council review requested atomic listener credential publication, separating peer group storage from SCM messages, sharing STREAM and SEQPACKET test setup, and extending existing SO_PEERCRED coverage. First Pass 4240 timed out in build, NoGo and cgroupv2; its failed syscall shard passed retry.",
+        "nextAction": "Author revises the peer snapshot lifecycle and tests; root follows the submitted review and current CI.",
+        "recheckCondition": "Author response, new exact head or required-check result.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14999",
           "https://github.com/google/gvisor/pull/14999#pullrequestreview-6033934299"
@@ -80942,7 +80942,10 @@
           "author": "anzal1",
           "owner": "source author",
           "scope": "Actual unsigned introduced commit; separate from DCO2 wrong-base handling."
-        }
+        },
+        "stage": "Changes requested",
+        "latestReview": "https://github.com/gvisor/gvisor/pull/14999#pullrequestreview-6224447624",
+        "requiredCheck": "https://buildkite.com/gvisor/first-pass/builds/4240"
       }
     },
     {
@@ -149054,28 +149057,21 @@
       "title": "Let NoGo report unused nolint directives",
       "url": "https://github.com/tamird/rules_go/commit/982562e9d",
       "group": "analysis",
-      "status": "Contributor source review requested",
+      "status": "Contributor approved; awaits parent PR",
       "head": "982562e9de8c4f49b6225106648842f8598937f0",
       "summary": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
-      "updatedAt": "2026-12-07T15:08:25+00:00",
+      "updatedAt": "2026-12-07T15:49:45+00:00",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T15:08:25+00:00",
+        "observedAt": "2026-12-07T15:49:45+00:00",
         "sourceHead": "982562e9de8c4f49b6225106648842f8598937f0",
-        "disposition": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
-        "nextAction": "After source approval, open the stacked supplier PR and prepare gVisor adoption using the existing integration branch.",
-        "recheckCondition": "Contributor review, source change, or rules_go #4826 lands.",
+        "disposition": "Tamir approved the exact patch. rules_go #4826 is open and its parent commit is only on the fork, so an upstream PR now would repeat the parent diff.",
+        "nextAction": "After #4826 lands, verify a patch-equivalent rebase and open the approved standalone follow-up. Carry the existing exact patch in gVisor qualification as needed.",
+        "recheckCondition": "rules_go #4826 lands or its head changes.",
         "validation": "https://app.buildbuddy.io/invocation/a3d232ed-dfe4-4207-b68c-5d65091ae3b0",
-        "prerequisite": "https://github.com/bazel-contrib/rules_go/pull/4826"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "982562e9de8c4f49b6225106648842f8598937f0",
-        "url": "https://github.com/tamird/rules_go/commit/982562e9d",
-        "title": "Open the rules_go unused NoGo suppression PR",
-        "summary": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
-        "body": "Linux integration tests https://app.buildbuddy.io/invocation/a3d232ed-dfe4-4207-b68c-5d65091ae3b0"
+        "prerequisite": "https://github.com/bazel-contrib/rules_go/pull/4826",
+        "approvedHead": "982562e9de8c4f49b6225106648842f8598937f0",
+        "approvedAt": "2026-12-07T15:49:45+00:00"
       }
     },
     {
@@ -149423,14 +149419,14 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
       "group": "analysis",
       "status": "Revising after contributor review",
-      "updatedAt": "2026-12-07T15:25:56+00:00",
-      "summary": "The revised series starts with unused directive checks, removes function- and declaration-wide ignores, and pairs Boolean correlation with overlay’s lock contracts. VFS keeps cleanup.Make and the mountpoint ownership API. The focused unit tests passed before formatting changes. Per-commit NoGo is running on the patch-equivalent hermetic projection.",
+      "updatedAt": "2026-12-07T15:49:45+00:00",
+      "summary": "The revised series puts unused-suppression checks first and removes function- then declaration-wide ignores. Overlay coverage is in the function-level removal commit because that commit exposes the new obligations. All three commits passed the affected NoGo checks on the hermetic projection. Pipe and overlay unit tests and the existing systrap splice syscall target passed. Two comment alignment edits await per-commit format readback and final review.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "902aeae1aee8c2c5098f6cee4dc1cb3c471c6317",
-        "observedAt": "2026-12-07T15:25:56+00:00",
-        "disposition": "The revised series starts with unused directive checks, removes function- and declaration-wide ignores, and pairs Boolean correlation with overlay’s lock contracts. VFS keeps cleanup.Make and the mountpoint ownership API. The focused unit tests passed before formatting changes. Per-commit NoGo is running on the patch-equivalent hermetic projection.",
+        "sourceHead": "10aaa8992d57c7c97086f55c1abc9d6d7ccfd822",
+        "observedAt": "2026-12-07T15:49:45+00:00",
+        "disposition": "The revised series puts unused-suppression checks first and removes function- then declaration-wide ignores. Overlay coverage is in the function-level removal commit because that commit exposes the new obligations. All three commits passed the affected NoGo checks on the hermetic projection. Pipe and overlay unit tests and the existing systrap splice syscall target passed. Two comment alignment edits await per-commit format readback and final review.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149454,7 +149450,7 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Observe the existing per-commit NoGo run. Address remaining diagnostics and verify the revised pipe path before asking for source review.",
+        "nextAction": "Finish final formatting and adversarial review before replacing the old source review card.",
         "recheckCondition": "Terminal validation or a revised source input.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
@@ -149540,9 +149536,15 @@
             }
           }
         },
-        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...902aeae1a",
+        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...10aaa8992",
         "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
-        "validation": "https://app.buildbuddy.io/invocation/b74205e3-3068-4708-8be7-90779b5865ab"
+        "validation": "https://app.buildbuddy.io/invocation/b74205e3-3068-4708-8be7-90779b5865ab",
+        "nogo": [
+          "https://app.buildbuddy.io/invocation/f9b7ea59-beab-480d-9c39-54ab0715d022",
+          "https://app.buildbuddy.io/invocation/5771be73-60a7-486b-b681-c8240c4103e5",
+          "https://app.buildbuddy.io/invocation/db4931b7-bc57-43fc-abd6-f6a8778ee2c4"
+        ],
+        "runtime": "https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36"
       }
     }
   ],
