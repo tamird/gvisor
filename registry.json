@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:22:59.150Z",
+    "updatedAt": "2026-12-07T00:28:48.467Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115599,7 +115599,7 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-07T00:13:40.709Z",
+      "updatedAt": "2026-12-07T00:28:48.467Z",
       "summary": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
       "evidence": [
         {
@@ -115698,10 +115698,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "fd_review",
-        "nextAction": "Root consumes the active pinned same-source control. The publication hold remains until stable timing is verified.",
+        "nextAction": "Root prepares the matched runtime comparison. The original stability gate passed; the amendment remains held pending A/B.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "recheckCondition": "Terminal result from the pinned control or a substantive upstream review event.",
+        "recheckCondition": "Matched runtime comparison or substantive upstream feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -115723,7 +115723,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47197949899/artifacts/15773185449",
           "https://github.com/tamird/gvisor/actions/runs/47200240467/artifacts/15772940865",
           "https://app.buildbuddy.io/invocation/757b2fc1-f357-482b-8275-6a402878dc50",
-          "https://app.buildbuddy.io/invocation/e8ff9b88-657f-4c9c-a356-d5c375728a8e"
+          "https://app.buildbuddy.io/invocation/e8ff9b88-657f-4c9c-a356-d5c375728a8e",
+          "https://github.com/tamird/gvisor/commit/2cd4172ad",
+          "https://app.buildbuddy.io/invocation/bc737f74-6ad6-42d8-a012-6dd8a45b01f9"
         ],
         "attentionDispositions": [
           {
@@ -115756,9 +115758,11 @@
           "source": "a3cd6381968162950c0d32154ef5853f2b096c94",
           "preflight": "https://app.buildbuddy.io/invocation/757b2fc1-f357-482b-8275-6a402878dc50",
           "control": "https://app.buildbuddy.io/invocation/e8ff9b88-657f-4c9c-a356-d5c375728a8e",
-          "disposition": "The earlier control recorded pin_cpu=-1. This qualification uses the existing hermetic compiler and the previously validated Firecracker image for TestRunner. All six dry-run visits emitted all ten cases, with launch-thread affinity CPU 0 verified per visit.",
-          "nextAction": "Read the full 24-pair control and check the original stability requirement for all ten cases before any candidate comparison.",
-          "recheckCondition": "The existing control reaches a terminal state."
+          "disposition": "All 24 same-source pairs passed the existing absolute median threshold in all ten cases. Paired medians range from −0.38% to +0.35%. Launch affinity was CPU 0 on every visit. Some confidence intervals are wider than the median threshold.",
+          "nextAction": "After the baseline release packaging completes, stage it as an opaque declared input and compare it with the cached candidate on the same pinned worker configuration.",
+          "recheckCondition": "The baseline package is available with verified digest.",
+          "baseline": "https://github.com/tamird/gvisor/commit/2cd4172ad",
+          "product": "https://app.buildbuddy.io/invocation/bc737f74-6ad6-42d8-a012-6dd8a45b01f9"
         }
       },
       "dcoAmendment": {
@@ -141641,7 +141645,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:22:59.150Z",
+      "updatedAt": "2026-12-07T00:28:48.467Z",
       "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
@@ -142117,7 +142121,10 @@
           "https://github.com/tamird/gvisor/commit/d7ea93c14",
           "https://app.buildbuddy.io/invocation/39e7632d-9f1e-4921-98a7-813f85c802b5",
           "https://app.buildbuddy.io/invocation/efb95b5c-e8c1-4ffd-b9c1-304a6e6adb87",
-          "https://app.buildbuddy.io/invocation/b81f56d4-6c02-48e6-8fed-479ae00781ca"
+          "https://app.buildbuddy.io/invocation/b81f56d4-6c02-48e6-8fed-479ae00781ca",
+          "https://github.com/tamird/gvisor/commit/c41237997",
+          "https://app.buildbuddy.io/invocation/063202dc-3b35-42d4-a8c9-43564dbdeffc",
+          "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -143088,6 +143095,17 @@
           "disposition": "Fork octopus combines rules_go #4821, #4825 and #4826 on merged #4822. Supplier custom and nolint fixtures passed. The hermetic downstream projection builds ring0, arch, sysmsg and CPUID on AMD64 and ARM64 with asmdecl and SDK-archive checkconst enabled.",
           "nextAction": "Use the pinned supplier archive for the next NoGo corpus and analyzer-suite migration; integrate callback support on the fork where it is needed.",
           "recheckCondition": "A combined corpus result, changed supplier head, or substantive upstream feedback."
+        },
+        "checklocksCallbackIntegration": {
+          "owner": "root",
+          "source": "https://github.com/tamird/gvisor/commit/c41237997",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/063202dc-3b35-42d4-a8c9-43564dbdeffc",
+            "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1"
+          ],
+          "disposition": "Native Checklocks with the forked callback and typed-atomic fixes no longer emits the two synthetic compressio callback diagnostics in the focused gates. Both architecture gates still reject raw Gate closing-slot atomics, RWMutex test paths that end with locks held, and lock suggestions for two documented immutable compressio fields.",
+          "nextAction": "Review field and test contracts individually, then rerun the bounded native gates before broader migration. Retain exact diagnostics for unsupported cases.",
+          "recheckCondition": "A source contract correction, analyzer semantics change, or substantive callback review."
         }
       },
       "ref": "review/nogo-native-asmdecl"
@@ -193915,5 +193933,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:22:59.150Z"
+  "updatedAt": "2026-12-07T00:28:48.467Z"
 }
