@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:56:58.449Z",
+    "updatedAt": "2026-12-07T03:03:02.542Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83664,7 +83664,7 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "updatedAt": "2026-12-07T03:03:02.542Z",
       "summary": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
       "evidence": [
         {
@@ -83907,7 +83907,7 @@
       "followup": {
         "owner": "root",
         "disposition": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
-        "nextAction": "Root follows existing nybidari review and actual integration/merge; recovered FirstPass4060 is green. No retry or repeated rebase.",
+        "nextAction": "Review the one-commit #16868 amendment, then retire the systrap allowance in the dependent migration.",
         "sourceHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
         "observedAt": "2026-11-17T19:04:51.199074+00:00",
         "evidence": [
@@ -83925,7 +83925,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Changed exact-head CI/review or actual merge.",
+        "recheckCondition": "Amendment decision or substantive feedback on #16868.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -84239,7 +84239,27 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "148324dfb1d41af3c4317fc6461c97e770e076c3",
+        "head": "9e11c3dbb3715b71f00c1b1ef40cab365c4ff0e0",
+        "title": "Amend #16868 to infer result-returning callbacks",
+        "summary": "Matching result types preserves the range iterator’s lock check and removes the systrap false positive.",
+        "body": "Approve amending #16868 to 9e11c3dbb? The existing Checklocks fixture, systrap NoGo and scoped Goimports passed. The native comparison removes the systrap finding; unrelated native diagnostics remain. Independent reviewers found no source blockers.\n\ngit range-diff 148324dfb^! 9e11c3dbb^!",
+        "url": "https://github.com/tamird/gvisor/commit/9e11c3dbb"
+      },
+      "links": [
+        {
+          "label": "Existing Checklocks fixture and systrap",
+          "url": "https://app.buildbuddy.io/invocation/9bb65119-9c7f-4ef7-973f-645dbc4b1c1c"
+        },
+        {
+          "label": "Matched native Checklocks comparison",
+          "url": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
+        }
+      ]
     },
     {
       "id": "branch:go-helper-images",
@@ -143297,8 +143317,8 @@
           "baseline": "https://app.buildbuddy.io/invocation/5330d7fb-7cbe-4868-a113-e4e72073b4c5",
           "candidate": "https://app.buildbuddy.io/invocation/9df9a1df-053d-412e-8d9c-dc056724081d",
           "disposition": "In the matched AMD64 systrap build, accepting result-returning local callbacks removed precisely the createSysmsgThreadLocked diagnostic from the Checklocks output. Both builds still fail on existing native Checklocks diagnostics elsewhere.",
-          "nextAction": "Verify the existing range, destructor and systrap cases before requesting review.",
-          "recheckCondition": "Focused BuildBuddy run finishes or #16868 changes.",
+          "nextAction": "Review the one-commit #16868 amendment, then retire the systrap allowance in the dependent migration.",
+          "recheckCondition": "Amendment decision or substantive feedback on #16868.",
           "fixtureFinding": {
             "source": "https://github.com/tamird/gvisor/commit/024565dc5",
             "nativeValidation": "https://app.buildbuddy.io/invocation/ca2cdfbe-4134-42c9-aa9d-2fdbd9314e8c",
@@ -143310,9 +143330,10 @@
             "source": "https://github.com/tamird/gvisor/commit/43761f761",
             "qualificationSource": "https://github.com/tamird/gvisor/commit/6c6d43731",
             "evidence": "https://app.buildbuddy.io/invocation/9bb65119-9c7f-4ef7-973f-645dbc4b1c1c",
-            "disposition": "Only result-returning callbacks whose helper has matching result types become eligible. The existing destructor fixture now exercises both guarded and unguarded result-returning calls. This revision is on #16868's source rather than the separate native Gate probe.",
-            "nextAction": "Verify the existing range, destructor and systrap cases before requesting review.",
-            "recheckCondition": "Focused BuildBuddy run finishes or #16868 changes."
+            "disposition": "Existing Checklocks fixture and legacy systrap NoGo passed. The matched native compiler diagnostics lose exactly the createSysmsgThreadLocked finding; the pre-existing other diagnostics remain. Scoped Goimports produced no diff.",
+            "nextAction": "Review the one-commit #16868 amendment, then retire the systrap allowance in the dependent migration.",
+            "recheckCondition": "Amendment decision or substantive feedback on #16868.",
+            "nativeEvidence": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
           }
         }
       },
@@ -194237,5 +194258,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:56:58.449Z"
+  "updatedAt": "2026-12-07T03:03:02.542Z"
 }
