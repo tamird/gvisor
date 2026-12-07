@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:19:23.217Z",
+    "updatedAt": "2026-12-07T08:25:06.430Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129545,13 +129545,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The existing Spot guest image passed a harmless enforcing AppArmor audit control. The allowed read succeeded, the denied read returned EACCES, and the exact kernel event survived VM deletion in Cloud Logging. Both diagnostic VMs and disks are gone. The rootless gVisor OCI mount fixture remains the next admission gate before AMD64 KVM and GPU smoke.",
+      "summary": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
-        "disposition": "The existing Spot guest image passed a harmless enforcing AppArmor audit control. The allowed read succeeded, the denied read returned EACCES, and the exact kernel event survived VM deletion in Cloud Logging. Both diagnostic VMs and disks are gone. The rootless gVisor OCI mount fixture remains the next admission gate before AMD64 KVM and GPU smoke.",
-        "nextAction": "Reuse the verified journal-to-serial capture before and after the existing debug-enabled OCI fixture. Correlate any mount audit event with runsc namespace setup before proposing an enforcing worker policy.",
-        "recheckCondition": "Exact OCI mount audit and runsc debug results, or a concrete admission or teardown failure.",
+        "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
+        "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
+        "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -132272,8 +132272,8 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Reuse the verified journal-to-serial capture before and after the existing debug-enabled OCI fixture. Correlate any mount audit event with runsc namespace setup before proposing an enforcing worker policy.",
-          "recheckCondition": "Exact OCI mount audit and runsc debug results, or a concrete admission or teardown failure.",
+          "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
+          "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
@@ -132324,6 +132324,18 @@
             "second": "An allowed read passed; the forbidden read returned EACCES. Kernel AppArmor operation=open, class=file, requested_mask=r, denied_mask=r. Cloud Logging retained the event after deletion.",
             "cleanup": "Both private Spot VMs deleted. Project has zero VMs, disks and routers. No public IP, service account, device workloads or executor credentials.",
             "computeBound": "Less than $0.03 combined at the previously recorded N2 on-demand reference rate and 240s plus 180s TTLs. Actual invoice not checked."
+          },
+          "enforcingMountAudit": {
+            "observedAt": "2026-12-07T08:22:58Z",
+            "scope": "Pinned Ubuntu N2 AMD64 Spot and original OCI payload. Temporarily enabled noquiet auditing without changing enforcing mode.",
+            "denials": [
+              "130: bind from / to the probe's generated null-netns path",
+              "131: Gofer mount propagation at /, rw,rslave",
+              "132: Sentry mount propagation at /, rw,rslave"
+            ],
+            "result": "Rootless probe exited 128. Gofer and Sentry debug errors and kernel EACCES timestamps align. Cloud Logging retained all three records after deletion.",
+            "cleanup": "Zero VMs, boot and payload disks, routers and reserved addresses after diagnostic. No GPU or KVM workload ran.",
+            "documentation": "https://wiki.apparmor.net/monitoring/AppArmor_Failures/"
           }
         },
         "arm64KVMHostAlternatives": {
@@ -132348,7 +132360,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T08:19:23.217Z",
+      "updatedAt": "2026-12-07T08:25:06.430Z",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -148234,7 +148246,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-07T08:19:23.217Z",
+      "updatedAt": "2026-12-07T08:25:06.430Z",
       "summary": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains.",
       "evidence": [
         {
@@ -148386,8 +148398,8 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Reuse the verified journal-to-serial capture before and after the existing debug-enabled OCI fixture. Correlate any mount audit event with runsc namespace setup before proposing an enforcing worker policy.",
-        "recheckCondition": "Exact OCI mount audit and runsc debug results, or a concrete admission or teardown failure.",
+        "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
+        "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
         "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
       }
@@ -194745,5 +194757,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:19:23.217Z"
+  "updatedAt": "2026-12-07T08:25:06.430Z"
 }
