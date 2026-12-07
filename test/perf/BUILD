@@ -27,6 +27,12 @@ syscall_test(
 )
 
 syscall_test(
+    exec_properties = {
+        "test.Arch": "amd64",
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu24-04@sha256:be9853fc45092d2cf2bda3abed30d22182881659a50bf35c7125161d7cfc8a75",
+        "test.dockerUser": "root",
+        "test.workload-isolation-type": "firecracker",
+    },
     perf = True,
     test = "//test/perf/linux:poll_benchmark",
 )
