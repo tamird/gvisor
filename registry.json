@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T15:49:45+00:00",
+    "updatedAt": "2026-12-07T16:09:51+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149060,18 +149060,25 @@
       "status": "Contributor approved; awaits parent PR",
       "head": "982562e9de8c4f49b6225106648842f8598937f0",
       "summary": "An opt-in NoGo check reports unused Go and assembly nolint directives. It accounts for active analyzers and file filters, credits the first matching directive, and leaves fact-only runs alone. The Linux integration fixture and source checks passed. The patch stacks on the shared assembly suppression path in rules_go #4826.",
-      "updatedAt": "2026-12-07T15:49:45+00:00",
+      "updatedAt": "2026-12-07T16:09:51+00:00",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T15:49:45+00:00",
+        "observedAt": "2026-12-07T16:09:51+00:00",
         "sourceHead": "982562e9de8c4f49b6225106648842f8598937f0",
         "disposition": "Tamir approved the exact patch. rules_go #4826 is open and its parent commit is only on the fork, so an upstream PR now would repeat the parent diff.",
-        "nextAction": "After #4826 lands, verify a patch-equivalent rebase and open the approved standalone follow-up. Carry the existing exact patch in gVisor qualification as needed.",
+        "nextAction": "Keep strict checking enabled in fork qualification while #4826 is open. Once it lands, verify the standalone approved patch and open its PR.",
         "recheckCondition": "rules_go #4826 lands or its head changes.",
         "validation": "https://app.buildbuddy.io/invocation/a3d232ed-dfe4-4207-b68c-5d65091ae3b0",
         "prerequisite": "https://github.com/bazel-contrib/rules_go/pull/4826",
         "approvedHead": "982562e9de8c4f49b6225106648842f8598937f0",
-        "approvedAt": "2026-12-07T15:49:45+00:00"
+        "approvedAt": "2026-12-07T15:49:45+00:00",
+        "qualification": {
+          "rulesGo": "https://github.com/tamird/rules_go/commit/26393b2b9",
+          "gvisor": "https://github.com/tamird/gvisor/commit/7df7d072a",
+          "build": "https://app.buildbuddy.io/invocation/3619d3a2-9119-4446-8a66-2ac961986635",
+          "actionGraph": "https://app.buildbuddy.io/invocation/00b4a0cc-ea35-4557-bbf6-9e5fea7130ee",
+          "result": "The declared native NoGo rule emitted the strict flag, and its action graph contains RunNogo. AIO, CPUID and sync built successfully."
+        }
       }
     },
     {
@@ -149413,20 +149420,20 @@
       "id": "branch:checklocks-remove-function-ignore-first",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-verified-backing-final",
-      "head": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
+      "ref": "qualification/checklocks-review-restructure",
+      "head": "0cceb89cf055f484bfa3b867f046779f7706cecf",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
       "group": "analysis",
-      "status": "Revising after contributor review",
-      "updatedAt": "2026-12-07T15:49:45+00:00",
-      "summary": "The revised series puts unused-suppression checks first and removes function- then declaration-wide ignores. Overlay coverage is in the function-level removal commit because that commit exposes the new obligations. All three commits passed the affected NoGo checks on the hermetic projection. Pipe and overlay unit tests and the existing systrap splice syscall target passed. Two comment alignment edits await per-commit format readback and final review.",
+      "status": "Contributor source review requested",
+      "updatedAt": "2026-12-07T16:09:51+00:00",
+      "summary": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "10aaa8992d57c7c97086f55c1abc9d6d7ccfd822",
-        "observedAt": "2026-12-07T15:49:45+00:00",
-        "disposition": "The revised series puts unused-suppression checks first and removes function- then declaration-wide ignores. Overlay coverage is in the function-level removal commit because that commit exposes the new obligations. All three commits passed the affected NoGo checks on the hermetic projection. Pipe and overlay unit tests and the existing systrap splice syscall target passed. Two comment alignment edits await per-commit format readback and final review.",
+        "sourceHead": "0cceb89cf055f484bfa3b867f046779f7706cecf",
+        "observedAt": "2026-12-07T16:09:51+00:00",
+        "disposition": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149450,8 +149457,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Finish final formatting and adversarial review before replacing the old source review card.",
-        "recheckCondition": "Terminal validation or a revised source input.",
+        "nextAction": "Review the full revised range. Preserve the #18042 prerequisite and qualify any changed upstream inputs before publication.",
+        "recheckCondition": "Contributor decision or #18042 lands.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149536,15 +149543,26 @@
             }
           }
         },
-        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...10aaa8992",
+        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
         "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
-        "validation": "https://app.buildbuddy.io/invocation/b74205e3-3068-4708-8be7-90779b5865ab",
+        "validation": "https://app.buildbuddy.io/invocation/49fd4f73-94ff-4291-81e5-7e9b31e8cd07",
         "nogo": [
           "https://app.buildbuddy.io/invocation/f9b7ea59-beab-480d-9c39-54ab0715d022",
           "https://app.buildbuddy.io/invocation/5771be73-60a7-486b-b681-c8240c4103e5",
           "https://app.buildbuddy.io/invocation/db4931b7-bc57-43fc-abd6-f6a8778ee2c4"
         ],
-        "runtime": "https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36"
+        "runtime": "https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36",
+        "formatting": "https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "0cceb89cf055f484bfa3b867f046779f7706cecf",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
+        "title": "Review the revised Checklocks suppression series",
+        "summary": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
+        "body": "git range-diff 24d414c71..74e7b6cb7 24d414c71..0cceb89cf\n\nAffected NoGo https://app.buildbuddy.io/invocation/49fd4f73-94ff-4291-81e5-7e9b31e8cd07\nFinal fixtures and formatting https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92\nRuntime tests https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36"
       }
     }
   ],
