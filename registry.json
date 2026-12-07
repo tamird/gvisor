@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:36:58.528Z",
+    "updatedAt": "2026-12-07T08:40:25.214Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -40803,8 +40803,8 @@
       "url": "https://github.com/google/gvisor/pull/16770",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
-      "summary": "Lucas approved exact 4303b580a. First Pass passed. Main-pipeline build 56549 failed the native tcp_outside_the_window Packetimpact test on repeat attempts. The source runs against native Linux in that lane; attribution remains open.",
+      "updatedAt": "2026-12-07T08:40:25.214Z",
+      "summary": "Lucas approved exact 4303b580a and First Pass passed. Native GitHub now reports a conflict. The full Buildkite job failed both unread-FIN cases added by this PR against native Linux. The existing test suite on the base did not exercise those cases, and the failing job log does not identify the Linux kernel version.",
       "evidence": [
         {
           "label": "112 Linux and netstack wire cases: all closing cases passed",
@@ -40897,9 +40897,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
-        "observedAt": "2026-12-06T04:14:16.631153+00:00",
-        "disposition": "Lucas approved exact 4303b580a. First Pass passed. Main-pipeline build 56549 failed the native tcp_outside_the_window Packetimpact test on repeat attempts. The source runs against native Linux in that lane; attribution remains open.",
-        "nextAction": "Compare the retained native failure with existing Packetimpact baseline evidence. Keep the independent scope/performance gate and current approval. Recheck on a diagnosed baseline failure or audience feedback.",
+        "observedAt": "2026-12-07T08:40:25.214Z",
+        "disposition": "Lucas approved exact 4303b580a and First Pass passed. Native GitHub now reports a conflict. The full Buildkite job failed both unread-FIN cases added by this PR against native Linux. The existing test suite on the base did not exercise those cases, and the failing job log does not identify the Linux kernel version.",
+        "nextAction": "Establish the expected native-Linux behavior and a qualifying kernel comparison before changing the tests or publishing a refreshed head. Preserve the independent performance and review gates.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575279",
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575285",
@@ -40918,8 +40918,8 @@
           "https://buildkite.com/gvisor/pipeline/builds/56549",
           "https://github.com/gvisor/gvisor/pull/16770#pullrequestreview-6200303352"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Native failure attribution or changed source/review.",
+        "mergeable": "CONFLICTING",
+        "recheckCondition": "Version-bound native evidence, a reviewer decision on the native expectation, or a source revision.",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "attentionDispositions": [
           {
@@ -41009,6 +41009,16 @@
           "provenance": "Root exact native source/lease/readback, no duplicate qualification",
           "fileheader": "SUCCESS",
           "currentObservation": "Root verified exact live source; no duplicate native read"
+        },
+        "nativeFailureAttribution": {
+          "invocation": "https://buildkite.com/gvisor/pipeline/builds/56549#01a2445e-6aec-4dcf-afa1-74e4aea6be0c",
+          "test": "//test/packetimpact/tests:tcp_outside_the_window_native_test",
+          "cases": [
+            "TestWindowWithUnreadFIN/FINOnly",
+            "TestWindowWithUnreadFIN/DataAndFIN"
+          ],
+          "source": "https://github.com/tamird/gvisor/commit/4303b580a",
+          "result": "The exact PR adds both cases. The native job timed out awaiting its expected ACK in both. This establishes a native test expectation or environment gap, not a gVisor runtime regression or proof about all Linux kernels."
         }
       },
       "dcoAmendment": {
@@ -194786,5 +194796,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:36:58.528Z"
+  "updatedAt": "2026-12-07T08:40:25.214Z"
 }
