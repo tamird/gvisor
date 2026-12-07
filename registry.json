@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:40:25.214Z",
+    "updatedAt": "2026-12-07T08:52:09.377Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149216,14 +149216,14 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
       "group": "analysis",
       "status": "Remaining lock transfers in review",
-      "updatedAt": "2026-12-07T08:06:12.902Z",
-      "summary": "Original checkpoint scanner, task cleanup order and restore cleanup now have narrow suppressions. Dual-ISA boot and pipe NoGo, AMD64 boot units and systrap splice passed. The pipe refactor still changes how acquisition order is carried, and checkpoint timing remains unexplained.",
+      "updatedAt": "2026-12-07T08:52:09.377Z",
+      "summary": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
       "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
       "followup": {
         "owner": "root",
         "sourceHead": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
-        "observedAt": "2026-12-07T07:57:18.510Z",
-        "disposition": "Original checkpoint scanner, task cleanup order and restore cleanup now have narrow suppressions. Dual-ISA boot and pipe NoGo, AMD64 boot units and systrap splice passed. The pipe refactor still changes how acquisition order is carried, and checkpoint timing remains unexplained.",
+        "observedAt": "2026-12-07T08:52:09.377Z",
+        "disposition": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
         "projection": "b70688c50d1d07d7fb56d5c133715a3c55218357",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149247,8 +149247,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Evaluate explicit pipe lock aliasing or qualify the retained ordering refactor with pipe-to-pipe workload evidence. Keep checkpoint evidence tied to the measured candidate.",
-        "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
+        "nextAction": "Retain the pipe refactor and its exact functional and timing evidence. Continue review of the other runtime changes; reopen checkpoint timing on a relevant changed input.",
+        "recheckCondition": "Remaining runtime lock-transfer review, new source, or a changed checkpoint measurement input.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149260,7 +149260,17 @@
           },
           "taskCleanup": "Original release order restored. Kernel NoGo passed for amd64 and arm64. Kernel units and four cgroup v2 systrap shards passed on amd64.",
           "restoreAndSplice": "Original restore cleanup with one release suppression passes NoGo. Existing boot tests and the systrap splice syscall suite pass on AMD64; no new performance timing.",
-          "spliceCompiler": "The isolated AMD64 Sentry comparison confirmed that the Boolean-order refactor emits a separate unlock helper and a new order branch. This is compiler evidence. The existing systrap pass gives functional coverage."
+          "spliceCompiler": "The isolated AMD64 Sentry comparison confirmed that the Boolean-order refactor emits a separate unlock helper and a new order branch. This is compiler evidence. The existing systrap pass gives functional coverage.",
+          "splicePerformance": {
+            "candidate": "b70688c50d1d07d7fb56d5c133715a3c55218357",
+            "controlSource": "Same projection with only the two original pipe implementation files restored from e30bb04283.",
+            "pairing": "24 same-source and 24 candidate pairs on one pinned native AMD64 worker. Temporary benchmark uses 64-byte transfers with both lock orders.",
+            "splice": "219.1n ± 0%  217.0n ± 1%  -0.98% (p=0.000 n=24)",
+            "tee": "291.1n ± 0%  290.7n ± 1%  ~ (p=0.375 n=24)",
+            "scope": "Direct kernel pipe operation with refill and drain. Existing systrap splice syscall tests add functional coverage.",
+            "measurements": "https://app.buildbuddy.io/invocation/466181a8-2a18-4e43-ac68-fd0da1039db7",
+            "benchstat": "https://app.buildbuddy.io/invocation/10a1f6ea-da9b-4747-89c5-11955fe53c1d"
+          }
         },
         "performance": {
           "checkpointSave": {
@@ -194796,5 +194806,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:40:25.214Z"
+  "updatedAt": "2026-12-07T08:52:09.377Z"
 }
