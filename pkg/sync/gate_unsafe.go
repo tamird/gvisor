@@ -67,7 +67,12 @@ import (
 //	[...]
 type Gate struct {
 	userCount atomic.Int32
-	closingG  uintptr
+
+	// closingG is passed by address to the park callback, which uses the
+	// race-unchecked CAS.
+	//
+	// +checkatomic
+	closingG uintptr
 }
 
 const preparingG = 1
