@@ -47,6 +47,7 @@ nogo(
         "//tools/nogo/modernizers": "Analyzers",
         "@org_golang_x_tools//go/analysis/passes/modernize": "Suite",
     },
+    check_unused_nolint = True,
     config = "config.json",
     go_mod = "//:go.mod",
     visibility = ["//visibility:public"],
