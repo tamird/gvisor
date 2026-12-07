@@ -486,28 +486,30 @@ func (c *cgroup) propagateHasCreditsLocked(ctx context.Context, hasCredits, noti
 	}
 }
 
-// applyFreezeCreditDeltaLocked applies delta to creditCg's freeze-credit
-// count, propagating any has-credits crossing. No-op if creditCg is nil;
-// type-asserting it back to *cgroup is always safe, since this package is
-// the only source of Cgroup2 values. notify is passed through to
-// propagateHasCreditsLocked.
-//
-// Preconditions: caller holds creditCg.(*cgroup).fs.tasksMu if non-nil --
-// checklocks can't see through the type assertion.
-func applyFreezeCreditDeltaLocked(ctx context.Context, delta kernel.FreezeCreditDelta, creditCg kernel.Cgroup2, notify bool) {
-	if creditCg == nil {
-		return
+// applyFreezeCreditToOwnerLocked applies delta to creditCg if it is non-nil.
+// cgroup2fs is the only implementation of kernel.Cgroup2. The caller
+// holds the credit owner's filesystem tasksMu.
+func applyFreezeCreditToOwnerLocked(ctx context.Context, delta kernel.FreezeCreditDelta, creditCg kernel.Cgroup2, notify bool) {
+	if creditCg != nil {
+		c := creditCg.(*cgroup)
+		c.applyFreezeCreditDeltaLocked(ctx, delta, notify) // +checklocksignore: caller holds the credit owner's tasksMu.
 	}
-	c := creditCg.(*cgroup)
+}
+
+// applyFreezeCreditDeltaLocked updates the direct credit count and propagates
+// a change in credit presence to the ancestors.
+//
+// +checklocks:c.fs.tasksMu
+func (c *cgroup) applyFreezeCreditDeltaLocked(ctx context.Context, delta kernel.FreezeCreditDelta, notify bool) {
 	switch delta {
 	case kernel.FreezeCreditNone:
 	case kernel.FreezeCreditIssue:
-		if c.nrFreezeCredits.Add(1) == 1 { // +checklocksforce: caller holds fs.tasksMu
-			c.propagateHasCreditsLocked(ctx, true, notify) // +checklocksforce: caller holds fs.tasksMu
+		if c.nrFreezeCredits.Add(1) == 1 {
+			c.propagateHasCreditsLocked(ctx, true, notify)
 		}
 	case kernel.FreezeCreditRetract:
-		if c.nrFreezeCredits.Add(-1) == 0 { // +checklocksforce: caller holds fs.tasksMu
-			c.propagateHasCreditsLocked(ctx, false, notify) // +checklocksforce: caller holds fs.tasksMu
+		if c.nrFreezeCredits.Add(-1) == 0 {
+			c.propagateHasCreditsLocked(ctx, false, notify)
 		}
 	default:
 		panic(fmt.Sprintf("cgroup2fs: unknown FreezeCreditDelta %d", delta))
@@ -518,7 +520,7 @@ func applyFreezeCreditDeltaLocked(ctx context.Context, delta kernel.FreezeCredit
 func (c *cgroup) ApplyFreezeCreditDelta(ctx context.Context, delta kernel.FreezeCreditDelta) {
 	c.fs.tasksMu.Lock()
 	defer c.fs.tasksMu.Unlock()
-	applyFreezeCreditDeltaLocked(ctx, delta, c, true)
+	c.applyFreezeCreditDeltaLocked(ctx, delta, true)
 }
 
 // setControllersLocked modifies the set of enabled controllers for the children of the
@@ -693,7 +695,7 @@ func (c *cgroup) CanEnter(ctx context.Context, t *kernel.Task) (func(), func(), 
 		// Must be in this same tasksMu section as c.tasks[t]'s insertion,
 		// or a concurrent thaw could miss t and never freeze it.
 		delta, creditCg := t.ApplyFreezeTasksLocked(c, c.freezeOrderedLocked())
-		applyFreezeCreditDeltaLocked(ctx, delta, creditCg, true)
+		applyFreezeCreditToOwnerLocked(ctx, delta, creditCg, true)
 		c.fs.tasksMu.Unlock()
 
 		for _, ctrl := range curSet {
@@ -717,7 +719,7 @@ func (c *cgroup) Exit(ctx context.Context, t *kernel.Task) {
 	// SIGKILLed while frozen) and nothing else would resolve it.
 	// Applied inline: Exit() already holds fs.tasksMu.
 	delta, creditCg := t.ResolveFreezeCreditTasksLocked()
-	applyFreezeCreditDeltaLocked(ctx, delta, creditCg, true)
+	applyFreezeCreditToOwnerLocked(ctx, delta, creditCg, true)
 	c.fs.tasksMu.Unlock()
 
 	curSet := c.closestCtrls.Load()
@@ -837,8 +839,8 @@ func (c *cgroup) attach(ctx context.Context, actx *attachCtx) {
 		// must move old->new, which needs two (delta, cgroup) pairs: one
 		// retract, one issue.
 		delta1, cg1, delta2, cg2 := t.ApplyFreezeForMigrationTasksLocked(c, c.freezeOrderedLocked())
-		applyFreezeCreditDeltaLocked(ctx, delta1, cg1, true)
-		applyFreezeCreditDeltaLocked(ctx, delta2, cg2, true)
+		applyFreezeCreditToOwnerLocked(ctx, delta1, cg1, true)
+		applyFreezeCreditToOwnerLocked(ctx, delta2, cg2, true)
 	}
 
 	curSet := c.closestCtrls.Load()
@@ -1335,13 +1337,13 @@ func (c *cgroup) freeze(ctx context.Context, freezeRequested bool) error {
 	eff := c.freezeOrderedLocked()
 	for t := range c.tasks {
 		delta, creditCg := t.ApplyFreezeTasksLocked(c, eff)
-		applyFreezeCreditDeltaLocked(ctx, delta, creditCg, false)
+		applyFreezeCreditToOwnerLocked(ctx, delta, creditCg, false)
 	}
 	c.walkSubtreeLocked(func(child *cgroup) bool {
 		childEff := child.freezeOrderedLocked() // +checklocksforce: c.fs.tasksMu is locked
 		for t := range child.tasks {            // +checklocksforce: c.fs.tasksMu is locked
 			delta, creditCg := t.ApplyFreezeTasksLocked(child, childEff) // +checklocksforce: c.fs.tasksMu is locked
-			applyFreezeCreditDeltaLocked(ctx, delta, creditCg, false)
+			applyFreezeCreditToOwnerLocked(ctx, delta, creditCg, false)
 		}
 		return true
 	})
