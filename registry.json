@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:11:37+00:00",
+    "updatedAt": "2026-12-07T10:16:00+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8672,7 +8672,7 @@
       "title": "Represent the cgroup mode as a build setting",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-profile-setting",
       "group": "rbe",
-      "status": "Unit selection verified; container coordinator exhausted heap",
+      "status": "Standalone unit and systrap lifecycle controls passed",
       "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
@@ -8687,9 +8687,9 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reuse cached artifacts and run the existing systrap lifecycle test at a bounded job count on a coordinator with verified heap headroom. The Docker lane still needs the existing private-daemon source and declared image producers; retain that separate dependency.",
-        "recheckCondition": "A changed coordinator concurrency or heap configuration reaches the actual lifecycle test, and the Docker fixture dependencies are present on a reusable source projection.",
-        "observedAt": "2026-12-07T10:11:37+00:00",
+        "nextAction": "Integrate the existing private Docker daemon and image producers before qualifying the Docker cgroup-v1 fixture on this source. Use bounded coordinator concurrency for qualification and retain the independent KVM requirements.",
+        "recheckCondition": "A reviewed fork projection supplies the maintained private daemon and images, and the existing Docker cgroup-v1 fixture can run under the standalone profile.",
+        "observedAt": "2026-12-07T10:16:00+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
           "base": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
@@ -8700,7 +8700,9 @@
           "unitSelection": "All 11 ordered target patterns and both tag filters match the previous Make recipe after normalizing relative label syntax.",
           "containerQualification": {
             "invocation": "https://app.buildbuddy.io/invocation/a33a643e-5929-4261-a3f0-e612b4fead57",
-            "outcome": "Bazel analyzed the container target, then exhausted Java heap at 4,319 of 5,191 actions on the 400-job configuration. The lifecycle test did not start."
+            "outcome": "Bazel analyzed the container target, then exhausted Java heap at 4,319 of 5,191 actions on the 400-job configuration. The lifecycle test did not start.",
+            "recoveryInvocation": "https://app.buildbuddy.io/invocation/7acd6082-0b4f-4277-a786-ae9d02669f07",
+            "recoveryOutcome": "Same source and lifecycle filter passed on systrap with fresh test execution, legacy controller output, and cleanup. The 7.63 GB coordinator used a 4 GiB Java heap and 50 jobs. Bazel finished in 95.232 seconds with 2,712 remote cache hits. No KVM or full container suite claim."
           }
         }
       },
@@ -194859,5 +194861,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:11:37+00:00"
+  "updatedAt": "2026-12-07T10:16:00+00:00"
 }
