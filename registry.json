@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T18:47:48+00:00",
+    "updatedAt": "2026-12-07T18:53:32+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -213,18 +213,19 @@
       "title": "Keep LISAFS communicator ownership in the RPC",
       "url": "https://github.com/tamird/gvisor/commit/5dc5a40a5",
       "group": "analysis",
-      "status": "Targeted qualification",
+      "status": "Functional tests and strict Checklocks passed",
       "head": "5dc5a40a541ec67613ec1a5c34624826b9127968",
       "followup": {
         "owner": "root",
         "sourceHead": "5dc5a40a541ec67613ec1a5c34624826b9127968",
-        "observedAt": "2026-12-07T18:47:48+00:00",
-        "disposition": "The RPC now keeps the socket lock and deferred unlock in the same branch, and defers channel release in the alternate branch. All 11 LISAFS tests and NoGo targets passed; the unrelated stale runsc/fsgofer pattern caused a nonzero invocation.",
-        "nextAction": "Validate the current gofer consumer and the precursor with function-wide ignores disabled, then qualify the RPC benchmark and seek independent review.",
-        "recheckCondition": "Terminal functional and analysis qualification or a stable performance control.",
-        "qualification": "https://app.buildbuddy.io/invocation/a0ea32a8-3c8d-45d3-9ad7-e99d02877e4f"
+        "observedAt": "2026-12-07T18:53:32+00:00",
+        "disposition": "The RPC acquires and releases the socket lock lexically. All 11 LISAFS tests and NoGo targets passed on the standalone source. The strict projection 4b4a9e720 passed LISAFS NoGo and both actual Gofer consumer tests with function-wide ignores removed.",
+        "nextAction": "Qualify the existing RPC benchmark and complete independent review, then put the standalone precursor up for contributor review.",
+        "recheckCondition": "Stable paired benchmark result or adversarial review.",
+        "qualification": "https://app.buildbuddy.io/invocation/a0ea32a8-3c8d-45d3-9ad7-e99d02877e4f",
+        "strictProof": "https://app.buildbuddy.io/invocation/0c0cdc84-5b3b-4a79-97df-39f6abd5a06d"
       },
-      "updatedAt": "2026-12-07T18:47:48+00:00"
+      "updatedAt": "2026-12-07T18:53:32+00:00"
     },
     {
       "id": "pr:15149",
