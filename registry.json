@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:59:41.678+00:00",
+    "updatedAt": "2026-12-07T21:03:40.229+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -96428,7 +96428,7 @@
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T20:59:41.678+00:00",
+      "updatedAt": "2026-12-07T21:03:40.229+00:00",
       "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4087 passed. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
       "evidence": [
         {
@@ -96622,8 +96622,8 @@
         "owner": "root",
         "sourceHead": "6cbf65d595540634b02df1fcd7422fefa80311f1",
         "observedAt": "2026-12-07T20:59:41.678+00:00",
-        "disposition": "First Pass 4300 found a compile failure in the landed receive-buffer regression fixture, which still invokes the previous dispatcher API.",
-        "nextAction": "Use the terminal fdbased unit and NoGo evidence to review the fixture-only amendment. Existing performance coverage remains attached to the unchanged executable patch.",
+        "disposition": "The receive-buffer regression test now uses the explicit synchronous processor API. The test still verifies packet counts and sizes across a release. The full fdbased test target and its NoGo target passed on the hermetic projection. Two independent reviewers found no blockers.",
+        "nextAction": "Review the exact test-only amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -96638,7 +96638,7 @@
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal remote run or a native source/review change.",
+        "recheckCondition": "Contributor review or published head change.",
         "curatedAt": "2026-12-05T22:33:37.567886+00:00",
         "attentionDispositions": [
           {
@@ -96923,6 +96923,17 @@
         "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
         "preparedHead": "99628869e942d4c4320fc6c96d6bdf88ff10e740",
         "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "295cd23731f8c89cef07d64c9f5306ff7f0d7e85",
+        "baseHead": "6cbf65d595540634b02df1fcd7422fefa80311f1",
+        "url": "https://github.com/tamird/gvisor/commit/295cd2373",
+        "title": "Amend #17131 to fix the receive-buffer regression fixture",
+        "summary": "The receive-buffer regression test now uses the explicit synchronous processor API. The test still verifies packet counts and sizes across a release. The full fdbased test target and its NoGo target passed on the hermetic projection. Two independent reviewers found no blockers.",
+        "body": "First Pass 4300 found that the receive-buffer regression test added in #17929 still used the old dispatcher API. Update the fixture and close its eventfd. Only endpoint_test.go differs from the published revision.\n\nhttps://app.buildbuddy.io/invocation/fde6b3a5-3ade-4564-b86d-3215a24af05b\n\n```sh\ngit range-diff 6cbf65d59^! 295cd2373^!\n```",
+        "requestedAt": "2026-12-07T21:03:40.229+00:00"
       }
     },
     {
