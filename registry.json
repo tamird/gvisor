@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:02:47.689Z",
+    "updatedAt": "2026-12-07T02:06:54.321Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141656,13 +141656,29 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "004add9051faca9c751bd0bd57757536e65738d6",
+      "head": "7fcdaa3b4563f73478368022f19be8097bef8d83",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
+      "url": "https://github.com/tamird/gvisor/compare/004add9051faca9c751bd0bd57757536e65738d6...7fcdaa3b4563f73478368022f19be8097bef8d83",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:57:16.242Z",
-      "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
+      "updatedAt": "2026-12-07T02:06:54.321Z",
+      "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
+        {
+          "label": "Standalone native NoGo migration",
+          "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051"
+        },
+        {
+          "label": "Review all 47 analyzer commits",
+          "url": "https://github.com/tamird/gvisor/compare/004add9051faca9c751bd0bd57757536e65738d6...7fcdaa3b4563f73478368022f19be8097bef8d83"
+        },
+        {
+          "label": "AMD64 NoGo corpus",
+          "url": "https://app.buildbuddy.io/invocation/84f28a25-bf45-43d9-8725-16305468122d"
+        },
+        {
+          "label": "ARM64 NoGo corpus",
+          "url": "https://app.buildbuddy.io/invocation/1606a31d-6c5e-48c1-968c-46e0f51c14ba"
+        },
         {
           "label": "Focused asmdecl qualification with supplier fix",
           "url": "https://app.buildbuddy.io/invocation/ee82496b-dc44-40d8-b634-77da717f6558"
@@ -141728,7 +141744,7 @@
           "url": "https://app.buildbuddy.io/invocation/2ffd0be0-a240-43b2-8eba-0dafd6e1e683"
         },
         {
-          "label": "Review all 48 commits",
+          "label": "Historical 48-commit comparison",
           "url": "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...602ff30914d5ff455846ac55ed3c05c40deb8a8a"
         },
         {
@@ -142112,11 +142128,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "004add9051faca9c751bd0bd57757536e65738d6",
+        "sourceHead": "7fcdaa3b4563f73478368022f19be8097bef8d83",
         "curatedAt": "2026-12-06T21:24:03.088Z",
-        "stage": "Native driver migration",
-        "nextAction": "Advance the native NoGo corpus and analyzer suite on the qualified fork integration while upstream reviews proceed. Retain separate feedback and publication tracking for each prerequisite.",
-        "recheckCondition": "Combined corpus result, changed supplier head, or substantive upstream feedback.",
+        "stage": "Native-first analyzer qualification",
+        "nextAction": "Review the standalone migration and analyzer series with their current supplier prerequisites. Preserve separate runtime and performance gates for relevant changes.",
+        "recheckCondition": "Review feedback, changed supplier pin, or new source.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
           "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
@@ -142146,8 +142162,8 @@
           "https://app.buildbuddy.io/invocation/f7a80b8f-5723-411d-ae99-78e4ea7b5dc9"
         ],
         "investigation": "investigation:repository-lint",
-        "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-        "qualifiedSource": "5534ed783d4029b3efa82347441705d478c451e4",
+        "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
+        "qualifiedSource": "c56942e1cd416df9ff29fc05a9c36f56a2b6e4b6",
         "qualificationReuse": {
           "source": "4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
           "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -142320,7 +142336,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "The first cutover uses merged rules_go #4822. gVisor #18254, #18255, #18256 and #18258 are open. Additional supplier work gates the assembly, SDK-archive and analyzer-suite migrations rather than the initial seven-check scope.",
+        "disposition": "Both repaired corpus runs passed 900 of 900. The tested tree equals this review range plus the hermetic compiler and RBE overlay.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -143101,7 +143117,7 @@
           "supplier": "https://github.com/gvisor/gvisor/pull/16868"
         },
         "observedAt": "2026-12-07T00:15:23.399Z",
-        "ref": "review/nogo-native-asmdecl",
+        "ref": "review/x-tools-native-first",
         "supplierIntegration": {
           "owner": "root",
           "source": "https://github.com/tamird/gvisor/commit/d7ea93c14",
@@ -143145,8 +143161,8 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Consume both repaired corpus results to check transitive dependents.",
-          "recheckCondition": "Repaired dual-ISA corpus reaches terminal state.",
+          "nextAction": "Review the standalone migration and analyzer series with their current supplier prerequisites. Preserve separate runtime and performance gates for relevant changes.",
+          "recheckCondition": "Review feedback, changed supplier pin, or new source.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
@@ -143200,15 +143216,15 @@
           "nativeFirst": {
             "owner": "root",
             "migration": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
-            "source": "https://github.com/tamird/gvisor/compare/004add9051...7fcdaa3b4",
+            "source": "https://github.com/tamird/gvisor/compare/004add9051faca9c751bd0bd57757536e65738d6...7fcdaa3b4563f73478368022f19be8097bef8d83",
             "qualificationSource": "https://github.com/tamird/gvisor/commit/c56942e1c",
             "evidence": [
               "https://app.buildbuddy.io/invocation/cbc1fa65-ff06-44fe-a4d7-bfe1cb463a73",
               "https://app.buildbuddy.io/invocation/fdf06eb8-9e64-474a-ba52-86794557fa21"
             ],
-            "disposition": "Both earlier runs passed 798 of 900 and hit the same source failures. The repair passed targeted KVM, sandbox, VFS and overlay NoGo and is folded into the owning analyzer commits in this range.",
-            "nextAction": "Consume both repaired corpus results to check transitive dependents.",
-            "recheckCondition": "Repaired dual-ISA corpus reaches terminal state.",
+            "disposition": "Both repaired corpus runs passed 900 of 900. The tested tree equals this review range plus the hermetic compiler and RBE overlay.",
+            "nextAction": "Review the standalone migration and analyzer series with their current supplier prerequisites. Preserve separate runtime and performance gates for relevant changes.",
+            "recheckCondition": "Review feedback, changed supplier pin, or new source.",
             "corpus": [
               "https://app.buildbuddy.io/invocation/7ea3375c-66bf-42bc-80ef-841eb7fbc7c7",
               "https://app.buildbuddy.io/invocation/0c0ca9fc-317a-42c1-a8df-5ac941deeaf4"
@@ -143217,9 +143233,9 @@
               "owner": "root",
               "source": "https://github.com/tamird/gvisor/commit/c56942e1c",
               "evidence": "https://app.buildbuddy.io/invocation/886ebf13-2aa9-4a45-bc0c-49328fe3a63a",
-              "nextAction": "Consume both repaired corpus results to check transitive dependents.",
-              "recheckCondition": "Repaired dual-ISA corpus reaches terminal state.",
-              "disposition": "All four targeted NoGo checks passed. The review range matches the tested fixes; toolchain overlay stays in the qualification branch.",
+              "nextAction": "Review the standalone migration and analyzer series with their current supplier prerequisites. Preserve separate runtime and performance gates for relevant changes.",
+              "recheckCondition": "Review feedback, changed supplier pin, or new source.",
+              "disposition": "Four targeted checks and both full NoGo corpus runs passed.",
               "corpus": [
                 "https://app.buildbuddy.io/invocation/84f28a25-bf45-43d9-8725-16305468122d",
                 "https://app.buildbuddy.io/invocation/1606a31d-6c5e-48c1-968c-46e0f51c14ba"
@@ -143236,7 +143252,7 @@
           }
         }
       },
-      "ref": "review/nogo-native-asmdecl"
+      "ref": "review/x-tools-native-first"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -194061,5 +194077,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:02:47.689Z"
+  "updatedAt": "2026-12-07T02:06:54.321Z"
 }
