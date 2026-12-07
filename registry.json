@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:18:16.704Z",
+    "updatedAt": "2026-12-07T02:24:47.270Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143260,18 +143260,20 @@
             "failure": "https://buildkite.com/gvisor/first-pass/builds/4168",
             "candidate": "https://github.com/tamird/gvisor/commit/269249b97",
             "evidence": "https://app.buildbuddy.io/invocation/6dc38409-99d4-455b-b69f-1b8fdd495789",
-            "disposition": "First Pass exposed three outdated Staticcheck suppression patterns and two deprecated HTTP test dialers. The one-commit fork candidate carries the source fixes from the qualified analyzer stack and removes the unused Bazel dependency.",
-            "nextAction": "Verify the affected NoGo and functional tests, then present the exact amendment for review.",
-            "recheckCondition": "Focused BuildBuddy run completes or upstream source changes."
+            "disposition": "AMD64: all six affected NoGo targets and both HTTP tests passed. Repository Goimports passed. Repository Buildifier stopped on pre-existing formatting in the qualification-only systrap overlay before ARM64 ran.",
+            "nextAction": "Consume the independent ARM64 and scoped Buildifier gates before asking for amendment review.",
+            "recheckCondition": "Recovered ARM64 and scoped Buildifier run completes.",
+            "arm64AndFormatting": "https://app.buildbuddy.io/invocation/6b1191b2-48bd-431c-a7fc-ecefc11ffc9f"
           },
           "rulesGo": {
             "owner": "root",
             "pr": "https://github.com/gvisor/gvisor/pull/18258",
             "head": "166ec7d383659df4d2d6435fd7ec33c1adafd90a",
             "failure": "https://buildkite.com/gvisor/first-pass/builds/4166",
-            "disposition": "NoGo reached 898 of 899 with the last test still scheduled when the job timed out. The unit shard separately timed out during TestTruncatedStreams/wire on the last attempt. The log does not establish a source regression.",
-            "nextAction": "Assess the existing baseline for the state and boot timeout signatures before choosing a scoped qualification or requesting a retry.",
-            "recheckCondition": "Matching baseline or new exact-head First Pass result."
+            "disposition": "Before the comment-only amendment, First Pass 4165 passed after retrying the same 60-second state-test timeout. The current NoGo job timed out with 898 of 899 complete and its last test scheduled. There is no demonstrated source regression.",
+            "nextAction": "Retain the passing comment-equivalent baseline and follow the current required check. Do not change source solely for the timeout.",
+            "recheckCondition": "New exact-head First Pass result or substantive source feedback.",
+            "baseline": "https://buildkite.com/gvisor/first-pass/builds/4165"
           }
         }
       },
@@ -194110,5 +194112,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:18:16.704Z"
+  "updatedAt": "2026-12-07T02:24:47.270Z"
 }
