@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:01:32.494+00:00",
+    "updatedAt": "2026-12-07T22:16:32.022Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139562,14 +139562,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "b01b745369b50267ba3d18cf9ab685f68441d548",
       "status": "open",
-      "summary": "Native checks and First Pass passed on the published stack at b01b74536. The PR is mergeable and awaiting maintainer review.",
-      "updatedAt": "2026-12-06T07:09:08.813430+00:00",
+      "summary": "First Pass passed on the open, mergeable PR. The fork revision addressing Ayush’s interface map key finding passed the Checklocks suite and is ready for source review.",
+      "updatedAt": "2026-12-07T22:16:32.022Z",
       "followup": {
         "owner": "root",
-        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
-        "nextAction": "Respond to maintainer review when it arrives.",
-        "recheckCondition": "New feedback, head change, or required-check regression.",
-        "curatedAt": "2026-12-06T07:09:08.813430+00:00",
+        "disposition": "Interface map key feedback addressed by qualified fork candidate 6f1db59a74.",
+        "nextAction": "Tamir reviews the exact candidate. Root folds approved source into the existing stack and replies to Ayush.",
+        "recheckCondition": "Tamir’s decision, a new review finding, or a published head change.",
+        "curatedAt": "2026-12-07T22:16:32.022Z",
         "sourceHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -140107,7 +140107,19 @@
           "label": "Exact head b01b74536: First Pass 4097 passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4097"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "b01b745369b50267ba3d18cf9ab685f68441d548",
+        "url": "https://github.com/tamird/gvisor/commit/6f1db59a7",
+        "title": "Review the interface map key fix for #18042",
+        "summary": "Keep different dynamic key types distinct when Checklocks resolves map entries.",
+        "body": "Checklocks now uses the boxed SSA value for interface map keys. This prevents a lock on one entry from authorizing an unlock of another entry with a different dynamic key type. Independently boxed equal keys may be treated as distinct. The existing Checklocks suite passed on BuildBuddy and independent review found no blocker.\n\nhttps://app.buildbuddy.io/invocation/b80b5b1a-394d-4d01-b09a-0f8e0a3422ad\n\n```sh\ngit show 6f1db59a74\n```",
+        "reviewCommand": "git show 6f1db59a74",
+        "requestedAt": "2026-12-07T22:16:32.022Z",
+        "head": "6f1db59a74423550e60220a86c21aecf3de7041d"
+      }
     },
     {
       "id": "pr:18044",
