@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T13:09:14+00:00",
+    "updatedAt": "2026-12-07T13:35:57+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,7 +251,7 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T13:09:14+00:00",
+      "updatedAt": "2026-12-07T13:35:57+00:00",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
@@ -8726,7 +8726,7 @@
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
       "status": "Published as #18271",
-      "updatedAt": "2026-12-07T13:09:14+00:00",
+      "updatedAt": "2026-12-07T13:35:57+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
@@ -46164,13 +46164,13 @@
       "group": "bazel",
       "status": "open",
       "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-07T13:09:14+00:00",
+      "updatedAt": "2026-12-07T13:35:57+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
         "observedAt": "2026-11-18T09:21:28.062516+00:00",
         "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-        "nextAction": "Admit the pinned AMD64 archive on the existing benchmark worker. Run same-source stability control on the original startup and syscall workloads before building or timing a matched current-base legacy archive.",
+        "nextAction": "Review the terminal paired AMD64 legacy-versus-rules_go comparison, report benchstat and paired intervals, and examine any resolved difference before source delivery.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46273,7 +46273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Terminal same-source timing control or a change to the candidate, compiler prerequisites, or worker placement.",
+        "recheckCondition": "The already dispatched matched runtime comparison finishes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47651,7 +47651,7 @@
           "state": "All eight coverage products built across the fork-only qualification configurations. The ARM64 header compatibility patch passed the GNU and musl stub builds, and both static race binaries then linked with LLVM musl. Runtime parity, independent source review and matched performance validation remain open.",
           "preflight": "https://app.buildbuddy.io/invocation/762c4e23-f0d9-4028-9cc9-6bb6e770e093",
           "ambientCompilerBuild": "https://app.buildbuddy.io/invocation/9a2c2f98-f5dd-436d-8368-f8fdc20e79d0",
-          "observedAt": "2026-12-07T13:04:02+00:00",
+          "observedAt": "2026-12-07T13:35:57+00:00",
           "amd64PlainBuild": "https://app.buildbuddy.io/invocation/70927de2-c867-477c-8916-6d9f8c421767",
           "amd64RaceBuild": "https://app.buildbuddy.io/invocation/fc5c75f6-42a7-4cc1-adf9-34b13b5f4543",
           "arm64CrossBuild": "https://app.buildbuddy.io/invocation/18763fa5-68ef-47bc-96ec-baa3d47f8a4b",
@@ -47684,6 +47684,33 @@
             "sha256": "67a29f32ffc4234c4a5502157a3aebdd56d3976d49e77984d0d46c9e3323e16d",
             "bytes": 46081942,
             "state": "Canonical AMD64 coverage archive built and passed bzip2 integrity verification. This is the same-source control input. The previous legacy archive was built on an older source base."
+          },
+          "amd64PerformanceControl": {
+            "preflight": "https://app.buildbuddy.io/invocation/37fecfb1-c2be-4160-8972-f5985a65781e",
+            "raw": "https://app.buildbuddy.io/invocation/38ae3000-89f5-45c3-824a-f83889cac2a8",
+            "benchstat": "https://app.buildbuddy.io/invocation/b652207f-a5e0-4727-b39e-ed2dbbf717b1",
+            "state": "24 alternating fresh same-source pairs completed on one AMD64 Firecracker worker with runsc pinned to CPUs 2 and 3. Worker Python failed postprocessing after emitting both complete raw files. Recovered results include zero and lie inside the ±5% admission band for all three rows.",
+            "paired95PercentIntervals": {
+              "StartupEmpty": [
+                -2.072,
+                3.326
+              ],
+              "getpid": [
+                -0.128,
+                0.92
+              ],
+              "getpidopt": [
+                -0.645,
+                0.707
+              ]
+            }
+          },
+          "legacyOpaqueArchive": {
+            "source": "https://github.com/tamird/gvisor/commit/4251710b8",
+            "build": "https://app.buildbuddy.io/invocation/834c92db-c015-49fd-9308-a23b31007a33",
+            "sha256": "36704a17ea275952969198494c0fc92de467f98f81aaf4f42a65596ac5af9577",
+            "bytes": 64138312,
+            "state": "Canonical archive passed compression integrity verification. The legacy and candidate source trees differ by exactly the coverage migration patch ID."
           }
         }
       },
@@ -132478,7 +132505,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T13:09:14+00:00",
+      "updatedAt": "2026-12-07T13:35:57+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -141773,7 +141800,7 @@
       "group": "rbe",
       "status": "open",
       "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T13:09:14+00:00",
+      "updatedAt": "2026-12-07T13:35:57+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
@@ -194948,5 +194975,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T13:09:14+00:00"
+  "updatedAt": "2026-12-07T13:35:57+00:00"
 }
