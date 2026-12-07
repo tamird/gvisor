@@ -59,6 +59,8 @@ sh_test(
         ":cgroup_v1_docker_config",
         "//test/root:root_test",
     ],
+    # dockerd resolves iptables and modprobe through PATH.
+    env = {"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"},
     exec_properties = CGROUP_V1_TEST_PROPERTIES,
     tags = [
         "manual",
