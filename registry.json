@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:50:25.811Z",
+    "updatedAt": "2026-12-07T05:57:19.152Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -19857,7 +19857,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-05T19:18:28.999513+00:00",
-      "summary": "Exact15634 RACK remote proof remains. Full PacketImpact81/82 AMD64 and80/82 ARM64: native TCP assertion reproduced without SACK delta; ARM baseline/exact-source isolates passed71.4s, so full-suite IPv6 remains environment/suite-sensitive, not82/82. Standalone worker waits policy/native-TCP diagnosis;275 throughput hold separate.",
+      "summary": "Public #15634 still conflicts. Fork revision 7a2259894 is the previously measured, API-preserving patch rebased unchanged. Both architectures also passed the focused alternative repair; that variant is superseded. The measured patch remains held on lossy throughput (-2.99% by benchstat; paired interval -5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
@@ -20018,10 +20018,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Public f11f74a17 conflicts with the landed lazy SACK scoreboard allocation. Fork candidate 8c1cea47b preserves lazy allocation and handles absent trees in both added readers. Focused AMD64 correctness and NoGo passed. Earlier PacketImpact worker and throughput holds still apply.",
+        "disposition": "Public #15634 still conflicts. Fork revision 7a2259894 is the previously measured, API-preserving patch rebased unchanged. Both architectures also passed the focused alternative repair; that variant is superseded. The measured patch remains held on lossy throughput (-2.99% by benchstat; paired interval -5.025% to +1.042%).",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
-        "observedAt": "2026-12-07T05:50:25.811Z",
-        "nextAction": "Review the incremental nil-tree adaptation and qualify current inputs where prior PacketImpact and performance evidence does not carry. Keep prior standalone worker/policy hold. This repair needs source review before updating the PR.",
+        "observedAt": "2026-12-07T05:57:19.152Z",
+        "nextAction": "Use 7a2259894 as the source reference. Resolve the observed loss-recovery throughput signal with a concrete changed implementation or measurement input before another timing study. Keep the standalone PacketImpact worker policy gate separate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -20062,10 +20062,12 @@
           "https://github.com/tamird/gvisor/actions/runs/45729863445/artifacts/15076018902",
           "https://github.com/tamird/gvisor/commit/8c1cea47b",
           "https://app.buildbuddy.io/invocation/36f899d9-ffe5-4639-819d-a43f55856007",
-          "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234"
+          "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234",
+          "https://app.buildbuddy.io/invocation/626a1eb7-0a4b-4d3a-85c3-3cad177ceca3",
+          "https://github.com/tamird/gvisor/commit/7a2259894"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Original PacketImpact owner terminal reporting result or substantive source/performance diagnosis.",
+        "recheckCondition": "A concrete loss-recovery change or measurement-control defect, a public source change, or a changed PacketImpact worker prerequisite.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -20250,7 +20252,15 @@
             },
             "scope": "Current-source matched result, no equivalence/delivery or unchanged benchmark retry; throughput signal and paired uncertainty retain hold"
           },
-          "scope": "Current functional/products admitted, remaining same-worker current-source calibration and conditional A/B. No publication/DCO decision yet"
+          "scope": "Current functional/products admitted, remaining same-worker current-source calibration and conditional A/B. No publication/DCO decision yet",
+          "patchEquivalentRefresh": {
+            "head": "7a22598940d719c8bdf89b111cc5747184739598",
+            "url": "https://github.com/tamird/gvisor/commit/7a2259894",
+            "priorSource": "2751529b7fef2c9c386d98c1564a5ecd5a011285",
+            "patchId": "cdfa0ccd42dd94252482b452879278d5147a4e6b",
+            "base": "4db828fa16",
+            "evidenceScope": "Parents match in TCP, PacketImpact, and benchmark source paths. Reuse the earlier source-scoped correctness and measurement evidence, including the adverse lossy-throughput signal."
+          }
         },
         "currentPacketImpact": {
           "projection": "f52b8f8e2c",
@@ -20381,9 +20391,10 @@
           "projection": "a30d884898d1834f81bf4f70fe44d96f492aa023",
           "evidence": [
             "https://app.buildbuddy.io/invocation/36f899d9-ffe5-4639-819d-a43f55856007",
-            "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234"
+            "https://app.buildbuddy.io/invocation/bde199cf-3fb6-4f0d-a833-da4eae9e1234",
+            "https://app.buildbuddy.io/invocation/626a1eb7-0a4b-4d3a-85c3-3cad177ceca3"
           ],
-          "result": "AMD64 TCP unit, NoGo, RACK e2e and SACK scoreboard e2e passed. The first invocation exited 1 for a scoreboard label in the wrong package; the corrected label passed independently."
+          "result": "AMD64 TCP unit, NoGo, RACK e2e and SACK scoreboard e2e passed. The first invocation exited 1 for a scoreboard label in the wrong package; the corrected label passed independently. ARM64 passed all four targets. This exploratory revision is superseded by the existing API-preserving patch."
         }
       },
       "outreachReviewClock": {
@@ -20418,7 +20429,7 @@
         "priorOwner": "netstack owner",
         "historicalOutreachClockHead": "679d14eed77a4ce6029065d88248c8ce0902c270"
       },
-      "recheckCondition": "Candidate review, changed PacketImpact worker or throughput evidence, or public source changes."
+      "recheckCondition": "A concrete loss-recovery change or measurement-control defect, a public source change, or a changed PacketImpact worker prerequisite."
     },
     {
       "id": "pr:15618",
@@ -194514,5 +194525,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:50:25.811Z"
+  "updatedAt": "2026-12-07T05:57:19.152Z"
 }
