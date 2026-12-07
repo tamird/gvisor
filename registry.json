@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T14:33:36+00:00",
+    "updatedAt": "2026-12-07T14:39:45+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -34825,8 +34825,8 @@
       "url": "https://github.com/tamird/gvisor/commit/768579797",
       "group": "bazel",
       "status": "Waiting for the package release and #17168",
-      "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "Tcpdump resource relocation and scoped image/runtime/package qualification are complete. Distro revision768579797 still requires #17168 and a usable BCR release containing rules_distroless #294; #294/BCR#11526 remain open. Even v0.11.2 lacks the required package inventory mechanism. The separate original source-built approval is preserved; no upstream PR is open.",
+      "updatedAt": "2026-12-07T14:39:45+00:00",
+      "summary": "Tcpdump image and package qualification is retained. The distro-backed revision still requires #17168 and a release of rules_distroless with #294. The proposed 0.11.1 registry update was abandoned by its maintainer; released 0.11.2 does not include the inventory fix.",
       "links": [
         {
           "label": "Signed Ubuntu package revision",
@@ -34872,9 +34872,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "768579797b0d15dedee7b974dde31d09e529a152",
-        "observedAt": "2026-11-09T21:42:44+00:00",
-        "disposition": "Tcpdump resource relocation and scoped image/runtime/package qualification are complete. Distro revision768579797 still requires #17168 and a usable BCR release containing rules_distroless #294; #294/BCR#11526 remain open. Even v0.11.2 lacks the required package inventory mechanism. The separate original source-built approval is preserved; no upstream PR is open.",
-        "nextAction": "Retain completed resource relocation, image/runtime/package evidence and the separate original source-built approval. Distro revision768579797 remains blocked by #17168 and a usable BCR release containing rules_distroless #294. #294 and BCR #11526 remain OPEN; released v0.11.2 still selects only root package controls and lacks package_controls.bzl, so the supplier-inventory prerequisite is not satisfied by that newer tag. No resource replay, automatic retry or upstream opening.",
+        "observedAt": "2026-12-07T14:39:45+00:00",
+        "disposition": "Tcpdump image and package qualification is retained. The distro-backed revision still requires #17168 and a release of rules_distroless with #294. The proposed 0.11.1 registry update was abandoned by its maintainer; released 0.11.2 does not include the inventory fix.",
+        "nextAction": "Follow the open #294 supplier fix and #17168. Reuse the existing image evidence; compare installed-package inventory after a compatible release.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42703973355/artifacts/13713441827",
           "https://github.com/bazel-contrib/rules_distroless/pull/294",
@@ -34893,7 +34893,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "The named APT/shared-base or supplier/#17168 prerequisite advances, or actual source/publication evidence changes. Preserve exact-source approvals and independent holds.",
+        "recheckCondition": "A compatible rules_distroless release appears or #17168 advances.",
         "curatedAt": "2026-11-26T06:25:44.630702+00:00",
         "imageResourceReconciliation": {
           "observedAt": "2026-11-26T06:18:56.196579+00:00",
@@ -120902,8 +120902,8 @@
       "url": "https://github.com/google/gvisor/pull/17457",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T14:23:53+00:00",
-      "summary": "The native installation guide was rebased without changing its patch. First Pass 4242 is pending after the previous quota rejection. Milan’s review on recommending native Bazel remains open.",
+      "updatedAt": "2026-12-07T14:39:45+00:00",
+      "summary": "First Pass 4242, DCO and all applicable GitHub checks passed after the patch-equivalent refresh. Milan’s review on recommending native Bazel remains open.",
       "evidence": [
         {
           "label": "Tamir’s response to Milan",
@@ -120949,9 +120949,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "09939ef4109b8188efaa18d77638ef39699b3d45",
-        "observedAt": "2026-12-07T14:23:53+00:00",
-        "disposition": "The native installation guide was rebased without changing its patch. First Pass 4242 is pending after the previous quota rejection. Milan’s review on recommending native Bazel remains open.",
-        "nextAction": "Follow First Pass 4242 and Milan’s response; the builder image cleanup still depends on this guide and the default LLVM compiler.",
+        "observedAt": "2026-12-07T14:39:45+00:00",
+        "disposition": "First Pass 4242, DCO and all applicable GitHub checks passed after the patch-equivalent refresh. Milan’s review on recommending native Bazel remains open.",
+        "nextAction": "Follow Milan’s response to the existing review discussion. The builder image cleanup also depends on the default LLVM compiler transition.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17457#issuecomment-6797781489",
           "https://github.com/google/gvisor/pull/17457#pullrequestreview-5854594654",
@@ -120963,7 +120963,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1581#01a1eae4-3cbd-4069-917e-fa4c3c346942"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass completes or the reviewer responds.",
+        "recheckCondition": "Milan responds, another maintainer reviews, or the PR state changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -120988,11 +120988,12 @@
             }
           }
         ],
-        "stage": "Published; required check and maintainer review pending",
+        "stage": "Required CI passed; maintainer review pending",
         "latestRefresh": {
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/4242",
           "notice": "https://github.com/gvisor/gvisor/pull/17457#issuecomment-7485010922",
-          "rangeDiff": "git range-diff be26d2b54^! 09939ef41^!"
+          "rangeDiff": "git range-diff be26d2b54^! 09939ef41^!",
+          "firstPassState": "SUCCESS"
         }
       },
       "settledReviews": [
