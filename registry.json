@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T14:09:15+00:00",
+    "updatedAt": "2026-12-07T14:14:14+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -46158,19 +46158,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/declared-go-coverage",
-      "head": "c71526cea11bd81898c588264c0940d1fb33e511",
+      "head": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
       "title": "Build runsc and Sentry coverage binaries with rules_go",
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
       "status": "open",
-      "summary": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-      "updatedAt": "2026-12-07T13:45:40+00:00",
+      "summary": "Published the rules_go coverage revision with DCO. All four variants linked on both architectures. ARM64 KCOV reported Sentry and generated protobuf coverage. Matched AMD64 startup and getpid showed no detectable change; getpidopt measured +0.32% (paired 95% interval −0.05% to +0.81%).",
+      "updatedAt": "2026-12-07T14:14:14+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "c71526cea11bd81898c588264c0940d1fb33e511",
-        "observedAt": "2026-11-18T09:21:28.062516+00:00",
-        "disposition": "AMD64 Sentry coverage at dc5cbb417 retains every legacy source position, including 2,418 generated protobuf positions per mode. Normal: 118,616 to 118,618. Race: 118,618 to 118,620. Each mode adds two positions in the shim and Sentry main. Performance qualification remains held after measured syscall-control drift.",
-        "nextAction": "Tamir reviews the exact amendment. After approval, add DCO, verify the PR ref against its expected old head, and publish. Reuse the matched build and runtime evidence.",
+        "sourceHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
+        "observedAt": "2026-12-07T14:14:14+00:00",
+        "disposition": "Published the rules_go coverage revision with DCO. All four variants linked on both architectures. ARM64 KCOV reported Sentry and generated protobuf coverage. Matched AMD64 startup and getpid showed no detectable change; getpidopt measured +0.32% (paired 95% interval −0.05% to +0.81%).",
+        "nextAction": "Follow Etienne’s re-request and current-head CI.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -46273,7 +46273,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Tamir’s source decision, change to the public head or target base, or substantive maintainer feedback.",
+        "recheckCondition": "A new review or required check completes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -47735,6 +47735,13 @@
               ]
             }
           }
+        },
+        "stage": "Published; maintainer review and CI pending",
+        "latestContributorDecision": {
+          "approvedHead": "8a954441aee27dd27734e72dccf5f488271aadd8",
+          "publishedHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
+          "reviewerNotice": "https://github.com/gvisor/gvisor/pull/16507#issuecomment-7484736362",
+          "benchstat": "https://app.buildbuddy.io/invocation/c5b19410-efa3-40ab-b286-01f3e10c74bf"
         }
       },
       "evidence": [
@@ -47917,17 +47924,7 @@
           "https://github.com/tamird/gvisor/commit/c71526cea11bd81898c588264c0940d1fb33e511"
         ]
       },
-      "recheckCondition": "A concrete worker/control improvement, new source or reviewer feedback.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "8a954441aee27dd27734e72dccf5f488271aadd8",
-        "baseHead": "c71526cea11bd81898c588264c0940d1fb33e511",
-        "url": "https://github.com/tamird/gvisor/commit/8a954441a",
-        "title": "Amend #16507 for declared coverage builds",
-        "summary": "The refresh removes the landed patched-SDK path and keeps the dedicated coverage job, generated protobuf instrumentation, and the four manual targets. Both architecture build matrices and ARM64 KCOV and report checks passed on the fork compiler stack. Independent source review found no blockers.",
-        "body": "git range-diff c71526cea^! 8a954441a^!\n\nMatched AMD64 benchstat https://app.buildbuddy.io/invocation/c5b19410-efa3-40ab-b286-01f3e10c74bf\n\nStartup and getpid were indistinguishable. Benchstat measured getpidopt 0.32% slower (p=0.041, n=24 per arm). Its paired 95% interval was −0.05% to +0.81%. The two arms use identical fork-only compiler prerequisites."
-      }
+      "recheckCondition": "A concrete worker/control improvement, new source or reviewer feedback."
     },
     {
       "id": "branch:reproducible-debian-changelog",
