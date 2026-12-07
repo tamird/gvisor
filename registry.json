@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T07:07:34.623Z",
+    "updatedAt": "2026-12-07T07:20:30.377Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149142,25 +149142,27 @@
       "title": "Remove function-wide Checklocks ignores",
       "url": "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
       "group": "analysis",
-      "status": "NoGo and focused runtime checks passed",
-      "updatedAt": "2026-12-07T07:07:34.623Z",
-      "summary": "All 899 regular NoGo targets passed on AMD64 and ARM64. The AMD64 run also directly selected the intentionally failing manual fixture; its expected printf diagnostic and passing wrapper were verified. VFS, overlay, pgalloc and sync tests passed on the final projection.",
-      "recheckCondition": "Independent review of the existing range, a concrete runtime measurement, or a relevant source change.",
+      "status": "Checkpoint performance follow-up required",
+      "updatedAt": "2026-12-07T07:20:30.377Z",
+      "summary": "Dual-ISA NoGo and focused runtime checks passed. A matched checkpoint study found a +2.02% dense disk-backed SaveTo regression after all six same-worker timing controls passed. Other SaveTo cases showed no significant timing change.",
+      "recheckCondition": "Isolated SaveTo source delta with meaningful measurement evidence, or changed runtime source.",
       "followup": {
         "owner": "root",
         "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
-        "observedAt": "2026-12-07T07:07:34.623Z",
-        "disposition": "All 899 regular NoGo targets passed on AMD64 and ARM64. The AMD64 run also directly selected the intentionally failing manual fixture; its expected printf diagnostic and passing wrapper were verified. VFS, overlay, pgalloc and sync tests passed on the final projection.",
+        "observedAt": "2026-12-07T07:20:30.377Z",
+        "disposition": "Dual-ISA NoGo and focused runtime checks passed. A matched checkpoint study found a +2.02% dense disk-backed SaveTo regression after all six same-worker timing controls passed. Other SaveTo cases showed no significant timing change.",
         "projection": "54f6d1dd98a8051309b8e204028bc931bf34fb26",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
           "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
           "https://app.buildbuddy.io/invocation/d74b822e-d224-4298-9be6-49bff90d1881",
           "https://app.buildbuddy.io/invocation/3525ca85-8251-4faa-a556-d65884207dd8",
-          "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb"
+          "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb",
+          "https://app.buildbuddy.io/invocation/71e39d66-4471-4a34-be81-59e25127986c",
+          "https://app.buildbuddy.io/invocation/3e0f5b79-788a-43f8-be99-32c277eaa400"
         ],
-        "nextAction": "Review the full 18-commit range and the remaining RWMutex assertions. Scope runtime performance validation to changed lock-handling paths before offering source review.",
-        "recheckCondition": "Independent review of the existing range, a concrete runtime measurement, or a relevant source change.",
+        "nextAction": "Isolate the two SaveTo lexical refactors against the same fixture. Preserve the direct chunk scanner or use narrower checker modeling if the regression follows the mechanical rewrite. Review task-creation and remaining lock-transfer changes separately.",
+        "recheckCondition": "Isolated SaveTo source delta with meaningful measurement evidence, or changed runtime source.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149169,6 +149171,28 @@
             "invocation": "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb",
             "targetsPassed": 899,
             "bazelInvocation": "https://app.buildbuddy.io/invocation/6de17a2f-4cf5-42c1-8d4e-7f509065cf07"
+          }
+        },
+        "performance": {
+          "checkpointSave": {
+            "baseline": "e30bb042837c066ef3173958714e38f865d25d83",
+            "candidate": "54f6d1dd98a8051309b8e204028bc931bf34fb26",
+            "workload": "Six existing 256 MiB MemoryFile SaveTo workloads, one iteration per fresh process, same pinned AMD64 native BuildBuddy worker and identical compiler overlay.",
+            "candidateAA": "https://app.buildbuddy.io/invocation/71e39d66-4471-4a34-be81-59e25127986c",
+            "matched": "https://app.buildbuddy.io/invocation/3e0f5b79-788a-43f8-be99-32c277eaa400",
+            "aaPairs": 24,
+            "abPairs": 24,
+            "control": "All six paired A/A intervals included zero in the matched invocation.",
+            "denseTempdir": {
+              "benchstat": "SaveToDiskBacked/file=tempdir/written=100pct  2.732m ± 1%  2.787m ± 1%  +2.02% (p=0.007 n=24)",
+              "pairedMedianPercent": 1.4482,
+              "bootstrap95Percent": [
+                0.6891,
+                2.4556
+              ]
+            },
+            "otherCases": "Five elapsed-time comparisons showed no significant shift; none of the six changed measured allocations significantly.",
+            "scope": "The comparison measures SaveTo and cannot attribute the change to a single commit. Other runtime paths remain unqualified."
           }
         }
       }
@@ -194671,5 +194695,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T07:07:34.623Z"
+  "updatedAt": "2026-12-07T07:20:30.377Z"
 }
