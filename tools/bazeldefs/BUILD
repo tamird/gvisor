@@ -26,6 +26,24 @@ platform(
     parents = ["@io_bazel_rules_go//go/toolchain:linux_amd64_cgo"],
 )
 
+# The fixture binds cgroup controllers globally, so these test VMs cannot be
+# reused. Compile actions inherit the ordinary AMD64 OCI worker properties.
+platform(
+    name = "rbe_linux_amd64_cgroup_v1",
+    exec_properties = {
+        "test.EstimatedCPU": "4",
+        "test.EstimatedFreeDiskBytes": "20GB",
+        "test.EstimatedMemory": "4GB",
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
+        "test.dockerUser": "root",
+        "test.network": "external",
+        "test.network-enable-ipv6": "true",
+        "test.recycle-runner": "false",
+        "test.workload-isolation-type": "firecracker",
+    },
+    parents = [":rbe_linux_amd64"],
+)
+
 platform(
     name = "rbe_linux_arm64",
     exec_properties = dict(

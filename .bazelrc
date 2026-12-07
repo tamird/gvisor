@@ -51,6 +51,11 @@ build:x86_64 --platforms=@io_bazel_rules_go//go/toolchain:linux_amd64_cgo
 build:aarch64 --cpu=aarch64
 build:aarch64 --platforms=@io_bazel_rules_go//go/toolchain:linux_arm64_cgo
 
+# Share the public unit lane's package roots, build targets and exclusions.
+test:unit --target_pattern_file=test/unit.targets
+test:unit --test_tag_filters=-nogo,-requires-kvm
+test:unit --build_tag_filters=-network_plugins
+
 # BuildBuddy's hosted coordinator supplies this configuration and authentication.
 # Both compilation and test actions execute remotely; the execution platform
 # owns the runtime image so per-test properties retain its image and architecture.
@@ -71,6 +76,16 @@ build:rbe --config=rbe-common
 # the requested build or test lane selects only one target architecture.
 build:rbe --extra_execution_platforms=//tools/bazeldefs:rbe_linux_amd64,//tools/bazeldefs:rbe_linux_arm64
 build:rbe --host_platform=//tools/bazeldefs:rbe_linux_amd64
+
+# Cgroup bindings affect the whole worker even inside a private mount namespace.
+# Give each TestRunner a disposable AMD64 VM and keep CGROUPV2 in its cache key.
+build:rbe-cgroup-v1 --config=rbe-common
+build:rbe-cgroup-v1 --config=x86_64
+build:rbe-cgroup-v1 --extra_execution_platforms=//tools/bazeldefs:rbe_linux_amd64_cgroup_v1,//tools/bazeldefs:rbe_linux_arm64
+build:rbe-cgroup-v1 --host_platform=//tools/bazeldefs:rbe_linux_amd64_cgroup_v1
+test:rbe-cgroup-v1 --modify_execution_info=TestRunner=+no-local
+test:rbe-cgroup-v1 --run_under=//test/rbe:cgroup_v1
+test:rbe-cgroup-v1 --test_env=CGROUPV2=false
 
 # Prefer native ARM64 tools and workers, including host-configured test actions.
 build:rbe-arm64 --config=rbe-common
