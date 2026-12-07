@@ -515,7 +515,10 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 		// populated with per-command log files. See specutils.DebugLogFile().
 		args = append(args, "-debug-log", runscLogDir+"/")
 		if *collectCoverage {
-			runscCoverageDir = filepath.Join(tmpDir, "coverage")
+			runscCoverageDir, err = os.MkdirTemp(undeclaredOutputsDir, "coverage-")
+			if err != nil {
+				return fmt.Errorf("could not create coverage directory: %w", err)
+			}
 			args = append(args, "-coverage-report", runscCoverageDir+"/")
 		}
 
