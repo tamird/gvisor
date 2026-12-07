@@ -50,7 +50,7 @@ func (pc *passContext) importLockGuardFacts(obj types.Object, lgf *lockGuardFact
 // the origin object when fn is an instantiated generic function/method.
 func (pc *passContext) importLockFunctionFacts(fn *types.Func, lff *lockFunctionFacts) {
 	pc.pass.ImportObjectFact(fn, lff)
-	if lff.Ignore || len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 || len(lff.ExcludedOnEntry) != 0 {
+	if len(lff.HeldOnEntry) != 0 || len(lff.HeldOnExit) != 0 || len(lff.ExcludedOnEntry) != 0 {
 		return
 	}
 	if orig := fn.Origin(); orig != nil && orig != fn {
