@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T07:57:18.510Z",
+    "updatedAt": "2026-12-07T08:06:12.902Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141921,7 +141921,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T02:08:42.254Z",
+      "updatedAt": "2026-12-07T08:06:12.902Z",
       "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
         {
@@ -143018,9 +143018,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000036895,
+              "a": 3.6895e-06,
               "aCI": "1%",
-              "b": 0.0000037015,
+              "b": 3.7015e-06,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -143030,9 +143030,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010075,
+              "a": 1.0075e-06,
               "aCI": "2%",
-              "b": 0.0000010035000000000002,
+              "b": 1.0035000000000002e-06,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -143042,9 +143042,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.0000010910000000000002,
+              "a": 1.0910000000000002e-06,
               "aCI": "2%",
-              "b": 0.0000010960000000000002,
+              "b": 1.0960000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -143054,9 +143054,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001031,
+              "a": 1.031e-06,
               "aCI": "3%",
-              "b": 0.0000010395,
+              "b": 1.0395e-06,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -143102,9 +143102,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000037095000000000002,
+              "a": 3.7095000000000002e-06,
               "aCI": "1%",
-              "b": 0.0000037075000000000005,
+              "b": 3.7075000000000005e-06,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -143114,9 +143114,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010265,
+              "a": 1.0265e-06,
               "aCI": "2%",
-              "b": 0.0000010215,
+              "b": 1.0215e-06,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -143126,9 +143126,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.000001088,
+              "a": 1.088e-06,
               "aCI": "1%",
-              "b": 0.0000010935000000000002,
+              "b": 1.0935000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -143138,9 +143138,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001029,
+              "a": 1.029e-06,
               "aCI": "2%",
-              "b": 0.0000010435,
+              "b": 1.0435e-06,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -143534,6 +143534,14 @@
             "nextAction": "Retain the passing comment-equivalent baseline and follow the current required check. Do not change source solely for the timeout.",
             "recheckCondition": "New exact-head First Pass result or substantive source feedback.",
             "baseline": "https://buildkite.com/gvisor/first-pass/builds/4165"
+          },
+          "nativeNolint": {
+            "owner": "root",
+            "pr": "https://github.com/gvisor/gvisor/pull/18255",
+            "head": "9185f34591afcaf7dea0ba7593a4f1aa44855dcf",
+            "disposition": "Ayush and Milan approved the exact head. Maintainer approval and required checks are green. GitHub still reports BLOCKED; no draft, unresolved review thread or auto-merge request was present.",
+            "nextAction": "Follow upstream landing. Confirm merge admission if it remains blocked and the maintainer identifies a missing requirement.",
+            "recheckCondition": "PR merges or a specific GitHub branch-protection blocker is identified."
           }
         },
         "boundCallFirstPass": {
@@ -148602,12 +148610,12 @@
       "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
       "group": "bazel",
       "status": "Upstream PR open",
-      "summary": "Opened the approved supplier PR. Folded in only the canonical generated docs after upstream detected the stale generated file. The owning documentation test passed remotely.",
-      "updatedAt": "2026-12-06T15:07:36.554427+00:00",
+      "summary": "Native CI passed on Linux, macOS and Windows. The current head is awaiting maintainer review. The existing gVisor consumer run passed a fresh cgroup-v1 test with the frontend change.",
+      "updatedAt": "2026-12-07T08:06:12.902Z",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow the current head’s native checks and upstream review.",
-        "recheckCondition": "Current-head checks finish or review arrives.",
+        "nextAction": "Follow upstream review and a compatible release. Reuse the existing gVisor consumer evidence.",
+        "recheckCondition": "Review feedback, a new head, or an upstream merge and release.",
         "fixtures": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
         "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
         "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83",
@@ -149143,7 +149151,7 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
       "group": "analysis",
       "status": "Remaining lock transfers in review",
-      "updatedAt": "2026-12-07T07:57:18.510Z",
+      "updatedAt": "2026-12-07T08:06:12.902Z",
       "summary": "Original checkpoint scanner, task cleanup order and restore cleanup now have narrow suppressions. Dual-ISA boot and pipe NoGo, AMD64 boot units and systrap splice passed. The pipe refactor still changes how acquisition order is carried, and checkpoint timing remains unexplained.",
       "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
       "followup": {
@@ -149171,7 +149179,8 @@
           "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
           "https://app.buildbuddy.io/invocation/a84eccf2-86f0-479f-9398-43f6767da136",
           "https://app.buildbuddy.io/invocation/9dbd8daa-48d0-42ab-9daf-b1a072614162",
-          "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a"
+          "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
+          "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
         "nextAction": "Evaluate explicit pipe lock aliasing or qualify the retained ordering refactor with pipe-to-pipe workload evidence. Keep checkpoint evidence tied to the measured candidate.",
         "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
@@ -149185,7 +149194,8 @@
             "bazelInvocation": "https://app.buildbuddy.io/invocation/6de17a2f-4cf5-42c1-8d4e-7f509065cf07"
           },
           "taskCleanup": "Original release order restored. Kernel NoGo passed for amd64 and arm64. Kernel units and four cgroup v2 systrap shards passed on amd64.",
-          "restoreAndSplice": "Original restore cleanup with one release suppression passes NoGo. Existing boot tests and the systrap splice syscall suite pass on AMD64; no new performance timing."
+          "restoreAndSplice": "Original restore cleanup with one release suppression passes NoGo. Existing boot tests and the systrap splice syscall suite pass on AMD64; no new performance timing.",
+          "spliceCompiler": "The isolated AMD64 Sentry comparison confirmed that the Boolean-order refactor emits a separate unlock helper and a new order branch. This is compiler evidence. The existing systrap pass gives functional coverage."
         },
         "performance": {
           "checkpointSave": {
@@ -194721,5 +194731,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T07:57:18.510Z"
+  "updatedAt": "2026-12-07T08:06:12.902Z"
 }
