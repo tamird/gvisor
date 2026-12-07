@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:31:43.220Z",
+    "updatedAt": "2026-12-07T06:41:01.356Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2430,11 +2430,11 @@
       "status": "open",
       "reviewDecision": "",
       "updatedAt": "2026-12-06T14:38:46.156980+00:00",
-      "summary": "Public head conflicts. Patch-equivalent fork source passed packet unit tests and all 17 amd64 systrap/directfs packet-mmap cases. The same patch built both //:release variants on the hermetic LLVM RBE projection. Packet-mmap performance remains open.",
+      "summary": "Public head conflicts. Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding; native Linux and all 18 systrap cases passed. Dual-ISA release builds cover the prior runtime-equivalent packet receive path. Loopback tcpdump verified mapped-ring capture with default copy disabled; timing is open.",
       "followup": {
-        "disposition": "Public head conflicts. Patch-equivalent fork source passed packet unit tests and all 17 amd64 systrap/directfs packet-mmap cases. The same patch built both //:release variants on the hermetic LLVM RBE projection. Packet-mmap performance remains open.",
+        "disposition": "Public head conflicts. Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding; native Linux and all 18 systrap cases passed. Dual-ISA release builds cover the prior runtime-equivalent packet receive path. Loopback tcpdump verified mapped-ring capture with default copy disabled; timing is open.",
         "owner": "root",
-        "nextAction": "Reuse the signed-package extraction and candidate release. Admit actual mapped-ring truncation by retaining the PACKET_RX_RING receipt; require a positive captured size at most the snaplen and below the full packet length. Then run the shared-worker A/A control before a comparison.",
+        "nextAction": "Reuse the admitted tcpdump route for a matched same-source A/A performance control. The TCP capture preflight covers default copy-disabled mode. Preserve the public amendment hold until performance and source review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2456,12 +2456,16 @@
           "https://github.com/tamird/gvisor/commit/55ffb3813",
           "https://app.buildbuddy.io/invocation/741bf195-60c7-4096-a594-09b594b47eca",
           "https://app.buildbuddy.io/invocation/e86166de-fb2a-4d80-9822-6749f9fc0d4f",
-          "https://app.buildbuddy.io/invocation/d53ea18c-7e3e-44cd-b862-4de7bbac78be"
+          "https://app.buildbuddy.io/invocation/d53ea18c-7e3e-44cd-b862-4de7bbac78be",
+          "https://app.buildbuddy.io/invocation/a3cbad00-dea6-4980-ac6a-e15050c19938",
+          "https://app.buildbuddy.io/invocation/ddb73218-51d4-46b2-b085-ef01f5aeca54",
+          "https://app.buildbuddy.io/invocation/ef1150a5-9947-46a9-bf3e-57bc7083c090",
+          "https://github.com/tamird/gvisor/commit/9f089c36b"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-07T06:31:43.220Z",
-        "recheckCondition": "Verified receive-ring setup and truncation, or changed source/performance decision.",
+        "observedAt": "2026-12-07T06:41:01.356Z",
+        "recheckCondition": "Same-source measurement stability, verified copy-enabled workload, or public head change.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -2529,7 +2533,24 @@
             "input": "Loopback UDP, 1006-byte payload, requested snaplen 128, immediate mode.",
             "result": "Capture completed and produced a PCAP record with 122 captured bytes and 1048 original bytes. The probe assertion wrongly required exactly 128 captured bytes and exited 1. No socket trace was captured, so the exact receive-ring geometry and truncation point remain unverified.",
             "setupHistory": "First runner lacked a package index. Two installs stalled after configuring tcpdump at the libc trigger; direct extraction avoided the trigger. The first extraction assumed bin instead of the package’s sbin path."
+          },
+          "ringAdmission": {
+            "source": "55ffb38132916f518a2edc601cf1da1a40879478",
+            "invocation": "https://app.buildbuddy.io/invocation/a3cbad00-dea6-4980-ac6a-e15050c19938",
+            "capturedBytes": 122,
+            "originalBytes": 1048,
+            "ringSetup": "PACKET_RX_RING and MAP_SHARED mmap succeeded on the same descriptor",
+            "copyThreshold": "tcpdump did not set PACKET_COPY_THRESH",
+            "scope": "Default copy-disabled mode functional admission only; no timing or copy-enabled workload."
           }
+        },
+        "compatibilityReview": {
+          "head": "9f089c36b38c0045092174740f907bd20b7c7f09",
+          "source": "https://github.com/tamird/gvisor/commit/9f089c36b",
+          "blackBox": "https://app.buildbuddy.io/invocation/ddb73218-51d4-46b2-b085-ef01f5aeca54",
+          "tests": "https://app.buildbuddy.io/invocation/ef1150a5-9947-46a9-bf3e-57bc7083c090",
+          "review": "Two independent reviews found no source blockers. Added required COMPATIBILITY:SYNTHETIC classification and black-box citations; tree unchanged.",
+          "observed": "Native Linux IPv4 returned ENOPROTOOPT; native driver lacked IPv6. Old gVisor returned success for both families. Fixed fork passed the native IPv4 syscall case and all 18 systrap/directfs cases."
         }
       },
       "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
@@ -2593,7 +2614,7 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "Verified receive-ring setup and truncation, or changed source/performance decision."
+      "recheckCondition": "Same-source measurement stability, verified copy-enabled workload, or public head change."
     },
     {
       "id": "pr:15062",
@@ -194580,5 +194601,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:31:43.220Z"
+  "updatedAt": "2026-12-07T06:41:01.356Z"
 }
