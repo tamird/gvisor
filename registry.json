@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:08:20.587Z",
+    "updatedAt": "2026-12-07T04:14:31.668Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,12 +251,12 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-11-23T18:40:13.679878+00:00",
-      "summary": "Exact-head FirstPass2466 failed pre-agent upload exit80 with null agent/start and explicit Tamir1535036 rolling30-day360,000 compute-minute quota. No Bazel tests ran; empty logs did not contain the structured admission reason. Existing source qualification/approval and independent review/landing holds remain. QEMU Fetch/internal-policy/import holds remain; approved source, clarification and rebase notice are already delivered.",
+      "updatedAt": "2026-12-07T04:14:31.668Z",
+      "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
-        "disposition": "Exact-head FirstPass2466 failed pre-agent upload exit80 with null agent/start and explicit Tamir1535036 rolling30-day360,000 compute-minute quota. No Bazel tests ran; empty logs did not contain the structured admission reason. Existing source qualification/approval and independent review/landing holds remain. QEMU Fetch/internal-policy/import holds remain; approved source, clarification and rebase notice are already delivered.",
+        "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
         "owner": "root",
-        "nextAction": "Follow actual quota recovery or a new admitted build through the existing owner. No unchanged retry, operator outreach, unsupported rerequest or source churn.",
+        "nextAction": "Preserve the current audited artifact bindings. Resolve the public Fetch mismatch without rewriting the scanner IDs or broadening licensing policy; follow the existing maintainer review for the internal exception.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/23b8ddf0a",
           "https://github.com/tamird/gvisor/actions/runs/43014384411",
@@ -284,8 +284,6 @@
           "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7070045072",
           "https://github.com/tamird/gvisor/actions/runs/44955678692",
           "https://buildkite.com/gvisor/first-pass/builds/2300#01a2002c-8092-4cc1-8ab7-eb0653355824",
-          "https://github.com/gvisor/gvisor/pull/15146",
-          "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7070045072",
           "https://github.com/tamird/gvisor/commit/d279425e0defee09168de15f54f82b63f1e2a8a9",
           "https://github.com/tamird/gvisor/actions/runs/45230114794",
           "https://github.com/tamird/gvisor/actions/runs/45230120958",
@@ -294,15 +292,17 @@
           "https://github.com/tamird/gvisor/tree/review/licensecheck-15146-rebase-20261123",
           "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7110402134",
           "https://buildkite.com/gvisor/first-pass/builds/2466",
-          "https://buildkite.com/gvisor/first-pass/builds/2466#01a209b0-0521-4ab6-bedb-aa4072f584d0"
+          "https://buildkite.com/gvisor/first-pass/builds/2466#01a209b0-0521-4ab6-bedb-aa4072f584d0",
+          "https://app.buildbuddy.io/invocation/5af24060-1222-4969-88eb-f47f88674820",
+          "https://github.com/qemu/qemu/blob/98b060da3/LICENSE#L6-L19"
         ],
         "reviewedAt": "2026-10-10T15:07:42.875103+00:00",
         "sourceHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
         "reviewDecision": "CHANGES_REQUESTED",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-23T20:29:42.991432+00:00",
+        "observedAt": "2026-12-07T04:14:31.668Z",
         "providerHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "recheckCondition": "Actual new admission/source/check/review/import evidence or next normal canonical sweep.",
+        "recheckCondition": "A reviewed artifact-audit treatment preserves the QEMU notice binding and policy. Maintainer confirmation is separately needed for the internal exception and import.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
         "curatedAt": "2026-11-21T15:01:28.141765+00:00",
         "attentionDispositions": [
@@ -519,7 +519,8 @@
           "outcome": "approved",
           "postedURL": "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7110402134"
         }
-      ]
+      ],
+      "recheckCondition": "A reviewed artifact-audit treatment preserves the QEMU notice binding and policy. Maintainer confirmation is separately needed for the internal exception and import."
     },
     {
       "id": "pr:15145",
@@ -194400,5 +194401,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:08:20.587Z"
+  "updatedAt": "2026-12-07T04:14:31.668Z"
 }
