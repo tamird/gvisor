@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:37:04+00:00",
+    "updatedAt": "2026-12-07T10:45:10+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8672,7 +8672,7 @@
       "title": "Represent the cgroup mode as a build setting",
       "url": "https://github.com/tamird/gvisor/compare/0be5c425a...d3b378501",
       "group": "rbe",
-      "status": "Standalone unit and systrap passed; Docker reservation assertion failed",
+      "status": "Standalone unit, systrap lifecycle, and focused Docker controls passed",
       "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
@@ -8687,9 +8687,9 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Trace the memory reservation on create before assessing the separate update preservation patch. Compare the retained fixture evidence from the previously qualified integrated branch with the exact new Docker and runsc inputs. Keep the assertion and use the existing fork projection branches.",
-        "recheckCondition": "Evidence identifies whether Docker supplied the reservation on create and which runtime or worker input differs. Complete focused Docker qualification before any upstream proposal.",
-        "observedAt": "2026-12-07T10:37:04+00:00",
+        "nextAction": "Separate the host-ABI test change from the larger fork-only daemon projection before seeking upstream publication review. Keep the standalone cgroup profile and mixed-invocation dependency as separate delivery scopes.",
+        "recheckCondition": "A focused test proposal exists on current upstream, and the compiler prerequisite or qualified release frontend changes for the standalone RBE path.",
+        "observedAt": "2026-12-07T10:45:10+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
           "base": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
@@ -8705,10 +8705,11 @@
             "recoveryOutcome": "Same source and lifecycle filter passed on systrap with fresh test execution, legacy controller output, and cleanup. The 7.63 GB coordinator used a 4 GiB Java heap and 50 jobs. Bazel finished in 95.232 seconds with 2,712 remote cache hits. No KVM or full container suite claim."
           },
           "dockerQualification": {
-            "head": "cdd8b0e2f5560a67f9e791994bd19d45641f853f",
-            "source": "https://github.com/tamird/gvisor/compare/d3b378501...cdd8b0e2f",
-            "invocation": "https://app.buildbuddy.io/invocation/cdc39cc1-799c-42ed-8073-6885fa6428dd",
-            "result": "The private Docker 24.0.9 daemon started with cgroupfs/1 and staged runsc, loaded the pinned Alpine archive, ran TestCgroupV1 and shut down. The memory soft limit read as 9223372036854771712 before and after the update instead of 524288000. The test failed and the worker skipped the existing blkio assertion."
+            "head": "6bba84f9227499c5eb5805f3af7a39f2af7b3cfe",
+            "source": "https://github.com/tamird/gvisor/compare/d3b378501...6bba84f92",
+            "invocation": "https://app.buildbuddy.io/invocation/ace9040d-9f8a-4f95-b4b8-b644aa989a32",
+            "previousInvocation": "https://app.buildbuddy.io/invocation/cdc39cc1-799c-42ed-8073-6885fa6428dd",
+            "result": "Fresh TestCgroupV1 passed under Docker 24.0.9 with cgroupfs/1 and the pinned declared Alpine archive. Retained create and update logs show runsc wrote 524288000. The new native write returned the same kernel default, so the assertion checks host behavior on both old and inert kernels. Both independent test reviews found no blocker. This qualifies one Docker test, not the whole Docker matrix."
           }
         }
       },
@@ -194868,5 +194869,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:37:04+00:00"
+  "updatedAt": "2026-12-07T10:45:10+00:00"
 }
