@@ -232,7 +232,13 @@ type AfterGraph func(frame int, root string, sliceLength int64, reportRaw func(i
 // Grow only after filling the current buffer so a large length in a truncated
 // stream cannot cause an allocation proportional to the declared length.
 func readGraph(r io.Reader, length int) ([]byte, error) {
-	data := make([]byte, min(length, 4096))
+	// Start with a repeatedly halved frame size. Doubling then reaches the
+	// full length without an intermediate allocation just below it.
+	initial := length
+	for initial > 4096 {
+		initial = (initial + 1) / 2
+	}
+	data := make([]byte, initial)
 	for offset := 0; ; {
 		if _, err := io.ReadFull(r, data[offset:]); err != nil {
 			if offset != 0 && err == io.EOF {
