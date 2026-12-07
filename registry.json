@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:06:12.902Z",
+    "updatedAt": "2026-12-07T08:09:59.507Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129545,13 +129545,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The pinned executor image and both AMD64 Spot configurations are ready. The small rootless runsc OCI fixture reached mount setup under docker-default enforcing. The retained audit showed a bind denial and two recursive mount-propagation denials. The AMD64 KVM and CUDA workloads still need an enforcing profile admitted by that fixture.",
+      "summary": "The retained debug-enabled OCI run records both Sentry and Gofer failing recursive mount propagation with EACCES. The frontend loopback RPC reset followed the Sentry exit. The latest serial-only run lacks process debug and audit fields. Both AMD64 device smokes still require an enforcing policy that passes the OCI fixture.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
-        "disposition": "The pinned executor image and both AMD64 Spot configurations are ready. The small rootless runsc OCI fixture reached mount setup under docker-default enforcing. The retained audit showed a bind denial and two recursive mount-propagation denials. The AMD64 KVM and CUDA workloads still need an enforcing profile admitted by that fixture.",
-        "nextAction": "Establish trustworthy audit collection and diagnose the enforcing OCI fixture before a reviewed profile or fresh AMD64 GPU/KVM smoke. Retain verified cleanup and existing Spot spending authority.",
-        "recheckCondition": "Reviewed profile ready for the OCI fixture, or new supplier evidence. ARM64 KVM is outside this pilot.",
+        "disposition": "The retained debug-enabled OCI run records both Sentry and Gofer failing recursive mount propagation with EACCES. The frontend loopback RPC reset followed the Sentry exit. The latest serial-only run lacks process debug and audit fields. Both AMD64 device smokes still require an enforcing policy that passes the OCI fixture.",
+        "nextAction": "Reuse the existing debug wrapper and serial retention. Verify denial logging with a harmless, explicitly audited denial before the small OCI fixture. Capture resolved targets and flags before proposing an enforcing policy.",
+        "recheckCondition": "An attributable audit record with resolved target and mount flags, or independently reviewed policy evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -132272,8 +132272,8 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Reuse the proven per-VM serial retention. Before another audit attempt, validate denial logging independently of the gVisor fixture and preserve runsc debug output from the existing wrapper. Only use a captured, attributable event to design an enforcing profile.",
-          "recheckCondition": "Verified diagnostic change that captures denied-operation fields and the sandbox exit detail, or an original audit record is recovered.",
+          "nextAction": "Reuse the existing debug wrapper and serial retention. Verify denial logging with a harmless, explicitly audited denial before the small OCI fixture. Capture resolved targets and flags before proposing an enforcing policy.",
+          "recheckCondition": "An attributable audit record with resolved target and mount flags, or independently reviewed policy evidence.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
@@ -132310,6 +132310,14 @@
             "result": "TestRun reached the rootless runsc probe under docker-default (enforce), then exited 128 at the loopback RPC after the sandbox exited. Persisted output contains no actual AppArmor mount or seccomp audit records, and this fixture has no runsc debug log. It does not establish the cause of this exit.",
             "cleanup": "VM, boot and payload disks, NAT and router removed. Project counts 0/0/0 (instances/disks/routers). No device workload.",
             "retentionDocumentation": "https://docs.cloud.google.com/compute/docs/troubleshooting/viewing-serial-port-output"
+          },
+          "olderDebugFailure": {
+            "observedAt": "2026-12-06T03:55:57Z",
+            "scope": "Earlier debug-enabled N2 fixture, separate from the latest serial-only run.",
+            "gofer": "EACCES at 03:55:57.822523",
+            "sentry": "EACCES at 03:55:57.827969",
+            "frontend": "Loopback RPC reset at 03:55:57.828424",
+            "flags": "0x84000, MS_SLAVE|MS_REC"
           }
         },
         "arm64KVMHostAlternatives": {
@@ -132334,7 +132342,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T04:59:31.012Z",
+      "updatedAt": "2026-12-07T08:09:59.507Z",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -148220,7 +148228,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T09:04:57.687794+00:00",
+      "updatedAt": "2026-12-07T08:09:59.507Z",
       "summary": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains.",
       "evidence": [
         {
@@ -148372,8 +148380,8 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Evaluate an enforcing worker policy for the observed OCI setup operations and qualify it on the small runtime fixture first. Keep GPU/KVM smoke held until that admission passes.",
-        "recheckCondition": "Verified enforcing profile admission or upstream supplier review.",
+        "nextAction": "Reuse the existing debug wrapper and serial retention. Verify denial logging with a harmless, explicitly audited denial before the small OCI fixture. Capture resolved targets and flags before proposing an enforcing policy.",
+        "recheckCondition": "An attributable audit record with resolved target and mount flags, or independently reviewed policy evidence.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
         "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
       }
@@ -194731,5 +194739,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:06:12.902Z"
+  "updatedAt": "2026-12-07T08:09:59.507Z"
 }
