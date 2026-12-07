@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T17:46:24+00:00",
+    "updatedAt": "2026-12-07T18:14:56+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8793,19 +8793,24 @@
       "title": "Stage the plugin test runtime from one Bazel fileset",
       "url": "https://github.com/tamird/gvisor/commit/d276cf338",
       "group": "rbe",
-      "status": "Qualifying reviewed launcher-path and sidecar fixes",
-      "summary": "The plugin network test now stages one Bazel release fileset instead of building and copying three targets. On the LLVM projection the ten staged files matched the expected layout and the launcher ran. Independent review caught custom launcher and race-sidecar regressions. They are addressed in the fork revision, including scoping the custom-path copy to the plugin caller.",
+      "status": "Staging verified; device test in qualification",
+      "summary": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
       "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-      "updatedAt": "2026-12-07T17:46:24+00:00",
+      "updatedAt": "2026-12-07T18:14:56+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "observedAt": "2026-12-07T17:46:24+00:00",
-        "disposition": "The plugin network test now stages one Bazel release fileset instead of building and copying three targets. On the LLVM projection the ten staged files matched the expected layout and the launcher ran. Independent review caught custom launcher and race-sidecar regressions. They are addressed in the fork revision, including scoping the custom-path copy to the plugin caller.",
-        "nextAction": "Consume the existing staging follow-up and reuse the linked products. Verify custom launcher and race sidecars, then validate the existing plugin network test wherever the worker supplies its device and Docker requirements.",
-        "recheckCondition": "Terminal result of the existing follow-up or compatible plugin test worker admission.",
+        "observedAt": "2026-12-07T18:14:56+00:00",
+        "disposition": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
+        "nextAction": "Consume the sole device run, then prepare source review if the original ConnectToSelf test passes. Its predecessor admitted both devices and Docker, but the integration image preloader hit the existing fsstress static GNU link failure; the new projection carries the existing musl image fix.",
+        "recheckCondition": "Terminal result of the single device qualification.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
-        "followupQualification": "https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156"
+        "followupQualification": "The custom path and executable identity checks passed before cleanup prompted on a write-protected file in https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156.",
+        "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
+        "deviceAttempt": "https://github.com/tamird/gvisor/actions/runs/47887001465",
+        "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47888234622",
+        "deviceSource": "https://github.com/tamird/gvisor/commit/4c5a782d8",
+        "fallbackInstaller": "https://github.com/tamird/gvisor/commit/764fc463b"
       }
     },
     {
