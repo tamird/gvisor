@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T21:45:12.685+00:00",
+    "updatedAt": "2026-12-07T22:00:04.028+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -186,33 +186,51 @@
   ],
   "nodes": [
     {
+      "id": "pr:18286",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18286,
+      "title": "Check cgroup task removal under tasksMu",
+      "url": "https://github.com/google/gvisor/pull/18286",
+      "group": "analysis",
+      "status": "open",
+      "head": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
+        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "disposition": "Source-identical approved change opened as #18286. DCO passed, First Pass pending, and ayushr2 and fvoznika are assigned.",
+        "nextAction": "Follow First Pass and maintainer review.",
+        "recheckCondition": "CI or review activity."
+      },
+      "updatedAt": "2026-12-07T22:00:04.028+00:00"
+    },
+    {
       "id": "branch:cgroup-remove-task-lock",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/cgroup-remove-task-lock",
-      "head": "84f74bb539ba7694aa476727f02f44b8c4c19158",
+      "head": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
       "url": "https://github.com/tamird/gvisor/commit/84f74bb53",
       "title": "Check cgroup task removal under tasksMu",
       "group": "analysis",
-      "status": "Contributor review requested",
+      "status": "Published as google/gvisor#18286",
       "owner": "root",
       "summary": "Share task membership removal between exit and cgroup migration under tasksMu. The migration call has one diagnostic-only ignore because Checklocks loses the shared filesystem identity through a map lookup.",
-      "updatedAt": "2026-12-07T21:42:12.098+00:00",
+      "updatedAt": "2026-12-07T22:00:04.028+00:00",
       "evidence": {
         "unit": "https://app.buildbuddy.io/invocation/d9c3f9c6-b94f-4ca4-9ea2-519c3180b9c9",
         "nogo": "https://app.buildbuddy.io/invocation/c3330ae1-36d2-4aba-a5d4-e6666f713532",
         "syscalls": "https://app.buildbuddy.io/invocation/7af40fbb-3e8c-4c34-b39d-46be710a9be9"
       },
       "recheckCondition": "Source review or approval.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "84f74bb539ba7694aa476727f02f44b8c4c19158",
-        "url": "https://github.com/tamird/gvisor/commit/84f74bb53",
-        "title": "Open the cgroup task removal PR",
-        "summary": "Share task membership removal between exit and cgroup migration under tasksMu. The migration call has one diagnostic-only ignore because Checklocks loses the shared filesystem identity through a map lookup.",
-        "body": "Share task membership removal between exit and cgroup migration under tasksMu. The migration call has one diagnostic-only ignore because Checklocks loses the shared filesystem identity through a map lookup. The existing cgroup unit test, NoGo, and systrap migration and exit tests passed on the hermetic projection. The delegated ownership case skipped. Independent review found no blockers.",
-        "requestedAt": "2026-12-07T21:42:12.098+00:00"
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
+        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "disposition": "Source-identical approved change opened as #18286. DCO passed, First Pass pending, and ayushr2 and fvoznika are assigned.",
+        "nextAction": "Follow First Pass and maintainer review.",
+        "recheckCondition": "CI or review activity."
       }
     },
     {
@@ -92779,8 +92797,8 @@
       "url": "https://github.com/google/gvisor/pull/17103",
       "group": "runtime",
       "head": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
-      "status": "open",
-      "updatedAt": "2026-12-07T21:24:16.883+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-07T22:00:04.028+00:00",
       "summary": "Public #17103 remains at 6bd31cd with CHANGES_REQUESTED; private candidate 8a3cb46e retains its functional/race/NoGo/source evidence and addresses the recorded race/RemoveNIC-test feedback. Daybreak availability is complete. Failed A/A measurement controls still prevent performance qualification/publication; no source-publication question is pending.",
       "evidence": [
         {
@@ -92832,24 +92850,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
-        "observedAt": "2026-11-20T20:48:41.652999+00:00",
-        "disposition": "#17929 landed the lock fix and regression tests for RemoveNIC, SetNICStack and stack destruction. It also keeps bridge port updates under Stack.mu.",
-        "nextAction": "Await the exact closure decision.",
-        "evidence": [
-          "https://github.com/google/gvisor/pull/17103",
-          "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
-          "https://github.com/gvisor/gvisor/pull/17103",
-          "https://github.com/tamird/gvisor/commit/4931dbf1aa4c410b19efd980a3cd60b43b1c47d8",
-          "https://github.com/tamird/gvisor/commit/6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
-          "https://github.com/gvisor/gvisor/pull/17103#discussion_r4646778691",
-          "https://github.com/gvisor/gvisor/pull/17103#discussion_r4646840075",
-          "https://github.com/gvisor/gvisor/pull/17103#pullrequestreview-5998248075"
-        ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir approves closure or source changes.",
-        "implementationOwner": "tcp_go_final_maintainer_review",
-        "curatedAt": "2026-11-25T21:11:04.741354+00:00",
-        "privateCandidate": "8a3cb46e78abfb7da36099399b5c5ffbe7f0096b"
+        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "disposition": "Closed with contributor approval after #17929 supplied the fix and test coverage.",
+        "nextAction": "Follow the landed replacement only if new evidence identifies a separate issue.",
+        "recheckCondition": "Distinct regression report."
       },
       "dcoAmendment": {
         "oldHead": "4931dbf1aa4c410b19efd980a3cd60b43b1c47d8",
@@ -92873,17 +92877,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Substantiated measurement-control change, or a new review/source event.",
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
-        "url": "https://github.com/google/gvisor/pull/17103",
-        "title": "Close superseded #17103",
-        "summary": "#17929 landed the lock fix and regression tests for RemoveNIC, SetNICStack and stack destruction. It also keeps bridge port updates under Stack.mu.",
-        "body": "Close the superseded NIC-detach PR. The landed #17929 covers its reported deadlock and both open review findings. The older branch used a different all-links shutdown order whose performance qualification never cleared.",
-        "requestedAt": "2026-12-07T21:24:16.883+00:00"
-      }
+      "recheckCondition": "Substantiated measurement-control change, or a new review/source event."
     },
     {
       "id": "pr:17104",
@@ -96530,12 +96524,12 @@
       "repo": "google/gvisor",
       "number": 17131,
       "ref": "research/fdbased-attached-workers-wg-go",
-      "head": "6cbf65d595540634b02df1fcd7422fefa80311f1",
+      "head": "68ce82efe49dc8f43b998ac0fa40b0fddbb6fd64",
       "title": "fdbased: start packet processors when a receiver attaches",
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T21:03:40.229+00:00",
+      "updatedAt": "2026-12-07T22:00:04.028+00:00",
       "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4087 passed. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
       "evidence": [
         {
@@ -96727,10 +96721,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "6cbf65d595540634b02df1fcd7422fefa80311f1",
-        "observedAt": "2026-12-07T20:59:41.678+00:00",
-        "disposition": "The receive-buffer regression test now uses the explicit synchronous processor API. The test still verifies packet counts and sizes across a release. The full fdbased test target and its NoGo target passed on the hermetic projection. Two independent reviewers found no blockers.",
-        "nextAction": "Review the exact test-only amendment.",
+        "sourceHead": "68ce82efe49dc8f43b998ac0fa40b0fddbb6fd64",
+        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "disposition": "The source-identical approved amendment is published. DCO passed and First Pass is pending.",
+        "nextAction": "Follow native CI and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -96745,7 +96739,7 @@
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Contributor review or published head change.",
+        "recheckCondition": "CI, review or merge activity.",
         "curatedAt": "2026-12-05T22:33:37.567886+00:00",
         "attentionDispositions": [
           {
@@ -97030,17 +97024,6 @@
         "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
         "preparedHead": "99628869e942d4c4320fc6c96d6bdf88ff10e740",
         "recheckCondition": "#17929 or #17930 changes or lands, or the PR source or conflict changes."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "295cd23731f8c89cef07d64c9f5306ff7f0d7e85",
-        "baseHead": "6cbf65d595540634b02df1fcd7422fefa80311f1",
-        "url": "https://github.com/tamird/gvisor/commit/295cd2373",
-        "title": "Amend #17131 to fix the receive-buffer regression fixture",
-        "summary": "The receive-buffer regression test now uses the explicit synchronous processor API. The test still verifies packet counts and sizes across a release. The full fdbased test target and its NoGo target passed on the hermetic projection. Two independent reviewers found no blockers.",
-        "body": "First Pass 4300 found that the receive-buffer regression test added in #17929 still used the old dispatcher API. Update the fixture and close its eventfd. Only endpoint_test.go differs from the published revision.\n\nhttps://app.buildbuddy.io/invocation/fde6b3a5-3ade-4564-b86d-3215a24af05b\n\n```sh\ngit range-diff 6cbf65d59^! 295cd2373^!\n```",
-        "requestedAt": "2026-12-07T21:03:40.229+00:00"
       }
     },
     {
@@ -103732,12 +103715,12 @@
       "repo": "google/gvisor",
       "number": 17208,
       "ref": "proposal/checkpoint-inspector-format-tests",
-      "head": "4d352dc169c3e3547217d48ffd1fe22c40201038",
+      "head": "1b2101f3140e48037dcae628350e081dbb3d6f07",
       "title": "Inspect inline MemoryFiles in Sentry checkpoint dumps",
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T21:45:12.685+00:00",
+      "updatedAt": "2026-12-07T22:00:04.028+00:00",
       "summary": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
       "evidence": [
         {
@@ -103886,10 +103869,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4d352dc169c3e3547217d48ffd1fe22c40201038",
-        "observedAt": "2026-12-07T20:30:46.781+00:00",
-        "disposition": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.",
-        "nextAction": "Review the exact dependency amendment.",
+        "sourceHead": "1b2101f3140e48037dcae628350e081dbb3d6f07",
+        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "disposition": "The source-identical approved amendment is published. DCO passed and First Pass is pending.",
+        "nextAction": "Follow native CI and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -103945,7 +103928,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Contributor review or published head change.",
+        "recheckCondition": "CI, review or merge activity.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -104897,6 +104880,10 @@
           "head": "4d352dc169c3e3547217d48ffd1fe22c40201038",
           "disposition": "Patch-equivalent rebase. Preserves the upstream permission tests. DCO passed, First Pass pending and existing review requests remain.",
           "notice": "https://github.com/google/gvisor/pull/17208#issuecomment-7495189628"
+        },
+        "reviewReply": {
+          "head": "1b2101f3140e48037dcae628350e081dbb3d6f07",
+          "url": "https://github.com/gvisor/gvisor/pull/17208#discussion_r4832649686"
         }
       },
       "refinement": {
@@ -104931,18 +104918,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ea382c5a80b246439c2af2126b7268d6400521e4",
-        "baseHead": "4d352dc169c3e3547217d48ffd1fe22c40201038",
-        "url": "https://github.com/tamird/gvisor/commit/ea382c5a8",
-        "title": "Amend #17208 to allow its checkpoint metadata dependencies",
-        "summary": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.",
-        "body": "Allow the checkpoint metadata reader and its generated proto in runsc’s dependency check. The amendment changes three BUILD entries. The exact runsc_deps_test passed and independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/5ba9ebd4-2567-4056-be47-41d4e13c31b9\n\n```sh\ngit range-diff 4d352dc16^! ea382c5a8^!\n```",
-        "requestedAt": "2026-12-07T21:45:12.685+00:00"
-      }
+      "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes."
     },
     {
       "id": "pr:17209",
