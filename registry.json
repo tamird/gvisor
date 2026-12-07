@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T19:45:28+00:00",
+    "updatedAt": "2026-12-07T20:01:40.349+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,35 @@
     }
   ],
   "nodes": [
+    {
+      "id": "branch:cgroup-parent-tree-lock",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/cgroup-parent-tree-lock",
+      "head": "a39988ee33685454dd459cbd5798c448b80afe54",
+      "title": "Describe the shared parent cgroup tree mutex",
+      "url": "https://github.com/tamird/gvisor/commit/a39988ee3",
+      "group": "analysis",
+      "status": "Contributor review requested",
+      "owner": "root",
+      "summary": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
+      "updatedAt": "2026-12-07T20:01:40.349+00:00",
+      "recheckCondition": "Source approval or review feedback.",
+      "evidence": {
+        "qualification": "https://app.buildbuddy.io/invocation/6e4b22d2-80fd-40e2-a68a-bdfeed968ea2",
+        "format": "https://app.buildbuddy.io/invocation/682a9a55-dcf0-479d-b0d1-926094756f4f"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "a39988ee33685454dd459cbd5798c448b80afe54",
+        "url": "https://github.com/tamird/gvisor/commit/a39988ee3",
+        "title": "Open the parent cgroup tree mutex PR",
+        "summary": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
+        "body": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
+        "requestedAt": "2026-12-07T20:01:40.349+00:00"
+      }
+    },
     {
       "id": "pr:18280",
       "type": "pr",
@@ -149591,8 +149620,8 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...70f9860d4",
       "group": "analysis",
       "status": "Revising force-removal precursors after review",
-      "updatedAt": "2026-12-07T19:45:28+00:00",
-      "summary": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.",
+      "updatedAt": "2026-12-07T20:01:40.349+00:00",
+      "summary": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.\n\nThe freeze-credit prerequisite also passes strict Checklocks with unused suppressions enforced (https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9).",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
