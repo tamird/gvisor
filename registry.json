@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:25:54.392+00:00",
+    "updatedAt": "2026-12-07T20:30:46.781+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -96413,12 +96413,12 @@
       "repo": "google/gvisor",
       "number": 17131,
       "ref": "research/fdbased-attached-workers-wg-go",
-      "head": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
+      "head": "6cbf65d595540634b02df1fcd7422fefa80311f1",
       "title": "fdbased: start packet processors when a receiver attaches",
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "updatedAt": "2026-12-07T20:30:46.781+00:00",
       "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4087 passed. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
       "evidence": [
         {
@@ -96610,10 +96610,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f6204b22f89bd79e833fbeded34016ef2b7a6cd2",
-        "observedAt": "2026-11-23T21:36:15.021685+00:00",
+        "sourceHead": "6cbf65d595540634b02df1fcd7422fefa80311f1",
+        "observedAt": "2026-12-07T20:30:46.781+00:00",
         "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
-        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/17131. Retain existing source-bound performance, hardware and review conditions.",
+        "nextAction": "Follow current-head First Pass and maintainer review. Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/17131. Retain existing source-bound performance, hardware and review conditions.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -96879,7 +96879,12 @@
             }
           ]
         },
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7446782063"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7446782063",
+        "nativeRebase": {
+          "head": "6cbf65d595540634b02df1fcd7422fefa80311f1",
+          "disposition": "Patch-equivalent rebase. Preserves the upstream receive-header reset. DCO passed, First Pass pending and existing review requests remain.",
+          "notice": "https://github.com/google/gvisor/pull/17131#issuecomment-7495209164"
+        }
       },
       "dcoAmendment": {
         "oldHead": "98e6e5430c348b8078a6627b227ab342f5388493",
@@ -103595,12 +103600,12 @@
       "repo": "google/gvisor",
       "number": 17208,
       "ref": "proposal/checkpoint-inspector-format-tests",
-      "head": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
+      "head": "4d352dc169c3e3547217d48ffd1fe22c40201038",
       "title": "Inspect inline MemoryFiles in Sentry checkpoint dumps",
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T05:13:40.135Z",
+      "updatedAt": "2026-12-07T20:30:46.781+00:00",
       "summary": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
       "evidence": [
         {
@@ -103749,10 +103754,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
-        "observedAt": "2026-12-07T05:29:19.633Z",
+        "sourceHead": "4d352dc169c3e3547217d48ffd1fe22c40201038",
+        "observedAt": "2026-12-07T20:30:46.781+00:00",
         "disposition": "KVM and systrap correctness passed. The frame-aligned graph buffer candidate a9b89245c failed the timing A/A control for both modes (text interval −1.149% to −0.075%; HTML −1.917% to −0.185%). The run stopped before A/B. The prior measured graph printer regression remains open.",
-        "nextAction": "Reuse correctness and prior profile evidence. Recheck printer performance only after a material implementation or measurement-control change. Follow existing review.",
+        "nextAction": "Follow current-head First Pass and maintainer review. Reuse correctness and prior profile evidence. Recheck printer performance only after a material implementation or measurement-control change. Follow existing review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -104755,6 +104760,11 @@
             -0.1851
           ],
           "abSamples": 0
+        },
+        "nativeRebase": {
+          "head": "4d352dc169c3e3547217d48ffd1fe22c40201038",
+          "disposition": "Patch-equivalent rebase. Preserves the upstream permission tests. DCO passed, First Pass pending and existing review requests remain.",
+          "notice": "https://github.com/google/gvisor/pull/17208#issuecomment-7495189628"
         }
       },
       "refinement": {
@@ -112268,12 +112278,12 @@
       "repo": "google/gvisor",
       "number": 17242,
       "ref": "fixes/netgofer-shutdown-pipes",
-      "head": "7bf0d7d679f793fb12913c9e9f7aaa5f1d14a77c",
+      "head": "f2a68a280a4d356200274cf1fb969aa3488f3478",
       "title": "Exercise netgofer shutdown with the test binary",
       "url": "https://github.com/google/gvisor/pull/17242",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-11-20T02:52:53.923923+00:00",
+      "updatedAt": "2026-12-07T20:30:46.781+00:00",
       "summary": "Approved pure rebase7bf0d7d679f793fb12913c9e9f7aaa5f1d14a77c is delivered OPEN/MERGEABLE with DCO2 passing; existing fvoznika review request is preserved. Both architectures run87PASS/3FAIL/0SKIP; the same three route failures reproduce on master44661918915. FirstPass2028 exits80 before any target runs: author1535036 reached rolling30-day360000compute-minute quota, stack_errored=true. The pipeline explicitly disables retry; no route failure is attributed to that admission rejection. Separate combined route-fix qualification passes90/90 on both architectures with zero skips, but that fix is not in public7bf and has no performance qualification.",
       "evidence": [
         {
@@ -112346,10 +112356,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "7bf0d7d679f793fb12913c9e9f7aaa5f1d14a77c",
-        "observedAt": "2026-11-20T02:52:53.923923+00:00",
+        "sourceHead": "f2a68a280a4d356200274cf1fb969aa3488f3478",
+        "observedAt": "2026-12-07T20:30:46.781+00:00",
         "disposition": "Approved pure rebase7bf0d7d679f793fb12913c9e9f7aaa5f1d14a77c is delivered OPEN/MERGEABLE with DCO2 passing; existing fvoznika review request is preserved. Both architectures run87PASS/3FAIL/0SKIP; the same three route failures reproduce on master44661918915. FirstPass2028 exits80 before any target runs: author1535036 reached rolling30-day360000compute-minute quota, stack_errored=true. The pipeline explicitly disables retry; no route failure is attributed to that admission rejection. Separate combined route-fix qualification passes90/90 on both architectures with zero skips, but that fix is not in public7bf and has no performance qualification.",
-        "nextAction": "Follow current maintainer review and provider quota recovery without retry, duplicate CI-owner outreach or source churn. Keep the separate route fix outside the published pure rebase until its own review/approval.",
+        "nextAction": "Follow current-head First Pass and maintainer review. Follow current maintainer review and provider quota recovery without retry, duplicate CI-owner outreach or source churn. Keep the separate route fix outside the published pure rebase until its own review/approval.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17242",
           "https://github.com/tamird/gvisor/commit/4b33ee009",
@@ -112452,7 +112462,13 @@
               ]
             }
           }
-        ]
+        ],
+        "mergeable": "MERGEABLE",
+        "nativeRebase": {
+          "head": "f2a68a280a4d356200274cf1fb969aa3488f3478",
+          "disposition": "Patch-equivalent rebase. Preserves the upstream Checklocks annotation. DCO passed, First Pass pending and existing review requests remain.",
+          "notice": "https://github.com/google/gvisor/pull/17242#issuecomment-7495157189"
+        }
       },
       "dcoCoordination": {
         "owner": "root",
