@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:42:00.898Z",
+    "updatedAt": "2026-12-07T22:44:29.440Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -369,11 +369,13 @@
         "owner": "root",
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
         "observedAt": "2026-12-07T18:47:48+00:00",
-        "disposition": "Source-identical DCO commit published; DCO, lint and governance checks passed. First Pass and remaining checks are pending.",
-        "nextAction": "Follow checks and reviewer feedback; the Bazel-owned plugin build depends on this PR.",
-        "recheckCondition": "CI, review or merge."
+        "disposition": "First Pass and DCO passed. Ryan approved the current head. GitHub shows requests for Ayush and Shailend.",
+        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
+        "recheckCondition": "New review, check result, or published head change.",
+        "curatedAt": "2026-12-07T22:44:29.440Z"
       },
-      "updatedAt": "2026-12-07T18:47:48+00:00"
+      "updatedAt": "2026-12-07T22:44:29.440Z",
+      "summary": "First Pass and DCO passed. Ryan approved the current head. GitHub shows requests for Ayush and Shailend."
     },
     {
       "id": "branch:lisafs-communicator-lifetime",
@@ -12627,8 +12629,8 @@
       "group": "bazel",
       "status": "open",
       "head": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-      "updatedAt": "2026-12-07T22:19:42.048Z",
-      "summary": "Rebased with the same patch and verified mergeable. The conflict was an adjacent upstream C++ toolchain label change. The rebase notice is posted and reviewers remain requested.",
+      "updatedAt": "2026-12-07T22:44:29.440Z",
+      "summary": "First Pass and DCO passed on the rebased head. GitHub shows requests for Ryan, fvoznika, and rexren-gif.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -12840,8 +12842,8 @@
         "owner": "root",
         "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Rebased with the same patch and verified mergeable. The conflict was an adjacent upstream C++ toolchain label change. The rebase notice is posted and reviewers remain requested.",
-        "nextAction": "Follow required checks and maintainer review on the rebased head.",
+        "disposition": "First Pass and DCO passed on the rebased head. GitHub shows requests for Ryan, fvoznika, and rexren-gif.",
+        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b3cf8596d",
           "https://github.com/tamird/gvisor/actions/runs/43095873400",
@@ -12884,7 +12886,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d40a-40f1-9b76-c302dda681a9"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Required checks finish, reviewer feedback arrives, or the head changes.",
+        "recheckCondition": "New review, check result, or published head change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -12937,7 +12939,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-07T22:19:42.048Z",
+        "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestRecovery": {
           "head": "eff71339188e3043bca1d5146c62648806eabcb0",
           "oldHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
@@ -96535,8 +96537,8 @@
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T22:00:04.028+00:00",
-      "summary": "Exact approved 4afaa38eff delivered at f6204b22f8 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4087 passed. Existing qualification and independent conditions remain source-bound. Two-line receive benchmark setup correction delivered; original body and attach-cycle performance condition retained.",
+      "updatedAt": "2026-12-07T22:44:29.440Z",
+      "summary": "First Pass and DCO passed on the amended head. GitHub shows requests for Ayush, Manning, and rexren-gif.",
       "evidence": [
         {
           "label": "Uncached owner tests and both architecture analyzers",
@@ -96729,8 +96731,8 @@
         "owner": "root",
         "sourceHead": "68ce82efe49dc8f43b998ac0fa40b0fddbb6fd64",
         "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "The source-identical approved amendment is published. DCO passed and First Pass is pending.",
-        "nextAction": "Follow native CI and existing reviewer requests.",
+        "disposition": "First Pass and DCO passed on the amended head. GitHub shows requests for Ayush, Manning, and rexren-gif.",
+        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -96745,8 +96747,8 @@
           "https://github.com/gvisor/gvisor/pull/17930"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI, review or merge activity.",
-        "curatedAt": "2026-12-05T22:33:37.567886+00:00",
+        "recheckCondition": "New review, check result, or published head change.",
+        "curatedAt": "2026-12-07T22:44:29.440Z",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
