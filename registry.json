@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:13:40.135Z",
+    "updatedAt": "2026-12-07T05:29:19.633Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -103256,9 +103256,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
-        "observedAt": "2026-11-18T17:34:57.517822+00:00",
-        "disposition": "Local buffer candidate332076ac90 passed owning pretty tests and product smoke, but preserved-runner text A/A excluded zero[-0.620,-0.039]% and stopped both A/B modes. HTML A/A passed; allocation preflights are separate-run descriptive only. Treat buffer candidate as unsuccessful, retain prior measured regression and public440/KVM/performance holds.",
-        "nextAction": "Reuse KVM and systrap correctness evidence. Resolve the generic graph printer performance regression and follow existing review.",
+        "observedAt": "2026-12-07T05:29:19.633Z",
+        "disposition": "KVM and systrap correctness passed. The frame-aligned graph buffer candidate a9b89245c failed the timing A/A control for both modes (text interval −1.149% to −0.075%; HTML −1.917% to −0.185%). The run stopped before A/B. The prior measured graph printer regression remains open.",
+        "nextAction": "Reuse correctness and prior profile evidence. Recheck printer performance only after a material implementation or measurement-control change. Follow existing review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -103310,7 +103310,8 @@
           "https://github.com/tamird/gvisor/actions/runs/44244417672",
           "https://github.com/tamird/gvisor/actions/runs/44350079319",
           "https://github.com/tamird/gvisor/actions/runs/47753672080",
-          "https://github.com/tamird/gvisor/actions/runs/47754412310/artifacts/16031746087"
+          "https://github.com/tamird/gvisor/actions/runs/47754412310/artifacts/16031746087",
+          "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes.",
@@ -104247,6 +104248,19 @@
           "observedAt": "2026-12-07T05:13:40.135Z",
           "result": "AMD64 GitHub-host KVM checkout passed both wire-to-graph-to-wire and graph-to-wire-to-graph chains. Four XML cases passed with zero skips. BEP confirms local TestRunner with shared remote compilation. The earlier missing-device attempt was placed on a remote TestRunner.",
           "nextAction": "Reuse KVM and systrap correctness evidence. Resolve the generic graph printer performance regression and follow existing review."
+        },
+        "frameAlignedBufferStudy": {
+          "head": "a9b89245c08a41dccdde8a1de77f25ca8e21d42b",
+          "artifact": "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809",
+          "textAAIntervalPercent": [
+            -1.1489,
+            -0.0747
+          ],
+          "htmlAAIntervalPercent": [
+            -1.9174,
+            -0.1851
+          ],
+          "abSamples": 0
         }
       },
       "refinement": {
@@ -194483,5 +194497,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:13:40.135Z"
+  "updatedAt": "2026-12-07T05:29:19.633Z"
 }
