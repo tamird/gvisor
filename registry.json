@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T13:45:40+00:00",
+    "updatedAt": "2026-12-07T14:09:15+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132425,13 +132425,13 @@
           "owner": "root",
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
-          "state": "The private Spot fixture verified the enforcing AppArmor transition for the pinned runsc. Rootless startup stopped at CAP_SETFCAP. Temporary cloud resources were deleted.",
-          "nextAction": "Review rootless runtime requirements and the enforcing policy before another fixture run. GPU and KVM smoke tests require a successful rootless preflight.",
-          "recheckCondition": "A reviewed fixture or executor configuration that addresses the startup denial.",
+          "state": "Spot fixture entered the unchanged enforcing setup profile as UID 65534 and reached runsc self-reexec. AppArmor denied /proc/self/exe with a disconnected-path lookup. The fixture exited 1 and the disposable resources were deleted.",
+          "nextAction": "Review an enforcing configuration that admits runsc self-reexec with the intended isolation before attempting real device smoke tests.",
+          "recheckCondition": "A reviewed rootless runtime configuration addresses the disconnected executable path under enforcement.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
-          "observedAt": "2026-12-07T11:32:34+00:00",
+          "observedAt": "2026-12-07T14:09:15+00:00",
           "hostedDriverPreflight": {
             "source": "e081815a360bdb1f6e5ae5c1ca4b948d4e032369",
             "evidence": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb",
@@ -132514,6 +132514,11 @@
             "source": "https://github.com/tamird/buildbuddy/commit/0b92959ab",
             "artifactInvocation": "https://app.buildbuddy.io/invocation/c51cb681-029b-4391-96b8-796ac689c409",
             "result": "GCE instance 1838152508593874624 logged the exec transition from gvisor-pilot-action to gvisor-pilot-setup under enforcing AppArmor. Startup then failed with a CAP_SETFCAP denial and fixture status 1. Temporary VM, disks, NAT, router, image and bucket were removed."
+          },
+          "nonRootPreflight": {
+            "fixture": "https://github.com/tamird/buildbuddy/commit/6e928d2e8",
+            "build": "https://app.buildbuddy.io/invocation/a53ccc3f-2761-48e6-930f-1c729fc93439",
+            "gceInstanceId": "1781455963874329589"
           }
         },
         "arm64KVMHostAlternatives": {
@@ -141832,16 +141837,16 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-      "updatedAt": "2026-12-07T13:45:40+00:00",
-      "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
+      "head": "30561a785aaa4eee5a775a8a034132048bc4d75f",
+      "updatedAt": "2026-12-07T14:09:15+00:00",
+      "summary": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
       "followup": {
         "owner": "root",
-        "sourceHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+        "sourceHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
-        "stage": "Published approved source; native checks passed; maintainer review pending",
-        "disposition": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
-        "nextAction": "Tamir reviews the three header substitutions. On approval, add DCO to the refreshed normalization commit and publish the exact seven-commit revision.",
+        "stage": "Published; current-head CI and maintainer review pending",
+        "disposition": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
+        "nextAction": "Follow native CI and the existing maintainer review requests.",
         "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
@@ -142081,15 +142086,15 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-07T11:27:51+00:00",
+        "observedAt": "2026-12-07T14:09:15+00:00",
         "latestContributorDecision": {
-          "approvedHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-          "publishedHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+          "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
+          "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
+          "decision": "Refresh approved and delivered with DCO.",
           "pullRequest": "https://github.com/gvisor/gvisor/pull/18220",
-          "decision": "Approved and delivered with DCO.",
-          "rangeDiff": "git range-diff 51cfb8e93~7..51cfb8e93 4ba00daa1~7..4ba00daa1",
-          "reviewerNotice": "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7480481651",
-          "rerequested": "EtiennePerot"
+          "rangeDiff": "git range-diff 4ba00daa1~7..4ba00daa1 30561a785~7..30561a785",
+          "reviewerNotice": "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7484550746",
+          "validation": "https://app.buildbuddy.io/invocation/3ff460dc-99ad-417a-9ff6-3ca875c08802"
         },
         "currentFileheaderFailure": {
           "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
@@ -142144,17 +142149,7 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
-        "baseHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-        "url": "https://github.com/tamird/gvisor/commit/aea5c0a1c",
-        "title": "Refresh #18220 with three HTTPS license headers",
-        "summary": "Master added two oomscore files and controlapi/usage_test.go with HTTP license URLs. The first commit normalizes those three URLs. The other six patches match. The fresh header test and cached governance tests passed. Independent review found no blockers.",
-        "body": "git range-diff 4ba00daa1~7..4ba00daa1 aea5c0a1c~7..aea5c0a1c\n\nValidation https://app.buildbuddy.io/invocation/3ff460dc-99ad-417a-9ff6-3ca875c08802"
-      }
+      ]
     },
     {
       "id": "branch:x-tools-analyzer-stack",
