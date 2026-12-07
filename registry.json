@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:32:00.031Z",
+    "updatedAt": "2026-12-07T05:42:10.709Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148903,7 +148903,7 @@
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
       "updatedAt": "2026-12-07T02:47:10.473Z",
-      "summary": "All five focused Checklocks targets passed on both architectures. Two independent reviews confirmed the four annotations match their specific diagnostics. Final SHA clarifies the commit message with identical source.",
+      "summary": "First Pass 4163 failed 128 NoGo targets on the public head. The four-comment amendment passed all 899 NoGo targets on the carried AMD64 RBE projection (894 executed, 5 cached), plus five focused targets on each architecture.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -148916,6 +148916,10 @@
         {
           "label": "ARM64 Checklocks validation",
           "url": "https://app.buildbuddy.io/invocation/4f9f208d-2cf2-45e7-b6f6-a3296f985389"
+        },
+        {
+          "label": "Full NoGo corpus on the AMD64 RBE projection",
+          "url": "https://app.buildbuddy.io/invocation/f67f354a-5178-4ce0-9796-7d54e441a07e"
         }
       ],
       "followup": {
@@ -148931,7 +148935,7 @@
         "baseHead": "e443f9b17971eff66b0991516c0245a45c89ee46",
         "title": "Amend #18257 to address four positioned Checklocks findings",
         "summary": "Document the existing lock contracts at the four callback sites that First Pass flagged.",
-        "body": "Approve amending #18257 to ed7574130? The five focused NoGo targets passed on both architectures. Independent review confirmed the annotations are limited to the observed diagnostics.\n\ngit range-diff e443f9b17^! ed7574130^!",
+        "body": "Approve amending #18257 to ed7574130? All 899 NoGo targets passed on the AMD64 RBE projection, and the five focused targets passed on both architectures.\n\nhttps://app.buildbuddy.io/invocation/f67f354a-5178-4ce0-9796-7d54e441a07e\n\ngit range-diff e443f9b17^! ed7574130^!",
         "url": "https://github.com/tamird/gvisor/commit/ed7574130"
       }
     },
@@ -194498,5 +194502,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:32:00.031Z"
+  "updatedAt": "2026-12-07T05:42:10.709Z"
 }
