@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:09:31.888Z",
+    "updatedAt": "2026-12-07T06:17:25.626Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2430,11 +2430,11 @@
       "status": "open",
       "reviewDecision": "",
       "updatedAt": "2026-12-06T14:38:46.156980+00:00",
-      "summary": "The public head conflicts. The patch-equivalent fork rebase passes the packet unit suite and all 17 amd64 systrap/directfs cases, including MmapCopy. Native Linux SOCK_RAW MmapCopy passed on the public head. Performance and release qualification remain open.",
+      "summary": "Public head conflicts. Patch-equivalent fork source passed packet unit tests and all 17 amd64 systrap/directfs packet-mmap cases. The same patch built both //:release variants on the hermetic LLVM RBE projection. Packet-mmap performance remains open.",
       "followup": {
-        "disposition": "The public head conflicts. The patch-equivalent fork rebase passes the packet unit suite and all 17 amd64 systrap/directfs cases, including MmapCopy. Native Linux SOCK_RAW MmapCopy passed on the public head. Performance and release qualification remain open.",
+        "disposition": "Public head conflicts. Patch-equivalent fork source passed packet unit tests and all 17 amd64 systrap/directfs packet-mmap cases. The same patch built both //:release variants on the hermetic LLVM RBE projection. Packet-mmap performance remains open.",
         "owner": "root",
-        "nextAction": "Check existing packet mmap workloads for a shared-worker before/after measurement and qualify the release before proposing the public update.",
+        "nextAction": "Admit a shared-worker packet-capture workload that actually truncates mapped frames. Verify which threshold mode it exercises before comparing latency, allocations or throughput. Reuse the release products and retain the public amendment hold.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -2452,12 +2452,15 @@
           "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
           "https://github.com/tamird/gvisor/actions/runs/44677579344/artifacts/14602419781",
           "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
-          "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006"
+          "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006",
+          "https://github.com/tamird/gvisor/commit/55ffb3813",
+          "https://app.buildbuddy.io/invocation/741bf195-60c7-4096-a594-09b594b47eca",
+          "https://app.buildbuddy.io/invocation/e86166de-fb2a-4d80-9822-6749f9fc0d4f"
         ],
         "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-11-20T00:43:57.063788+00:00",
-        "recheckCondition": "Additional exact behavioral or performance evidence, a changed public head, or source review.",
+        "observedAt": "2026-12-07T06:17:25.626Z",
+        "recheckCondition": "Meaningful packet-mmap workload admission, public head change, or an updated performance decision.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -2502,7 +2505,23 @@
           "link": "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
           "publication": "Fork qualification"
         },
-        "stage": "Current-base functional qualification passed on amd64"
+        "stage": "Current-base functional qualification passed on amd64",
+        "releaseBuild": {
+          "source": "55ffb38132916f518a2edc601cf1da1a40879478",
+          "patchId": "9840cc6369528c623b54742d41fa1e08813ff225",
+          "target": "//:release",
+          "status": "PASS amd64 and arm64 on the existing LLVM/Bazel 9.3.3 RBE projection",
+          "run": "https://app.buildbuddy.io/invocation/741bf195-60c7-4096-a594-09b594b47eca",
+          "prior": {
+            "run": "https://app.buildbuddy.io/invocation/e86166de-fb2a-4d80-9822-6749f9fc0d4f",
+            "result": "Coral rejected undeclared absolute GCC headers in vDSO compilation on the public-source projection."
+          }
+        },
+        "benchmarkCoverage": {
+          "existingProxy": "Raw AF_PACKET with ordinary socket receive; no PACKET_RX_RING setup.",
+          "candidateApplication": "libpcap can use a mapped receive ring but its Linux backend does not set PACKET_COPY_THRESH. It would need admission proving actual truncation for the disabled-copy comparison; the enabled-copy path needs a workload that opts in.",
+          "evidence": "https://github.com/the-tcpdump-group/libpcap/blob/master/pcap-linux.c"
+        }
       },
       "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
       "evidence": [
@@ -2565,7 +2584,7 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "Actual worker/access availability, required feature-performance evidence or a source-publication decision; no new hardware commitment or approval inferred."
+      "recheckCondition": "Meaningful packet-mmap workload admission, public head change, or an updated performance decision."
     },
     {
       "id": "pr:15062",
@@ -194552,5 +194571,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:09:31.888Z"
+  "updatedAt": "2026-12-07T06:17:25.626Z"
 }
