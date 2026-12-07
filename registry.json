@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:56:36.185Z",
+    "updatedAt": "2026-12-07T04:59:31.012Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132148,7 +132148,13 @@
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
-          "observedAt": "2026-12-07T02:13:28.133Z"
+          "observedAt": "2026-12-07T02:13:28.133Z",
+          "hostedDriverPreflight": {
+            "source": "e081815a360bdb1f6e5ae5c1ca4b948d4e032369",
+            "evidence": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb",
+            "observedAt": "2026-12-07T04:59:31.012Z",
+            "result": "Root probe found no /dev/kvm or NVIDIA control/device node, and no AppArmor kernel module or profile interface. This applies to the sampled hosted driver."
+          }
         },
         "arm64KVMHostAlternatives": {
           "local": "The current Mac is Apple M1. Apple exposes nested virtualization at M3 and later, so the current macOS host cannot supply the ARM64 Linux guest KVM route.",
@@ -132172,7 +132178,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-06T12:04:26.948742+00:00",
+      "updatedAt": "2026-12-07T04:59:31.012Z",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -132699,6 +132705,10 @@
         {
           "label": "ARM64 release and KVM smoke executable built on managed RBE",
           "url": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
+        },
+        {
+          "label": "Hosted driver hardware and AppArmor admission",
+          "url": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb"
         }
       ],
       "additionalReviews": []
@@ -194462,5 +194472,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:56:36.185Z"
+  "updatedAt": "2026-12-07T04:59:31.012Z"
 }
