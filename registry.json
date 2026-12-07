@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T23:06:57.426Z",
+    "updatedAt": "2026-12-07T23:11:00.254Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57049,7 +57049,7 @@
       "title": "TCP: grow the congestion window only when it is used",
       "url": "https://github.com/google/gvisor/pull/16661",
       "group": "runtime",
-      "summary": "Fork candidate 9b4cb26f3 addresses both growth findings. TCP unit and all four end-to-end shards passed. The Reno and CUBIC fixtures cover cumulative ACKs of partial flights and ACKs spanning subsequent data.",
+      "summary": "Unit and end-to-end gates passed for 9b4cb26f3. Independent review found missing direct head retransmit accounting and a partial-flight credit edge when CUBIC HyStart changes the threshold during an ACK. Fork commit 02722aa6c carries the retransmit correction.",
       "evidence": [
         {
           "label": "Stock gVisor packet trace",
@@ -57110,16 +57110,20 @@
         {
           "label": "All four end-to-end shards passed after fixing the fixture offset",
           "url": "https://app.buildbuddy.io/invocation/f31a3575-0422-457b-80e0-7ba12dab8277"
+        },
+        {
+          "label": "Direct head retransmit accounting",
+          "url": "https://github.com/tamird/gvisor/commit/02722aa6c"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T23:06:57.426Z",
+      "updatedAt": "2026-12-07T23:11:00.254Z",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-07T03:24:17.795Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
-        "disposition": "Fork candidate 9b4cb26f3 addresses both growth findings. TCP unit and all four end-to-end shards passed. The Reno and CUBIC fixtures cover cumulative ACKs of partial flights and ACKs spanning subsequent data.",
-        "nextAction": "Review the combined source, then establish same-source stability and compare matched network workloads before proposing the amendment.",
+        "disposition": "Unit and end-to-end gates passed for 9b4cb26f3. Independent review found missing direct head retransmit accounting and a partial-flight credit edge when CUBIC HyStart changes the threshold during an ACK. Fork commit 02722aa6c carries the retransmit correction.",
+        "nextAction": "Root handles HyStart transition credit and adds a focused recovery case to the existing suite. Qualify the combined patch, then admit same-source controls using the existing bulk-localhost benchmark.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -57130,7 +57134,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1477#01a1ead7-426d-4f0e-a39b-7f54b9cc9111"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Independent review completes or matched-run environment is admitted.",
+        "recheckCondition": "Combined reviewed source with a focused recovery assertion or new upstream feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -57163,7 +57167,7 @@
           "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
           "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
         },
-        "curatedAt": "2026-12-07T23:06:57.426Z"
+        "curatedAt": "2026-12-07T23:11:00.254Z"
       },
       "dcoAmendment": {
         "oldHead": "677a32859e8f4a54439eaee795b2fa016fbaa913",
