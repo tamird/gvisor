@@ -149,6 +149,8 @@ jobs:
             8.8.1/arm64) arch=arm64; sha=41ad5f9e833fcaee7398111343570cb155ca14985abb084b1f0ad2d29eaaec6d ;;
             9.3.1/amd64) arch=x86_64; sha=7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c ;;
             9.3.1/arm64) arch=arm64; sha=10ba9cb76d4ee748d274dcc2981992bb12b74a203dc41a9c2eceeb8f29359366 ;;
+            9.3.3/amd64) arch=x86_64; sha=24f30faa845410547a4fdeaa8d083e2eb9e95438b996ca76a0102ff8ef171334 ;;
+            9.3.3/arm64) arch=arm64; sha=41349440c343005f0531ad128df3d3da58e39d5b50bda3eb495e186c2e0bd23b ;;
             *) exit 1 ;;
           esac
           mkdir -m 700 "$BAZEL_INSTALL_DIR"
