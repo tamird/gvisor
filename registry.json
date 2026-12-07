@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:16:00+00:00",
+    "updatedAt": "2026-12-07T10:18:02+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8668,18 +8668,18 @@
       "id": "branch:rbe-cgroup-profile-setting",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-cgroup-profile-setting",
+      "ref": "rbe-cgroup-v1-standalone",
       "title": "Represent the cgroup mode as a build setting",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-profile-setting",
+      "url": "https://github.com/tamird/gvisor/compare/0be5c425a...d3b378501",
       "group": "rbe",
       "status": "Standalone unit and systrap lifecycle controls passed",
       "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "rbe-cgroup-profile-setting",
-          "head": "a9d9d4b778ec700fdceb2fe82a2754ec4cb17bed",
-          "observedAt": "2026-11-17T19:58:24.544950+00:00",
+          "ref": "rbe-cgroup-v1-standalone",
+          "head": "d3b378501beed0c357a65e38a0113ca07b4471a9",
+          "observedAt": "2026-12-07T10:18:02+00:00",
           "state": "present",
           "canonicalPRs": [],
           "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
@@ -8687,8 +8687,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Integrate the existing private Docker daemon and image producers before qualifying the Docker cgroup-v1 fixture on this source. Use bounded coordinator concurrency for qualification and retain the independent KVM requirements.",
-        "recheckCondition": "A reviewed fork projection supplies the maintained private daemon and images, and the existing Docker cgroup-v1 fixture can run under the standalone profile.",
+        "nextAction": "Extract the existing private Docker daemon and its declared runtime and image configuration as a separate prerequisite. The existing TestCgroupV1 fixture already consumes the daemon config and Alpine archive; reuse both. Leave unrelated Docker suites and the mixed-invocation with_cfg patch out of this extraction.",
+        "recheckCondition": "The standalone projection contains the existing private daemon and the declared Alpine archive, so its unchanged TestCgroupV1 assertions can run without an installed host daemon.",
         "observedAt": "2026-12-07T10:16:00+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
@@ -8706,8 +8706,9 @@
           }
         }
       },
-      "updatedAt": "2026-12-06T09:34:39.258517+00:00",
-      "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch."
+      "updatedAt": "2026-12-07T10:18:02+00:00",
+      "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch.",
+      "head": "d3b378501beed0c357a65e38a0113ca07b4471a9"
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -194861,5 +194862,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:16:00+00:00"
+  "updatedAt": "2026-12-07T10:18:02+00:00"
 }
