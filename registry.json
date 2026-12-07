@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T07:20:30.377Z",
+    "updatedAt": "2026-12-07T07:35:08.511Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149137,21 +149137,21 @@
       "id": "branch:checklocks-remove-function-ignore-first",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "fix/checklocks-remove-function-ignore-first",
-      "head": "58a573da949cb0bd27495026f9950856fb36c32a",
+      "ref": "review/checklocks-preserve-checkpoint-scanner",
+      "head": "2a7145b1cd29c6556169f2c39e2d95b43b9acd0b",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c719...2a7145b1c",
       "group": "analysis",
-      "status": "Checkpoint performance follow-up required",
-      "updatedAt": "2026-12-07T07:20:30.377Z",
-      "summary": "Dual-ISA NoGo and focused runtime checks passed. A matched checkpoint study found a +2.02% dense disk-backed SaveTo regression after all six same-worker timing controls passed. Other SaveTo cases showed no significant timing change.",
-      "recheckCondition": "Isolated SaveTo source delta with meaningful measurement evidence, or changed runtime source.",
+      "status": "Checkpoint timing difference under investigation",
+      "updatedAt": "2026-12-07T07:35:08.511Z",
+      "summary": "Restored the original checkpoint scanner with a single line suppression. Focused NoGo and pgalloc tests passed. The previous dense disk-backed slowdown did not recur. Committed-zero exit-after-save measured +6.34% on this comparison; attribution remains open.",
+      "recheckCondition": "A localized runtime or compiler difference that explains the timing shift, or changed source.",
       "followup": {
         "owner": "root",
-        "sourceHead": "58a573da949cb0bd27495026f9950856fb36c32a",
-        "observedAt": "2026-12-07T07:20:30.377Z",
-        "disposition": "Dual-ISA NoGo and focused runtime checks passed. A matched checkpoint study found a +2.02% dense disk-backed SaveTo regression after all six same-worker timing controls passed. Other SaveTo cases showed no significant timing change.",
-        "projection": "54f6d1dd98a8051309b8e204028bc931bf34fb26",
+        "sourceHead": "2a7145b1cd29c6556169f2c39e2d95b43b9acd0b",
+        "observedAt": "2026-12-07T07:35:08.511Z",
+        "disposition": "Restored the original checkpoint scanner with a single line suppression. Focused NoGo and pgalloc tests passed. The previous dense disk-backed slowdown did not recur. Committed-zero exit-after-save measured +6.34% on this comparison; attribution remains open.",
+        "projection": "0a4f5059cd7be93afaa8f63569491d4be705a57b",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
           "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
@@ -149159,10 +149159,14 @@
           "https://app.buildbuddy.io/invocation/3525ca85-8251-4faa-a556-d65884207dd8",
           "https://app.buildbuddy.io/invocation/bba11890-9327-4d99-b7b1-908e52e898bb",
           "https://app.buildbuddy.io/invocation/71e39d66-4471-4a34-be81-59e25127986c",
-          "https://app.buildbuddy.io/invocation/3e0f5b79-788a-43f8-be99-32c277eaa400"
+          "https://app.buildbuddy.io/invocation/3e0f5b79-788a-43f8-be99-32c277eaa400",
+          "https://github.com/tamird/gvisor/compare/24d414c719...2a7145b1c",
+          "https://app.buildbuddy.io/invocation/a973e8cd-9ff9-4879-9dbb-1e98101c71a2",
+          "https://app.buildbuddy.io/invocation/bf09305d-802d-4824-bd2c-03fe8e308ce7",
+          "https://app.buildbuddy.io/invocation/69371221-4104-4998-b4fb-33b6514780c0"
         ],
-        "nextAction": "Isolate the two SaveTo lexical refactors against the same fixture. Preserve the direct chunk scanner or use narrower checker modeling if the regression follows the mechanical rewrite. Review task-creation and remaining lock-transfer changes separately.",
-        "recheckCondition": "Isolated SaveTo source delta with meaningful measurement evidence, or changed runtime source.",
+        "nextAction": "The cached executables have different .text hashes. Localize a relevant difference before considering more timing. Review task creation and remaining lock transfers independently.",
+        "recheckCondition": "A localized runtime or compiler difference that explains the timing shift, or changed source.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149193,6 +149197,17 @@
             },
             "otherCases": "Five elapsed-time comparisons showed no significant shift; none of the six changed measured allocations significantly.",
             "scope": "The comparison measures SaveTo and cannot attribute the change to a single commit. Other runtime paths remain unqualified."
+          },
+          "preservedScannerSave": {
+            "baseline": "e30bb042837c066ef3173958714e38f865d25d83",
+            "candidate": "0a4f5059cd7be93afaa8f63569491d4be705a57b",
+            "matched": "https://app.buildbuddy.io/invocation/bf09305d-802d-4824-bd2c-03fe8e308ce7",
+            "aaPairs": 24,
+            "abPairs": 24,
+            "control": "All six paired A/A timing intervals included zero.",
+            "denseTempdir": "2.557m ± 2% vs 2.532m ± 1%, p=0.362",
+            "committedZeroExit": "18.55m ± 2% vs 19.73m ± 1%, +6.34%, p<0.001",
+            "scope": "The scanner source matches baseline apart from the suppression comment. This compares complete executables and does not isolate the source of the timing difference."
           }
         }
       }
@@ -194695,5 +194710,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T07:20:30.377Z"
+  "updatedAt": "2026-12-07T07:35:08.511Z"
 }
