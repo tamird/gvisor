@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T11:13:58+00:00",
+    "updatedAt": "2026-12-07T11:27:51+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8725,29 +8725,24 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "test-cgroup-v1-native-reservation",
-      "head": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
+      "head": "042d06f018abc7e75b731c5dbb0ca1938293caac",
       "title": "Compare cgroup-v1 memory reservations with the host",
-      "url": "https://github.com/tamird/gvisor/commit/9cdaafe8d",
+      "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-07T11:13:58+00:00",
+      "status": "Published as #18271",
+      "updatedAt": "2026-12-07T11:27:51+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
-        "nextAction": "Open the one-commit test-only gVisor PR after exact contributor approval and add the authorized DCO trailer.",
-        "recheckCondition": "Contributor approval or source revision.",
-        "observedAt": "2026-12-07T11:13:58+00:00"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
-        "baseHead": "38cbf95d9f41ea8126699f23f46fe0569302b379",
-        "url": "https://github.com/tamird/gvisor/commit/9cdaafe8d",
-        "title": "Compare cgroup-v1 memory reservations with the host",
-        "summary": "Open a one-file gVisor PR? Fresh TestCgroupV1 passed against the current runtime base under Docker cgroupfs/1. Two independent reviewers found no blocker in the patch-equivalent test change.",
-        "body": "Linux commit a3417097f made writes to memory.soft_limit_in_bytes inert and made reads return the maximum. The commit message and test comment now cite the ABI change. The test still requests 500 MiB and compares native and container readbacks on create and update. The citation revision changes comments and prose only, so the current-base test result is retained. https://app.buildbuddy.io/invocation/538a11cc-90a0-4b1a-96d9-9568ba269ae0",
-        "requestedAt": "2026-12-07T11:13:58+00:00"
+        "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
+        "nextAction": "Follow CI and maintainer feedback on the current #18271 head.",
+        "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
+        "observedAt": "2026-12-07T11:27:51+00:00",
+        "latestContributorDecision": {
+          "approvedHead": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
+          "publishedHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18271",
+          "decision": "Approved and delivered with DCO."
+        }
       }
     },
     {
@@ -141739,17 +141734,17 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-      "updatedAt": "2026-12-07T08:36:58.528Z",
+      "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+      "updatedAt": "2026-12-07T11:27:51+00:00",
       "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+        "sourceHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "stage": "Published approved source; native checks passed; maintainer review pending",
         "disposition": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
-        "nextAction": "Tamir reviews the four newly covered header lines before the upstream amendment. After publication verify mergeability and notify the existing reviewers.",
-        "recheckCondition": "Exact amendment decision, upstream head change, or new feedback.",
+        "nextAction": "Follow CI and maintainer feedback on the current #18220 head.",
+        "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -141987,6 +141982,16 @@
           "pureRebaseHeaderFailure": "https://app.buildbuddy.io/invocation/64e1d362-17b4-472b-8d5f-a7e0524e7246",
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
+        },
+        "observedAt": "2026-12-07T11:27:51+00:00",
+        "latestContributorDecision": {
+          "approvedHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+          "publishedHead": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+          "pullRequest": "https://github.com/gvisor/gvisor/pull/18220",
+          "decision": "Approved and delivered with DCO.",
+          "rangeDiff": "git range-diff 51cfb8e93~7..51cfb8e93 4ba00daa1~7..4ba00daa1",
+          "reviewerNotice": "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7480481651",
+          "rerequested": "EtiennePerot"
         }
       },
       "providerObservationPending": true,
@@ -142029,17 +142034,7 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
-        "baseHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-        "title": "Amend #18220 to refresh four new license headers",
-        "summary": "Only the first commit adds four HTTPS substitutions in newly landed test-file headers. The checker tip and six later patches are patch-equivalent.",
-        "body": "Compare the candidate with the unchanged rebase to see the four added substitutions.\n\ngit diff 3c64d1a829 4ba00daa1\n\nThe current checker flags those four headers unless the first commit normalizes them.",
-        "url": "https://github.com/tamird/gvisor/commit/4ba00daa1"
-      }
+      ]
     },
     {
       "id": "branch:x-tools-analyzer-stack",
@@ -194893,5 +194888,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T11:13:58+00:00"
+  "updatedAt": "2026-12-07T11:27:51+00:00"
 }
