@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T01:04:40.243Z",
+    "updatedAt": "2026-12-07T01:08:47.345Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,24 +143145,42 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Check the carried ReadFile fix against two previously failing dependencies. Handle raw Go/C queue words without changing their layout for an analyzer suggestion.",
-          "recheckCondition": "Focused ReadFile and ARM64 corpus results, or substantive supplier feedback.",
+          "nextAction": "Consume the full cached follow-up corpus and review any remaining distinct diagnostics.",
+          "recheckCondition": "Both combined corpus runs complete.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
             "amd64": "https://app.buildbuddy.io/invocation/bc1c56a4-955b-48c5-833a-35d59ea1267c",
             "arm64": "https://app.buildbuddy.io/invocation/38340671-9e5d-4301-a553-a0e72ac05f7f",
-            "disposition": "AMD64: 803 tests passed and 96 failed to build. Inline panics on declared source reads because the combined driver lacks Pass.ReadFile. Systrap has eight atomictypes findings on fields shared with the C stub. ARM64 is still under the existing completion watch.",
-            "recheckCondition": "ARM64 terminal result and the focused ReadFile run."
+            "disposition": "Both ISAs: 803 tests passed and 96 failed to build. Inline panicked on declared source reads, and systrap reported atomictypes findings on the queue shared with the C stub.",
+            "recheckCondition": "Superseded for qualification by the combined ReadFile and shared-queue revision."
           },
           "readFile": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/46796c1dc",
             "supplier": "https://github.com/tamird/rules_go/commit/37342a6a",
-            "evidence": "https://app.buildbuddy.io/invocation/35dd759f-2325-449a-b800-e0c95604ca10",
-            "disposition": "Reuses the existing rules_go ReadFile patch. The focused native RBE run builds x/net/context and x/tools/astutil, both of which hit the inline panic in the AMD64 corpus.",
-            "nextAction": "Verify the focused build before expanding qualification.",
-            "recheckCondition": "Focused BuildBuddy run completes."
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/35dd759f-2325-449a-b800-e0c95604ca10",
+              "https://app.buildbuddy.io/invocation/f9105248-1207-4f04-b6ed-6b135c9ad035"
+            ],
+            "disposition": "Carried rules_go ReadFile fix. Both dependency targets and the first-party cgroup test target build; cgroup aquery reports 72 RunNogo actions.",
+            "nextAction": "Retain the supplier fix in the combined corpus revision.",
+            "recheckCondition": "Supplier changes or the combined corpus reports another ReadFile failure."
+          },
+          "sharedQueue": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/commit/742237cf5",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/e72c33aa-897b-4b11-9f7a-e7af32f648d6",
+              "https://app.buildbuddy.io/invocation/4ca598fd-1235-4525-a540-7c4169788f86"
+            ],
+            "corpus": [
+              "https://app.buildbuddy.io/invocation/6ed4236a-f697-4fab-94a5-ad48b4bf16de",
+              "https://app.buildbuddy.io/invocation/e7e13217-5e4f-493b-ba78-3855ea2935d4"
+            ],
+            "disposition": "Both systrap builds pass with a source annotation on the C-shared queue type. The annotation preserves the fixed-width fields checked by C offset assertions.",
+            "nextAction": "Consume the full cached follow-up corpus and review any remaining distinct diagnostics.",
+            "recheckCondition": "Both combined corpus runs complete."
           }
         }
       },
@@ -193991,5 +194009,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T01:04:40.243Z"
+  "updatedAt": "2026-12-07T01:08:47.345Z"
 }
