@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T01:15:04.933Z",
+    "updatedAt": "2026-12-07T01:28:32.868Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143145,8 +143145,8 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Fold the qualified corrections into the analyzer series behind the native NoGo migration and refresh the review range.",
-          "recheckCondition": "Review range finalized or a supplier input changes.",
+          "nextAction": "Port the changes to the native-first review series and reconcile the supplier prerequisites.",
+          "recheckCondition": "Native-first review range is rebuilt or supplier inputs change.",
           "hermeticCorpus": {
             "owner": "root",
             "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
@@ -143189,6 +143189,13 @@
             "disposition": "The existing check_test_nogo fixture passed after adding the missing package documentation. Its reported diagnostics previously covered both target architectures.",
             "nextAction": "Reuse the 898 passing results from each architecture and fold this documentation into the fieldalignment commit.",
             "recheckCondition": "Review series rebuilt on the selected supplier pins."
+          },
+          "foldedCorpus": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/compare/33125d380...4c88dce53",
+            "disposition": "Folded the supplier pin, SDK flag, atomictypes fixes and checklayout package documentation into their analyzer commits. The analyzer configuration and affected source match the qualified fork; the hermetic toolchain overlay remains separate. This integration preview retains the old audit ancestry.",
+            "nextAction": "Port the changes to the native-first review series and reconcile the supplier prerequisites.",
+            "recheckCondition": "Native-first review range is rebuilt or supplier inputs change."
           }
         }
       },
@@ -194017,5 +194024,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T01:15:04.933Z"
+  "updatedAt": "2026-12-07T01:28:32.868Z"
 }
