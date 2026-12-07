@@ -17,6 +17,7 @@
 # Run a privileged Bazel test and return its declared reports to Bazel's user.
 set -uo pipefail
 [[ $# -gt 0 ]] || exit 2
+sudo -n test -c /dev/kvm || { echo "KVM device unavailable on the test runner" >&2; exit 78; }
 
 caller="$(id -u):$(id -g)"
 for variable in XML_OUTPUT_FILE TEST_UNDECLARED_OUTPUTS_DIR; do
