@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T06:00:54.848Z",
+    "updatedAt": "2026-12-07T06:09:31.888Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129470,7 +129470,7 @@
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned executor image and both AMD64 Spot configurations are ready. The small rootless runsc OCI fixture reached mount setup under docker-default enforcing. The retained audit showed a bind denial and two recursive mount-propagation denials. The AMD64 KVM and CUDA workloads still need an enforcing profile admitted by that fixture.",
-        "nextAction": "Qualify an operator-reviewed dedicated enforcing profile on the small OCI fixture. Verify the profile in fresh and reused exec, and confirm the host policy remains enforced. After admission, run one fresh AMD64 TestKVMBoot and TestCUDAVectorAdd with placement, zero skips and teardown.",
+        "nextAction": "Establish trustworthy audit collection and diagnose the enforcing OCI fixture before a reviewed profile or fresh AMD64 GPU/KVM smoke. Retain verified cleanup and existing Spot spending authority.",
         "recheckCondition": "Reviewed profile ready for the OCI fixture, or new supplier evidence. ARM64 KVM is outside this pilot.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
@@ -132192,8 +132192,8 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Recover exact audit source, target and flags. If retention cannot supply them, capture them from one bounded N2 audit-only run, after checking noncompute bill exposure and ensuring the audit receipt is retained before teardown. Then construct and qualify the reviewed enforcing profile.",
-          "recheckCondition": "Original serial audit artifact is recovered or the existing small fixture can capture the exact audit fields under the remaining Spot ceiling.",
+          "nextAction": "Reuse the proven per-VM serial retention. Before another audit attempt, validate denial logging independently of the gVisor fixture and preserve runsc debug output from the existing wrapper. Only use a captured, attributable event to design an enforcing profile.",
+          "recheckCondition": "Verified diagnostic change that captures denied-operation fields and the sandbox exit detail, or an original audit record is recovered.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
@@ -132222,6 +132222,14 @@
             },
             "conservativeComputeEstimateUsd": 0.65,
             "scope": "Compute API audit insert-start to delete-complete, estimated using on-demand reference rates for the observed Spot VMs. No unmatched creates and live instance inventory is empty. Storage, network, taxes and any unrecorded charges are outside this estimate."
+          },
+          "retainedAuditAttempt": {
+            "at": "2026-12-07T06:06:35Z",
+            "fixture": "Pins unchanged from prior OCI admission image 1ca006b14; private N2 Spot with 600-second deletion deadline and no service account or public IP.",
+            "serialRetention": "Per-instance Cloud Logging verified after deletion.",
+            "result": "TestRun reached the rootless runsc probe under docker-default (enforce), then exited 128 at the loopback RPC after the sandbox exited. Persisted output contains no actual AppArmor mount or seccomp audit records, and this fixture has no runsc debug log. It does not establish the cause of this exit.",
+            "cleanup": "VM, boot and payload disks, NAT and router removed. Project counts 0/0/0 (instances/disks/routers). No device workload.",
+            "retentionDocumentation": "https://docs.cloud.google.com/compute/docs/troubleshooting/viewing-serial-port-output"
           }
         },
         "arm64KVMHostAlternatives": {
@@ -194544,5 +194552,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T06:00:54.848Z"
+  "updatedAt": "2026-12-07T06:09:31.888Z"
 }
