@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T21:11:24.203+00:00",
+    "updatedAt": "2026-12-07T21:24:16.883+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -32136,7 +32136,7 @@
       "url": "https://github.com/google/gvisor/pull/16098",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-07T03:16:17.858Z",
+      "updatedAt": "2026-12-07T21:24:16.883+00:00",
       "summary": "Exact #16098 edabb5f29 has both Do checks, DCO and First Pass3941 SUCCESS. Native review remains REVIEW_REQUIRED with kerumeto requested; mergeability is UNKNOWN. Equivalent conflict recovery and notice are delivered. Public-fixture qualification does not establish private compiler/import/performance/full-repository readiness.",
       "followup": {
         "owner": "approved_rebase_queue",
@@ -33124,7 +33124,12 @@
               ]
             }
           }
-        ]
+        ],
+        "reviewReply": {
+          "url": "https://github.com/gvisor/gvisor/pull/16098#discussion_r4832179129",
+          "head": "edabb5f29d03c3e09aae0c922d85d294d32397b5",
+          "observedAt": "2026-12-07T21:24:16.883+00:00"
+        }
       },
       "evidence": [
         {
@@ -42010,7 +42015,7 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-07T21:24:16.883+00:00",
       "summary": "Current exact 4fcc431aa6 is MERGEABLE; 335 zero-context edit records match the earlier source with context-only range-diff changes. Lucas approved this exact head; xinzhong already requested. 14 checks successful, 2 skipped, maintainer-approval pending. Prior throughput evidence retains its original source/scope; no new rebase or review ask.",
       "followup": {
         "owner": "root",
@@ -42281,6 +42286,11 @@
             "maintainerApproval": "PENDING"
           },
           "equivalence": "335 zero-context source edit records identical; range-diff context shifted"
+        },
+        "reviewReply": {
+          "url": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4832190154",
+          "head": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
+          "observedAt": "2026-12-07T21:24:16.883+00:00"
         }
       },
       "evidence": [
@@ -92740,7 +92750,7 @@
       "group": "runtime",
       "head": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
       "status": "open",
-      "updatedAt": "2026-11-25T21:11:04.741354+00:00",
+      "updatedAt": "2026-12-07T21:24:16.883+00:00",
       "summary": "Public #17103 remains at 6bd31cd with CHANGES_REQUESTED; private candidate 8a3cb46e retains its functional/race/NoGo/source evidence and addresses the recorded race/RemoveNIC-test feedback. Daybreak availability is complete. Failed A/A measurement controls still prevent performance qualification/publication; no source-publication question is pending.",
       "evidence": [
         {
@@ -92793,8 +92803,8 @@
         "owner": "root",
         "sourceHead": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
         "observedAt": "2026-11-20T20:48:41.652999+00:00",
-        "disposition": "Public #17103 remains at 6bd31cd with CHANGES_REQUESTED; private candidate 8a3cb46e retains its functional/race/NoGo/source evidence and addresses the recorded race/RemoveNIC-test feedback. Daybreak availability is complete. Failed A/A measurement controls still prevent performance qualification/publication; no source-publication question is pending.",
-        "nextAction": "Root preserves the failed A/A performance hold and unresolved public findings. Reconsider only on substantiated measurement-control change or new review/source evidence; no unchanged timings, sample expansion or speculative quiet-worker retry.",
+        "disposition": "#17929 landed the lock fix and regression tests for RemoveNIC, SetNICStack and stack destruction. It also keeps bridge port updates under Stack.mu.",
+        "nextAction": "Await the exact closure decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17103",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -92806,7 +92816,7 @@
           "https://github.com/gvisor/gvisor/pull/17103#pullrequestreview-5998248075"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantiated measurement-control change, or a new review/source event.",
+        "recheckCondition": "Tamir approves closure or source changes.",
         "implementationOwner": "tcp_go_final_maintainer_review",
         "curatedAt": "2026-11-25T21:11:04.741354+00:00",
         "privateCandidate": "8a3cb46e78abfb7da36099399b5c5ffbe7f0096b"
@@ -92833,7 +92843,17 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Substantiated measurement-control change, or a new review/source event."
+      "recheckCondition": "Substantiated measurement-control change, or a new review/source event.",
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "6bd31cd09cc922fb7235267e95c0d951ad1f43c8",
+        "url": "https://github.com/google/gvisor/pull/17103",
+        "title": "Close superseded #17103",
+        "summary": "#17929 landed the lock fix and regression tests for RemoveNIC, SetNICStack and stack destruction. It also keeps bridge port updates under Stack.mu.",
+        "body": "Close the superseded NIC-detach PR. The landed #17929 covers its reported deadlock and both open review findings. The older branch used a different all-links shutdown order whose performance qualification never cleared.",
+        "requestedAt": "2026-12-07T21:24:16.883+00:00"
+      }
     },
     {
       "id": "pr:17104",
@@ -149846,7 +149866,7 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...70f9860d4",
       "group": "analysis",
       "status": "Revising force-removal precursors after review",
-      "updatedAt": "2026-12-07T20:59:41.678+00:00",
+      "updatedAt": "2026-12-07T21:24:16.883+00:00",
       "summary": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.\n\nThe freeze-credit prerequisite also passes strict Checklocks with unused suppressions enforced (https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9).",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
@@ -149979,9 +149999,10 @@
           "owner": "root",
           "head": "84f74bb539ba7694aa476727f02f44b8c4c19158",
           "source": "https://github.com/tamird/gvisor/commit/84f74bb53",
-          "qualification": "https://app.buildbuddy.io/invocation/d9c3f9c6-b94f-4ca4-9ea2-519c3180b9c9",
-          "nextAction": "Verify the typed removal helper and migration-only suppression on existing remote targets.",
-          "recheckCondition": "Terminal cgroup unit and NoGo result."
+          "qualification": "https://app.buildbuddy.io/invocation/c3330ae1-36d2-4aba-a5d4-e6666f713532",
+          "nextAction": "Consume the independent review and run the existing migration and exit fixture before source review.",
+          "recheckCondition": "Independent review or syscall test termination.",
+          "unit": "https://app.buildbuddy.io/invocation/d9c3f9c6-b94f-4ca4-9ea2-519c3180b9c9"
         }
       }
     }
