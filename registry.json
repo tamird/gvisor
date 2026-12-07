@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-06T23:53:17.659Z",
+    "updatedAt": "2026-12-07T00:13:40.709Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -115599,7 +115599,7 @@
       "group": "runtime",
       "head": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
       "status": "open",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
+      "updatedAt": "2026-12-07T00:13:40.709Z",
       "summary": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
       "evidence": [
         {
@@ -115698,10 +115698,10 @@
       "followup": {
         "sourceHead": "b7edb78d431c91ca2c5b9ba4672cd5252f1e94d4",
         "owner": "fd_review",
-        "nextAction": "Hold publication and candidate comparison until a quieter worker demonstrates stable same-source timings.",
+        "nextAction": "Root consumes the active pinned same-source control. The publication hold remains until stable timing is verified.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "recheckCondition": "A materially quieter benchmark environment is available.",
+        "recheckCondition": "Terminal result from the pinned control or a substantive upstream review event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17295",
           "https://github.com/tamird/gvisor/commit/70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -115721,7 +115721,9 @@
           "https://github.com/tamird/gvisor/actions/runs/47184317499",
           "https://github.com/tamird/gvisor/actions/runs/47184322391",
           "https://github.com/tamird/gvisor/actions/runs/47197949899/artifacts/15773185449",
-          "https://github.com/tamird/gvisor/actions/runs/47200240467/artifacts/15772940865"
+          "https://github.com/tamird/gvisor/actions/runs/47200240467/artifacts/15772940865",
+          "https://app.buildbuddy.io/invocation/757b2fc1-f357-482b-8275-6a402878dc50",
+          "https://app.buildbuddy.io/invocation/e8ff9b88-657f-4c9c-a356-d5c375728a8e"
         ],
         "attentionDispositions": [
           {
@@ -115748,7 +115750,16 @@
         ],
         "disposition": "Tamir approved dd9655f7a and its DCO, and correctness gates passed. On one Firecracker worker, 24 same-binary pairs covered all ten poll cases. Eight paired medians fell outside ±0.5% (−12.13% to +7.98%). PollAllEvents/64 measured 20.09 µs ±50% vs 23.75 µs ±77% (p=0.588).",
         "curatedAt": "2026-12-03T20:54:44.547592+00:00",
-        "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66"
+        "candidateHead": "dd9655f7aeb2e91b81d91eb08df6ba5861adaf66",
+        "pinnedControl": {
+          "owner": "root",
+          "source": "a3cd6381968162950c0d32154ef5853f2b096c94",
+          "preflight": "https://app.buildbuddy.io/invocation/757b2fc1-f357-482b-8275-6a402878dc50",
+          "control": "https://app.buildbuddy.io/invocation/e8ff9b88-657f-4c9c-a356-d5c375728a8e",
+          "disposition": "The earlier control recorded pin_cpu=-1. This qualification uses the existing hermetic compiler and the previously validated Firecracker image for TestRunner. All six dry-run visits emitted all ten cases, with launch-thread affinity CPU 0 verified per visit.",
+          "nextAction": "Read the full 24-pair control and check the original stability requirement for all ten cases before any candidate comparison.",
+          "recheckCondition": "The existing control reaches a terminal state."
+        }
       },
       "dcoAmendment": {
         "oldHead": "70f8576af3ddb78d5bfc9be51b14460a2253a2e4",
@@ -193884,5 +193895,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T23:53:17.659Z"
+  "updatedAt": "2026-12-07T00:13:40.709Z"
 }
