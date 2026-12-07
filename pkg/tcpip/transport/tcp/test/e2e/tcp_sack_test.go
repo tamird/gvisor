@@ -635,6 +635,73 @@ func TestSACKRecovery(t *testing.T) {
 	}
 }
 
+func TestSACKRecoveryWindowUse(t *testing.T) {
+	const mss = 32
+	const initialFlight = 5
+	clock := faketime.NewManualClock()
+	c := context.NewWithOpts(t, context.Options{
+		EnableV4: true,
+		Clock:    clock,
+		MTU:      header.IPv4MinimumSize + header.TCPMinimumSize + e2e.MaxTCPOptionSize + mss,
+	})
+	defer c.Cleanup()
+	e2e.SetStackSACKPermitted(t, c, true)
+	e2e.SetStackTCPRecovery(t, c, 0)
+	algorithm := tcpip.CongestionControlOption("reno")
+	if err := c.Stack().SetTransportProtocolOption(tcp.ProtocolNumber, &algorithm); err != nil {
+		t.Fatal(err)
+	}
+	e2e.CreateConnectedWithSACKAndTS(c)
+	seq := seqnum.Value(context.TestInitialSequenceNumber).Add(1)
+	ack := c.IRS.Add(1)
+	sendWindow := func(packets int) {
+		c.SendPacket(nil, &context.Headers{
+			SrcPort: context.TestPort, DstPort: c.Port, Flags: header.TCPFlagAck,
+			SeqNum: seq, AckNum: ack, RcvWnd: seqnum.Size(packets * mss),
+		})
+	}
+	sendWindow(initialFlight)
+	c.Stack().Pause()
+	c.Stack().Resume()
+
+	data := make([]byte, 2*initialFlight*mss)
+	if _, err := c.EP.Write(bytes.NewReader(data), tcpip.WriteOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	for i := range initialFlight {
+		c.ReceiveAndCheckPacketWithOptions(data, i*mss, mss, tsOptionSize)
+	}
+
+	// SACK the last three packets and let recovery repair the first two.
+	for i := 1; i <= 3; i++ {
+		var options [40]byte
+		n := header.EncodeSACKBlocks([]header.SACKBlock{{ack.Add(2 * mss), ack.Add(seqnum.Size((2 + i) * mss))}}, options[:])
+		c.SendPacket(nil, &context.Headers{
+			SrcPort: context.TestPort, DstPort: c.Port, Flags: header.TCPFlagAck,
+			SeqNum: seq, AckNum: ack, RcvWnd: initialFlight * mss, TCPOpts: options[:n],
+		})
+	}
+	c.ReceiveAndCheckPacketWithOptions(data, 0, mss, tsOptionSize)
+	c.ReceiveAndCheckPacketWithOptions(data, mss, mss, tsOptionSize)
+
+	// Opening the receive window allows recovery to fill cwnd without a Write.
+	sendWindow(2 * initialFlight)
+	for i := initialFlight; i < initialFlight+3; i++ {
+		c.ReceiveAndCheckPacketWithOptions(data, i*mss, mss, tsOptionSize)
+	}
+	c.SendAck(seq, initialFlight*mss)
+	c.Stack().Pause()
+	c.Stack().Resume()
+
+	var info tcpip.TCPInfoOption
+	if err := c.EP.GetSockOpt(&info); err != nil {
+		t.Fatal(err)
+	}
+	if info.SndCwnd <= initialFlight/2 {
+		t.Errorf("cwnd after acknowledging the recovery flight = %d, want growth above %d", info.SndCwnd, initialFlight/2)
+	}
+}
+
 // TestRecoveryEntry tests the following two properties of entering recovery:
 //   - Fast SACK recovery is entered when SND.UNA is considered lost by the SACK
 //     scoreboard but dupack count is still below threshold.
