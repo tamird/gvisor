@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T07:50:37.552Z",
+    "updatedAt": "2026-12-07T07:57:18.510Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149137,21 +149137,21 @@
       "id": "branch:checklocks-remove-function-ignore-first",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-preserve-task-cleanup",
-      "head": "edac72f49675d4293f16714bec5a6403ef98a4fe",
+      "ref": "review/checklocks-preserve-restore-cleanup",
+      "head": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c719...edac72f49",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
       "group": "analysis",
       "status": "Remaining lock transfers in review",
-      "updatedAt": "2026-12-07T07:50:37.552Z",
-      "summary": "The stack preserves the original checkpoint scanner and task-creation cleanup order with line-level Checklocks suppressions. Kernel NoGo for both ISAs, kernel unit tests and four cgroup v2 systrap shards passed on the task-cleanup revision. Prior exit-after-save timing remains unexplained.",
-      "recheckCondition": "Remaining runtime lock-transfer review, a relevant changed input for checkpoint timing, or callback support that can replace the suppressions.",
+      "updatedAt": "2026-12-07T07:57:18.510Z",
+      "summary": "Original checkpoint scanner, task cleanup order and restore cleanup now have narrow suppressions. Dual-ISA boot and pipe NoGo, AMD64 boot units and systrap splice passed. The pipe refactor still changes how acquisition order is carried, and checkpoint timing remains unexplained.",
+      "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
       "followup": {
         "owner": "root",
-        "sourceHead": "edac72f49675d4293f16714bec5a6403ef98a4fe",
-        "observedAt": "2026-12-07T07:50:37.552Z",
-        "disposition": "The stack preserves the original checkpoint scanner and task-creation cleanup order with line-level Checklocks suppressions. Kernel NoGo for both ISAs, kernel unit tests and four cgroup v2 systrap shards passed on the task-cleanup revision. Prior exit-after-save timing remains unexplained.",
-        "projection": "15abd52428c8bab09482609eb4ae8546ee4e5e88",
+        "sourceHead": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
+        "observedAt": "2026-12-07T07:57:18.510Z",
+        "disposition": "Original checkpoint scanner, task cleanup order and restore cleanup now have narrow suppressions. Dual-ISA boot and pipe NoGo, AMD64 boot units and systrap splice passed. The pipe refactor still changes how acquisition order is carried, and checkpoint timing remains unexplained.",
+        "projection": "b70688c50d1d07d7fb56d5c133715a3c55218357",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
           "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
@@ -149167,10 +149167,14 @@
           "https://github.com/tamird/gvisor/compare/24d414c719...edac72f49",
           "https://app.buildbuddy.io/invocation/27cc185b-75f2-4eb8-bcea-aeb6411b8480",
           "https://app.buildbuddy.io/invocation/fe133559-2a76-451f-93bb-358fb14634f2",
-          "https://app.buildbuddy.io/invocation/98c7d7ae-e9fe-4468-86c5-66a68e8c35ac"
+          "https://app.buildbuddy.io/invocation/98c7d7ae-e9fe-4468-86c5-66a68e8c35ac",
+          "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
+          "https://app.buildbuddy.io/invocation/a84eccf2-86f0-479f-9398-43f6767da136",
+          "https://app.buildbuddy.io/invocation/9dbd8daa-48d0-42ab-9daf-b1a072614162",
+          "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a"
         ],
-        "nextAction": "Review remaining runtime lock transfers, starting with restore. Keep checkpoint timing evidence on its measured source; compare again only after a relevant input changes.",
-        "recheckCondition": "Remaining runtime lock-transfer review, a relevant changed input for checkpoint timing, or callback support that can replace the suppressions.",
+        "nextAction": "Evaluate explicit pipe lock aliasing or qualify the retained ordering refactor with pipe-to-pipe workload evidence. Keep checkpoint evidence tied to the measured candidate.",
+        "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149180,7 +149184,8 @@
             "targetsPassed": 899,
             "bazelInvocation": "https://app.buildbuddy.io/invocation/6de17a2f-4cf5-42c1-8d4e-7f509065cf07"
           },
-          "taskCleanup": "Original release order restored. Kernel NoGo passed for amd64 and arm64. Kernel units and four cgroup v2 systrap shards passed on amd64."
+          "taskCleanup": "Original release order restored. Kernel NoGo passed for amd64 and arm64. Kernel units and four cgroup v2 systrap shards passed on amd64.",
+          "restoreAndSplice": "Original restore cleanup with one release suppression passes NoGo. Existing boot tests and the systrap splice syscall suite pass on AMD64; no new performance timing."
         },
         "performance": {
           "checkpointSave": {
@@ -194716,5 +194721,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T07:50:37.552Z"
+  "updatedAt": "2026-12-07T07:57:18.510Z"
 }
