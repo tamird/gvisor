@@ -71,10 +71,14 @@ RELEASE_RUNSC = select({
     "//conditions:default": RUNSC["default"],
 })
 
-RELEASE_SIDECARS = select({
-    "//tools:gotsan": sidecars("race"),
-    "//conditions:default": sidecars("default"),
-})
+def release_sidecars(extra = {}):
+    """Selects the release sidecars for the current build flavor."""
+    return select({
+        "//tools:gotsan": sidecars("race") | extra,
+        "//conditions:default": sidecars("default") | extra,
+    })
+
+RELEASE_SIDECARS = release_sidecars()
 
 def _single_file(target):
     files = target[DefaultInfo].files.to_list()
