@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T09:51:42+00:00",
+    "updatedAt": "2026-12-07T10:11:37+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8672,7 +8672,7 @@
       "title": "Represent the cgroup mode as a build setting",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-profile-setting",
       "group": "rbe",
-      "status": "Standalone unit fixture passed; selection validation pending",
+      "status": "Unit selection verified; container coordinator exhausted heap",
       "summary": "The default-off cgroup setting is qualified with actual host mounts in the integrated fork. The setting preserves the CGROUPV2 test-cache discriminator from c65a28969. Source: https://github.com/tamird/gvisor/commit/5b649d476. Remote fixture and cleanup evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558.",
       "followup": {
         "branchRefObservation": {
@@ -8687,16 +8687,21 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Compare the shared unit target patterns and action routing with public CI, then qualify the existing standalone container and Docker lanes. Keep the mixed-invocation frontend dependency separate.",
-        "recheckCondition": "Exact standalone target inventory and runner property checks, followed by a fresh consumer test for each remaining standalone lane.",
-        "observedAt": "2026-12-07T09:51:42+00:00",
+        "nextAction": "Reuse cached artifacts and run the existing systrap lifecycle test at a bounded job count on a coordinator with verified heap headroom. The Docker lane still needs the existing private-daemon source and declared image producers; retain that separate dependency.",
+        "recheckCondition": "A changed coordinator concurrency or heap configuration reaches the actual lifecycle test, and the Docker fixture dependencies are present on a reusable source projection.",
+        "observedAt": "2026-12-07T10:11:37+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00",
         "standaloneQualification": {
           "base": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
           "head": "d3b378501beed0c357a65e38a0113ca07b4471a9",
           "source": "https://github.com/tamird/gvisor/compare/0be5c425a...d3b378501",
           "invocation": "https://app.buildbuddy.io/invocation/9d8392f7-9a55-4b3b-a46b-fa591074766e",
-          "result": "The fresh AMD64 sync test passed and the existing fixture recorded legacy controller bindings and cleanup. This run covered one test; whole unit inventory, container and Docker remain unqualified on this extraction."
+          "result": "The fresh AMD64 sync test passed and the existing fixture recorded legacy controller bindings and cleanup. This run covered one test; whole unit inventory, container and Docker remain unqualified on this extraction.",
+          "unitSelection": "All 11 ordered target patterns and both tag filters match the previous Make recipe after normalizing relative label syntax.",
+          "containerQualification": {
+            "invocation": "https://app.buildbuddy.io/invocation/a33a643e-5929-4261-a3f0-e612b4fead57",
+            "outcome": "Bazel analyzed the container target, then exhausted Java heap at 4,319 of 5,191 actions on the 400-job configuration. The lifecycle test did not start."
+          }
         }
       },
       "updatedAt": "2026-12-06T09:34:39.258517+00:00",
@@ -194854,5 +194859,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T09:51:42+00:00"
+  "updatedAt": "2026-12-07T10:11:37+00:00"
 }
