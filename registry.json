@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T10:54:38+00:00",
+    "updatedAt": "2026-12-07T11:04:24+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129615,8 +129615,8 @@
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
-        "nextAction": "Use the verified synthetic transition to design a host-owned immutable runtime setup boundary. Exercise actual OCI startup with an enforcing profile, verify ordinary actions remain denied, then run the AMD64 KVM and GPU smokes.",
-        "recheckCondition": "Actual OCI startup passes under an enforcing setup policy with unchanged ordinary-action mount restrictions and verified provenance and ownership of the setup executable.",
+        "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
+        "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -132337,12 +132337,12 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Use the verified synthetic transition to design a host-owned immutable runtime setup boundary. Exercise actual OCI startup with an enforcing profile, verify ordinary actions remain denied, then run the AMD64 KVM and GPU smokes.",
-          "recheckCondition": "Actual OCI startup passes under an enforcing setup policy with unchanged ordinary-action mount restrictions and verified provenance and ownership of the setup executable.",
+          "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
+          "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
-          "observedAt": "2026-12-07T09:34:49+00:00",
+          "observedAt": "2026-12-07T11:04:24+00:00",
           "hostedDriverPreflight": {
             "source": "e081815a360bdb1f6e5ae5c1ca4b948d4e032369",
             "evidence": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb",
@@ -132416,6 +132416,10 @@
           "setupDomainControl": {
             "instanceId": "7347850952356643831",
             "result": "Synthetic AppArmor control passed in enforce mode. Kernel audit confirmed ordinary mount denied, host-owned setup helper allowed one restricted tmpfs mount, and setup helper denied the same mount at an unapproved destination. The previous run (6869391733021196978) confirmed the transition and failed before the mount because the setup profile lacked file mapping permission. Spot fixture VM and disk deleted. Actual OCI startup and device smoke remain unqualified."
+          },
+          "readOnlyReleasePreflight": {
+            "instanceId": "6339125428455419659",
+            "result": "The existing OCI provider mounted the checked release at /buildbuddy-execroot/release using its administrator-owned mount flag. In the container the fixture verified the read-only mount and docker-default (enforce); the runtime digest was unchanged. Rootless startup still exited 128 after the sandbox exited during loopback setup. The VM, boot and payload disks, and temporary NAT/router were removed."
           }
         },
         "arm64KVMHostAlternatives": {
@@ -148496,8 +148500,8 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Use the verified synthetic transition to design a host-owned immutable runtime setup boundary. Exercise actual OCI startup with an enforcing profile, verify ordinary actions remain denied, then run the AMD64 KVM and GPU smokes.",
-        "recheckCondition": "Actual OCI startup passes under an enforcing setup policy with unchanged ordinary-action mount restrictions and verified provenance and ownership of the setup executable.",
+        "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
+        "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
         "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
       }
@@ -194902,5 +194906,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T10:54:38+00:00"
+  "updatedAt": "2026-12-07T11:04:24+00:00"
 }
