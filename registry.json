@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:27:59.096Z",
+    "updatedAt": "2026-12-07T08:36:58.528Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141666,16 +141666,16 @@
       "group": "rbe",
       "status": "open",
       "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-      "updatedAt": "2026-12-05T02:52:53.087895+00:00",
-      "summary": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
+      "updatedAt": "2026-12-07T08:36:58.528Z",
+      "summary": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "stage": "Published approved source; native checks passed; maintainer review pending",
-        "disposition": "Exact #18220 signed51cfb8e937 is MERGEABLE/REVIEW_REQUIRED with both Do, fileheader, license-check, lint, Gazelle, generate, DCO and First Pass SUCCESS. The exact refreshed approval is fulfilled and remains retired. Existing Etienne/fvoznika/relkochta requests remain; no new decision or merge action.",
-        "nextAction": "Root follows existing maintainer requests and changed source/review feedback on exact51cf. Keep fulfilled approvals retired; no duplicate outreach, source refresh, CI retry or merge.",
-        "recheckCondition": "Substantive maintainer response or actual source/check change.",
+        "disposition": "Etienne approved the current #18220 head. An upstream test deletion conflicts with the HTTPS normalization commit. The fork revision keeps the deletion and normalizes four newly landed test-file headers. The license corpus and governance tests passed.",
+        "nextAction": "Tamir reviews the four newly covered header lines before the upstream amendment. After publication verify mergeability and notify the existing reviewers.",
+        "recheckCondition": "Exact amendment decision, upstream head change, or new feedback.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -141905,7 +141905,15 @@
             "bodyVerified": true,
             "observedAt": "2026-12-05T00:52:33.798221+00:00"
           }
-        ]
+        ],
+        "conflictRefresh": {
+          "candidate": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+          "previous": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+          "pureRebase": "3c64d1a829edc03dbf13986f471b5323dd580291",
+          "pureRebaseHeaderFailure": "https://app.buildbuddy.io/invocation/64e1d362-17b4-472b-8d5f-a7e0524e7246",
+          "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
+          "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
+        }
       },
       "providerObservationPending": true,
       "settledReviews": [
@@ -141947,7 +141955,17 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4ba00daa1a4b0bde8878c2b66f17b588a235f87f",
+        "baseHead": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
+        "title": "Amend #18220 to refresh four new license headers",
+        "summary": "Keep upstream's deleted test absent and apply the existing HTTPS normalization to four new test-file headers.",
+        "body": "Approve amending #18220 to 4ba00daa1? The rebase preserves Etienne's reviewed changes on surviving files. The first commit also updates four license URLs in tests added on master. Governance and the full header check passed.\n\nhttps://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2\n\nhttps://github.com/tamird/gvisor/compare/3f3b3d787...4ba00daa1a\n\ngit range-diff 3f3b3d787..3c64d1a829 3f3b3d787..4ba00daa1",
+        "url": "https://github.com/tamird/gvisor/commit/4ba00daa1"
+      }
     },
     {
       "id": "branch:x-tools-analyzer-stack",
@@ -194768,5 +194786,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:27:59.096Z"
+  "updatedAt": "2026-12-07T08:36:58.528Z"
 }
