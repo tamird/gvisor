@@ -175,7 +175,10 @@ go_cov(
     pure = True,
     race = "off",
     tags = ["manual"],
-    visibility = ["//debian:__pkg__"],
+    visibility = [
+        "//:__pkg__",
+        "//debian:__pkg__",
+    ],
     deps = MAIN_DEPS,
 )
 
@@ -191,6 +194,9 @@ go_cov(
     race = "on",
     static = True,
     tags = ["manual"],
-    visibility = ["//debian:__pkg__"],
+    visibility = [
+        "//:__pkg__",
+        "//debian:__pkg__",
+    ],
     deps = MAIN_DEPS,
 )

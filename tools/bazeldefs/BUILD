@@ -58,6 +58,20 @@ platform(
     visibility = ["//visibility:public"],
 )
 
+
+# TestRunner uses this platform directly; compile actions use host toolchains.
+platform(
+    name = "coverage_test_linux_arm64",
+    exec_properties = {
+        "Arch": "arm64",
+        "dockerUser": "root",
+        "network": "off",
+        "network-enable-ipv6": "true",
+        "workload-isolation-type": "firecracker",
+    },
+    parents = [":linux_arm64"],
+    visibility = ["//visibility:public"],
+)
 config_setting(
     name = "amd64",
     constraint_values = [
