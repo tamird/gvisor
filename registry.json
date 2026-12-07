@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T03:34:00.346Z",
+    "updatedAt": "2026-12-07T03:35:35.425Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3799,13 +3799,13 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-07T03:34:00.346Z",
+      "updatedAt": "2026-12-07T03:35:35.425Z",
       "summary": "The published context-only rebase 65a54cd87 is mergeable. All 200 added and removed lines match the previous change after accounting for indentation, and the surrounding restore guard remains intact. All three Nogo targets passed using native macOS Bazel launchers, each checking Linux AMD64 and ARM64 findings. Native Linux Bazel passed all five targets uncached. All six abstract socket namespace cases passed in systrap with 142 restore invocations. Each of the three Nogo owners passed its Linux AMD64 and ARM64 checks. The initial Go transport invocation returned PASS with empty nonverbose XML. A second, uncached run of that package produced 13 passing XML records with no skips, including TestEnqueueRightsOwnership and all seven of its subcases.\n\nEarlier qualification:\n\nThe requested post-#16046 rebase is published at 048d2635a582 on master 077ee528716d, which contains 82aa7f55a. Independent review verified patch equivalence. Earlier validation, approvals and reviewer requests retain their original source identities; this rebase does not claim fresh approval or passing current-head CI.\n\nPreserved earlier source record:\n\nThe user-approved Unix-only change is delivered at a76235cf8 and PR #14338 is ready for maintainer review. Seven fresh unit, race and analyzer actions passed before delivery. The original b912f6375 source and nine residual TCP/UDP/fragmentation paths remain preserved; no contributor decision remains for this delivery. Current-head GitHub checks and review are tracked separately.\n\nEarlier observations:\n\nThe separate Unix-only proposal at a76235cf8 has passed its seven-action validation and independent reviews. The user has been asked to review that exact proposal and authorize replacing this broad draft. This live b912f6375 PR remains draft and unchanged; its proposed-update link carries the separate contributor decision.\n\nEarlier observations:\n\nA separate public proposal at a76235cf8 contains the narrowed Unix ownership scope. Its seven-action validation was accepted; the proposed-update link opens that exact source. The live b912f6375 PR remains draft and unchanged.\n\nEarlier observations:\n\nThe requested readiness audit confirms all seven original replacement PRs (#14354 and #14366–#14371) have merged, and prerequisite #14237 landed through #15208. The remaining Unix ownership scope is being separated from the broad b912f6375 patch and revalidated; unrelated residual TCP/UDP/fragmentation edits are being preserved. The live PR remains draft until the narrowed review unit is ready. No new contributor decision has been requested.\n\nEarlier observations:\n\nThe authorized October 2/3 rebase is published at b912f6375382d99e0d2bea545e816857120ec8b5 on then-current master b65c70734a1bc7df49d000b911848b3ad2a9cce0. The requested attributed comment to @EtiennePerot is verified at https://github.com/google/gvisor/pull/14338#issuecomment-5963583912. Current checks and feedback are recorded in the GitHub snapshot; mergeability does not establish review or CI completion. The independently reviewed rebase preserves the broad unlanded topic scope and newer master contracts, removing already-landed overlap. The PR remains draft; no new runtime or import-readiness claim is made.",
       "followup": {
-        "disposition": "First Pass 1444 had two executed container-test failures before its final unassigned attempt. The retained log identifies KVM wire-to-graph-to-wire checkpoint restore. An equivalent local refresh, edcb7192b, retains DCO.",
+        "disposition": "Patch-equivalent rebase delivered after First Pass 4183 passed on retry and 4184 admitted jobs. GitHub reports MERGEABLE and DCO passed. First Pass 4185 is pending.",
         "owner": "root",
-        "sourceHead": "698999a443ac6d2b1a564292b78020da109a4cad",
-        "nextAction": "First Pass 4183 passed on retry. Refresh after 4184 admission to pace quota use, then follow maintainer review and import.",
+        "sourceHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
+        "nextAction": "Follow First Pass 4185, existing maintainer review and import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/14338",
           "https://github.com/google/gvisor/pull/14338#issuecomment-6080694275",
@@ -3819,11 +3819,13 @@
           "https://github.com/gvisor/gvisor/pull/14338",
           "https://github.com/tamird/gvisor/commit/65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
           "https://github.com/tamird/gvisor/commit/698999a443ac6d2b1a564292b78020da109a4cad",
-          "https://buildkite.com/gvisor/first-pass/builds/1444#01a1eae7-109d-402d-86e9-591196acec82"
+          "https://buildkite.com/gvisor/first-pass/builds/1444#01a1eae7-109d-402d-86e9-591196acec82",
+          "https://buildkite.com/gvisor/first-pass/builds/4185",
+          "https://github.com/gvisor/gvisor/pull/14338#issuecomment-7470924673"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T03:34:00.346Z",
-        "recheckCondition": "First Pass 4184 admits jobs or master/PR head changes.",
+        "observedAt": "2026-12-07T03:35:35.425Z",
+        "recheckCondition": "Build 4185 admission or terminal result, review, or source change.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -3883,7 +3885,7 @@
           "nextAction": "Existing owner resolves supported runner admission before drawing behavior conclusions; keep upstream head unchanged."
         }
       },
-      "head": "698999a443ac6d2b1a564292b78020da109a4cad",
+      "head": "edcb7192b184f16fa222c7edf19b288b29a8a272",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -3945,7 +3947,7 @@
           "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
         }
       },
-      "recheckCondition": "First Pass 4184 admits jobs or master/PR head changes."
+      "recheckCondition": "Build 4185 admission or terminal result, review, or source change."
     },
     {
       "id": "pr:14237",
@@ -194309,5 +194311,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T03:34:00.346Z"
+  "updatedAt": "2026-12-07T03:35:35.425Z"
 }
