@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T19:17:28+00:00",
+    "updatedAt": "2026-12-07T19:45:28+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -186,36 +186,48 @@
   ],
   "nodes": [
     {
+      "id": "pr:18280",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18280,
+      "title": "Check the cgroup freeze-credit update under tasksMu",
+      "url": "https://github.com/google/gvisor/pull/18280",
+      "group": "analysis",
+      "status": "open",
+      "head": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
+        "observedAt": "2026-12-07T19:45:28+00:00",
+        "disposition": "The approved source-identical DCO revision is open and mergeable.",
+        "nextAction": "Follow required CI and maintainer feedback.",
+        "recheckCondition": "CI, review, conflict or merge."
+      },
+      "updatedAt": "2026-12-07T19:45:28+00:00"
+    },
+    {
       "id": "branch:cgroup-freeze-credit-lock-contract",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/cgroup-freeze-credit-lock-contract",
+      "ref": "proposal/cgroup-freeze-credit-lock-contract",
       "title": "Check the cgroup freeze-credit update under tasksMu",
-      "url": "https://github.com/tamird/gvisor/commit/f7cae36ad",
+      "url": "https://github.com/tamird/gvisor/commit/439ebc839",
       "group": "analysis",
-      "status": "Contributor source review requested",
+      "status": "Published as google/gvisor#18280",
       "summary": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
-      "head": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
-      "updatedAt": "2026-12-07T19:17:28+00:00",
+      "head": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
+      "updatedAt": "2026-12-07T19:45:28+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
-        "observedAt": "2026-12-07T19:17:28+00:00",
-        "disposition": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
-        "nextAction": "Open the standalone precursor on approval, then fold its removal of the credits forces out of the unused-suppression series.",
-        "recheckCondition": "Contributor decision or change to the cgroup lock contract.",
+        "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
+        "observedAt": "2026-12-07T19:45:28+00:00",
+        "disposition": "Identical approved source with DCO is open and mergeable. DCO passed and First Pass is pending.",
+        "nextAction": "Follow reviews and required CI. Qualify the dependent unused-suppression stack on the published precursor.",
+        "recheckCondition": "CI, review, conflict or merge.",
         "runtime": "https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8",
         "nogo": "https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442",
-        "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538"
-      },
-      "contributorReview": {
-        "status": "pending",
-        "kind": "proposal",
-        "head": "f7cae36ad8a81208e0c8beabc136be92d59fcdb6",
-        "url": "https://github.com/tamird/gvisor/commit/f7cae36ad",
-        "title": "Open the cgroup freeze-credit Checklocks precursor PR",
-        "summary": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
-        "body": "Existing freeze-credit unit tests https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8\nDeclared LLVM NoGo https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442\nFormatting https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538"
+        "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538",
+        "upstream": "https://github.com/google/gvisor/pull/18280"
       }
     },
     {
@@ -8882,22 +8894,22 @@
       "title": "Stage the plugin test runtime from one Bazel fileset",
       "url": "https://github.com/tamird/gvisor/commit/d276cf338",
       "group": "rbe",
-      "status": "Staging verified; device test blocked by release downloads",
+      "status": "Staging verified; device run checking pinned releases",
       "summary": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
       "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-      "updatedAt": "2026-12-07T18:30:08+00:00",
+      "updatedAt": "2026-12-07T19:45:28+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "observedAt": "2026-12-07T18:30:08+00:00",
+        "observedAt": "2026-12-07T19:45:28+00:00",
         "disposition": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
-        "nextAction": "Reuse the verified staging products and musl fsstress image. Before another device test, verify the device-capable worker can fetch the pinned LLVM and bazel-lib release assets or import the existing verified artifacts. Then run the unchanged ConnectToSelf test; the prior runs stopped before test execution.",
-        "recheckCondition": "Verified pinned-release availability or verified artifact transport to a device-capable worker.",
+        "nextAction": "Consume the single device run that verifies the three previously denied releases from GitHub’s official asset endpoint before calling the original test.",
+        "recheckCondition": "Terminal device run.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "followupQualification": "The custom path and executable identity checks passed before cleanup prompted on a write-protected file in https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156.",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
         "deviceAttempt": "https://github.com/tamird/gvisor/actions/runs/47887001465",
-        "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47889671189",
+        "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47901120441",
         "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6",
         "fallbackInstaller": "https://github.com/tamird/gvisor/commit/764fc463b",
         "staticImageProof": "https://app.buildbuddy.io/invocation/6d5f89f2-3fd7-4559-a1cd-4a32dd5b64f5",
@@ -149574,19 +149586,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/checklocks-review-restructure",
-      "head": "1259a62e5b8349364f2181cc3caa884b4186f759",
+      "head": "70f9860d445c726d83686ee56a077b6ff84e03b8",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c71...1259a62e5",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c71...70f9860d4",
       "group": "analysis",
       "status": "Revising force-removal precursors after review",
-      "updatedAt": "2026-12-07T18:47:48+00:00",
-      "summary": "The requested README paragraph was removed from the first commit; the code is identical to the previously validated revision. LISAFS had a suppressed unlock diagnostic; cgroup forces inject ownership into later operations; EROFS forces exclusive ownership on a conditional shared acquire.",
+      "updatedAt": "2026-12-07T19:45:28+00:00",
+      "summary": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "1259a62e5b8349364f2181cc3caa884b4186f759",
-        "observedAt": "2026-12-07T18:47:48+00:00",
-        "disposition": "The requested README paragraph was removed from the first commit; the code is identical to the previously validated revision. LISAFS had a suppressed unlock diagnostic; cgroup forces inject ownership into later operations; EROFS forces exclusive ownership on a conditional shared acquire.",
+        "sourceHead": "70f9860d445c726d83686ee56a077b6ff84e03b8",
+        "observedAt": "2026-12-07T19:45:28+00:00",
+        "disposition": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149610,8 +149622,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Qualify the standalone LISAFS lexical-acquisition precursor. Resolve conditional shared acquisition for EROFS and audit cgroup ownership boundaries before asking for review of the revised suppression series.",
-        "recheckCondition": "Validated prerequisite or revised force design.",
+        "nextAction": "Consume the strict cgroup qualification of the fork stack. Reuse the verified LISAFS and EROFS results when the remaining lock-ownership changes are ready.",
+        "recheckCondition": "Terminal strict cgroup qualification or another prerequisite change.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149696,7 +149708,7 @@
             }
           }
         },
-        "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
+        "workingSource": "https://github.com/tamird/gvisor/compare/439ebc839...3de609009",
         "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...1259a62e5",
         "validation": "https://app.buildbuddy.io/invocation/49fd4f73-94ff-4291-81e5-7e9b31e8cd07",
         "nogo": [
@@ -149705,7 +149717,9 @@
           "https://app.buildbuddy.io/invocation/db4931b7-bc57-43fc-abd6-f6a8778ee2c4"
         ],
         "runtime": "https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36",
-        "formatting": "https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92"
+        "formatting": "https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92",
+        "erofsProof": "https://app.buildbuddy.io/invocation/2618a707-74b5-456c-a925-951bf527775f",
+        "strictCgroupRun": "https://github.com/tamird/gvisor/commit/02c8557dc"
       }
     }
   ],
