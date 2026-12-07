@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T18:53:32+00:00",
+    "updatedAt": "2026-12-07T19:09:36+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -125,9 +125,9 @@
     },
     "sourceApprovalAuthorization": {
       "principal": "tamird",
-      "scope": "LGTM means code approval and DCO approval for the reviewed change. Native review re-request is always allowed within authorized work. Tamir authorizes all source pushes to forked repositories without per-push approval.",
-      "recordedAt": "2026-12-06T05:50:12.461261+00:00",
-      "boundaries": "Preserve exact source/publication/merge and sensitive-work holds; no merge or unrelated outreach authority."
+      "scope": "LGTM approves the reviewed change for opening its intended upstream PR or updating its existing PR, and authorizes DCO for that reviewed source. Source pushes to forks require no approval. Native review re-request is always allowed within authorized work.",
+      "recordedAt": "2026-12-07T19:09:36+00:00",
+      "boundaries": "Keep explicit holds and separate authority for merging, access changes, and unrelated outreach."
     },
     "nativeScheduleObservation": {
       "workflowId": 378998679,
@@ -186,6 +186,26 @@
   ],
   "nodes": [
     {
+      "id": "pr:18276",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18276,
+      "title": "Select syscall checkpoint tests with Bazel suites",
+      "url": "https://github.com/google/gvisor/pull/18276",
+      "group": "rbe",
+      "status": "open",
+      "head": "c322f088ac2d05856653664ef88993cb943bd324",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
+        "observedAt": "2026-12-07T19:09:36+00:00",
+        "disposition": "The approved source-identical DCO revision is open and mergeable.",
+        "nextAction": "Follow required CI and review.",
+        "recheckCondition": "New CI, review, conflict or merge."
+      },
+      "updatedAt": "2026-12-07T19:09:36+00:00"
+    },
+    {
       "id": "pr:18275",
       "type": "pr",
       "repo": "google/gvisor",
@@ -213,19 +233,21 @@
       "title": "Keep LISAFS communicator ownership in the RPC",
       "url": "https://github.com/tamird/gvisor/commit/5dc5a40a5",
       "group": "analysis",
-      "status": "Functional tests and strict Checklocks passed",
+      "status": "Correctness passes; timing environment unstable",
       "head": "5dc5a40a541ec67613ec1a5c34624826b9127968",
       "followup": {
         "owner": "root",
         "sourceHead": "5dc5a40a541ec67613ec1a5c34624826b9127968",
-        "observedAt": "2026-12-07T18:53:32+00:00",
+        "observedAt": "2026-12-07T19:09:36+00:00",
         "disposition": "The RPC acquires and releases the socket lock lexically. All 11 LISAFS tests and NoGo targets passed on the standalone source. The strict projection 4b4a9e720 passed LISAFS NoGo and both actual Gofer consumer tests with function-wide ignores removed.",
-        "nextAction": "Qualify the existing RPC benchmark and complete independent review, then put the standalone precursor up for contributor review.",
-        "recheckCondition": "Stable paired benchmark result or adversarial review.",
+        "nextAction": "Reuse strict NoGo and consumer evidence. Reopen candidate timing only after changed measurement conditions plausibly narrow the observed same-source variation.",
+        "recheckCondition": "Concrete improvement in measurement isolation or representative workload selection.",
         "qualification": "https://app.buildbuddy.io/invocation/a0ea32a8-3c8d-45d3-9ad7-e99d02877e4f",
-        "strictProof": "https://app.buildbuddy.io/invocation/0c0cdc84-5b3b-4a79-97df-39f6abd5a06d"
+        "strictProof": "https://app.buildbuddy.io/invocation/0c0cdc84-5b3b-4a79-97df-39f6abd5a06d",
+        "performanceControl": "https://app.buildbuddy.io/invocation/12db4292-838e-4a66-a1d9-f0190d54e0c5",
+        "performanceDisposition": "In 24 same-source pairs on two separate cores, benchstat reported 10.25 vs 10.36 µs (p=0.846), but the exact paired interval [-4.167%, +4.565%] exceeded the predeclared ±3% stability bound. Raw samples are retained. No candidate timing was run."
       },
-      "updatedAt": "2026-12-07T18:53:32+00:00"
+      "updatedAt": "2026-12-07T19:09:36+00:00"
     },
     {
       "id": "pr:15149",
@@ -8853,31 +8875,23 @@
       "id": "branch:plugin-build-owner",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/plugin-build-owner",
+      "ref": "proposal/plugin-build-owner",
       "title": "Own plugin binary build configuration in Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/4e91ea2c9",
+      "url": "https://github.com/tamird/gvisor/commit/ee353045c",
       "group": "rbe",
-      "status": "Contributor source review requested",
+      "status": "Approved for upstream publication; waiting for #18275",
       "summary": "The Buildkite plugin compile job still calls make runsc-plugin-stack, which now builds a Bazel target that owns the TLDK and optimized compiler settings. Licensing, Buildifier, the Make caller and a mixed ordinary/plugin build passed on BuildBuddy. Independent review found no blockers.",
-      "head": "4e91ea2c9c4377fa28cb53b0f78b3714ebf827f5",
-      "updatedAt": "2026-12-07T16:47:39+00:00",
+      "head": "ee353045c1b825a5d11a4a0a3a1012483d3e9ce1",
+      "updatedAt": "2026-12-07T19:09:36+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "4e91ea2c9c4377fa28cb53b0f78b3714ebf827f5",
-        "observedAt": "2026-12-07T16:47:39+00:00",
-        "disposition": "The Buildkite plugin compile job still calls make runsc-plugin-stack, which now builds a Bazel target that owns the TLDK and optimized compiler settings. Licensing, Buildifier, the Make caller and a mixed ordinary/plugin build passed on BuildBuddy. Independent review found no blockers.",
-        "nextAction": "After source approval and landing the single TLDK setting, open the build-only PR. Move runtime settings separately.",
-        "recheckCondition": "Exact source decision or prerequisite landing.",
-        "qualification": "https://app.buildbuddy.io/invocation/7e10a7e1-7589-45ed-a1dd-9368214e09cc"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "4e91ea2c9c4377fa28cb53b0f78b3714ebf827f5",
-        "url": "https://github.com/tamird/gvisor/commit/4e91ea2c9",
-        "title": "Open the Bazel-owned plugin build PR",
-        "summary": "The Buildkite plugin compile job still calls make runsc-plugin-stack, which now builds a Bazel target that owns the TLDK and optimized compiler settings. Licensing, Buildifier, the Make caller and a mixed ordinary/plugin build passed on BuildBuddy. Independent review found no blockers.",
-        "body": "Depends on the separate single-setting prerequisite. Qualification https://app.buildbuddy.io/invocation/7e10a7e1-7589-45ed-a1dd-9368214e09cc"
+        "sourceHead": "ee353045c1b825a5d11a4a0a3a1012483d3e9ce1",
+        "observedAt": "2026-12-07T19:09:36+00:00",
+        "disposition": "Tamir approved 4e91ea2c9 for the intended upstream PR. Prepared and pushed the identical source tree with DCO on the exact published setting prerequisite. Qualification remains bound to the approved tree.",
+        "nextAction": "When #18275 lands, transplant this single patch onto master, verify the setting is present, and open its approved upstream PR.",
+        "recheckCondition": "Landing of #18275 or a change to that PR’s source.",
+        "qualification": "https://app.buildbuddy.io/invocation/7e10a7e1-7589-45ed-a1dd-9368214e09cc",
+        "prerequisite": "https://github.com/gvisor/gvisor/pull/18275"
       }
     },
     {
@@ -8888,31 +8902,23 @@
       "title": "Select syscall checkpoint tests with Bazel suites",
       "url": "https://github.com/tamird/gvisor/commit/c322f088a",
       "group": "rbe",
-      "status": "Approved; upstream PR creation rejected by automatic review",
+      "status": "Published as google/gvisor#18276",
       "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T18:47:48+00:00",
+        "observedAt": "2026-12-07T19:09:36+00:00",
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
-        "disposition": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
-        "nextAction": "On an exact execution override, open the verified gVisor PR from tamird:proposal/checkpoint-native-suites to master. Source and DCO are already approved.",
-        "recheckCondition": "Explicit execution override for this exact PR creation.",
+        "disposition": "The exact DCO commit was published after the execution override; GitHub verified it is mergeable.",
+        "nextAction": "Follow checks and feedback on the canonical PR.",
+        "recheckCondition": "CI, review, conflict or merge.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
         "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
         "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
-        "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6"
+        "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6",
+        "upstream": "https://github.com/google/gvisor/pull/18276"
       },
-      "updatedAt": "2026-12-07T18:47:48+00:00",
-      "head": "c322f088ac2d05856653664ef88993cb943bd324",
-      "contributorReview": {
-        "kind": "exception",
-        "status": "pending",
-        "head": "c322f088ac2d05856653664ef88993cb943bd324",
-        "url": "https://github.com/tamird/gvisor/commit/c322f088a",
-        "title": "Allow the rejected checkpoint suites PR creation",
-        "summary": "Automatic review rejected opening the approved checkpoint suites PR. It treated the LGTM on the exact tracker card as source approval only.",
-        "body": "Allow GitHub PR creation in gvisor/gvisor from tamird:proposal/checkpoint-native-suites at c322f088ac2d05856653664ef88993cb943bd324 into master. The DCO commit has the same tree as approved d54fc384c."
-      }
+      "updatedAt": "2026-12-07T19:09:36+00:00",
+      "head": "c322f088ac2d05856653664ef88993cb943bd324"
     },
     {
       "id": "branch:rbe-nogo-test-selection",
