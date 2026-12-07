@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:33:44.822Z",
+    "updatedAt": "2026-12-07T02:37:19.372Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143275,6 +143275,21 @@
             "recheckCondition": "New exact-head First Pass result or substantive source feedback.",
             "baseline": "https://buildkite.com/gvisor/first-pass/builds/4165"
           }
+        },
+        "boundCallFirstPass": {
+          "owner": "root",
+          "pr": "https://github.com/gvisor/gvisor/pull/18257",
+          "head": "e443f9b17971eff66b0991516c0245a45c89ee46",
+          "failure": "https://buildkite.com/gvisor/first-pass/builds/4163",
+          "candidate": "https://github.com/tamird/gvisor/commit/10986d86d",
+          "qualificationSource": "https://github.com/tamird/gvisor/commit/2100ade2e",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/d79c2caa-cb75-4b1a-a237-6485091c4b18",
+            "https://app.buildbuddy.io/invocation/4f9f208d-2cf2-45e7-b6f6-a3296f985389"
+          ],
+          "disposition": "First Pass found four now-positioned diagnostics in existing callbacks. The fork amendment documents three verified synchronous lock contracts and the timer test’s deliberate lock handoff with diagnostic-specific inline annotations.",
+          "nextAction": "Verify the four affected NoGo targets and existing fixture, then present the exact amendment for review. Continue replacing the synchronous exceptions through callback inference.",
+          "recheckCondition": "Both focused runs complete or the upstream head changes."
         }
       },
       "ref": "review/x-tools-native-first",
@@ -194155,5 +194170,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:33:44.822Z"
+  "updatedAt": "2026-12-07T02:37:19.372Z"
 }
