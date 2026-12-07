@@ -115,9 +115,12 @@ def _release_files_impl(ctx):
         out = ctx.actions.declare_file("%s/%s" % (ctx.label.name, path))
         copy_file_action(ctx, src, out)
         outputs.append(out)
+        if path == "runsc":
+            runsc = out
 
     runfiles = ctx.runfiles(files = outputs)
     return [DefaultInfo(
+        executable = runsc,
         files = depset(outputs),
         default_runfiles = runfiles,
         data_runfiles = runfiles,
@@ -125,6 +128,7 @@ def _release_files_impl(ctx):
 
 release_files = rule(
     implementation = _release_files_impl,
+    executable = True,
     attrs = {
         "bins": attr.label_list(
             doc = "Binaries placed at the top level of the layout.",

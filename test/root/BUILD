@@ -35,7 +35,6 @@ go_test(
         "//:release",
     ],
     embed = [":root"],
-    local = True,
     pure = True,
     tags = [
         "manual",

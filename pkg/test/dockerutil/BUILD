@@ -1,3 +1,5 @@
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("//test/docker:runtime_variants.bzl", "RUNTIME_VARIANTS")
 load("@bazel_lib//lib:copy_file.bzl", "copy_file")
 load("//tools:defs.bzl", "go_library", "go_test")
 
@@ -19,13 +21,16 @@ go_library(
     testonly = 1,
     srcs = [
         "container.go",
+        "daemon.go",
         "dockerutil.go",
         "exec.go",
         "gpu.go",
         "profile.go",
+        "runtime.go",
     ],
     embedsrcs = [
         ":run_sniffer_bin",  # keep
+        ":runtime_variants",  # keep
     ],
     nogo = False,
     visibility = ["//:sandbox"],
@@ -33,6 +38,7 @@ go_library(
         "//pkg/sync",
         "//pkg/test/testutil",
         "//runsc/cgroup",
+        "//runsc/specutils",
         "@com_github_docker_docker//api/types:go_default_library",
         "@com_github_docker_docker//api/types/checkpoint:go_default_library",
         "@com_github_docker_docker//api/types/container:go_default_library",
@@ -41,6 +47,7 @@ go_library(
         "@com_github_docker_docker//client:go_default_library",
         "@com_github_docker_docker//pkg/stdcopy:go_default_library",
         "@com_github_docker_go_connections//nat:go_default_library",
+        "@com_github_opencontainers_runtime_spec//specs-go:go_default_library",
         "@org_golang_x_sys//unix:go_default_library",
     ],
 )
@@ -66,4 +73,15 @@ go_test(
     nogo = False,
     tags = ["manual"],
     visibility = ["//:sandbox"],
+)
+
+write_file(
+    name = "runtime_variants",
+    out = "runtime_variants.json",
+    content = [json.encode({
+        "docker": [
+            {"name": name, "args": args}
+            for name, args in RUNTIME_VARIANTS.items()
+        ],
+    })],
 )

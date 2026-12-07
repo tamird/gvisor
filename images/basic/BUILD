@@ -23,6 +23,7 @@ image_outputs(
     name = "alpine",
     image = ":alpine",
     image_name = "basic/alpine",
+    archive_visibility = ["//test/rbe:__pkg__"],
 )
 
 image_manifest(
