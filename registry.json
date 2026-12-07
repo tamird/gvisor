@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T04:14:31.668Z",
+    "updatedAt": "2026-12-07T04:24:23.614Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -251,12 +251,12 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T04:14:31.668Z",
+      "updatedAt": "2026-12-07T04:24:23.614Z",
       "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
       "followup": {
         "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
         "owner": "root",
-        "nextAction": "Preserve the current audited artifact bindings. Resolve the public Fetch mismatch without rewriting the scanner IDs or broadening licensing policy; follow the existing maintainer review for the internal exception.",
+        "nextAction": "Tamir reviews the exact audit-preservation amendment. Follow the existing internal-policy and import hold.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/23b8ddf0a",
           "https://github.com/tamird/gvisor/actions/runs/43014384411",
@@ -294,15 +294,17 @@
           "https://buildkite.com/gvisor/first-pass/builds/2466",
           "https://buildkite.com/gvisor/first-pass/builds/2466#01a209b0-0521-4ab6-bedb-aa4072f584d0",
           "https://app.buildbuddy.io/invocation/5af24060-1222-4969-88eb-f47f88674820",
-          "https://github.com/qemu/qemu/blob/98b060da3/LICENSE#L6-L19"
+          "https://github.com/qemu/qemu/blob/98b060da3/LICENSE#L6-L19",
+          "https://github.com/tamird/gvisor/commit/14dceef61",
+          "https://app.buildbuddy.io/invocation/25a4af58-24d3-490a-8bd3-d1bf8a4ba0ed"
         ],
         "reviewedAt": "2026-10-10T15:07:42.875103+00:00",
         "sourceHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
         "reviewDecision": "CHANGES_REQUESTED",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T04:14:31.668Z",
+        "observedAt": "2026-12-07T04:24:23.614Z",
         "providerHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "recheckCondition": "A reviewed artifact-audit treatment preserves the QEMU notice binding and policy. Maintainer confirmation is separately needed for the internal exception and import.",
+        "recheckCondition": "Source decision, maintainer confirmation for the internal exception, or source change.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
         "curatedAt": "2026-11-21T15:01:28.141765+00:00",
         "attentionDispositions": [
@@ -520,7 +522,17 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/15146#issuecomment-7110402134"
         }
       ],
-      "recheckCondition": "A reviewed artifact-audit treatment preserves the QEMU notice binding and policy. Maintainer confirmation is separately needed for the internal exception and import."
+      "recheckCondition": "Source decision, maintainer confirmation for the internal exception, or source change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "14dceef61db5e803a18c02e61e3965c4e86788bf",
+        "baseHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
+        "url": "https://github.com/tamird/gvisor/commit/14dceef61",
+        "title": "Preserve QEMU license audits in #15146",
+        "summary": "Fetch preserves audited entries tied to matching archive and notice pins. Changed bindings stop before discovery. The existing license suite and scoped Goimports passed; independent review caught stale generated documentation, which was fixed and requalified.",
+        "body": "Review the one-commit amendment for the public Fetch mismatch. Fetch treats the pinned notice as audit evidence and does not re-download it. The internal policy hold remains with the maintainer; publication stays held until it clears."
+      }
     },
     {
       "id": "pr:15145",
@@ -194401,5 +194413,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T04:14:31.668Z"
+  "updatedAt": "2026-12-07T04:24:23.614Z"
 }
