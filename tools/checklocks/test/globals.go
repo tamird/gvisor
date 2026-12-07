@@ -258,3 +258,13 @@ type invalidGlobalMutex = sync.Mutex
 
 // +checklocks:invalidGlobalMutex
 func testGlobalTypeGuard() {} // +checklocksfail=does not have a match
+
+func testInterfaceMapKeyGuards(locks map[any]*sync.Mutex, v uint64) {
+	type first uint64
+	type second uint64
+	var key any = first(v)
+
+	locks[key].Lock()
+	locks[second(v)].Unlock() // +checklocksfail=but not held
+	locks[key].Unlock()
+}

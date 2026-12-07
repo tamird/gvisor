@@ -658,6 +658,11 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 		return fmt.Sprintf("&(%s[%s])", s, l.indexKey(x.Index)), nil
 	case *ssa.Lookup:
 		s, _ := l.valueAndObject(x.X)
+		if types.IsInterface(x.Index.Type()) {
+			// Interface map keys compare both the dynamic type and value.
+			// Keep the SSA identity, even if separate boxing yields equal keys.
+			return fmt.Sprintf("%s[{interface-key:%d}]", s, l.valueIDs.idFor(l.bound(x.Index))), nil
+		}
 		i, _ := l.valueAndObject(x.Index)
 		return fmt.Sprintf("%s[%s]", s, i), nil
 	case *ssa.Extract:
