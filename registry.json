@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T18:30:08+00:00",
+    "updatedAt": "2026-12-07T18:47:48+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,47 @@
     }
   ],
   "nodes": [
+    {
+      "id": "pr:18275",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18275,
+      "title": "Select TLDK with one Bazel build setting",
+      "url": "https://github.com/google/gvisor/pull/18275",
+      "group": "rbe",
+      "status": "open",
+      "head": "6a5d519a192e65f01f502caaceda3fe924089eff",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
+        "observedAt": "2026-12-07T18:47:48+00:00",
+        "disposition": "Source-identical DCO commit published; DCO, lint and governance checks passed. First Pass and remaining checks are pending.",
+        "nextAction": "Follow checks and reviewer feedback; the Bazel-owned plugin build depends on this PR.",
+        "recheckCondition": "CI, review or merge."
+      },
+      "updatedAt": "2026-12-07T18:47:48+00:00"
+    },
+    {
+      "id": "branch:lisafs-communicator-lifetime",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/lisafs-communicator-lifetime",
+      "title": "Keep LISAFS communicator ownership in the RPC",
+      "url": "https://github.com/tamird/gvisor/commit/5dc5a40a5",
+      "group": "analysis",
+      "status": "Targeted qualification",
+      "head": "5dc5a40a541ec67613ec1a5c34624826b9127968",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "5dc5a40a541ec67613ec1a5c34624826b9127968",
+        "observedAt": "2026-12-07T18:47:48+00:00",
+        "disposition": "The RPC now keeps the socket lock and deferred unlock in the same branch, and defers channel release in the alternate branch. All 11 LISAFS tests and NoGo targets passed; the unrelated stale runsc/fsgofer pattern caused a nonzero invocation.",
+        "nextAction": "Validate the current gofer consumer and the precursor with function-wide ignores disabled, then qualify the RPC benchmark and seek independent review.",
+        "recheckCondition": "Terminal functional and analysis qualification or a stable performance control.",
+        "qualification": "https://app.buildbuddy.io/invocation/a0ea32a8-3c8d-45d3-9ad7-e99d02877e4f"
+      },
+      "updatedAt": "2026-12-07T18:47:48+00:00"
+    },
     {
       "id": "pr:15149",
       "type": "pr",
@@ -8745,11 +8786,11 @@
       "id": "branch:rbe-plugin-test-selection",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/plugin-single-setting",
+      "ref": "proposal/plugin-single-setting",
       "title": "Select TLDK with one Bazel build setting",
-      "url": "https://github.com/tamird/gvisor/commit/62b932e9a",
+      "url": "https://github.com/tamird/gvisor/commit/6a5d519a1",
       "group": "rbe",
-      "status": "Contributor source review requested",
+      "status": "Published as google/gvisor#18275",
       "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
       "followup": {
         "branchRefObservation": {
@@ -8764,26 +8805,18 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "On approval, open the standalone configuration prerequisite. Reuse the existing integration evidence to move plugin build and runtime settings to their owning targets when scoped separately.",
-        "recheckCondition": "Contributor decision or a change to the plugin build entry point.",
-        "observedAt": "2026-12-07T16:24:11+00:00",
-        "sourceHead": "62b932e9ae052b5b26643e117e6bb239cb67015a",
+        "nextAction": "Follow the canonical PR’s checks and review. Retarget the dependent plugin build when this setting lands.",
+        "recheckCondition": "Changed CI, feedback or merge.",
+        "observedAt": "2026-12-07T18:47:48+00:00",
+        "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
         "disposition": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/b8901e603",
         "selectionProof": "https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0",
-        "optimizedBuild": "https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90"
+        "optimizedBuild": "https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90",
+        "upstream": "https://github.com/google/gvisor/pull/18275"
       },
-      "updatedAt": "2026-12-07T16:24:11+00:00",
-      "head": "62b932e9ae052b5b26643e117e6bb239cb67015a",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "62b932e9ae052b5b26643e117e6bb239cb67015a",
-        "url": "https://github.com/tamird/gvisor/commit/62b932e9a",
-        "title": "Open the single TLDK Bazel setting PR",
-        "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
-        "body": "Enabled and disabled configuration plus cgo build https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0\nOptimized plugin binary https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90"
-      }
+      "updatedAt": "2026-12-07T18:47:48+00:00",
+      "head": "6a5d519a192e65f01f502caaceda3fe924089eff"
     },
     {
       "id": "branch:plugin-release-staging",
@@ -8850,34 +8883,34 @@
       "id": "branch:rbe-checkpoint-test-selection",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/checkpoint-native-suites",
+      "ref": "proposal/checkpoint-native-suites",
       "title": "Select syscall checkpoint tests with Bazel suites",
-      "url": "https://github.com/tamird/gvisor/commit/d54fc384c",
+      "url": "https://github.com/tamird/gvisor/commit/c322f088a",
       "group": "rbe",
-      "status": "Contributor source review requested",
+      "status": "Approved; upstream PR creation rejected by automatic review",
       "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T14:33:36+00:00",
-        "sourceHead": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
+        "observedAt": "2026-12-07T18:47:48+00:00",
+        "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "disposition": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
-        "nextAction": "On approval, publish the standalone PR and follow the first native checkpoint CI execution.",
-        "recheckCondition": "Exact source approval or a change to the checkpoint job or suite membership.",
+        "nextAction": "On an exact execution override, open the verified gVisor PR from tamird:proposal/checkpoint-native-suites to master. Source and DCO are already approved.",
+        "recheckCondition": "Explicit execution override for this exact PR creation.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
         "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
         "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
         "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6"
       },
-      "updatedAt": "2026-12-07T14:33:36+00:00",
-      "head": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
+      "updatedAt": "2026-12-07T18:47:48+00:00",
+      "head": "c322f088ac2d05856653664ef88993cb943bd324",
       "contributorReview": {
-        "kind": "proposal",
+        "kind": "exception",
         "status": "pending",
-        "head": "d54fc384cdceb8b60b237e412a8bb13a7880c2f1",
-        "url": "https://github.com/tamird/gvisor/commit/d54fc384c",
-        "title": "Open the Bazel checkpoint suites PR",
-        "summary": "The two checkpoint CI jobs use package-owned Bazel suites in place of global tag filters. Bazel matched all 555 save/restore and 601 save/resume labels and analyzed both suites together. Ordinary syscall jobs still compile the recursive roots. Buildifier, local YAML parsing and independent review passed. The suite change adds no runtime logic; no fresh syscall execution was run.",
-        "body": "Selection https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4\nCombined analysis https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255\nBuildifier https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6"
+        "head": "c322f088ac2d05856653664ef88993cb943bd324",
+        "url": "https://github.com/tamird/gvisor/commit/c322f088a",
+        "title": "Allow the rejected checkpoint suites PR creation",
+        "summary": "Automatic review rejected opening the approved checkpoint suites PR. It treated the LGTM on the exact tracker card as source approval only.",
+        "body": "Allow GitHub PR creation in gvisor/gvisor from tamird:proposal/checkpoint-native-suites at c322f088ac2d05856653664ef88993cb943bd324 into master. The DCO commit has the same tree as approved d54fc384c."
       }
     },
     {
@@ -149501,19 +149534,19 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/checklocks-review-restructure",
-      "head": "0cceb89cf055f484bfa3b867f046779f7706cecf",
+      "head": "1259a62e5b8349364f2181cc3caa884b4186f759",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c71...1259a62e5",
       "group": "analysis",
-      "status": "Contributor source review requested",
-      "updatedAt": "2026-12-07T16:09:51+00:00",
-      "summary": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
+      "status": "Revising force-removal precursors after review",
+      "updatedAt": "2026-12-07T18:47:48+00:00",
+      "summary": "The requested README paragraph was removed from the first commit; the code is identical to the previously validated revision. LISAFS had a suppressed unlock diagnostic; cgroup forces inject ownership into later operations; EROFS forces exclusive ownership on a conditional shared acquire.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0cceb89cf055f484bfa3b867f046779f7706cecf",
-        "observedAt": "2026-12-07T16:09:51+00:00",
-        "disposition": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
+        "sourceHead": "1259a62e5b8349364f2181cc3caa884b4186f759",
+        "observedAt": "2026-12-07T18:47:48+00:00",
+        "disposition": "The requested README paragraph was removed from the first commit; the code is identical to the previously validated revision. LISAFS had a suppressed unlock diagnostic; cgroup forces inject ownership into later operations; EROFS forces exclusive ownership on a conditional shared acquire.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -149537,8 +149570,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Review the full revised range. Preserve the #18042 prerequisite and qualify any changed upstream inputs before publication.",
-        "recheckCondition": "Contributor decision or #18042 lands.",
+        "nextAction": "Qualify the standalone LISAFS lexical-acquisition precursor. Resolve conditional shared acquisition for EROFS and audit cgroup ownership boundaries before asking for review of the revised suppression series.",
+        "recheckCondition": "Validated prerequisite or revised force design.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149624,7 +149657,7 @@
           }
         },
         "workingSource": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
-        "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
+        "reviewedRange": "https://github.com/tamird/gvisor/compare/24d414c71...1259a62e5",
         "validation": "https://app.buildbuddy.io/invocation/49fd4f73-94ff-4291-81e5-7e9b31e8cd07",
         "nogo": [
           "https://app.buildbuddy.io/invocation/f9b7ea59-beab-480d-9c39-54ab0715d022",
@@ -149633,16 +149666,6 @@
         ],
         "runtime": "https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36",
         "formatting": "https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "0cceb89cf055f484bfa3b867f046779f7706cecf",
-        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
-        "url": "https://github.com/tamird/gvisor/compare/24d414c71...0cceb89cf",
-        "title": "Review the revised Checklocks suppression series",
-        "summary": "Three commits put unused-suppression checks first, then remove function-wide and declaration-wide ignores. The function change inlines two-pipe lock ordering, keeps cleanup.Make, and includes the overlay inference that its new lock effects require. Affected NoGo passed per commit; focused unit and systrap splice tests passed. Final backing-field restriction passed formatting and both fixture checks. No timing comparison was run.",
-        "body": "git range-diff 24d414c71..74e7b6cb7 24d414c71..0cceb89cf\n\nAffected NoGo https://app.buildbuddy.io/invocation/49fd4f73-94ff-4291-81e5-7e9b31e8cd07\nFinal fixtures and formatting https://app.buildbuddy.io/invocation/21cda6e1-db37-4a31-bae0-a633d3f77d92\nRuntime tests https://app.buildbuddy.io/invocation/e04e2a36-84b2-4167-9c57-0d93aa41db36"
       }
     }
   ],
