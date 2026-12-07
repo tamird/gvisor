@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T23:44:46.388Z",
+    "updatedAt": "2026-12-07T23:56:31.457Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139631,14 +139631,14 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
-      "updatedAt": "2026-12-07T22:59:45.532Z",
+      "summary": "First Pass 4356 and DCO passed on 4aa3c262c. GitHub reports mergeable with reviewers requested. Fork integration with #18257 passed the Checklocks fixture.",
+      "updatedAt": "2026-12-07T23:56:31.457Z",
       "followup": {
         "owner": "root",
-        "disposition": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
-        "nextAction": "Follow First Pass and the outstanding review requests.",
-        "recheckCondition": "Required check completes, reviewer responds, or the PR head changes.",
-        "curatedAt": "2026-12-07T22:59:45.532Z",
+        "disposition": "First Pass 4356 and DCO passed on 4aa3c262c. GitHub reports mergeable with reviewers requested. Fork integration with #18257 passed the Checklocks fixture.",
+        "nextAction": "Follow outstanding reviewer requests and native landing.",
+        "recheckCondition": "New review, required-check regression, or head change.",
+        "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
@@ -140192,6 +140192,14 @@
         {
           "label": "Exact head b01b74536: First Pass 4097 passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4097"
+        },
+        {
+          "label": "First Pass on exact current head",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4356"
+        },
+        {
+          "label": "Combined fork-only suppression integration",
+          "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
         }
       ]
     },
@@ -149821,8 +149829,8 @@
       "title": "Update x/tools and Staticcheck for Go analysis",
       "url": "https://github.com/google/gvisor/pull/18259",
       "status": "open",
-      "updatedAt": "2026-12-07T21:42:12.098+00:00",
-      "summary": "AMD64 and ARM64 affected NoGo checks passed. Both changed HTTP tests passed on AMD64. Goimports and scoped Buildifier passed. Independent reviews were clear; the final fork SHA changes only the subject from qualified 269249b97.",
+      "updatedAt": "2026-12-07T23:56:31.457Z",
+      "summary": "First Pass 4334 and DCO passed on d577da049. GitHub reports mergeable with reviewers requested.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -149840,8 +149848,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "d577da049afc589594894a3ddfcf20d921fb22f9",
-        "nextAction": "Follow current-head First Pass and maintainer feedback.",
-        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "nextAction": "Follow outstanding reviewer requests and native landing.",
+        "recheckCondition": "New review, required-check regression, or head change.",
         "observedAt": "2026-12-07T21:42:12.098+00:00",
         "latestContributorDecision": {
           "approvedHead": "00fd490107a5d68774203ba9ddce01b8f51dfaba",
@@ -149849,8 +149857,16 @@
           "pullRequest": "https://github.com/gvisor/gvisor/pull/18259",
           "decision": "Approved and delivered with DCO."
         },
-        "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18259#issuecomment-7496794897"
-      }
+        "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18259#issuecomment-7496794897",
+        "curatedAt": "2026-12-07T23:56:31.457Z",
+        "disposition": "First Pass 4334 and DCO passed on d577da049. GitHub reports mergeable with reviewers requested."
+      },
+      "evidence": [
+        {
+          "label": "First Pass on exact current head",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4334"
+        }
+      ]
     },
     {
       "id": "pr:18257",
@@ -149862,8 +149878,8 @@
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-07T22:59:45.532Z",
-      "summary": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
+      "updatedAt": "2026-12-07T23:56:31.457Z",
+      "summary": "First Pass 4355 and DCO passed on eeae9049d. GitHub reports mergeable with reviewers requested.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -149885,8 +149901,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
-        "nextAction": "Follow First Pass and the outstanding review requests.",
-        "recheckCondition": "Required check completes, reviewer responds, or the PR head changes.",
+        "nextAction": "Follow outstanding reviewer requests and native landing.",
+        "recheckCondition": "New review, required-check regression, or head change.",
         "observedAt": "2026-12-07T21:42:12.098+00:00",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
@@ -149895,8 +149911,8 @@
           "decision": "Approved and delivered with DCO."
         },
         "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
-        "disposition": "Approved amendment delivered with identical tree and parent. GitHub reports mergeable with DCO passing. Ayush’s review was re-requested after the inline reply.",
-        "curatedAt": "2026-12-07T22:59:45.532Z",
+        "disposition": "First Pass 4355 and DCO passed on eeae9049d. GitHub reports mergeable with reviewers requested.",
+        "curatedAt": "2026-12-07T23:56:31.457Z",
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131"
       },
       "settledReviews": [
@@ -149915,6 +149931,12 @@
           "publishedHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131",
           "at": "2026-12-07T22:59:45.532Z"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "First Pass on exact current head",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4355"
         }
       ]
     },
