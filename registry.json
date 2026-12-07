@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T05:29:19.633Z",
+    "updatedAt": "2026-12-07T05:32:00.031Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8612,7 +8612,8 @@
         "observedAt": "2026-11-17T19:58:24.544950+00:00",
         "curatedAt": "2026-12-06T09:34:39.258517+00:00"
       },
-      "updatedAt": "2026-12-06T09:34:39.258517+00:00"
+      "updatedAt": "2026-12-06T09:34:39.258517+00:00",
+      "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch."
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -10927,8 +10928,8 @@
         "owner": "root",
         "sourceHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
         "disposition": "The fork-only RBE projection at 5c36bd946 built zlib and linewriter on AMD64 with 929 remotely executed actions and local fallback disabled. The same build on ARM64 passed with 485 remotely executed actions. The underlying hermetic NoGo projection passed the 226-dependency license audit.",
-        "observedAt": "2026-12-06T19:20:38.591Z",
-        "nextAction": "Use the qualified LLVM/RBE projection for affected builds. Upstream Coral removal depends on internal adapter review on #16522, stable runtime comparison on #17067, and master approval on #17444.",
+        "observedAt": "2026-12-07T05:32:00.031Z",
+        "nextAction": "Use the qualified LLVM/RBE projection for affected builds. The immediate upstream prerequisite is Etienne’s outstanding freestanding-adapter review on #16522 (Lucas approved exact 0487b60f7). Then integrate its rule into the verified conflict repair for #17067 and qualify changed inputs. Independently, #17444 still needs the pending maintainer-approval/master gate.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096",
           "https://github.com/tamird/gvisor/actions/runs/43454981075/artifacts/14054775395",
@@ -10980,7 +10981,7 @@
           "scope": "Does not resolve remaining compiler/export/adapter or publication holds"
         }
       },
-      "recheckCondition": "An actual remaining prerequisite landing or current-source qualification event, preserving existing approval and scope bindings."
+      "recheckCondition": "#16522 adapter review or import advances, #17067 source or conflict changes, or #17444 master approval completes."
     },
     {
       "id": "pr:15216",
@@ -194497,5 +194498,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T05:29:19.633Z"
+  "updatedAt": "2026-12-07T05:32:00.031Z"
 }
