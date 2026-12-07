@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:25:06.430Z",
+    "updatedAt": "2026-12-07T08:27:59.096Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129550,8 +129550,8 @@
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
-        "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
-        "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
+        "nextAction": "Keep null-netns pinning denied for smoke. Evaluate a separate enforcing setup domain with host-owned, read-only runtime inputs. Verify required private mount operations and prove the ordinary action profile cannot request them before device testing.",
+        "recheckCondition": "A reviewed setup-domain boundary with a positive OCI fixture and a negative ordinary-action control, or a narrower existing worker architecture that proves both.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -132272,8 +132272,8 @@
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
-          "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
-          "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
+          "nextAction": "Keep null-netns pinning denied for smoke. Evaluate a separate enforcing setup domain with host-owned, read-only runtime inputs. Verify required private mount operations and prove the ordinary action profile cannot request them before device testing.",
+          "recheckCondition": "A reviewed setup-domain boundary with a positive OCI fixture and a negative ordinary-action control, or a narrower existing worker architecture that proves both.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
@@ -132336,6 +132336,17 @@
             "result": "Rootless probe exited 128. Gofer and Sentry debug errors and kernel EACCES timestamps align. Cloud Logging retained all three records after deletion.",
             "cleanup": "Zero VMs, boot and payload disks, routers and reserved addresses after diagnostic. No GPU or KVM workload ran.",
             "documentation": "https://wiki.apparmor.net/monitoring/AppArmor_Failures/"
+          },
+          "mountPolicyBoundary": {
+            "optionalBind": "runsc already starts Gofer in a new empty network namespace and continues if pinning fails; the bind saves namespace creation on later gofers.",
+            "fatalPropagation": "Gofer and Sentry must convert shared mounts to slaves so changes cannot propagate out of their namespaces. Later setup also uses tmpfs, bind and remount operations.",
+            "workerPolicy": "The current executor option is applied to all OCI workloads on the worker. An AppArmor mount rule can bind paths and options, but fstype is not checked for bind mounts. Do not grant the optional root-sourced bind profile-wide.",
+            "references": [
+              "https://github.com/gvisor/gvisor/blob/3f3b3d787/runsc/container/container.go#L2160-L2166",
+              "https://github.com/gvisor/gvisor/blob/3f3b3d787/runsc/cmd/sentry/sentrycmd/chroot.go#L158-L167",
+              "https://manpages.debian.org/trixie/apparmor/apparmor.d.5.en.html",
+              "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+            ]
           }
         },
         "arm64KVMHostAlternatives": {
@@ -132360,7 +132371,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T08:25:06.430Z",
+      "updatedAt": "2026-12-07T08:27:59.096Z",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -148246,7 +148257,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-07T08:25:06.430Z",
+      "updatedAt": "2026-12-07T08:27:59.096Z",
       "summary": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains.",
       "evidence": [
         {
@@ -148398,8 +148409,8 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Review an enforcing worker profile against the two observed mount operations and validate it first on the small OCI fixture. Require effective enforcing policy and denial controls before GPU/KVM workloads.",
-        "recheckCondition": "Reviewed least-privilege policy and a fresh OCI fixture result including effective enforcement and cleanup.",
+        "nextAction": "Keep null-netns pinning denied for smoke. Evaluate a separate enforcing setup domain with host-owned, read-only runtime inputs. Verify required private mount operations and prove the ordinary action profile cannot request them before device testing.",
+        "recheckCondition": "A reviewed setup-domain boundary with a positive OCI fixture and a negative ordinary-action control, or a narrower existing worker architecture that proves both.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
         "disposition": "BuildBuddy #14431 remains in maintainer review. On the pinned Ubuntu Spot host, the audit-only 09:03Z OCI fixture kept docker-default enforcing and surfaced three previously silent mount denies: one bind and two recursive slave propagation operations. The latter matches the EACCES from runsc chroot setup. Cleanup verified no VM, disk or router remains."
       }
@@ -194757,5 +194768,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:25:06.430Z"
+  "updatedAt": "2026-12-07T08:27:59.096Z"
 }
