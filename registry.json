@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:48:56.366Z",
+    "updatedAt": "2026-12-07T00:51:39.838Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141660,7 +141660,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:48:56.366Z",
+      "updatedAt": "2026-12-07T00:51:39.838Z",
       "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
@@ -143139,8 +143139,16 @@
             "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
           ],
           "disposition": "The carried go.mod input coexists with analyzer suite registration, SDK archive access and assembly directives. Supplier fixtures passed. The full audit analyzer, linewriter and CPUID built using the approved typed Gate and SeqCount counters and two fork-only inline RWMutex advisory suppressions.",
-          "nextAction": "Use the qualified supplier in broader compiler and diagnostic coverage. Evaluate the RWMutex fields in the separately tracked lock contract work.",
-          "recheckCondition": "Broader corpus result or substantive supplier feedback."
+          "nextAction": "Consume the existing two-ISA corpus batch with its structured diagnostics before proposing the next audit split.",
+          "recheckCondition": "Broader corpus result or substantive supplier feedback.",
+          "hermeticCorpus": {
+            "owner": "root",
+            "source": "https://github.com/tamird/gvisor/commit/b2551d57b",
+            "amd64": "https://app.buildbuddy.io/invocation/bc1c56a4-955b-48c5-833a-35d59ea1267c",
+            "arm64": "https://app.buildbuddy.io/invocation/38340671-9e5d-4301-a553-a0e72ac05f7f",
+            "disposition": "Existing hermetic toolchains and RBE configuration are carried onto the full audit. Analyzer registrations, config and checkconst source match the focused qualified revision.",
+            "recheckCondition": "Both repository NoGo corpus runs reach a terminal state."
+          }
         }
       },
       "ref": "review/nogo-native-asmdecl"
@@ -193968,5 +193976,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:48:56.366Z"
+  "updatedAt": "2026-12-07T00:51:39.838Z"
 }
