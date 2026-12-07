@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T20:01:40.349+00:00",
+    "updatedAt": "2026-12-07T20:04:47.391+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8923,26 +8923,30 @@
       "title": "Stage the plugin test runtime from one Bazel fileset",
       "url": "https://github.com/tamird/gvisor/commit/d276cf338",
       "group": "rbe",
-      "status": "Staging verified; device run checking pinned releases",
-      "summary": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
+      "status": "Contributor review requested; plugin build prerequisite pending",
+      "summary": "One Bazel release target stages all ten plugin runtime files. The custom launcher ran and matched the staged executable, and a focused query verified race sidecar selection. The existing plugin network test ran and passed TestConnectToSelf on a device-capable worker with the carried LLVM and static fsstress fixes.",
       "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-      "updatedAt": "2026-12-07T19:45:28+00:00",
+      "updatedAt": "2026-12-07T20:04:47.391+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "observedAt": "2026-12-07T19:45:28+00:00",
-        "disposition": "Make stages all ten files through one Bazel release target. On the LLVM projection the custom launcher ran and matched the staged binary. A focused query verified race sidecar selection. Independent review and Make dry runs verified that ordinary custom launchers stay caller-owned and normalized plugin paths avoid self-copy.",
-        "nextAction": "Consume the single device run that verifies the three previously denied releases from GitHub’s official asset endpoint before calling the original test.",
-        "recheckCondition": "Terminal device run.",
+        "observedAt": "2026-12-07T20:04:47.391+00:00",
+        "nextAction": "Review the staging patch. Open its upstream PR once the plugin build prerequisite lands.",
+        "recheckCondition": "Source review or prerequisite landing.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
-        "followupQualification": "The custom path and executable identity checks passed before cleanup prompted on a write-protected file in https://app.buildbuddy.io/invocation/5891f3a9-5634-49e4-b9bf-71fa987c0156.",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
-        "deviceAttempt": "https://github.com/tamird/gvisor/actions/runs/47887001465",
         "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47901120441",
-        "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6",
-        "fallbackInstaller": "https://github.com/tamird/gvisor/commit/764fc463b",
-        "staticImageProof": "https://app.buildbuddy.io/invocation/6d5f89f2-3fd7-4559-a1cd-4a32dd5b64f5",
-        "deviceBlocker": "Another device host admitted both devices and Docker. GitHub returned HTTP 403 for pinned LLVM musl, LLVM source and bazel-lib release files while staging Alpine, before ConnectToSelf."
+        "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
+        "url": "https://github.com/tamird/gvisor/commit/d276cf338",
+        "title": "Review the Bazel plugin release staging patch",
+        "summary": "One Bazel release target stages all ten plugin runtime files. The custom launcher ran and matched the staged executable, and a focused query verified race sidecar selection. The existing plugin network test ran and passed TestConnectToSelf on a device-capable worker with the carried LLVM and static fsstress fixes.",
+        "body": "Replace the plugin network tests’ separate release and binary staging builds with a single Bazel release target. The test passed against this commit with the carried LLVM and static fsstress prerequisites. Upstream publication follows the plugin build prerequisite.",
+        "requestedAt": "2026-12-07T20:04:47.391+00:00"
       }
     },
     {
