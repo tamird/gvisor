@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T02:08:42.254Z",
+    "updatedAt": "2026-12-07T02:13:28.133Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132048,12 +132048,13 @@
           "owner": "root",
           "source": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
           "build": "https://github.com/tamird/gvisor/actions/runs/47600332300",
-          "state": "Build succeeded. Static AMD64 executor SHA-256 62b9d57667700059912685351b5950f045d94df54d268d6d343f562025b4746b matches the retained READY pilot image label and description. OCI admission payload also READY. No pilot VMs, persistent disks or Cloud Routers remain.",
-          "nextAction": "Reuse the retained private images after the enforcing profile is reviewed. The stock-profile audit captured a bind denial and two recursive slave propagation denials. Verify the named policy on the OCI fixture before the CUDA and KVM runs.",
-          "recheckCondition": "Reviewed candidate policy or new worker evidence.",
+          "state": "Both retained 1 GiB private images are READY. The dedicated pilot project has no VM, disk or Cloud Router. BuildBuddy #14431 is open, mergeable and awaiting review.",
+          "nextAction": "Recover the exact AppArmor audit source, target and flags before writing the enforcing profile. The retained summary has only the operation classes, and Cloud Logging returned no matching audit records. The pinned runsc source identifies two recursive propagation call sites; that does not identify the kernel-audited path for either denial.",
+          "recheckCondition": "Original serial audit artifact is recovered or the existing small fixture can capture the exact audit fields under the remaining Spot ceiling.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
           "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
-          "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap."
+          "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
+          "observedAt": "2026-12-07T02:13:28.133Z"
         },
         "arm64KVMHostAlternatives": {
           "local": "The current Mac is Apple M1. Apple exposes nested virtualization at M3 and later, so the current macOS host cannot supply the ARM64 Linux guest KVM route.",
@@ -194087,5 +194088,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T02:08:42.254Z"
+  "updatedAt": "2026-12-07T02:13:28.133Z"
 }
