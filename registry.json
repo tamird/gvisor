@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T09:25:03+00:00",
+    "updatedAt": "2026-12-07T09:27:30+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48247,7 +48247,7 @@
       "title": "Declare the copy tool for architecture outputs",
       "url": "https://github.com/tamird/gvisor/commit/42a8333d1e1e92d33e1b6bd244db296f347b7274",
       "group": "bazel",
-      "status": "Published as #16518",
+      "status": "Merged as #16518",
       "summary": "Contributor-approved change published as #16518 at the exact qualified 42a8333d1e head. The contributor decision is complete. Replace arch_genrule’s worker shell and PATH lookup of cp with the declared bazel_lib copy toolchain. All 16 fresh CopyFile outputs (eight output paths from four split-rule owners in each outer target configuration) matched their input bytes and modes; the AMD64 goid test passed. The parent run remains failed because an optional ARM aquery launcher executed on the AMD64 coordinator. Its retained action and output records independently establish the required results; this is not ARM runtime coverage.",
       "updatedAt": "2026-10-27T19:04:01+00:00",
       "followup": {
@@ -48255,7 +48255,7 @@
         "sourceHead": "42a8333d1e1e92d33e1b6bd244db296f347b7274",
         "observedAt": "2026-10-27T19:04:01+00:00",
         "disposition": "Contributor-approved copy-tool change published as #16518",
-        "nextAction": "Follow maintainer review, public checks and import on #16518 through the existing intake; no contributor decision remains.",
+        "nextAction": "Delivery complete. Upstream merged 6898ec4d5.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16518",
           "https://github.com/tamird/gvisor/compare/4777ee7811e235e66d5825f6c6ae5ccd3ccccfb3...42a8333d1e1e92d33e1b6bd244db296f347b7274",
@@ -48305,7 +48305,7 @@
         "sourceHead": "42a8333d1e1e92d33e1b6bd244db296f347b7274",
         "observedAt": "2026-10-27T19:04:01+00:00",
         "disposition": "Contributor-approved copy-tool change published as #16518",
-        "nextAction": "Follow maintainer review, public checks and import on #16518 through the existing intake; no contributor decision remains.",
+        "nextAction": "Delivery complete. Upstream merged 6898ec4d5.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16518",
           "https://github.com/tamird/gvisor/compare/4777ee7811e235e66d5825f6c6ae5ccd3ccccfb3...42a8333d1e1e92d33e1b6bd244db296f347b7274",
@@ -81030,7 +81030,7 @@
         "sourceHead": "15809f084e3c473b0e3fbcc57ce8dda167f24a6c",
         "observedAt": "2026-11-03T03:00:43.613804+00:00",
         "disposition": "Version correction published on original supplier PR",
-        "nextAction": "Track upstream review of the published source.",
+        "nextAction": "Delivery complete. Upstream merged c04d527ee.",
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/pull/907",
           "https://github.com/tamird/gvisor/actions/runs/41568973376/artifacts/13199584666"
@@ -194847,5 +194847,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T09:25:03+00:00"
+  "updatedAt": "2026-12-07T09:27:30+00:00"
 }
