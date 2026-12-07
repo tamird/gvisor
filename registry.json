@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T23:17:55.508Z",
+    "updatedAt": "2026-12-07T23:35:25.709Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57049,7 +57049,7 @@
       "title": "TCP: grow the congestion window only when it is used",
       "url": "https://github.com/google/gvisor/pull/16661",
       "group": "runtime",
-      "summary": "Fork candidate d13ccc070 corrects direct retransmit accounting and prevents partial-flight growth credit from entering congestion avoidance on a HyStart transition. TCP unit and all four end-to-end shards passed. Same-source localhost throughput screening completed 12 observations per variant; odd/even median time drift ranged from −2.83% to +4.97%, with 29–92% within-variant max/min spread.",
+      "summary": "Fork revision fda2aa8ad adds the RFC 6675 regression. The byte-identical fixture passed on the candidate and failed on the current PR source with cwnd stuck at 2. Production source matches d13ccc070, which passed TCP units and all four general end-to-end shards. The same-source throughput screen was unstable.",
       "evidence": [
         {
           "label": "Stock gVisor packet trace",
@@ -57126,16 +57126,24 @@
         {
           "label": "Same-source throughput stability screen",
           "url": "https://app.buildbuddy.io/invocation/23c366b6-9c79-48c6-8f19-b34d1ec25f12"
+        },
+        {
+          "label": "Focused RFC 6675 regression passes with correction",
+          "url": "https://app.buildbuddy.io/invocation/0bdf6357-2ae1-495f-87a2-0a11e4a3e668"
+        },
+        {
+          "label": "Same test detects missing window growth on the public source",
+          "url": "https://app.buildbuddy.io/invocation/629b2e20-463a-46b1-a5fa-ecfa6cde6d7f"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-07T23:17:55.508Z",
+      "updatedAt": "2026-12-07T23:35:25.709Z",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-07T03:24:17.795Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
-        "disposition": "Fork candidate d13ccc070 corrects direct retransmit accounting and prevents partial-flight growth credit from entering congestion avoidance on a HyStart transition. TCP unit and all four end-to-end shards passed. Same-source localhost throughput screening completed 12 observations per variant; odd/even median time drift ranged from −2.83% to +4.97%, with 29–92% within-variant max/min spread.",
-        "nextAction": "Review the combined correction and add the focused RFC 6675 recovery assertion. Before matched performance runs, find a concrete control-environment change that can improve the observed variance.",
+        "disposition": "Fork revision fda2aa8ad adds the RFC 6675 regression. The byte-identical fixture passed on the candidate and failed on the current PR source with cwnd stuck at 2. Production source matches d13ccc070, which passed TCP units and all four general end-to-end shards. The same-source throughput screen was unstable.",
+        "nextAction": "Finish independent review of the combined source. Advance matched performance only with a concrete change expected to reduce the measured control variance.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -57146,7 +57154,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1477#01a1ead7-426d-4f0e-a39b-7f54b9cc9111"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Recovery assertion ready, a concrete changed measurement input, or new upstream feedback.",
+        "recheckCondition": "Independent findings or a suitable changed measurement environment.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -57179,7 +57187,7 @@
           "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
           "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
         },
-        "curatedAt": "2026-12-07T23:17:55.508Z"
+        "curatedAt": "2026-12-07T23:35:25.709Z"
       },
       "dcoAmendment": {
         "oldHead": "677a32859e8f4a54439eaee795b2fa016fbaa913",
