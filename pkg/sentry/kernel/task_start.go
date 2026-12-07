@@ -387,7 +387,9 @@ func (ts *TaskSet) newTask(ctx context.Context, cfg *TaskConfig) (*Task, error) 
 	tg.signalHandlers.mu.Lock()
 	// N.B. unlock is not deferred for the happy path because calling
 	// commitCgroupV2() with the signals mutex held would violate lock order.
-	cu.Add(func() { tg.signalHandlers.mu.Unlock() })
+	cu.Add(func() {
+		tg.signalHandlers.mu.Unlock() // +checklocksignore: newTask acquires the lock before registering this cleanup.
+	})
 
 	if tg.exiting || tg.execing != nil {
 		// If the caller is in the same thread group, then what we return

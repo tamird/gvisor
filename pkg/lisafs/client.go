@@ -480,7 +480,7 @@ func (c *Client) acquireCommunicator() Communicator {
 func (c *Client) releaseCommunicator(comm Communicator) {
 	switch t := comm.(type) {
 	case *sockCommunicator:
-		c.sockMu.Unlock()
+		c.sockMu.Unlock() // +checklocksignore: acquireCommunicator locked sockMu before returning this communicator.
 	case *channel:
 		c.releaseChannel(t)
 	default:

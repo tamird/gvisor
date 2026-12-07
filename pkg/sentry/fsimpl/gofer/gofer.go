@@ -1064,6 +1064,7 @@ type inode struct {
 	// If this inode represents a symbolic link, InteropModeShared is not in
 	// effect, and haveTarget is true, target is the symlink target. haveTarget
 	// and target are protected by dataMu.
+	//
 	// +checklocks:dataMu
 	haveTarget bool
 	// +checklocks:dataMu
@@ -1446,7 +1447,7 @@ func (d *dentry) WriteCount() *vfs.WriteCount {
 }
 
 // Preconditions: !d.inode.isSynthetic().
-// Preconditions: d.inode.metadataMu is locked.
+//
 // +checklocks:d.inode.metadataMu
 func (d *dentry) refreshSizeLocked(ctx context.Context) error {
 	d.inode.handleMu.RLock()
@@ -1633,7 +1634,7 @@ func (d *dentry) setStat(ctx context.Context, creds *auth.Credentials, opts *vfs
 			d.inode.handleMu.RUnlock()
 			if err != nil {
 				if stat.Mask&linux.STATX_SIZE != 0 {
-					d.inode.dataMu.Unlock()
+					d.inode.dataMu.Unlock() // +checklocksforce: The same mask triggered the acquisition above.
 				}
 				return err
 			}
@@ -1644,7 +1645,7 @@ func (d *dentry) setStat(ctx context.Context, creds *auth.Credentials, opts *vfs
 					// invalidated, even if InteropModeShared is in effect.
 					d.inode.updateSizeAndUnlockDataMuLocked(stat.Size) // +checklocksforce: locked conditionally above
 				} else {
-					d.inode.dataMu.Unlock()
+					d.inode.dataMu.Unlock() // +checklocksforce: The same mask triggered the acquisition above.
 				}
 			}
 		}
@@ -1715,9 +1716,8 @@ func (i *inode) updateSizeLocked(newSize uint64) {
 	i.updateSizeAndUnlockDataMuLocked(newSize)
 }
 
-// Preconditions: i.metadataMu and i.dataMu must be locked.
+// Preconditions: i.metadataMu must be locked.
 //
-// Postconditions: i.dataMu is unlocked.
 // +checklocksrelease:i.dataMu
 func (i *inode) updateSizeAndUnlockDataMuLocked(newSize uint64) {
 	oldSize := i.size.RacyLoad()

@@ -29,6 +29,8 @@ const (
 	checkLocksAcquiresRead   = "// +checklocksacquireread:"
 	checkLocksReleases       = "// +checklocksrelease:"
 	checkLocksReleasesRead   = "// +checklocksreleaseread:"
+	checkLocksDowngrade      = "// +checklocksdowngrade:"
+	checkLocksBacking        = "// +checklocksbacking:"
 	checkLocksExcludes       = "// +checklocksexclude:"
 	checkLocksExcludesWrite  = "// +checklocksexcludewrite:"
 	checkLocksIgnore         = "// +checklocksignore"

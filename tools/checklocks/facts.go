@@ -368,6 +368,10 @@ type lockFunctionFacts struct {
 	// HeldOnExit tracks the locks that are expected to be held on exit.
 	HeldOnExit map[string]functionGuardInfo
 
+	// BackingEntry and BackingExit are verified only in the function body.
+	BackingEntry functionGuardResolver
+	BackingExit  functionGuardResolver
+
 	// ExcludedOnEntry tracks locks that must not be held on entry.
 	//
 	// ExcludedOnEntry differs from HeldOnEntry in that it is checked only at call
@@ -376,11 +380,6 @@ type lockFunctionFacts struct {
 	// Exclusive indicates whether the lock must not be held exclusively. If
 	// false, then the lock must not be held in any mode.
 	ExcludedOnEntry map[string]functionGuardInfo
-
-	// Ignore means this function has local analysis ignores.
-	//
-	// This is not used outside the local package.
-	Ignore bool
 }
 
 // AFact implements analysis.Fact.AFact.
@@ -441,16 +440,21 @@ func (lff *lockFunctionFacts) addExcludes(pc *passContext, d *ast.FuncDecl, guar
 }
 
 // addGuardedBy adds a field to both HeldOnEntry and HeldOnExit.
-func (lff *lockFunctionFacts) addGuardedBy(pc *passContext, d *ast.FuncDecl, guardName string, exclusive bool) {
-	if fg, ok := lff.checkGuard(pc, d, guardName, exclusive, false /* allowReturn */); ok {
+func (lff *lockFunctionFacts) addGuardedBy(pc *passContext, d *ast.FuncDecl, guardName string, entryExclusive, exitExclusive bool) {
+	if _, ok := lff.ExcludedOnEntry[guardName]; ok && entryExclusive {
+		pc.maybeFail(d.Pos(), "annotation %s cannot be both required and forbidden", guardName)
+		return
+	}
+	if fg, ok := lff.checkGuard(pc, d, guardName, exitExclusive, false /* allowReturn */); ok {
 		if lff.HeldOnEntry == nil {
 			lff.HeldOnEntry = make(map[string]functionGuardInfo)
 		}
 		if lff.HeldOnExit == nil {
 			lff.HeldOnExit = make(map[string]functionGuardInfo)
 		}
-		lff.HeldOnEntry[guardName] = fg
 		lff.HeldOnExit[guardName] = fg
+		fg.Exclusive = entryExclusive
+		lff.HeldOnEntry[guardName] = fg
 	}
 }
 
@@ -508,6 +512,29 @@ func (ltf *lockTypeFacts) addTypeAlias(pc *passContext, ts *ast.TypeSpec, struct
 	rightName := parts[1]
 	if leftName == rightName {
 		pc.maybeFail(ts.Pos(), "alias annotation %s refers to the same lock", guardName)
+		return
+	}
+	if leftName == "self" {
+		fl, field, ok := pc.findField(structType, rightName)
+		if !ok || len(fl) != 1 || aliasPathHasPtrOrIface(fl) {
+			pc.maybeFail(ts.Pos(), "wrapper alias %s must name a direct value field", guardName)
+			return
+		}
+		wrapper := pc.pass.TypesInfo.Defs[ts.Name]
+		if !pc.validateMutex(ts.Pos(), wrapper, true) || !pc.validateMutex(ts.Pos(), field, true) {
+			return
+		}
+		if rwMutexRE.MatchString(wrapper.Type().String()) != rwMutexRE.MatchString(field.Type().String()) {
+			pc.maybeFail(ts.Pos(), "wrapper and backing lock must support the same lock modes")
+			return
+		}
+		for _, alias := range ltf.Aliases {
+			if len(alias.Right) == 0 {
+				pc.maybeFail(ts.Pos(), "wrapper may only have one backing lock")
+				return
+			}
+		}
+		ltf.Aliases = append(ltf.Aliases, typeAlias{Left: fl})
 		return
 	}
 
@@ -1033,31 +1060,75 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 		return
 	}
 	var lff lockFunctionFacts
+	var backingName string
 	for _, l := range d.Doc.List {
 		pc.extractAnnotations(l.Text, map[string]func(string){
 			checkLocksIgnore: func(string) {
 				pc.markExemptionUsed(pc.positionKey(l.Pos()))
-				// Note that this applies to all atomic
-				// analysis as well. There is no provided way
-				// to selectively ignore only lock analysis or
-				// atomic analysis, as we expect this use to be
-				// extremely rare.
-				lff.Ignore = true
+				pc.maybeFail(d.Pos(), "checklocksignore is not valid on functions")
 			},
-			checkLocksReadAny:        func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
-			checkLocksAnnotation:     func(guardName string) { lff.addGuardedBy(pc, d, guardName, true /* exclusive */) },
-			checkLocksAnnotationRead: func(guardName string) { lff.addGuardedBy(pc, d, guardName, false /* exclusive */) },
-			checkLocksAcquires:       func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
-			checkLocksAcquiresRead:   func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
-			checkLocksReleases:       func(guardName string) { lff.addReleases(pc, d, guardName, true /* exclusive */) },
-			checkLocksReleasesRead:   func(guardName string) { lff.addReleases(pc, d, guardName, false /* exclusive */) },
-			checkLocksExcludes:       func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
-			checkLocksExcludesWrite:  func(guardName string) { lff.addExcludes(pc, d, guardName, true /* exclusiveOnly */) },
+			checkLocksReadAny: func(string) { pc.maybeFail(d.Pos(), "checklocksreadany is only valid on fields") },
+			checkLocksAnnotation: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, true /* exitExclusive */)
+			},
+			checkLocksAnnotationRead: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, false /* entryExclusive */, false /* exitExclusive */)
+			},
+			checkLocksDowngrade: func(guardName string) {
+				lff.addGuardedBy(pc, d, guardName, true /* entryExclusive */, false /* exitExclusive */)
+			},
+			checkLocksBacking: func(name string) {
+				if name == "" || backingName != "" {
+					pc.maybeFail(d.Pos(), "expected one backing lock")
+					return
+				}
+				backingName = name
+			},
+			checkLocksAcquires:      func(guardName string) { lff.addAcquires(pc, d, guardName, true /* exclusive */) },
+			checkLocksAcquiresRead:  func(guardName string) { lff.addAcquires(pc, d, guardName, false /* exclusive */) },
+			checkLocksReleases:      func(guardName string) { lff.addReleases(pc, d, guardName, true /* exclusive */) },
+			checkLocksReleasesRead:  func(guardName string) { lff.addReleases(pc, d, guardName, false /* exclusive */) },
+			checkLocksExcludes:      func(guardName string) { lff.addExcludes(pc, d, guardName, false /* exclusiveOnly */) },
+			checkLocksExcludesWrite: func(guardName string) { lff.addExcludes(pc, d, guardName, true /* exclusiveOnly */) },
 		})
+	}
+	if backingName != "" {
+		var guardName string
+		for name := range lff.HeldOnEntry {
+			guardName = name
+		}
+		if guardName == "" {
+			for name := range lff.HeldOnExit {
+				guardName = name
+			}
+		}
+		entry := lff.HeldOnEntry[guardName]
+		exit, hasExit := lff.HeldOnExit[guardName]
+		if guardName == backingName ||
+			len(lff.HeldOnEntry) > 1 || len(lff.HeldOnExit) > 1 ||
+			len(lff.HeldOnExit) == 1 && !hasExit || entry.Exclusive == exit.Exclusive {
+			pc.maybeFail(d.Pos(), "backing lock requires one distinct public lock with a write effect")
+			return
+		}
+		backing, obj, ok := pc.resolveFunctionGuard(d, backingName, false /* allowReturn */)
+		if !ok {
+			return
+		}
+		guard, onParameter := backing.(*parameterGuard)
+		if d.Recv == nil || !onParameter || guard.Index != 0 || len(guard.FieldList) != 1 || obj.Exported() {
+			pc.maybeFail(d.Pos(), "backing lock must be a private direct field of the receiver")
+			return
+		}
+		if entry.Exclusive {
+			lff.BackingEntry = backing
+		}
+		if exit.Exclusive {
+			lff.BackingExit = backing
+		}
 	}
 
 	// Export the function facts if there is anything to save.
-	if lff.Ignore || len(lff.HeldOnEntry) > 0 || len(lff.HeldOnExit) > 0 || len(lff.ExcludedOnEntry) > 0 {
+	if len(lff.HeldOnEntry) > 0 || len(lff.HeldOnExit) > 0 || len(lff.ExcludedOnEntry) > 0 {
 		funcObj := pc.pass.TypesInfo.Defs[d.Name].(*types.Func)
 		pc.pass.ExportObjectFact(funcObj, &lff)
 	}
