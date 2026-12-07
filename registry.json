@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:16:32.022Z",
+    "updatedAt": "2026-12-07T22:19:42.048Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12622,9 +12622,9 @@
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
       "status": "open",
-      "head": "eff71339188e3043bca1d5146c62648806eabcb0",
-      "updatedAt": "2026-12-04T22:29:48.113810+00:00",
-      "summary": "Exact eff7133918 restored both Do checks, DCO and First Pass 3978 SUCCESS. Equivalent rebase and notice delivered, MERGEABLE at delivery, existing carzh/fvoznika requests retained. Root follows normal maintainer review; earlier quota/qualification evidence remains historical.",
+      "head": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
+      "updatedAt": "2026-12-07T22:19:42.048Z",
+      "summary": "Rebased with the same patch and verified mergeable. The conflict was an adjacent upstream C++ toolchain label change. The rebase notice is posted and reviewers remain requested.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -12834,10 +12834,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "eff71339188e3043bca1d5146c62648806eabcb0",
+        "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact eff7133918 restored both Do checks, DCO and First Pass 3978 SUCCESS. Equivalent rebase and notice delivered, MERGEABLE at delivery, existing carzh/fvoznika requests retained. Root follows normal maintainer review; earlier quota/qualification evidence remains historical.",
-        "nextAction": "Follow existing carzh/fvoznika requests and normal remaining native gates. Both Do checks, DCO and First Pass 3978 passed; no retry or duplicate outreach.",
+        "disposition": "Rebased with the same patch and verified mergeable. The conflict was an adjacent upstream C++ toolchain label change. The rebase notice is posted and reviewers remain requested.",
+        "nextAction": "Follow required checks and maintainer review on the rebased head.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b3cf8596d",
           "https://github.com/tamird/gvisor/actions/runs/43095873400",
@@ -12880,7 +12880,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d40a-40f1-9b76-c302dda681a9"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Normal exact-head CI completion or substantive existing reviewer feedback.",
+        "recheckCondition": "Required checks finish, reviewer feedback arrives, or the head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -12933,7 +12933,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-04T22:29:48.113810+00:00",
+        "curatedAt": "2026-12-07T22:19:42.048Z",
         "latestRecovery": {
           "head": "eff71339188e3043bca1d5146c62648806eabcb0",
           "oldHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
@@ -12953,7 +12953,8 @@
           },
           "notice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7425599864",
           "owner": "root"
-        }
+        },
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7497924405"
       },
       "dcoAmendment": {
         "oldHead": "70c6454fef55f460afb8d0bcbe977cacbaeff07b",
