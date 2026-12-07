@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T08:56:44.315Z",
+    "updatedAt": "2026-12-07T09:18:44.698Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -149210,21 +149210,21 @@
       "id": "branch:checklocks-remove-function-ignore-first",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/checklocks-preserve-restore-cleanup",
-      "head": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
+      "ref": "review/checklocks-verified-backing-final",
+      "head": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
       "title": "Remove function-wide Checklocks ignores",
-      "url": "https://github.com/tamird/gvisor/compare/24d414c719...08dc5b948",
+      "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
       "group": "analysis",
-      "status": "Remaining lock transfers in review",
-      "updatedAt": "2026-12-07T08:56:44.315Z",
-      "summary": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
-      "recheckCondition": "Pipe lock-transfer qualification or a source revision that avoids the runtime change; a changed input relevant to checkpoint timing.",
+      "status": "Contributor source review requested",
+      "updatedAt": "2026-12-07T09:18:44.698Z",
+      "summary": "The 16-commit stack replaces function-wide Checklocks ignores with lock contracts and scoped exceptions. Independent reviewers found a backing-annotation loophole and an unnecessary lisafs branch rewrite; both were fixed and reviewed. Focused NoGo, Gofer tests and source lint passed.",
+      "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
-        "sourceHead": "08dc5b948bc70a7816c2ba05bf971f84bb3c971e",
-        "observedAt": "2026-12-07T08:56:44.315Z",
-        "disposition": "The original checkpoint scanner, task cleanup order and restore cleanup are preserved. In 24 controlled AMD64 pairs, the pipe lock refactor improved the 64-byte splice benchmark by 0.98% and showed no significant tee change. The earlier checkpoint timing difference remains unexplained.",
-        "projection": "b70688c50d1d07d7fb56d5c133715a3c55218357",
+        "sourceHead": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
+        "observedAt": "2026-12-07T09:18:44.698Z",
+        "disposition": "The 16-commit stack replaces function-wide Checklocks ignores with lock contracts and scoped exceptions. Independent reviewers found a backing-annotation loophole and an unnecessary lisafs branch rewrite; both were fixed and reviewed. Focused NoGo, Gofer tests and source lint passed.",
+        "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
           "https://app.buildbuddy.io/invocation/59afb470-41b0-4dfa-94d1-f0e6ea63e51f",
@@ -149247,8 +149247,8 @@
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
           "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
         ],
-        "nextAction": "Keep the original scanner and the passing splice comparison. Reuse previous mount and overlay tests for the identical source subtrees. Attribute the remaining whole-stack checkpoint signal only if a relevant linked-code difference is found.",
-        "recheckCondition": "Remaining runtime lock-transfer review, new source, or a changed checkpoint measurement input.",
+        "nextAction": "Tamir reviews the exact source range. Preserve scoped validation and check fresh upstream prerequisites before publication.",
+        "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
@@ -149277,6 +149277,12 @@
             "mount": "https://app.buildbuddy.io/invocation/9dae6da7-a49c-45ab-b25b-a38e7ed4c401",
             "amd64": "https://app.buildbuddy.io/invocation/3ea90cd0-c71c-4560-bfe7-0f1cf1bee4f2",
             "arm64": "https://app.buildbuddy.io/invocation/759ea8fb-47b1-4038-89fc-bb99cc4776d8"
+          },
+          "reviewedDelta": {
+            "scope": "Production backing grammar, existing fixture and baseline lisafs control flow. Final source differs from tested inputs only by formatter alignment. The hermetic toolchain projection also includes one Buildifier attribute reorder.",
+            "fixturesAndGofer": "https://app.buildbuddy.io/invocation/fc25e535-c05e-47c3-9399-8e36fd7484ca",
+            "productionSync": "https://app.buildbuddy.io/invocation/8e2b9706-35c3-471f-a727-e36ade49c44d",
+            "finalLint": "https://app.buildbuddy.io/invocation/93bce559-ac58-4a63-85f9-32dbb5af4934"
           }
         },
         "performance": {
@@ -149317,9 +149323,26 @@
               "binarySha256": "08ad4ca5b3fdf0be122671c3f663acb44e7a4e67b00f8fe0b50a51a814fa447c",
               "result": "Full benchmark binary and .text are byte-identical, including the binary from the prior measured candidate. The scanner annotation cannot explain the earlier whole-stack difference.",
               "validation": "https://app.buildbuddy.io/invocation/288f0bb1-2ffb-4911-82f3-3741c89f0f7a"
+            },
+            "isolatedGeneratorTiming": {
+              "validation": "https://app.buildbuddy.io/invocation/f170e863-a9fb-4e4b-a768-800ce73dbcf7",
+              "control": "24 A/A pairs passed for committed-zero resume and exit-after-save.",
+              "resume": "49.52m ± 3%  49.76m ± 2%  ~ (p=0.959 n=24)",
+              "exit": "17.57m ± 3%  17.73m ± 3%  ~ (p=0.468 n=24)",
+              "scope": "Generator-only comparison, single AMD64 worker. Earlier whole-stack result remains in its original scope."
             }
           }
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "74e7b6cb7557f28f7a273564a1a5794d61452edf",
+        "baseHead": "24d414c719b49530eeae5180e89b80f753f6de4a",
+        "url": "https://github.com/tamird/gvisor/compare/24d414c71...74e7b6cb7",
+        "title": "Review the Checklocks function-wide suppression removal",
+        "summary": "Review the complete 16-commit stack, including the backing-lock fix and original lisafs control flow.",
+        "body": "Review the exact 16-commit source range. The focused Checklocks fixture, production mutexes, Gofer tests and final source lint passed. The isolated generator comparison did not reproduce the earlier checkpoint timing signal. The isolated pipe comparison passed both same-source controls and showed no slowdown in the tested workload."
       }
     }
   ],
@@ -194820,5 +194843,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T08:56:44.315Z"
+  "updatedAt": "2026-12-07T09:18:44.698Z"
 }
