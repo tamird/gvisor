@@ -130,7 +130,6 @@ additionally permits an immediate non-atomic load, including a direct
 use to immediately follow it in the same basic block; retained addresses, casts,
 and deferred calls do not qualify. Atomic writes still require all guards
 exclusively, and non-atomic writes remain forbidden even with all guards held.
-The modifier cannot be combined with a field's `+checklocksignore`.
 
 Global lock identities include their declaring package. A private global can
 therefore guard exported fields and functions: callers can acquire and release
@@ -334,9 +333,7 @@ when their arguments are evaluated.
 ## Ignoring and Forcing
 
 From time to time, it may be necessary to ignore results produced by the
-analyzer. These can be disabled on a per-field or per-line basis.
-
-For fields, only lock suggestions may be ignored. See below for details.
+analyzer on a specific line.
 
 For individual lines, the `+checklocksforce` annotation can be applied after the
 statement. This does not simply ignore the line, rather it *forces* the
@@ -381,14 +378,6 @@ These annotations are primarily useful for analyzer development and testing.
 ## Suggestions
 
 Based on locks held during field access, the analyzer may suggest annotations.
-These can be ignored with the `+checklocksignore` annotation on fields.
-
-```go
-type foo struct {
-  mu sync.Mutex
-  bar int32 // +checklocksignore: mu is inferred as requisite.
-}
-```
 
 The annotation will be generated when the lock is held the vast majority of the
 time the field is accessed. Note that it is possible for this frequency to be

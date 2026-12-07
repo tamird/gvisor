@@ -27,9 +27,6 @@ type atomicStruct struct {
 	// +checkatomic
 	accessedAtomically int32
 
-	// +checklocksignore
-	ignored int32
-
 	wrapper atomic.Int32 // safe without any annotations
 	bitops  atomicbitops.Int32
 
@@ -76,12 +73,6 @@ func testNormalAccessInvalid(tc *atomicStruct, v chan int32, p chan *int32) {
 
 func genericLoad[T any](p *T) T {
 	return *p
-}
-
-func testIgnored(tc *atomicStruct, v chan int32, p chan *int32) {
-	v <- atomic.LoadInt32(&tc.ignored)
-	v <- tc.ignored
-	p <- &tc.ignored
 }
 
 type atomicMixedStruct struct {

@@ -1184,9 +1184,6 @@ func (pc *passContext) checkInferred() {
 	for obj, oo := range pc.observations {
 		var lgf lockGuardFacts
 		pc.importLockGuardFacts(obj, &lgf)
-		if lgf.AtomicDisposition == atomicIgnore {
-			continue
-		}
 		for other, count := range oo.counts {
 			// Do not suggest an annotation that is already present.
 			if _, ok := lgf.GuardedBy[other.Name()]; ok {
