@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T00:51:39.838Z",
+    "updatedAt": "2026-12-07T00:57:16.242Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -141660,7 +141660,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
       "status": "Agent work",
-      "updatedAt": "2026-12-07T00:51:39.838Z",
+      "updatedAt": "2026-12-07T00:57:16.242Z",
       "summary": "The current three-commit migration moves seven checks to rules_go NoGo, then unsafeptr and asmdecl. The seven-check cutover and unsafeptr qualified; asmdecl passed both architectures with the assembly suppression supplier. The earlier full x/tools audit remains linked separately.",
       "links": [
         {
@@ -142142,7 +142142,8 @@
           "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1",
           "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a",
           "https://app.buildbuddy.io/invocation/16f8743a-23d7-4633-8959-c7adf6bb1cbc",
-          "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce"
+          "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce",
+          "https://app.buildbuddy.io/invocation/f7a80b8f-5723-411d-ae99-78e4ea7b5dc9"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "7f7ff12d126fa7c21430041093be94d0b88535a1",
@@ -143121,13 +143122,18 @@
             "https://app.buildbuddy.io/invocation/063202dc-3b35-42d4-a8c9-43564dbdeffc",
             "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1"
           ],
-          "disposition": "Native Checklocks with the forked callback and typed-atomic fixes no longer emits the two synthetic compressio callback diagnostics in the focused gates. Both architecture gates still reject raw Gate closing-slot atomics, RWMutex test paths that end with locks held, and lock suggestions for two documented immutable compressio fields.",
-          "nextAction": "Review field and test contracts individually, then rerun the bounded native gates before broader migration. Retain exact diagnostics for unsupported cases.",
-          "recheckCondition": "A source contract correction, analyzer semantics change, or substantive callback review.",
+          "disposition": "Correction: both original architecture gates still reported two positionless compressio flush diagnostics. The earlier extraction missed lines beginning with a bare source-position marker. The current callback analysis does not follow the argument-bearing callback through schedule and handleResult.",
+          "nextAction": "Evaluate a sound summary for the argument-bearing callback forwarded through a named helper. Preserve all source-local lock checks and the separate Gate and RWMutex work.",
+          "recheckCondition": "A checker change that covers the actual forwarding path or substantive callback review.",
           "gateProbe": {
             "source": "https://github.com/tamird/gvisor/commit/51daa07b8",
             "evidence": "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a",
             "result": "Field-level checkatomic verified the three raw atomic calls. The focused gate still rejected the two unsafe.Pointer conversions at the park and race-acquire calls. Keep the probe fork-only while the checker contract is evaluated."
+          },
+          "compressionFieldProbe": {
+            "source": "https://github.com/tamird/gvisor/commit/074e7e681",
+            "evidence": "https://app.buildbuddy.io/invocation/f7a80b8f-5723-411d-ae99-78e4ea7b5dc9",
+            "result": "The two field lock suggestions disappeared after declaring the existing mutex contracts. Both positionless flush reports remain; the Gate pointer conversions still block sync."
           }
         },
         "fullAuditSupplierIntegration": {
@@ -193976,5 +193982,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T00:51:39.838Z"
+  "updatedAt": "2026-12-07T00:57:16.242Z"
 }
