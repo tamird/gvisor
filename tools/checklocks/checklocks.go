@@ -71,11 +71,16 @@ type objectObservations struct {
 }
 
 // passContext is a pass with additional expected failures.
+type lineExemption struct {
+	pos     token.Pos
+	message string
+}
+
 type passContext struct {
 	pass             *analysis.Pass
 	failures         map[positionKey]*failData
-	exemptions       map[positionKey]string
-	forced           map[positionKey]struct{}
+	exemptions       map[positionKey]lineExemption
+	forced           map[positionKey]token.Pos
 	functions        map[*ssa.Function]struct{}
 	escapedFunctions map[functionKey]struct{}
 	observations     map[types.Object]*objectObservations
@@ -145,8 +150,8 @@ func run(pass *analysis.Pass) (any, error) {
 	pc := &passContext{
 		pass:             pass,
 		failures:         make(map[positionKey]*failData),
-		exemptions:       make(map[positionKey]string),
-		forced:           make(map[positionKey]struct{}),
+		exemptions:       make(map[positionKey]lineExemption),
+		forced:           make(map[positionKey]token.Pos),
 		functions:        make(map[*ssa.Function]struct{}),
 		escapedFunctions: make(map[functionKey]struct{}),
 	}
@@ -217,7 +222,17 @@ func run(pass *analysis.Pass) (any, error) {
 		pc.checkInferred()
 	}
 
-	// Check for expected failures.
+	for _, exemption := range pc.exemptions {
+		if exemption.pos.IsValid() && !pc.consumeExpectedFailure(exemption.pos, "unused line checklocksignore") {
+			pc.pass.Reportf(exemption.pos, "unused line checklocksignore")
+		}
+	}
+	for _, pos := range pc.forced {
+		if pos.IsValid() && !pc.consumeExpectedFailure(pos, "unused line checklocksforce") {
+			pc.pass.Reportf(pos, "unused line checklocksforce")
+		}
+	}
+
 	pc.checkFailures()
 
 	return nil, nil

@@ -89,16 +89,32 @@ func (pc *passContext) addExemption(pos token.Pos, suffix string) {
 			return
 		}
 	}
-	pc.exemptions[pc.positionKey(pos)] = message
+	pc.exemptions[pc.positionKey(pos)] = lineExemption{pos: pos, message: message}
 }
 
-// addForce adds a force annotation.
-func (pc *passContext) addForce(pos token.Pos) {
-	pc.forced[pc.positionKey(pos)] = struct{}{}
+// forceAt records when a force annotation changes analysis at pos.
+func (pc *passContext) forceAt(pos token.Pos) bool {
+	key := pc.positionKey(pos)
+	if _, ok := pc.forced[key]; !ok {
+		return false
+	}
+	pc.forced[key] = token.NoPos
+	return true
 }
 
-// maybeFail checks a potential failure against a specific failure map.
-func (pc *passContext) maybeFail(pos token.Pos, fmtStr string, args ...any) {
+// markExemptionUsed retains the suppression for later analysis visits.
+func (pc *passContext) markExemptionUsed(key positionKey) bool {
+	exemption, ok := pc.exemptions[key]
+	if !ok {
+		return false
+	}
+	exemption.pos = token.NoPos
+	pc.exemptions[key] = exemption
+	return true
+}
+
+// consumeExpectedFailure records a diagnostic expected by a test fixture.
+func (pc *passContext) consumeExpectedFailure(pos token.Pos, fmtStr string, args ...any) bool {
 	if fd, ok := pc.failures[pc.positionKey(pos)]; ok {
 		msg := fmt.Sprintf(fmtStr, args...)
 		index := slices.IndexFunc(fd.wants, func(want string) bool {
@@ -106,11 +122,21 @@ func (pc *passContext) maybeFail(pos token.Pos, fmtStr string, args ...any) {
 		})
 		if index != -1 {
 			fd.wants = slices.Delete(fd.wants, index, index+1)
-			return
+			return true
 		}
 	}
-	if message, ok := pc.exemptions[pc.positionKey(pos)]; ok &&
-		(message == "" || strings.Contains(fmt.Sprintf(fmtStr, args...), message)) {
+	return false
+}
+
+// maybeFail checks a potential failure against a specific failure map.
+func (pc *passContext) maybeFail(pos token.Pos, fmtStr string, args ...any) {
+	if pc.consumeExpectedFailure(pos, fmtStr, args...) {
+		return
+	}
+	key := pc.positionKey(pos)
+	if exemption, ok := pc.exemptions[key]; ok &&
+		(exemption.message == "" || strings.Contains(fmt.Sprintf(fmtStr, args...), exemption.message)) {
+		pc.markExemptionUsed(key)
 		return // Ignored, not counted.
 	}
 	if !enableWrappers && !pos.IsValid() {
@@ -157,7 +183,7 @@ func (pc *passContext) extractLineFailures() {
 				pc.extractAnnotations(c.Text, map[string]func(string){
 					checkLocksFail:   func(p string) { pc.addFailures(c.Pos(), p) },
 					checkLocksIgnore: func(p string) { pc.addExemption(c.Pos(), p) },
-					checkLocksForce:  func(string) { pc.addForce(c.Pos()) },
+					checkLocksForce:  func(string) { pc.forced[pc.positionKey(c.Pos())] = c.Pos() },
 				})
 			}
 		}

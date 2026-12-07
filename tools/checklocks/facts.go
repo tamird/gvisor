@@ -777,6 +777,7 @@ func (pc *passContext) fillLockGuardFacts(obj types.Object, cg *ast.CommentGroup
 				if strings.HasPrefix(suffix, "=") {
 					return
 				}
+				pc.markExemptionUsed(pc.positionKey(l.Pos()))
 				switch lgf.AtomicDisposition {
 				case atomicIgnore:
 					pc.maybeFail(obj.Pos(), "annotation is redundant, already atomic ignored")
@@ -1041,6 +1042,7 @@ func (pc *passContext) functionFacts(d *ast.FuncDecl) {
 				if strings.HasPrefix(suffix, "=") {
 					return
 				}
+				pc.markExemptionUsed(pc.positionKey(l.Pos()))
 				// Note that this applies to all atomic
 				// analysis as well. There is no provided way
 				// to selectively ignore only lock analysis or
