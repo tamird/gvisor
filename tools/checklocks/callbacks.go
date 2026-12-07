@@ -196,7 +196,7 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	slot := -1
 	for i, param := range fn.Params {
 		if sig, ok := param.Type().Underlying().(*types.Signature); ok {
-			if callback != nil || sig.Params().Len() != 0 || sig.Results().Len() != 0 {
+			if callback != nil || sig.Params().Len() != 0 {
 				return nil
 			}
 			callback, slot = param, i

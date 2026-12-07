@@ -58,10 +58,11 @@ func testDeferredFunctionIsNotMutexMethod(g *crosspkg.GenericGuard[int]) {
 	g.Mu.Unlock()
 }
 
-func decrementAndDestroy(count *atomicbitops.Int64, destroy func()) {
+func decrementAndDestroy(count *atomicbitops.Int64, destroy func() bool) bool {
 	if count.Add(-1) == 0 && destroy != nil {
-		destroy()
+		return destroy()
 	}
+	return false
 }
 
 func repeatAndDecrement(count *atomicbitops.Int64, fn func()) {
@@ -78,9 +79,15 @@ func testLoopCallbackCannotBorrow(tc *oneGuardStruct, count *atomicbitops.Int64)
 
 func testDestructorCallback(tc *oneGuardStruct, count *atomicbitops.Int64) {
 	tc.mu.Lock()
-	decrementAndDestroy(count, func() { tc.guardedField = 1 })
+	decrementAndDestroy(count, func() bool {
+		tc.guardedField = 1
+		return true
+	})
 	tc.mu.Unlock()
-	decrementAndDestroy(count, func() { tc.guardedField = 2 }) // +checklocksfail=invalid field access
+	decrementAndDestroy(count, func() bool {
+		tc.guardedField = 2 // +checklocksfail=invalid field access
+		return true
+	})
 }
 
 // +checklocksignore
