@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-07T22:23:51.412Z",
+    "updatedAt": "2026-12-07T22:26:24.082Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -465,12 +465,12 @@
       "group": "release",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T13:45:40+00:00",
-      "summary": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
+      "updatedAt": "2026-12-07T22:26:24.082Z",
+      "summary": "The rebased patch is on the fork at e516b28fc. The classifier and its tests are source-equivalent; master already contains the set and slice cleanup. The public head remains held on the QEMU Fetch-to-policy mismatch and pending internal policy exception.",
       "followup": {
-        "disposition": "The pinned QEMU COPYING text classifies as GPL-2.0 and GPL-2.0-or-later on the exact PR head. The public catalog and artifact exceptions use GPL-2.0-only. The targeted Fetch-to-policy probe rejected the refreshed IDs for all 20 QEMU entries. QEMU separately describes the emulator as a whole and individual source files in LICENSE.",
+        "disposition": "The rebased patch is on the fork at e516b28fc. The classifier and its tests are source-equivalent; master already contains the set and slice cleanup. The public head remains held on the QEMU Fetch-to-policy mismatch and pending internal policy exception.",
         "owner": "root",
-        "nextAction": "Resume the approved amendment when the maintainer confirms the internal policy exception.",
+        "nextAction": "Once the maintainer confirms the internal policy exception and the QEMU catalog outcome, verify current master and run the license suite and audit before delivering the approved patch.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/23b8ddf0a",
           "https://github.com/tamird/gvisor/actions/runs/43014384411",
@@ -518,9 +518,9 @@
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-07T04:24:23.614Z",
         "providerHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "recheckCondition": "Source decision, maintainer confirmation for the internal exception, or source change.",
+        "recheckCondition": "Maintainer response on the internal exception or QEMU policy, or a published head change.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
-        "curatedAt": "2026-11-21T15:01:28.141765+00:00",
+        "curatedAt": "2026-12-07T22:26:24.082Z",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -652,6 +652,10 @@
         {
           "label": "Historical narrative and source context (immutable21a88 registry)",
           "url": "https://github.com/tamird/gvisor/blob/21a88f1910b86639d53a70fd2a113fab369fd4d6/registry.json"
+        },
+        {
+          "label": "Fork-only rebase",
+          "url": "https://github.com/tamird/gvisor/commit/e516b28fc"
         }
       ],
       "ciRecovery": {
