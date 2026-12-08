@@ -42,6 +42,7 @@ go_test(
         "aligned_test.go",
         "atomicbitops_test.go",
     ],
+    multi_platform = True,
     embed = [":atomicbitops"],
     deps = ["//pkg/sync"],
 )

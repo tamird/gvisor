@@ -253,11 +253,13 @@ cc_test(
     name = "posix_error_test",
     size = "small",
     srcs = ["posix_error_test.cc"],
+    multi_platform = True,
     deps = select_gtest() + [
         ":posix_error",
         ":test_main",
     ],
 )
+
 
 cc_library(
     name = "pty_util",

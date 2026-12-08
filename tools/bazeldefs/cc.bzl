@@ -3,8 +3,34 @@
 load("@com_github_grpc_grpc//bazel:cc_grpc_library.bzl", _cc_grpc_library = "cc_grpc_library")
 load("@com_google_protobuf//bazel:cc_proto_library.bzl", _cc_proto_library = "cc_proto_library")
 load("@llvm//toolchain/runtimes:cc_runtime_binary.bzl", "cc_runtime_stage0_binary", "cc_runtime_stage1_hosted_binary")
+load("@rules_cc//cc:cc_rules_extension_support.bzl", _cc_test_rule = "cc_test")
 load("@rules_cc//cc:defs.bzl", _cc_binary = "cc_binary", _cc_library = "cc_library", _cc_test = "cc_test")
 load(":defs.bzl", "transition_allowlist")
+load(":test_architectures.bzl", "test_architecture_rule", "test_architecture_variants")
+
+_cc_platform_test = test_architecture_rule(_cc_test_rule)
+
+def cc_test(name, multi_platform = False, **kwargs):
+    """Declares a C++ test and optional native architecture variants.
+
+    Args:
+        name: Name of the test target.
+        multi_platform: Generate variants for the supported Linux test platforms.
+        **kwargs: Attributes passed to rules_cc's cc_test.
+    """
+    _cc_test(name = name, **kwargs)
+
+    # The public cc_test macro adds the extra link library. The architecture
+    # variants inherit the underlying rule, so supply that dependency here.
+    if multi_platform and not kwargs.get("linkshared"):
+        kwargs["deps"] = (kwargs.get("deps") or []) + [Label("@rules_cc//:link_extra_lib")]
+    if multi_platform:
+        test_architecture_variants(
+            name,
+            _cc_platform_test,
+            kwargs,
+            constrain_test_group = True,
+        )
 
 def cc_library(**kwargs):
     """Wraps _cc_library and deduplicates deps.
@@ -23,7 +49,6 @@ def cc_library(**kwargs):
     _cc_library(**kwargs)
 
 cc_proto_library = _cc_proto_library
-cc_test = _cc_test
 cc_toolchain = "@bazel_tools//tools/cpp:toolchain_type"
 cc_objcopy = "@llvm//tools:llvm-objcopy"
 cc_objdump = "@llvm//tools:llvm-objdump"
