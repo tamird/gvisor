@@ -229,6 +229,7 @@ func (e *Endpoint) SetLinkAddress(addr tcpip.LinkAddress) {
 // Multiple concurrent calls are permitted.
 //
 // +checklocksexclude:e.veth.mu
+// +checklocksexclude:e.peer.mu
 func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) {
 	e.veth.mu.RLock()
 	defer e.veth.mu.RUnlock()
@@ -237,8 +238,17 @@ func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) 
 		return 0, nil
 	}
 
+	peerMTU := int64(e.peer.MTU())
 	n := 0
 	for _, pkt := range pkts.AsSlice() {
+		// The peer MTU counts network bytes. gVisor GSO packets have
+		// already been split by the TCP sender.
+		if (pkt.GSOOptions.Type == stack.GSONone || pkt.GSOOptions.Type == stack.GSOGvisor) &&
+			int64(pkt.Size()-len(pkt.LinkHeader().Slice())) > peerMTU {
+			n++
+			continue
+		}
+
 		// In order to properly loop back to the inbound side we must create a
 		// fresh packet that only contains the underlying payload with no headers
 		// or struct fields set. We must deep clone the payload to avoid
