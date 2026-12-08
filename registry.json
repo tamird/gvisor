@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:02:21.717Z",
+    "updatedAt": "2026-12-08T07:06:15.687Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -86664,9 +86664,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T07:02:21.717Z",
-        "disposition": "Candidate 81c7e8722 passed the veth forwarding test and veth NoGo. Netstack NoGo passed on patch-equivalent hermetic projection dfe828871. Creation cases passed native and systrap/directfs. A/A on identical forwarding baseline binary: median 23.88 and 24.02 μs per 32-frame batch; largest paired spread 9.8%. No candidate comparison.",
-        "nextAction": "Root preserves functional qualification and the A/A result. Resume performance comparison only with a materially better-controlled worker placement for the affected veth workload; use the existing broad networking measure as well. Verify the native cutoff above the observed accepted boundary. No upstream amendment is authorized.",
+        "observedAt": "2026-12-08T07:06:15.687Z",
+        "disposition": "Candidate 81c7e8722 passed the veth forwarding test and veth NoGo. Netstack NoGo passed on patch-equivalent hermetic projection dfe828871. Creation cases passed native and systrap/directfs. A/A on identical forwarding baseline binary: median 23.88 and 24.02 μs per 32-frame batch; largest paired spread 9.8%. No candidate comparison. Native Linux delivered both 1,518-byte controls and discarded the 1,519-byte frame on a 1,500-MTU peer. The new forwarding assertion failed on the old implementation for the expected size (1,505-byte payload received, wanted 1,504).",
+        "nextAction": "Root retains the completed functional gates. Resume forwarding performance validation only when worker placement materially improves; repeat A/A before comparing candidates and run the relevant existing broad network cases. No upstream amendment is authorized.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -86731,10 +86731,12 @@
           "https://github.com/tamird/gvisor/commit/81c7e8722",
           "https://app.buildbuddy.io/invocation/f8b9c1b5-addf-45e8-921b-f4e8eb35402f",
           "https://app.buildbuddy.io/invocation/fac15976-8f32-45f1-9952-db4a2864c201",
-          "https://app.buildbuddy.io/invocation/7790012b-75c9-4e44-b0e5-2169d8864f64"
+          "https://app.buildbuddy.io/invocation/7790012b-75c9-4e44-b0e5-2169d8864f64",
+          "https://app.buildbuddy.io/invocation/ece1f7cd-3a8d-42a6-b411-1651433a9693",
+          "https://app.buildbuddy.io/invocation/9d0e3762-f94e-486a-9f18-8ec6c5064a2d"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A quiet, independently verified placement for the existing veth fixture; native cutoff receipt; new substantive feedback or changed public head.",
+        "recheckCondition": "A quiet, independently verified placement for the existing veth fixture, new substantive feedback, or changed public head.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
