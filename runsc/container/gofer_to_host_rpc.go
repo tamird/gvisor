@@ -157,14 +157,7 @@ func openIDMappedMount(req *OpenMountArgs) (*os.File, error) {
 func (rpc *goferToHostRPC) handleRequest(req *openMountRequest) {
 	defer close(req.done)
 
-	var fd *os.File
-	var err error
-
-	if specutils.IsIDMappedMount(*req.args.Mount) {
-		fd, err = openIDMappedMount(req.args)
-	} else {
-		fd, err = os.OpenFile(req.args.Mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
-	}
+	fd, err := os.OpenFile(req.args.Mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
 	if err != nil {
 		req.done <- err
 		return
@@ -194,6 +187,19 @@ func (rpc *goferToHostRPC) openMountThread() error {
 // OpenMount opens a specified mount and returns a file descriptor to it. It is
 // used when the mount isn't accessible from the gofer user namespace.
 func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult) error {
+	if specutils.IsIDMappedMount(*reqArg.Mount) {
+		// Clone the host source before entering the gofer's mount namespace.
+		// Inherited mounts in its user namespace have locked atime flags,
+		// which would prevent applying the requested mount options. Resolving
+		// the source here also keeps gofer mount staging from redirecting it.
+		fd, err := openIDMappedMount(reqArg)
+		if err != nil {
+			return err
+		}
+		res.Files = []*os.File{fd}
+		return nil
+	}
+
 	rpc.mu.Lock()
 	defer rpc.mu.Unlock()
 
