@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T19:50:44.907814+00:00",
+    "updatedAt": "2026-12-08T19:57:11.878074+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,34 +194,43 @@
       "title": "Keep LISAFS communicator ownership local to each RPC",
       "url": "https://github.com/tamird/gvisor/commit/5b718964d",
       "group": "analysis",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T14:40:34.062584+00:00",
-      "summary": "The channel and socket branches defer cleanup where they acquire their communicator, removing the Checklocks force annotation.",
+      "status": "Published as #18318",
+      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "summary": "Published as #18318 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
         "sourceHead": "5b718964d4e539778e82a381d522e9583e74fb96",
-        "observedAt": "2026-12-08T14:40:34.062584+00:00",
-        "disposition": "All 11 LISAFS tests and NoGo targets passed. Independent review found no blockers. Both workloads passed their same-source stability controls and detected no timing difference.",
-        "nextAction": "Tamir reviews the standalone source. Root opens the upstream PR after approval.",
-        "recheckCondition": "Tamir’s decision or a changed source prerequisite.",
+        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "disposition": "Published as #18318 with DCO and verified native reviewer assignments.",
+        "nextAction": "Follow required checks and existing reviewers on #18318.",
+        "recheckCondition": "Exact-head CI or review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/82bfdf29-f591-456d-9caf-16a5a3d5efe3",
           "https://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e",
           "https://app.buildbuddy.io/invocation/8d6c58ae-6824-434c-a65a-9c1394b398ea",
-          "https://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c"
-        ]
+          "https://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c",
+          "https://github.com/gvisor/gvisor/pull/18318"
+        ],
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "78acc7acc9a0a988c2326cef75bda80f69c59723",
-        "head": "5b718964d4e539778e82a381d522e9583e74fb96",
-        "url": "https://github.com/tamird/gvisor/commit/5b718964d",
-        "requestedAt": "2026-12-08T14:40:34.062584+00:00",
-        "title": "Keep LISAFS communicator ownership local to each RPC",
-        "summary": "Open the one-commit LISAFS precursor?",
-        "body": "The two RPC paths defer cleanup at acquisition, removing the force annotation. All 11 LISAFS and NoGo targets passed, independent review found no blockers, and both A/A controls passed.\n\n```text\nSendRecv-2                                      7.880µ ± 2%   7.820µ ± 3%  ~ (p=0.440 n=24)\nRubyNoOpTest/page_cache.dirty/filesystem.bindfs-2  556.5m ± 4%   560.4m ± 2%  ~ (p=0.455 n=24)\n```\n\nhttps://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e\nhttps://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "baseHead": "78acc7acc9a0a988c2326cef75bda80f69c59723",
+          "head": "5b718964d4e539778e82a381d522e9583e74fb96",
+          "url": "https://github.com/tamird/gvisor/commit/5b718964d",
+          "requestedAt": "2026-12-08T14:40:34.062584+00:00",
+          "title": "Keep LISAFS communicator ownership local to each RPC",
+          "summary": "Open the one-commit LISAFS precursor?",
+          "body": "The two RPC paths defer cleanup at acquisition, removing the force annotation. All 11 LISAFS and NoGo targets passed, independent review found no blockers, and both A/A controls passed.\n\n```text\nSendRecv-2                                      7.880µ ± 2%   7.820µ ± 3%  ~ (p=0.440 n=24)\nRubyNoOpTest/page_cache.dirty/filesystem.bindfs-2  556.5m ± 4%   560.4m ± 2%  ~ (p=0.455 n=24)\n```\n\nhttps://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e\nhttps://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18318",
+          "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ]
     },
     {
       "id": "pr:17098",
@@ -305,31 +314,40 @@
       "title": "Keep test shard rotation within its partition",
       "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "Keep every test uniquely assigned when partitions use distinct Bazel labels. No extra environment variable is required.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
-        "head": "6e5da4a3d66d997cde57c25e42b74d65c062b89e",
-        "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
-        "title": "Keep test shard rotation within its partition",
-        "requestedAt": "2026-12-08T12:50:33.572Z",
-        "summary": "Open this standalone sharding PR?",
-        "body": "Separate Bazel partition labels could duplicate or omit tests. Rotate the shards within each partition. Single-partition behavior is unchanged. Existing tests, NoGo, and independent review passed. All 16 unfiltered PHP actions passed, with the same 21,872 unique PHPT assignments in both filesystem modes.\n\nhttps://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb\nhttps://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5"
-      },
+      "status": "Published as #18320",
+      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-08T12:50:33.572Z",
-        "disposition": "The source is on the fork and qualified.",
-        "nextAction": "Tamir reviews the patch. Root opens the upstream PR after approval.",
-        "recheckCondition": "Tamir decision or a conflicting upstream change.",
+        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "disposition": "Published as #18320 with DCO and verified native reviewer assignments.",
+        "nextAction": "Follow required checks and existing reviewers on #18320.",
+        "recheckCondition": "Exact-head CI or review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb",
-          "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5"
-        ]
-      }
+          "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5",
+          "https://github.com/gvisor/gvisor/pull/18320"
+        ],
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+          "head": "6e5da4a3d66d997cde57c25e42b74d65c062b89e",
+          "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
+          "title": "Keep test shard rotation within its partition",
+          "requestedAt": "2026-12-08T12:50:33.572Z",
+          "summary": "Open this standalone sharding PR?",
+          "body": "Separate Bazel partition labels could duplicate or omit tests. Rotate the shards within each partition. Single-partition behavior is unchanged. Existing tests, NoGo, and independent review passed. All 16 unfiltered PHP actions passed, with the same 21,872 unique PHPT assignments in both filesystem modes.\n\nhttps://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb\nhttps://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18320",
+          "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ]
     },
     {
       "id": "branch:runtime-native-test",
@@ -340,70 +358,84 @@
       "title": "Pass runtime test arguments through Bazel",
       "url": "https://github.com/tamird/gvisor/commit/71e20ac0e",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "Use the existing Skylib native_test rule for language runtime tests. Removes the generated Bash wrapper and the custom test rule.",
+      "status": "Published as #18321",
+      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "summary": "Published as #18321 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
         "sourceHead": "71e20ac0e9952c2a42d3e0007b308c8790fa7efe",
-        "observedAt": "2026-12-08T13:30:27.752Z",
-        "disposition": "Both exact wrapper smokes passed on the hermetic overlay. An independent Java workload fixture verified the exclusion file and the selected case on private runsc. Buildifier and independent review passed.",
-        "nextAction": "Tamir reviews the standalone patch. Root opens its upstream PR after approval.",
-        "recheckCondition": "Tamir decision or upstream change affecting the wrapper.",
+        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "disposition": "Published as #18321 with DCO and verified native reviewer assignments.",
+        "nextAction": "Follow required checks and existing reviewers on #18321.",
+        "recheckCondition": "Exact-head CI or review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c",
           "https://app.buildbuddy.io/invocation/d7efeb65-2336-4019-83de-fa491f0a3c39",
-          "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416"
-        ]
+          "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416",
+          "https://github.com/gvisor/gvisor/pull/18321"
+        ],
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "85479fbeb801ab234ed0751d9cb569496468044a",
-        "head": "71e20ac0e9952c2a42d3e0007b308c8790fa7efe",
-        "url": "https://github.com/tamird/gvisor/commit/71e20ac0e",
-        "title": "Pass runtime test arguments through Bazel",
-        "requestedAt": "2026-12-08T13:30:27.752Z",
-        "summary": "Open this standalone runtime test PR?",
-        "body": "Replace the generated Bash wrapper with Skylib’s native_test. Bazel test actions expand the Java exclusion-file path and preserve the PHP invocation without an exclusion list. Both entry points executed in the hermetic build. A separate native_test smoke ran java/lang/String/IsBlank.java under private runsc. Buildifier and independent review passed.\n\nhttps://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c\nhttps://app.buildbuddy.io/invocation/d7efeb65-2336-4019-83de-fa491f0a3c39\nhttps://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "baseHead": "85479fbeb801ab234ed0751d9cb569496468044a",
+          "head": "71e20ac0e9952c2a42d3e0007b308c8790fa7efe",
+          "url": "https://github.com/tamird/gvisor/commit/71e20ac0e",
+          "title": "Pass runtime test arguments through Bazel",
+          "requestedAt": "2026-12-08T13:30:27.752Z",
+          "summary": "Open this standalone runtime test PR?",
+          "body": "Replace the generated Bash wrapper with Skylib’s native_test. Bazel test actions expand the Java exclusion-file path and preserve the PHP invocation without an exclusion list. Both entry points executed in the hermetic build. A separate native_test smoke ran java/lang/String/IsBlank.java under private runsc. Buildifier and independent review passed.\n\nhttps://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c\nhttps://app.buildbuddy.io/invocation/d7efeb65-2336-4019-83de-fa491f0a3c39\nhttps://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18321",
+          "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ]
     },
     {
       "id": "branch:runtime-discovery-stderr",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/runtime-discovery-stderr",
-      "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+      "head": "e86921d90b00db46681624bc537947aff5fa70bc",
       "title": "Separate discovery output from Docker diagnostics",
-      "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
+      "url": "https://github.com/tamird/gvisor/commit/e86921d90b00db46681624bc537947aff5fa70bc",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "Keep runsc diagnostics out of the test-name list while preserving Docker exec’s default combined output.",
+      "status": "Qualifying the writer API revision",
+      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "summary": "The replacement supplies stdout and stderr writers for Exec and Logs. The ordinary BuildBuddy runner hit ambient GCC depfile failures; the hermetic qualification is in flight.",
       "followup": {
         "owner": "root",
-        "sourceHead": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+        "sourceHead": "e86921d90b00db46681624bc537947aff5fa70bc",
         "observedAt": "2026-12-08T12:23:47.766Z",
-        "disposition": "Standalone source is on the fork. Both unit targets and both NoGo targets passed across two BuildBuddy invocations. Independent review confirmed the buffer API preserves draining.",
-        "nextAction": "Tamir reviews the standalone commit. Root opens the PR after approval.",
-        "recheckCondition": "Tamir decision or upstream change affecting this patch.",
+        "disposition": "The replacement supplies stdout and stderr writers for Exec and Logs. The ordinary BuildBuddy runner hit ambient GCC depfile failures; the hermetic qualification is in flight.",
+        "nextAction": "Collect the LLVM overlay’s exec and runtime library test results, then independently review the replacement.",
+        "recheckCondition": "The existing BuildBuddy test batch terminates.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
           "https://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
           "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
-        ]
+        ],
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
-        "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
-        "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
-        "title": "Separate discovery output from Docker diagnostics",
-        "requestedAt": "2026-12-08T12:23:47.766Z",
-        "summary": "Open this standalone runtime discovery PR?",
-        "body": "A runsc warning was passed to PHP as a test argument. The proctor list now comes from stdout and stderr stays in the log. Two existing unit targets and both NoGo targets passed. The earlier integrated PHP run verified the stream separation in both filesystem modes. Independent review passed.\n\nhttps://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00\nhttps://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "superseded",
+          "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+          "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+          "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
+          "title": "Separate discovery output from Docker diagnostics",
+          "requestedAt": "2026-12-08T12:23:47.766Z",
+          "summary": "Open this standalone runtime discovery PR?",
+          "body": "A runsc warning was passed to PHP as a test argument. The proctor list now comes from stdout and stderr stays in the log. Two existing unit targets and both NoGo targets passed. The earlier integrated PHP run verified the stream separation in both filesystem modes. Independent review passed.\n\nhttps://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00\nhttps://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
+          "outcome": "superseded",
+          "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ]
     },
     {
       "id": "branch:runtime-shard-log-summary",
@@ -414,25 +446,38 @@
       "title": "Summarize runtime shard selection in test logs",
       "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
-      "summary": "A single-case PHP smoke shrank from 2,325,601 to 1,283 log bytes. The named case and its passing batch remain visible.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "30f2f96e1c78907715d14a9bccc0402896793a51",
-        "baseHead": "b31d3d6ac7860923abca1e4a996248b71f957dd5",
-        "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
-        "title": "Summarize runtime shard selection in test logs",
-        "requestedAt": "2026-12-08T11:41:52.131Z",
-        "summary": "Open this standalone one-commit PR? One file, 3 additions and 15 deletions.",
-        "body": "The same PHP case passed on BuildBuddy RBE. Its log went from 2,325,601 to 1,283 bytes and still names the executed case. Independent review found no blockers. https://app.buildbuddy.io/invocation/3465fe20-9159-4067-9abd-6158b30ba846"
-      },
+      "status": "Published as #18319",
+      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "summary": "Published as #18319 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "nextAction": "Publish after source review.",
-        "recheckCondition": "Contributor decision or source change."
-      }
+        "nextAction": "Follow required checks and existing reviewers on #18319.",
+        "recheckCondition": "Exact-head CI or review changes.",
+        "disposition": "Published as #18319 with DCO and verified native reviewer assignments.",
+        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18319"
+        ]
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "head": "30f2f96e1c78907715d14a9bccc0402896793a51",
+          "baseHead": "b31d3d6ac7860923abca1e4a996248b71f957dd5",
+          "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
+          "title": "Summarize runtime shard selection in test logs",
+          "requestedAt": "2026-12-08T11:41:52.131Z",
+          "summary": "Open this standalone one-commit PR? One file, 3 additions and 15 deletions.",
+          "body": "The same PHP case passed on BuildBuddy RBE. Its log went from 2,325,601 to 1,283 bytes and still names the executed case. Independent review found no blockers. https://app.buildbuddy.io/invocation/3465fe20-9159-4067-9abd-6158b30ba846",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18319",
+          "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ]
     },
     {
       "id": "pr:18286",
@@ -127204,7 +127249,7 @@
         "sourceHead": "e8ae523034538f36932aed11016bcdb7f5935842",
         "observedAt": "2026-12-08T10:06:56.363Z",
         "disposition": "The original module change rebases unchanged, but current rules_go rejects the explicit SDK name added by #17582 when gVisor is a dependency. The second commit uses the exported host SDK label. A consuming Bazel module built seqnum and waiter, gVisor built the AMD64 coverage SDK, and Buildifier and independent source review passed.",
-        "nextAction": "Tamir reviews the two-commit amendment. Root publishes with DCO after approval and follows the replacement First Pass and existing maintainer requests.",
+        "nextAction": "Review the exact cross-referenced amendment before updating #17555.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -127245,7 +127290,8 @@
               ]
             }
           }
-        ]
+        ],
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
       },
       "dcoAmendment": {
         "oldHead": "0fbac52c988483dbe2ab97492abdd5e3f523a2f6",
@@ -127273,13 +127319,13 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-        "head": "d08033b2448fd0b3b60b9b96013267e02afe0bca",
-        "url": "https://github.com/tamird/gvisor/commit/d08033b2448fd0b3b60b9b96013267e02afe0bca",
-        "requestedAt": "2026-12-08T18:16:08.195806+00:00",
+        "head": "73c7b6a21cea7aba9304f58dfecee046bdc82c36",
+        "url": "https://github.com/tamird/gvisor/commit/73c7b6a21cea7aba9304f58dfecee046bdc82c36",
+        "requestedAt": "2026-12-08T19:57:11.878074+00:00",
         "title": "Keep the coverage SDK usable when gVisor is a dependency",
         "summary": "Review the revised amendment for #17555.",
-        "body": "Fold the coverage SDK fix into the amended commit. The tree matches the previously qualified two-commit candidate.",
-        "reviewCommand": "git range-diff e8ae52303^! d08033b24^!"
+        "body": "The tree is identical to d08033b24. The commit message now links Gazelle #2510 and the coverage rewrite #16507 and explains how their landings affect this patch.",
+        "reviewCommand": "git range-diff d08033b24^! 73c7b6a21^!"
       }
     },
     {
