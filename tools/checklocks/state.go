@@ -92,11 +92,20 @@ type lockState struct {
 	refs *int32
 }
 
+type keyExpression struct {
+	op     string
+	left   string
+	right  string
+	source uint64
+	target uint64
+}
+
 // valueIDAllocator allocates deterministic unique numbers for SSA values.
 type valueIDAllocator struct {
 	mu    sync.Mutex
 	ids   map[ssa.Value]uint64
 	types typeutil.Map
+	keys  map[keyExpression]uint64
 	next  uint64
 }
 
@@ -120,6 +129,23 @@ func (a *valueIDAllocator) typeID(t types.Type) uint64 {
 	a.next++
 	a.types.Set(t, a.next)
 	return a.next
+}
+
+// expressionKey interns each operation separately. Keys for nested expressions
+// do not recursively embed the strings of their operands.
+func (a *valueIDAllocator) expressionKey(expr keyExpression) string {
+	a.mu.Lock()
+	id, ok := a.keys[expr]
+	if !ok {
+		if a.keys == nil {
+			a.keys = make(map[keyExpression]uint64)
+		}
+		a.next++
+		id = a.next
+		a.keys[expr] = id
+	}
+	a.mu.Unlock()
+	return fmt.Sprintf("{key:%d}", id)
 }
 
 // newLockState makes a new lockState.
@@ -316,7 +342,7 @@ func (l *lockState) store(addr ssa.Value, v ssa.Value) {
 		l.forgetContents(addrKey)
 	}
 	value := valueIdentity{key: key, object: obj, boolean: boolean && known, knownBoolean: known}
-	value.mapKey = l.specialMapKey(v)
+	value.mapKey = l.specialMapKey(v, maxMapKeyDepth)
 	l.stored[addrKey] = value
 }
 
@@ -485,7 +511,7 @@ func (l *lockState) storeMapEntry(inst *ssa.MapUpdate) {
 	if types.IsInterface(inst.Key.Type()) {
 		addr := l.interfaceMapEntry(inst.Map, inst.Key)
 		key, obj := l.valueAndObject(inst.Value)
-		value := valueIdentity{key: key, object: obj, mapKey: l.specialMapKey(inst.Value)}
+		value := valueIdentity{key: key, object: obj, mapKey: l.specialMapKey(inst.Value, maxMapKeyDepth)}
 		l.modify()
 		l.stored[addr] = value
 	}
@@ -645,8 +671,15 @@ func (l *lockState) indexKey(v ssa.Value) string {
 	return key
 }
 
+// Limit recursive operand analysis when a key has no recorded snapshot.
+const maxMapKeyDepth = 8
+
 func (l *lockState) mapKey(v ssa.Value) string {
-	if key := l.specialMapKey(v); key != "" {
+	return l.evaluatedMapKey(v, maxMapKeyDepth)
+}
+
+func (l *lockState) evaluatedMapKey(v ssa.Value, depth int) string {
+	if key := l.specialMapKey(v, depth); key != "" {
 		return key
 	}
 	key, _ := l.valueAndObject(v)
@@ -654,20 +687,27 @@ func (l *lockState) mapKey(v ssa.Value) string {
 }
 
 // specialMapKey retains value operations that mutex identity can ignore.
-func (l *lockState) specialMapKey(v ssa.Value) string {
+func (l *lockState) specialMapKey(v ssa.Value, depth int) string {
+	if depth == 0 {
+		// An unknown evaluation must not make two map entries alias.
+		return fmt.Sprintf("{unknown-key:%d}", l.memoryIDs.Add(1))
+	}
+	operand := func(v ssa.Value) string { return l.evaluatedMapKey(v, depth-1) }
 	switch x := l.bound(v).(type) {
 	case *ssa.MakeInterface:
-		return fmt.Sprintf("{box:%d:%q}", l.valueIDs.typeID(x.X.Type()), l.mapKey(x.X))
+		return l.valueIDs.expressionKey(keyExpression{
+			op: "box", left: operand(x.X), source: l.valueIDs.typeID(x.X.Type()),
+		})
 	case *ssa.ChangeInterface:
-		return l.specialMapKey(x.X)
+		return l.specialMapKey(x.X, depth-1)
 	case *ssa.ChangeType:
-		return l.specialMapKey(x.X)
+		return l.specialMapKey(x.X, depth-1)
 	case *ssa.Convert:
-		return l.convertedMapKey(x.X, x.Type())
+		return l.convertedMapKey(x.X.Type(), x.Type(), operand(x.X))
 	case *ssa.MultiConvert:
-		return l.convertedMapKey(x.X, x.Type())
+		return l.convertedMapKey(x.X.Type(), x.Type(), operand(x.X))
 	case *ssa.BinOp:
-		return fmt.Sprintf("{bin:%s:%q:%q}", x.Op, l.mapKey(x.X), l.mapKey(x.Y))
+		return l.valueIDs.expressionKey(keyExpression{op: x.Op.String(), left: operand(x.X), right: operand(x.Y)})
 	case *ssa.Const:
 		if x.Value == nil {
 			return "{nil}"
@@ -678,17 +718,27 @@ func (l *lockState) specialMapKey(v ssa.Value) string {
 			return l.loaded[x].mapKey
 		}
 		if x.Op != token.ARROW {
-			return fmt.Sprintf("{unary:%s:%q}", x.Op, l.mapKey(x.X))
+			return l.valueIDs.expressionKey(keyExpression{op: x.Op.String(), left: operand(x.X)})
 		}
 	case *ssa.Field:
 		key, field := l.fieldStorage(x.X, x.Field)
 		return l.loadValue(key, field).mapKey
+	case *ssa.Lookup:
+		if !x.CommaOk {
+			return l.loaded[x].mapKey
+		}
+	case *ssa.Extract:
+		if x.Index == 0 {
+			return l.loaded[l.bound(x.Tuple)].mapKey
+		}
 	}
 	return ""
 }
 
-func (l *lockState) convertedMapKey(v ssa.Value, dst types.Type) string {
-	return fmt.Sprintf("{convert:%d:%d:%q}", l.valueIDs.typeID(v.Type()), l.valueIDs.typeID(dst), l.mapKey(v))
+func (l *lockState) convertedMapKey(src, dst types.Type, operand string) string {
+	return l.valueIDs.expressionKey(keyExpression{
+		op: "convert", left: operand, source: l.valueIDs.typeID(src), target: l.valueIDs.typeID(dst),
+	})
 }
 
 func (l *lockState) fieldStorage(base ssa.Value, index int) (string, types.Object) {
