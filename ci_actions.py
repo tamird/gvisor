@@ -7,6 +7,8 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
+from github_identity import repository_location
+
 # These workflows each have a single, non-matrix validation job. For Go,
 # generation and building the exported sources are separate validation steps.
 WORKFLOWS = {
@@ -16,7 +18,8 @@ WORKFLOWS = {
     "Go": ("go.yml", "generate", {"Run tools/go_branch.sh", "Run git checkout go && git clean -xf . && go build ./..."}),
 }
 INTERVAL = timedelta(hours=1)
-ACTIONS = "repos/google/gvisor/actions"
+REPO = repository_location("google/gvisor")
+ACTIONS = f"repos/{REPO}/actions"
 DISCOVERY = ("reports", *WORKFLOWS)
 SAMPLE = ("Up to 100 recently created PR runs per workflow and 100 jobs per run. "
           "Larger job histories are excluded. One discovery each hour rotates between public reports "
@@ -45,7 +48,7 @@ def _job_pair(row: dict) -> tuple:
 def _reports(now: datetime) -> dict:
     start = (now - timedelta(days=90)).isoformat(timespec="seconds")
     end = now.isoformat(timespec="seconds")
-    query = f"repo:google/gvisor in:title (flake OR flaky OR intermittent) updated:{start}..{end} sort:updated-desc"
+    query = f"repo:{REPO} in:title (flake OR flaky OR intermittent) updated:{start}..{end} sort:updated-desc"
     page = _read("search/issues?" + urlencode({"q": query, "per_page": 25}))
     rows, total = page["items"], page["total_count"]
     if page["incomplete_results"] or not isinstance(rows, list) or len(rows) != min(total, 25):
@@ -55,8 +58,8 @@ def _reports(now: datetime) -> dict:
         number = row["number"]
         pull = row.get("pull_request")
         path = "pull" if pull else "issues"
-        url = f"https://github.com/google/gvisor/{path}/{number}"
-        if row["html_url"] != url or row["repository_url"] != "https://api.github.com/repos/google/gvisor":
+        url = f"https://github.com/{REPO}/{path}/{number}"
+        if row["html_url"] != url or row["repository_url"] != f"https://api.github.com/repos/{REPO}":
             raise ValueError("Flake report does not identify a gVisor issue or PR")
         items.append({"number": number, "kind": "pr" if pull else "issue", "title": row["title"],
                       "url": url, "state": "merged" if pull and pull.get("merged_at") else row["state"],

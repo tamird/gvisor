@@ -84,11 +84,11 @@ class GitHubActionsRetries(unittest.TestCase):
 
     def test_search_reports_and_fixes_are_separate_from_retry_evidence(self):
         row = {"number": 1, "state": "open", "title": "A flaky test", "updated_at": NOW,
-               "repository_url": "https://api.github.com/repos/google/gvisor",
-               "html_url": "https://github.com/google/gvisor/issues/1"}
-        rows = [{**row, "number": i, "html_url": f"https://github.com/google/gvisor/issues/{i}"}
+               "repository_url": "https://api.github.com/repos/gvisor/gvisor",
+               "html_url": "https://github.com/gvisor/gvisor/issues/1"}
+        rows = [{**row, "number": i, "html_url": f"https://github.com/gvisor/gvisor/issues/{i}"}
                 for i in range(1, 25)]
-        rows.append({**row, "number": 25, "html_url": "https://github.com/google/gvisor/pull/25",
+        rows.append({**row, "number": 25, "html_url": "https://github.com/gvisor/gvisor/pull/25",
                      "state": "closed", "pull_request": {"merged_at": NOW}})
         with mock.patch.object(ci_actions, "_read", return_value={
                 "total_count": 26, "incomplete_results": False, "items": rows}) as read:
@@ -96,7 +96,7 @@ class GitHubActionsRetries(unittest.TestCase):
         url = urlsplit(read.call_args.args[0])
         query = parse_qs(url.query)
         self.assertEqual((url.path, query["per_page"]), ("search/issues", ["25"]))
-        self.assertEqual(query["q"], ["repo:google/gvisor in:title (flake OR flaky OR intermittent) "
+        self.assertEqual(query["q"], ["repo:gvisor/gvisor in:title (flake OR flaky OR intermittent) "
                                       "updated:2026-08-11T12:00:00+00:00..2026-11-09T12:00:00+00:00 sort:updated-desc"])
         reports = state["reports"]
         self.assertEqual((reports["hasMore"], reports["total"], len(reports["items"])), (True, 26, 25))
