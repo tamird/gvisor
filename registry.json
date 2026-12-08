@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T11:10:59.933Z",
+    "updatedAt": "2026-12-08T11:22:10.757Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8938,8 +8938,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Simplify the current private-daemon carry before review and verify case-level execution through Bazel's test result artifacts. Extend the same targets to the remaining four pinned language images, then compare the full current coverage before replacing CI selection.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "nextAction": "Use the identical Node manifest already exposed by #17971 for the upstream stack. Trim the fixture and reduce repeated shard log output, then qualify the actual full configurations before replacing CI selection.",
+        "recheckCondition": "Recheck on #17971 delivery or CI admission, changed daemon/suite inputs, or the next full qualification result.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
           "source": "https://github.com/tamird/gvisor/commit/c67388e54",
@@ -8959,10 +8959,15 @@
         "currentPHPRuntime": {
           "source": "https://github.com/tamird/gvisor/commit/42237e2058",
           "evidence": "https://app.buildbuddy.io/invocation/3c322e3f-c14d-4ef7-9db6-43f0e9bf1907",
-          "disposition": "Current-base PHP suites declare the pinned 8.5.11 archive and opaque release fileset. The hermetic qualification overlay passed all four RBE targets after declaring the private Docker worker's system-tool PATH. The external log assertion did not verify the named PHPT in this run. No full-runtime coverage or upstream readiness claimed."
+          "disposition": "All four current-base RBE targets passed after setting the private Docker worker PATH. The original saved BuildBuddy logs confirmed the named PHP 8.5.11 PHPT batch reported success under private runsc in both modes; no recurrence was required."
+        },
+        "languageRuntimeSuites": {
+          "source": "https://github.com/tamird/gvisor/commit/24e28f03af",
+          "evidence": "https://app.buildbuddy.io/invocation/b395030c-233b-4a1b-adab-1e1ed59d28e0",
+          "disposition": "Current-base native suites declare all five pinned images and retain the two filesystem modes. Bazel query verified 128 concrete targets and 912 total declared shards. Ten filtered targets passed on the existing hermetic RBE overlay, and their retained logs confirm the requested case reported success on private runsc in each language and mode. Full coverage pending."
         }
       },
-      "updatedAt": "2026-12-08T11:10:59.933Z"
+      "updatedAt": "2026-12-08T11:22:10.757Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
