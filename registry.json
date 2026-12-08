@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:47:05.610069+00:00",
+    "updatedAt": "2026-12-08T20:48:32.673673+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83671,12 +83671,12 @@
       "repo": "google/gvisor",
       "number": 16822,
       "ref": "proposal/state-direct-value-storage",
-      "head": "3582b3adc64b9bd5dda6f2fa72bb18494a26f9bb",
+      "head": "49957bec9817e05283321ba83cb90f2285de75fd",
       "title": "pkg/state: reuse scratch storage for queued direct values",
       "url": "https://github.com/google/gvisor/pull/16822",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-02T18:27:13.788641+00:00",
+      "updatedAt": "2026-12-08T20:48:32.673673+00:00",
       "summary": "A queue that holds its own copy of a pointer lets the shared decoder reuse one scratch cell. On a 50,000-file checkpoint this cut total allocations 32.3% and allocated bytes 0.28%. Eight paired guest restores showed no detectable latency change.",
       "evidence": [
         {
@@ -83698,11 +83698,12 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3582b3adc64b9bd5dda6f2fa72bb18494a26f9bb",
+        "sourceHead": "49957bec9817e05283321ba83cb90f2285de75fd",
         "nextAction": "Follow the existing exact source/import delivery. DCO import coordination: Root coordinates #17361 at 0bef8f4ba0c5. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch. DCO audit: this exact unsigned head has no DCO run/suite and remains bound to a live exact-source import; preserve it until importing-owner coordination before any same-tree sign-off rewrite.",
         "recheckCondition": "New substantive feedback or source/import status change. DCO coordination recheck: The listed exact import merges/closes, changes its footer source revision, or its importing maintainer explicitly confirms the source metadata rewrite can proceed. Recheck live source/fork heads immediately before any write.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17361"
+          "https://github.com/gvisor/gvisor/pull/17361",
+          "https://github.com/tamird/gvisor/commit/49957bec9817e05283321ba83cb90f2285de75fd"
         ],
         "currentDCOAudit": {
           "number": 16822,
@@ -83727,7 +83728,13 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
+        "curatedAt": "2026-12-08T20:48:32.673673+00:00",
+        "observedAt": "2026-12-08T20:48:32.673673+00:00",
+        "dcoOnlyUpdate": {
+          "previousHead": "7e88d8d2e5016fec44e32e7537d805bd3d01a226",
+          "head": "49957bec9817e05283321ba83cb90f2285de75fd",
+          "check": "SUCCESS"
+        }
       },
       "dcoCoordination": {
         "owner": "root",
@@ -87138,7 +87145,7 @@
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-08T20:43:33.578274+00:00",
         "disposition": "The fork revision fixes implicit-peer MTU initialization and drops frames that exceed the receiver's MTU before copying. Native Linux and systrap pass the plain Ethernet size cases. VLAN allowance, independent final review, and forwarding timing remain open.",
-        "nextAction": "Verify the native tagged-frame and near-boundary contract, then complete targeted review and same-source forwarding timing.",
+        "nextAction": "Match the measured four-byte Ethernet allowance, then verify the tagged-frame contract and rerun the systrap boundary case.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87213,7 +87220,7 @@
         "mergeable": "MERGEABLE",
         "recheckCondition": "New Ethernet boundary evidence or a suitable isolated timing worker.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
-        "curatedAt": "2026-12-08T20:43:33.578274+00:00",
+        "curatedAt": "2026-12-08T20:48:32.673673+00:00",
         "candidate": {
           "head": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
           "publication": "Delivered as 299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
@@ -87409,7 +87416,12 @@
         "forwardingMtu": {
           "head": "a8a0780c3ff9cd60f83d8cf8815fd0081945377c",
           "nativeLinux": "https://app.buildbuddy.io/invocation/5e64930a-b18a-4a47-9ead-e17dbcee0917",
-          "systrap": "https://app.buildbuddy.io/invocation/db975cce-d5be-4cf5-afc5-1e6de3cc5e65"
+          "systrap": "https://app.buildbuddy.io/invocation/db975cce-d5be-4cf5-afc5-1e6de3cc5e65",
+          "nativeUntagedBoundary": {
+            "acceptedPayloadBytes": 1464,
+            "droppedPayloadBytes": 1465,
+            "evidence": "https://app.buildbuddy.io/invocation/e957e6eb-4de2-4785-b674-173ee1e37093"
+          }
         }
       },
       "refinement": {
