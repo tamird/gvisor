@@ -46,7 +46,7 @@ def _runtime_test_impl(ctx):
     ctx.actions.write(runner, runner_content, is_executable = True)
 
     # Return the runner.
-    return [DefaultInfo(
+    providers = [DefaultInfo(
         executable = runner,
         runfiles = ctx.runfiles(
             files = files,
@@ -54,6 +54,12 @@ def _runtime_test_impl(ctx):
             collect_data = True,
         ),
     )]
+    if ctx.file.image_archive:
+        # The worker image installs iptables and related tools under sbin.
+        providers.append(RunEnvironmentInfo(environment = {
+            "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        }))
+    return providers
 
 _runtime_attrs = {
     "image_archive": attr.label(allow_single_file = True),
