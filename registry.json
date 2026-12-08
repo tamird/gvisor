@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T06:05:19.405Z",
+    "updatedAt": "2026-12-08T06:07:52.627Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -73087,18 +73087,20 @@
         }
       ],
       "followup": {
-        "sourceHead": "d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
+        "sourceHead": "b90213102ce960d14acdb99c2f44f3eee3429e70",
         "owner": "root",
-        "nextAction": "Root follows the exact-head First Pass failure. DCO and GitHub Actions passed. Lint and unrelated Buildkite jobs exited 80; the sampled Lint job returned no public log. Establish the failure cause or a supported same-head retry before changing source. Existing review requests remain open.",
+        "nextAction": "Root follows DCO and First Pass on the new, verified native head. Both original and rebased patches match in git range-diff. The reviewer notice is posted. Follow existing requests and release approved dependents when their prerequisite set lands.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T06:05:19.405Z",
-        "recheckCondition": "A readable exact-build diagnostic, supported retry, new exact-head status, or substantive review feedback.",
+        "observedAt": "2026-12-08T06:07:52.627Z",
+        "recheckCondition": "New exact-head CI result, substantive review feedback, or prerequisite merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16784",
           "https://github.com/tamird/gvisor/commit/6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
           "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
-          "https://buildkite.com/gvisor/first-pass/builds/1490"
-        ]
+          "https://buildkite.com/gvisor/first-pass/builds/1490",
+          "https://github.com/gvisor/gvisor/pull/16784#issuecomment-7507818456"
+        ],
+        "disposition": "Patch-equivalent rebase published to refresh First Pass"
       },
       "dcoAmendment": {
         "oldHead": "6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
@@ -73201,20 +73203,21 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "9db87a5d7eebdc69926b4cb14c97e1071c504925",
-        "observedAt": "2026-12-08T06:05:19.405Z",
-        "disposition": "Approved amendment published",
-        "nextAction": "Root follows the exact-head First Pass failure. DCO and GitHub Actions passed. Lint and unrelated Buildkite jobs exited 80; the sampled Lint job returned no public log. Establish the failure cause or a supported same-head retry before changing source. Existing review requests remain open.",
+        "sourceHead": "ce2d8961dbcd56fd8a8cb636f134b2635cfc0682",
+        "observedAt": "2026-12-08T06:07:52.627Z",
+        "disposition": "Patch-equivalent rebase published to refresh First Pass",
+        "nextAction": "Root follows DCO and First Pass on the new, verified native head. Both original and rebased patches match in git range-diff. The reviewer notice is posted. Follow existing requests and release approved dependents when their prerequisite set lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16841",
           "https://github.com/tamird/gvisor/commit/f8ca88ad9",
           "https://github.com/gvisor/gvisor/pull/16841",
           "https://github.com/tamird/gvisor/commit/482746b1ef7a77982f3d4f0c043031b16833f5c0",
           "https://github.com/tamird/gvisor/commit/9db87a5d7eebdc69926b4cb14c97e1071c504925",
-          "https://buildkite.com/gvisor/first-pass/builds/1504"
+          "https://buildkite.com/gvisor/first-pass/builds/1504",
+          "https://github.com/gvisor/gvisor/pull/16841#issuecomment-7507819124"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A readable exact-build diagnostic, supported retry, new exact-head status, or substantive review feedback."
+        "recheckCondition": "New exact-head CI result, substantive review feedback, or prerequisite merge."
       },
       "dcoAmendment": {
         "oldHead": "482746b1ef7a77982f3d4f0c043031b16833f5c0",
