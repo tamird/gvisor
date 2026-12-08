@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:44:28.114792+00:00",
+    "updatedAt": "2026-12-08T14:48:12.613721+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -99792,7 +99792,7 @@
       "ref": "research/unix-listener-readiness-current",
       "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
       "summary": "Current source 1a322dca25 is natively APPROVED and exactly matches open import #17304’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
-      "updatedAt": "2026-12-08T14:44:28.114792+00:00",
+      "updatedAt": "2026-12-08T14:48:12.613721+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -99851,9 +99851,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
-        "observedAt": "2026-12-08T14:44:28.114792+00:00",
-        "disposition": "Ryan closed import #17304 unmerged. First Pass 1035 failed during pipeline upload and has no public log. Ayush’s findings bind the current source: propagate blocking accept’s registration error and preserve EOPNOTSUPP for datagram socketpair listen.",
-        "nextAction": "Consume the existing Unix native, Sentry, and NoGo qualification for the fork amendment, then run independent review.",
+        "observedAt": "2026-12-08T14:48:12.613721+00:00",
+        "disposition": "Six native, systrap, transport, and NoGo targets passed on the hermetic stack with the same amended functions and C++ fixture. Independent reviews found no source blockers. The old import remains closed.",
+        "nextAction": "Tamir reviews the exact amendment. Root publishes it and replies to the two findings after approval.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1a322dca2",
           "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
@@ -99861,9 +99861,13 @@
           "https://github.com/google/gvisor/pull/17304",
           "https://github.com/gvisor/gvisor/pull/17304",
           "https://github.com/tamird/gvisor/commit/ff47f9d3c",
-          "https://github.com/tamird/gvisor/commit/388a23acc"
+          "https://github.com/tamird/gvisor/commit/388a23acc",
+          "https://github.com/tamird/gvisor/commit/aceb75e69",
+          "https://app.buildbuddy.io/invocation/7fd022a0-4090-47bf-8cce-bbb0035b98ba",
+          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246985",
+          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246998"
         ],
-        "recheckCondition": "Qualification ends or the upstream head changes.",
+        "recheckCondition": "Tamir’s decision or a changed upstream head.",
         "currentDCOAudit": {
           "number": 17170,
           "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
@@ -99921,6 +99925,18 @@
         "diffSha256": "199759c2e605a4379a7a8b74e2202e11f6e03aae2a58729c9a2c3daa1749ed3a",
         "summary": "Start the updateEventsLocked doc comment with Ryan’s suggested sentence. The executable source is identical.",
         "evidence": "https://github.com/google/gvisor/pull/17170#discussion_r4517282604"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
+        "head": "aceb75e69c77b0233fe07498a4ac686e0d8f3e54",
+        "url": "https://github.com/tamird/gvisor/commit/aceb75e69",
+        "requestedAt": "2026-12-08T14:48:12.613721+00:00",
+        "title": "Handle waiter registration failure and preserve datagram listen errno",
+        "summary": "Review #17170 at aceb75e69.",
+        "body": "Blocking accept returns registration errors before it waits. A bound datagram socketpair rejects listen with EOPNOTSUPP. Native and systrap syscall tests, transport tests, and NoGo passed on the existing hermetic stack. Independent checks found no blockers. The registration failure path was reviewed in source.\n\nhttps://app.buildbuddy.io/invocation/7fd022a0-4090-47bf-8cce-bbb0035b98ba",
+        "reviewCommand": "git range-diff 1a322dca25^! aceb75e69^!"
       }
     },
     {
