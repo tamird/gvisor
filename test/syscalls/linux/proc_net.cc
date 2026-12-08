@@ -186,11 +186,15 @@ void CheckSysctlAcrossProcMounts(absl::string_view sysctl,
   const std::string& updated =
       fields(original) == fields(first) ? second : first;
   ASSERT_NO_ERRNO(SetContents(mounted_path, updated));
-  const Cleanup restore(
+  Cleanup restore(
       [&] { EXPECT_NO_ERRNO(SetContents(mounted_path, original)); });
   MaybeSave();
   EXPECT_EQ(fields(ASSERT_NO_ERRNO_AND_VALUE(GetContents(original_path))),
             fields(updated));
+  ASSERT_NO_ERRNO(SetContents(mounted_path, original));
+  ASSERT_EQ(fields(ASSERT_NO_ERRNO_AND_VALUE(GetContents(original_path))),
+            fields(original));
+  restore.Release();
 }
 
 TEST(ProcSysNetIpv4Sack, SharedAcrossProcMounts) {
