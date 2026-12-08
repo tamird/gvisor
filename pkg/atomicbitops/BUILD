@@ -42,6 +42,10 @@ go_test(
         "aligned_test.go",
         "atomicbitops_test.go",
     ],
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
     embed = [":atomicbitops"],
     deps = ["//pkg/sync"],
 )
