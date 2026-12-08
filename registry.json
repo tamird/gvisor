@@ -9544,35 +9544,45 @@
       "id": "branch:plugin-release-staging",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/plugin-release-staging",
+      "ref": "qualification/tldk-release-coherence",
       "title": "Stage the plugin test runtime from one Bazel fileset",
-      "url": "https://github.com/tamird/gvisor/commit/d276cf338",
+      "url": "https://github.com/tamird/gvisor/commit/7cd922ceae",
       "group": "rbe",
-      "status": "Contributor review requested; plugin build prerequisite pending",
+      "status": "Approved; waiting for the canonical TLDK build prerequisites",
       "summary": "One Bazel release target stages all ten plugin runtime files. The custom launcher ran and matched the staged executable, and a focused query verified race sidecar selection. The existing plugin network test ran and passed TestConnectToSelf on a device-capable worker with the carried LLVM and static fsstress fixes.",
-      "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-      "updatedAt": "2026-12-07T20:04:47.391+00:00",
+      "head": "7cd922ceae95d466200afb7e5d8578de9e2f7081",
+      "updatedAt": "2026-12-08T23:16:09.753493+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "observedAt": "2026-12-07T20:04:47.391+00:00",
-        "nextAction": "Review the staging patch. Open its upstream PR once the plugin build prerequisite lands.",
-        "recheckCondition": "Source review or prerequisite landing.",
+        "sourceHead": "7cd922ceae95d466200afb7e5d8578de9e2f7081",
+        "observedAt": "2026-12-08T23:16:09.753493+00:00",
+        "nextAction": "Publish the approved staging patch after #18275 and the plugin build owner land. Reconcile #18261's dependency test against the same TLDK setting.",
+        "recheckCondition": "Canonical TLDK setting or plugin build owner changes or lands.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
         "deviceQualification": "https://github.com/tamird/gvisor/actions/runs/47901120441",
-        "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6"
+        "deviceSource": "https://github.com/tamird/gvisor/commit/538c1e0e6",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/f733dd81-1037-4676-820e-e9956c407266",
+          "https://app.buildbuddy.io/invocation/e895f116-4d8b-412b-bad7-5badc6145b9b"
+        ],
+        "disposition": "Live #18275 remains approved. Both configured queries succeeded: plugin_release reaches libpluginstack and release returns an empty path. The runner wrapper failed afterward because it searched for 'Empty results' instead of Bazel's 'Empty query results'."
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
-        "url": "https://github.com/tamird/gvisor/commit/d276cf338",
-        "title": "Review the Bazel plugin release staging patch",
-        "summary": "One Bazel release target stages all ten plugin runtime files. The custom launcher ran and matched the staged executable, and a focused query verified race sidecar selection. The existing plugin network test ran and passed TestConnectToSelf on a device-capable worker with the carried LLVM and static fsstress fixes.",
-        "body": "Replace the plugin network tests’ separate release and binary staging builds with a single Bazel release target. The test passed against this commit with the carried LLVM and static fsstress prerequisites. Upstream publication follows the plugin build prerequisite.",
-        "requestedAt": "2026-12-07T20:04:47.391+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "d276cf338c41202d2827cd61af41c4e983d22f1a",
+          "url": "https://github.com/tamird/gvisor/commit/d276cf338",
+          "title": "Review the Bazel plugin release staging patch",
+          "summary": "One Bazel release target stages all ten plugin runtime files. The custom launcher ran and matched the staged executable, and a focused query verified race sidecar selection. The existing plugin network test ran and passed TestConnectToSelf on a device-capable worker with the carried LLVM and static fsstress fixes.",
+          "body": "Replace the plugin network tests’ separate release and binary staging builds with a single Bazel release target. The test passed against this commit with the carried LLVM and static fsstress prerequisites. Upstream publication follows the plugin build prerequisite.",
+          "requestedAt": "2026-12-07T20:04:47.391+00:00",
+          "outcome": "approved",
+          "settledAt": "2026-12-08T23:16:09.753493+00:00",
+          "note": "Tamir approved d276cf338; the identical patch replays as 7cd922ceae atop #18275 and the approved plugin build owner."
+        }
+      ]
     },
     {
       "id": "branch:plugin-build-owner",
@@ -13886,202 +13896,14 @@
       "title": "Declare source format checks in Bazel",
       "url": "https://github.com/tamird/gvisor/commit/fb4513fe56a2a8fb94fbd6da8d6c61c827dc5688",
       "group": "rbe",
-      "status": "Supplier step landed as #17816; declared-input migration remains open",
-      "updatedAt": "2026-11-21T04:12:33.507810+00:00",
-      "summary": "The unmodified Aspect diff primitive is proven by44862512173. Direct original-label invocation then hit actual main-repository //tools:BUILD visibility in44864322388 (probe source90ec493, source guard passed). Public #17816 at9c selects629 inputs across589 packages. No catalog, exporter, adapter or production source candidate exists; broad catalog/package exports conflict with the user’s simplification requirement. Root owns the unresolved design choice; prior qualified proposals retain their historical scope.",
+      "status": "superseded",
+      "updatedAt": "2026-12-08T23:18:58.951789+00:00",
+      "summary": "The Aya-style Buildifier proposal supersedes this formatter design.",
       "followup": {
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "review/bazel-declared-format-final-20261119",
-          "head": "63c29f4ef205ae9a8dec3b96e4bb3e32581d6c40",
-          "observedAt": "2026-11-19T06:12:29.573411+00:00",
-          "state": "present; exact remote ref reverified",
-          "canonicalPRs": [],
-          "owner": "root",
-          "nextAction": "Await the existing exact source-review proposal; do not follow the historical31c branch as a second delivery obligation.",
-          "recheckCondition": "Proposal decision or exact current ref/head, source/base or qualification change."
-        },
-        "owner": "declared_formatting_resume / root",
-        "nextAction": "Await the existing Bazel issue-filing decision; full MODULE/.bzl input coverage and the separate be47 source proposal remain distinct. Root evaluates a smaller owning-input interface before any held direct-label implementation. No catalog, exporter, adapter or partial registration framework is authorized.",
-        "recheckCondition": "Actual existing issue/source decision or concrete owning-File/full-input coverage evidence.",
-        "observedAt": "2026-11-17T19:58:25.300843+00:00",
-        "sourceHead": "63c29f4ef205ae9a8dec3b96e4bb3e32581d6c40",
-        "curatedAt": "2026-11-26T00:39:54.598989+00:00",
-        "disposition": "Root actually asked for approval to file the Bazel feature issue “Expose the owning BUILD file as an action input”; the question is unanswered and nothing has been posted. A File-valued owning-BUILD accessor addresses one blocker only; full MODULE/.bzl input coverage remains unproven. Partial indexed operations and registration frameworks remain held. Delivered #17816 and pending be47 retain separate scopes.",
-        "permanentFormatterMilestone": {
-          "source": "723486ddd865d3044c5b515865b3a43de6356fde",
-          "fixtureSource": "d58ca4f42c5a5a71456cb5de34f43785a6f6670e",
-          "scope": "Declared Goimports/Buildifier and source inputs; canonical format-only/exclusion behavior and native caller continuation retained. No LLVM, pip, or general framework.",
-          "selectedAliasNegative": {
-            "run": 44455418262,
-            "state": "Expected selected mode120000 alias rejected before formatter actions",
-            "receipt": {
-              "file": "formatter-negative-44455418262-evidence.json",
-              "sha256": "4d8fb48c1cd91cd182343bb4c6eeb44d0dc8fd46c51c7cf49efffff26bcef68e"
-            }
-          },
-          "originalPositive": {
-            "run": 44455420221,
-            "state": "Goimports passed; Buildifier found two real whitespace errors, subsequently corrected",
-            "receipt": {
-              "file": "formatter-positive-44455420221-evidence.json",
-              "sha256": "f97466e7b3cc954072e483d5106069c3664a83350043092e1ebd597ef5ad9026"
-            }
-          },
-          "combinedPositive": {
-            "run": 44457519169,
-            "state": "Both declared formatters fresh remote PASS alongside the scoped source gates",
-            "receipt": {
-              "file": "prepared-integration-44457519169-evidence.json",
-              "sha256": "b9e38075c85e365bf333b69b750bef6637f6c188aa6e89ca3ea16721bb56fe54"
-            }
-          },
-          "callers": {
-            "run": 44460418333,
-            "state": "Three fresh remote wrappers PASS; native lint regression log confirms eight cases; fixer binaries built, not invoked",
-            "receipt": {
-              "file": "formatter-caller-44460418333-evidence.json",
-              "sha256": "c8a53cb8d9b507aa570c23584ea35837ac4601cc37c1497161afe8fa9f0490ba"
-            }
-          },
-          "actualFixer": {
-            "run": 44466028956,
-            "source": "14b491052f7685ab85fcddba26e7c8fa91901baf",
-            "candidate": "723486ddd865d3044c5b515865b3a43de6356fde",
-            "state": "PASS: two fresh remote TestRunners; actual configured Go/BUILD fixers execute dirty-to-fixed exact-byte assertions and clean rechecks. Buildifier632 files/five JSON batches formatted/valid/no warnings. Source and credential cleanup PASS.",
-            "receipt": {
-              "file": "formatter-fixer-44466028956-evidence.json",
-              "sha256": "f67a4e4581805fd5d603ca73b25077a60ab5f84593314fd7a3ac3bafb62ce1a7"
-            },
-            "resolvedFailure": "44464546970 fixture analysis failed before execution; explicit main fixes its configured py_test boundary. Prior failure remains historical evidence."
-          }
-        },
-        "qualifiedProposal": {
-          "head": "63c29f4ef205ae9a8dec3b96e4bb3e32581d6c40",
-          "qualifiedSource": "723486ddd865d3044c5b515865b3a43de6356fde",
-          "treeIdentical": true,
-          "receipt": {
-            "file": "declared-format-qualified-review.json",
-            "sha256": "0a1f4fdc7f5c7496567de0303112a9ef94d28b89bde2e2479f9ab5579f1770cd"
-          }
-        },
-        "historicalForkQualification": {
-          "source": "31c359732e108552f6af11d1ab383e48495dee4b",
-          "ref": "rbe-lint-integration-cleanup",
-          "summary": "All five declared lint checkers now pass together in the independently reviewed eleven-owner shared invocation at integration 11890. The maintained cleanup 31c also passes its focused Buildifier correction (outcome 210875, peer 54a59). Earlier evidence separately closes complete 488-file C/C++ formatter parity, source-packaged cpplint, declared fixers, exact checker input subsets, formatter SDK 1.27 and default compiler SDK 1.26.3. Original analysis, formatting and metadata failures remain retained. The earlier audit recovered the three lint records but still failed full Fetch/Verify on retained audit issues. The later scoped fork integration, including the exact codespell wheel record, closed canonical Fetch and Verify for 1,349 entries at a0f1a1bb, committed as rbe-license-completion@324068a710. Original audit failures remain historical evidence; no separate user policy decision is pending. Upstream extraction and contributor review remain pending.",
-          "scope": "Earlier broader fork lint/license qualification; not a claim that current source extraction qualifies all other linters."
-        },
-        "realExportPreflight": {
-          "source": "4fb8bb7c8c79f48991bf90d7d0ce83c628722640",
-          "run": 44520200680,
-          "state": "PASS: Starlark checks, real four-type failure/fix fixture and canonical Buildifier. Earlier Go pass reused with exact input identity. No full migration or code reduction claim.",
-          "receipt": {
-            "file": "aspect-real-export-44520200680-evidence.json",
-            "sha256": "69e138e8953fe2da3ac60d4b6ef340fb22d91d99f6608dec31eefe952ebfa893"
-          },
-          "priorFailure": {
-            "file": "aspect-real-export-44518849454-evidence.json",
-            "sha256": "7784b56aa2de81072571b4e2b9e0aae50c339af9f462abec264bed98ab5e9f3e"
-          },
-          "costProposal": {
-            "file": "aspect-runtime-mirror-migration-cost-proposal.json",
-            "sha256": "7005efb85df922b5447c6c2cb09a1ce11b82a75c1d2cb9771cead8c15468478c"
-          }
-        },
-        "filenameCompatibilityCandidate": {
-          "source": "29f49bf66974040fda41f9b59381c7c1e7b3d3ea",
-          "state": "PASS actual native Bash3.2 and real Linux formatter preflight. This component proof does not establish the full migration.",
-          "receipt": {
-            "file": "aspect-bash32-native-evidence.json",
-            "sha256": "f0356ee88355bb93e5b5ee7f02c3770db60c4ac4cb6e568ad3cb27a5d1452b86"
-          },
-          "owner": "fuse_full20_resume",
-          "linuxReceipt": {
-            "file": "aspect-filename-44536144754-evidence.json",
-            "sha256": "a4e1d3f3a287093ae78c397765bc3c5509b88d057c9c8e145e709b54230d6acf"
-          }
-        },
-        "concreteMigration": {
-          "source": "5a151e512f1c8b0bc8f16ff3fdd696426002e4e5",
-          "run": 44544284195,
-          "state": "Qualified core plus complete caller composition: actual Buildifier/fixer gate passes, unchanged Goimports proof reused, and exact original frontend migration restored with eight actual caller methods passing. Earlier six legacy caller passes were not eight migrated caller tests; separate correction preserves this distinction. No upstream PR opened or efficiency claim.",
-          "priorFailure": {
-            "file": "aspect-runtime-mirror-44542993728-evidence.json",
-            "sha256": "c284680136a42a2586056c4c870365526d34a5b6450fc31583e9a26db2576a12"
-          },
-          "cost": "Net+257 lines versus original custom proposal, including regression tests and carried public-library patch. Aspect takes routing/batching; indexed mirrors, JSON/diffs and host policy remain.",
-          "owner": "fuse_full20_resume",
-          "coreReceipt": {
-            "file": "aspect-runtime-mirror-44544284195-evidence.json",
-            "sha256": "1edeb6c52eeb13035875bd347e73612542555b04e80e04e070a1e0477b7d9730"
-          },
-          "callerReceipt": {
-            "file": "aspect-runtime-mirror-44545509893-evidence.json",
-            "sha256": "7de8204378c7eb6fdabd49ebd2c4cc1894ed957e3ff2c1eda8fd8f17909f0172"
-          },
-          "scopeCorrection": {
-            "file": "aspect-caller-scope-correction-5a15.json",
-            "sha256": "7678047b727e388c14926c11447c5a2f2775f570cc6a34a27a697e0b63bdc022"
-          }
-        },
-        "userRevision": {
-          "rejected": "7921aa209b9dec9d306c7ad18180e662405dc8b1",
-          "requirements": [
-            "Use buildifier_prebuilt",
-            "Explain any retained patch at its top",
-            "Remove project host-shell compatibility test",
-            "Substantially reduce actual upstream delta and shell machinery"
-          ]
-        },
-        "prebuiltSupplier": {
-          "source": "fb1cc3909339a0265c161db380340c18ff584253",
-          "run": 44577518978,
-          "state": "PASS actual existing check/fix/recheck fixture and Buildifier JSON owner using module8.5.1.4 with unchanged canonical binary8.5.1. CI research only; no approval of rejected runner or ARM/macOS runtime claim.",
-          "receipt": {
-            "file": "formatter-prebuilt-44577518978-evidence.json",
-            "sha256": "7ba66f4266ffa00f7f589a1d2f304a7437eb2be454384e1468d2d78b3110048f"
-          }
-        },
-        "smallSupplier": {
-          "source": "c6dd46492d08c174971d46e53e2aa3e3cbb03d16",
-          "run": 44585980920,
-          "state": "Three files20insertions31deletions; actual bare public executable and existing CLI fixtures PASS on AMD Linux. Executable mode preserved. SourceMODULE formatting and independent review remain before delivery; full declared-input migration stays open.",
-          "receipt": {
-            "file": "formatter-bare-44585980920-evidence.json",
-            "sha256": "8a99c60995af23cb32ad2d020f98b128d40cf3a54a9808b9b3205839c690b696"
-          }
-        },
-        "supplierDelivery": {
-          "source": "fb4513fe56a2a8fb94fbd6da8d6c61c827dc5688",
-          "approvedSource": "f2afd9bb79190ea304d402f1063810a286c1fe2e",
-          "PR": "https://github.com/gvisor/gvisor/pull/17816",
-          "state": "User-approved standalone PR published. Source tree unchanged by authorized DCO-only amendment; one commit, three files20insertions31deletions. Independent reviews passed; accepted subject correction only.",
-          "receipt": {
-            "file": "formatter-supplier-approved-dco.json",
-            "sha256": "1b5d1bbda4e5e9193038023515572bb262c8786b4885f6dfed66247e184ce687"
-          },
-          "sourceFormat": {
-            "file": "formatter-supplier-source-format-44587607770-evidence.json",
-            "sha256": "35d81c60f0b12168de4b9496338be7d379689cc72c5dd3c0248d919807142ae9"
-          }
-        },
-        "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/44862512173",
-          "https://github.com/tamird/gvisor/actions/runs/44864322388",
-          "https://github.com/tamird/gvisor/actions/runs/44896658488",
-          "https://github.com/tamird/gvisor/actions/runs/44897643688",
-          "https://github.com/tamird/gvisor/actions/runs/44901598173",
-          "https://github.com/tamird/gvisor/actions/runs/44903716923",
-          "https://github.com/tamird/gvisor/actions/runs/44904179479",
-          "https://github.com/tamird/gvisor/actions/runs/44904909577",
-          "https://github.com/tamird/gvisor/actions/runs/44906149981",
-          "https://github.com/tamird/gvisor/actions/runs/44907032493",
-          "https://github.com/tamird/gvisor/commit/d039802d8437f08d27b0282485709cc5f1b464ba",
-          "https://github.com/tamird/gvisor/actions/runs/44908942436",
-          "https://github.com/aspect-build/rules_lint/blob/v2.9.1/lint/buildifier.bzl",
-          "https://github.com/aspect-build/rules_lint/blob/v2.9.1/format/defs.bzl",
-          "https://github.com/bazelbuild/bazel/blob/9.3.1/src/main/java/com/google/devtools/build/lib/analysis/starlark/StarlarkRuleClassFunctions.java#L1435"
-        ]
+        "owner": "root",
+        "observedAt": "2026-12-08T23:18:58.951789+00:00",
+        "nextAction": "Follow branch:starlark-buildifier.",
+        "recheckCondition": "Superseded."
       },
       "settledReviews": [
         {
@@ -14096,16 +13918,57 @@
           "outcome": "revision requested",
           "at": "2026-11-19T10:50:33.757997+00:00",
           "note": "User requested aspect_rules_lint reuse. Source assessment identifies declared-source format_test and format_multirun as viable replacements for most custom rule/runner dispatch. Verify exact source membership, flags and JSON error semantics with a cheap remote preflight before revising the unapproved proposal."
+        },
+        {
+          "kind": "issue",
+          "status": "pending",
+          "url": "https://github.com/bazelbuild/bazel/issues/new",
+          "title": "Expose the owning BUILD file as an action input",
+          "summary": "Actual unanswered request to file this feature issue. A BUILD File accessor addresses only one blocker; complete MODULE/.bzl coverage remains required, and no partial stage or registration framework is approved.",
+          "body": "A lint aspect needs its package’s BUILD file as a declared action input. I haven’t found a supported way to obtain that File: ctx.build_file_path provides a string, and aspects reject computed dependency defaults.\n\nSources: https://bazel.build/rules/lib/builtins/ctx#build_file_path and https://github.com/bazelbuild/bazel/blob/9.3.1/src/main/java/com/google/devtools/build/lib/analysis/starlark/StarlarkRuleClassFunctions.java#L1435\n\nFor repository-wide Buildifier checks, package-local input registration is substantial: our current gVisor selection includes 588 BUILD files.\n\nCould ctx expose the owning BUILD file as a File, restricted to the current package? Formatter actions could then declare that input directly. Important cases include BUILD versus BUILD.bazel spelling, external repositories, private packages, and comment-only changes invalidating the formatter action.\n\nIssue #31936 concerns filename discovery during build_file_path deprecation; this request concerns obtaining the source artifact itself.\n\nPosted by Codex on behalf of @tamird.\n",
+          "outcome": "superseded",
+          "settledAt": "2026-12-08T23:18:58.951789+00:00",
+          "note": "Tamir requested the Aya and bpf-linker implementation. Its package-local inventory supplies owning BUILD files directly."
         }
       ],
       "recheckCondition": "Actual existing issue/source decision or concrete owning-File/full-input coverage evidence.",
+      "inactive": true
+    },
+    {
+      "id": "branch:starlark-buildifier",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/starlark-buildifier",
+      "head": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
+      "title": "Check Starlark sources with Buildifier in Bazel",
+      "url": "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
+      "group": "rbe",
+      "status": "Contributor source review requested",
+      "updatedAt": "2026-12-08T23:18:58.951789+00:00",
+      "summary": "The Aya/bpf-linker Aspect pattern covers all 639 tracked Starlark inputs, including 41 .bzl files. The registration is mechanical across roughly 600 BUILD files.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
+        "observedAt": "2026-12-08T23:18:58.951789+00:00",
+        "nextAction": "After Tamir reviews the candidate, open the upstream PR.",
+        "recheckCondition": "Tamir’s source review or a changed dependency.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
+          "https://app.buildbuddy.io/invocation/1dffb662-e812-4e13-9d37-1d41b5afcef7",
+          "https://app.buildbuddy.io/invocation/fa98d87a-bb5c-40ba-b57c-6e3135369b6b"
+        ]
+      },
+      "recheckCondition": "Tamir’s source review or a changed dependency.",
       "contributorReview": {
-        "kind": "issue",
+        "kind": "proposal",
         "status": "pending",
-        "url": "https://github.com/bazelbuild/bazel/issues/new",
-        "title": "Expose the owning BUILD file as an action input",
-        "summary": "Actual unanswered request to file this feature issue. A BUILD File accessor addresses only one blocker; complete MODULE/.bzl coverage remains required, and no partial stage or registration framework is approved.",
-        "body": "A lint aspect needs its package’s BUILD file as a declared action input. I haven’t found a supported way to obtain that File: ctx.build_file_path provides a string, and aspects reject computed dependency defaults.\n\nSources: https://bazel.build/rules/lib/builtins/ctx#build_file_path and https://github.com/bazelbuild/bazel/blob/9.3.1/src/main/java/com/google/devtools/build/lib/analysis/starlark/StarlarkRuleClassFunctions.java#L1435\n\nFor repository-wide Buildifier checks, package-local input registration is substantial: our current gVisor selection includes 588 BUILD files.\n\nCould ctx expose the owning BUILD file as a File, restricted to the current package? Formatter actions could then declare that input directly. Important cases include BUILD versus BUILD.bazel spelling, external repositories, private packages, and comment-only changes invalidating the formatter action.\n\nIssue #31936 concerns filename discovery during build_file_path deprecation; this request concerns obtaining the source artifact itself.\n\nPosted by Codex on behalf of @tamird.\n"
+        "head": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
+        "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
+        "url": "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
+        "title": "Review the Aya-style Bazel Buildifier check",
+        "summary": "The Aya/bpf-linker Aspect pattern covers all 639 tracked Starlark inputs, including 41 .bzl files. The registration is mechanical across roughly 600 BUILD files.",
+        "body": "Open a gVisor PR for this Aya/bpf-linker Buildifier port? The Bazel test covers extensionless BUILD, BUILD.bazel, MODULE.bazel and .bzl files. It replaces the check path in make lint and preserves the existing fixer and warning policy. The patch moves seven TLDK overlay inputs out of Bazel’s reserved external/ path. Local and Linux RBE lint, a negative .bzl formatting probe, Gazelle, and the 227-entry license audit passed. The license entry is the only change since the RBE and Gazelle runs. Aspect’s launcher currently assumes Starlark filenames lack shell metacharacters and spaces, as all tracked inputs do. [Buildifier and lint caller](https://app.buildbuddy.io/invocation/1dffb662-e812-4e13-9d37-1d41b5afcef7) · [Gazelle](https://app.buildbuddy.io/invocation/fa98d87a-bb5c-40ba-b57c-6e3135369b6b)",
+        "requestedAt": "2026-12-08T23:18:58.951789+00:00"
       }
     },
     {
@@ -122729,7 +122592,7 @@
       "url": "https://github.com/google/gvisor/pull/17472",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T05:32:39.066Z",
+      "updatedAt": "2026-12-08T23:16:09.753493+00:00",
       "summary": "Ayush approved the exact checkpoint encoding head. DCO, First Pass and the full pipeline pass. Lucas and Parth remain requested.",
       "evidence": [
         {
@@ -122771,15 +122634,19 @@
         {
           "label": "Exact head 73cf9dbdb: First Pass 4089 passed",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4089"
+        },
+        {
+          "label": "Parth reply: benchmark sources and benchstat tables",
+          "url": "https://github.com/gvisor/gvisor/pull/17472#issuecomment-7534187628"
         }
       ],
       "followup": {
         "sourceHead": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
         "owner": "root",
-        "nextAction": "Follow current maintainer reviews and exact upstream landing.",
+        "nextAction": "Follow the remaining review on #17472 and benchmark publication in #17871.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T05:32:39.066Z",
-        "recheckCondition": "Another review, CI change or merge.",
+        "observedAt": "2026-12-08T23:16:09.753493+00:00",
+        "recheckCondition": "New review or a change to #17871.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17472",
           "https://github.com/tamird/gvisor/commit/6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -122805,7 +122672,7 @@
         ],
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-05T22:33:37.567886+00:00",
-        "disposition": "Ayush approved the exact checkpoint encoding head. DCO, First Pass and the full pipeline pass. Lucas and Parth remain requested.",
+        "disposition": "Ayush approved the exact head. Parth asked where to find the benchmarks. Replied with #17871 and added the measured benchstat tables to the description.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentCandidateProgress": {
           "candidatePrefix": "c7fa3456b7",
@@ -196998,5 +196865,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T23:00:01.191691+00:00"
+  "updatedAt": "2026-12-08T23:18:58.951789+00:00"
 }
