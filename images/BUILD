@@ -21,9 +21,37 @@ filegroup(
 )
 
 image_archive(
+    name = "go_runtime",
+    image = "@test_runtime_go_amd64",
+    image_name = "runtimes/go1.22",
+    visibility = ["//test/runtimes:__pkg__"],
+)
+
+image_archive(
+    name = "java_runtime",
+    image = "@test_runtime_java_amd64",
+    image_name = "runtimes/java21",
+    visibility = ["//test/runtimes:__pkg__"],
+)
+
+image_archive(
+    name = "nodejs_runtime",
+    image = "@test_runtime_nodejs_amd64",
+    image_name = "runtimes/nodejs22.2.0",
+    visibility = ["//test/runtimes:__pkg__"],
+)
+
+image_archive(
     name = "php_runtime",
     image = "@test_runtime_php_amd64",
     image_name = "runtimes/php8.5.11",
+    visibility = ["//test/runtimes:__pkg__"],
+)
+
+image_archive(
+    name = "python_runtime",
+    image = "@test_runtime_python_amd64",
+    image_name = "runtimes/python3.12.3",
     visibility = ["//test/runtimes:__pkg__"],
 )
 

@@ -115,7 +115,8 @@ _owned_runtime_test = rule(
     test = True,
 )
 
-def runtime_test(name, **kwargs):
+def runtime_test(name, archive, partitions, memory = "4GB", **kwargs):
+    """Declares the installed runtime label and both Bazel-owned test suites."""
     _runtime_test(
         name = name,
         image = name,  # Resolved as images/runtimes/%s.
@@ -126,8 +127,6 @@ def runtime_test(name, **kwargs):
         **kwargs
     )
 
-def owned_runtime_tests(name, archive, partitions, **kwargs):
-    """Runs both filesystem modes with a declared image and isolated daemon."""
     for mode in ["directfs", "goferfs"]:
         tests = []
         for partition in range(1, partitions + 1):
@@ -143,7 +142,7 @@ def owned_runtime_tests(name, archive, partitions, **kwargs):
                 ],
                 exec_properties = {
                     "test.EstimatedCPU": "4",
-                    "test.EstimatedMemory": "4GB",
+                    "test.EstimatedMemory": memory,
                     "test.EstimatedFreeDiskBytes": "20GB",
                     "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
                     "test.dockerUser": "root",
