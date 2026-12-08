@@ -16,6 +16,7 @@
 package lib
 
 import (
+	"bytes"
 	"context"
 	"encoding/csv"
 	"fmt"
@@ -178,11 +179,19 @@ func getTests(ctx context.Context, d *dockerutil.Container, lang, image string, 
 		panic("TIMEOUT: Unable to get a list of tests")
 	}()
 	// Get a list of all tests in the image.
-	list, err := d.Exec(ctx, dockerutil.ExecOpts{Privileged: true, User: "0"}, containerProctor, "--runtime", lang, "--list")
-	if err != nil {
-		return nil, fmt.Errorf("docker exec failed: %w\n%s", err, list)
-	}
+	var diagnostics bytes.Buffer
+	list, err := d.Exec(ctx, dockerutil.ExecOpts{
+		Privileged: true,
+		User:       "0",
+		Stderr:     &diagnostics,
+	}, containerProctor, "--runtime", lang, "--list")
 	close(done)
+	if err != nil {
+		return nil, fmt.Errorf("docker exec failed: %w\n%s%s", err, list, diagnostics.String())
+	}
+	if diagnostics.Len() > 0 {
+		log.Infof("Runtime test discovery diagnostics:\n%s", diagnostics.String())
+	}
 
 	// Calculate a subset of tests.
 	tests := strings.Fields(list)

@@ -18,6 +18,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"time"
 
 	"github.com/docker/docker/api/types"
@@ -29,6 +30,10 @@ import (
 type ExecOpts struct {
 	// Env are additional environment variables.
 	Env []string
+
+	// Stderr receives separate stderr output from Exec. A nil writer keeps
+	// stdout and stderr combined.
+	Stderr io.Writer
 
 	// Privileged enables privileged mode.
 	Privileged bool
@@ -75,7 +80,16 @@ func (c *Container) Exec(ctx context.Context, opts ExecOpts, args ...string) (st
 	// the process is running. WaitExitStatus handles early stream closure.
 	// Cancellation closes the connection because the hijacked stream does not
 	// observe the request context.
-	out, outErr := p.Logs()
+	var stdout bytes.Buffer
+	stderr := opts.Stderr
+	if stderr == nil {
+		stderr = &stdout
+	}
+	outErr := p.read(&stdout, stderr)
+	out := ""
+	if outErr == nil {
+		out = stdout.String()
+	}
 	if exitStatus, err := p.WaitExitStatus(ctx); err != nil {
 		return "", err
 	} else if exitStatus != 0 {
@@ -159,7 +173,7 @@ func (p *Process) Logs() (string, error) {
 	return out.String(), nil
 }
 
-func (p *Process) read(stdout, stderr *bytes.Buffer) error {
+func (p *Process) read(stdout, stderr io.Writer) error {
 	_, err := stdcopy.StdCopy(stdout, stderr, p.conn.Reader)
 	return err
 }
