@@ -163,6 +163,29 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 	if fn == nil || fn.Object() == nil || fn.Pkg == nil || fn.Pkg.Pkg != pc.pass.Pkg || len(fn.Blocks) == 0 || pc.inlineHelpers[fn] {
 		return nil
 	}
+	var callback *ssa.Parameter
+	slot := -1
+	for i, param := range fn.Params {
+		if sig, ok := param.Type().Underlying().(*types.Signature); ok {
+			if callback != nil || sig.Params().Len() != 0 {
+				return nil
+			}
+			// A range iterator consumes the yield result but returns none.
+			// Keep its lock-preservation check instead of inlining the helper.
+			if sig.Results().Len() != 0 && !types.Identical(sig.Results(), fn.Signature.Results()) {
+				return nil
+			}
+			callback, slot = param, i
+		}
+	}
+	if callback == nil || slot >= len(call.Call.Args) {
+		return nil
+	}
+	switch call.Call.Args[slot].(type) {
+	case *ssa.MakeClosure, *ssa.Function:
+	default:
+		return nil
+	}
 	var facts lockFunctionFacts
 	pc.importLockFunctionFacts(fn.Object().(*types.Func), &facts)
 	if facts.Ignore {
@@ -190,29 +213,6 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 		return !hasGoto
 	})
 	if hasGoto {
-		return nil
-	}
-	var callback *ssa.Parameter
-	slot := -1
-	for i, param := range fn.Params {
-		if sig, ok := param.Type().Underlying().(*types.Signature); ok {
-			if callback != nil || sig.Params().Len() != 0 {
-				return nil
-			}
-			// A range iterator consumes the yield result but returns none.
-			// Keep its lock-preservation check instead of inlining the helper.
-			if sig.Results().Len() != 0 && !types.Identical(sig.Results(), fn.Signature.Results()) {
-				return nil
-			}
-			callback, slot = param, i
-		}
-	}
-	if callback == nil || slot >= len(call.Call.Args) {
-		return nil
-	}
-	switch call.Call.Args[slot].(type) {
-	case *ssa.MakeClosure, *ssa.Function:
-	default:
 		return nil
 	}
 	called := false
