@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T11:22:10.757Z",
+    "updatedAt": "2026-12-08T11:41:52.131Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,78 @@
     }
   ],
   "nodes": [
+    {
+      "id": "pr:18311",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18311,
+      "title": "Use netip for runsc network configuration",
+      "url": "https://github.com/google/gvisor/pull/18311",
+      "group": "runtime",
+      "status": "open",
+      "summary": "Approved and published. Boot, focused loopback namespace cases and matched-release RPC passed. Three route classification failures were reproduced on the original parent and remain separately tracked. Ayush and Etienne requested.",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
+        "nextAction": "Follow CI and reviewer feedback at the published head.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/c8155182-a4a1-40f2-84d2-045a22bb3626",
+          "https://app.buildbuddy.io/invocation/d0312592-2480-4acd-b399-f0bdd9916185"
+        ]
+      }
+    },
+    {
+      "id": "pr:hermeticbuild/hermetic-llvm:1036",
+      "type": "pr",
+      "repo": "hermeticbuild/hermetic-llvm",
+      "number": 1036,
+      "title": "Add a fallback URL for the musl source archive",
+      "url": "https://github.com/hermeticbuild/hermetic-llvm/pull/1036",
+      "group": "bazel",
+      "status": "open",
+      "summary": "Approved and published. The fallback preserves the verified digest and is used by the hermetic LLVM musl backend. GitHub denied the native reviewer request.",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+        "nextAction": "Follow CI and reviewer feedback at the published head.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "evidence": [
+          "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533"
+        ]
+      }
+    },
+    {
+      "id": "branch:runtime-shard-log-summary",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/runtime-shard-log-summary",
+      "head": "30f2f96e1c78907715d14a9bccc0402896793a51",
+      "title": "Summarize runtime shard selection in test logs",
+      "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "summary": "A single-case PHP smoke shrank from 2,325,601 to 1,283 log bytes. The named case and its passing batch remain visible.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "30f2f96e1c78907715d14a9bccc0402896793a51",
+        "baseHead": "b31d3d6ac7860923abca1e4a996248b71f957dd5",
+        "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
+        "title": "Summarize runtime shard selection in test logs",
+        "requestedAt": "2026-12-08T11:41:52.131Z",
+        "summary": "Open this standalone one-commit PR? One file, 3 additions and 15 deletions.",
+        "body": "The same PHP case passed on BuildBuddy RBE. Its log went from 2,325,601 to 1,283 bytes and still names the executed case. Independent review found no blockers. https://app.buildbuddy.io/invocation/3465fe20-9159-4067-9abd-6158b30ba846"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Publish after source review.",
+        "recheckCondition": "Contributor decision or source change."
+      }
+    },
     {
       "id": "pr:18286",
       "type": "pr",
@@ -4119,21 +4191,22 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T03:40:51.140Z",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
         "disposition": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
         "owner": "root",
-        "sourceHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
-        "nextAction": "Tamir to review the complete amendment. After approval, update the PR, answer the review threads and re-request review.",
+        "sourceHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
+        "nextAction": "Amendment delivered and DCO passed. Replied on both threads and re-requested Ayush. Follow CI and reviewer confirmation.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/14338#pullrequestreview-6239478586",
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402459",
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402470",
           "https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd"
         ],
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T03:40:51.140Z",
-        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -4191,6 +4264,13 @@
           "result": "Runner namespace reexec permission denied before the KVM case",
           "scope": "No KVM case execution, upstream rebase notice, source change or isolation bypass.",
           "nextAction": "Existing owner resolves supported runner admission before drawing behavior conclusions; keep upstream head unchanged."
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "097770c233d7a202e2f1d0463980f4efae3948a4",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Amendment delivered and DCO passed. Replied on both threads and re-requested Ayush. Follow CI and reviewer confirmation.",
+          "publishedHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8"
         }
       },
       "head": "edcb7192b184f16fa222c7edf19b288b29a8a272",
@@ -4255,19 +4335,7 @@
           "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
         }
       },
-      "recheckCondition": "Review, remaining required check, import, or source event.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
-        "head": "097770c233d7a202e2f1d0463980f4efae3948a4",
-        "url": "https://github.com/tamird/gvisor/commit/097770c23",
-        "requestedAt": "2026-12-08T03:40:51.140Z",
-        "title": "Clarify Unix transport release ownership",
-        "summary": "Approve the complete #14338 amendment 097770c23?",
-        "body": "Transport tests and both affected NoGo targets passed. The final commit clarifies in a comment that independently referenced queues remain valid.\n\nValidation https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd",
-        "reviewCommand": "git range-diff edcb7192b^! 097770c23^!"
-      }
+      "recheckCondition": "Review, remaining required check, import, or source event."
     },
     {
       "id": "pr:14237",
@@ -5748,8 +5816,8 @@
       "title": "Use a matched LLVM toolchain for clang-tidy",
       "url": "https://github.com/tamird/gvisor/commit/a907cbd94",
       "group": "release",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T05:17:19.348Z",
+      "status": "Approved; waiting for #18237",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
       "evidence": [
         {
@@ -5770,24 +5838,19 @@
         "sourceHead": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
         "observedAt": "2026-12-08T05:17:19.348Z",
         "disposition": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
-        "nextAction": "Tamir reviews the standalone precursor. Publish after approval and #18237 lands. Keep the per-action Bazel lint migration separately tracked.",
-        "recheckCondition": "Exact source approval and landed #18237.",
+        "nextAction": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges.",
+        "recheckCondition": "#18237 merges or its relevant toolchain inputs change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
           "https://github.com/gvisor/gvisor/pull/18237"
-        ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
-        "baseHead": "78acc7acc9a0a988c2326cef75bda80f69c59723",
-        "url": "https://github.com/tamird/gvisor/commit/a907cbd94",
-        "requestedAt": "2026-12-08T05:17:19.348Z",
-        "title": "Use a matched LLVM toolchain for clang-tidy",
-        "summary": "Approve opening the standalone clang-tidy precursor after #18237 lands?",
-        "body": "Use LLVM to generate the lint database and run its matching clang-tidy. Bazel now materializes generated toolchain headers, and the lint database leaves an existing editor database intact. The strict caller passed on 378 AMD64 and 376 ARM64-target sources using #18237 in qualification. The ARM64 target used an AMD64 driver. Independent review found no remaining blocker.\n\nAMD64 https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3\nARM64 target https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
+        ],
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges."
+        }
       }
     },
     {
@@ -5799,8 +5862,8 @@
       "title": "Add a fallback URL for the musl source archive",
       "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
       "group": "release",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T05:29:44.592Z",
+      "status": "Published as hermeticbuild/hermetic-llvm#1036",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
       "evidence": [
         {
@@ -5817,23 +5880,19 @@
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
         "observedAt": "2026-12-08T05:29:44.592Z",
         "disposition": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
-        "nextAction": "Tamir to review the supplier commit. On approval, open upstream and follow review and release.",
-        "recheckCondition": "Exact approval or upstream change affecting the pinned archive.",
+        "nextAction": "Opened supplier #1036. The hermetic LLVM musl backend still consumes the source archive. Follow native CI and the supplier release.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80",
           "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
-        ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "baseHead": "ed465209766ae8ef5a91a5fa4c5891a7716283e7",
-        "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
-        "requestedAt": "2026-12-08T05:29:44.592Z",
-        "title": "Add a fallback URL for the musl source archive",
-        "summary": "Approve opening the one-commit hermetic-llvm mirror fix?",
-        "body": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin. Both dependent race NoGo targets passed with those bytes. Independent review found no blocker.\n\nValidation https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80"
+        ],
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Opened supplier #1036. The hermetic LLVM musl backend still consumes the source archive. Follow native CI and the supplier release.",
+          "publishedHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c"
+        }
       }
     },
     {
@@ -13235,14 +13294,14 @@
       "title": "Use netip for runsc network configuration",
       "url": "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
       "group": "runtime",
-      "status": "Needs review of adapted source",
+      "status": "Published as google/gvisor#18311",
       "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
-      "updatedAt": "2026-12-08T02:33:34.382Z",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
       "followup": {
         "disposition": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
         "owner": "root",
-        "nextAction": "Review the port of the approved patch through the landed network changes, then open its upstream PR.",
+        "nextAction": "Opened #18311 with numeric loopback constructors. Follow the PR’s new First Pass and existing reviewer requests.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
           "https://app.buildbuddy.io/invocation/4febf773-5f1a-4708-8272-c8ef33940405",
@@ -13250,7 +13309,7 @@
           "https://app.buildbuddy.io/invocation/a0c959c3-a575-4d76-b699-90fc87eab5bb"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
-        "sourceHead": "0668e239adab07c58227a20f193e90e4f6f54a62",
+        "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
         "observedAt": "2026-12-08T02:33:34.382Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -13264,7 +13323,14 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Tamir’s source decision or a change to the conflicting upstream inputs."
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Opened #18311 with numeric loopback constructors. Follow the PR’s new First Pass and existing reviewer requests.",
+          "publishedHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3"
+        }
       },
       "refinement": {
         "before": {
@@ -13273,18 +13339,6 @@
         "after": {
           "head": "0668e239adab07c58227a20f193e90e4f6f54a62"
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-        "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
-        "url": "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
-        "requestedAt": "2026-12-08T02:33:34.382Z",
-        "title": "Use netip for runsc network configuration",
-        "summary": "Approve opening #15730’s adapted runsc follow-up at 0668e239a?",
-        "body": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.\n\nMatched-release RPC qualification https://app.buildbuddy.io/invocation/a0c959c3-a575-4d76-b699-90fc87eab5bb",
-        "reviewCommand": "git range-diff caa135209^! 0668e239a^!"
       }
     },
     {
@@ -13344,31 +13398,29 @@
       "group": "tests",
       "head": "458a40593ac95ac21660137af89d3aca283ec995",
       "ref": "delivery/packetimpact-netip-current",
-      "updatedAt": "2026-12-08T03:30:21.463Z",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "The complete amendment uses the same field comparison for matching and diagnostics. The mapped-address and TTL regression passed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "458a40593ac95ac21660137af89d3aca283ec995",
+        "sourceHead": "e65ac4b30ef2cbb4384047a0315269de5968f79e",
         "observedAt": "2026-12-08T03:30:21.463Z",
         "disposition": "The complete amendment uses the same field comparison for matching and diagnostics. The mapped-address and TTL regression passed.",
-        "nextAction": "Tamir to review the complete amendment. Then update the PR and reply to Ayush.",
-        "recheckCondition": "Exact fork candidate review or a change to the public head.",
+        "nextAction": "Delivered the typed literals and removed Address. Testbench and three affected build targets passed. Replied to Ayush and re-requested his review.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18298#discussion_r4840125069",
+          "https://app.buildbuddy.io/invocation/ac1eee7b-9026-4f27-8ab2-c8d9bc932a17",
+          "https://app.buildbuddy.io/invocation/61ca5a2a-ce8a-47a5-9694-ca2283ec5fb2",
           "https://github.com/gvisor/gvisor/pull/18298#discussion_r4835297445",
           "https://app.buildbuddy.io/invocation/07dc0877-ab03-45a7-856e-ddfc58864313"
-        ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "458a40593ac95ac21660137af89d3aca283ec995",
-        "head": "05360467aad4f838cb9ba20882477eb36b7ace78",
-        "url": "https://github.com/tamird/gvisor/commit/05360467a",
-        "requestedAt": "2026-12-08T03:30:21.463Z",
-        "title": "Make PacketImpact diagnostics use the matching comparison",
-        "summary": "Approve the complete #18298 amendment 05360467a?",
-        "body": "When a captured IPv4 address and a mapped IPv4 expectation match, a TTL mismatch now reports only TTL. The testbench suite passed with the new case in TestLayersDiff. The final candidate adds a comment correction.\n\nValidation https://app.buildbuddy.io/invocation/07dc0877-ab03-45a7-856e-ddfc58864313",
-        "reviewCommand": "git range-diff 458a40593^! 05360467a^!"
+        ],
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "05360467aad4f838cb9ba20882477eb36b7ace78",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Delivered the typed literals and removed Address. Testbench and three affected build targets passed. Replied to Ayush and re-requested his review.",
+          "publishedHead": "e65ac4b30ef2cbb4384047a0315269de5968f79e"
+        }
       }
     },
     {
@@ -97725,10 +97777,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "58185638b6cdd4e5891e9404f1a8952809179051",
+        "sourceHead": "8c328048584a0fc04e1e317de5fbb10c91650b09",
         "observedAt": "2026-12-08T10:06:56.363Z",
         "disposition": "First Pass 4422 found old address APIs in a Go test and a missing direct errno include. The fork amendment fixes both. Exact-head Go tests and NoGo passed, and native Linux passed the filtered multicast cases using the identical C++ source file with hermetic LLVM. Independent review found no blockers.",
-        "nextAction": "Tamir reviews the test-only amendment. Root publishes after approval and follows fresh First Pass.",
+        "nextAction": "Test-only amendment delivered and DCO passed. Follow fresh First Pass and existing reviewers.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
@@ -97744,9 +97796,16 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s decision, changed public head or new review feedback."
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Test-only amendment delivered and DCO passed. Follow fresh First Pass and existing reviewers.",
+          "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
+        }
       },
-      "updatedAt": "2026-11-17T19:04:51.199074+00:00",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -97768,18 +97827,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "58185638b6cdd4e5891e9404f1a8952809179051",
-        "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-        "url": "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-        "requestedAt": "2026-12-08T08:34:36.422Z",
-        "title": "Fix multicast test build failures",
-        "summary": "Amend #16875 to e4b5dc2cf0?",
-        "body": "Use tcpip.FullPrefix in the Go fixture and include <cerrno> in the IPv6 syscall fixture. Go tests and NoGo passed on the proposed commit. Native Linux passed the multicast cases with the same C++ file on the hermetic LLVM overlay. Independent review found no blockers.\n\nGo and NoGo https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6\nNative Linux https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb",
-        "reviewCommand": "git range-diff 58185638b6^! e4b5dc2cf0^!"
       }
     },
     {
@@ -135337,10 +135384,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "15f93efdfba3281849213af191492b455fd6dd52",
+        "sourceHead": "e03a225be1c187121cf9093870b7ea8d5cdcaaca",
         "disposition": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed.",
-        "nextAction": "Tamir reviews the complete amendment, then publish and re-request review.",
-        "recheckCondition": "Tamir’s decision or an upstream head change.",
+        "nextAction": "Amendment delivered and DCO passed. GitHub dismissed the previous approvals; Ayush and Lucas were re-requested and Xin remains requested.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/e03a225be",
           "https://app.buildbuddy.io/invocation/df35dd98-483c-495a-8014-0a451eab0130",
@@ -135362,6 +135409,13 @@
             "https://buildkite.com/gvisor/first-pass/builds/2387#01a206aa-41f8-492a-8fca-637ecce94597"
           ],
           "scope": "Retained source-owner/root terminal observations; not a fresh full-snapshot API read."
+        },
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "e03a225be1c187121cf9093870b7ea8d5cdcaaca",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Amendment delivered and DCO passed. GitHub dismissed the previous approvals; Ayush and Lucas were re-requested and Xin remains requested.",
+          "publishedHead": "e03a225be1c187121cf9093870b7ea8d5cdcaaca"
         }
       },
       "head": "15f93efdfba3281849213af191492b455fd6dd52",
@@ -135380,19 +135434,7 @@
           "postedURL": "https://github.com/google/gvisor/pull/17871#discussion_r4670405475"
         }
       ],
-      "updatedAt": "2026-12-08T02:14:37.375Z",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "15f93efdfba3281849213af191492b455fd6dd52",
-        "head": "e03a225be1c187121cf9093870b7ea8d5cdcaaca",
-        "url": "https://github.com/tamird/gvisor/commit/e03a225be",
-        "requestedAt": "2026-12-08T02:14:37.375Z",
-        "title": "Fix the UDP benchmark’s deprecated address constructors",
-        "summary": "Approve the complete #17871 amendment e03a225be?",
-        "body": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed. The benchmark entry points were compiled but not rerun.\n\nValidation https://app.buildbuddy.io/invocation/df35dd98-483c-495a-8014-0a451eab0130",
-        "reviewCommand": "git range-diff 15f93efdf^! e03a225be^!"
-      }
+      "updatedAt": "2026-12-08T11:41:52.131Z"
     },
     {
       "id": "pr:16660",
@@ -139952,14 +139994,14 @@
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
       "summary": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
-      "updatedAt": "2026-12-08T05:29:44.592Z",
+      "updatedAt": "2026-12-08T11:41:52.131Z",
       "followup": {
         "owner": "root",
         "disposition": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
-        "nextAction": "Await Tamir’s decision on the existing complete amendment, then publish and follow native CI.",
-        "recheckCondition": "Exact approval or a changed public head.",
+        "nextAction": "Delivered with maps.Equal and the Checklocks README paragraph removed. Focused regression and DCO passed; follow First Pass.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
-        "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
+        "sourceHead": "b691f5d7333ac1da22bd43e10b249508393c8929",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -140370,9 +140412,10 @@
         },
         "latestContributorDecision": {
           "outcome": "approved",
-          "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
-          "at": "2026-12-05T22:33:37.567886+00:00",
-          "note": "Tamir exact approval consumed by verified signed/DCO delivery to https://github.com/gvisor/gvisor/pull/18042 at 810adaee5e028ca587f344bdb5daa508c90d5fdd."
+          "head": "44b44758aabd3ffea6db4661c4d3dbe7c71391e4",
+          "at": "2026-12-08T11:41:52.131Z",
+          "note": "Delivered with maps.Equal and the Checklocks README paragraph removed. Focused regression and DCO passed; follow First Pass.",
+          "publishedHead": "b691f5d7333ac1da22bd43e10b249508393c8929"
         },
         "historicalPublications": [
           {
@@ -140419,6 +140462,7 @@
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
         "observedAt": "2026-12-08T05:29:44.592Z",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
           "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
           "https://app.buildbuddy.io/invocation/a9d29a60-ab1d-4d62-94e4-57ce6e892833",
@@ -140542,19 +140586,7 @@
           "label": "Combined fork-only suppression integration",
           "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
-        "head": "44b44758aabd3ffea6db4661c4d3dbe7c71391e4",
-        "url": "https://github.com/tamird/gvisor/commit/44b44758a",
-        "requestedAt": "2026-12-08T02:24:09.116Z",
-        "title": "Amend #18042 with unused annotations only",
-        "summary": "Approve the complete narrowed amendment 44b44758a?",
-        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 earlier NoGo checks passed. The two race targets passed separately with the repaired qualification overlay and the checksum-verified musl archive.\n\nEarlier run https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b\nRace NoGo https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4",
-        "reviewCommand": "git range-diff 363d694af^..4aa3c262c 44b44758a^!"
-      }
+      ]
     },
     {
       "id": "pr:18044",
