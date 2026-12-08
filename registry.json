@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T04:09:08.615Z",
+    "updatedAt": "2026-12-08T04:13:29.221Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -124476,8 +124476,8 @@
       "group": "bazel",
       "status": "open",
       "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
-      "summary": "Exact #16871 cfa7b69821 remains OPEN/MERGEABLE with First Pass and DCO green. The topic changed lines match e1deabd4f; only newer-master MariaDB context differs. Utility placement remains gated on both prerequisite landings.",
+      "updatedAt": "2026-12-08T04:13:29.221Z",
+      "summary": "DCO and First Pass pass. Zach has been requested for his benchmark-image expertise. GitHub confirms the assignment alongside the three existing requests.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -124491,19 +124491,20 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
-        "observedAt": "2026-12-03T18:48:02.009Z",
+        "observedAt": "2026-12-08T04:13:29.221Z",
         "mergeable": "MERGEABLE",
-        "disposition": "Exact #16871 cfa7b69821 remains OPEN/MERGEABLE with First Pass and DCO green. The topic changed lines match e1deabd4f; only newer-master MariaDB context differs. Utility placement remains gated on both prerequisite landings.",
-        "nextAction": "Root follows existing review and actual landing on cfa7b69821; preserve utility placement gate and existing qualification.",
+        "disposition": "DCO and First Pass pass. Zach has been requested for his benchmark-image expertise. GitHub confirms the assignment alongside the three existing requests.",
+        "nextAction": "Follow native review and landing for the approved Hey placement direction.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
           "https://github.com/tamird/gvisor/actions/runs/45330786240",
           "https://github.com/gvisor/gvisor/pull/16871#issuecomment-7131666475",
           "https://buildkite.com/gvisor/first-pass/builds/2650",
-          "https://buildkite.com/gvisor/first-pass/builds/2650#01a20d8e-11f1-4c9f-a90e-7666c0c6704c"
+          "https://buildkite.com/gvisor/first-pass/builds/2650#01a20d8e-11f1-4c9f-a90e-7666c0c6704c",
+          "https://github.com/gvisor/gvisor/pull/16871"
         ],
-        "recheckCondition": "A check completes or a reviewer responds on cfa7b6982.",
+        "recheckCondition": "New review, changed head or merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -192948,9 +192949,9 @@
       "title": "Report client aggregate Iperf bandwidth",
       "owner": "root",
       "head": "67601a14c6ffdf37d7e27a9124170a9d54ef0e12",
-      "updatedAt": "2026-11-28T16:09:58.323579+00:00",
-      "summary": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 and remains open with no comments or reviews. Downstream will wait for upstream acceptance and a compatible BCR release, then revalidate the actual consumer. The BCR currently contains only 3.18.0 and 3.18.0.bcr.1. No downstream deadline justifies maintaining a fork-only backport; retained 3.18 functional/accounting evidence remains historical and is not released-software or throughput proof.",
-      "nextStep": "Wait for upstream acceptance and a compatible BCR release containing the fix, then revalidate the actual consumer. No fork-only downstream backport, stale P64 completion rerun, outreach or new approval question.",
+      "updatedAt": "2026-12-08T04:13:29.221Z",
+      "summary": "Iperf #2137 is open at ee3f2f309 with zero reviews. GitHub returned HTTP 404 when requesting Bruce’s review. BCR still lists only the two 3.18 versions.",
+      "nextStep": "Wait for upstream acceptance and a compatible BCR release, then revalidate the actual downstream consumer.",
       "evidence": [
         {
           "label": "Exact reviewable source and included DCO",
@@ -193054,9 +193055,9 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Supplier sender-completion fix ee3f2f309 is published as esnet/iperf#2137 and remains open with no comments or reviews. Downstream will wait for upstream acceptance and a compatible BCR release, then revalidate the actual consumer. The BCR currently contains only 3.18.0 and 3.18.0.bcr.1. No downstream deadline justifies maintaining a fork-only backport; retained 3.18 functional/accounting evidence remains historical and is not released-software or throughput proof.",
-        "nextAction": "Wait for upstream acceptance and a compatible BCR release containing the fix, then revalidate the actual consumer. No fork-only downstream backport, stale P64 completion rerun, outreach or new approval question.",
-        "recheckCondition": "Upstream #2137 acceptance and availability of a compatible BCR release containing the fix, followed by actual consumer revalidation.",
+        "disposition": "Iperf #2137 is open at ee3f2f309 with zero reviews. GitHub returned HTTP 404 when requesting Bruce’s review. BCR still lists only the two 3.18 versions.",
+        "nextAction": "Wait for upstream acceptance and a compatible BCR release, then revalidate the actual downstream consumer.",
+        "recheckCondition": "The supplier PR advances or BCR publishes a compatible version.",
         "curatedAt": "2026-11-28T16:09:58.323579+00:00",
         "remoteBuild": {
           "run": 45691659853,
@@ -193978,9 +193979,10 @@
           ],
           "choice": "Wait for upstream acceptance and compatible BCR release, then revalidate actual consumer.",
           "reason": "No downstream deadline justifies a maintained fork-only backport."
-        }
+        },
+        "observedAt": "2026-12-08T04:13:29.221Z"
       },
-      "recheckCondition": "Upstream #2137 acceptance and availability of a compatible BCR release containing the fix, followed by actual consumer revalidation.",
+      "recheckCondition": "The supplier PR advances or BCR publishes a compatible version.",
       "settledReviews": [
         {
           "kind": "exception",
@@ -194339,20 +194341,21 @@
       "group": "analysis",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
-      "summary": "Utility-image candidate de5d7ebfb still waits for both #17780 and #16871 to land. Current open heads e845a7bfdd and cfa7b69821 are mergeable with First Pass/DCO green; paired diffs preserve the recorded topic changes. Candidate and prior evidence are unchanged.",
-      "nextStep": "Wait for both prerequisite PRs to land, then recheck the existing utility placement candidate against the landed sources. Preserve current evidence and approval conditions.",
+      "updatedAt": "2026-12-08T04:13:29.221Z",
+      "summary": "The utility-image candidate waits for #16871 and #17780. Zach’s native request on #16871 is verified. #17780’s naming request is implemented and answered; the original reviewer is already requested.",
+      "nextStep": "Recheck the utility-image candidate against both landed prerequisites.",
       "followup": {
         "owner": "root",
-        "disposition": "Utility-image candidate de5d7ebfb still waits for both #17780 and #16871 to land. Current open heads e845a7bfdd and cfa7b69821 are mergeable with First Pass/DCO green; paired diffs preserve the recorded topic changes. Candidate and prior evidence are unchanged.",
-        "nextAction": "Wait for both prerequisite PRs to land, then recheck the existing utility placement candidate against the landed sources. Preserve current evidence and approval conditions.",
-        "recheckCondition": "Actual prerequisite landing or substantive source/review change.",
+        "disposition": "The utility-image candidate waits for #16871 and #17780. Zach’s native request on #16871 is verified. #17780’s naming request is implemented and answered; the original reviewer is already requested.",
+        "nextAction": "Recheck the utility-image candidate against both landed prerequisites.",
+        "recheckCondition": "Both prerequisite PRs land or substantive review changes the agreed route.",
         "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "evidence": [
           "https://github.com/rakyll/hey/pull/348",
           "https://github.com/tamird/gvisor/actions/runs/45999324087",
           "https://github.com/gvisor/gvisor/pull/17780",
-          "https://github.com/gvisor/gvisor/pull/16871"
+          "https://github.com/gvisor/gvisor/pull/16871",
+          "https://github.com/gvisor/gvisor/pull/17780#discussion_r4671115442"
         ],
         "technicalOwner": "approved_delivery_batch",
         "remainingCallersTerminal": {
@@ -194459,7 +194462,8 @@
             "admission": "Passed",
             "replayedFrom": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76"
           }
-        ]
+        ],
+        "observedAt": "2026-12-08T04:13:29.221Z"
       },
       "evidence": [
         {
@@ -194512,7 +194516,8 @@
         }
       ],
       "repo": "google/gvisor",
-      "head": "de5d7ebfbd8bfc31636b4d4f7aa333784f078a74"
+      "head": "de5d7ebfbd8bfc31636b4d4f7aa333784f078a74",
+      "recheckCondition": "Both prerequisite PRs land or substantive review changes the agreed route."
     },
     {
       "id": "investigation:iperf-supplier-sender-completion",
