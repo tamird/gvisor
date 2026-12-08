@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T22:35:36.983241+00:00",
+      "updatedAt": "2026-12-08T22:39:52.945253+00:00",
       "summary": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
       "followup": {
         "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
         "owner": "root",
-        "nextAction": "Follow native CI and re-requested reviewers. The packet atomic follow-up is approved; the independent pidfd and RSEQ conversions are being qualified.",
+        "nextAction": "Follow native CI and packet reviewer requests. Hosted packet and pidfd conversions are qualified. RSEQ’s std::atomic probe hit conflicting kernel and libc timer/signal declarations; systrap C atomics require a Go and assembly ABI layout check.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3179,6 +3179,10 @@
         {
           "label": "Approved source published",
           "url": "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7533111729"
+        },
+        {
+          "label": "Freestanding RSEQ std::atomic header collision",
+          "url": "https://app.buildbuddy.io/invocation/c265815e-09ee-4467-b00c-58e5fa2fb35f"
         }
       ],
       "dcoAmendment": {
@@ -151381,6 +151385,46 @@
           "note": "Exact source approved. Publish after #15064 lands."
         }
       ]
+    },
+    {
+      "id": "branch:pidfd-standard-atomics",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/pidfd-standard-atomics",
+      "head": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+      "title": "Use atomic_ref for the pidfd test futex word",
+      "url": "https://github.com/tamird/gvisor/commit/33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "summary": "The affected leader-notification test passed on native Linux and systrap. All 36 systrap cases passed. An unrelated native setresuid case failed on the same baseline and candidate worker route. Independent review found no blockers.",
+      "updatedAt": "2026-12-08T22:39:52.945253+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+        "nextAction": "Tamir reviews the standalone change. Root publishes after approval.",
+        "recheckCondition": "Contributor decision or source change."
+      },
+      "evidence": [
+        {
+          "label": "Candidate pidfd test results",
+          "url": "https://app.buildbuddy.io/invocation/aca24868-b383-438e-8948-b1c7d84068e8"
+        },
+        {
+          "label": "Unchanged native worker control",
+          "url": "https://app.buildbuddy.io/invocation/8eeb1c5d-7c57-46e1-9300-60b031233896"
+        }
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+        "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
+        "url": "https://github.com/tamird/gvisor/commit/33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+        "title": "Use atomic_ref for the pidfd test futex word",
+        "body": "Acquire-load the kernel-cleared TID through std::atomic_ref. Enable C++20 only for the pidfd test binary.",
+        "summary": "The affected leader-notification test passed on native Linux and systrap. All 36 systrap cases passed. An unrelated native setresuid case failed on the same baseline and candidate worker route. Independent review found no blockers.",
+        "requestedAt": "2026-12-08T22:39:52.945253+00:00"
+      }
     }
   ],
   "edges": [
@@ -196897,5 +196941,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:35:36.983241+00:00"
+  "updatedAt": "2026-12-08T22:39:52.945253+00:00"
 }
