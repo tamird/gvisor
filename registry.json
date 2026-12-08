@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T09:37:54.461Z",
+    "updatedAt": "2026-12-08T09:43:13.625Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12334,19 +12334,21 @@
       "number": 15321,
       "followup": {
         "owner": "root",
-        "disposition": "Konstantin’s approval and the import are bound to the exact source. The sole prior request was to Nayana, who is on hiatus. Lucas is now requested.",
+        "disposition": "Konstantin approved the current head. The code checks are green and maintainer approval is pending. Parth, who added IPv6 iptables test coverage, was added as a native reviewer. Nayana and Lucas stay requested.",
         "sourceHead": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
-        "observedAt": "2026-12-08T05:36:19.472Z",
-        "nextAction": "Follow active networking review and the existing import. Preserve the imported ref and coordinate with its owner before any same-tree sign-off rewrite.",
+        "observedAt": "2026-12-08T09:43:13.625Z",
+        "nextAction": "Root follows maintainer review. Open the approved netfilter follow-up after #15321 lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15321#issuecomment-6286956687",
           "https://github.com/google/gvisor/pull/15598#issuecomment-6306857960",
           "https://github.com/google/gvisor/commit/a9e9db418362cc12913dd3e75fa26285653d1d16",
           "https://github.com/tamird/gvisor/commit/f2a8ca99073d65942e559209b87c9be8606e5849",
           "https://github.com/gvisor/gvisor/pull/17414",
-          "https://github.com/gvisor/gvisor/pull/15321"
+          "https://github.com/gvisor/gvisor/pull/15321",
+          "https://github.com/gvisor/gvisor/pull/15321",
+          "https://github.com/gvisor/gvisor/commit/5b986d1c4"
         ],
-        "recheckCondition": "New native maintainer review, CI or import state.",
+        "recheckCondition": "New qualifying review, changed source/checks, or native merge.",
         "currentDCOAudit": {
           "number": 15321,
           "head": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
@@ -192777,17 +192779,18 @@
       "followup": {
         "owner": "root",
         "implementationOwner": "root",
-        "observedAt": "2026-11-24T05:47:43.330769+00:00",
-        "disposition": "LLVM producer 44774d5 is user-approved with scoped product/caller proof complete, but publication remains blocked on open supplier #236 at 324cf87, its exact parent. Public release v0.22.4 predates both. Downstream gVisor qualification a5d63384e9 (shared caller migration ec0b648d29) is now linked below; upstream gVisor adoption and a permanent fork pin are not approved.",
-        "nextAction": "Root follows actual #236 landing, then the approved producer 44774d5 publication, a compatible supplier release and explicit downstream caller adoption. Keep the gVisor qualification branch separate; no merge, duplicate approval/outreach, upstream gVisor PR or permanent fork pin is inferred.",
-        "recheckCondition": "Actual #236 landing; then approved producer publication and a compatible supplier release, or substantive source/review evidence affecting that sequence.",
+        "observedAt": "2026-12-08T09:43:13.625Z",
+        "disposition": "Supplier #236 is still mergeable with green checks and no submitted reviews. Tamir already asked kiron1 directly in the PR. GitHub returned HTTP 404 when attempting the native review assignment from the contributor account; retain the existing outreach. LLVM producer 44774d5 remains approved and stacked on exact #236. No compatible upstream release has been established.",
+        "nextAction": "Root follows the existing supplier review and merge, then publishes the approved LLVM producer. Downstream adoption waits for a compatible release and its own source review.",
+        "recheckCondition": "Substantive supplier feedback, native merge, or compatible release.",
         "evidence": [
           "https://github.com/tamird/bazel-compile-commands/commit/df68514d2c922a7ecf8026f3954f615ec21251b7",
           "https://github.com/tamird/gvisor/blob/040e89ac391d29bdbc3f5a517eb2ef659055e068/registry.json",
           "https://github.com/kiron1/bazel-compile-commands/pull/236",
           "https://github.com/kiron1/bazel-compile-commands/actions/runs/44807549343",
           "https://github.com/tamird/gvisor/commit/a5d63384e9796eaedcd334be02e7e08a646663a4",
-          "https://github.com/tamird/gvisor/commit/ec0b648d29902032914413f7a132f99b895c1332"
+          "https://github.com/tamird/gvisor/commit/ec0b648d29902032914413f7a132f99b895c1332",
+          "https://github.com/kiron1/bazel-compile-commands/pull/236#issuecomment-7239011508"
         ],
         "publicationQuestionStatus": "Exact 44774d5 publication is approved but prerequisite-blocked by #236; earlier superseded asks stay historical. No new producer-toolchain question.",
         "curatedAt": "2026-11-26T05:43:54.635646+00:00",
