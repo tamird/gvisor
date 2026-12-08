@@ -87,6 +87,9 @@ func (c *Container) ExecTo(ctx context.Context, stdout, stderr io.Writer, opts E
 	// Drain output before inspecting the exit status. If a sink fails,
 	// close the connection before the process can block on more output.
 	if err := p.LogsTo(stdout, stderr); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
 		return err
 	}
 	exitStatus, err := p.WaitExitStatus(ctx)
