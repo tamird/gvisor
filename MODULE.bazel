@@ -13,6 +13,12 @@ bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
 bazel_dep(name = "rules_img", version = "0.3.23")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
+git_override(
+    module_name = "rules_distroless",
+    commit = "af1089c91c36bfc78719b2836c73d374a66ef092",
+    remote = "https://github.com/tamird/rules_distroless.git",
+)
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
 bazel_dep(name = "libbpf", version = "1.7.0.bcr.1")
@@ -96,6 +102,59 @@ use_repo(kernel_headers, "kernel_headers")
 
 ### Repo rules
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "ubuntu_archive_keyring",
+    downloaded_file_path = "ubuntu-archive-keyring.gpg",
+    sha256 = "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    urls = ["https://archive.ubuntu.com/ubuntu/project/ubuntu-archive-keyring.gpg"],
+)
+
+# The integration image uses a single pinned package closure, without running
+# package installation scripts, on both supported architectures.
+image_apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+image_apt.sources_list(
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
+    components = ["main"],
+    gpg_keys = ["@ubuntu_archive_keyring//file:ubuntu-archive-keyring.gpg"],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+    types = ["deb"],
+    uris = ["https://snapshot.ubuntu.com/ubuntu/20260928T000000Z"],
+)
+# Runtime commands used by the integration image's existing end-to-end tests.
+# Keep their complete dependency closure; no package installation scripts run.
+image_apt.install(
+    dependency_set = "integration_test_packages",
+    packages = [
+        # Common package license notices and standard filesystem data.
+        "base-files (= 12ubuntu4.7)",
+        # Interpreter for the existing ping scripts.
+        "bash (= 5.1-6ubuntu1.1)",
+        # /bin/sh for runsc do and container shell commands.
+        "dash (= 0.5.11+git20210903+057cd650a4ed-3build1)",
+        # GNU sleep infinity, stat and ls, plus the other standard file tools.
+        "coreutils (= 8.32-4.1ubuntu1.4)",
+        # Interface configuration in the loopback tests and runsc do.
+        "iproute2 (= 5.15.0-1ubuntu2.2)",
+        # Legacy firewall commands used by runsc do's network setup.
+        "iptables (= 1.8.7-1ubuntu5.2)",
+        # IPv4 and IPv6 connectivity checks in the existing ping scripts.
+        "iputils-ping (= 3:20211215-1ubuntu0.1)",
+        # sysctl enables IPv4 forwarding for nested runsc do network setup.
+        "procps (= 2:3.3.17-6ubuntu2.1)",
+        # unshare is exercised without CAP_SETFCAP by the integration tests.
+        "util-linux (= 2.37.2-4ubuntu3.6)",
+    ],
+)
+use_repo(image_apt, "integration_test_packages")
+
 
 http_archive(
     name = "libpluginstack",
