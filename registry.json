@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:15:10.027991+00:00",
+    "updatedAt": "2026-12-08T14:17:29.282766+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -632,23 +632,26 @@
       "url": "https://github.com/google/gvisor/pull/18275",
       "group": "rbe",
       "status": "open",
-      "head": "6a5d519a192e65f01f502caaceda3fe924089eff",
+      "head": "3781dd979e956b69b7d191ea01cc81dfc61aa81e",
       "followup": {
         "owner": "root",
-        "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
-        "observedAt": "2026-12-08T14:09:12.888793+00:00",
-        "disposition": "The rebased selector passes analysis. The enabled TLDK build fails on the default worker because Bazel make requires GLIBC_2.27. Running the foreign make action on a compatible driver passed that boundary but DPDK compilation still failed.",
-        "nextAction": "Compare the DPDK failure with landed #17444 using the same toolchain and driver. Preserve the verified selector result.",
-        "recheckCondition": "DPDK failure is isolated to the base or the rebased source.",
+        "sourceHead": "3781dd979e956b69b7d191ea01cc81dfc61aa81e",
+        "observedAt": "2026-12-08T14:17:29.282766+00:00",
+        "disposition": "Conflict rebase published. Bazel analysis confirms TLDK is off by default and can be enabled through the shared setting. The musl build on the compatible driver fails with the same recursive errno.h include on master and the rebased candidate. Ryan and Etienne were re-requested after GitHub dismissed their approvals.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests. Keep the independent DPDK build failure visible.",
+        "recheckCondition": "A current-head CI or review result arrives, or the DPDK build error changes.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/3781dd979",
           "https://app.buildbuddy.io/invocation/70e639ea-9153-43f4-bb7b-d22a9099a6ed",
-          "https://app.buildbuddy.io/invocation/0399f24c-3af7-4e4d-af0e-6dd22758e0ef"
-        ]
+          "https://app.buildbuddy.io/invocation/0399f24c-3af7-4e4d-af0e-6dd22758e0ef",
+          "https://app.buildbuddy.io/invocation/63a920d0-157b-46ce-a2ce-3d436bf75ba9",
+          "https://github.com/gvisor/gvisor/pull/18275#issuecomment-7519754574"
+        ],
+        "mergeable": "MERGEABLE"
       },
-      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
+      "updatedAt": "2026-12-08T14:17:29.282766+00:00",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
