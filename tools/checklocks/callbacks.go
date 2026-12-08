@@ -232,8 +232,14 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 					}
 					continue
 				}
-				if c.Call.IsInvoke() || (c.Call.StaticCallee() == nil && c.Call.Value != callback) {
-					if _, builtin := c.Call.Value.(*ssa.Builtin); !builtin {
+				if c.Call.IsInvoke() || c.Call.StaticCallee() == nil {
+					builtin, ok := c.Call.Value.(*ssa.Builtin)
+					if !ok {
+						return nil
+					}
+					switch builtin.Name() {
+					case "len", "cap", "min", "max":
+					default:
 						return nil
 					}
 				}
@@ -254,6 +260,25 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 		return call.Call.Args[slot]
 	}
 	return nil
+}
+
+// callPreservesGuardIdentity admits known operations on mutexes and numeric
+// atomics whose effects cannot replace a pointer used as a callback guard.
+func callPreservesGuardIdentity(fn *types.Func) bool {
+	switch fn.FullName() {
+	case "(*sync.Mutex).Lock", "(*sync.Mutex).Unlock",
+		"(*sync.RWMutex).Lock", "(*sync.RWMutex).Unlock",
+		"(*sync.RWMutex).RLock", "(*sync.RWMutex).RUnlock",
+		"(*gvisor.dev/gvisor/pkg/sync.Mutex).Lock", "(*gvisor.dev/gvisor/pkg/sync.Mutex).Unlock",
+		"(*gvisor.dev/gvisor/pkg/sync.RWMutex).Lock", "(*gvisor.dev/gvisor/pkg/sync.RWMutex).Unlock",
+		"(*gvisor.dev/gvisor/pkg/sync.RWMutex).RLock", "(*gvisor.dev/gvisor/pkg/sync.RWMutex).RUnlock",
+		"(*gvisor.dev/gvisor/pkg/sync.RWMutex).DowngradeLock",
+		"(*gvisor.dev/gvisor/pkg/atomicbitops.Int64).Add",
+		"(*gvisor.dev/gvisor/pkg/atomicbitops.Bool).Load":
+		return true
+	default:
+		return false
+	}
 }
 
 // callbackSlot follows the generic declaration: importers need its contract,
@@ -427,11 +452,14 @@ func (pc *passContext) checkCallback(pos token.Pos, callback ssa.Value, lff *loc
 			}
 			return
 		}
-		result.intersect(ls)
-		if ls.equivalent(result) {
+		// The lock sets agree even when their alias representatives differ.
+		// Keep the caller's lock representation across the zero-call path.
+		next := ls.fork()
+		next.intersectValues(result)
+		if ls.equivalent(next) {
 			return
 		}
-		*ls = *result
+		*ls = *next
 		// A repeat is not a new field use for inferred guard suggestions.
 		checker.observations = nil
 	}

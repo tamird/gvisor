@@ -446,6 +446,14 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
+// forgetStoredValues invalidates future reads without changing evaluated
+// arguments, including deferred arguments captured before the call.
+func (l *lockState) forgetStoredValues() {
+	l.modify()
+	clear(l.stored)
+	l.unknownMemory = true
+}
+
 // returnFrom imports a synchronous callee's effects while preserving the
 // caller's evaluated values, bindings and pending defers.
 func (l *lockState) returnFrom(other *lockState) {
@@ -465,6 +473,12 @@ func (l *lockState) intersect(other *lockState) {
 		return !ok || info.exclusive != otherInfo.exclusive
 	})
 	maps.DeleteFunc(l.aliases, func(key, value string) bool { return other.aliases[key] != value })
+	l.intersectValues(other)
+}
+
+// intersectValues retains the known values shared by both paths.
+func (l *lockState) intersectValues(other *lockState) {
+	l.modify()
 	maps.DeleteFunc(l.bindings, func(key, value ssa.Value) bool { return other.bindings[key] != value })
 	// Once any memory facts disagree, missing entries cannot mean untouched
 	// initial contents. Cached reads that agree remain valid across the join.
