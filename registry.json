@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T12:30:44.818Z",
+    "updatedAt": "2026-12-08T12:50:33.572Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,7 +194,7 @@
       "title": "runsc: preserve cumulative per-container CPU accounting",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
@@ -216,7 +216,7 @@
       "group": "runtime",
       "status": "open",
       "summary": "Approved and published. Boot, focused loopback namespace cases and matched-release RPC passed. Three route classification failures were reproduced on the original parent and remain separately tracked. Ayush and Etienne requested.",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "followup": {
         "owner": "root",
         "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
@@ -267,6 +267,41 @@
       }
     },
     {
+      "id": "branch:partition-local-shard-rotation",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/partition-local-shard-rotation",
+      "head": "6e5da4a3d66d997cde57c25e42b74d65c062b89e",
+      "title": "Keep test shard rotation within its partition",
+      "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
+      "summary": "Keep every test uniquely assigned when partitions use distinct Bazel labels. No extra environment variable is required.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+        "head": "6e5da4a3d66d997cde57c25e42b74d65c062b89e",
+        "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
+        "title": "Keep test shard rotation within its partition",
+        "requestedAt": "2026-12-08T12:50:33.572Z",
+        "summary": "Open this standalone sharding PR?",
+        "body": "Separate Bazel partition labels could duplicate or omit tests. Rotate the shards within each partition. Single-partition behavior is unchanged. Existing tests, NoGo, and independent review passed. All 16 unfiltered PHP actions passed, with the same 21,872 unique PHPT assignments in both filesystem modes.\n\nhttps://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb\nhttps://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5"
+      },
+      "followup": {
+        "owner": "root",
+        "observedAt": "2026-12-08T12:50:33.572Z",
+        "disposition": "The source is on the fork and qualified.",
+        "nextAction": "Tamir reviews the patch. Root opens the upstream PR after approval.",
+        "recheckCondition": "Tamir decision or a conflicting upstream change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb",
+          "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5"
+        ]
+      }
+    },
+    {
       "id": "branch:runtime-discovery-stderr",
       "type": "branch",
       "repo": "tamird/gvisor",
@@ -276,7 +311,7 @@
       "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
       "group": "rbe",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "Keep runsc diagnostics out of the test-name list while preserving Docker exec’s default combined output.",
       "followup": {
         "owner": "root",
@@ -465,7 +500,7 @@
           "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840545217"
         ]
       },
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
@@ -555,7 +590,7 @@
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -4281,7 +4316,7 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
         "disposition": "Ayush identified the remaining stale Endpoint.Close comment. The comment amendment is ready for source review.",
@@ -9100,7 +9135,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the discovery stdout fix independently from private daemon and partition ownership. Reuse the Node pin from #17971 for suite extraction.",
+        "nextAction": "Review the standalone shard change. Continue extraction using the qualified runtime workload.",
         "recheckCondition": "Standalone discovery change is qualified, #17971 changes state, or daemon/suite inputs change.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
@@ -9147,9 +9182,18 @@
           "owner": "root",
           "disposition": "All 16 PHP actions passed across DirectFS and goferfs. Saved logs show 21,872 unique PHPT assignments per mode, with no duplicate assignments or non-PHPT tokens. Both focused utility tests passed.",
           "evidence": "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
+        },
+        "partitionLocalRotation": {
+          "source": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
+          "owner": "root",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb",
+            "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5"
+          ],
+          "disposition": "Existing regression and NoGo passed. Both filesystem modes assigned the same 21,872 PHPT cases exactly once after removing the extra shard-key environment variable."
         }
       },
-      "updatedAt": "2026-12-08T12:30:44.818Z"
+      "updatedAt": "2026-12-08T12:50:33.572Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -10710,9 +10754,9 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "url": "https://github.com/tamird/gvisor/commit/8178e3fe5",
       "group": "bazel",
-      "status": "Approved; waiting for remaining compiler prerequisites",
+      "status": "Approved compiler change; validating systrap prerequisite",
       "summary": "Use the existing declared LLVM toolchain for qualification. The approved compiler branch built zlib and linewriter with shared caching and selected Clang from a declared archive. The current NoGo projection carries the three open prerequisites and passed eight AMD64 tests and the ARM64 sidecar and sysmsg builds.\n\nAMD64 workers using hermetic-llvm 0.8.27 cross-built the nine ARM64 release binaries for both 4 KiB and 64 KiB pages. Each Linux guest booted its packaged Sentry and ran a workload that reported the matching page size. Bazel selected the new llvm-23.1.2-3 compiler archive and compiled all four signal-handler sources with the matching page-size definition.\n\nOn LLVM 0.8.26, the nvproxy parity test failed to start Git on both AMD64 and ARM64. With #17112 and the proposed Bazel driver archives, both workers reached the ABI test and reported that the source index lacked 580.196.07, which #17540 added. Adding its public archive to the index gave each worker 26 passing ABI comparisons and nine skips for unpublished source tags. Each also passed all 35 installer checksum cases with the declared CA bundle.\n\nWith #16507 applied to the LLVM 0.8.26 integration, AMD64 workers built all eight previously failing coverage binaries: runsc and gvisor_sentry for AMD64 and ARM64, each with and without race instrumentation. All eight started, and both Sentry variants on each architecture listed kernel source positions (9,192 on AMD64 and 9,179 on ARM64), with none from excluded packages. Native ARM64 ran the exact two race binaries that QEMU could not start.\n\nLLVM 0.8.26 on native AMD64 and ARM64 ran the full runsc sandbox package. With Eren Akbulut’s #15866 applied to 48f457b4e, AMD64 passed all 126 test records. ARM64 passed 125 and skipped TestOpenReadOnlyTree. All three previously failing route-collection cases, the six new selector tests and master’s netgofer loopback test passed on both. The compiler-only control failed the same three collection cases on each architecture. The pinned netlink decoder puts the IPv4 default in the interface’s route list.\n\nThe other three sandbox targets ran without a filter on 48f457b4e. On each architecture docprocessor passed all nine tests, Go sandboxexec passed 49 of 50 and Python sandboxexec passed 41 of 42, with one skip in each sandboxexec target.\n\nThe LLVM 0.8.26 integration (a81045f73) cross-built two releases on Linux AMD64. Each ran its AArch64 workload as PID 1 under systrap in an emulated guest. With the default 4 KiB release, Linux 7.3.0-rc3 reported 4,096 bytes through both AT_PAGESZ and sysconf. With --//tools/bazeldefs:page_size=64k, Linux 6.8.0-138-generic-64k reported 65,536 through both. Both uncached guest tests exited zero. The earlier 64 KiB guest run used the default 4 KiB release and exited before the workload. The separate Python sandbox test could not write cgroup.subtree_control on either architecture.\n\nOn native AMD64 and ARM64 workers, all 66 tests that previously failed to build reached execution with LLVM 0.8.26. Of those, 61 passed on AMD64 and 60 passed on ARM64. Across the full selection, AMD64 built 3,257 of 3,261 targets and passed 369 of 376 test shards. ARM64 built 3,255 of 3,259 targets and passed 368 of 376 shards, with two other selectors skipped for the platform.\n\nThe four build failures on each architecture were runsc and gvisor_sentry with coverage, each with and without race instrumentation. Both architectures reported failures in the GitHub workflow check, docprocessor, nvproxy driver parity, runsc sandbox, the Python sandbox test, the Go sandbox test and the vDSO test. ARM64 also reported a trace test failure. The workflow check includes the fork’s qualification workflow. On the exact product tree the workflow and ARM64 trace tests passed. All four coverage builds stopped at build_cover.sh:47 because curl was absent. The NVIDIA test could not run git and the vDSO test could not run readelf. Docprocessor and the Go sandbox test could not write cgroup.subtree_control. The runsc sandbox test received EPERM creating a network namespace.\n\nAn AMD64 Linux worker cross-built the ARM64 release with LLVM 0.8.26 at 48f457b4e and linked all three AMD64 sidecars with the caller’s allocator. The nine ARM64 ELF files matched the release manifest. An uncached QEMU test booted a 4 KiB ARM64 guest, started the archived Sentry (SHA-256 prefix 566231c75) under systrap, and ran a static musl program as PID 1. Both AT_PAGESZ and sysconf returned 4,096. The program exited successfully.\n\nThe declared LLVM toolchains replace the Coral GCC installation and supply the sysroot for each target. On a default Linux target, static Go binaries that explicitly require cgo or enable race use the musl sysroot. Ordinary builds and explicitly selected toolchains keep their own libc. With rules_go 0.65.0 on master 79c4fcfce, the integrated change built the nine-file AMD64 release archive. The packaged launcher ran and identified OCI spec 1.2.1. The successful downstream ARM64 build changed both module files. gVisor moved its Linux 6.18 header selection and ten Go override tags to root-only extension usages. The consuming root adopted those settings and gVisor’s three Bazel module overrides, then cross-built all nine release files. With gVisor unchanged, both master and the compiler integration rejected the default consumer at Gazelle evaluation. A follow-up on the same supplier module cross-built the simple seqnum Go archive without consumer overrides. The bare release failed compiling cgroup2 for the shim with undefined stats.Metrics. Adopting only its Gazelle directive restored metrics.pb.go and compiled cgroup2. The release then failed in Nogo importing metric_go_proto. Removing the benchmark override and its patch from the previously successful consuming root preserved all nine ARM64 release file hashes.\n\nWith the supplier extension split already in place, a consuming root using stock rules_go and only the cgroups Gazelle directive built all nine AArch64 release ELFs when gVisor also included #16098. In the matched Nogo check, stock rules_go supplied metric_go_proto.a and failed. The export-only rules_go patch supplied .x and passed. #16098 produced and consumed its own .export file and passed with stock rules_go. The proc-umounter, sentry-prewarmer and fd-parking files matched the fully adopting root byte for byte. The other six ELF files differed, including runsc and its Sentry. This run did not execute those binaries or establish the cause of the differences.\n\nAn uncached ARM64 4 KiB guest then used those exact nine downstream hashes. The launcher ee3551b03 started Sentry 45b67547f under systrap and ran the original static musl probe as PID 1. AT_PAGESZ and sysconf both returned 4,096 and the probe exited 0. This product did not include #17089. The test covered launcher and Sentry startup on the 4 KiB guest.\n\nA three-line downstream MODULE then built all nine Linux ARM64 release files with the same gVisor supplier separation, #16098, stock rules_go and unreleased Gazelle #2513. The consumer declared gVisor and its local source without any go_deps overrides. The same consumer on Gazelle 0.51.3 or on #2513’s immediate parent generated a cgroup2 stats Go library containing only doc.go and failed to compile stats.Metrics. With #2513 the Go library includes the shipped metrics.pb.go and the proto targets are still available. Six release file hashes differ from the prior one-tag integration.\n\nThe same three-line consumer, using unreleased Gazelle #2513 (45c5eebc1), gVisor’s supplier policy changes and #16098, then exercised its own release in a 4 KiB AArch64 guest. The cache-only Bazel build recovered all nine original file hashes with 3,432 remote cache hits and 1,555 internal actions. An uncached QEMU test verified that runsc 245eba16a selected Sentry 2417d9dfc under systrap. The workload ran as PID 1, read 4,096 through both AT_PAGESZ and sysconf, and exited successfully.\n\nThe same three-line external MODULE, with compiler integration a066005a6, built a separate ARM64 release using --@gvisor//tools/bazeldefs:page_size=64k. The cache-only invocation missed. Rebuild f4ab221b-7490-4538-8c1f-42a4cfbf81a8 produced all nine ARM64 ELF files, six with different digests from the 4 KiB release. Uncached remote Bazel test 453b258d-06bc-4b6f-9abb-9e9072894d54 took 13.422 seconds. It booted an emulated AArch64 Ubuntu 6.8.0-138-generic-64k guest; runsc selected Sentry 2f8cca6b6, and guest PID 1 read 65,536 bytes from both AT_PAGESZ and sysconf and exited zero. On 48f457b4e the multicast-disabled and multicast-enabled sandbox tests passed on AMD64 and ARM64. On each architecture 535 Go compilations and 13 links ran uncached in OCI. Firecracker ran the two cases uncached. Earlier OCI test runs stopped at network namespace creation.",
-      "updatedAt": "2026-12-08T00:02:02.636Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "head": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
       "evidence": [
         {
@@ -11654,9 +11698,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
-        "disposition": "The reusable LLVM/RBE projection 3f79e01bf on master 75530d9c9 includes the Bazel 9.3.3 pin. Native AMD64 Go linewriter and C++ proc_util tests passed. BuildBuddy reported 1,255 shared cache hits and 14 remote executions. The production toolchain transition still depends on #16522 and #17444.",
-        "observedAt": "2026-12-07T05:32:00.031Z",
-        "nextAction": "Reuse the refreshed projection for affected qualifications. After #16522 lands, integrate the freestanding link rule into #17067 and validate changed compiler and runtime inputs.",
+        "disposition": "The sidecar and TLDK musl prerequisites landed. The systrap ELF build has a current-base fork candidate.",
+        "observedAt": "2026-12-08T12:50:33.572Z",
+        "nextAction": "Complete #17067 qualification and refresh the compiler integration against landed changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096",
           "https://github.com/tamird/gvisor/actions/runs/43454981075/artifacts/14054775395",
@@ -11700,7 +11744,7 @@
           "owner": "root"
         },
         "technicalOwner": "Compiler migration",
-        "recheckCondition": "#16522 or #17444 changes readiness, or the qualification base/toolchain changes.",
+        "recheckCondition": "Systrap qualification or publication, or a compiler prerequisite change.",
         "curatedAt": "2026-12-08T00:02:02.636Z",
         "allocatorDeclarations": {
           "master": "1354d365857961dfdc73509beb06164d1f264e42",
@@ -27334,7 +27378,7 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
@@ -49278,9 +49322,9 @@
       "title": "Build the runsc sidecars with the C toolchain",
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
-      "status": "open",
-      "updatedAt": "2026-12-08T12:30:44.818Z",
-      "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
+      "summary": "Merged as 9741b7007. The public freestanding rule is available.",
       "evidence": [
         {
           "label": "Latest exact-head review",
@@ -49528,11 +49572,11 @@
       ],
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-24T20:51:36.949756+00:00",
+        "observedAt": "2026-12-08T12:50:33.572Z",
         "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
-        "disposition": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
-        "nextAction": "Lucas and Etienne approved and the maintainer gate, First Pass, and main Buildkite passed on 0487b60f7. Follow actual merge and the private freestanding adapter/import.",
+        "disposition": "Merged as 9741b7007. The public freestanding rule is available.",
+        "nextAction": "Follow #17067 validation and any private import result.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -49558,9 +49602,10 @@
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682285433",
           "https://buildkite.com/gvisor/first-pass/builds/2658#01a20e28-74e2-4ef2-a44b-afbc66e4d452",
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682382293",
-          "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
+          "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923",
+          "https://github.com/gvisor/gvisor/commit/9741b7007"
         ],
-        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
+        "recheckCondition": "Dependent compiler integration or import result.",
         "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
         "qualificationOwner": "approved_rebase_queue",
@@ -91360,8 +91405,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-06T23:53:17.659Z",
-      "summary": "The public head conflicts. The repaired ELF build passed both architecture builds and systrap signal checks. The pinned AMD64 source comparison cleared the original timing gate. The upstream amendment remains blocked by the freestanding link rule in #16522.",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
+      "summary": "The public head conflicts. The replacement uses the landed freestanding rule and retains master’s ELF producer and page layout.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91531,9 +91576,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "observedAt": "2026-12-06T23:53:17.659Z",
-        "disposition": "The public head conflicts. The repaired ELF build passed both architecture builds and systrap signal checks. The pinned AMD64 source comparison cleared the original timing gate. The upstream amendment remains blocked by the freestanding link rule in #16522.",
-        "nextAction": "After #16522 lands, integrate its freestanding rule, preserve the current runtime layout and ELF producer, and requalify changed compiler or runtime inputs before source review.",
+        "observedAt": "2026-12-08T12:50:33.572Z",
+        "disposition": "Independently reviewed fork candidate 65d552baf builds the AMD64 stub with declared LLVM on RBE. The GNU worker failed in glibc headers, and the LLVM baseline selected a compiler driver that injected hosted startup files. Hosted ARM64 driver admission was unavailable.",
+        "nextAction": "Qualify ARM64 via RBE and establish a compatible matched reference for blob and offset comparison before requesting source review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91578,9 +91623,11 @@
           "https://app.buildbuddy.io/invocation/ccae7e36-a7c9-45db-9547-c58556ef49e5",
           "https://app.buildbuddy.io/invocation/2f385de9-75af-48de-8db3-4a42fe72ad9a",
           "https://app.buildbuddy.io/invocation/9798391c-47cc-4aa3-80ad-51b31c5da7f8",
-          "https://app.buildbuddy.io/invocation/45bbc79d-5ed6-443e-ba7f-27a8d1290323"
+          "https://app.buildbuddy.io/invocation/45bbc79d-5ed6-443e-ba7f-27a8d1290323",
+          "https://github.com/tamird/gvisor/commit/65d552baf",
+          "https://app.buildbuddy.io/invocation/a52d9480-704f-46d5-8bd2-1e21711e0143"
         ],
-        "recheckCondition": "#16522 lands or upstream feedback changes the internal compiler contract.",
+        "recheckCondition": "Changed compiler result, runtime check, or published head.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -97930,7 +97977,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T12:30:44.818Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -120431,15 +120478,15 @@
       "title": "Allow the TLDK plugin to link against musl",
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-08T04:06:40.326Z",
-      "summary": "DCO, First Pass and the full pipeline pass. Shailend has approved the exact head. Konstantin, who approved the preceding TLDK build-input change, is now also requested; existing requests remain.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
+      "summary": "Merged as 905542194. TLDK now supports linking against musl.",
       "followup": {
         "owner": "root",
         "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
-        "observedAt": "2026-12-08T04:06:40.326Z",
-        "disposition": "DCO, First Pass and the full pipeline pass. Shailend has approved the exact head. Konstantin, who approved the preceding TLDK build-input change, is now also requested; existing requests remain.",
-        "nextAction": "Follow outstanding maintainer review and landing, then reuse the landed TLDK build path in hermetic qualification.",
+        "observedAt": "2026-12-08T12:50:33.572Z",
+        "disposition": "Merged as 905542194. TLDK now supports linking against musl.",
+        "nextAction": "Reuse the landed TLDK changes in the compiler integration.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -120518,10 +120565,11 @@
           "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
           "https://buildkite.com/gvisor/pipeline/builds/56503",
           "https://buildkite.com/gvisor/first-pass/builds/3979",
-          "https://github.com/gvisor/gvisor/pull/15153"
+          "https://github.com/gvisor/gvisor/pull/15153",
+          "https://github.com/gvisor/gvisor/commit/905542194"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "An additional review, CI result change, or merge.",
+        "recheckCondition": "Dependent compiler integration or import result.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -149576,7 +149624,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-07T22:46:05.881Z",
+      "updatedAt": "2026-12-08T12:50:33.572Z",
       "summary": "Open and mergeable at 1c60760e5. GitHub rejected the native review request for OCI maintainer bduffany with HTTP 404. Three Darwin checks require maintainer approval. The host-profile evidence still shows bind and propagation denials with enforcement active; CUDA and KVM smoke have yet to run.",
       "evidence": [
         {
@@ -149728,10 +149776,12 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow BuildBuddy maintainer review and CI admission. Verify the enforcing setup profile and ordinary-action mount denial before dispatching either device smoke.",
-        "recheckCondition": "Maintainer review or CI admission, or new enforcing-profile evidence.",
+        "nextAction": "Follow maintainer review, CI admission, and the enforcing host-profile proof.",
+        "recheckCondition": "Maintainer review, CI admission, or new enforcing-profile evidence.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
-        "disposition": "Open and mergeable at 1c60760e5. GitHub rejected the native review request for OCI maintainer bduffany with HTTP 404. Three Darwin checks require maintainer approval. The host-profile evidence still shows bind and propagation denials with enforcement active; CUDA and KVM smoke have yet to run."
+        "disposition": "Awaiting BuildBuddy maintainer review. GitHub returned HTTP 404 for native requests to bduffany and dan-stowell. Device smoke requires a reviewed enforcing profile.",
+        "observedAt": "2026-12-08T12:50:33.572Z",
+        "evidence": []
       }
     },
     {
