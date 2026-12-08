@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T06:50:42.989Z",
+    "updatedAt": "2026-12-08T07:02:21.717Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -86664,9 +86664,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T06:50:42.989Z",
-        "disposition": "The creation revision passed VethAdd and VethAddUnnamedPeer on native Linux and systrap/directfs with no skips, on the patch-equivalent hermetic projection 8d1bf3490. The native TestRunner used a mapped-root network namespace on BuildBuddy; compile actions used shared RBE. Forwarding candidate 81c7e8722 checks peer MTU before cloning and preserves the 4-byte VLAN allowance observed for untagged Linux frames.",
-        "nextAction": "Root owns exact-source veth and NoGo qualification (live command 7803). Verify its result, then validate the cutoff and exercise a matched throughput workload routed through an in-sandbox veth, starting with A/A. No upstream amendment is authorized yet.",
+        "observedAt": "2026-12-08T07:02:21.717Z",
+        "disposition": "Candidate 81c7e8722 passed the veth forwarding test and veth NoGo. Netstack NoGo passed on patch-equivalent hermetic projection dfe828871. Creation cases passed native and systrap/directfs. A/A on identical forwarding baseline binary: median 23.88 and 24.02 μs per 32-frame batch; largest paired spread 9.8%. No candidate comparison.",
+        "nextAction": "Root preserves functional qualification and the A/A result. Resume performance comparison only with a materially better-controlled worker placement for the affected veth workload; use the existing broad networking measure as well. Verify the native cutoff above the observed accepted boundary. No upstream amendment is authorized.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -86728,10 +86728,13 @@
           "https://app.buildbuddy.io/invocation/a5c054f1-d2c7-432d-84eb-35a7a414a74d",
           "https://app.buildbuddy.io/invocation/047951ca-e539-4d1b-93b5-f2972aa982ff",
           "https://app.buildbuddy.io/invocation/45730845-c3fd-440a-a5d8-6e4145e98d6b",
-          "https://github.com/tamird/gvisor/commit/81c7e8722"
+          "https://github.com/tamird/gvisor/commit/81c7e8722",
+          "https://app.buildbuddy.io/invocation/f8b9c1b5-addf-45e8-921b-f4e8eb35402f",
+          "https://app.buildbuddy.io/invocation/fac15976-8f32-45f1-9952-db4a2864c201",
+          "https://app.buildbuddy.io/invocation/7790012b-75c9-4e44-b0e5-2169d8864f64"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-source test result, a viable matched veth benchmark, new reviewer feedback or changed public head.",
+        "recheckCondition": "A quiet, independently verified placement for the existing veth fixture; native cutoff receipt; new substantive feedback or changed public head.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
@@ -148790,8 +148793,14 @@
         },
         "qualificationRun": 47223386899,
         "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
-        "nextAction": "Root follows the existing EtiennePerot/relkochta requests and actual native source/check/landing changes.",
-        "recheckCondition": "Substantive native review/source/check or landing event."
+        "nextAction": "Root follows the outstanding maintainer reviews and exact-head import/check updates.",
+        "recheckCondition": "New review, head, check, or import event.",
+        "observedAt": "2026-12-08T07:02:21.717Z",
+        "disposition": "Ryan approved the exact head. Source checks passed. Etienne and Zach are both requested on GitHub; Zach previously changed the same Buildkite hook.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18188",
+          "https://github.com/gvisor/gvisor/commit/a504c5e42b"
+        ]
       },
       "ref": "ci/source-runtime-bzip2-only-20261203"
     },
