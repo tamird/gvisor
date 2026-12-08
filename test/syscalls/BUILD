@@ -1469,6 +1469,11 @@ syscall_test(
 )
 
 syscall_test(
+    exec_properties = {
+        "test.dockerUser": "root",
+        "test.network-enable-ipv6": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
     save = False,
     test = "//test/syscalls/linux:packet_mmap_test",
 )
