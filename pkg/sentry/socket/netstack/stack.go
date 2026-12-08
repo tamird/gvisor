@@ -765,6 +765,11 @@ func (s *Stack) newVeth(ctx context.Context, linkAttrs map[uint16]nlmsg.BytesVie
 		peerEP.Close()
 		return err
 	}
+	// An implicit peer inherits the creation MTU. An explicit peer can
+	// specify its own MTU and otherwise uses the device default.
+	if peerLinkAttrs == nil {
+		peerEP.SetMTU(ep.MTU())
+	}
 	s.unlockSrcAndDst(ctx, dstNs)
 
 	peerDstNs, sysErr := peerStack.lockSrcAndDst(ctx, peerLinkAttrs)
