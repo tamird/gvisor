@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T08:06:45.180Z",
+    "updatedAt": "2026-12-08T08:34:36.422Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -33981,14 +33981,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fa1b424ffda1cecb818adffcaf46cfd3e0fb0028",
-        "observedAt": "2026-11-03T09:56:00.383871+00:00",
-        "disposition": "Waiting for a rules_distroless release containing #294.",
-        "nextAction": "Select the first BCR release with the dpkg status fix and declare the Ubuntu archive signing key in MODULE.bazel. Regenerate and verify the catalog on that source, then compare both image inventories and digests with the qualified images.",
+        "observedAt": "2026-12-08T08:34:36.422Z",
+        "disposition": "The fork pins the pending rules_distroless fix for qualification and declares Canonical’s archive keyring. The signed package repository resolves, and the integration image manifest builds. The snapshot serves compressed indexes; the uncompressed index requests returned 404. The containing BCR release remains outstanding for upstream delivery.",
+        "nextAction": "Root compares both architecture inventories and image digests with the prior qualified images. Check for a BCR release containing rules_distroless #294 before upstream delivery.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294",
           "https://github.com/tamird/gvisor/actions/runs/41540964289/artifacts/13186473194",
           "https://github.com/tamird/gvisor/actions/runs/41525945396/artifacts/13180640411",
-          "https://github.com/tamird/gvisor/actions/runs/41527211267/artifacts/13180720807"
+          "https://github.com/tamird/gvisor/actions/runs/41527211267/artifacts/13180720807",
+          "https://github.com/tamird/gvisor/commit/82533ab417",
+          "https://app.buildbuddy.io/invocation/47524991-51a6-4086-b8b7-aa472d13ffb0",
+          "https://app.buildbuddy.io/invocation/f129f9c3-a94d-411c-ae87-958f7504ad76"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -34002,7 +34005,7 @@
           "owner": "root"
         },
         "technicalOwner": "Image workstream owner",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "recheckCondition": "Inventory and digest comparison, or containing supplier release.",
         "supplierReleaseGate": {
           "owner": "root",
           "headPrefix": "af1089c91c",
@@ -86585,9 +86588,9 @@
         "owner": "root",
         "sourceHead": "0f569cdcb92ad1910bea09b28fa6014ca82b3ad2",
         "providerHead": "dc69062cc3eabdd62732cdabbdf5fcd43dcdc60e",
-        "observedAt": "2026-12-08T07:25:38.313Z",
-        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted.",
-        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
+        "observedAt": "2026-12-08T08:34:36.422Z",
+        "disposition": "First Pass 4423 passed on the published rebase. Manning Lucas and Fabian Vogt are requested.",
+        "nextAction": "Root follows maintainer review and releases the approved ICMP dependent after this PR merges.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16933",
           "https://github.com/gvisor/gvisor/pull/16933",
@@ -97666,9 +97669,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "58185638b6cdd4e5891e9404f1a8952809179051",
-        "observedAt": "2026-12-08T07:25:38.313Z",
-        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted.",
-        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
+        "observedAt": "2026-12-08T08:34:36.422Z",
+        "disposition": "First Pass 4422 found old address APIs in a Go test and a missing direct errno include. The fork amendment fixes both. Exact-head Go tests and NoGo passed, and native Linux passed the filtered multicast cases using the identical C++ source file with hermetic LLVM. Independent review found no blockers.",
+        "nextAction": "Tamir reviews the test-only amendment. Root publishes after approval and follows fresh First Pass.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
@@ -97678,10 +97681,25 @@
           "https://github.com/tamird/gvisor/commit/0a70689c3640ab660307b0548f76087316803748",
           "https://github.com/tamird/gvisor/commit/a158f02b7f62e87e4feb84271aeda7192cbb1a12",
           "https://buildkite.com/gvisor/first-pass/builds/4422",
-          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7509472029"
+          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7509472029",
+          "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+          "https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6",
+          "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge."
+        "recheckCondition": "Tamir’s decision, changed public head or new review feedback.",
+        "contributorReview": {
+          "kind": "amendment",
+          "status": "pending",
+          "baseHead": "58185638b6cdd4e5891e9404f1a8952809179051",
+          "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+          "url": "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+          "requestedAt": "2026-12-08T08:34:36.422Z",
+          "title": "Fix multicast test build failures",
+          "summary": "Amend #16875 to e4b5dc2cf0?",
+          "body": "Use tcpip.FullPrefix in the Go fixture and include <cerrno> in the IPv6 syscall fixture. Go tests and NoGo passed on the proposed commit. Native Linux passed the multicast cases with the same C++ file on the hermetic LLVM overlay. Independent review found no blockers.\n\nGo and NoGo https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6\nNative Linux https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb",
+          "reviewCommand": "git range-diff 58185638b6^! e4b5dc2cf0^!"
+        }
       },
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
       "dcoAmendment": {
