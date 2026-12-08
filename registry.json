@@ -143124,8 +143124,8 @@
       "ref": "review/webhook-published-manifest",
       "head": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
       "status": "open",
-      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
-      "summary": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
+      "updatedAt": "2026-12-08T21:31:47.037224+00:00",
+      "summary": "Ryan requested direct template rendering and removal of the shell digest check. An amended commit is ready for Tamir’s review. Nine digest cases passed, and the rendered template is byte-identical.",
       "evidence": [
         {
           "label": "Delivered equivalent source",
@@ -143139,10 +143139,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
-        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
-        "stage": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
-        "nextAction": "Follow exact-head CI and existing reviewer requests.",
-        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "curatedAt": "2026-12-08T21:31:47.037224+00:00",
+        "stage": "Ryan requested direct template rendering and removal of the shell digest check. An amended commit is ready for Tamir’s review. Nine digest cases passed, and the rendered template is byte-identical.",
+        "nextAction": "Tamir reviews the exact amendment. Root then publishes and notifies Ryan.",
+        "recheckCondition": "Contributor decision or new exact-head feedback.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -143178,7 +143178,7 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
+        "disposition": "Ryan requested direct template rendering and removal of the shell digest check. An amended commit is ready for Tamir’s review. Nine digest cases passed, and the rendered template is byte-identical.",
         "observedAt": "2026-12-08T19:21:14.714042+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
@@ -143194,7 +143194,18 @@
         ],
         "mergeable": "MERGEABLE"
       },
-      "reviewDecision": "CHANGES_REQUESTED"
+      "reviewDecision": "CHANGES_REQUESTED",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "967ca760aa56e5198c32a63a8c1c58a21ab0ef25",
+        "baseHead": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
+        "url": "https://github.com/tamird/gvisor/commit/967ca760aa56e5198c32a63a8c1c58a21ab0ef25",
+        "title": "Amend #16963 to simplify webhook rendering",
+        "body": "Render directly with sed. The selector rejects empty digests because jq -e alone accepts empty strings.",
+        "summary": "Nine selector cases passed and the real template output is byte-identical. Independent review found no blocker.\n\ngit range-diff 002dd6687^! 967ca760a^!",
+        "requestedAt": "2026-12-08T21:31:47.037224+00:00"
+      }
     },
     {
       "id": "pr:18218",
@@ -196701,5 +196712,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:22:57.986927+00:00"
+  "updatedAt": "2026-12-08T21:31:47.037224+00:00"
 }
