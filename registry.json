@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:32:40.101Z",
+    "updatedAt": "2026-12-08T01:39:34.749Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139656,13 +139656,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "Computed interface keys now use evaluated operands in the fork revision. The updated fixture changes the value without changing its dynamic type. Mutable keys and map entries across unmodeled writes still need a conservative identity boundary.",
-      "updatedAt": "2026-12-08T01:30:03.482Z",
+      "summary": "The updated Checklocks fixture passed on hermetic integration 718883fa9, including changed computed keys, unchanged field reads, and replacing an entry while retaining an earlier lookup. The preceding unbounded version ran out of worker memory during standard-library analysis before reaching the fixture.",
+      "updatedAt": "2026-12-08T01:39:34.749Z",
       "followup": {
         "owner": "root",
-        "disposition": "Computed interface keys now use evaluated operands in the fork revision. The updated fixture changes the value without changing its dynamic type. Mutable keys and map entries across unmodeled writes still need a conservative identity boundary.",
-        "nextAction": "Consume the focused fixture result, then address unmodeled mutations before source review.",
-        "recheckCondition": "BuildBuddy 70536e6f completes or a sound mutation boundary is ready.",
+        "disposition": "The updated Checklocks fixture passed on hermetic integration 718883fa9, including changed computed keys, unchanged field reads, and replacing an entry while retaining an earlier lookup. The preceding unbounded version ran out of worker memory during standard-library analysis before reaching the fixture.",
+        "nextAction": "Handle mutation by opaque calls and map delete or clear before requesting source review. Reuse the passing focused results for the covered cases.",
+        "recheckCondition": "A conservative mutation boundary and its regression evidence, or an upstream source change.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140122,10 +140122,12 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T01:30:03.482Z",
+        "observedAt": "2026-12-08T01:39:34.749Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833701403",
-          "https://app.buildbuddy.io/invocation/70536e6f-abed-4dcc-a596-31f12e95518a"
+          "https://github.com/tamird/gvisor/commit/718883fa9",
+          "https://app.buildbuddy.io/invocation/ef7f0d98-ba3c-40a6-9bdd-d8922a77ad8e",
+          "https://app.buildbuddy.io/invocation/00c5ce83-b191-40b8-91dd-220c56931a18"
         ]
       },
       "settledReviews": [
