@@ -14,6 +14,13 @@ vm.runInContext(source.slice(0, -'start();\n'.length), context, { filename: 'app
 context.candidateRegistry = JSON.parse(bytes['registry.json']);
 context.candidateSnapshot = JSON.parse(bytes['github-status.json']);
 vm.runInContext('validateRegistry(candidateRegistry, { authoring: true }); validateSnapshot(candidateSnapshot, candidateRegistry);', context);
+for (const node of [...context.candidateRegistry.nodes, ...(context.candidateRegistry.investigations ?? [])]) {
+  for (const field of ['contributorReview', 'additionalReviews']) {
+    if (Object.hasOwn(node.followup ?? {}, field)) {
+      throw new Error(`Move followup.${field} to the top-level record: ${node.id}`);
+    }
+  }
+}
 const nodes = vm.runInContext("registryNodes(candidateRegistry)", context);
 const prURLs = new Set(nodes.filter(node => node.type === 'pr').map(node => node.url));
 for (const node of nodes) {
