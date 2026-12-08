@@ -3599,8 +3599,8 @@ struct VethRequest GetVethRequest(uint32_t seq, const char* ifname_first,
     addattr(&req.hdr, sizeof(req), IFLA_LINKINFO, nullptr, 0);
     addattr(&req.hdr, sizeof(req), IFLA_INFO_KIND, "veth", 4);
     struct rtattr* veth_data = NLMSG_TAIL(&req.hdr);
-    {
-      addattr(&req.hdr, sizeof(req), IFLA_INFO_DATA, NULL, 0);
+    if (ifname_second != nullptr) {
+      addattr(&req.hdr, sizeof(req), IFLA_INFO_DATA, nullptr, 0);
       struct rtattr* peer_data = NLMSG_TAIL(&req.hdr);
       {
         struct ifinfomsg ifm = {};
@@ -4053,12 +4053,15 @@ TEST(NetlinkRouteTest, VethAddUnnamedPeer) {
 
   FileDescriptor fd =
       ASSERT_NO_ERRNO_AND_VALUE(NetlinkBoundSocket(NETLINK_ROUTE));
+  constexpr uint32_t mtu = 3000;
   VethRequest named_req = GetVethRequest(kSeq, "veth5", "vethp");
+  addattr(&named_req.hdr, sizeof(named_req), IFLA_MTU, &mtu, sizeof(mtu));
   ASSERT_NO_ERRNO(
       NetlinkRequestAckOrError(fd, kSeq, &named_req, named_req.hdr.nlmsg_len));
 
-  VethRequest req = GetVethRequest(kSeq + 1, "vethdev", "");
-  EXPECT_NO_ERRNO(
+  VethRequest req = GetVethRequest(kSeq + 1, "vethdev", nullptr);
+  addattr(&req.hdr, sizeof(req), IFLA_MTU, &mtu, sizeof(mtu));
+  ASSERT_NO_ERRNO(
       NetlinkRequestAckOrError(fd, kSeq + 1, &req, req.hdr.nlmsg_len));
 
   std::vector<Link> links = ASSERT_NO_ERRNO_AND_VALUE(DumpLinks(fd));
@@ -4069,6 +4072,11 @@ TEST(NetlinkRouteTest, VethAddUnnamedPeer) {
   }
   EXPECT_EQ(link_kinds["vethdev"], "veth");
   EXPECT_EQ(link_kinds["veth0"], "veth");
+  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "vethdev")).mtu,
+            mtu);
+  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth0")).mtu, mtu);
+  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth5")).mtu, mtu);
+  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "vethp")).mtu, 1500);
 }
 
 // Returns whether a socket can bind to addr. Linux allows that only once addr
