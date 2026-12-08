@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T22:39:52.945253+00:00",
-      "summary": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
+      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
+      "summary": "Native cpplint rejected chrono. The proposed amendment uses the existing monotonic timer helper. Both 19-case packet suites passed along with cpplint and clang-format.",
       "followup": {
         "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
         "owner": "root",
-        "nextAction": "Follow native CI and packet reviewer requests. Hosted packet and pidfd conversions are qualified. RSEQ’s std::atomic probe hit conflicting kernel and libc timer/signal declarations; systrap C atomics require a Go and assembly ABI layout check.",
+        "nextAction": "Tamir reviews the narrow lint amendment; root publishes after approval.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3041,8 +3041,8 @@
         "sourceHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T21:02:36.679323+00:00",
-        "recheckCondition": "Native CI, new review, or separate atomic qualification outcome.",
-        "curatedAt": "2026-12-08T22:35:36.983241+00:00",
+        "recheckCondition": "Contributor decision or exact-head feedback.",
+        "curatedAt": "2026-12-08T22:55:41.659862+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -3183,6 +3183,10 @@
         {
           "label": "Freestanding RSEQ std::atomic header collision",
           "url": "https://app.buildbuddy.io/invocation/c265815e-09ee-4467-b00c-58e5fa2fb35f"
+        },
+        {
+          "label": "Native and systrap packet targets after lint correction",
+          "url": "https://app.buildbuddy.io/invocation/5b7a3005-ca70-4cbb-babc-d771f3c27b00"
         }
       ],
       "dcoAmendment": {
@@ -3244,7 +3248,18 @@
           "at": "2026-12-08T22:22:09.523412+00:00",
           "note": "Published as 002fc7b56; native DCO passed. https://github.com/gvisor/gvisor/pull/15064#issuecomment-7533111729"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
+        "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+        "url": "https://github.com/tamird/gvisor/commit/8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
+        "title": "Amend #15064 to fix the chrono lint failure",
+        "body": "Use the existing Now(CLOCK_MONOTONIC) test helper and keep the ten-second timeout and acquire polling.",
+        "summary": "Clang-format, cpplint, native and systrap passed. Independent review found no issues.\n\ngit range-diff 002fc7b568^! 8f49ef712d^!",
+        "requestedAt": "2026-12-08T22:55:41.659862+00:00"
+      }
     },
     {
       "id": "pr:15062",
@@ -151341,14 +151356,16 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-08T22:22:09.523412+00:00",
+      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
       "status": "open",
       "summary": "Declared NVIDIA source archives for ABI checks. DCO passed; Ayush and Nirbhay requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
-        "nextAction": "Follow exact-head CI and both reviewers.",
-        "recheckCondition": "CI completion, review, or landing."
+        "nextAction": "Regenerate pins and licensing records, then qualify both ABI targets.",
+        "recheckCondition": "The exact-source pin generator completes.",
+        "stage": "First Pass ABI tests found new supported drivers missing from the source index. The canonical updater is running.",
+        "curatedAt": "2026-12-08T22:55:41.659862+00:00"
       }
     },
     {
@@ -151398,13 +151415,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/pidfd-standard-atomics",
-      "head": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+      "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
       "title": "Use atomic_ref for the pidfd test futex word",
       "url": "https://github.com/tamird/gvisor/commit/33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
       "group": "bazel",
-      "status": "Contributor review requested",
+      "status": "Delivered as #18334",
       "summary": "The affected leader-notification test passed on native Linux and systrap. All 36 systrap cases passed. An unrelated native setresuid case failed on the same baseline and candidate worker route. Independent review found no blockers.",
-      "updatedAt": "2026-12-08T22:39:52.945253+00:00",
+      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
@@ -151421,16 +151438,42 @@
           "url": "https://app.buildbuddy.io/invocation/8eeb1c5d-7c57-46e1-9300-60b031233896"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
-        "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
-        "url": "https://github.com/tamird/gvisor/commit/33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
-        "title": "Use atomic_ref for the pidfd test futex word",
-        "body": "Acquire-load the kernel-cleared TID through std::atomic_ref. Enable C++20 only for the pidfd test binary.",
-        "summary": "The affected leader-notification test passed on native Linux and systrap. All 36 systrap cases passed. An unrelated native setresuid case failed on the same baseline and candidate worker route. Independent review found no blockers.",
-        "requestedAt": "2026-12-08T22:39:52.945253+00:00"
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+          "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
+          "url": "https://github.com/tamird/gvisor/commit/33fe2f845ef2d5f9c9fafc1b1d0d2376a629693d",
+          "title": "Use atomic_ref for the pidfd test futex word",
+          "body": "Acquire-load the kernel-cleared TID through std::atomic_ref. Enable C++20 only for the pidfd test binary.",
+          "summary": "The affected leader-notification test passed on native Linux and systrap. All 36 systrap cases passed. An unrelated native setresuid case failed on the same baseline and candidate worker route. Independent review found no blockers.",
+          "requestedAt": "2026-12-08T22:39:52.945253+00:00",
+          "outcome": "approved",
+          "at": "2026-12-08T22:55:41.659862+00:00",
+          "note": "Published as #18334; exact native DCO passed."
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "pr:18334",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18334,
+      "ref": "review/pidfd-standard-atomics",
+      "title": "Use atomic_ref for the pidfd test futex word",
+      "url": "https://github.com/google/gvisor/pull/18334",
+      "group": "bazel",
+      "status": "open",
+      "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
+      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
+      "summary": "Pidfd futex word uses std::atomic_ref. DCO passed; Milan and Ryan requested.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "bd0145ddcc8e689665c8895640b45926ca1f1552",
+        "nextAction": "Follow native CI and review.",
+        "recheckCondition": "CI completion or review feedback."
       }
     }
   ],
@@ -196948,5 +196991,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:41:09.454711+00:00"
+  "updatedAt": "2026-12-08T22:55:41.659862+00:00"
 }
