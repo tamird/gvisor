@@ -170,9 +170,14 @@ func TestSignalingNaN(t *testing.T) {
 	samples := []amplitude{amplitude(math.Float32frombits(positive)), amplitude(math.Float32frombits(negative))}
 	var restored []amplitude
 	roundTrip(&samples, &restored)
-	for i, x := range samples {
-		if got, want := math.Float32bits(float32(restored[i])), math.Float32bits(float32(x)); got != want {
-			t.Errorf("sample %d: got %#08x, want %#08x", i, got, want)
+	array := [2]amplitude(samples)
+	var restoredArray [2]amplitude
+	roundTrip(&array, &restoredArray)
+	for _, values := range [][]amplitude{restored, restoredArray[:]} {
+		for i, x := range samples {
+			if got, want := math.Float32bits(float32(values[i])), math.Float32bits(float32(x)); got != want {
+				t.Errorf("sample %d: got %#08x, want %#08x", i, got, want)
+			}
 		}
 	}
 
@@ -182,9 +187,13 @@ func TestSignalingNaN(t *testing.T) {
 		m := map[int]coefficient{0: coefficient(complex(math.Float32frombits(want[0]), math.Float32frombits(want[1])))}
 		var out map[int]coefficient
 		roundTrip(&m, &out)
-		z := out[0]
-		if got := [2]uint32{math.Float32bits(real(z)), math.Float32bits(imag(z))}; got != want {
-			t.Errorf("complex bits: got %#08x, want %#08x", got, want)
+		inArray := [1]coefficient{m[0]}
+		var outArray [1]coefficient
+		roundTrip(&inArray, &outArray)
+		for _, z := range []coefficient{out[0], outArray[0]} {
+			if got := [2]uint32{math.Float32bits(real(z)), math.Float32bits(imag(z))}; got != want {
+				t.Errorf("complex bits: got %#08x, want %#08x", got, want)
+			}
 		}
 	}
 }
