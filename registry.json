@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-06T07:44:58.508099+00:00",
+    "registryDate": "2026-12-08T01:01:10.430Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -12637,8 +12637,8 @@
       "group": "bazel",
       "status": "open",
       "head": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-      "updatedAt": "2026-12-07T22:44:29.440Z",
-      "summary": "First Pass and DCO passed on the rebased head. GitHub shows requests for Ryan, fvoznika, and rexren-gif.",
+      "updatedAt": "2026-12-08T01:01:10.430Z",
+      "summary": "Ryan requested changes on 4c00d64a2. He reproduced the foreign-architecture analysis failure in the Make build path and confirmed the C++ worker-selection issue.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -12849,52 +12849,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "First Pass and DCO passed on the rebased head. GitHub shows requests for Ryan, fvoznika, and rexren-gif.",
-        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
+        "observedAt": "2026-12-08T01:01:10.430Z",
+        "disposition": "Ryan requested changes on 4c00d64a2. He reproduced the foreign-architecture analysis failure in the Make build path and confirmed the C++ worker-selection issue.",
+        "nextAction": "Simplify the transitions, remove with_cfg and NoGo changes, and keep the architecture suites with the CI configuration that can run them. Verify the existing Make query path on both architectures.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/b3cf8596d",
-          "https://github.com/tamird/gvisor/actions/runs/43095873400",
-          "https://github.com/tamird/gvisor/actions/runs/42301517765",
-          "https://github.com/tamird/gvisor/actions/runs/43104647743",
-          "https://github.com/tamird/gvisor/actions/runs/43104647743/artifacts/13896029325",
-          "https://app.buildbuddy.io/invocation/5e3089fa-6572-430a-8319-6ec6025ec652",
-          "https://github.com/tamird/gvisor/actions/runs/43113944714/artifacts/13897134374",
-          "https://github.com/tamird/gvisor/actions/runs/43357603160/artifacts/14007455660",
-          "https://github.com/tamird/gvisor/commit/d41dcb174",
-          "https://github.com/tamird/gvisor/actions/runs/43444337726/artifacts/14046792777",
-          "https://github.com/tamird/gvisor/actions/runs/43445509908",
-          "https://github.com/tamird/gvisor/actions/runs/43445509908/job/131953787869",
-          "https://github.com/tamird/gvisor/actions/runs/43445509908/artifacts/14049275038",
-          "https://github.com/tamird/gvisor/actions/runs/43447545779/artifacts/14049705237",
-          "https://github.com/gvisor/gvisor/pull/15370",
-          "https://github.com/tamird/gvisor/commit/70c6454fef55f460afb8d0bcbe977cacbaeff07b",
-          "https://github.com/tamird/gvisor/commit/5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
-          "https://buildkite.com/gvisor/first-pass/builds/1450",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d400-48c6-896b-d1660b7369be",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d401-4c60-b796-f2be5159600a",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d402-437d-b2fa-ec92aa024dd6",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d402-47df-8702-3d6438dc0cfa",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d404-4281-8337-4d1277c9e22f",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d405-4b0a-a98a-0d89864c7de0",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d406-48cd-a627-cdb86a4eafd1",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d406-499f-906a-3316f5667598",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d406-4c2f-8a3d-c16de1e1e6b2",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d407-406e-992a-0a8dd217d8c8",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d407-45da-a0e7-1e94d293cab8",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d407-4488-85b1-b5c9ace7a94a",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d407-4de3-a346-41a04b0c26bf",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d407-441f-b289-a714d34eb3a8",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d408-4867-83d9-86a7bbec810d",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d408-412c-a9f2-46dbcf2c7f50",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d408-4fcf-bd15-85eb8ac061b1",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d409-43f2-8b56-6739eca898a9",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d409-4a6a-9f04-bce0055caf47",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d409-4570-94cf-9a6cbfcc143e",
-          "https://buildkite.com/gvisor/first-pass/builds/1450#01a1ead1-d40a-40f1-9b76-c302dda681a9"
+          "https://github.com/gvisor/gvisor/pull/15370#pullrequestreview-6231818271"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New review, check result, or published head change.",
+        "recheckCondition": "Review the reduced patch with both architecture CI lanes and the Make query results.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -90380,8 +90342,8 @@
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "Rebased in 32b85608b onto deb6b3ea1.\n\nWriting 1 to ipv4/ip_forward through a second proc mount left the first mount reporting 0. The same happened with ipv6/conf/all/forwarding. Both mounts were in the same network namespace; each proc inode kept its own copy of the last value written.",
+      "updatedAt": "2026-12-08T01:01:10.430Z",
+      "summary": "Prepared 103988d3f with the plugin forwarding getter and the proc mount restore assertion. The first qualification exposed an ambient compiler failure and an incorrect systrap label. The hermetic retry uses 41084e50c.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -90415,18 +90377,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6cf24e63040edc784a04ccc845636b30203f5246",
-        "observedAt": "2026-11-17T19:04:53.479529+00:00",
-        "disposition": "The published single-commit rebase 32b85608b applies to deb6b3ea1 and GitHub reports it is mergeable.",
-        "nextAction": "Review the rebased mount forwarding test. Both fields added to TestStack on master are present. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "observedAt": "2026-12-08T01:01:10.430Z",
+        "disposition": "Prepared 103988d3f with the plugin forwarding getter and the proc mount restore assertion. The first qualification exposed an ambient compiler failure and an incorrect systrap label. The hermetic retry uses 41084e50c.",
+        "nextAction": "Verify the plugin build and focused native and systrap cases, then review the full amended patch.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/32b85608b",
-          "https://github.com/google/gvisor/pull/17051",
-          "https://github.com/gvisor/gvisor/pull/17051",
-          "https://github.com/tamird/gvisor/commit/32b85608b36ff7aa43ffac9d702a24bf008cb111",
-          "https://github.com/tamird/gvisor/commit/6cf24e63040edc784a04ccc845636b30203f5246"
+          "https://github.com/gvisor/gvisor/pull/17051#pullrequestreview-6231416271",
+          "https://github.com/tamird/gvisor/commit/103988d3f",
+          "https://app.buildbuddy.io/invocation/b14f4c83-de94-480a-952c-09a4da3a1229"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "BuildBuddy invocation b14f4c83 completes or the upstream head changes."
       },
       "dcoAmendment": {
         "oldHead": "32b85608b36ff7aa43ffac9d702a24bf008cb111",
