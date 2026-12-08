@@ -81,8 +81,8 @@ type lockState struct {
 	// valueIDs allocates deterministic identifiers for SSA values across forks.
 	valueIDs *valueIDAllocator
 
-	// loaded records evaluated values independently of subsequent stores.
-	loaded map[*ssa.UnOp]valueIdentity
+	// loaded records evaluated reads independently of subsequent stores.
+	loaded map[ssa.Value]valueIdentity
 
 	// defers are the stack of defers that have been pushed.
 	defers []*ssa.Defer
@@ -132,7 +132,7 @@ func newLockState() *lockState {
 		stored:        make(map[string]valueIdentity),
 		memoryIDs:     new(atomic.Uint64),
 		valueIDs:      &valueIDAllocator{ids: make(map[ssa.Value]uint64)},
-		loaded:        make(map[*ssa.UnOp]valueIdentity),
+		loaded:        make(map[ssa.Value]valueIdentity),
 		defers:        make([]*ssa.Defer, 0),
 		refs:          &refs,
 	}
@@ -467,6 +467,30 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
+// interfaceMapEntry identifies the storage associated with an evaluated key.
+func (l *lockState) interfaceMapEntry(m, key ssa.Value) string {
+	base, _ := l.valueAndObject(m)
+	return fmt.Sprintf("&(%s[%s])", base, l.mapKey(key))
+}
+
+func (l *lockState) loadMapEntry(inst *ssa.Lookup) {
+	if types.IsInterface(inst.Index.Type()) {
+		value := l.loadValue(l.interfaceMapEntry(inst.X, inst.Index), nil)
+		l.modify()
+		l.loaded[inst] = value
+	}
+}
+
+func (l *lockState) storeMapEntry(inst *ssa.MapUpdate) {
+	if types.IsInterface(inst.Key.Type()) {
+		addr := l.interfaceMapEntry(inst.Map, inst.Key)
+		key, obj := l.valueAndObject(inst.Value)
+		value := valueIdentity{key: key, object: obj, mapKey: l.specialMapKey(inst.Value)}
+		l.modify()
+		l.stored[addr] = value
+	}
+}
+
 // returnFrom imports a synchronous callee's effects while preserving the
 // caller's evaluated values, bindings and pending defers.
 func (l *lockState) returnFrom(other *lockState) {
@@ -491,7 +515,7 @@ func (l *lockState) intersect(other *lockState) {
 	// initial contents. Cached reads that agree remain valid across the join.
 	l.unknownMemory = l.unknownMemory || other.unknownMemory || !maps.Equal(l.stored, other.stored)
 	maps.DeleteFunc(l.stored, func(key string, value valueIdentity) bool { return other.stored[key] != value })
-	maps.DeleteFunc(l.loaded, func(key *ssa.UnOp, value valueIdentity) bool { return other.loaded[key] != value })
+	maps.DeleteFunc(l.loaded, func(key ssa.Value, value valueIdentity) bool { return other.loaded[key] != value })
 }
 
 // equivalent includes the facts and pending work that can affect analysis of
@@ -723,14 +747,16 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 		s, _ := l.valueAndObject(x.X)
 		return fmt.Sprintf("&(%s[%s])", s, l.indexKey(x.Index)), nil
 	case *ssa.Lookup:
-		s, _ := l.valueAndObject(x.X)
-		index := l.bound(x.Index)
-		if types.IsInterface(index.Type()) {
-			return fmt.Sprintf("%s[%s]", s, l.mapKey(index)), nil
+		if value, ok := l.loaded[x]; ok && !x.CommaOk {
+			return value.key, value.object
 		}
-		i, _ := l.valueAndObject(index)
+		s, _ := l.valueAndObject(x.X)
+		i, _ := l.valueAndObject(x.Index)
 		return fmt.Sprintf("%s[%s]", s, i), nil
 	case *ssa.Extract:
+		if value, ok := l.loaded[l.bound(x.Tuple)]; ok && x.Index == 0 {
+			return value.key, value.object
+		}
 		s, _ := l.valueAndObject(x.Tuple)
 		return fmt.Sprintf("%s[%d]", s, x.Index), nil
 	}
