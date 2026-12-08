@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:06:56.363Z",
+    "updatedAt": "2026-12-08T10:15:23.661Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -116525,10 +116525,10 @@
       "followup": {
         "sourceHead": "e2a0f9e6bd1892d62ba2471b9d27926adc7af305",
         "owner": "root",
-        "nextAction": "Root follows First Pass 4438 and native review on the published source.",
+        "nextAction": "Root follows native review and import.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T09:50:51.414Z",
-        "recheckCondition": "Terminal First Pass, substantive review, changed public head, or import.",
+        "observedAt": "2026-12-08T10:15:23.661Z",
+        "recheckCondition": "Substantive feedback, changed source or checks, or import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17294",
           "https://github.com/tamird/gvisor/commit/580909068b883b6f191337e638028d5fffb297a5",
@@ -116566,7 +116566,7 @@
             }
           }
         ],
-        "disposition": "Patch-equivalent rebase published to clear the quota-rejected First Pass 1572. Three AMD64 marshal and generated ABI tests passed; both generated targets built for ARM64. DCO is green, new First Pass 4438 is pending, Fabian and Xin remain requested, and the PR notice is posted."
+        "disposition": "First Pass 4438 passed on e2a0f9e6bd after the patch-equivalent rebase. DCO is green and Fabian and Xin remain requested."
       },
       "dcoAmendment": {
         "oldHead": "580909068b883b6f191337e638028d5fffb297a5",
@@ -135493,11 +135493,11 @@
       "summary": "Published 25eb0800a after both AMD64 Bazel targets passed and all nine benchmarks completed ten iterations. Both of relkochta’s inline comments received replies and his review was requested again.",
       "followup": {
         "owner": "root",
-        "sourceHead": "25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
-        "observedAt": "2026-12-01T19:33:30.903864+00:00",
-        "disposition": "Published 25eb0800a after both AMD64 Bazel targets passed and all nine benchmarks completed ten iterations. Both of relkochta’s inline comments received replies and his review was requested again.",
-        "nextAction": "Follow the requested reviews and CI on 25eb0800a.",
-        "recheckCondition": "A reviewer responds or checks change on 25eb0800a.",
+        "sourceHead": "e8b260ef58eae61d7a4c4b715e59952bec550d0f",
+        "observedAt": "2026-12-08T10:15:23.661Z",
+        "disposition": "Required main build 56501 ended after six jobs timed out in the old post-command cleanup. The unchanged benchmark patch was rebased to pick up the current hook, which removes the old make clean/bazel-shutdown path. Marshal tests and all exercised one-iteration benchmark cases passed on AMD64. GitHub still reports APPROVED; DCO is green and First Pass 4441 is pending.",
+        "nextAction": "Root follows First Pass 4441, the replacement required main run, and verification of the maintainer gate.",
+        "recheckCondition": "Terminal required check, changed approval gate, reviewer feedback, or changed source.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17873",
           "https://buildkite.com/gvisor/first-pass/builds/2354#01a20559-397d-4670-9135-7495bc8ccee8",
@@ -135507,7 +135507,12 @@
           "https://github.com/tamird/gvisor/commit/25eb0800af3a058ea80abf9e25c1cbd9dbd16b89",
           "https://github.com/tamird/gvisor/actions/runs/46722045134",
           "https://github.com/gvisor/gvisor/pull/17873#discussion_r4759770956",
-          "https://github.com/gvisor/gvisor/pull/17873#discussion_r4759770967"
+          "https://github.com/gvisor/gvisor/pull/17873#discussion_r4759770967",
+          "https://buildkite.com/gvisor/pipeline/builds/56501",
+          "https://github.com/tamird/gvisor/commit/e8b260ef58",
+          "https://app.buildbuddy.io/invocation/6587937d-8cb7-418a-ba90-4e47749ee288",
+          "https://buildkite.com/gvisor/first-pass/builds/4441",
+          "https://github.com/gvisor/gvisor/pull/17873#issuecomment-7513680060"
         ],
         "curatedAt": "2026-12-01T19:33:30.903864+00:00"
       },
