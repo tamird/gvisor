@@ -151339,6 +151339,42 @@
         "nextAction": "Follow exact-head CI and both reviewers.",
         "recheckCondition": "CI completion, review, or landing."
       }
+    },
+    {
+      "id": "branch:packet-ring-standard-atomics",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/packet-ring-standard-atomics",
+      "head": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+      "title": "Use atomic_ref for packet ring status",
+      "url": "https://github.com/tamird/gvisor/commit/bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T22:28:55.258930+00:00",
+      "summary": "All 19 packet mmap cases passed in each of the native Linux and systrap directfs suites. AMD64 LLVM compile and independent review passed.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+        "nextAction": "Tamir reviews the separate change. Publish after the ring ownership code in #15064 lands.",
+        "recheckCondition": "Contributor decision or #15064 landing."
+      },
+      "evidence": [
+        {
+          "label": "Native Linux and systrap directfs packet tests",
+          "url": "https://app.buildbuddy.io/invocation/038e3e52-fc9b-4c0b-8f01-d885476f0d9f"
+        }
+      ],
+      "contributorReview": {
+        "status": "pending",
+        "kind": "proposal",
+        "head": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+        "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+        "url": "https://github.com/tamird/gvisor/commit/bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+        "title": "Use atomic_ref for packet ring status",
+        "body": "Use std::atomic_ref on the mapped status field with the same acquire and release operations. Enable C++20 only for the packet mmap test target.",
+        "summary": "Both 19-case packet suites passed, including MmapCopy. Publication depends on #15064 landing.",
+        "requestedAt": "2026-12-08T22:28:55.258930+00:00"
+      }
     }
   ],
   "edges": [
@@ -196855,5 +196891,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:22:09.523412+00:00"
+  "updatedAt": "2026-12-08T22:28:55.258930+00:00"
 }
