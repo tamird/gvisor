@@ -56,7 +56,8 @@ actions:
           bazel test --config=buildbuddy --config=x86_64 --keep_going \
             --strategy=TestRunner=remote --test_output=errors \
             //... //test/rbe:kvm_boot_test //test/rbe:cuda_vector_add_test || status=1
+          # The pilot has a KVM worker only for AMD64.
           bazel test --config=buildbuddy --config=aarch64 --keep_going \
             --strategy=TestRunner=remote --test_output=errors \
-            //... || status=1
+            --test_tag_filters=-runsc_kvm //... || status=1
           exit "$status"
