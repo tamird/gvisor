@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T22:22:09.523412+00:00",
+      "updatedAt": "2026-12-08T22:35:36.983241+00:00",
       "summary": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
       "followup": {
         "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
         "owner": "root",
-        "nextAction": "Follow native CI and reviewer re-requests. Evaluate std::atomic_ref with an explicit C++20 test-only change.",
+        "nextAction": "Follow native CI and re-requested reviewers. The packet atomic follow-up is approved; the independent pidfd and RSEQ conversions are being qualified.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3042,7 +3042,7 @@
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T21:02:36.679323+00:00",
         "recheckCondition": "Native CI, new review, or separate atomic qualification outcome.",
-        "curatedAt": "2026-12-08T22:22:09.523412+00:00",
+        "curatedAt": "2026-12-08T22:35:36.983241+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -151349,14 +151349,15 @@
       "title": "Use atomic_ref for packet ring status",
       "url": "https://github.com/tamird/gvisor/commit/bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T22:28:55.258930+00:00",
+      "status": "Contributor approved; waiting for #15064",
+      "updatedAt": "2026-12-08T22:35:36.983241+00:00",
       "summary": "All 19 packet mmap cases passed in each of the native Linux and systrap directfs suites. AMD64 LLVM compile and independent review passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
-        "nextAction": "Tamir reviews the separate change. Publish after the ring ownership code in #15064 lands.",
-        "recheckCondition": "Contributor decision or #15064 landing."
+        "nextAction": "Rebase the approved patch and open its PR after #15064 lands.",
+        "recheckCondition": "#15064 lands or the required base changes.",
+        "curatedAt": "2026-12-08T22:35:36.983241+00:00"
       },
       "evidence": [
         {
@@ -151364,17 +151365,22 @@
           "url": "https://app.buildbuddy.io/invocation/038e3e52-fc9b-4c0b-8f01-d885476f0d9f"
         }
       ],
-      "contributorReview": {
-        "status": "pending",
-        "kind": "proposal",
-        "head": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
-        "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
-        "url": "https://github.com/tamird/gvisor/commit/bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
-        "title": "Use atomic_ref for packet ring status",
-        "body": "Use std::atomic_ref on the mapped status field with the same acquire and release operations. Enable C++20 only for the packet mmap test target.",
-        "summary": "Both 19-case packet suites passed, including MmapCopy. Publication depends on #15064 landing.",
-        "requestedAt": "2026-12-08T22:28:55.258930+00:00"
-      }
+      "settledReviews": [
+        {
+          "status": "settled",
+          "kind": "proposal",
+          "head": "bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+          "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+          "url": "https://github.com/tamird/gvisor/commit/bbd7529fc22d9a6237445fd896fd0e5e38a286cf",
+          "title": "Use atomic_ref for packet ring status",
+          "body": "Use std::atomic_ref on the mapped status field with the same acquire and release operations. Enable C++20 only for the packet mmap test target.",
+          "summary": "Both 19-case packet suites passed, including MmapCopy. Publication depends on #15064 landing.",
+          "requestedAt": "2026-12-08T22:28:55.258930+00:00",
+          "outcome": "approved",
+          "at": "2026-12-08T22:35:36.983241+00:00",
+          "note": "Exact source approved. Publish after #15064 lands."
+        }
+      ]
     }
   ],
   "edges": [
@@ -196891,5 +196897,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:28:55.258930+00:00"
+  "updatedAt": "2026-12-08T22:35:36.983241+00:00"
 }
