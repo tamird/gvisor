@@ -65,8 +65,8 @@ static inline int sys_errno(uintptr_t rval) {
 
 extern "C" uintptr_t raw_syscall(int number, ...);
 
-extern "C" int clone(int (*fn)(void*), uintptr_t stack, int flags, void* arg,
-                     uint32_t* child_tid);
+extern "C" int raw_clone(int (*fn)(void*), uintptr_t stack, int flags,
+                         void* arg, uint32_t* child_tid);
 
 // clone flags:
 #define CLONE_VM 0x00000100

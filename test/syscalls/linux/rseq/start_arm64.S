@@ -58,13 +58,13 @@ restore_rt:
   .section  .note.GNU-stack,"",@progbits
 
   .text
-  .globl  clone
-  .type   clone, @function
+  .globl  raw_clone
+  .type   raw_clone, @function
 
-clone:
+raw_clone:
   // NOTE(b/326665974): implement me
   mov  x0,#-38  // ENOSYS
   ret
 
-  .size  clone,.-clone
+  .size  raw_clone,.-raw_clone
   .section  .note.GNU-stack,"",@progbits

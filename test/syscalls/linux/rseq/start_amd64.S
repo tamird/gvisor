@@ -57,10 +57,10 @@ restore_rt:
   .section  .note.GNU-stack,"",@progbits
 
   .text
-  .globl  clone
-  .type   clone, @function
+  .globl  raw_clone
+  .type   raw_clone, @function
 
-clone:
+raw_clone:
   // Initially:
   // %rdi = fn
   // %rsi = stack
@@ -93,5 +93,5 @@ child:
   syscall
   hlt
 
-  .size  clone,.-clone
+  .size  raw_clone,.-raw_clone
   .section  .note.GNU-stack,"",@progbits

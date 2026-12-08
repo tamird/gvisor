@@ -18,7 +18,9 @@
 // asm/signal.h needs size_t from stddef.h.
 #include <asm/signal.h>
 #include <asm/unistd.h>
-#include <linux/time.h>
+#include <linux/time_types.h>
+
+#include <atomic>
 
 #include "test/syscalls/linux/rseq/critical.h"
 #include "test/syscalls/linux/rseq/syscalls.h"
@@ -81,8 +83,13 @@ int RunWithPeriodicSignal(int (*test)()) {
                             sizeof(mask))) != 0) {
     return 1;
   }
-  const struct itimerval timer = {{0, 10000}, {0, 10000}};
-  if (sys_errno(raw_syscall(__NR_setitimer, ITIMER_REAL, &timer, nullptr)) !=
+  // setitimer uses two consecutive legacy timevals.
+  const struct {
+    __kernel_old_timeval interval;
+    __kernel_old_timeval value;
+  } timer = {{0, 10000}, {0, 10000}};
+  constexpr int kItimerReal = 0;
+  if (sys_errno(raw_syscall(__NR_setitimer, kItimerReal, &timer, nullptr)) !=
       0) {
     return 1;
   }
@@ -104,12 +111,12 @@ class RSeqRegistration {
   RSeqRegistration(RSeqRegistration&&) = delete;
   RSeqRegistration& operator=(RSeqRegistration&&) = delete;
 
-  int errno() const { return errno_; }
+  int error_number() const { return errno_; }
 
  private:
   RSeqRegistration(struct rseq* rseq, uint32_t rseq_len, uint32_t sig,
-                   int errno)
-      : rseq_(rseq), rseq_len_(rseq_len), sig_(sig), errno_(errno) {}
+                   int error_number)
+      : rseq_(rseq), rseq_len_(rseq_len), sig_(sig), errno_(error_number) {}
 
   struct rseq* rseq_;
   uint32_t rseq_len_;
@@ -122,8 +129,8 @@ class RSeqRegistration {
 RSeqRegistration RSeqRegister(struct rseq* rseq, uint32_t rseq_len, int flags,
                               uint32_t sig) {
   int ret = sys_rseq(rseq, rseq_len, flags, sig);
-  if (int errno = sys_errno(ret); errno != 0) {
-    return RSeqRegistration(nullptr, 0, 0, errno);
+  if (int error_number = sys_errno(ret); error_number != 0) {
+    return RSeqRegistration(nullptr, 0, 0, error_number);
   }
   return RSeqRegistration(rseq, rseq_len, sig, 0);
 }
@@ -140,7 +147,7 @@ int TestUnaligned() {
   }
 
   auto reg = RSeqRegister(reinterpret_cast<rseq*>(ptr), sizeof(rseq), 0, 0);
-  if (reg.errno() != kInvalidArgument) {
+  if (reg.error_number() != kInvalidArgument) {
     return 1;
   }
   return 0;
@@ -150,7 +157,7 @@ int TestUnaligned() {
 int TestRegister() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
   return 0;
@@ -160,12 +167,12 @@ int TestRegister() {
 int TestDoubleRegister() {
   struct rseq r = {};
   auto reg1 = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg1.errno() != 0) {
+  if (reg1.error_number() != 0) {
     return 1;
   }
 
   auto reg2 = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg2.errno() != kBusy) {
+  if (reg2.error_number() != kBusy) {
     return 1;
   }
 
@@ -187,7 +194,7 @@ int TestRegisterUnregister() {
   }
 
   auto reg = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -199,7 +206,7 @@ int TestUnregisterDifferentPtr() {
   struct rseq r = {};
 
   auto reg = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -219,7 +226,7 @@ int TestUnregisterDifferentSignature() {
 
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -237,14 +244,14 @@ int TestCPU() {
   r.cpu_id = kRseqCPUIDUninitialized;
 
   auto reg = RSeqRegister(&r, sizeof(r), 0, 0);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
-  if (__atomic_load_n(&r.cpu_id, __ATOMIC_RELAXED) < 0) {
+  if (std::atomic_ref(r.cpu_id).load(std::memory_order_relaxed) < 0) {
     return 1;
   }
-  if (__atomic_load_n(&r.cpu_id_start, __ATOMIC_RELAXED) < 0) {
+  if (std::atomic_ref(r.cpu_id_start).load(std::memory_order_relaxed) < 0) {
     return 1;
   }
 
@@ -255,7 +262,7 @@ int TestCPU() {
 int TestAbort() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -277,7 +284,7 @@ int TestAbort() {
 int TestAbortBefore() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -299,7 +306,7 @@ int TestAbortBefore() {
 int TestAbortSignature() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature + 1);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -321,7 +328,7 @@ int TestAbortSignature() {
 int TestAbortPreCommit() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature + 1);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -343,7 +350,7 @@ int TestAbortPreCommit() {
 int TestAbortClearsCS() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -358,7 +365,7 @@ int TestAbortClearsCS() {
   // Loops until abort. If this returns then abort occurred.
   rseq_loop(&r, &cs);
 
-  if (__atomic_load_n(&r.rseq_cs, __ATOMIC_RELAXED)) {
+  if (std::atomic_ref(r.rseq_cs).load(std::memory_order_relaxed)) {
     return 1;
   }
 
@@ -369,7 +376,7 @@ int TestAbortClearsCS() {
 int TestInvalidAbortClearsCS() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
 
@@ -382,16 +389,15 @@ int TestInvalidAbortClearsCS() {
   cs.abort_ip = reinterpret_cast<uint64_t>(&rseq_loop_abort);
 
   // Ensure that the kernel, running on this CPU, will observe the preceding
-  // stores to cs before the following store to r.rseq_cs. This is a compiler
-  // barrier, equivalent to std::atomic_signal_fence() but without stdlib.
-  asm volatile("" ::: "memory");
+  // stores to cs before the following store to r.rseq_cs.
+  std::atomic_signal_fence(std::memory_order_seq_cst);
 
-  __atomic_store_n(&r.rseq_cs, &cs, __ATOMIC_RELAXED);
+  std::atomic_ref(r.rseq_cs).store(&cs, std::memory_order_relaxed);
 
   // When the next abort condition occurs, the kernel will clear cs once it
   // determines we aren't in the critical section.
   while (1) {
-    if (!__atomic_load_n(&r.rseq_cs, __ATOMIC_RELAXED)) {
+    if (!std::atomic_ref(r.rseq_cs).load(std::memory_order_relaxed)) {
       break;
     }
   }
@@ -403,7 +409,7 @@ int TestInvalidAbortClearsCS() {
 int TestMembarrierResetsCpuIdStart() {
   struct rseq r = {};
   auto reg = RSeqRegister(&r, sizeof(r), 0, kRseqSignature);
-  if (reg.errno() != 0) {
+  if (reg.error_number() != 0) {
     return 1;
   }
   int ret = sys_membarrier(MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_RSEQ, 0);
@@ -420,18 +426,18 @@ int TestMembarrierResetsCpuIdStart() {
   uintptr_t child_stack_end = child_stack_start + kStackSize;
 
   // Set cpu_id_start to a negative value.
-  __atomic_store_n(&r.cpu_id_start, 0xffffffff, __ATOMIC_RELAXED);
+  std::atomic_ref(r.cpu_id_start).store(0xffffffff, std::memory_order_relaxed);
 
   // Start a thread to invoke the RSEQ fence.
   uint32_t child_cleartid = 0;
-  bool fenced = false;
-  auto tid = clone(
+  std::atomic<bool> fenced{false};
+  auto tid = raw_clone(
       +[](void* arg) {
         int ret = sys_membarrier(MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ, 0);
         if (sys_errno(ret) != 0) {
           sys_exit_group(1);
         }
-        __atomic_store_n(static_cast<bool*>(arg), true, __ATOMIC_RELAXED);
+        static_cast<std::atomic<bool>*>(arg)->store(true, std::memory_order_relaxed);
         return 0;
       },
       child_stack_end,
@@ -445,9 +451,9 @@ int TestMembarrierResetsCpuIdStart() {
   // Expect that cpu_id_start will be overwritten with a real CPU number when
   // the thread invokes the RSEQ fence.
   while (true) {
-    if (__atomic_load_n(&fenced, __ATOMIC_ACQUIRE)) {
+    if (fenced.load(std::memory_order_acquire)) {
       if (static_cast<int32_t>(
-              __atomic_load_n(&r.cpu_id_start, __ATOMIC_RELAXED)) < 0) {
+              std::atomic_ref(r.cpu_id_start).load(std::memory_order_relaxed)) < 0) {
         return 1;
       }
       break;
@@ -457,7 +463,7 @@ int TestMembarrierResetsCpuIdStart() {
   // Wait for the thread to exit.
   while (true) {
     uint32_t cur_child_cleartid =
-        __atomic_load_n(&child_cleartid, __ATOMIC_RELAXED);
+        std::atomic_ref(child_cleartid).load(std::memory_order_relaxed);
     if (cur_child_cleartid == 0) {
       break;
     }

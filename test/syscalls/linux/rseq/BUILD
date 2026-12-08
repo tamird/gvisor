@@ -34,6 +34,7 @@ cc_binary(
         "-Wall",
         "-Werror",
         "-O2",
+        "-std=c++20",
         "-ffreestanding",
         "-fno-exceptions",
         "-fno-stack-protector",
