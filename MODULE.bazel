@@ -12,6 +12,11 @@ bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "rules_img", version = "0.3.23")
 bazel_dep(name = "rules_distroless", version = "0.9.4")
+git_override(
+    module_name = "rules_distroless",
+    commit = "af1089c91c36bfc78719b2836c73d374a66ef092",
+    remote = "https://github.com/tamird/rules_distroless.git",
+)
 bazel_dep(name = "tar.bzl", version = "0.10.7")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.24")
@@ -82,7 +87,7 @@ image_apt.sources_list(
         "arm64",
     ],
     components = ["main"],
-    gpg_keys = ["@ubuntu_archive_keyring//file"],
+    gpg_keys = ["@ubuntu_archive_keyring//file:ubuntu-archive-keyring.gpg"],
     suites = [
         "jammy",
         "jammy-updates",
