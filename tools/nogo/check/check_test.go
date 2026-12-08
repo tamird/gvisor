@@ -22,6 +22,7 @@ import (
 	"go/token"
 	"go/types"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -162,8 +163,12 @@ func f(s *item) {
 	for _, f := range findings {
 		got[f.Position.Line] = f.Message
 	}
-	if len(findings) != 2 || got[5] != "unused line checklocksforce" || got[6] != "unused line checklocksignore" {
-		t.Fatalf("findings = %v, want one unused force on line 5 and one unused ignore on line 6", findings)
+	want := map[int]string{
+		5: "unused line checklocksforce",
+		6: "unused line checklocksignore",
+	}
+	if len(findings) != len(want) || !maps.Equal(got, want) {
+		t.Fatalf("findings = %v, want %v", findings, want)
 	}
 }
 
