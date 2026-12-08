@@ -1,3 +1,4 @@
+load("//tools/bazeldefs:defs.bzl", "LINUX_TEST_PLATFORMS")
 load("//tools:defs.bzl", "cc_library", "cc_test", "coreutil", "default_net_util", "gbenchmark", "gbenchmark_internal", "select_gtest", "select_system")
 
 package(
@@ -253,11 +254,13 @@ cc_test(
     name = "posix_error_test",
     size = "small",
     srcs = ["posix_error_test.cc"],
+    platforms = LINUX_TEST_PLATFORMS,
     deps = select_gtest() + [
         ":posix_error",
         ":test_main",
     ],
 )
+
 
 cc_library(
     name = "pty_util",
