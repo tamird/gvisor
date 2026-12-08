@@ -1,4 +1,5 @@
 load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools/bazeldefs:defs.bzl", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -76,6 +77,7 @@ go_test(
         "sandbox_test.go",
     ],
     embed = [":sandbox"],
+    exec_properties = requires_cap_sys_admin(ipv6 = True) | {"test.network": "off"},
     deps = [
         "//pkg/control/server",
         "//pkg/prometheus",
