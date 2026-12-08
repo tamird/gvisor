@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T02:01:34.313Z",
+    "updatedAt": "2026-12-08T02:14:37.375Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -13098,19 +13098,19 @@
       "group": "runtime",
       "status": "Contributor approved; adapting to landed prerequisite",
       "head": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
-      "summary": "Core #15730 has landed. BUILD, the boot loader test and network configuration interfaces conflict with current master.",
+      "updatedAt": "2026-12-08T02:14:37.375Z",
+      "summary": "Resolved the approved runsc patch at 0668e239a, preserving landed multicast, RDMA exclusion, and netgofer loopback routes. Two namespace tests failed before setup because the OCI worker denied unshare.",
       "followup": {
-        "disposition": "Core #15730 has landed. BUILD, the boot loader test and network configuration interfaces conflict with current master.",
+        "disposition": "Resolved the approved runsc patch at 0668e239a, preserving landed multicast, RDMA exclusion, and netgofer loopback routes. Two namespace tests failed before setup because the OCI worker denied unshare.",
         "owner": "root",
-        "nextAction": "Resolve the approved patch against the landed API and requalify changed inputs. Request source review only if the resolution is substantive.",
+        "nextAction": "Consume the remaining compile and focused results, then run the namespace cases on a capable worker before requesting exact source review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/tree/runsc-network-netip-current",
-          "https://github.com/gvisor/gvisor/pull/15730"
+          "https://github.com/tamird/gvisor/commit/0668e239a",
+          "https://app.buildbuddy.io/invocation/4febf773-5f1a-4708-8272-c8ef33940405"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
         "sourceHead": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-        "observedAt": "2026-12-08T02:01:34.313Z",
+        "observedAt": "2026-12-08T02:14:37.375Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "runsc-network-netip-current",
@@ -13123,7 +13123,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Rebase comparison and focused qualification."
+        "recheckCondition": "Terminal compile results or successful namespace worker admission."
       },
       "refinement": {
         "before": {
@@ -13142,21 +13142,21 @@
       "title": "Use netip for packetimpact fixture and packet addresses",
       "url": "https://github.com/tamird/gvisor/tree/packetimpact-netip-current",
       "group": "tests",
-      "status": "Contributor approved; adapting to landed prerequisite",
+      "status": "Published as google/gvisor#18298",
       "head": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
-      "summary": "Core #15730 has landed. The PacketImpact DUT fixture conflicts in dut.go.",
+      "updatedAt": "2026-12-08T02:14:37.375Z",
+      "summary": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
       "followup": {
-        "disposition": "Core #15730 has landed. The PacketImpact DUT fixture conflicts in dut.go.",
+        "disposition": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
         "owner": "root",
-        "nextAction": "Resolve the approved patch against the landed API and requalify changed inputs. Request source review only if the resolution is substantive.",
+        "nextAction": "Follow the native PR.",
         "evidence": [
-          "https://github.com/tamird/gvisor/tree/packetimpact-netip-current",
-          "https://github.com/gvisor/gvisor/pull/15730"
+          "https://github.com/google/gvisor/pull/18298",
+          "https://app.buildbuddy.io/invocation/eb468cbe-8d40-464b-89d6-253f25d9f955"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
         "sourceHead": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-        "observedAt": "2026-12-08T02:01:34.313Z",
+        "observedAt": "2026-12-08T02:14:37.375Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "packetimpact-netip-current",
@@ -13169,7 +13169,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Rebase comparison and focused qualification."
+        "recheckCondition": "Native check or review event."
       },
       "refinement": {
         "before": {
@@ -13178,6 +13178,32 @@
         "after": {
           "head": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e"
         }
+      }
+    },
+    {
+      "id": "pr:18298",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18298,
+      "title": "Use netip for packetimpact addresses",
+      "url": "https://github.com/google/gvisor/pull/18298",
+      "status": "open",
+      "group": "tests",
+      "head": "458a40593ac95ac21660137af89d3aca283ec995",
+      "ref": "delivery/packetimpact-netip-current",
+      "updatedAt": "2026-12-08T02:14:37.375Z",
+      "summary": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "458a40593ac95ac21660137af89d3aca283ec995",
+        "observedAt": "2026-12-08T02:14:37.375Z",
+        "disposition": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
+        "nextAction": "Follow current-head required CI and requested reviews.",
+        "recheckCondition": "Native check, review, or source change.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18298",
+          "https://app.buildbuddy.io/invocation/eb468cbe-8d40-464b-89d6-253f25d9f955"
+        ]
       }
     },
     {
@@ -135035,7 +135061,7 @@
       "title": "Benchmark legacy state and UDP queues",
       "url": "https://github.com/google/gvisor/pull/17871",
       "status": "open",
-      "summary": "Currentdd4 now has all native contexts successful, including main55723. Approved amendment/reply and Ayush approval are delivered; current reviewer/landing requirements remain distinct. The canonical PR is the single current lifecycle; no legacy amendment decision remains pending.",
+      "summary": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed.",
       "evidence": [
         {
           "label": "Published benchmark prerequisite",
@@ -135051,32 +135077,17 @@
         }
       ],
       "followup": {
-        "owner": "root / approved_delivery_batch",
-        "sourceHead": "dd4cd790d4915f47e66b03dd02c2c5f8a40e9c6f",
-        "disposition": "Currentdd4 now has all native contexts successful, including main55723. Approved amendment/reply and Ayush approval are delivered; current reviewer/landing requirements remain distinct. The canonical PR is the single current lifecycle; no legacy amendment decision remains pending.",
-        "nextAction": "Root follows remaining genuine maintainer/import/landing events. Execution and reply follow-up are complete; no watcher, repeated ping, retry or performance inference.",
-        "recheckCondition": "Actual new-head check/review/import evidence, approved reply completion or next normal canonical sweep.",
+        "owner": "root",
+        "sourceHead": "15f93efdfba3281849213af191492b455fd6dd52",
+        "disposition": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed.",
+        "nextAction": "Tamir reviews the complete amendment, then publish and re-request review.",
+        "recheckCondition": "Tamir’s decision or an upstream head change.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17871",
-          "https://buildkite.com/gvisor/first-pass/builds/2325",
-          "https://github.com/google/gvisor/pull/17871#issuecomment-7091348334",
-          "https://github.com/google/gvisor/pull/17871#issuecomment-7091622653",
-          "https://github.com/google/gvisor/pull/17871#issuecomment-7091396174",
-          "https://github.com/tamird/gvisor/commit/a9314b45369b5f58a23c7acca9414f5533a79eb2",
-          "https://github.com/tamird/gvisor/actions/runs/45112126255",
-          "https://buildkite.com/gvisor/first-pass/builds/2387#01a206aa-41f8-492a-8fca-637ecce94597",
-          "https://github.com/google/gvisor/pull/17871#discussion_r4662347374",
-          "https://github.com/tamird/gvisor/actions/runs/45153412137",
-          "https://github.com/tamird/gvisor/actions/runs/45153551833",
-          "https://github.com/tamird/gvisor/actions/runs/45153555583",
-          "https://github.com/tamird/gvisor/actions/runs/45153558941",
-          "https://github.com/tamird/gvisor/actions/runs/45153562375",
-          "https://github.com/tamird/gvisor/commit/dd4cd790d4915f47e66b03dd02c2c5f8a40e9c6f",
-          "https://github.com/google/gvisor/pull/17871#discussion_r4670405475",
-          "https://github.com/google/gvisor/pull/17871#pullrequestreview-6027524693",
-          "https://buildkite.com/gvisor/pipeline/builds/55723"
+          "https://github.com/tamird/gvisor/commit/e03a225be",
+          "https://app.buildbuddy.io/invocation/df35dd98-483c-495a-8014-0a451eab0130",
+          "https://buildkite.com/gvisor/first-pass/builds/4354"
         ],
-        "observedAt": "2026-11-23T20:29:42.991432+00:00",
+        "observedAt": "2026-12-08T02:14:37.375Z",
         "providerHead": "dd4cd790d4915f47e66b03dd02c2c5f8a40e9c6f",
         "attentionDispositions": [],
         "currentSourceCI": {
@@ -135094,7 +135105,7 @@
           "scope": "Retained source-owner/root terminal observations; not a fresh full-snapshot API read."
         }
       },
-      "head": "dd4cd790d4915f47e66b03dd02c2c5f8a40e9c6f",
+      "head": "15f93efdfba3281849213af191492b455fd6dd52",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -135110,7 +135121,19 @@
           "postedURL": "https://github.com/google/gvisor/pull/17871#discussion_r4670405475"
         }
       ],
-      "updatedAt": "2026-11-23T18:40:13.679878+00:00"
+      "updatedAt": "2026-12-08T02:14:37.375Z",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "15f93efdfba3281849213af191492b455fd6dd52",
+        "head": "e03a225be1c187121cf9093870b7ea8d5cdcaaca",
+        "url": "https://github.com/tamird/gvisor/commit/e03a225be",
+        "requestedAt": "2026-12-08T02:14:37.375Z",
+        "title": "Fix the UDP benchmark’s deprecated address constructors",
+        "summary": "Approve the complete #17871 amendment e03a225be?",
+        "body": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed. The benchmark entry points were compiled but not rerun.\n\nValidation https://app.buildbuddy.io/invocation/df35dd98-483c-495a-8014-0a451eab0130",
+        "reviewCommand": "git range-diff 15f93efdf^! e03a225be^!"
+      }
     },
     {
       "id": "pr:16660",
@@ -139659,12 +139682,12 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "Tamir chose to keep #18042 focused on unused annotations. The narrowed fork candidate is 88773df5d. The separate global-guard and interface-map stack is retained on the fork.",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "The isolated NoGo run found one newly redundant cgroup force on both architectures. It is removed in e9a4cb6f6. The repeat also encountered the LLVM race-toolchain analysis error.",
+      "updatedAt": "2026-12-08T02:14:37.375Z",
       "followup": {
         "owner": "root",
-        "disposition": "Tamir chose to keep #18042 focused on unused annotations. The narrowed fork candidate is 88773df5d. The separate global-guard and interface-map stack is retained on the fork.",
-        "nextAction": "Complete the unused-annotation gate and review the exact narrowed amendment. Treat the broader Checklocks work separately.",
+        "disposition": "The isolated NoGo run found one newly redundant cgroup force on both architectures. It is removed in e9a4cb6f6. The repeat also encountered the LLVM race-toolchain analysis error.",
+        "nextAction": "Consume the remaining NoGo results and handle the race-toolchain failure outside the source amendment.",
         "recheckCondition": "Terminal NoGo result on the isolated candidate.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
@@ -140125,10 +140148,10 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T02:01:34.313Z",
+        "observedAt": "2026-12-08T02:14:37.375Z",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/88773df5d",
-          "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db"
+          "https://github.com/tamird/gvisor/commit/e9a4cb6f6",
+          "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b"
         ]
       },
       "settledReviews": [
