@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:39:34.749Z",
+    "updatedAt": "2026-12-08T01:50:01.650Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139656,13 +139656,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "The updated Checklocks fixture passed on hermetic integration 718883fa9, including changed computed keys, unchanged field reads, and replacing an entry while retaining an earlier lookup. The preceding unbounded version ran out of worker memory during standard-library analysis before reaching the fixture.",
-      "updatedAt": "2026-12-08T01:39:34.749Z",
+      "summary": "The focused fixture passed on 051c18066. It now checks entry updates, delete and clear through a potential alias, opaque mutation and retention of evaluated lookups. Opaque calls conservatively invalidate lookups, including dispatch through sync.Locker. The NoGo corpus is checking whether that changes diagnostics in current code.",
+      "updatedAt": "2026-12-08T01:50:01.650Z",
       "followup": {
         "owner": "root",
-        "disposition": "The updated Checklocks fixture passed on hermetic integration 718883fa9, including changed computed keys, unchanged field reads, and replacing an entry while retaining an earlier lookup. The preceding unbounded version ran out of worker memory during standard-library analysis before reaching the fixture.",
-        "nextAction": "Handle mutation by opaque calls and map delete or clear before requesting source review. Reuse the passing focused results for the covered cases.",
-        "recheckCondition": "A conservative mutation boundary and its regression evidence, or an upstream source change.",
+        "disposition": "The focused fixture passed on 051c18066. It now checks entry updates, delete and clear through a potential alias, opaque mutation and retention of evaluated lookups. Opaque calls conservatively invalidate lookups, including dispatch through sync.Locker. The NoGo corpus is checking whether that changes diagnostics in current code.",
+        "nextAction": "Consume the existing NoGo corpus and the independent alias recheck before deciding whether to include the conservative memory model in the amendment.",
+        "recheckCondition": "BuildBuddy batch 06568c40 completes, or there is a new upstream review.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140122,12 +140122,12 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T01:39:34.749Z",
+        "observedAt": "2026-12-08T01:50:01.650Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833701403",
-          "https://github.com/tamird/gvisor/commit/718883fa9",
-          "https://app.buildbuddy.io/invocation/ef7f0d98-ba3c-40a6-9bdd-d8922a77ad8e",
-          "https://app.buildbuddy.io/invocation/00c5ce83-b191-40b8-91dd-220c56931a18"
+          "https://github.com/tamird/gvisor/commit/051c18066",
+          "https://app.buildbuddy.io/invocation/5ad5ab73-0c44-4b9a-bbcf-d111fbb21e58",
+          "https://app.buildbuddy.io/invocation/06568c40-8d10-4156-bc46-875ea3c2c207"
         ]
       },
       "settledReviews": [
