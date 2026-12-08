@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:defs.bzl", "go_library", "go_test")
 
 package(
@@ -51,4 +52,17 @@ go_test(
         "//pkg/state/pretty",
         "//pkg/state/wire",
     ],
+)
+
+sh_test(
+    name = "wire_benchmark_stability",
+    size = "medium",
+    srcs = ["wire_benchmark_stability.sh"],
+    args = ["$(rootpath :tests_test)"],
+    data = [":tests_test"],
+    exec_properties = {
+        "test.EstimatedCPU": "4",
+        "test.workload-isolation-type": "firecracker",
+    },
+    tags = ["manual"],
 )
