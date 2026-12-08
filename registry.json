@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:02:42.474Z",
+    "updatedAt": "2026-12-08T03:24:56.970Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84527,8 +84527,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-08T03:02:42.474Z",
-      "summary": "Alias-join control passes. The complete candidate 64e6fbdb9 passes the callback fixture, LISAFS and systrap Nogo; source review found that opaque calls can still replace a borrowed guard through globals or escaped aliases.",
+      "updatedAt": "2026-12-08T03:24:56.970Z",
+      "summary": "The full amendment is ready for review. Helpers with opaque calls use conservative callback checking, alias joins retain held locks, and ordinary calls skip the helper body walk.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -84665,6 +84665,10 @@
         {
           "label": "Scoped helper invalidation passes all three affected targets",
           "url": "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28"
+        },
+        {
+          "label": "Final callback fixture, LISAFS and systrap Nogo pass",
+          "url": "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24"
         }
       ],
       "refinement": {
@@ -84781,10 +84785,10 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Alias-join control passes. The complete candidate 64e6fbdb9 passes the callback fixture, LISAFS and systrap Nogo; source review found that opaque calls can still replace a borrowed guard through globals or escaped aliases.",
-        "nextAction": "Make helper admission conservative for unmodeled writes before the callback. Preserve production coverage through explicit, checked proof of safety where needed.",
+        "disposition": "The full amendment is ready for review. Helpers with opaque calls use conservative callback checking, alias joins retain held locks, and ordinary calls skip the helper body walk.",
+        "nextAction": "Tamir to review the complete single-commit amendment. After approval, publish it, reply to Ayush and re-request review.",
         "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "observedAt": "2026-12-08T03:02:42.474Z",
+        "observedAt": "2026-12-08T03:24:56.970Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -84792,10 +84796,11 @@
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937626",
           "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324",
           "https://app.buildbuddy.io/invocation/b48a08a3-5fde-47a1-aa96-c9304b5f7905",
-          "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28"
+          "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28",
+          "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Recheck direct, global and escaped guard replacement after revising the source. Return the complete amendment for approval after independent review and both production gates pass.",
+        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -85125,7 +85130,19 @@
           "label": "Matched native Checklocks comparison",
           "url": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
+        "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+        "url": "https://github.com/tamird/gvisor/commit/abddb105c",
+        "requestedAt": "2026-12-08T03:24:56.970Z",
+        "title": "Address the callback lock review on #16868",
+        "summary": "Approve the complete Checklocks amendment abddb105c?",
+        "body": "Helpers with opaque calls or deferred calls use ordinary closure checking without borrowing caller locks. Alias joins retain the caller’s held-lock representation, and ordinary calls skip helper body scans. The callback fixtures and dual-architecture LISAFS and systrap NoGo checks passed.\n\nValidation https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24",
+        "reviewCommand": "git range-diff 00f35a8ba^! abddb105c^!"
+      }
     },
     {
       "id": "branch:go-helper-images",
