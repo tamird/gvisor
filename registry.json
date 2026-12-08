@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:16:08.195806+00:00",
+    "updatedAt": "2026-12-08T18:20:01.862655+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -279,21 +279,21 @@
       "title": "Add a fallback URL for the musl source archive",
       "url": "https://github.com/hermeticbuild/hermetic-llvm/pull/1036",
       "group": "bazel",
-      "status": "open",
-      "summary": "Amendment published and verified at 3c59fb201.",
-      "updatedAt": "2026-12-08T14:15:10.027991+00:00",
+      "status": "merged",
+      "summary": "The Bazel musl archive mirror merged. gVisor still pins v0.8.27, which predates the change.",
+      "updatedAt": "2026-12-08T18:20:01.862655+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "sourceHead": "3c59fb2013d5e85781444954979a6e421839cb0b",
+        "nextAction": "Check the next hermetic-llvm release for the merged mirror and qualify the gVisor version bump.",
+        "recheckCondition": "A hermetic-llvm release contains c2688aeec.",
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533",
           "https://github.com/hermeticbuild/hermetic-llvm/pull/1036#discussion_r4840039068",
           "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b"
         ],
-        "observedAt": "2026-12-08T14:15:10.027991+00:00",
-        "disposition": "Amendment published and verified at 3c59fb201."
+        "observedAt": "2026-12-08T18:20:01.862655+00:00",
+        "disposition": "The Bazel musl archive mirror merged. gVisor still pins v0.8.27, which predates the change."
       }
     },
     {
@@ -13280,10 +13280,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-        "observedAt": "2026-12-08T06:36:38.078Z",
-        "disposition": "Amendment published and verified at 999e49f86.",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "sourceHead": "05546c33dbcd9bae71796b11bee7f81f49a740dd",
+        "observedAt": "2026-12-08T18:20:01.862655+00:00",
+        "disposition": "Equivalent rebase preserves the C++ sidecar import. GitHub confirms mergeable. Ryan’s review is requested.",
+        "nextAction": "Check required CI and reviewer feedback on the new head.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -13298,7 +13298,7 @@
           "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "recheckCondition": "CI or review feedback on 05546c33d.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
