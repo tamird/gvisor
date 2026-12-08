@@ -871,9 +871,13 @@ func TestIndicesForShard(numTests int) ([]int, error) {
 
 	// Calculate!
 	offset := 0
-	if target, ok := os.LookupEnv("TEST_TARGET"); ok {
+	key, ok := os.LookupEnv("GVISOR_TEST_SHARD_KEY")
+	if !ok {
+		key, ok = os.LookupEnv("TEST_TARGET")
+	}
+	if ok {
 		h := fnv.New32a()
-		h.Write([]byte(target))
+		h.Write([]byte(key))
 		offset = int(h.Sum32() % uint32(shardTotal))
 	}
 
