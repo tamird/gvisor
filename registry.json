@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:21:53.938694+00:00",
+    "updatedAt": "2026-12-08T18:39:04.266343+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91613,8 +91613,8 @@
         "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
         "observedAt": "2026-12-08T13:14:54.509Z",
-        "disposition": "The AMD64 stub and offsets match the reference byte for byte. The final ARM64 digests also match its reference. AMD64 systrap tests and sysmsg NoGo passed at the exact candidate; native ARM64 systrap tests passed before the reviewed formatting-only changes. The references selected the same pinned linker and, on ARM64, the compiler’s declared headers.",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes with DCO, replies on the outstanding threads, and follows public and internal-toolchain checks.",
+        "disposition": "Tamir rejected f024e9099. The follow-up is approved except for the unexplained ARM64 -O1, and AMD64 blob equivalence is under investigation.",
+        "nextAction": "Validate removal of redundant page-size and debug-flag workarounds. Explain the ARM64 optimization level from measured evidence.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91666,9 +91666,10 @@
           "https://app.buildbuddy.io/invocation/79da78b2-286e-46ff-9bd6-348ccb24e8ba",
           "https://app.buildbuddy.io/invocation/1e960c14-5063-48fe-bf3d-817f3750d1ff",
           "https://app.buildbuddy.io/invocation/e36ee3b2-e60c-4e62-ab57-a95f69b80481",
-          "https://app.buildbuddy.io/invocation/f74ba52f-59c2-4e2e-bf3e-a9ffe6a944bd"
+          "https://app.buildbuddy.io/invocation/f74ba52f-59c2-4e2e-bf3e-a9ffe6a944bd",
+          "https://github.com/tamird/gvisor/commit/e4de0bbb50"
         ],
-        "recheckCondition": "Tamir decision or a changed published head.",
+        "recheckCondition": "Final exact ELF and signal test results.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -91793,18 +91794,6 @@
         "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
         "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
         "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "head": "f024e909982070db0a6e8378421968b2d4a2eaa2",
-        "url": "https://github.com/tamird/gvisor/commit/f024e909982070db0a6e8378421968b2d4a2eaa2",
-        "requestedAt": "2026-12-08T18:16:08.195806+00:00",
-        "title": "Build the systrap signal stub with the C toolchain",
-        "summary": "Review the revised amendment for #17067.",
-        "body": "Restore the rationale for excluding DWARF paths from the stub and retaining ARM64 optimization.",
-        "reviewCommand": "git range-diff a3ca22afe^! f024e9099^!"
       }
     },
     {
@@ -122308,10 +122297,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Qualify the exact candidate with matched wire-mode Nginx checkpoint and restore measurements after a stable same-source control.",
+        "nextAction": "Collect the live candidate build using the existing C/C++ cache isolation. Then smoke test Nginx checkpoint and restore with --state-engine=wire.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T14:15:10.027991+00:00",
-        "recheckCondition": "A current worker and runner can execute the wire-mode workload.",
+        "recheckCondition": "Candidate build b2fd5bf2 completes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122336,7 +122325,9 @@
           "https://github.com/tamird/gvisor/commit/4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
           "https://github.com/tamird/gvisor/actions/runs/48078374730",
           "https://github.com/google/gvisor/pull/17471#discussion_r4837790693",
-          "https://github.com/google/gvisor/pull/17471#discussion_r4837790697"
+          "https://github.com/google/gvisor/pull/17471#discussion_r4837790697",
+          "https://app.buildbuddy.io/invocation/e2434b79-050b-47b9-9783-2d6d709ff224",
+          "https://app.buildbuddy.io/invocation/b2fd5bf2-d773-457d-85bd-554f9483336c"
         ],
         "attentionDispositions": [
           {
@@ -122361,7 +122352,7 @@
             }
           }
         ],
-        "disposition": "Correctness and NoGo passed. No benchmark measures this exact revision."
+        "disposition": "Docker API readiness passed. The original build exposed cross-worker compiler header paths. A matched qualification pair carries the existing cache isolation on both revisions."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -150850,9 +150841,9 @@
       "updatedAt": "2026-12-08T18:21:53.938694+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "580b1313a7f517a051c6f1e05fac1f87f387b622",
-        "observedAt": "2026-12-08T18:21:53.938694+00:00",
-        "disposition": "Published after the FUSE prerequisite merged. GitHub confirmed mergeable and Ryan’s review request.",
+        "sourceHead": "6b7c09e2dc78511152578e206ab6fa3b16436cb6",
+        "observedAt": "2026-12-08T18:39:04.266343+00:00",
+        "disposition": "Published the exact whitespace requested by Buildifier. Ryan remains requested and GitHub reports mergeable.",
         "nextAction": "Check #18314 CI and review feedback.",
         "recheckCondition": "New CI or review feedback on #18314.",
         "evidence": [

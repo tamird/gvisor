@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-08T15:59:59.859487+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-08T18:21:53.938694+00:00",
+  "registryDate": "2026-12-08T18:39:04.266343+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -533788,8 +533788,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "disposition": "The AMD64 stub and offsets match the reference byte for byte. The final ARM64 digests also match its reference. AMD64 systrap tests and sysmsg NoGo passed at the exact candidate; native ARM64 systrap tests passed before the reviewed formatting-only changes. The references selected the same pinned linker and, on ARM64, the compiler’s declared headers.",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes with DCO, replies on the outstanding threads, and follows public and internal-toolchain checks."
+        "disposition": "Tamir rejected f024e9099. The follow-up is approved except for the unexplained ARM64 -O1, and AMD64 blob equivalence is under investigation.",
+        "nextAction": "Validate removal of redundant page-size and debug-flag workarounds. Explain the ARM64 optimization level from measured evidence."
       },
       "conflictObservedSince": "2026-11-17T19:11:47.868378+00:00"
     },
@@ -543598,13 +543598,6 @@
         "basis": "observed",
         "qualifier": "Maintainer approvals: 1, needs 2.",
         "observedAt": "2026-12-08T15:59:18.274143+00:00"
-      },
-      "contributor-review": {
-        "scope": "f024e909982070db0a6e8378421968b2d4a2eaa2",
-        "since": "2026-12-08T18:16:08.195806+00:00",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
       }
     },
     "pr:17082": {
@@ -543796,7 +543789,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "pr:17128": {
@@ -544353,7 +544346,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "pr:17284": {
@@ -544894,7 +544887,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "pr:17568": {
@@ -546460,7 +546453,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:partition-local-shard-rotation": {
@@ -546469,7 +546462,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:runtime-native-test": {
@@ -546478,7 +546471,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:runtime-discovery-stderr": {
@@ -546487,7 +546480,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:runtime-shard-log-summary": {
@@ -546496,7 +546489,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:bazel-python-release": {
@@ -546505,7 +546498,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -546514,7 +546507,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:plugin-release-staging": {
@@ -546523,7 +546516,7 @@
         "since": "2026-12-07T20:07:58.403+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -546532,7 +546525,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -546541,7 +546534,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -546550,7 +546543,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -546559,7 +546552,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -546568,7 +546561,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -546577,7 +546570,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     },
     "branch:x-tools-analyzer-stack": {
@@ -546586,7 +546579,7 @@
         "since": "2026-12-07T02:47:10.473Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:21:53.938694+00:00"
+        "observedAt": "2026-12-08T18:39:04.266343+00:00"
       }
     }
   },
