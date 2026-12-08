@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:40:09.846Z",
+    "updatedAt": "2026-12-08T07:47:50.672Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -121919,10 +121919,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Root follows the exact ARM64 state suite (command 68806), then finishes source and performance review for the revised patch before requesting approval. Keep the approved reference-array follow-up gated on #17471 landing.",
+        "nextAction": "Root follows the legacy float32/complex64 A/A batch (command 79633). Tamir can review exact source in parallel. Publication requires approval and resolved performance qualification.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T07:40:09.846Z",
-        "recheckCondition": "ARM64 state suite completion, current source change, or maintainer feedback.",
+        "observedAt": "2026-12-08T07:47:50.672Z",
+        "recheckCondition": "Completion of the existing A/A batch, Tamir's decision, changed public head, or maintainer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -121934,7 +121934,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/4424#01a2548d-1eaa-40f9-b61f-6446eb47a05b",
           "https://github.com/gvisor/gvisor/commit/da3010935",
           "https://github.com/tamird/gvisor/commit/5dbaad09d",
-          "https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a"
+          "https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a",
+          "https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0",
+          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591"
         ],
         "attentionDispositions": [
           {
@@ -121959,7 +121961,7 @@
             }
           }
         ],
-        "disposition": "First Pass 4424 exposed a source compile failure after rebase. Upstream now represents wire.Complex64 at its natural width; the typed-array decoder still required complex128. Changes to array capture and restore also preserve same-width signaling NaNs. Fork candidate 5dbaad09d passed all 15 AMD64 state and NoGo targets on matching hermetic sources."
+        "disposition": "The original CI compile failure is repaired in candidate 5dbaad09d. All 15 state and NoGo targets passed on each ISA using matching hermetic sources; independent source review found no blockers. The full Nginx benchmark in the existing PR description applies to the earlier revision."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -121982,6 +121984,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
+        "head": "5dbaad09d614ddf75e35111ff704d256fe266752",
+        "url": "https://github.com/tamird/gvisor/commit/5dbaad09d",
+        "requestedAt": "2026-12-08T07:47:50.672Z",
+        "title": "Preserve signaling NaNs in primitive state arrays",
+        "summary": "Review the #17471 repair on 5dbaad09d.",
+        "body": "The rebase exposed an outdated Complex64 type constraint. The repair preserves float32 and complex64 bits at their original widths, matching the landed scalar change. All 15 state and NoGo targets passed on each architecture. Independent source review found no blockers. Source review can proceed while root completes the legacy-array performance check. The PR will be updated after your approval and the required validation.\n\nAMD64 https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a\nARM64 https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0",
+        "reviewCommand": "git range-diff 2dd1673c1^! 5dbaad09d^!"
       }
     },
     {
