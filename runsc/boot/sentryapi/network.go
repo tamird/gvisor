@@ -22,17 +22,21 @@ import (
 	"gvisor.dev/gvisor/runsc/config"
 )
 
+func ipv4LoopbackPrefix(last byte) netip.Prefix {
+	return netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, last}), 8)
+}
+
 // DefaultLoopbackLink contains IP addresses and routes of "127.0.0.1/8" and
 // "::1/128" on "lo" interface.
 var DefaultLoopbackLink = LoopbackLink{
 	Name: "lo",
 	Addresses: []netip.Prefix{
-		netip.MustParsePrefix("127.0.0.1/8"),
+		ipv4LoopbackPrefix(1),
 		netip.PrefixFrom(netip.IPv6Loopback(), 128),
 	},
 	Routes: []Route{
 		{
-			Destination: netip.MustParsePrefix("127.0.0.0/8"),
+			Destination: ipv4LoopbackPrefix(0),
 		},
 		{
 			Destination: netip.PrefixFrom(netip.IPv6Loopback(), 128),

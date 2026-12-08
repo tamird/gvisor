@@ -108,9 +108,9 @@ func waitForStatIncrement(t *testing.T, name string, stat *tcpip.StatCounter, ba
 }
 
 func TestCreateLinksAndRoutesExternalLoopback(t *testing.T) {
-	proxyIPv4 := netip.MustParseAddr("10.0.0.2")
-	proxyIPv6 := netip.MustParseAddr("fd00::2")
-	ethIPv4 := netip.MustParseAddr("192.168.1.2")
+	proxyIPv4 := netip.AddrFrom4([4]byte{10, 0, 0, 2})
+	proxyIPv6 := netip.AddrFrom16([16]byte{0: 0xfd, 15: 0x2})
+	ethIPv4 := netip.AddrFrom4([4]byte{192, 168, 1, 2})
 	loopbackIPv4 := netip.AddrFrom4([4]byte{127, 0, 0, 11})
 	ethMAC := net.HardwareAddr{0x02, 0x00, 0x00, 0x00, 0x00, 0x01}
 	peerMAC := tcpip.LinkAddress([]byte{0x02, 0x00, 0x00, 0x00, 0x00, 0x02})

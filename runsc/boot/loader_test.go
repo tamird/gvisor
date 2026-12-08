@@ -54,6 +54,10 @@ import (
 	"gvisor.dev/gvisor/runsc/specutils"
 )
 
+func ipv4LoopbackPrefix(last byte) netip.Prefix {
+	return netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, last}), 8)
+}
+
 // procSelfFD is passed as Args.ProcSelfFD to every loader created by tests.
 var procSelfFD int
 
@@ -757,11 +761,11 @@ func TestNetworkConfig(t *testing.T) {
 			{
 				Name: "lo",
 				Addresses: []netip.Prefix{
-					netip.MustParsePrefix("127.0.0.1/8"),
+					ipv4LoopbackPrefix(1),
 				},
 				Routes: []sentryapi.Route{
 					{
-						Destination: netip.MustParsePrefix("127.0.0.0/8"),
+						Destination: ipv4LoopbackPrefix(0),
 					},
 				},
 			},

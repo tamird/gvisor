@@ -35,6 +35,10 @@ import (
 	"gvisor.dev/gvisor/runsc/config"
 )
 
+func ipv4LoopbackPrefix(last byte) netip.Prefix {
+	return netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, last}), 8)
+}
+
 func init() {
 	// Reserve the initial thread for main so namespace tests use threads that
 	// can exit if namespace restoration fails. Locking during init pins main
@@ -257,12 +261,12 @@ func defaultLoopbackLinks() []sentryapi.LoopbackLink {
 		{
 			Name: "lo",
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("127.0.0.1/8"),
+				ipv4LoopbackPrefix(1),
 				netip.PrefixFrom(netip.IPv6Loopback(), 128),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("127.0.0.0/8"),
+					Destination: ipv4LoopbackPrefix(0),
 				},
 				{
 					Destination: netip.PrefixFrom(netip.IPv6Loopback(), 128),
@@ -353,19 +357,19 @@ func TestCollectLinksAndRoutes_SingleInterface(t *testing.T) {
 			LinkAddress: link.Attrs().HardwareAddr,
 			QDisc:       config.QDiscNone,
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("10.0.0.1/24"),
+				netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("10.0.0.0/24"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 				{
-					Destination: netip.MustParsePrefix("192.168.1.0/24"),
-					Gateway:     netip.MustParseAddr("10.0.0.2"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 1, 0}), 24),
+					Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 2}),
 				},
 			},
 			Neighbors: []sentryapi.Neighbor{
-				{IP: netip.MustParseAddr("10.0.0.2"), HardwareAddr: mustParseMAC("00:11:22:33:44:55")},
+				{IP: netip.AddrFrom4([4]byte{10, 0, 0, 2}), HardwareAddr: mustParseMAC("00:11:22:33:44:55")},
 			},
 		},
 	}
@@ -378,7 +382,7 @@ func TestCollectLinksAndRoutes_SingleInterface(t *testing.T) {
 		Name: "testveth0",
 		Route: sentryapi.Route{
 			Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
-			Gateway:     netip.MustParseAddr("10.0.0.254"),
+			Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
 		},
 	}
 	if args.Defaultv4Gateway != wantGW {
@@ -490,12 +494,12 @@ func TestCollectLinksAndRoutes_LoopbackOnly(t *testing.T) {
 		{
 			Name: "lo",
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("127.0.0.1/8"),
+				ipv4LoopbackPrefix(1),
 				netip.PrefixFrom(netip.IPv6Loopback(), 128),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("127.0.0.0/8"),
+					Destination: ipv4LoopbackPrefix(0),
 				},
 				{
 					Destination: netip.PrefixFrom(netip.IPv6Loopback(), 128),
@@ -555,11 +559,11 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 			LinkAddress: veth0Link.Attrs().HardwareAddr,
 			QDisc:       config.QDiscNone,
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("10.0.0.1/24"),
+				netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("10.0.0.0/24"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 			},
 		},
@@ -570,11 +574,11 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 			LinkAddress: veth1Link.Attrs().HardwareAddr,
 			QDisc:       config.QDiscNone,
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("192.168.1.1/24"),
+				netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 1, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("192.168.1.0/24"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 1, 0}), 24),
 				},
 			},
 		},
@@ -587,7 +591,7 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 		Name: "testveth0",
 		Route: sentryapi.Route{
 			Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
-			Gateway:     netip.MustParseAddr("10.0.0.254"),
+			Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
 		},
 	}
 	if args.Defaultv4Gateway != wantGW {
@@ -639,11 +643,11 @@ func TestCollectLinksAndRoutes_IPv6Disabled(t *testing.T) {
 			LinkAddress: veth0Link.Attrs().HardwareAddr,
 			QDisc:       config.QDiscNone,
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("10.0.0.1/24"),
+				netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("10.0.0.0/24"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 			},
 		},
@@ -661,11 +665,11 @@ func TestCollectLinksAndRoutes_IPv6Disabled(t *testing.T) {
 		{
 			Name: "lo",
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("127.0.0.1/8"),
+				ipv4LoopbackPrefix(1),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("127.0.0.0/8"),
+					Destination: ipv4LoopbackPrefix(0),
 				},
 			},
 		},
@@ -772,18 +776,18 @@ func TestCollectLinksAndRoutes_LoopbackExtraRoutes(t *testing.T) {
 		{
 			Name: "lo",
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("127.0.0.1/8"),
+				ipv4LoopbackPrefix(1),
 				netip.PrefixFrom(netip.IPv6Loopback(), 128),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("127.0.0.0/8"),
+					Destination: ipv4LoopbackPrefix(0),
 				},
 				{
 					Destination: netip.PrefixFrom(netip.IPv6Loopback(), 128),
 				},
 				{
-					Destination: netip.MustParsePrefix("10.88.0.0/16"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 88, 0, 0}), 16),
 				},
 			},
 		},
@@ -801,11 +805,11 @@ func TestCollectLinksAndRoutes_LoopbackExtraRoutes(t *testing.T) {
 			LinkAddress: vethLink.Attrs().HardwareAddr,
 			QDisc:       config.QDiscNone,
 			Addresses: []netip.Prefix{
-				netip.MustParsePrefix("10.0.0.1/24"),
+				netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
 				{
-					Destination: netip.MustParsePrefix("10.0.0.0/24"),
+					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 			},
 		},
@@ -1189,11 +1193,11 @@ func TestLoopbackLinkNetgoferProxyLoopback(t *testing.T) {
 
 	want := baseLink
 	want.Addresses = []netip.Prefix{
-		netip.MustParsePrefix("127.0.0.1/32"),
-		netip.MustParsePrefix("::1/128"),
+		netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), 32),
+		netip.PrefixFrom(netip.IPv6Loopback(), 128),
 	}
 	want.Routes = append([]sentryapi.Route{
-		{Destination: netip.MustParsePrefix("127.0.0.1/32")},
+		{Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), 32)},
 	}, baseLink.Routes[1:]...)
 
 	if !loopbackLinksEqual([]sentryapi.LoopbackLink{got}, []sentryapi.LoopbackLink{want}) {
