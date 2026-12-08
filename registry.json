@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T19:28:47.292721+00:00",
+    "updatedAt": "2026-12-08T19:30:27.407518+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -79269,7 +79269,7 @@
       "title": "Make shared memory removal visible atomically",
       "url": "https://github.com/google/gvisor/pull/16864",
       "group": "runtime",
-      "summary": "Lucas and Fernando approved. Ayush is requested, and the required maintainer-approval check still showed pending.",
+      "summary": "Merged into master in 84713a8f2.",
       "evidence": [
         {
           "label": "Controlled interleaving before and after, systrap syscall cases and both architecture analyzers",
@@ -79304,8 +79304,8 @@
           "url": "https://github.com/google/gvisor/pull/16864#issuecomment-6807083169"
         }
       ],
-      "status": "open",
-      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-08T19:30:27.407518+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -79317,10 +79317,10 @@
       "number": 16864,
       "followup": {
         "owner": "root",
-        "disposition": "Lucas and Fernando approved. Ayush is requested, and the required maintainer-approval check still showed pending.",
-        "nextAction": "Follow the native maintainer check and landing before opening the dependent IPC patch.",
+        "disposition": "Merged into master in 84713a8f2.",
+        "nextAction": "Source delivery is complete.",
         "sourceHead": "50ecde527c547616aced9a72c2254b8a084c34f4",
-        "observedAt": "2026-12-08T19:26:56.024310+00:00",
+        "observedAt": "2026-12-08T19:30:27.407518+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16864#pullrequestreview-5866950504",
           "https://buildkite.com/gvisor/first-pass/builds/591",
@@ -79356,10 +79356,11 @@
           "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f8-4a1e-843d-c8ea610e26ac",
           "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f8-4bd3-b8d0-1c671ef49295",
           "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f8-4570-8bfa-ff4df20ba01a",
-          "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f9-4477-8c89-661f8eaeb8ab"
+          "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f9-4477-8c89-661f8eaeb8ab",
+          "https://github.com/gvisor/gvisor/commit/84713a8f2e9cdd55a5c3d8e55c9c6628122e33bf"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Native review, required check, import or landing changes.",
+        "recheckCondition": "No active follow-up.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -79410,7 +79411,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-08T19:26:56.024310+00:00"
+        "curatedAt": "2026-12-08T19:30:27.407518+00:00"
       },
       "dcoAmendment": {
         "oldHead": "90a37644f7c3e99f4c21954dc9e4181a494094ec",
@@ -85905,9 +85906,9 @@
       "title": "Guard SysV IPC permissions with the object mutex",
       "url": "https://github.com/tamird/gvisor/compare/60ee09629...47ed5b668",
       "group": "runtime",
-      "status": "Approved; waiting for #16864 and the semaphore waiter locking change",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Put the mutex on ipc.Object so Nogo can check permission reads through an object pointer. Registration initializes and indexes the key before publishing it. This removes six lock wrappers and introduces no additional lock acquisitions.",
+      "status": "Approved; waiting for semaphore waiter locking",
+      "updatedAt": "2026-12-08T19:30:27.407518+00:00",
+      "summary": "#16864 landed. The semaphore waiter locking change still has open checkpoint qualification.",
       "evidence": [
         {
           "label": "Patch above both parents",
@@ -85945,13 +85946,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "47ed5b66822181255ce2520bae93da3315053040",
-        "observedAt": "2026-11-06T16:32:56.778Z",
-        "disposition": "Tamir approved submission after #16864 and the semaphore waiter locking change.",
-        "nextAction": "Open the approved PR after #16864 and the semaphore waiter locking change.",
+        "observedAt": "2026-12-08T19:30:27.407518+00:00",
+        "disposition": "#16864 landed. The semaphore waiter locking change still has open checkpoint qualification.",
+        "nextAction": "Open the approved IPC patch after the semaphore waiter prerequisite lands.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/60ee09629...47ed5b668",
           "https://github.com/google/gvisor/pull/16864",
-          "https://github.com/tamird/gvisor/commit/b68f40e4e"
+          "https://github.com/tamird/gvisor/commit/b68f40e4e",
+          "https://github.com/gvisor/gvisor/commit/84713a8f2e9cdd55a5c3d8e55c9c6628122e33bf"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -85965,7 +85967,8 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Semaphore waiter validation or landing changes.",
+        "curatedAt": "2026-12-08T19:30:27.407518+00:00"
       }
     },
     {
