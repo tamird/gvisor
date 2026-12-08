@@ -26,5 +26,6 @@ go_library(
         "@org_golang_x_tools//go/analysis:go_default_library",
         "@org_golang_x_tools//go/analysis/passes/buildssa:go_default_library",
         "@org_golang_x_tools//go/ssa:go_default_library",
+        "@org_golang_x_tools//go/types/typeutil:go_default_library",
     ],
 )

@@ -27,6 +27,7 @@ import (
 	"sync/atomic"
 
 	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/types/typeutil"
 )
 
 // lockInfo describes a held lock.
@@ -39,6 +40,10 @@ type lockInfo struct {
 type valueIdentity struct {
 	key    string
 	object types.Object
+
+	// interfaceKey preserves the boxed value separately from the mutex
+	// identity, which can be shared by pointers boxed under different types.
+	interfaceKey string
 
 	// Boolean facts are retained only for values loaded from private locals.
 	boolean      bool
@@ -89,9 +94,10 @@ type lockState struct {
 
 // valueIDAllocator allocates deterministic unique numbers for SSA values.
 type valueIDAllocator struct {
-	mu   sync.Mutex
-	ids  map[ssa.Value]uint64
-	next uint64
+	mu    sync.Mutex
+	ids   map[ssa.Value]uint64
+	types typeutil.Map
+	next  uint64
 }
 
 func (a *valueIDAllocator) idFor(v ssa.Value) uint64 {
@@ -102,6 +108,17 @@ func (a *valueIDAllocator) idFor(v ssa.Value) uint64 {
 	}
 	a.next++
 	a.ids[v] = a.next
+	return a.next
+}
+
+func (a *valueIDAllocator) typeID(t types.Type) uint64 {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if id := a.types.At(t); id != nil {
+		return id.(uint64)
+	}
+	a.next++
+	a.types.Set(t, a.next)
 	return a.next
 }
 
@@ -298,7 +315,11 @@ func (l *lockState) store(addr ssa.Value, v ssa.Value) {
 	if _, ok := v.Type().Underlying().(*types.Array); ok {
 		l.forgetContents(addrKey)
 	}
-	l.stored[addrKey] = valueIdentity{key: key, object: obj, boolean: boolean && known, knownBoolean: known}
+	value := valueIdentity{key: key, object: obj, boolean: boolean && known, knownBoolean: known}
+	if types.IsInterface(v.Type()) {
+		value.interfaceKey = l.interfaceMapKey(v)
+	}
+	l.stored[addrKey] = value
 }
 
 // fieldKey identifies field storage, independently of the value it contains.
@@ -327,8 +348,9 @@ func (l *lockState) forgetContents(base string) {
 func (l *lockState) storeValue(dst string, value valueIdentity, typ types.Type) {
 	if st, ok := typ.Underlying().(*types.Struct); ok {
 		for field := range st.Fields() {
-			key, obj := l.loadKeyAndObject(fieldKey(value.key, field), field)
-			l.storeValue(fieldKey(dst, field), valueIdentity{key: key, object: obj}, field.Type())
+			src := fieldKey(value.key, field)
+			l.loadKeyAndObject(src, field)
+			l.storeValue(fieldKey(dst, field), l.stored[src], field.Type())
 		}
 	}
 	l.modify()
@@ -598,6 +620,54 @@ func (l *lockState) indexKey(v ssa.Value) string {
 	return key
 }
 
+// interfaceMapKey identifies the evaluated interface value. Boxing preserves
+// the concrete type as part of map equality, even when the locking operation
+// itself would resolve to the same underlying mutex.
+func (l *lockState) interfaceMapKey(v ssa.Value) string {
+	switch x := l.bound(v).(type) {
+	case *ssa.MakeInterface:
+		operand := l.bound(x.X)
+		var key string
+		switch value := operand.(type) {
+		case *ssa.Const:
+			if value.Value != nil {
+				key = value.Value.ExactString()
+			}
+		case *ssa.Convert, *ssa.MultiConvert:
+			// Unlike mutex identity, key equality cannot discard a
+			// conversion that may change the operand's value.
+			key = fmt.Sprintf("{value:%d}", l.valueIDs.idFor(operand))
+		default:
+			key, _ = l.valueAndObject(operand)
+		}
+		return fmt.Sprintf("{box:%d:%q}", l.valueIDs.typeID(operand.Type()), key)
+	case *ssa.ChangeInterface:
+		return l.interfaceMapKey(x.X)
+	case *ssa.UnOp:
+		if value, ok := l.loaded[x]; ok && value.interfaceKey != "" {
+			return value.interfaceKey
+		}
+	case *ssa.Field:
+		key, field := l.fieldStorage(x.X, x.Field)
+		l.loadKeyAndObject(key, field)
+		if value := l.stored[key]; value.interfaceKey != "" {
+			return value.interfaceKey
+		}
+	}
+	key, _ := l.valueAndObject(v)
+	return fmt.Sprintf("{interface:%q}", key)
+}
+
+func (l *lockState) fieldStorage(base ssa.Value, index int) (string, types.Object) {
+	structType, ok := resolveStruct(base.Type())
+	if !ok {
+		panic(fmt.Sprintf("structType not available for struct: %#v", base))
+	}
+	field := structType.Field(index)
+	key, _ := l.valueAndObject(base)
+	return fieldKey(key, field), field
+}
+
 // valueAndObject returns a string for a given value, along with a source level
 // object (if available and relevant).
 //
@@ -633,23 +703,10 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 			return value.key, value.object
 		}
 	case *ssa.Field:
-		structType, ok := resolveStruct(x.X.Type())
-		if !ok {
-			// This should not happen.
-			panic(fmt.Sprintf("structType not available for struct: %#v", x.X))
-		}
-		fieldObj := structType.Field(x.Field)
-		s, _ := l.valueAndObject(x.X)
-		return l.loadKeyAndObject(fieldKey(s, fieldObj), fieldObj)
+		key, field := l.fieldStorage(x.X, x.Field)
+		return l.loadKeyAndObject(key, field)
 	case *ssa.FieldAddr:
-		structType, ok := resolveStruct(x.X.Type())
-		if !ok {
-			// This should not happen.
-			panic(fmt.Sprintf("structType not available for struct: %#v", x.X))
-		}
-		fieldObj := structType.Field(x.Field)
-		s, _ := l.valueAndObject(x.X)
-		return fieldKey(s, fieldObj), fieldObj
+		return l.fieldStorage(x.X, x.Field)
 	case *ssa.Index:
 		s, _ := l.valueAndObject(x.X)
 		return fmt.Sprintf("%s[%s]", s, l.indexKey(x.Index)), nil
@@ -660,9 +717,7 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 		s, _ := l.valueAndObject(x.X)
 		index := l.bound(x.Index)
 		if types.IsInterface(index.Type()) {
-			// Interface map keys compare both the dynamic type and value.
-			// Keep the SSA identity rather than stripping boxing and conversions.
-			return fmt.Sprintf("%s[{interface-key:%d}]", s, l.valueIDs.idFor(index)), nil
+			return fmt.Sprintf("%s[%s]", s, l.interfaceMapKey(index)), nil
 		}
 		i, _ := l.valueAndObject(index)
 		return fmt.Sprintf("%s[%s]", s, i), nil

@@ -271,3 +271,28 @@ func testInterfaceMapKeyGuards(locks map[any]*sync.Mutex, v uint64) {
 	locks[second(v)].Unlock() // +checklocksfail
 	locks[key].Unlock()
 }
+
+// Re-evaluating a captured key uses the currently stored interface value.
+func testCapturedInterfaceMapKey(locks map[any]*sync.Mutex, v uint64) {
+	type first uint64
+	type second uint64
+	var key any = first(v)
+	original := key
+	visit := func(acquire bool) {
+		mu := locks[key]
+		if acquire {
+			mu.Lock()
+		} else {
+			mu.Unlock() // +checklocksfail
+		}
+	}
+	visit(true)
+	key = second(v)
+	visit(false)
+	locks[original].Unlock()
+}
+
+func testStoredInterfaceMapKey(locks map[any]*sync.Mutex, s *struct{ key any }) {
+	locks[s.key].Lock()
+	locks[s.key].Unlock()
+}
