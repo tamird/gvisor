@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+    "updatedAt": "2026-12-08T19:26:56.024310+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -79265,11 +79265,11 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/shm-removal-publication",
-      "head": "e799704132c10b4cd5822cbcb8dd45d055976558",
+      "head": "50ecde527c547616aced9a72c2254b8a084c34f4",
       "title": "Make shared memory removal visible atomically",
       "url": "https://github.com/google/gvisor/pull/16864",
       "group": "runtime",
-      "summary": "A concurrent IPC_STAT could report SHM_DEST while still returning the segment’s old key. Remove the key and set SHM_DEST under the same registry and segment locks.\n\nPublished rebase 90a37644f preserves the previously qualified 1e2c3bce4 patch by range-diff. The reconciled original results contain six native AMD64 Linux and the same six systrap-directfs syscall passes, including RmidOwnershipPermissionDenied with native mapped UID/GID 65534. One native Nogo wrapper passed with both AMD64 and ARM64 finding inputs; there were no failed, skipped or missing cases. The original incomplete result projection and earlier role-specific evidence remain linked. The original contributor approval is preserved; no new maintainer approval is claimed.",
+      "summary": "Lucas and Fernando approved. Ayush is requested, and the required maintainer-approval check still showed pending.",
       "evidence": [
         {
           "label": "Controlled interleaving before and after, systrap syscall cases and both architecture analyzers",
@@ -79305,7 +79305,7 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:51.199074+00:00",
+      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -79317,10 +79317,10 @@
       "number": 16864,
       "followup": {
         "owner": "root",
-        "disposition": "The review recommends approval and asks about first-pass build 591. Its status is red. The maintainers have advised contributors to ignore first-pass results while that pipeline is being set up.",
-        "nextAction": "Await maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source e799704132c10b4cd5822cbcb8dd45d055976558; observed 2026-11-17T19:29:29.454062+00:00): build 1511 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
-        "sourceHead": "e799704132c10b4cd5822cbcb8dd45d055976558",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
+        "disposition": "Lucas and Fernando approved. Ayush is requested, and the required maintainer-approval check still showed pending.",
+        "nextAction": "Follow the native maintainer check and landing before opening the dependent IPC patch.",
+        "sourceHead": "50ecde527c547616aced9a72c2254b8a084c34f4",
+        "observedAt": "2026-12-08T19:26:56.024310+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/16864#pullrequestreview-5866950504",
           "https://buildkite.com/gvisor/first-pass/builds/591",
@@ -79359,7 +79359,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1511#01a1ead6-57f9-4477-8c89-661f8eaeb8ab"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Native review, required check, import or landing changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -79409,7 +79409,8 @@
               ]
             }
           }
-        ]
+        ],
+        "curatedAt": "2026-12-08T19:26:56.024310+00:00"
       },
       "dcoAmendment": {
         "oldHead": "90a37644f7c3e99f4c21954dc9e4181a494094ec",
@@ -91458,8 +91459,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
-      "summary": "Published the compiler comment amendment. Generated stubs and offsets are byte-identical on both architectures, and all six signal tests passed.",
+      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
+      "summary": "Replied in the original linker review thread after incorporating #16522. Generated stubs and offsets match on both architectures; all six signal tests passed.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91629,9 +91630,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
-        "disposition": "Published the compiler comment amendment. Generated stubs and offsets are byte-identical on both architectures, and all six signal tests passed.",
-        "nextAction": "Follow exact-head CI and existing reviewer requests.",
+        "observedAt": "2026-12-08T19:26:56.024310+00:00",
+        "disposition": "Replied in the original linker review thread after incorporating #16522. Generated stubs and offsets match on both architectures; all six signal tests passed.",
+        "nextAction": "Follow Lucas and Rex’s existing requests and the internal-toolchain import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91687,12 +91688,13 @@
           "https://github.com/tamird/gvisor/commit/e4de0bbb50",
           "https://github.com/gvisor/gvisor/pull/17067#issuecomment-7527506160",
           "https://app.buildbuddy.io/invocation/3f579ff1-8e3f-4ef0-8db6-7c1ac2adec72",
-          "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f"
+          "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
+          "https://github.com/gvisor/gvisor/pull/17067#discussion_r4846398341"
         ],
-        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "recheckCondition": "Native review, required check, import or landing changes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
+        "curatedAt": "2026-12-08T19:26:56.024310+00:00",
         "actionableComment": {
           "kind": "review",
           "commentId": "PRR_kwDOB9IlXs8AAAABZMfcOw",
@@ -149233,8 +149235,8 @@
       "url": "https://github.com/google/gvisor/pull/18188",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
-      "summary": "Exact #18188 f3712d4fe4 is MERGEABLE with First Pass and DCO passed. Existing EtiennePerot/relkochta requests remain; source delivery is complete.",
+      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
+      "summary": "Ryan and Zach approved. Applicable checks passed.",
       "evidence": [
         {
           "label": "Verified native archive-only PR",
@@ -149244,7 +149246,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
-        "curatedAt": "2026-12-05T20:05:06.603220+00:00",
+        "curatedAt": "2026-12-08T19:26:56.024310+00:00",
         "publication": {
           "head": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
           "oldHead": "2b6647d61990c525e62f432095e733667d1f5d56",
@@ -149265,10 +149267,10 @@
         },
         "qualificationRun": 47223386899,
         "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
-        "nextAction": "Root follows the outstanding maintainer reviews and exact-head import/check updates.",
-        "recheckCondition": "New review, head, check, or import event.",
-        "observedAt": "2026-12-08T07:02:21.717Z",
-        "disposition": "Ryan approved the exact head. Source checks passed. Etienne and Zach are both requested on GitHub; Zach previously changed the same Buildkite hook.",
+        "nextAction": "Follow native landing; source delivery is complete.",
+        "recheckCondition": "Native review, required check, import or landing changes.",
+        "observedAt": "2026-12-08T19:26:56.024310+00:00",
+        "disposition": "Ryan and Zach approved. Applicable checks passed.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18188",
           "https://github.com/gvisor/gvisor/commit/a504c5e42b"
@@ -150897,22 +150899,24 @@
       "url": "https://github.com/google/gvisor/pull/18314",
       "group": "release",
       "status": "open",
-      "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
-      "updatedAt": "2026-12-08T18:21:53.938694+00:00",
+      "summary": "All applicable checks passed. Ryan and Etienne are requested.",
+      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "6b7c09e2dc78511152578e206ab6fa3b16436cb6",
-        "observedAt": "2026-12-08T18:39:04.266343+00:00",
-        "disposition": "Published the exact whitespace requested by Buildifier. Ryan remains requested and GitHub reports mergeable.",
-        "nextAction": "Check #18314 CI and review feedback.",
-        "recheckCondition": "New CI or review feedback on #18314.",
+        "observedAt": "2026-12-08T19:26:56.024310+00:00",
+        "disposition": "All applicable checks passed. Ryan and Etienne are requested.",
+        "nextAction": "Follow the existing review requests on the published head.",
+        "recheckCondition": "Native review, required check, import or landing changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
           "https://github.com/gvisor/gvisor/pull/18237",
           "https://github.com/gvisor/gvisor/pull/18314"
-        ]
-      }
+        ],
+        "curatedAt": "2026-12-08T19:26:56.024310+00:00"
+      },
+      "head": "6b7c09e2dc78511152578e206ab6fa3b16436cb6"
     }
   ],
   "edges": [
