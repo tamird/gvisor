@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:30:03.482Z",
+    "updatedAt": "2026-12-08T01:32:40.101Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90331,12 +90331,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/proc-forwarding-mounts",
-      "head": "6cf24e63040edc784a04ccc845636b30203f5246",
+      "head": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
       "status": "open",
-      "updatedAt": "2026-12-08T01:04:40.580Z",
-      "summary": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base.",
+      "updatedAt": "2026-12-08T01:32:40.101Z",
+      "summary": "The approved amendment was published as 70ed799c5 with DCO. GitHub confirms the PR is mergeable; First Pass is pending. Replied to the review and re-requested carzh.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -90365,20 +90365,38 @@
           "at": "2026-11-05T16:41:13.307421Z",
           "note": "Published as #17051 after its prerequisite merged. Rebase preserved all added and removed lines.",
           "postedURL": "https://github.com/google/gvisor/pull/17051"
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "baseHead": "6cf24e63040edc784a04ccc845636b30203f5246",
+          "head": "a77743401576e71aa1782a9bf10f459264c9d1c1",
+          "url": "https://github.com/tamird/gvisor/commit/a77743401",
+          "requestedAt": "2026-12-08T01:04:40.580Z",
+          "title": "Amend #17051 with the forwarding review fixes",
+          "summary": "Approve the complete amended commit a77743401?",
+          "body": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base. Focused Go and C++ format checks passed. The independent review identified a pre-existing plugin setter issue outside the getter change.\n\nValidation https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c",
+          "reviewCommand": "git range-diff 6cf24e630^! a77743401^!",
+          "outcome": "posted",
+          "approvalOutcome": "approved",
+          "publishedHead": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17051#discussion_r4834634824",
+          "observedAt": "2026-12-08T01:32:40.101Z"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "6cf24e63040edc784a04ccc845636b30203f5246",
-        "observedAt": "2026-12-08T01:04:40.580Z",
-        "disposition": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base.",
-        "nextAction": "Tamir reviews the complete amendment; then publish, reply on the review and request re-review.",
+        "sourceHead": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
+        "observedAt": "2026-12-08T01:32:40.101Z",
+        "disposition": "The approved amendment was published as 70ed799c5 with DCO. GitHub confirms the PR is mergeable; First Pass is pending. Replied to the review and re-requested carzh.",
+        "nextAction": "Follow First Pass and the outstanding native review requests.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/a77743401",
+          "https://github.com/gvisor/gvisor/pull/17051#discussion_r4834634824",
           "https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s decision or an upstream head change."
+        "recheckCondition": "A native review, required check result, or published head change.",
+        "approvedSource": "a77743401576e71aa1782a9bf10f459264c9d1c1"
       },
       "dcoAmendment": {
         "oldHead": "32b85608b36ff7aa43ffac9d702a24bf008cb111",
@@ -90401,18 +90419,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "6cf24e63040edc784a04ccc845636b30203f5246",
-        "head": "a77743401576e71aa1782a9bf10f459264c9d1c1",
-        "url": "https://github.com/tamird/gvisor/commit/a77743401",
-        "requestedAt": "2026-12-08T01:04:40.580Z",
-        "title": "Amend #17051 with the forwarding review fixes",
-        "summary": "Approve the complete amended commit a77743401?",
-        "body": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base. Focused Go and C++ format checks passed. The independent review identified a pre-existing plugin setter issue outside the getter change.\n\nValidation https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c",
-        "reviewCommand": "git range-diff 6cf24e630^! a77743401^!"
       }
     },
     {
