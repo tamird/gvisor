@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T04:01:43.830Z",
+    "updatedAt": "2026-12-08T04:06:40.326Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -120014,14 +120014,14 @@
       "url": "https://github.com/google/gvisor/pull/17444",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T12:29:09.929799+00:00",
-      "summary": "Exact #17444 52864525c is now GitHub MERGEABLE; Pipeline56503, FirstPass3979, both Do and DCO remain SUCCESS. Shailend-g already approved, but distinct maintainer-approval/master remains PENDING. Existing requests and independent compiler/export/adapter prerequisites remain; not ready solely from native approval.",
+      "updatedAt": "2026-12-08T04:06:40.326Z",
+      "summary": "DCO, First Pass and the full pipeline pass. Shailend has approved the exact head. Konstantin, who approved the preceding TLDK build-input change, is now also requested; existing requests remain.",
       "followup": {
         "owner": "root",
         "sourceHead": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact #17444 52864525c is now GitHub MERGEABLE; Pipeline56503, FirstPass3979, both Do and DCO remain SUCCESS. Shailend-g already approved, but distinct maintainer-approval/master remains PENDING. Existing requests and independent compiler/export/adapter prerequisites remain; not ready solely from native approval.",
-        "nextAction": "Root follows the distinct pending maintainer-approval/master gate and existing review requests. Preserve independent compiler/export/adapter prerequisites; no re-request, source refresh or retry.",
+        "observedAt": "2026-12-08T04:06:40.326Z",
+        "disposition": "DCO, First Pass and the full pipeline pass. Shailend has approved the exact head. Konstantin, who approved the preceding TLDK build-input change, is now also requested; existing requests remain.",
+        "nextAction": "Follow outstanding maintainer review and landing, then reuse the landed TLDK build path in hermetic qualification.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17444",
           "https://github.com/tamird/gvisor/commit/05bf77c06",
@@ -120099,10 +120099,11 @@
           "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7241967227",
           "https://github.com/gvisor/gvisor/pull/17444#issuecomment-7425809806",
           "https://buildkite.com/gvisor/pipeline/builds/56503",
-          "https://buildkite.com/gvisor/first-pass/builds/3979"
+          "https://buildkite.com/gvisor/first-pass/builds/3979",
+          "https://github.com/gvisor/gvisor/pull/15153"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual maintainer gate or mergeability resolution, or substantive reviewer/prerequisite change.",
+        "recheckCondition": "An additional review, CI result change, or merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
