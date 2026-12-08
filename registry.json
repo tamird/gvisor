@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:20:01.862655+00:00",
+    "updatedAt": "2026-12-08T18:21:53.938694+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6001,12 +6001,12 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "fix/clang-tidy-hermetic-inputs",
-      "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
+      "head": "580b1313a7f517a051c6f1e05fac1f87f387b622",
       "title": "Use a matched LLVM toolchain for clang-tidy",
-      "url": "https://github.com/tamird/gvisor/commit/a907cbd94",
+      "url": "https://github.com/tamird/gvisor/commit/580b1313a7f517a051c6f1e05fac1f87f387b622",
       "group": "release",
-      "status": "Approved; waiting for #18237",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "status": "Published as google/gvisor#18314",
+      "updatedAt": "2026-12-08T18:21:53.938694+00:00",
       "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
       "evidence": [
         {
@@ -6024,21 +6024,23 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
-        "observedAt": "2026-12-08T05:17:19.348Z",
-        "disposition": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
-        "nextAction": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges.",
-        "recheckCondition": "#18237 merges or its relevant toolchain inputs change.",
+        "sourceHead": "580b1313a7f517a051c6f1e05fac1f87f387b622",
+        "observedAt": "2026-12-08T18:21:53.938694+00:00",
+        "disposition": "Published after the FUSE prerequisite merged. GitHub confirmed mergeable and Ryan’s review request.",
+        "nextAction": "Check #18314 CI and review feedback.",
+        "recheckCondition": "New CI or review feedback on #18314.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
-          "https://github.com/gvisor/gvisor/pull/18237"
+          "https://github.com/gvisor/gvisor/pull/18237",
+          "https://github.com/google/gvisor/pull/18314"
         ],
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
           "at": "2026-12-08T11:41:52.131Z",
-          "note": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges."
+          "note": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges.",
+          "publishedHead": "580b1313a7f517a051c6f1e05fac1f87f387b622"
         }
       }
     },
@@ -150833,6 +150835,32 @@
           "nextAction": "Keep the functional results. Resume A/A with materially better-controlled worker placement before attempting the candidate comparison. Candidate is fork-only.",
           "recheckCondition": "Verified quieter placement or substantive review feedback."
         }
+      }
+    },
+    {
+      "id": "pr:18314",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18314,
+      "title": "Use a matched LLVM toolchain for clang-tidy",
+      "url": "https://github.com/google/gvisor/pull/18314",
+      "group": "release",
+      "status": "open",
+      "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
+      "updatedAt": "2026-12-08T18:21:53.938694+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "580b1313a7f517a051c6f1e05fac1f87f387b622",
+        "observedAt": "2026-12-08T18:21:53.938694+00:00",
+        "disposition": "Published after the FUSE prerequisite merged. GitHub confirmed mergeable and Ryan’s review request.",
+        "nextAction": "Check #18314 CI and review feedback.",
+        "recheckCondition": "New CI or review feedback on #18314.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
+          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
+          "https://github.com/gvisor/gvisor/pull/18237",
+          "https://github.com/gvisor/gvisor/pull/18314"
+        ]
       }
     }
   ],
