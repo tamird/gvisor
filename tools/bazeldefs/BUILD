@@ -39,6 +39,12 @@ config_setting(
     define_values = {"rbe": "true"},
 )
 
+config_setting(
+    name = "multi_arch_test_workers",
+    define_values = {"rbe": "true"},
+    visibility = ["//visibility:public"],
+)
+
 bzl_library(
     name = "platforms_bzl",
     srcs = ["platforms.bzl"],
@@ -64,6 +70,16 @@ bzl_library(
 bzl_library(
     name = "go_bzl",
     srcs = ["go.bzl"],
+    visibility = ["//visibility:private"],
+    deps = [
+        ":defs_bzl",
+        ":test_architectures_bzl",
+    ],
+)
+
+bzl_library(
+    name = "test_architectures_bzl",
+    srcs = ["test_architectures.bzl"],
     visibility = ["//visibility:private"],
     deps = [":defs_bzl"],
 )
