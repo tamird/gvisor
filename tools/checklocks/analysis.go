@@ -578,8 +578,9 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 				delete(pc.inlineHelpers, fn)
 			} else {
 				pc.checkFunctionCall(call, tf, &nlff, ls)
-				if len(pc.inlineHelpers) != 0 && !callPreservesGuardIdentity(tf) {
-					// Named call facts cover lock effects, not writes through arguments.
+				if instruction, ok := call.(ssa.Instruction); ok && pc.inlineHelpers[instruction.Parent()] && !callPreservesGuardIdentity(tf) {
+					// Only the expanded helper crosses the boundary between caller and
+					// callback. Calls made by the callback use ordinary lock checking.
 					ls.forgetCallMemory(call.Common().Args)
 				}
 			}
