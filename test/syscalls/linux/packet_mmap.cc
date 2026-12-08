@@ -34,6 +34,7 @@
 #include <deque>
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "gmock/gmock.h"
@@ -436,22 +437,28 @@ TEST(PacketMmapTest, SetRingAfterMmapFails) {
               SyscallFailsWithErrno(EBUSY));
 }
 
-TEST(PacketMmapTest, PacketOptionsRequirePacketSocket) {
-  for (int family : {AF_INET, AF_INET6}) {
-    SCOPED_TRACE(family);
-    FileDescriptor sock =
-        ASSERT_NO_ERRNO_AND_VALUE(Socket(family, SOCK_DGRAM, 0));
-    const int threshold = 1;
-    EXPECT_THAT(setsockopt(sock.get(), SOL_PACKET, PACKET_COPY_THRESH,
-                           &threshold, sizeof(threshold)),
-                SyscallFailsWithErrno(ENOPROTOOPT));
-    tpacket_stats stats = {};
-    socklen_t len = sizeof(stats);
-    EXPECT_THAT(getsockopt(sock.get(), SOL_PACKET, PACKET_STATISTICS, &stats,
-                           &len),
-                SyscallFailsWithErrno(family == AF_INET ? EOPNOTSUPP
-                                                        : ENOPROTOOPT));
-  }
+void ExpectPacketOptionsRejected(int fd, int get_errno) {
+  const int threshold = 1;
+  EXPECT_THAT(setsockopt(fd, SOL_PACKET, PACKET_COPY_THRESH, &threshold,
+                         sizeof(threshold)),
+              SyscallFailsWithErrno(ENOPROTOOPT));
+  tpacket_stats stats = {};
+  socklen_t len = sizeof(stats);
+  EXPECT_THAT(getsockopt(fd, SOL_PACKET, PACKET_STATISTICS, &stats, &len),
+              SyscallFailsWithErrno(get_errno));
+}
+
+TEST(PacketMmapTest, PacketOptionsRequirePacketSocketIPv4) {
+  const FileDescriptor sock =
+      ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_INET, SOCK_DGRAM, 0));
+  ExpectPacketOptionsRejected(sock.get(), EOPNOTSUPP);
+}
+
+TEST(PacketMmapTest, PacketOptionsRequirePacketSocketIPv6) {
+  auto socket = Socket(AF_INET6, SOCK_DGRAM, 0);
+  SKIP_IF(!socket.ok() && socket.error().errno_value() == EAFNOSUPPORT);
+  const FileDescriptor sock = ASSERT_NO_ERRNO_AND_VALUE(std::move(socket));
+  ExpectPacketOptionsRejected(sock.get(), ENOPROTOOPT);
 }
 
 TEST(PacketMmapTest, MmapCopy) {
