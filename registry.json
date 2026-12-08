@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:33:45.820236+00:00",
+    "updatedAt": "2026-12-08T20:43:33.578274+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -87074,7 +87074,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "Ayush raised two veth MTU compatibility findings. The fork candidate now initializes implicit peers from the configured endpoint, and the implicit and explicit creation assertions passed on native Linux and systrap. Receive-side MTU enforcement and its performance gate are open.",
+      "summary": "The fork revision fixes implicit-peer MTU initialization and drops frames that exceed the receiver's MTU before copying. Native Linux and systrap pass the plain Ethernet size cases. VLAN allowance, independent final review, and forwarding timing remain open.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -87114,13 +87114,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-08T20:33:45.820236+00:00",
+      "updatedAt": "2026-12-08T20:43:33.578274+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T15:09:26.002339+00:00",
-        "disposition": "Ayush raised two veth MTU compatibility findings. The fork candidate now initializes implicit peers from the configured endpoint, and the implicit and explicit creation assertions passed on native Linux and systrap. Receive-side MTU enforcement and its performance gate are open.",
-        "nextAction": "Correct receive-side forwarding MTU behavior with GSO and link-header handling, then validate and review the combined revision.",
+        "observedAt": "2026-12-08T20:43:33.578274+00:00",
+        "disposition": "The fork revision fixes implicit-peer MTU initialization and drops frames that exceed the receiver's MTU before copying. Native Linux and systrap pass the plain Ethernet size cases. VLAN allowance, independent final review, and forwarding timing remain open.",
+        "nextAction": "Verify the native tagged-frame and near-boundary contract, then complete targeted review and same-source forwarding timing.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87193,9 +87193,9 @@
           "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Forwarding correction, reproducible performance control, or new review feedback.",
+        "recheckCondition": "New Ethernet boundary evidence or a suitable isolated timing worker.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
-        "curatedAt": "2026-12-08T20:33:45.820236+00:00",
+        "curatedAt": "2026-12-08T20:43:33.578274+00:00",
         "candidate": {
           "head": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
           "publication": "Delivered as 299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
@@ -87387,6 +87387,11 @@
           "nativeLinux": "https://app.buildbuddy.io/invocation/9d9b156e-82a8-43ee-9965-0a3122f6f995",
           "systrap": "https://app.buildbuddy.io/invocation/d4949be4-bd84-4abe-b267-65aafcfba61a",
           "qualificationRef": "qualification/veth-implicit-peer-mtu-llvm"
+        },
+        "forwardingMtu": {
+          "head": "a8a0780c3ff9cd60f83d8cf8815fd0081945377c",
+          "nativeLinux": "https://app.buildbuddy.io/invocation/5e64930a-b18a-4a47-9ead-e17dbcee0917",
+          "systrap": "https://app.buildbuddy.io/invocation/db975cce-d5be-4cf5-afc5-1e6de3cc5e65"
         }
       },
       "refinement": {
