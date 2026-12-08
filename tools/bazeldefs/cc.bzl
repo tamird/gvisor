@@ -53,7 +53,12 @@ def _using_llvm_impl(ctx):
 using_llvm = rule(
     implementation = _using_llvm_impl,
     doc = "Whether the selected C toolchain is provided by hermetic-llvm.",
-    attrs = {"_cc_toolchain": attr.label(default = cc_toolchain, aspects = [_using_llvm_aspect])},
+    attrs = {
+        "_cc_toolchain": attr.label(
+            default = Label("@bazel_tools//tools/cpp:current_cc_toolchain"),
+            aspects = [_using_llvm_aspect],
+        ),
+    },
 )
 
 def _cc_flags_supplier_impl(_ctx):
