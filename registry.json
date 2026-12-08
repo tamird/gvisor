@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T09:43:13.625Z",
+    "updatedAt": "2026-12-08T09:50:51.414Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -116523,19 +116523,24 @@
         }
       ],
       "followup": {
-        "sourceHead": "6c75b05f858acb7f960afa695989e8bc45f27a4f",
+        "sourceHead": "e2a0f9e6bd1892d62ba2471b9d27926adc7af305",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 6c75b05f858acb7f960afa695989e8bc45f27a4f; observed 2026-11-17T19:29:29.454062+00:00): build 1572 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Root follows First Pass 4438 and native review on the published source.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-08T09:50:51.414Z",
+        "recheckCondition": "Terminal First Pass, substantive review, changed public head, or import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17294",
           "https://github.com/tamird/gvisor/commit/580909068b883b6f191337e638028d5fffb297a5",
           "https://github.com/tamird/gvisor/commit/6c75b05f858acb7f960afa695989e8bc45f27a4f",
           "https://buildkite.com/gvisor/first-pass/builds/1572",
           "https://buildkite.com/gvisor/first-pass/builds/1572#01a1eae4-3364-446f-97ea-09a16cd4e2be",
-          "https://buildkite.com/gvisor/first-pass/builds/1572#01a1eae4-3369-4956-9e6c-68bac17d76a5"
+          "https://buildkite.com/gvisor/first-pass/builds/1572#01a1eae4-3369-4956-9e6c-68bac17d76a5",
+          "https://github.com/tamird/gvisor/commit/e2a0f9e6bd",
+          "https://app.buildbuddy.io/invocation/88bc3bdb-0d57-43e2-a6e2-c284acace031",
+          "https://app.buildbuddy.io/invocation/0674ac3f-5585-44c8-98ae-aae72d70977c",
+          "https://buildkite.com/gvisor/first-pass/builds/4438",
+          "https://github.com/gvisor/gvisor/pull/17294#issuecomment-7513085447"
         ],
         "attentionDispositions": [
           {
@@ -116560,7 +116565,8 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "Patch-equivalent rebase published to clear the quota-rejected First Pass 1572. Three AMD64 marshal and generated ABI tests passed; both generated targets built for ARM64. DCO is green, new First Pass 4438 is pending, Fabian and Xin remain requested, and the PR notice is posted."
       },
       "dcoAmendment": {
         "oldHead": "580909068b883b6f191337e638028d5fffb297a5",
