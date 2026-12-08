@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T04:06:40.326Z",
+    "updatedAt": "2026-12-08T04:09:08.615Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -378,14 +378,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
-        "observedAt": "2026-12-07T18:47:48+00:00",
-        "disposition": "First Pass and DCO passed. Ryan approved the current head. GitHub shows requests for Ayush and Shailend.",
-        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
-        "recheckCondition": "New review, check result, or published head change.",
+        "observedAt": "2026-12-08T04:09:08.615Z",
+        "disposition": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change.",
+        "nextAction": "Follow active maintainers’ review; deliver the approved dependent build-owner change after landing.",
+        "recheckCondition": "A new review, CI change, or exact upstream merge.",
         "curatedAt": "2026-12-07T22:44:29.440Z"
       },
-      "updatedAt": "2026-12-07T22:44:29.440Z",
-      "summary": "First Pass and DCO passed. Ryan approved the current head. GitHub shows requests for Ayush and Shailend."
+      "updatedAt": "2026-12-08T04:09:08.615Z",
+      "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
       "id": "branch:lisafs-communicator-lifetime",
@@ -175722,9 +175722,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-07T03:58:12.487Z",
-      "lastReviewedAt": "2026-12-07T03:55:47.982412+00:00",
-      "summary": "Daily feedback reconciled through the 03:55Z snapshot. Current-head approvals are reflected in native review state. The reviewed supplier bot findings are on older heads and native reads showed no unresolved threads on #4821, #4824 or #4826. No incoming review requests.",
+      "updatedAt": "2026-12-08T04:09:08.615Z",
+      "lastReviewedAt": "2026-12-08T03:17:22.434753+00:00",
+      "summary": "Reconciled the 03:17 UTC snapshot. New review leads on #16868, #16963, #18298 and #14338 have qualified amendments on the tracker. #15449’s new review reported no findings. Gazelle #2510 received the matched downstream results and a reply. All four observed publication decisions were already retired. No incoming review requests.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -176265,7 +176265,7 @@
           ]
         }
       ],
-      "nextStep": "Recheck new substantive human feedback/source changes at the next normal event/daily pass; preserve pending source decisions and do not duplicate outreach.",
+      "nextStep": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
       "evidence": [
         {
           "label": "TCP review map",
@@ -176286,19 +176286,19 @@
       ],
       "group": "tests",
       "technicalOwner": "Codex",
-      "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
+      "recheckCondition": "New substantive feedback, changed public source, or the next daily pass.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "Recheck new substantive human feedback/source changes at the next normal event/daily pass; preserve pending source decisions and do not duplicate outreach.",
-        "recheckCondition": "New human feedback, a changed source head, or the next daily review."
+        "nextAction": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
+        "recheckCondition": "New substantive feedback, changed public source, or the next daily pass."
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-06T03:52:39.947027+00:00",
-        "curatedAt": "2026-12-06T04:14:16.631153+00:00",
-        "disposition": "Reconciled the 03:52 UTC snapshot and current changed feedback. #16770 has exact-head approval and a repeated native Packetimpact failure on main CI. The #18230 TPU workflow request is awaiting a verified route after the existing clarification. #18218 awaits the author revision. #17853 retains the new review request after dismissal. Existing performance holds, source decisions and execution rejections remain in effect.",
-        "nextAction": "Handle new substantive feedback first while reviewers are active. Return verified revisions promptly. Give parallel work one owner and one CI completion watch per run. Batch broad conflict, stale CI, and dependency reconciliation in the existing off-hours sweep. Record exact review findings, source decisions and next actions on the affected items.",
-        "recheckCondition": "New human feedback, a changed source head, or the next daily review.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "curatedAt": "2026-12-08T04:09:08.615Z",
+        "disposition": "Reconciled the 03:17 UTC snapshot. New review leads on #16868, #16963, #18298 and #14338 have qualified amendments on the tracker. #15449’s new review reported no findings. Gazelle #2510 received the matched downstream results and a reply. All four observed publication decisions were already retired. No incoming review requests.",
+        "nextAction": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
+        "recheckCondition": "New substantive feedback, changed public source, or the next daily pass.",
         "lastAudit": {
           "completedAt": "2026-12-05T02:09:24.759042+00:00",
           "sourceObservationAt": "2026-12-05T02:04:22.254746+00:00",
