@@ -241,12 +241,19 @@ func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) 
 	peerMTU := int64(e.peer.MTU())
 	n := 0
 	for _, pkt := range pkts.AsSlice() {
-		// The peer MTU counts network bytes. gVisor GSO packets have
-		// already been split by the TCP sender.
-		if (pkt.GSOOptions.Type == stack.GSONone || pkt.GSOOptions.Type == stack.GSOGvisor) &&
-			int64(pkt.Size()-len(pkt.LinkHeader().Slice())) > peerMTU {
-			n++
-			continue
+		// gVisor GSO packets have already been split by the TCP sender.
+		if pkt.GSOOptions.Type == stack.GSONone || pkt.GSOOptions.Type == stack.GSOGvisor {
+			linkHeaderSize := len(pkt.LinkHeader().Slice())
+			maxFrameSize := peerMTU + int64(linkHeaderSize)
+			if linkHeaderSize == header.EthernetMinimumSize {
+				// Linux allows room for one VLAN tag even on untagged frames.
+				const vlanTagSize = 4
+				maxFrameSize += vlanTagSize
+			}
+			if int64(pkt.Size()) > maxFrameSize {
+				n++
+				continue
+			}
 		}
 
 		// In order to properly loop back to the inbound side we must create a
