@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:40:51.140Z",
+    "updatedAt": "2026-12-08T03:47:34.190Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -112372,8 +112372,8 @@
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T20:07:58.403+00:00",
-      "summary": "Loading def.bzl evaluated the generated Go environment before a WORKSPACE query could return //:gazelle. The query succeeds when the runner resolves the Go environment during analysis. The Bzlmod and WORKSPACE runner scripts stayed byte-identical, including target-specific environment overrides. For gVisor’s external AF_XDP target, scoping gVisor’s own Go overrides in #17555 also lets the released Gazelle 0.51.3 load the rule. This comparison covers that target on LLVM 0.8.27 with #16804.",
+      "updatedAt": "2026-12-08T03:47:34.190Z",
+      "summary": "On Gazelle master including #2520, the downstream ARM64 vDSO fails at the non-root Go override before C++ analysis. The exact PR head compiles and links the expected ELF. Replied to Jay; native reviewer assignment returned HTTP 404.",
       "evidence": [
         {
           "label": "Jay’s request for the original failure",
@@ -112442,6 +112442,14 @@
         {
           "label": "Original failure, successful 28-action build, Clang arguments and 952-byte AF_XDP ELF. The workflow ended red after saving the object because an extra checksum looked for Gazelle in the wrong Bazel directory.",
           "url": "https://github.com/tamird/gvisor/actions/runs/43469807366/artifacts/14059444849"
+        },
+        {
+          "label": "Matched master and patched downstream ARM64 vDSO runs",
+          "url": "https://app.buildbuddy.io/invocation/025526f8-7f19-4643-a4d8-746bbcb2e245"
+        },
+        {
+          "label": "Response explaining the macro-loading and runner-analysis boundary",
+          "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7505114406"
         }
       ],
       "settledReviews": [
@@ -112515,28 +112523,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "2ee8e24c0c82bf8bdd7efc9409f145631bf9311a",
-        "observedAt": "2026-12-07T18:30:08+00:00",
-        "disposition": "The matched downstream ARM64 vDSO reproducer uses original gVisor 69e89d7a3 and Bazel 9.3.1. Gazelle master ecf801e01 after #2520 still rejects the non-root go_deps override; exact PR head 2ee8e24c0 builds and verifies the same AArch64 ELF. Jay received both outcomes and the macro-loading versus runner-analysis explanation. Upstream CI passed all 32 checks.",
-        "nextAction": "Follow Jay’s response and maintainer review of the verified source.",
+        "observedAt": "2026-12-08T03:47:34.190Z",
+        "disposition": "On Gazelle master including #2520, the downstream ARM64 vDSO fails at the non-root Go override before C++ analysis. The exact PR head compiles and links the expected ELF. Replied to Jay; native reviewer assignment returned HTTP 404.",
+        "nextAction": "Follow Jay’s response to the matched results. The PR remains open and Fabian’s approval is present.",
         "evidence": [
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-6781073457",
-          "https://github.com/tamird/gvisor/blob/2eaef0c7d/.github/qualification/supplier_gazelle.py#L48-L66",
-          "https://github.com/tamird/gvisor/actions/runs/42347782649/artifacts/13564785819",
-          "https://github.com/tamird/bazel-gazelle/commit/685bcd62b",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#discussion_r4515159129",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-6782048764",
-          "https://github.com/tamird/gvisor/actions/runs/42922160423/artifacts/13812556771",
-          "https://github.com/tamird/bazel-gazelle/commit/c534b7cb8",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
-          "https://app.buildbuddy.io/invocation/74f12cb8-31a5-44e5-9a3e-35f1840c9b1c",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7489791476",
-          "https://app.buildbuddy.io/invocation/033edcba-d7f4-4abe-8ec4-3d3ed6f62374",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7492045378"
+          "https://app.buildbuddy.io/invocation/025526f8-7f19-4643-a4d8-746bbcb2e245",
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7505114406"
         ],
         "currentStateObservedAt": "2026-12-07T17:07:22+00:00",
         "providerHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New reviewer response, source or check change, or merge.",
+        "recheckCondition": "Maintainer response or upstream change affecting the reproducer.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "nativeReviewRequest": {
           "reviewer": "jayconrod",
