@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools:defs.bzl", "LINUX_TEST_ARCHITECTURES", "go_library", "go_test")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -42,6 +42,7 @@ go_test(
         "aligned_test.go",
         "atomicbitops_test.go",
     ],
+    architectures = LINUX_TEST_ARCHITECTURES,
     embed = [":atomicbitops"],
     deps = ["//pkg/sync"],
 )

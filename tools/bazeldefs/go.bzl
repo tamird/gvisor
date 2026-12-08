@@ -6,6 +6,7 @@ load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_b
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
 load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools/bazeldefs:defs.bzl", "MUSL_PLATFORM_BY_ARCH", "select_arch", "select_system")
+load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_rule", "test_architecture_variants")
 
 gazelle = _gazelle
 
@@ -221,7 +222,9 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         **kwargs,
     )
 
-def go_test(name, static = False, pure = False, library = None, **kwargs):
+_go_platform_test = test_architecture_rule(_go_test)
+
+def go_test(name, static = False, pure = False, library = None, architectures = [], **kwargs):
     """Build a go test.
 
     Args:
@@ -229,8 +232,11 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         static: build a static binary.
         pure: should it be built without cgo.
         library: the library to embed.
+        architectures: Additional Linux architecture names for the test.
         **kwargs: rest of the arguments to pass to _go_test.
     """
+    if architectures and static and not pure:
+        fail("go_test architecture variants do not support static cgo tests")
     if pure:
         kwargs["pure"] = "on"
     if static:
@@ -250,6 +256,13 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         name = name,
         **kwargs,
     )
+    if architectures:
+        test_architecture_variants(
+            name,
+            architectures,
+            _go_platform_test,
+            kwargs,
+        )
 
 def go_rule(rule, implementation, **kwargs):
     """Wraps a rule definition with Go attributes.

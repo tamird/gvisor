@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "cc_library", "cc_test", "coreutil", "default_net_util", "gbenchmark", "gbenchmark_internal", "select_gtest", "select_system")
+load("//tools:defs.bzl", "LINUX_TEST_ARCHITECTURES", "cc_library", "cc_test", "coreutil", "default_net_util", "gbenchmark", "gbenchmark_internal", "select_gtest", "select_system")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -253,6 +253,7 @@ cc_test(
     name = "posix_error_test",
     size = "small",
     srcs = ["posix_error_test.cc"],
+    architectures = LINUX_TEST_ARCHITECTURES,
     deps = select_gtest() + [
         ":posix_error",
         ":test_main",

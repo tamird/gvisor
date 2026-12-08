@@ -19,6 +19,9 @@ load("//tools/go_marshal:defs.bzl", "go_marshal", "marshal_deps", "marshal_test_
 load("//tools/go_stateify:defs.bzl", "go_stateify")
 load("//tools/nogo:defs.bzl", "nogo_facts_render", "nogo_test")
 
+# Architectures supported by both the Go and C++ test wrappers.
+LINUX_TEST_ARCHITECTURES = ["amd64", "arm64"]
+
 # Core rules.
 build_test = _build_test
 bzl_library = _bzl_library
