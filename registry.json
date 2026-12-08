@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:50:01.650Z",
+    "updatedAt": "2026-12-08T01:51:50.107Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139656,13 +139656,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "The focused fixture passed on 051c18066. It now checks entry updates, delete and clear through a potential alias, opaque mutation and retention of evaluated lookups. Opaque calls conservatively invalidate lookups, including dispatch through sync.Locker. The NoGo corpus is checking whether that changes diagnostics in current code.",
-      "updatedAt": "2026-12-08T01:50:01.650Z",
+      "summary": "The focused fixture passes, including aliased map updates and removals. The third review identified a false positive for a delete on an unrelated non-interface map. The broad NoGo invocation encountered unrelated LLVM target analysis errors and does not establish corpus success.",
+      "updatedAt": "2026-12-08T01:51:50.107Z",
       "followup": {
         "owner": "root",
-        "disposition": "The focused fixture passed on 051c18066. It now checks entry updates, delete and clear through a potential alias, opaque mutation and retention of evaluated lookups. Opaque calls conservatively invalidate lookups, including dispatch through sync.Locker. The NoGo corpus is checking whether that changes diagnostics in current code.",
-        "nextAction": "Consume the existing NoGo corpus and the independent alias recheck before deciding whether to include the conservative memory model in the amendment.",
-        "recheckCondition": "BuildBuddy batch 06568c40 completes, or there is a new upstream review.",
+        "disposition": "The focused fixture passes, including aliased map updates and removals. The third review identified a false positive for a delete on an unrelated non-interface map. The broad NoGo invocation encountered unrelated LLVM target analysis errors and does not establish corpus success.",
+        "nextAction": "Tamir decides whether the broader interface-map memory analysis belongs on #18042 or in a separate follow-up.",
+        "recheckCondition": "Tamir’s scope decision or a new upstream review.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140122,12 +140122,11 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T01:50:01.650Z",
+        "observedAt": "2026-12-08T01:51:50.107Z",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833701403",
-          "https://github.com/tamird/gvisor/commit/051c18066",
+          "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db",
           "https://app.buildbuddy.io/invocation/5ad5ab73-0c44-4b9a-bbcf-d111fbb21e58",
-          "https://app.buildbuddy.io/invocation/06568c40-8d10-4156-bc46-875ea3c2c207"
+          "https://app.buildbuddy.io/invocation/98789663-b720-4f59-8eb4-8713fdd8b1ac"
         ]
       },
       "settledReviews": [
@@ -140233,7 +140232,16 @@
           "label": "Combined fork-only suppression integration",
           "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "requestedAt": "2026-12-08T01:51:50.107Z",
+        "url": "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db",
+        "title": "Choose where Checklocks should model interface-keyed maps",
+        "summary": "Keep #18042 focused on unused annotations and handle general interface-map analysis separately?",
+        "body": "I recommend keeping #18042 focused on unused suppressions and preserving prior map behavior there. The broader fork stack adds 240 net lines. It passes the focused alias and mutation fixtures, but conservatively invalidates known entries after opaque calls and even after a delete on an unrelated map. No production map[any] mutex or Locker declarations turned up in a source search. The alternative is to include the broader model after narrowing the invalidation and requalifying it."
+      }
     },
     {
       "id": "pr:18044",
