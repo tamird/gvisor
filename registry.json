@@ -99958,9 +99958,9 @@
       "title": "Watch bound Unix sockets only when they listen",
       "group": "runtime",
       "ref": "research/unix-listener-readiness-current",
-      "head": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
-      "summary": "The datagram regression assertion passed on native Linux and fixed systrap. The matched baseline systrap run failed. Ryan’s requested rebase and description update are already published.",
-      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
+      "head": "3778b05088bdabee43fdaeaab51a2d0c704c862f",
+      "summary": "Published the datagram SO_ACCEPTCONN assertion without a redundant initializer. DCO passed, and Ryan was notified and re-requested.",
+      "updatedAt": "2026-12-08T22:41:09.454711+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -100017,6 +100017,10 @@
         {
           "label": "First Pass passed after the equivalent rebase",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4582"
+        },
+        {
+          "label": "Reviewer reply for the published datagram assertion",
+          "url": "https://github.com/gvisor/gvisor/pull/17170#discussion_r4848818451"
         }
       ],
       "settledReviews": [
@@ -100026,6 +100030,20 @@
           "outcome": "approved",
           "at": "2026-10-30T22:37:30.356196+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17170"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
+          "head": "bf37dae40b984ea9a3e75ea5a39a32a3f1564ac6",
+          "url": "https://github.com/tamird/gvisor/commit/bf37dae40b984ea9a3e75ea5a39a32a3f1564ac6",
+          "title": "Amend #17170 to verify datagram sockets stay non-listening",
+          "body": "After listen returns EOPNOTSUPP, assert that SO_ACCEPTCONN is still zero in the existing datagram socketpair case.",
+          "summary": "Native Linux and fixed systrap passed. Matched baseline systrap failed. Independent review found no blockers.\n\ngit range-diff 75cc8882c^! bf37dae40b^!",
+          "requestedAt": "2026-12-08T21:45:42.881678+00:00",
+          "outcome": "approved",
+          "at": "2026-12-08T22:41:09.454711+00:00",
+          "note": "Published as 3778b0508 with the requested initializer removal. DCO passed. https://github.com/gvisor/gvisor/pull/17170#discussion_r4848818451"
         }
       ],
       "id": "pr:17170",
@@ -100063,10 +100081,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
+        "sourceHead": "3778b05088bdabee43fdaeaab51a2d0c704c862f",
         "observedAt": "2026-12-08T14:48:12.613721+00:00",
-        "disposition": "The datagram regression assertion passed on native Linux and fixed systrap. The matched baseline systrap run failed. Ryan’s requested rebase and description update are already published.",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes and replies to Ryan after approval.",
+        "disposition": "Published the datagram SO_ACCEPTCONN assertion without a redundant initializer. DCO passed, and Ryan was notified and re-requested.",
+        "nextAction": "Follow the new head’s First Pass and Ryan’s review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1a322dca2",
           "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
@@ -100080,7 +100098,7 @@
           "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246985",
           "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246998"
         ],
-        "recheckCondition": "Contributor decision or new exact-head feedback.",
+        "recheckCondition": "Exact-head CI or review changes.",
         "currentDCOAudit": {
           "number": 17170,
           "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
@@ -100104,19 +100122,8 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-12-08T21:45:42.881678+00:00",
-        "stage": "The datagram regression assertion passed on native Linux and fixed systrap. The matched baseline systrap run failed. Ryan’s requested rebase and description update are already published."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
-        "head": "bf37dae40b984ea9a3e75ea5a39a32a3f1564ac6",
-        "url": "https://github.com/tamird/gvisor/commit/bf37dae40b984ea9a3e75ea5a39a32a3f1564ac6",
-        "title": "Amend #17170 to verify datagram sockets stay non-listening",
-        "body": "After listen returns EOPNOTSUPP, assert that SO_ACCEPTCONN is still zero in the existing datagram socketpair case.",
-        "summary": "Native Linux and fixed systrap passed. Matched baseline systrap failed. Independent review found no blockers.\n\ngit range-diff 75cc8882c^! bf37dae40b^!",
-        "requestedAt": "2026-12-08T21:45:42.881678+00:00"
+        "curatedAt": "2026-12-08T22:41:09.454711+00:00",
+        "stage": "Published the datagram SO_ACCEPTCONN assertion without a redundant initializer. DCO passed, and Ryan was notified and re-requested."
       }
     },
     {
@@ -196941,5 +196948,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:39:52.945253+00:00"
+  "updatedAt": "2026-12-08T22:41:09.454711+00:00"
 }
