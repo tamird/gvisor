@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:03:48.320Z",
+    "updatedAt": "2026-12-08T10:06:56.363Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12092,7 +12092,7 @@
           "https://app.buildbuddy.io/invocation/ee163a10-1f21-41f4-b2e2-fd811cdf3f40"
         ],
         "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-        "observedAt": "2026-12-08T09:24:56.641Z",
+        "observedAt": "2026-12-08T10:06:56.363Z",
         "mergeable": "MERGEABLE",
         "recheckCondition": "Tamir’s decision, changed public head, or new substantive feedback.",
         "attentionDispositions": [
@@ -12117,19 +12117,7 @@
               ]
             }
           }
-        ],
-        "contributorReview": {
-          "kind": "amendment",
-          "status": "pending",
-          "baseHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-          "head": "bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
-          "url": "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
-          "requestedAt": "2026-12-08T09:24:56.641Z",
-          "title": "Adapt the checkpoint regression test to the current fixture",
-          "summary": "Amend #15322 to bbdd451776?",
-          "body": "The new base changes the memory-file test constructor. The amendment supplies the empty directory at both call sites to keep the original memfd backing. Pgalloc and NoGo passed. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
-          "reviewCommand": "git range-diff 19ed01e640^! bbdd451776^!"
-        }
+        ]
       },
       "head": "19ed01e640aab0d5020177949bf5958bb008534b",
       "refinement": {
@@ -12235,6 +12223,18 @@
           "reviewDecision": null,
           "reviewedAt": "2026-10-26T02:34:15.299322+00:00"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "19ed01e640aab0d5020177949bf5958bb008534b",
+        "head": "bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+        "url": "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+        "requestedAt": "2026-12-08T09:24:56.641Z",
+        "title": "Adapt the checkpoint regression test to the current fixture",
+        "summary": "Amend #15322 to bbdd451776?",
+        "body": "The new base changes the memory-file test constructor. The amendment supplies the empty directory at both call sites to keep the original memfd backing. Pgalloc and NoGo passed. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
+        "reviewCommand": "git range-diff 19ed01e640^! bbdd451776^!"
       }
     },
     {
@@ -97624,7 +97624,7 @@
       "repo": "google/gvisor",
       "number": 16875,
       "ref": "research/ipv6-multicast-socket-options",
-      "head": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
+      "head": "58185638b6cdd4e5891e9404f1a8952809179051",
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
@@ -97706,7 +97706,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "58185638b6cdd4e5891e9404f1a8952809179051",
-        "observedAt": "2026-12-08T08:34:36.422Z",
+        "observedAt": "2026-12-08T10:06:56.363Z",
         "disposition": "First Pass 4422 found old address APIs in a Go test and a missing direct errno include. The fork amendment fixes both. Exact-head Go tests and NoGo passed, and native Linux passed the filtered multicast cases using the identical C++ source file with hermetic LLVM. Independent review found no blockers.",
         "nextAction": "Tamir reviews the test-only amendment. Root publishes after approval and follows fresh First Pass.",
         "evidence": [
@@ -97724,19 +97724,7 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s decision, changed public head or new review feedback.",
-        "contributorReview": {
-          "kind": "amendment",
-          "status": "pending",
-          "baseHead": "58185638b6cdd4e5891e9404f1a8952809179051",
-          "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-          "url": "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-          "requestedAt": "2026-12-08T08:34:36.422Z",
-          "title": "Fix multicast test build failures",
-          "summary": "Amend #16875 to e4b5dc2cf0?",
-          "body": "Use tcpip.FullPrefix in the Go fixture and include <cerrno> in the IPv6 syscall fixture. Go tests and NoGo passed on the proposed commit. Native Linux passed the multicast cases with the same C++ file on the hermetic LLVM overlay. Independent review found no blockers.\n\nGo and NoGo https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6\nNative Linux https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb",
-          "reviewCommand": "git range-diff 58185638b6^! e4b5dc2cf0^!"
-        }
+        "recheckCondition": "Tamir’s decision, changed public head or new review feedback."
       },
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
       "dcoAmendment": {
@@ -97760,6 +97748,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "58185638b6cdd4e5891e9404f1a8952809179051",
+        "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+        "url": "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
+        "requestedAt": "2026-12-08T08:34:36.422Z",
+        "title": "Fix multicast test build failures",
+        "summary": "Amend #16875 to e4b5dc2cf0?",
+        "body": "Use tcpip.FullPrefix in the Go fixture and include <cerrno> in the IPv6 syscall fixture. Go tests and NoGo passed on the proposed commit. Native Linux passed the multicast cases with the same C++ file on the hermetic LLVM overlay. Independent review found no blockers.\n\nGo and NoGo https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6\nNative Linux https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb",
+        "reviewCommand": "git range-diff 58185638b6^! e4b5dc2cf0^!"
       }
     },
     {
@@ -126813,6 +126813,10 @@
         {
           "label": "Original failure, successful 28-action build, Clang arguments and 952-byte AF_XDP ELF. The workflow ended red after saving the object because an extra checksum looked for Gazelle in the wrong Bazel directory.",
           "url": "https://github.com/tamird/gvisor/actions/runs/43469807366/artifacts/14059444849"
+        },
+        {
+          "label": "Full two-commit review range",
+          "url": "https://github.com/tamird/gvisor/compare/b31d3d6ac7860923abca1e4a996248b71f957dd5...9ee2b294abe864cdd9b0734ce4f4c0a9636df500"
         }
       ],
       "number": 17555,
@@ -126836,7 +126840,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-        "observedAt": "2026-12-08T10:03:48.320Z",
+        "observedAt": "2026-12-08T10:06:56.363Z",
         "disposition": "The original module change rebases unchanged, but current rules_go rejects the explicit SDK name added by #17582 when gVisor is a dependency. The second commit uses the exported host SDK label. A consuming Bazel module built seqnum and waiter, gVisor built the AMD64 coverage SDK, and Buildifier and independent source review passed.",
         "nextAction": "Tamir reviews the two-commit amendment. Root publishes with DCO after approval and follows the replacement First Pass and existing maintainer requests.",
         "evidence": [
@@ -126879,19 +126883,7 @@
               ]
             }
           }
-        ],
-        "contributorReview": {
-          "kind": "amendment",
-          "status": "pending",
-          "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-          "head": "9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-          "url": "https://github.com/tamird/gvisor/compare/b31d3d6ac7860923abca1e4a996248b71f957dd5...9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-          "requestedAt": "2026-12-08T10:03:48.320Z",
-          "title": "Keep the coverage SDK usable when gVisor is a dependency",
-          "summary": "Amend #17555 to the two-commit SDK-compatible range?",
-          "body": "The existing dependency-policy patch rebases unchanged. A second commit replaces the root-only named coverage SDK with the host SDK label that rules_go exports. A downstream module built seqnum and waiter, and gVisor built its coverage SDK. Buildifier and independent review passed.\n\nDownstream build https://app.buildbuddy.io/invocation/16e38f9b-1508-40c7-b8b0-fce27b630d89\nCoverage build https://app.buildbuddy.io/invocation/f944b70d-756e-4b50-b2d8-bdaa3cb858e8\nFormatting https://app.buildbuddy.io/invocation/654bf340-0b30-4f4c-b7fc-67094369a7dc",
-          "reviewCommand": "git range-diff e8ae523034^! 9ee2b294ab~2..9ee2b294ab"
-        }
+        ]
       },
       "dcoAmendment": {
         "oldHead": "0fbac52c988483dbe2ab97492abdd5e3f523a2f6",
@@ -126914,6 +126906,27 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
+        "head": "9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
+        "url": "https://github.com/tamird/gvisor/commit/9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
+        "requestedAt": "2026-12-08T10:03:48.320Z",
+        "title": "Keep the coverage SDK usable when gVisor is a dependency",
+        "summary": "Amend #17555 to the two-commit SDK-compatible range?",
+        "body": "The existing dependency-policy patch rebases unchanged. A second commit replaces the root-only named coverage SDK with the host SDK label that rules_go exports. A downstream module built seqnum and waiter, and gVisor built its coverage SDK. Buildifier and independent review passed.\n\nDownstream build https://app.buildbuddy.io/invocation/16e38f9b-1508-40c7-b8b0-fce27b630d89\nCoverage build https://app.buildbuddy.io/invocation/f944b70d-756e-4b50-b2d8-bdaa3cb858e8\nFormatting https://app.buildbuddy.io/invocation/654bf340-0b30-4f4c-b7fc-67094369a7dc\nFull two-commit comparison https://github.com/tamird/gvisor/compare/b31d3d6ac7860923abca1e4a996248b71f957dd5...9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
+        "reviewCommand": "git range-diff e8ae523034^! 9ee2b294ab~2..9ee2b294ab"
+      },
+      "refinement": {
+        "before": {
+          "head": "e8ae523034538f36932aed11016bcdb7f5935842"
+        },
+        "after": {
+          "head": "9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
+          "base": "b31d3d6ac7860923abca1e4a996248b71f957dd5"
+        }
       }
     },
     {
@@ -149830,13 +149843,15 @@
         "owner": "root",
         "nextAction": "Root follows substantive maintainer feedback.",
         "recheckCondition": "New review or merge, changed head, or check regression.",
-        "observedAt": "2026-12-08T09:37:54.461Z",
-        "disposition": "Published head d1b824d539 is green and needs review. Jing Chen was added through native GitHub assignment after verifying his recent changes to the shared Bazel wrapper. Konstantin, trantoji and rexren-gif remain requested.",
+        "observedAt": "2026-12-08T10:06:56.363Z",
+        "disposition": "GitHub recorded Jing Chen’s request at 09:28:34 UTC on Dec 8. Native readback and the current provider both show Jing, Konstantin, trantoji and rexren-gif requested on green head d1b824d539.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18254",
           "https://buildkite.com/gvisor/first-pass/builds/4159",
-          "https://github.com/gvisor/gvisor/pull/18227"
-        ]
+          "https://github.com/gvisor/gvisor/pull/18227",
+          "https://api.github.com/repos/gvisor/gvisor/issues/events/38599723410"
+        ],
+        "sourceHead": "d1b824d5397ad0570ee3e0c4fccc0f9513e68e6d"
       }
     },
     {
