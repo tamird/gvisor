@@ -379,7 +379,7 @@ func (fs *filesystem) newCgroupLocked(ctx context.Context, creds *auth.Credentia
 	c.init(ctx)
 	c.maxDescendants.Store(limitMax)
 	c.maxDepth.Store(limitMax)
-	parent.children[c] = struct{}{} // +checklocksforce: c.fs.treeMu is locked
+	parent.children[c] = struct{}{}
 	for curr := parent; curr != nil; curr = curr.parent {
 		curr.nrDescendants.Add(1) // +checklocksforce: c.fs.treeMu is locked
 	}
