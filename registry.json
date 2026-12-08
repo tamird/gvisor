@@ -68537,14 +68537,14 @@
       "id": "branch:nogo-sandbox-actions",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "research/nogo-execution-sdk-objdump",
-      "head": "4b4839487e5f8dc712ffbd6ae112f6d001a58f51",
+      "ref": "qualification/nogo-sdk-objdump-065",
+      "head": "18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
       "title": "Sandbox Nogo package and standard-library analysis",
-      "url": "https://github.com/tamird/gvisor/commit/4b4839487",
+      "url": "https://github.com/tamird/gvisor/commit/18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
       "group": "rbe",
       "status": "Agent work",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The original four-action experiment removed sandbox exclusions. Filtering and rendering have a separate change. For package and standard-library analysis, the implementation on this card supplies checkescape with the disassembler from the execution platform’s Go SDK. It was qualified with a fork-only rules_go patch. The released rules_go 0.65.0 still lacks go_sdk_tool.\n\nOn AMD64, go tool objdump consumed 4.86–4.89 seconds of the 4.95-second sandboxed package check. The identical prebuilt SDK tool ran in 2 milliseconds and brought the action down to 0.060–0.066 seconds with all SDK inputs still present. Both target architectures produced unchanged facts and findings. The follow-up supplied the AMD64 SDK disassembler for both target archives. On 1668d83dc, strict native AMD64 and ARM64 runsc builds each built their execution SDK’s objdump once and checked the Noescape instructions in real input archives. Both architectures subsequently built and booted the full nine-program release on 5388293bd. The LLVM link fixes belong to that release integration; rules_go #4772 remains the dependency for adopting the SDK tool upstream.",
+      "updatedAt": "2026-12-08T22:04:22.849582+00:00",
+      "summary": "The direct SDK objdump patch now applies to rules_go 0.65.0 and current NoGo Args. BuildBuddy built the tool and passed stack_nogo and checkescape_test. Race-mode NoGo qualification continues on the existing LLVM overlay with its selector fix. Upstream rules_go #4772 is still open.",
       "evidence": [
         {
           "label": "Nogo source that selects the SDK disassembler",
@@ -68605,14 +68605,18 @@
         {
           "label": "Independent filter and renderer extraction",
           "url": "https://github.com/tamird/gvisor/compare/183a39d1b...55f8f34f4"
+        },
+        {
+          "label": "Sandboxed stack NoGo and checkescape tests on rules_go 0.65",
+          "url": "https://app.buildbuddy.io/invocation/b3979140-21d6-42cc-ba56-b0a763dd2afe"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4b4839487e5f8dc712ffbd6ae112f6d001a58f51",
-        "observedAt": "2026-11-07T06:53:28+00:00",
-        "disposition": "rules_go #4772 is open for upstream review. The contributor approved the supplier proposal and its follow-up reply.",
-        "nextAction": "Once rules_go #4772 lands and is published, adopt the released SDK tool in the two checkescape-producing actions. The fork already qualified both native execution architectures.",
+        "sourceHead": "18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
+        "observedAt": "2026-12-08T22:04:22.849582+00:00",
+        "disposition": "The direct SDK objdump patch now applies to rules_go 0.65.0 and current NoGo Args. BuildBuddy built the tool and passed stack_nogo and checkescape_test. Race-mode NoGo qualification continues on the existing LLVM overlay with its selector fix. Upstream rules_go #4772 is still open.",
+        "nextAction": "Collect the ongoing race-mode NoGo result, then complete source review and decide how to adopt #4772.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/41166982711/artifacts/13029633072",
           "https://github.com/tamird/gvisor/actions/runs/41165748432/artifacts/13028867522",
@@ -68634,7 +68638,7 @@
           "owner": "root"
         },
         "technicalOwner": "Build analysis",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Race-mode test completion or a rules_go #4772 review/landing."
       },
       "refinement": {
         "before": {
@@ -90288,7 +90292,7 @@
       "url": "https://github.com/google/gvisor/pull/17046",
       "title": "Check locking for TCP timeout options and close timers",
       "status": "open",
-      "updatedAt": "2026-12-08T21:51:41.042656+00:00",
+      "updatedAt": "2026-12-08T22:04:22.849582+00:00",
       "summary": "Socket option calls take the endpoint mutex when changing the user timeout, deferred accept interval, or FIN-WAIT-2 linger timeout. The handshake, retransmission and close paths read them under the same lock.",
       "evidence": [
         {
@@ -90314,6 +90318,10 @@
         {
           "label": "Patch-equivalent rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7532368242"
+        },
+        {
+          "label": "Exact-head First Pass passed",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4588"
         }
       ],
       "settledReviews": [
@@ -90331,10 +90339,10 @@
       "followup": {
         "sourceHead": "fb633837a2025a79aaf16944dbc20a9d83803c7b",
         "owner": "root",
-        "nextAction": "Follow new exact-head First Pass and Parth’s review.",
+        "nextAction": "Follow the main pipeline and Parth’s native review request.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "First Pass or review changes.",
+        "recheckCondition": "Main pipeline completion or a review event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17046",
           "https://github.com/tamird/gvisor/commit/f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -90419,8 +90427,8 @@
             }
           }
         ],
-        "stage": "Rebased an unchanged patch after the obsolete pipeline could not fetch the fork ref.",
-        "curatedAt": "2026-12-08T21:51:41.042656+00:00"
+        "stage": "First Pass passed after the equivalent rebase. Main pipeline was pending.",
+        "curatedAt": "2026-12-08T22:04:22.849582+00:00"
       },
       "dcoAmendment": {
         "oldHead": "f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -196757,5 +196765,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:51:41.042656+00:00"
+  "updatedAt": "2026-12-08T22:04:22.849582+00:00"
 }
