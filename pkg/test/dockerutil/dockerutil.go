@@ -359,7 +359,7 @@ func runtimeMap() (map[string]any, error) {
 // This is called by criutil in order to import imports.
 func Save(logger testutil.Logger, image string, w io.Writer) error {
 	cmd := testutil.Command(logger, dockerCLIPath(), "save", testutil.ImageByName(image))
-	setDockerCommandHost(cmd)
+	setDockerCommandHost(cmd.Cmd)
 	cmd.Stdout = w // Send directly to the writer.
 	return cmd.Run()
 }
