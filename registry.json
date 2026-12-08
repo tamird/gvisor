@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T04:13:29.221Z",
+    "updatedAt": "2026-12-08T04:42:39.591Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -137029,27 +137029,30 @@
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-04T23:20:05.410521+00:00",
+      "updatedAt": "2026-12-08T04:42:39.591Z",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "Exact 24a0f1e19 is natively APPROVED/MERGEABLE with existing trantoji request and Pipeline 56133 PASS. First Pass 3280 C++ lint exposes GCC-only -fno-canonical-system-headers as clang-diagnostic-error under the strict wrapper. Separate cgroupv2 failure has no public diagnostic. Existing LLVM-action preflight owns the shared compatibility question; no speculative source change or retry.",
+      "summary": "LLVM removes the GCC-only option on actual AMD64 and ARM64 compile actions. The native strict lint caller on fork ddbb162e0 generated 383 entries, then failed on missing libc++ __config. First Pass remains red.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "Exact 24a0f1e19 is natively APPROVED/MERGEABLE with existing trantoji request and Pipeline 56133 PASS. First Pass 3280 C++ lint exposes GCC-only -fno-canonical-system-headers as clang-diagnostic-error under the strict wrapper. Separate cgroupv2 failure has no public diagnostic. Existing LLVM-action preflight owns the shared compatibility question; no speculative source change or retry.",
-        "nextAction": "Root follows the actual compiler-database/strict-wrapper compatibility result and existing trantoji request. approved_delivery_batch alone owns LLVM action preflight 47445040257 for the shared eventfd blocker. Keep cgroup cause unknown; no speculative source revision, retry or outreach.",
-        "recheckCondition": "Owning compatibility preflight/result, concrete cgroup diagnostic or substantive native review/check change.",
-        "observedAt": "2026-11-25T12:53:06.511271+00:00",
+        "disposition": "LLVM removes the GCC-only option on actual AMD64 and ARM64 compile actions. The native strict lint caller on fork ddbb162e0 generated 383 entries, then failed on missing libc++ __config. First Pass remains red.",
+        "nextAction": "Verify the compiler database materializes the selected toolchain’s generated libc++ headers. Keep the supplier replacement and this scoped correction separate.",
+        "recheckCondition": "A verified header-materialization change or a compatible supplier release.",
+        "observedAt": "2026-12-08T04:42:39.591Z",
         "evidence": [
           "https://github.com/google/gvisor/pull/17963",
           "https://buildkite.com/gvisor/first-pass/builds/2807",
           "https://github.com/tamird/gvisor/actions/runs/45613400880/artifacts/15021501658",
           "https://buildkite.com/gvisor/first-pass/builds/2807#01a212b0-2808-440f-b9f4-99f1dddefc18",
-          "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397"
+          "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397",
+          "https://github.com/tamird/gvisor/commit/ddbb162e0",
+          "https://app.buildbuddy.io/invocation/21d1f793-46de-44a6-9817-4168b91becac",
+          "https://app.buildbuddy.io/invocation/6feff638-6724-4922-bb96-ac2418ddd6f5"
         ],
         "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
@@ -139626,13 +139629,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.",
-      "updatedAt": "2026-12-08T02:24:09.116Z",
+      "summary": "All 898 completed NoGo checks passed. A fork-only overlay fix resolved the LLVM feature-flag analysis error. An incremental run of only the two race targets then stopped on a musl archive download timeout.",
+      "updatedAt": "2026-12-08T04:42:39.591Z",
       "followup": {
         "owner": "root",
-        "disposition": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.",
-        "nextAction": "Review the complete one-commit amendment, then publish and re-request review.",
-        "recheckCondition": "Tamir’s source decision or a changed upstream head.",
+        "disposition": "All 898 completed NoGo checks passed. A fork-only overlay fix resolved the LLVM feature-flag analysis error. An incremental run of only the two race targets then stopped on a musl archive download timeout.",
+        "nextAction": "Retain the exact source decision and the earlier NoGo results. Resolve download access before qualifying the two race targets.",
+        "recheckCondition": "Tamir’s decision on 44b44758a, or a verified change to the musl download route.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140092,10 +140095,12 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T02:24:09.116Z",
+        "observedAt": "2026-12-08T04:42:39.591Z",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/44b44758a",
-          "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b"
+          "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
+          "https://app.buildbuddy.io/invocation/a9d29a60-ab1d-4d62-94e4-57ce6e892833",
+          "https://app.buildbuddy.io/invocation/19475210-db44-4efd-99ba-637239ad6893"
         ]
       },
       "settledReviews": [
@@ -140224,7 +140229,7 @@
         "requestedAt": "2026-12-08T02:24:09.116Z",
         "title": "Amend #18042 with unused annotations only",
         "summary": "Approve the complete narrowed amendment 44b44758a?",
-        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.\n\nValidation https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
+        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. The LLVM projection analysis issue was repaired. The two remaining race targets are unverified because the follow-up stopped at a musl archive download timeout.\n\nValidation https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
         "reviewCommand": "git range-diff 363d694af^..4aa3c262c 44b44758a^!"
       }
     },
