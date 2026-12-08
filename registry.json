@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T06:14:12.125Z",
+    "updatedAt": "2026-12-08T06:21:36.218Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12934,18 +12934,21 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-        "observedAt": "2026-12-08T01:14:17.730Z",
-        "disposition": "All five tests passed in one dual-architecture BuildBuddy RBE invocation at e83005bd8. The full Make-equivalent //pkg/... cquery passed in both single-architecture configurations on that hermetic integration base, with 1,518 targets analyzed per lane.",
-        "nextAction": "Connect the suites to the recurring CI invocation that registers both execution platforms. The fork-only device pilot has a different toolchain configuration. Verify the actual native Make job on the production configuration.",
+        "observedAt": "2026-12-08T06:21:36.218Z",
+        "disposition": "Ported the existing native Bazel rule approach to current upstream in 9c3953836. The production AMD64 wildcard analysis passed. Prior hermetic qualification passed both native execution lanes; the standalone candidate has a dedicated opt-in for multi-architecture workers.",
+        "nextAction": "Root owns the live exact-fork BuildBuddy batch for ARM64 wildcard analysis plus existing Go, C++ and NoGo callers (command session 42021). Inspect its terminal result, verify remaining matrix admission and request independent review before surfacing a source decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
           "https://app.buildbuddy.io/invocation/1e81a252-df61-43c8-b9ef-e92f595c2556",
           "https://app.buildbuddy.io/invocation/b251a172-9d64-4050-a554-4f89c3ed34c0",
-          "https://app.buildbuddy.io/invocation/69c7ecee-6591-46f3-bc43-5784470bc759"
+          "https://app.buildbuddy.io/invocation/69c7ecee-6591-46f3-bc43-5784470bc759",
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4833912560",
+          "https://github.com/tamird/gvisor/commit/9c3953836",
+          "https://app.buildbuddy.io/invocation/ce076165-bda3-4f0f-9211-cda88a60ebaf"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The hermetic cutover supplies its dual-architecture platform configuration to recurring CI, or the review scope changes.",
+        "recheckCondition": "The exact-fork BuildBuddy batch completes or Ryan adds substantive feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
