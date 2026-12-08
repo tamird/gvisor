@@ -53559,9 +53559,13 @@
         {
           "label": "Merged corrected TestSudo reland",
           "url": "https://github.com/gvisor/gvisor/pull/17556"
+        },
+        {
+          "label": "VFS test after dropping the redundant assertion",
+          "url": "https://app.buildbuddy.io/invocation/2b3dfde5-be12-4c0b-b43e-10c29a795700"
         }
       ],
-      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
+      "updatedAt": "2026-12-08T21:48:03.905186+00:00",
       "status": "Approved; awaiting current-source import",
       "summary": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
       "refinement": {
@@ -53696,6 +53700,17 @@
         "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
         "recheckCondition": "Exact import/source lifecycle change or explicit importing-owner coordination before any source rewrite.",
         "holdsPreserved": {}
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "236351be504ff416a75897aacff27241c2eacdea",
+        "baseHead": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
+        "url": "https://github.com/tamird/gvisor/commit/236351be504ff416a75897aacff27241c2eacdea",
+        "title": "Amend #16594 to clarify the mount wait contract",
+        "body": "Document the path update, timeout handling and waiter precondition. Drop the test assertion already enforced by the receive-only channel type.",
+        "summary": "VFS tests passed before the final comment-only wording edit. Formatting and independent review passed.\n\ngit range-diff f5839a5fd^! 236351be5^!",
+        "requestedAt": "2026-12-08T21:48:03.905186+00:00"
       }
     },
     {
@@ -196732,5 +196747,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:45:42.881678+00:00"
+  "updatedAt": "2026-12-08T21:48:03.905186+00:00"
 }
