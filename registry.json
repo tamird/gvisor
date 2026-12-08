@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:55:46.074284+00:00",
+    "updatedAt": "2026-12-08T19:05:59.814959+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -75661,10 +75661,10 @@
       "followup": {
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
         "owner": "root",
-        "nextAction": "Collect the candidate state-suite result and requalify performance on the new base before source review.",
+        "nextAction": "Keep the current candidate and reuse state-suite evidence. Reopen timing when a changed placement or measurement setup addresses the demonstrated same-source drift.",
         "mergeable": "CONFLICTING",
         "observedAt": "2026-12-08T18:55:46.074284+00:00",
-        "recheckCondition": "BuildBuddy state suite 1b83ee10 completes.",
+        "recheckCondition": "A concrete changed measurement setup, new source, or new reviewer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16853",
           "https://github.com/tamird/gvisor/commit/d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
@@ -75676,7 +75676,7 @@
         ],
         "candidateHead": "bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
         "curatedAt": "2026-12-05T20:05:06.603220+00:00",
-        "disposition": "Public head still conflicts. Fork candidate 955ae9199 retains master’s byte accounting and zero-target pool bound.",
+        "disposition": "Candidate 955ae9199 passed all 15 state tests and NoGo targets. Performance on the new base remains unverified.",
         "retainedPerformanceHold": {
           "priorDisposition": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held.",
           "observation": "Same-source A/A drift exceeded0.5% on all three workload shapes",
@@ -95617,9 +95617,9 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "47ee6e7ab490032d1461012e44162b1f079db5ec",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact 47ee6e7ab4 now has both required Do checks, DCO and First Pass 3975 SUCCESS; MERGEABLE, maintainer review pending. Existing Manning/Xinzhong requests retained; root follows normal review events.",
+        "sourceHead": "758f08588fd9206c15524545e83d1cd40ad635cc",
+        "observedAt": "2026-12-08T19:05:59.814959+00:00",
+        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
         "nextAction": "Follow existing Manning/Xinzhong maintainer review requests; restored Do, DCO and First Pass 3975 succeeded. No duplicate outreach, retry or source change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43414236340/artifacts/14030702508",
@@ -95634,7 +95634,8 @@
           "https://github.com/tamird/gvisor/commit/9328b5d2a294fd706a70a5446ff8382c52d32134",
           "https://github.com/tamird/gvisor/commit/7d87f0fda8c391bc35e1a040d3b8786eae6adef3",
           "https://buildkite.com/gvisor/first-pass/builds/1538",
-          "https://buildkite.com/gvisor/first-pass/builds/1538#01a1ead5-acc3-4ad0-8269-29ab66027a51"
+          "https://buildkite.com/gvisor/first-pass/builds/1538#01a1ead5-acc3-4ad0-8269-29ab66027a51",
+          "https://github.com/google/gvisor/pull/17122#issuecomment-7527887655"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "Normal exact-head Do/First Pass completion or substantive existing reviewer feedback.",
@@ -112879,18 +112880,19 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "2ee8e24c0c82bf8bdd7efc9409f145631bf9311a",
-        "observedAt": "2026-12-08T03:47:34.190Z",
-        "disposition": "On Gazelle master including #2520, the downstream ARM64 vDSO fails at the non-root Go override before C++ analysis. The exact PR head compiles and links the expected ELF. Replied to Jay; native reviewer assignment returned HTTP 404.",
-        "nextAction": "Follow Jay’s response to the matched results. The PR remains open and Fabian’s approval is present.",
+        "sourceHead": "72344b0ad086945bddddf30bba40da10664415e3",
+        "observedAt": "2026-12-08T19:05:59.814959+00:00",
+        "disposition": "Jay’s requested documentation is published and acknowledged in his thread. GitHub retained Jay and Fabian’s approvals.",
+        "nextAction": "Follow supplier CI and maintainer landing.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/025526f8-7f19-4643-a4d8-746bbcb2e245",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7505114406"
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7505114406",
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#discussion_r4846094399"
         ],
         "currentStateObservedAt": "2026-12-07T17:07:22+00:00",
         "providerHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Maintainer response or upstream change affecting the reproducer.",
+        "recheckCondition": "CI or supplier PR state changes.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "nativeReviewRequest": {
           "reviewer": "jayconrod",
@@ -119669,9 +119671,9 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "daa5f1d55031c774e593bbe281330b44de8d73b4",
-        "observedAt": "2026-12-03T15:49:37.252732+00:00",
-        "disposition": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from zkoopmans.",
+        "sourceHead": "1cd745bf47ba19fee6ef966ceddb7dbbce1e8cd4",
+        "observedAt": "2026-12-08T19:05:59.814959+00:00",
+        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
         "nextAction": "Follow remaining checks and respond to maintainer feedback.",
         "mergeable": "MERGEABLE",
         "evidence": [
@@ -119689,7 +119691,8 @@
           "https://github.com/tamird/gvisor/actions/runs/45712758031",
           "https://github.com/tamird/gvisor/actions/runs/45712762297",
           "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
-          "https://buildkite.com/gvisor/first-pass/builds/2928"
+          "https://buildkite.com/gvisor/first-pass/builds/2928",
+          "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435"
         ],
         "recheckCondition": "A check finishes or a reviewer responds.",
         "attentionDispositions": [
@@ -135358,9 +135361,9 @@
       "summary": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+        "sourceHead": "4890f04451242192df203a4e5cdceb4d4f568b1a",
         "mergeable": "MERGEABLE",
-        "disposition": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
+        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
         "nextAction": "Root owns capability prerequisite source/review. Follow Milan’s existing #17832 policy agreement and retained Trantoji request; patch-equivalent rebase resolves conflict only, no duplicate branch/rebase/outreach or merge.",
         "recheckCondition": "Substantive maintainer policy/source feedback or actual native CI/review change.",
         "evidence": [
@@ -135373,7 +135376,8 @@
           "https://github.com/tamird/gvisor/actions/runs/45744621493",
           "https://github.com/tamird/gvisor/actions/runs/45744623939",
           "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7181347352",
-          "https://buildkite.com/gvisor/first-pass/builds/2984#01a215cd-8c5f-4dbc-8386-2ac8d1b8e9d7"
+          "https://buildkite.com/gvisor/first-pass/builds/2984#01a215cd-8c5f-4dbc-8386-2ac8d1b8e9d7",
+          "https://github.com/google/gvisor/pull/17861#issuecomment-7527921931"
         ],
         "attentionDispositions": [
           {
@@ -135398,7 +135402,7 @@
             }
           }
         ],
-        "observedAt": "2026-11-26T03:11:06.030918+00:00",
+        "observedAt": "2026-12-08T19:05:59.814959+00:00",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
@@ -142468,12 +142472,16 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "sourceHead": "96752498764a0413d09d0c526560ba3a5c5860d0",
-        "observedAt": "2026-12-03T19:24:31.750145+00:00",
+        "sourceHead": "ee12617126363b393ea824f1d76a505c0785e312",
+        "observedAt": "2026-12-08T19:05:59.814959+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
         "nextAction": "Follow the outstanding maintainer reviews.",
         "recheckCondition": "A reviewer responds or the PR head changes.",
-        "disposition": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both."
+        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
+        "mergeable": "MERGEABLE",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18172#issuecomment-7527945343"
+        ]
       },
       "recheckCondition": "A reviewer responds or the PR head changes."
     },
