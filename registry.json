@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T12:17:16.911Z",
+    "updatedAt": "2026-12-08T12:23:47.766Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,7 +194,7 @@
       "title": "runsc: preserve cumulative per-container CPU accounting",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
@@ -247,6 +247,43 @@
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533"
         ]
+      }
+    },
+    {
+      "id": "branch:runtime-discovery-stderr",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/runtime-discovery-stderr",
+      "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+      "title": "Separate discovery output from Docker diagnostics",
+      "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "summary": "Keep runsc diagnostics out of the test-name list while preserving Docker exec’s default combined output.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+        "observedAt": "2026-12-08T12:23:47.766Z",
+        "disposition": "Standalone source is on the fork. Both unit targets and both NoGo targets passed across two BuildBuddy invocations. Independent review confirmed the buffer API preserves draining.",
+        "nextAction": "Tamir reviews the standalone commit. Root opens the PR after approval.",
+        "recheckCondition": "Tamir decision or upstream change affecting this patch.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
+          "https://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
+          "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+        "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d",
+        "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
+        "title": "Separate discovery output from Docker diagnostics",
+        "requestedAt": "2026-12-08T12:23:47.766Z",
+        "summary": "Open this standalone runtime discovery PR?",
+        "body": "A runsc warning was passed to PHP as a test argument. The proctor list now comes from stdout and stderr stays in the log. Two existing unit targets and both NoGo targets passed. The earlier integrated PHP run verified the stream separation in both filesystem modes. Independent review passed.\n\nhttps://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00\nhttps://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5"
       }
     },
     {
@@ -410,7 +447,7 @@
           "https://app.buildbuddy.io/invocation/a9999176-6a4a-4591-a18f-b3f42aceaec4"
         ]
       },
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
@@ -500,7 +537,7 @@
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -4226,7 +4263,7 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
         "disposition": "Ayush identified the remaining stale Endpoint.Close comment. The comment amendment is ready for source review.",
@@ -9094,7 +9131,7 @@
           "evidence": "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
         }
       },
-      "updatedAt": "2026-12-08T12:17:16.911Z"
+      "updatedAt": "2026-12-08T12:23:47.766Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -27279,7 +27316,7 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
@@ -49224,7 +49261,7 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
@@ -97875,7 +97912,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T12:17:16.911Z",
+      "updatedAt": "2026-12-08T12:23:47.766Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
