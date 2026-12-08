@@ -76,7 +76,9 @@ class IncomingReviewsTest(unittest.TestCase):
             def api(query):
                 repo = {"latest": page, "backfill": page}
                 response = {"formal": page, "mentioned": page, "repository": repo}
-                if f'p17214:resource(url:"{target_url}")' in query:
+                self.assertEqual(query.count("repo:gvisor/gvisor"), 2)
+                self.assertIn('repository(owner:"gvisor",name:"gvisor")', query)
+                if 'p17214:resource(url:"https://github.com/gvisor/gvisor/pull/17214")' in query:
                     self.assertIn('reviews(author:"tamird"', query)
                     response["p17214"] = target
                 return response

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from fractions import Fraction
 
+from github_identity import repository_location
 from reapproval import MARKER as REAPPROVAL_MARKER
 
 REPO = "google/gvisor"
@@ -100,7 +101,7 @@ def needs_reviewer_paths(prs: list[dict], outreach: dict) -> set[str]:
 
 
 def recent_reviewer_work(graphql, active_logins, previous: dict, now: datetime | str, *, paths=()) -> dict:
-    """Sample recent reviewers and commits to otherwise unassigned paths in one API request."""
+    """Sample recent reviewers and commits to otherwise unassigned paths."""
     now = _time(now)
     logins = sorted(active_logins)
     checked = previous.get("checkedAt")
@@ -120,28 +121,34 @@ def recent_reviewer_work(graphql, active_logins, previous: dict, now: datetime |
         due_paths = []
     sample_logins = [] if current else logins
     cutoff = now - ACTIVE_WINDOW
+    location = repository_location(REPO)
     searches = []
     for i, login in enumerate(sample_logins):
-        query = f"repo:{REPO} is:pr reviewed-by:{login} updated:>={cutoff.date()} sort:updated-desc"
+        query = f"repo:{location} is:pr reviewed-by:{login} updated:>={cutoff.date()} sort:updated-desc"
         searches.append(f'r{i}:search(type:ISSUE, first:6, query:{json.dumps(query)}) '
                         '{nodes{... on PullRequest {number url author{login} files(first:30){nodes{path}} '
                         f'reviews(last:4,author:{json.dumps(login)}) '
                         '{nodes{url state bodyText submittedAt comments(first:3){nodes{path bodyText url}}}} }}}')
-        by_author = f"repo:{REPO} is:pr author:{login} is:merged sort:updated-desc"
+        by_author = f"repo:{location} is:pr author:{login} is:merged sort:updated-desc"
         searches.append(f'a{i}:search(type:ISSUE, first:4, query:{json.dumps(by_author)}) '
                         '{nodes{... on PullRequest {number url files(first:40){nodes{path}}}}}')
     if due_paths:
         fields = [f'p{i}:history(first:20, path:{json.dumps(path)}) '
                   '{nodes{oid url author{user{login}} parents(first:1){totalCount}}}'
                   for i, path in enumerate(due_paths)]
-        searches.append('repository(owner:"google",name:"gvisor"){defaultBranchRef{target{... on Commit{'
+        owner, name = location.split("/")
+        searches.append(f'repository(owner:{json.dumps(owner)},name:{json.dumps(name)})'
+                        '{defaultBranchRef{target{... on Commit{'
                         + " ".join(fields) + '}}}}')
     observations = previous.get("observations", []) if current else []
     authored = [item for item in previous.get("authored", []) if
                 (current and not item.get("commit")) or
                 (item.get("commit") and item["paths"][0] in checked_paths and item["paths"][0] not in due_paths)]
     if searches:
-        data = graphql("query {" + " ".join(searches) + "}")
+        data = {}
+        # The complete maintainer roster exceeds GitHub's query time limit.
+        for offset in range(0, len(searches), 8):
+            data.update(graphql("query {" + " ".join(searches[offset:offset + 8]) + "}"))
         for i, path in enumerate(due_paths):
             # Copybara opens the PR, but Git records the person who wrote the
             # change. Merge commits do not establish authorship of a file.

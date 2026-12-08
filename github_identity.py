@@ -7,6 +7,11 @@ def repository_identity(repo: str) -> str:
     return REPOSITORY_ALIASES.get(repo, repo)
 
 
+def repository_location(repo: str) -> str:
+    return next((location for location, identity in REPOSITORY_ALIASES.items()
+                 if repo == identity), repo)
+
+
 def repository_url(url: str) -> str:
     for prefix in ("https://github.com/", "https://api.github.com/repos/"):
         if url.startswith(prefix):

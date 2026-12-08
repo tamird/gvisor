@@ -979,7 +979,7 @@ class CollectorHistoryTest(unittest.TestCase):
         if "reviewed-by:" in query:
             return {alias: {"nodes": []} for alias in re.findall(r"([ra]\d+):search", query)}
         if "formal:search(" in query:
-            self.assertIn("repo:google/gvisor is:pr is:open", query)
+            self.assertIn("repo:gvisor/gvisor is:pr is:open", query)
             self.assertNotIn("repo:other/", query)
             empty = {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}
             return {"formal": empty, "mentioned": empty, "repository": {"latest": empty, "backfill": empty}}

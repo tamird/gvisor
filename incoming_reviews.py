@@ -4,7 +4,7 @@ from collections.abc import Callable, Iterable
 import json
 import re
 
-from github_identity import repository_identity
+from github_identity import repository_identity, repository_location
 
 IDENTITY = "id number title url state headRefOid updatedAt createdAt author{login __typename} repository{nameWithOwner isPrivate}"
 MESSAGE = "id url body createdAt updatedAt author{login __typename}"
@@ -257,9 +257,12 @@ def discover(
         cursor = state["cursors"].get(stream)
         return f",after:{json.dumps(cursor)}" if cursor else ""
 
+    location = repository_location(REPOSITORY)
+    organization, repository = location.split("/")
+
     def search(stream: str, term: str) -> str:
         exclude = f" -author:{owner}" if stream == "formal" else ""
-        spec = f"repo:{REPOSITORY} is:pr is:open{exclude} {term} sort:updated-desc"
+        spec = f"repo:{location} is:pr is:open{exclude} {term} sort:updated-desc"
         return f"{stream}:search(type:ISSUE,first:24,query:{json.dumps(spec)}{after(stream)}){{{index_fields}}}"
 
     index_fields = "pageInfo{hasNextPage endCursor} nodes{... on PullRequest{" + IDENTITY + "}}"
@@ -274,14 +277,14 @@ def discover(
     # resource() returns null for issues and nonexistent PR URLs. Unlike
     # pullRequest(number:), those inputs do not fail the shared index query.
     linked_fields = " ".join(
-        f'p{n}:resource(url:"https://github.com/{REPOSITORY}/pull/{n}"){{... on PullRequest{{{IDENTITY} {reviews}}}}}'
+        f'p{n}:resource(url:"https://github.com/{location}/pull/{n}"){{... on PullRequest{{{IDENTITY} {reviews}}}}}'
         for n in group)
     index = query(
         "{"
         + search("formal", "review-requested:" + owner)
         + " "
         + search("mentioned", "mentions:" + owner)
-        + ' repository(owner:"google",name:"gvisor"){'
+        + f' repository(owner:{json.dumps(organization)},name:{json.dumps(repository)}){{'
         + latest
         + " "
         + backfill

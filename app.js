@@ -1606,7 +1606,13 @@ function reviewCandidates(pr, snapshot) {
     offer(item.login, 2, "Authored a changed file", item.url);
   for (const [path, people] of Object.entries(snapshot?.reviewerSpecialties || {})) if ((pr.files || []).some(file => file === path || file.startsWith(path + "/")))
     for (const login of people) offer(login, 1, `Maintainer for ${path}/`, "https://github.com/gvisor/gvisor/blob/master/governance/areas.yaml");
-  return [...choices.values()].sort((a, b) => b.level - a.level || Number(b.requested) - Number(a.requested) || a.login.localeCompare(b.login));
+  const latestReview = new Map();
+  for (const { login, at } of snapshot?.reviewerActivity?.observations || []) {
+    const time = Date.parse(at);
+    if (Number.isFinite(time) && time > (latestReview.get(login) || 0)) latestReview.set(login, time);
+  }
+  return [...choices.values()].sort((a, b) => b.level - a.level || Number(b.requested) - Number(a.requested)
+    || (latestReview.get(b.login) || 0) - (latestReview.get(a.login) || 0) || a.login.localeCompare(b.login));
 }
 // These are diff-footprint bands, not measured review time or complexity.
 function reviewFootprint(pr) {

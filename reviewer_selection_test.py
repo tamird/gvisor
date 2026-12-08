@@ -90,6 +90,7 @@ class ReviewerSelectionTest(unittest.TestCase):
             calls.append(query)
             if 'search(type:ISSUE' in query:
                 self.assertNotIn('history(first:', query)
+                self.assertEqual(query.count('repo:gvisor/gvisor'), 2)
                 return {"a0": {"nodes": []}, "r0": {"nodes": []}}
             return {"repository": {"defaultBranchRef": {"target": {
                 f"p{i}": {"nodes": []} for i in range(query.count("history(first:"))}}}}
