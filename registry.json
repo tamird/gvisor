@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:30:21.463Z",
+    "updatedAt": "2026-12-08T03:40:51.140Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -4118,20 +4118,21 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T03:30:21.463Z",
-      "summary": "Ayush identified an in-flight pathname datagram lookup and an overly broad lock contract on receiver release.",
+      "updatedAt": "2026-12-08T03:40:51.140Z",
+      "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
-        "disposition": "Ayush identified an in-flight pathname datagram lookup and an overly broad lock contract on receiver release.",
+        "disposition": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
         "owner": "root",
         "sourceHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
-        "nextAction": "Clarify the queue-pointer lifetime and check whether a line-local suppression can replace the receiver release contract.",
+        "nextAction": "Tamir to review the complete amendment. After approval, update the PR, answer the review threads and re-request review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402459",
-          "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402470"
+          "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402470",
+          "https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T03:30:21.463Z",
-        "recheckCondition": "Exact fork candidate review or a change to the public head.",
+        "observedAt": "2026-12-08T03:40:51.140Z",
+        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -4253,7 +4254,19 @@
           "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
         }
       },
-      "recheckCondition": "Review, remaining required check, import, or source event."
+      "recheckCondition": "Review, remaining required check, import, or source event.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
+        "head": "097770c233d7a202e2f1d0463980f4efae3948a4",
+        "url": "https://github.com/tamird/gvisor/commit/097770c23",
+        "requestedAt": "2026-12-08T03:40:51.140Z",
+        "title": "Clarify Unix transport release ownership",
+        "summary": "Approve the complete #14338 amendment 097770c23?",
+        "body": "Transport tests and both affected NoGo targets passed. The final commit clarifies in a comment that independently referenced queues remain valid.\n\nValidation https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd",
+        "reviewCommand": "git range-diff edcb7192b^! 097770c23^!"
+      }
     },
     {
       "id": "pr:14237",
@@ -142492,15 +142505,15 @@
       "ref": "review/webhook-published-manifest",
       "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
       "status": "open",
-      "updatedAt": "2026-12-08T03:30:21.463Z",
-      "summary": "Ryan identified redundant runfiles configuration and suggested simplifying manifest output.",
+      "updatedAt": "2026-12-08T03:40:51.140Z",
+      "summary": "The full webhook amendment removes redundant configuration and renders the manifest before opening the output.",
       "followup": {
         "owner": "root",
         "sourceHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
         "curatedAt": "2026-12-07T22:42:00.898Z",
         "stage": "Equivalent conflict rebase and notice delivered.",
-        "nextAction": "Remove the redundant attribute and evaluate direct output against failure during manifest rendering.",
-        "recheckCondition": "Exact fork candidate review or a change to the public head.",
+        "nextAction": "Tamir to review the complete amendment. After approval, update the PR, answer the review threads and re-request review.",
+        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -142536,11 +142549,12 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Ryan identified redundant runfiles configuration and suggested simplifying manifest output.",
-        "observedAt": "2026-12-08T03:30:21.463Z",
+        "disposition": "The full webhook amendment removes redundant configuration and renders the manifest before opening the output.",
+        "observedAt": "2026-12-08T03:40:51.140Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
-          "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122"
+          "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122",
+          "https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369"
         ]
       },
       "evidence": [
@@ -142552,7 +142566,19 @@
           "label": "Rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7420315686"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
+        "head": "efd519145883fa19395e0260d08ec6eb24280957",
+        "url": "https://github.com/tamird/gvisor/commit/efd519145",
+        "requestedAt": "2026-12-08T03:40:51.140Z",
+        "title": "Simplify the webhook manifest update",
+        "summary": "Approve the complete #16963 amendment efd519145?",
+        "body": "The commit message now explains the broken entrypoint and unpublished tag. The recipe keeps the empty-digest check because jq -e accepts an empty string. Five cases passed using the actual recipe and stubbed registry output. Both image targets built. The final write can leave partial output if interrupted.\n\nValidation https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369",
+        "reviewCommand": "git range-diff bdce24975^! efd519145^!"
+      }
     },
     {
       "id": "pr:18218",
