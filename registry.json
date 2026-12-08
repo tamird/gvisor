@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T21:02:36.679323+00:00",
-      "summary": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
+      "updatedAt": "2026-12-08T22:22:09.523412+00:00",
+      "summary": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
       "followup": {
         "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
         "owner": "root",
-        "nextAction": "Tamir reviews the exact amendment. After approval, publish it and answer both native threads.",
+        "nextAction": "Follow native CI and reviewer re-requests. Evaluate std::atomic_ref with an explicit C++20 test-only change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3038,11 +3038,11 @@
           "https://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
           "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8"
         ],
-        "sourceHead": "bb2305ea460f726280343777fbcc9ecc42192037",
+        "sourceHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T21:02:36.679323+00:00",
-        "recheckCondition": "Contributor decision or changed receive-path timing evidence.",
-        "curatedAt": "2026-12-08T21:02:36.679323+00:00",
+        "recheckCondition": "Native CI, new review, or separate atomic qualification outcome.",
+        "curatedAt": "2026-12-08T22:22:09.523412+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -3086,7 +3086,7 @@
           "link": "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
           "publication": "Fork qualification"
         },
-        "stage": "Current-base functional qualification passed on amd64",
+        "stage": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
         "releaseBuild": {
           "source": "55ffb38132916f518a2edc601cf1da1a40879478",
           "patchId": "9840cc6369528c623b54742d41fa1e08813ff225",
@@ -3158,7 +3158,7 @@
           "observed": "Native Linux IPv4 returned ENOPROTOOPT; native driver lacked IPv6. Old gVisor returned success for both families. Fixed fork passed the native IPv4 syscall case and all 18 systrap/directfs cases."
         }
       },
-      "head": "bb2305ea460f726280343777fbcc9ecc42192037",
+      "head": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -3175,6 +3175,10 @@
         {
           "label": "Packet unit tests and 17 systrap/directfs cases",
           "url": "https://app.buildbuddy.io/invocation/e62c9e5c-6dec-4d03-b8eb-e8a04f6d5006"
+        },
+        {
+          "label": "Approved source published",
+          "url": "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7533111729"
         }
       ],
       "dcoAmendment": {
@@ -3220,18 +3224,23 @@
         }
       },
       "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "bb2305ea460f726280343777fbcc9ecc42192037",
-        "head": "ba6a35be0076f91063e75cc683c8d053904f742f",
-        "url": "https://github.com/tamird/gvisor/commit/ba6a35be0076f91063e75cc683c8d053904f742f",
-        "requestedAt": "2026-12-08T21:02:36.679323+00:00",
-        "title": "Amend #15064 for the packet family and ring test feedback",
-        "summary": "Review the tested revision addressing both open threads.",
-        "body": "Reject SOL_PACKET options on non-packet sockets and match the Linux IPv4 and IPv6 errno behavior. The ring test now waits for frame ownership after poll. All three changed cases passed natively and on systrap. Independent review is clear. The earlier receive-path performance hold remains independent.\n\nhttps://app.buildbuddy.io/invocation/1ae40ae9-2188-4e57-a284-f1e6fe8d3de0\nhttps://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
-        "reviewCommand": "git range-diff bb2305ea4^! ba6a35be0^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "bb2305ea460f726280343777fbcc9ecc42192037",
+          "head": "ba6a35be0076f91063e75cc683c8d053904f742f",
+          "url": "https://github.com/tamird/gvisor/commit/ba6a35be0076f91063e75cc683c8d053904f742f",
+          "requestedAt": "2026-12-08T21:02:36.679323+00:00",
+          "title": "Amend #15064 for the packet family and ring test feedback",
+          "summary": "Review the tested revision addressing both open threads.",
+          "body": "Reject SOL_PACKET options on non-packet sockets and match the Linux IPv4 and IPv6 errno behavior. The ring test now waits for frame ownership after poll. All three changed cases passed natively and on systrap. Independent review is clear. The earlier receive-path performance hold remains independent.\n\nhttps://app.buildbuddy.io/invocation/1ae40ae9-2188-4e57-a284-f1e6fe8d3de0\nhttps://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
+          "reviewCommand": "git range-diff bb2305ea4^! ba6a35be0^!",
+          "outcome": "approved",
+          "at": "2026-12-08T22:22:09.523412+00:00",
+          "note": "Published as 002fc7b56; native DCO passed. https://github.com/gvisor/gvisor/pull/15064#issuecomment-7533111729"
+        }
+      ]
     },
     {
       "id": "pr:15062",
@@ -22595,13 +22604,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/nvproxy-upstream-build",
-      "head": "674cbd9ae7b8d3e2414e5a6a2dde070e1d092500",
+      "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "title": "Compare NVIDIA driver ABIs using declared source archives",
       "group": "rbe",
       "url": "https://github.com/tamird/gvisor/commit/674cbd9ae",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T22:11:42.720750+00:00",
-      "summary": "The revised proposal includes the source archive and license record for 580.196.07, which #17540 added. The updater regenerated the source index, and removing the new catalog record made verification name the missing dependency. Fetch recreated the complete catalog byte for byte, and all 250 records passed verification. With the LLVM 0.8.26 compiler, each native AMD64 and ARM64 worker passed 26 ABI comparisons and all 35 installer checksum cases, including 580.196.07. Nine driver versions have no public source tag.\n\nOn LLVM 0.8.26, the nvproxy parity test failed to start Git on both AMD64 and ARM64. With #17112 and the proposed Bazel driver archives, both workers reached the ABI test and reported that the source index lacked 580.196.07, which #17540 added. Adding its public archive to the index gave each worker 26 passing ABI comparisons and nine skips for unpublished source tags. Each also passed all 35 installer checksum cases with the declared CA bundle.\n\nThe ABI test and driver differ now use the same ParseDriver(version) calls with Bazel-supplied headers. This removes both Git operations and gives both programs all 25 public header trees. The offline test passed for all 25 available versions and skipped nine absent source tags. The offline CLI found a new reserved2 field when comparing 615.71.09 to the unadopted 620.70.06. Without CA roots, all 34 online checksum cases failed TLS verification. On native AMD64 and ARM64 workers, all 34 passed with the declared roots. On each architecture, 25 public ABI comparisons passed and nine versions had no public source tag. The proposal's nvproxy and downloader directories match those runs byte for byte. Renaming the archive overlay to upstream/BUILD preserved all 17,893 file labels in the 25 driver archives and all 14 targets under //tools/nvidia_driver_differ/... in Bazel 9.3.1.",
+      "status": "Delivered as #18332",
+      "updatedAt": "2026-12-08T22:22:09.523412+00:00",
+      "summary": "Published after #17112 landed. Rebase kept the upstream ignore entry and canonical README URL; all other differences are context. Native DCO passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "674cbd9ae7b8d3e2414e5a6a2dde070e1d092500",
@@ -22710,18 +22719,12 @@
         {
           "label": "Full presubmit with live installer checks and declared trust roots",
           "url": "https://github.com/tamird/gvisor/actions/runs/42283984978"
+        },
+        {
+          "label": "Approved source published",
+          "url": "https://github.com/gvisor/gvisor/pull/18332"
         }
       ],
-      "refinement": {
-        "before": {
-          "head": "73a5b30ce19b8bfaea97bd60f06e62bdd8735780",
-          "base": "4a735693062dedd81863e75f7a82efd8414dbe6f"
-        },
-        "after": {
-          "head": "674cbd9ae7b8d3e2414e5a6a2dde070e1d092500",
-          "base": "cc818770889c5bdc4309b0bc83bbbe2b2b434f28"
-        }
-      },
       "settledReviews": [
         {
           "kind": "proposal",
@@ -22731,19 +22734,23 @@
           "outcome": "changes-requested",
           "note": "Tamir requested removal of the remaining driver clone machinery.",
           "at": "2026-11-06T22:18:20.596Z"
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "674cbd9ae7b8d3e2414e5a6a2dde070e1d092500",
+          "baseHead": "cc818770889c5bdc4309b0bc83bbbe2b2b434f28",
+          "url": "https://github.com/tamird/gvisor/commit/674cbd9ae",
+          "title": "Compare NVIDIA driver ABIs using declared source archives",
+          "body": "The NVIDIA ABI test clones a driver repository during each comparison. Without Git or network access, the test fails before Clang can compare the driver’s ioctl definitions with the corresponding nvproxy types.\n\nGive the ABI test and driver differ the same pinned header archives as Bazel runfiles. Record versions without a public source tag so the test can distinguish them from missing build inputs. Developers can also pin a candidate version for the differ before nvproxy adopts it. Keep these archives development dependencies of the gVisor module.\n\nThe existing parity suite runs the offline ABI comparison and a separate test that downloads the installers to check their hashes. Give the checksum test the pinned gRPC CA bundle so it can verify NVIDIA’s HTTPS certificate on workers without a system trust store.",
+          "requestedAt": "2026-11-13T16:22:06+00:00",
+          "summary": "Review the source pin and license records for 580.196.07. The existing proposal still depends on #17112 before submission.",
+          "outcome": "approved",
+          "at": "2026-12-08T22:22:09.523412+00:00",
+          "note": "Published as 0e5abdfd9; native DCO passed. https://github.com/gvisor/gvisor/pull/18332"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "674cbd9ae7b8d3e2414e5a6a2dde070e1d092500",
-        "baseHead": "cc818770889c5bdc4309b0bc83bbbe2b2b434f28",
-        "url": "https://github.com/tamird/gvisor/commit/674cbd9ae",
-        "title": "Compare NVIDIA driver ABIs using declared source archives",
-        "body": "The NVIDIA ABI test clones a driver repository during each comparison. Without Git or network access, the test fails before Clang can compare the driver’s ioctl definitions with the corresponding nvproxy types.\n\nGive the ABI test and driver differ the same pinned header archives as Bazel runfiles. Record versions without a public source tag so the test can distinguish them from missing build inputs. Developers can also pin a candidate version for the differ before nvproxy adopts it. Keep these archives development dependencies of the gVisor module.\n\nThe existing parity suite runs the offline ABI comparison and a separate test that downloads the installers to check their hashes. Give the checksum test the pinned gRPC CA bundle so it can verify NVIDIA’s HTTPS certificate on workers without a system trust store.",
-        "requestedAt": "2026-11-13T16:22:06+00:00",
-        "summary": "Review the source pin and license records for 580.196.07. The existing proposal still depends on #17112 before submission."
-      }
+      "inactive": true
     },
     {
       "id": "pr:15645",
@@ -151312,6 +151319,26 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4591"
         }
       ]
+    },
+    {
+      "id": "pr:18332",
+      "type": "pr",
+      "number": 18332,
+      "repo": "google/gvisor",
+      "title": "Compare NVIDIA driver ABIs using declared source archives",
+      "group": "rbe",
+      "url": "https://github.com/google/gvisor/pull/18332",
+      "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
+      "ref": "review/nvproxy-upstream-build",
+      "updatedAt": "2026-12-08T22:22:09.523412+00:00",
+      "status": "open",
+      "summary": "Declared NVIDIA source archives for ABI checks. DCO passed; Ayush and Nirbhay requested.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
+        "nextAction": "Follow exact-head CI and both reviewers.",
+        "recheckCondition": "CI completion, review, or landing."
+      }
     }
   ],
   "edges": [
@@ -196828,5 +196855,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:17:51.651897+00:00"
+  "updatedAt": "2026-12-08T22:22:09.523412+00:00"
 }
