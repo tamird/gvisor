@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T13:30:27.752Z",
+    "updatedAt": "2026-12-08T13:58:59.645534+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -620,14 +620,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
-        "observedAt": "2026-12-08T04:09:08.615Z",
-        "disposition": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change.",
-        "nextAction": "Ryan and Etienne approved and the maintainer gate, First Pass, and main Buildkite passed on 6a5d519a1. Follow the actual merge, then reconcile the tested #18261 dependency stack.",
-        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
+        "observedAt": "2026-12-08T13:58:59.645534+00:00",
+        "disposition": "GitHub reports a conflict. The reviewed rebase preserves the default-off selector and #17444’s musl settings. The enabled build reached the TLDK action, where the remote worker lacked GLIBC_2.27 for the Bazel-provided make.",
+        "nextAction": "Qualify the enabled build on a compatible worker before publishing the rebase.",
+        "recheckCondition": "A worker with a compatible host libc is verified.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
-        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
+        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/3781dd979",
+          "https://app.buildbuddy.io/invocation/70e639ea-9153-43f4-bb7b-d22a9099a6ed"
+        ]
       },
-      "updatedAt": "2026-12-08T13:30:27.752Z",
+      "updatedAt": "2026-12-08T13:58:59.645534+00:00",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -140228,17 +140232,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
+      "head": "c919c494f853d4eac78bfa96b66f2b54011b330e",
       "status": "open",
       "summary": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-08T13:58:59.645534+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
-        "nextAction": "Delivered with maps.Equal and the Checklocks README paragraph removed. Focused regression and DCO passed; follow First Pass.",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "disposition": "Rebased after #18286 moved task removal. The three Checklocks and cgroup targets passed. GitHub no longer reports a conflict, and Lucas, Ayush and Jing remain requested.",
+        "nextAction": "Follow current-head First Pass and outstanding reviews.",
+        "recheckCondition": "A current-head CI result or review arrives.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
-        "sourceHead": "b691f5d7333ac1da22bd43e10b249508393c8929",
+        "sourceHead": "c919c494f853d4eac78bfa96b66f2b54011b330e",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -140697,14 +140701,16 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T05:29:44.592Z",
+        "observedAt": "2026-12-08T13:58:59.645534+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
           "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
           "https://app.buildbuddy.io/invocation/a9d29a60-ab1d-4d62-94e4-57ce6e892833",
           "https://app.buildbuddy.io/invocation/19475210-db44-4efd-99ba-637239ad6893",
-          "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
+          "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4",
+          "https://app.buildbuddy.io/invocation/91a6fb77-10c9-4f6f-adf3-bd59f6ec51c5",
+          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7519259514"
         ]
       },
       "settledReviews": [
