@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T02:14:37.375Z",
+    "updatedAt": "2026-12-08T02:24:09.116Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84428,8 +84428,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-08T01:22:33.523Z",
-      "summary": "The callback checker is mergeable, DCO and First Pass passed, and GitHub confirms review requests for Ayush and Nikita.",
+      "updatedAt": "2026-12-08T02:24:09.116Z",
+      "summary": "Ayush’s new review found an opaque call that can change the borrowed guard, an alias-aware comparison followed by a raw-key intersection, and unnecessary helper walks on ordinary calls. The cheap prefilter is prepared locally.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -84670,15 +84670,18 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "The callback checker is mergeable, DCO and First Pass passed, and GitHub confirms review requests for Ayush and Nikita.",
-        "nextAction": "Follow the existing native review requests.",
+        "disposition": "Ayush’s new review found an opaque call that can change the borrowed guard, an alias-aware comparison followed by a raw-key intersection, and unnecessary helper walks on ordinary calls. The cheap prefilter is prepared locally.",
+        "nextAction": "Fix guard mutation and alias joins, then return the complete qualified amendment to Ayush.",
         "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "observedAt": "2026-12-08T01:22:33.523Z",
+        "observedAt": "2026-12-08T02:24:09.116Z",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16868"
+          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937618",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937626"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "New review, source change, or required CI regression.",
+        "recheckCondition": "Exact callback regression results and review of the amended source.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -139682,13 +139685,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "The isolated NoGo run found one newly redundant cgroup force on both architectures. It is removed in e9a4cb6f6. The repeat also encountered the LLVM race-toolchain analysis error.",
-      "updatedAt": "2026-12-08T02:14:37.375Z",
+      "summary": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.",
+      "updatedAt": "2026-12-08T02:24:09.116Z",
       "followup": {
         "owner": "root",
-        "disposition": "The isolated NoGo run found one newly redundant cgroup force on both architectures. It is removed in e9a4cb6f6. The repeat also encountered the LLVM race-toolchain analysis error.",
-        "nextAction": "Consume the remaining NoGo results and handle the race-toolchain failure outside the source amendment.",
-        "recheckCondition": "Terminal NoGo result on the isolated candidate.",
+        "disposition": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.",
+        "nextAction": "Review the complete one-commit amendment, then publish and re-request review.",
+        "recheckCondition": "Tamir’s source decision or a changed upstream head.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140148,9 +140151,9 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T02:14:37.375Z",
+        "observedAt": "2026-12-08T02:24:09.116Z",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/e9a4cb6f6",
+          "https://github.com/tamird/gvisor/commit/44b44758a",
           "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b"
         ]
       },
@@ -140270,7 +140273,19 @@
           "label": "Combined fork-only suppression integration",
           "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
+        "head": "44b44758aabd3ffea6db4661c4d3dbe7c71391e4",
+        "url": "https://github.com/tamird/gvisor/commit/44b44758a",
+        "requestedAt": "2026-12-08T02:24:09.116Z",
+        "title": "Amend #18042 with unused annotations only",
+        "summary": "Approve the complete narrowed amendment 44b44758a?",
+        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. Two race target analyses failed in the separate hermetic LLVM projection.\n\nValidation https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
+        "reviewCommand": "git range-diff 363d694af^..4aa3c262c 44b44758a^!"
+      }
     },
     {
       "id": "pr:18044",
