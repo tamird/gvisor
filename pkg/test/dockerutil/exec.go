@@ -30,6 +30,10 @@ type ExecOpts struct {
 	// Env are additional environment variables.
 	Env []string
 
+	// Stderr receives separate stderr output from Exec. A nil writer keeps
+	// stdout and stderr combined.
+	Stderr *bytes.Buffer
+
 	// Privileged enables privileged mode.
 	Privileged bool
 
@@ -75,7 +79,16 @@ func (c *Container) Exec(ctx context.Context, opts ExecOpts, args ...string) (st
 	// the process is running. WaitExitStatus handles early stream closure.
 	// Cancellation closes the connection because the hijacked stream does not
 	// observe the request context.
-	out, outErr := p.Logs()
+	var stdout bytes.Buffer
+	stderr := opts.Stderr
+	if stderr == nil {
+		stderr = &stdout
+	}
+	outErr := p.read(&stdout, stderr)
+	out := ""
+	if outErr == nil {
+		out = stdout.String()
+	}
 	if exitStatus, err := p.WaitExitStatus(ctx); err != nil {
 		return "", err
 	} else if exitStatus != 0 {
