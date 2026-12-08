@@ -155,7 +155,11 @@ func makeContainer(ctx context.Context, logger testutil.Logger, runtime string) 
 	name := testutil.RandomID(logger.Name())
 	name = strings.ReplaceAll(name, "/", "-")
 	name = strings.ReplaceAll(name, "+", "p")
-	client, err := client.NewClientWithOpts(client.FromEnv)
+	configure := client.FromEnv
+	if privateDockerHost != "" {
+		configure = client.WithHost(privateDockerHost)
+	}
+	client, err := client.NewClientWithOpts(configure)
 	if err != nil {
 		return nil
 	}
