@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T09:24:56.641Z",
+    "updatedAt": "2026-12-08T09:37:54.461Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -303,15 +303,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-07T19:45:28+00:00",
-        "disposition": "The approved source-identical DCO revision is open and mergeable.",
-        "nextAction": "Follow required CI and maintainer feedback.",
-        "recheckCondition": "CI, review, conflict or merge.",
+        "observedAt": "2026-12-08T09:37:54.461Z",
+        "disposition": "Published head 439ebc839 has green required CI and DCO. Ayush, Fabian and Lucas remain requested.",
+        "nextAction": "Root follows substantive maintainer feedback and the native merge event.",
+        "recheckCondition": "New review or merge, changed head, or check regression.",
         "latestFirstPass": {
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4270",
           "observedAt": "2026-12-07T20:59:41.678+00:00"
-        }
+        },
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18280"
+        ]
       },
       "updatedAt": "2026-12-07T20:59:41.678+00:00"
     },
@@ -330,14 +333,20 @@
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-07T19:45:28+00:00",
-        "disposition": "Identical approved source with DCO is open and mergeable. DCO passed and First Pass is pending.",
-        "nextAction": "Follow reviews and required CI. Qualify the dependent unused-suppression stack on the published precursor.",
-        "recheckCondition": "CI, review, conflict or merge.",
+        "observedAt": "2026-12-08T09:37:54.461Z",
+        "disposition": "Published #18280 is green. On the fork, its two overlapping directive removals subsume the #18042 hunk. The combined cgroup tests passed, and hermetic NoGo passed on the same analyzer and cgroup inputs.",
+        "nextAction": "Root follows #18280 review and merge. On merge, apply the verified cgroup-only range delta to the #18042 amendment as appropriate.",
+        "recheckCondition": "Native #18280 merge, new substantive feedback, or changed exact source.",
         "runtime": "https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8",
         "nogo": "https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442",
         "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538",
-        "upstream": "https://github.com/google/gvisor/pull/18280"
+        "upstream": "https://github.com/google/gvisor/pull/18280",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18280",
+          "https://github.com/tamird/gvisor/commit/5e562d78a5",
+          "https://app.buildbuddy.io/invocation/85682128-953a-47dd-bf66-705ca91ae8d3",
+          "https://app.buildbuddy.io/invocation/6db7d518-ce23-412a-96dd-0e8b266052b6"
+        ]
       }
     },
     {
@@ -149794,8 +149803,15 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Follow the published PR through CI and review.",
-        "recheckCondition": "A required check or review changes."
+        "nextAction": "Root follows substantive maintainer feedback.",
+        "recheckCondition": "New review or merge, changed head, or check regression.",
+        "observedAt": "2026-12-08T09:37:54.461Z",
+        "disposition": "Published head d1b824d539 is green and needs review. Jing Chen was added through native GitHub assignment after verifying his recent changes to the shared Bazel wrapper. Konstantin, trantoji and rexren-gif remain requested.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18254",
+          "https://buildkite.com/gvisor/first-pass/builds/4159",
+          "https://github.com/gvisor/gvisor/pull/18227"
+        ]
       }
     },
     {
