@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:39:04.266343+00:00",
+    "updatedAt": "2026-12-08T18:50:55.590347+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91611,10 +91611,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "observedAt": "2026-12-08T13:14:54.509Z",
-        "disposition": "Tamir rejected f024e9099. The follow-up is approved except for the unexplained ARM64 -O1, and AMD64 blob equivalence is under investigation.",
-        "nextAction": "Validate removal of redundant page-size and debug-flag workarounds. Explain the ARM64 optimization level from measured evidence.",
+        "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
+        "observedAt": "2026-12-08T18:50:55.590347+00:00",
+        "disposition": "Published after dual-architecture byte equality, six signal tests and independent review. GitHub reports mergeable; Lucas and Rex are requested.",
+        "nextAction": "Check public CI and maintainer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91667,9 +91667,11 @@
           "https://app.buildbuddy.io/invocation/1e960c14-5063-48fe-bf3d-817f3750d1ff",
           "https://app.buildbuddy.io/invocation/e36ee3b2-e60c-4e62-ab57-a95f69b80481",
           "https://app.buildbuddy.io/invocation/f74ba52f-59c2-4e2e-bf3e-a9ffe6a944bd",
-          "https://github.com/tamird/gvisor/commit/e4de0bbb50"
+          "https://github.com/tamird/gvisor/commit/e4de0bbb50",
+          "https://github.com/gvisor/gvisor/pull/17067#issuecomment-7527506160",
+          "https://app.buildbuddy.io/invocation/3f579ff1-8e3f-4ef0-8db6-7c1ac2adec72"
         ],
-        "recheckCondition": "Final exact ELF and signal test results.",
+        "recheckCondition": "New CI or review feedback on 528aa17b5.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "CONFLICTING",
         "curatedAt": "2026-12-05T19:43:10.031760+00:00",
@@ -122297,10 +122299,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Collect the live candidate build using the existing C/C++ cache isolation. Then smoke test Nginx checkpoint and restore with --state-engine=wire.",
+        "nextAction": "Hold timing claims. Identify a changed measurement input that lowers noise before further comparison.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:15:10.027991+00:00",
-        "recheckCondition": "Candidate build b2fd5bf2 completes.",
+        "observedAt": "2026-12-08T18:50:55.590347+00:00",
+        "recheckCondition": "A concrete worker placement or measurement change addresses the same-source uncertainty.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122327,7 +122329,8 @@
           "https://github.com/google/gvisor/pull/17471#discussion_r4837790693",
           "https://github.com/google/gvisor/pull/17471#discussion_r4837790697",
           "https://app.buildbuddy.io/invocation/e2434b79-050b-47b9-9783-2d6d709ff224",
-          "https://app.buildbuddy.io/invocation/b2fd5bf2-d773-457d-85bd-554f9483336c"
+          "https://app.buildbuddy.io/invocation/b2fd5bf2-d773-457d-85bd-554f9483336c",
+          "https://app.buildbuddy.io/invocation/42e02b0b-ad98-4d8f-984a-92f05021ce49"
         ],
         "attentionDispositions": [
           {
@@ -122352,7 +122355,7 @@
             }
           }
         ],
-        "disposition": "Docker API readiness passed. The original build exposed cross-worker compiler header paths. A matched qualification pair carries the existing cache isolation on both revisions."
+        "disposition": "Wire-mode Nginx checkpoint and restore ran and cleanup passed. Twelve same-binary pairs gave paired bootstrap 95% intervals of -2.78% to +3.49% for checkpoint and -1.14% to +6.62% for restore."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
