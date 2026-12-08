@@ -1,6 +1,6 @@
 load("@bazel_lib//lib:run_binary.bzl", "run_binary")
 load("//tools:arch.bzl", "arch_genrule", "select_arch")
-load("//tools:defs.bzl", "cc_binary", "freestanding_executable", "go_library")
+load("//tools:defs.bzl", "freestanding_cc_binary", "go_library")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -9,8 +9,9 @@ package(
 
 # The stub runs inside a sandboxed process without a C runtime. The
 # position-independent code and data must fit the layout in pie.lds.S.
-cc_binary(
-    name = "_linked/sighandler.built-in.bin.o",
+freestanding_cc_binary(
+    name = "sighandler_object",
+    out = "sighandler.built-in.bin.o",
     srcs = select_arch(
         amd64 = [
             "sigrestorer_amd64.S",
@@ -56,41 +57,22 @@ cc_binary(
         ],
     ),
     features = [
-        "-coverage",
-        "-default_link_flags",
-        "-default_linker_libraries",
-        "-heap_partitioning",
         # The x86 medium code model can place globals in .lbss, outside
         # the .crblob section that the Sentry maps.
         "-mcmodel_medium",
-        "-pie",
-        "-static_link_cpp_runtimes",
-        "-static_linking_mode",
         "-thin_lto",
-        "-use_header_modules",
-        "-use_pthread",
     ],
+    # The stub uses libc's signal and ucontext types for the kernel signal frame.
+    libc_headers = True,
     link_extra_lib = None,
     linkopts = [
         "-nostdlib",
-        "-pie",
         "-Wl,--build-id=none",
         # Go uses __export_ symbols that the stub itself need not reference.
         "-Wl,--no-gc-sections",
         "-Wl,-z,noexecstack",
         "-Wl,-T,$(execpath pie.lds.S)",
     ],
-    linkstatic = True,
-    stamp = 0,
-    tags = ["manual"],
-    tcmalloc = False,
-    visibility = ["//visibility:private"],
-)
-
-freestanding_executable(
-    name = "sighandler_object",
-    out = "sighandler.built-in.bin.o",
-    binary = ":_linked/sighandler.built-in.bin.o",
 )
 
 run_binary(
