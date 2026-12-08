@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:13:57.242855+00:00",
+    "updatedAt": "2026-12-08T20:20:12.542004+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -404,15 +404,15 @@
       "title": "Accept output writers in Docker test helpers",
       "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T20:13:57.242855+00:00",
-      "summary": "Docker exec and logs accept stdout and stderr writers. Existing buffered calls delegate to the same path. A failed writer returns before exit polling, and cancellation preserves the context error. The real PHP discovery smoke passed.",
+      "status": "Published as google/gvisor#18323",
+      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "summary": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
         "observedAt": "2026-12-08T20:13:57.242855+00:00",
-        "disposition": "Docker exec and logs accept stdout and stderr writers. Existing buffered calls delegate to the same path. A failed writer returns before exit polling, and cancellation preserves the context error. The real PHP discovery smoke passed.",
-        "nextAction": "Tamir reviews the exact replacement. Root opens the upstream PR after approval.",
+        "disposition": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
+        "nextAction": "Follow #18323 checks and review.",
         "recheckCondition": "Tamir’s source decision.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
@@ -424,7 +424,7 @@
           "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
           "https://github.com/tamird/gvisor/commit/131b7ebb84a904f01f8782e746f8a22e068f8c82"
         ],
-        "curatedAt": "2026-12-08T20:13:57.242855+00:00"
+        "curatedAt": "2026-12-08T20:20:12.542004+00:00"
       },
       "settledReviews": [
         {
@@ -439,20 +439,25 @@
           "body": "A runsc warning was passed to PHP as a test argument. The proctor list now comes from stdout and stderr stays in the log. Two existing unit targets and both NoGo targets passed. The earlier integrated PHP run verified the stream separation in both filesystem modes. Independent review passed.\n\nhttps://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00\nhttps://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
           "outcome": "superseded",
           "at": "2026-12-08T19:57:11.878074+00:00"
+        },
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+          "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+          "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+          "requestedAt": "2026-12-08T20:13:57.242855+00:00",
+          "title": "Accept output writers in Docker test helpers",
+          "summary": "Open the Docker output writer PR?",
+          "body": "ExecTo and LogsTo take stdout and stderr writers. A failed sink returns before exit polling; cancellation returns the context error. The real PHP DirectFS discovery smoke passed on the existing private Docker fixture, and independent review verified the cancellation fix.\n\nhttps://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
+          "reviewCommand": "git range-diff b76ddb90f^! 4e5702d9f^!",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
+          "postedURL": "https://github.com/google/gvisor/pull/18323",
+          "at": "2026-12-08T20:20:12.542004+00:00"
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
-        "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
-        "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
-        "requestedAt": "2026-12-08T20:13:57.242855+00:00",
-        "title": "Accept output writers in Docker test helpers",
-        "summary": "Open the Docker output writer PR?",
-        "body": "ExecTo and LogsTo take stdout and stderr writers. A failed sink returns before exit polling; cancellation returns the context error. The real PHP DirectFS discovery smoke passed on the existing private Docker fixture, and independent review verified the cancellation fix.\n\nhttps://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
-        "reviewCommand": "git range-diff b76ddb90f^! 4e5702d9f^!"
-      },
       "refinement": {
         "before": {
           "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d"
@@ -96140,13 +96145,13 @@
       "repo": "google/gvisor",
       "number": 17127,
       "ref": "proposal/semaphore-clear-removed-waiters",
-      "head": "f45f021a24979646e2f72b7d447cecb858444f83",
-      "title": "Clear the semaphore waiter lists on removal",
+      "head": "92b7e8a40543efc752038b0ee092233ecd2c7447",
+      "title": "Clear semaphore waiters and reject counts after removal",
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T14:25:28.375585+00:00",
-      "summary": "Mergeable with First Pass green and exact-head approval from shayonj. Native review requests verified for fvoznika, zkoopmans, manninglucas, ayushr2.",
+      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "summary": "Published the approved waiter-count amendment. Replied to Ayush and verified his re-request.",
       "evidence": [
         {
           "label": "Original and corrected TestUnregister results",
@@ -96188,15 +96193,32 @@
           "at": "2026-11-06T20:45:16.012Z",
           "postedURL": "https://github.com/google/gvisor/pull/17127",
           "note": "Published as #17127 at the exact approved head."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "baseHead": "f45f021a24979646e2f72b7d447cecb858444f83",
+          "head": "3ba36371a719be6ebbb0691e553d52e153434079",
+          "url": "https://github.com/tamird/gvisor/commit/3ba36371a719be6ebbb0691e553d52e153434079",
+          "requestedAt": "2026-12-08T14:24:05.763254+00:00",
+          "title": "Reject waiter counts after semaphore removal",
+          "summary": "Review #17127 at 3ba36371a.",
+          "body": "Both waiter-count commands recheck removal under the set lock. The existing test covers the retained reference and actual waiter-list cleanup. The unit test and NoGo passed. Linux passed both removal cases. Independent reviews found no blocker. The shared systrap semaphore target passed on the hermetic RBE stack.\n\nhttps://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c\nhttps://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b",
+          "reviewCommand": "git range-diff f45f021a2^! 3ba36371a^!",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "92b7e8a40543efc752038b0ee092233ecd2c7447",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17127#discussion_r4847109017",
+          "at": "2026-12-08T20:20:12.542004+00:00"
         }
       ],
       "followup": {
-        "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
+        "sourceHead": "92b7e8a40543efc752038b0ee092233ecd2c7447",
         "owner": "approved_rebase_queue",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes the reviewed source and replies to Ayush after approval.",
+        "nextAction": "Follow exact-head checks and existing reviewer requests.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:25:28.375585+00:00",
-        "recheckCondition": "Tamir’s decision or a changed PR head.",
+        "observedAt": "2026-12-08T20:20:12.542004+00:00",
+        "recheckCondition": "Native check, review, or landing changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c232321bfa6eddbc2e657d5dc4172fa4d959f",
@@ -96236,7 +96258,8 @@
           "https://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c",
           "https://app.buildbuddy.io/invocation/8b2a202e-059a-4486-8062-794e97a31f6c",
           "https://github.com/tamird/gvisor/commit/3baed3c84",
-          "https://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b"
+          "https://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b",
+          "https://github.com/gvisor/gvisor/pull/17127#discussion_r4847109017"
         ],
         "attentionDispositions": [
           {
@@ -96288,7 +96311,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-07T22:42:00.898Z",
+        "curatedAt": "2026-12-08T20:20:12.542004+00:00",
         "preparedHookRecovery": {
           "pr": 17127,
           "old": "52ff87dadb907e5facdee03b9ec746f1806a19e2",
@@ -96321,17 +96344,13 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3859; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "The count helper rejects a retained removed set under its existing mutex. The Go unit test and both NoGo targets passed. Direct Linux ran 28 cases, including both waiter-count removal cases, with two environment skips. Independent reviews found no blocker. The shared systrap semaphore target also passed with identical semaphore source on the existing hermetic RBE stack.",
+        "disposition": "Published the approved waiter-count amendment. Replied to Ayush and verified his re-request.",
         "providerHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "nativeReviewRequests": [
-          {
-            "__typename": "User",
-            "login": "fvoznika"
-          },
-          {
-            "__typename": "User",
-            "login": "manninglucas"
-          }
+          "fvoznika",
+          "manninglucas",
+          "zkoopmans",
+          "ayushr2"
         ],
         "currentNativeReadback": {
           "autoMergeRequest": null,
@@ -97070,19 +97089,7 @@
         "priorOwner": null
       },
       "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
-      "reviewDecision": "REVIEW_REQUIRED",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "f45f021a24979646e2f72b7d447cecb858444f83",
-        "head": "3ba36371a719be6ebbb0691e553d52e153434079",
-        "url": "https://github.com/tamird/gvisor/commit/3ba36371a719be6ebbb0691e553d52e153434079",
-        "requestedAt": "2026-12-08T14:24:05.763254+00:00",
-        "title": "Reject waiter counts after semaphore removal",
-        "summary": "Review #17127 at 3ba36371a.",
-        "body": "Both waiter-count commands recheck removal under the set lock. The existing test covers the retained reference and actual waiter-list cleanup. The unit test and NoGo passed. Linux passed both removal cases. Independent reviews found no blocker. The shared systrap semaphore target passed on the hermetic RBE stack.\n\nhttps://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c\nhttps://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b",
-        "reviewCommand": "git range-diff f45f021a2^! 3ba36371a^!"
-      }
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:17128",
@@ -127243,9 +127250,9 @@
       "url": "https://github.com/google/gvisor/pull/17555",
       "group": "bazel",
       "status": "open",
-      "summary": "A downstream Bazel module depending only on gVisor failed to evaluate seqnum and waiter because Gazelle rejected gVisor’s non-root overrides. With the standalone MODULE change, the same consumer built both libraries on Linux AMD64 with Bazel 9.3.1. Ordinary gVisor root builds kept the same nine proto generation directives and byte-identical patched protobuf source. Both downstream builds and a gVisor build using --ignore_dev_dependency select upstream protobuf, which reads its executable during initialization. A consumer can adopt the patch explicitly. The approved revision adds a source citation beside that policy in MODULE.bazel and is open as #17555. On LLVM 0.8.27 with #16804, released Gazelle 0.51.3 rejected gVisor’s non-root override while loading the external AF_XDP target. Adding only this PR let Clang build it against the consumer’s Linux 6.12.91 headers.",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
-      "head": "e8ae523034538f36932aed11016bcdb7f5935842",
+      "summary": "Published the approved coverage SDK amendment. The commit cites the local commit inline and explains the coverage and Gazelle PR relationships.",
+      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "head": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
       "evidence": [
         {
           "label": "Single-commit change to the gVisor root Go dependency policy",
@@ -127292,14 +127299,31 @@
           "at": "2026-11-12T16:10:22+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17555",
           "note": "The contributor approved the standalone change and requested the source advisory beside the policy in MODULE.bazel. #17555 adds those four comment lines and retains the tested behavior."
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
+          "head": "73c7b6a21cea7aba9304f58dfecee046bdc82c36",
+          "url": "https://github.com/tamird/gvisor/commit/73c7b6a21cea7aba9304f58dfecee046bdc82c36",
+          "requestedAt": "2026-12-08T19:57:11.878074+00:00",
+          "title": "Keep the coverage SDK usable when gVisor is a dependency",
+          "summary": "Review the revised amendment for #17555.",
+          "body": "The tree is identical to d08033b24. The commit message now links Gazelle #2510 and the coverage rewrite #16507 and explains how their landings affect this patch.",
+          "reviewCommand": "git range-diff d08033b24^! 73c7b6a21^!",
+          "outcome": "executed",
+          "approvalOutcome": "approved",
+          "publishedHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757",
+          "at": "2026-12-08T20:20:12.542004+00:00"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-        "observedAt": "2026-12-08T10:06:56.363Z",
-        "disposition": "The original module change rebases unchanged, but current rules_go rejects the explicit SDK name added by #17582 when gVisor is a dependency. The second commit uses the exported host SDK label. A consuming Bazel module built seqnum and waiter, gVisor built the AMD64 coverage SDK, and Buildifier and independent source review passed.",
-        "nextAction": "Review the exact cross-referenced amendment before updating #17555.",
+        "sourceHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
+        "observedAt": "2026-12-08T20:20:12.542004+00:00",
+        "disposition": "Published the approved coverage SDK amendment. The commit cites the local commit inline and explains the coverage and Gazelle PR relationships.",
+        "nextAction": "Follow exact-head checks and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -127314,10 +127338,11 @@
           "https://app.buildbuddy.io/invocation/16e38f9b-1508-40c7-b8b0-fce27b630d89",
           "https://app.buildbuddy.io/invocation/f944b70d-756e-4b50-b2d8-bdaa3cb858e8",
           "https://app.buildbuddy.io/invocation/654bf340-0b30-4f4c-b7fc-67094369a7dc",
-          "https://app.buildbuddy.io/invocation/86e832ad-4650-4657-b0d6-38f0d041e336"
+          "https://app.buildbuddy.io/invocation/86e832ad-4650-4657-b0d6-38f0d041e336",
+          "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s exact decision, changed public head, new review, or new CI evidence.",
+        "recheckCondition": "Native check, review, or landing changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -127341,7 +127366,11 @@
             }
           }
         ],
-        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
+        "curatedAt": "2026-12-08T20:20:12.542004+00:00",
+        "nativeReviewRequests": [
+          "shailend-g",
+          "trantoji"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "0fbac52c988483dbe2ab97492abdd5e3f523a2f6",
@@ -127364,18 +127393,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-        "head": "73c7b6a21cea7aba9304f58dfecee046bdc82c36",
-        "url": "https://github.com/tamird/gvisor/commit/73c7b6a21cea7aba9304f58dfecee046bdc82c36",
-        "requestedAt": "2026-12-08T19:57:11.878074+00:00",
-        "title": "Keep the coverage SDK usable when gVisor is a dependency",
-        "summary": "Review the revised amendment for #17555.",
-        "body": "The tree is identical to d08033b24. The commit message now links Gazelle #2510 and the coverage rewrite #16507 and explains how their landings affect this patch.",
-        "reviewCommand": "git range-diff d08033b24^! 73c7b6a21^!"
       }
     },
     {
@@ -151037,6 +151054,35 @@
         "curatedAt": "2026-12-08T19:26:56.024310+00:00"
       },
       "head": "6b7c09e2dc78511152578e206ab6fa3b16436cb6"
+    },
+    {
+      "id": "pr:18323",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18323,
+      "title": "Accept output writers in Docker test helpers",
+      "url": "https://github.com/google/gvisor/pull/18323",
+      "group": "rbe",
+      "status": "open",
+      "head": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
+      "ref": "delivery/runtime-output-writers",
+      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "summary": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
+        "disposition": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "relkochta"
+        ],
+        "nextAction": "Follow exact-head checks and existing reviewer requests.",
+        "recheckCondition": "Native check, review, or landing changes.",
+        "observedAt": "2026-12-08T20:20:12.542004+00:00",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c"
+        ]
+      }
     }
   ],
   "edges": [
