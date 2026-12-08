@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:52:07.581Z",
+    "updatedAt": "2026-12-08T11:10:59.933Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8938,7 +8938,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the one shared private Docker daemon owner and wire the native runtime suites on current master. Use the verified current image manifests and preserve both filesystem modes, public partitions and per-language shards. Reuse the PHP smoke for contract evidence, then qualify full workloads on the current candidate.",
+        "nextAction": "Simplify the current private-daemon carry before review and verify case-level execution through Bazel's test result artifacts. Extend the same targets to the remaining four pinned language images, then compare the full current coverage before replacing CI selection.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
@@ -8955,9 +8955,14 @@
           "source": "https://github.com/tamird/gvisor/commit/c121bd554a",
           "evidence": "https://app.buildbuddy.io/invocation/268a6925-a1ce-4da5-acdd-639303eef413",
           "disposition": "All five current public runtime image manifests were verified as Linux/AMD64. The October fork prototype now also exercises the exact current PHP 8.5.11 image. Bazel expanded both filesystem suites to four intended partition targets; all four passed on RBE, with one selected PHPT batch reported successful per mode. Full workload coverage and a current-base daemon extraction remain open."
+        },
+        "currentPHPRuntime": {
+          "source": "https://github.com/tamird/gvisor/commit/42237e2058",
+          "evidence": "https://app.buildbuddy.io/invocation/3c322e3f-c14d-4ef7-9db6-43f0e9bf1907",
+          "disposition": "Current-base PHP suites declare the pinned 8.5.11 archive and opaque release fileset. The hermetic qualification overlay passed all four RBE targets after declaring the private Docker worker's system-tool PATH. The external log assertion did not verify the named PHPT in this run. No full-runtime coverage or upstream readiness claimed."
         }
       },
-      "updatedAt": "2026-12-08T10:52:07.581Z"
+      "updatedAt": "2026-12-08T11:10:59.933Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
