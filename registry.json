@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:47:34.190Z",
+    "updatedAt": "2026-12-08T03:49:47.291Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -53209,9 +53209,9 @@
       "title": "Wait for evidence of loss after a TCP tail probe",
       "url": "https://github.com/google/gvisor/pull/16596",
       "group": "runtime",
-      "status": "Open; reviewer feedback applied",
-      "updatedAt": "2026-11-03T02:30:53.096288+00:00",
-      "summary": "Aditya’s review found that reducing the congestion window after a tail probe left the published sender in fast recovery. On two 10 ms RTT traces it waited 3 seconds to retransmit the next loss. The amended sender retried in 220 and 223 ms. Both senders still waited for a timeout on an ambiguous ACK and repaired a separate hole in 3 ms when the peer SACKed a later segment. Master produced three of the four observations and repaired a different segment in the ambiguous case. The final revision changes which recovery statistic counts the repaired probe. The sender amendment now cites Linux tcp_process_tlp_ack at the loss decision. The separate future-ACK finding belongs to the shared input validation on #16378.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 028b86716.",
       "evidence": [
         {
           "label": "Published upstream PR #16596",
@@ -53287,19 +53287,16 @@
         }
       ],
       "followup": {
-        "owner": "Source PR owner",
+        "owner": "root",
         "sourceHead": "77908db33f4f1af20d5b1c88e8805e3811b1ded5",
-        "observedAt": "2026-11-03T02:30:53.096288+00:00",
-        "disposition": "Open; reviewer feedback applied",
-        "nextAction": "Follow the original PR. Apply the established reapproval check to the changed head.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 028b86716.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16596",
-          "https://github.com/google/gvisor/pull/16596#issuecomment-6589285965",
-          "https://github.com/google/gvisor/pull/16596#pullrequestreview-5742733088",
-          "https://github.com/google/gvisor/compare/1eb1f6b45fc2f0c80fa775b9c32d10f3f43fd0c4..e1a3e3de2bbeabfebfe45a0cb3c90c41add81709",
-          "https://github.com/google/gvisor/pull/16596/commits/77908db33f4f1af20d5b1c88e8805e3811b1ded5",
-          "https://github.com/google/gvisor/pull/16596#discussion_r4450110679"
-        ]
+          "https://github.com/gvisor/gvisor/commit/028b86716"
+        ],
+        "recheckCondition": "A dependent item requires this landed change.",
+        "mergeable": "MERGED"
       },
       "settledReviews": [
         {
@@ -53326,7 +53323,8 @@
         "diffSha256": "c07eb73f3362c83d0ff98a41da36c588e110671fe718af73fe2e76f7ec3dde80",
         "summary": "The sender amendment now cites Linux tcp_process_tlp_ack at the loss decision. The separate future-ACK finding belongs to the shared input validation on #16378.",
         "evidence": "https://github.com/google/gvisor/compare/1eb1f6b45fc2f0c80fa775b9c32d10f3f43fd0c4..77908db33f4f1af20d5b1c88e8805e3811b1ded5"
-      }
+      },
+      "mergedAt": "2026-11-13T22:51:10Z"
     },
     {
       "id": "branch:state-restore-hook-values",
@@ -81871,9 +81869,9 @@
       "title": "Return the assigned interface name from TUNSETIFF",
       "url": "https://github.com/google/gvisor/pull/16821",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-11-26T17:23:22.513386+00:00",
-      "summary": "New native approval from manninglucas is recorded on exact a97c0844e8. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 0c75f6230.",
       "evidence": [
         {
           "label": "Public CI stopped fetching rules_m4 with HTTP 500; the archive now matches BCR’s checksum",
@@ -81953,53 +81951,15 @@
       },
       "followup": {
         "sourceHead": "a97c0844e84c3faba95d7f880d548046160b323e",
-        "owner": "root / approved_rebase_queue",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-26T17:22:22.002668+00:00",
-        "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+        "owner": "root",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16821",
-          "https://github.com/tamird/gvisor/commit/9f3a1efe5acf05722e7910b465d96c8a2c26a637",
-          "https://github.com/tamird/gvisor/commit/2899ec75263130d131ca356a3b9584715226ee28",
-          "https://buildkite.com/gvisor/first-pass/builds/1497",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-5193-474b-ac25-f449ab07ace6",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-5194-4687-92d9-6f4de44b57e2",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-5197-41aa-96b9-a74e750ce461",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-5198-48b9-9a05-dbe23b3c925e",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519a-44d5-8a91-8a9ba4f1b7a1",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519a-4dec-8e18-476c3410c0c3",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519b-4ab5-a7a2-41606a2c5078",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519b-4676-822c-171e18314fe2",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519b-44ca-8d36-d00713ac971d",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519b-4d60-9b5d-764f03dc6596",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519b-4327-a86d-9f2716fd622f",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519c-4b18-9efa-3dd5e947bf26",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-4cfe-93c7-eb14d559a9c2",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-4f32-891b-1edecd59aaf1",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-424a-a1b2-a310a9c3deea",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-4ed3-83e3-7c6407804fdb",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-4dab-bcec-a93c8475d62d",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519d-4456-8e4c-2e59a35ee23b",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-403f-a18a-ecd530a94056",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-49d0-90e5-cc9f74787e9c",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-4cce-9d93-4a377f87c195",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-4838-8366-db29b22dce05",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-45fd-b10d-acc8e3e5b433",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519e-4f82-a40b-c5c49f3339fe",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519f-4af4-9bff-91247bc7e1de",
-          "https://buildkite.com/gvisor/first-pass/builds/1497#01a1ead5-519f-4d91-b194-0088bd09d7ba",
-          "https://github.com/tamird/gvisor/actions/runs/45696098533",
-          "https://github.com/tamird/gvisor/actions/runs/45696101372",
-          "https://github.com/tamird/gvisor/actions/runs/45697257086",
-          "https://github.com/tamird/gvisor/actions/runs/45697645587",
-          "https://github.com/tamird/gvisor/actions/runs/45697649849",
-          "https://github.com/tamird/gvisor/actions/runs/45701615562",
-          "https://github.com/tamird/gvisor/actions/runs/45701619530",
-          "https://github.com/tamird/gvisor/actions/runs/45701622855",
-          "https://github.com/gvisor/gvisor/pull/16821#issuecomment-7198807226"
+          "https://github.com/gvisor/gvisor/commit/0c75f6230"
         ],
-        "disposition": "New native approval from manninglucas is recorded on exact a97c0844e8. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+        "disposition": "GitHub records the merge at 0c75f6230.",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
           "head": "a97c0844e84c3faba95d7f880d548046160b323e",
@@ -82237,7 +82197,8 @@
         "priorOwner": null,
         "historicalOutreachClockHead": "9f3a1efe5acf05722e7910b465d96c8a2c26a637"
       },
-      "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event."
+      "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+      "mergedAt": "2026-12-07T22:14:16Z"
     },
     {
       "id": "pr:bazelbuild/bazel-central-registry:11519",
@@ -83474,9 +83435,9 @@
       "title": "Transfer TCP receive memory with the segment that owns it",
       "url": "https://github.com/google/gvisor/pull/16827",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-11-26T17:23:22.513386+00:00",
-      "summary": "New native approval from manninglucas is recorded on exact 1fa9c7ace8. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 547788118.",
       "evidence": [
         {
           "label": "Wire receipts: native Linux, stock gVisor, corrected gVisor and TCP Nogo",
@@ -83528,20 +83489,15 @@
       ],
       "followup": {
         "sourceHead": "1fa9c7ace8845c603b6c5cfa19960e3b68f670eb",
-        "owner": "root / approved_rebase_queue",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-26T17:22:22.003328+00:00",
-        "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+        "owner": "root",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16827",
-          "https://github.com/tamird/gvisor/commit/3732b4758e2276a9e60ff9ed250ee0a10339e8db",
-          "https://github.com/tamird/gvisor/commit/42f14a3eda58cd5b40d590c15309ba44273195e1",
-          "https://github.com/tamird/gvisor/commit/4049b6b148b44c411a8eb1269fe62bf4c89dbbb7",
-          "https://github.com/gvisor/gvisor/pull/17118",
-          "https://github.com/gvisor/gvisor/pull/16827#issuecomment-7198813426"
+          "https://github.com/gvisor/gvisor/commit/547788118"
         ],
-        "disposition": "New native approval from manninglucas is recorded on exact 1fa9c7ace8. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+        "disposition": "GitHub records the merge at 547788118.",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "deliveryHistory": [
           {
@@ -83639,7 +83595,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event."
+      "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+      "mergedAt": "2026-12-07T19:52:33Z"
     },
     {
       "id": "pr:16828",
@@ -86978,20 +86935,22 @@
       "title": "Keep the target's descriptor table stable during lookup",
       "url": "https://github.com/google/gvisor/pull/16958",
       "group": "runtime",
-      "status": "Open; approved source exported",
+      "status": "merged",
       "followup": {
-        "owner": "Upstream import",
-        "disposition": "Lucas’s later formal review approved the same source. Copybara export #17510 cites that revision.",
-        "nextAction": "Follow export #17510.",
+        "owner": "root",
+        "disposition": "GitHub records the merge at ce51cc8b2.",
+        "nextAction": "PR delivery is complete.",
         "sourceHead": "d2de4e5fe1ed5541e75b58493525cf753bd3f865",
-        "observedAt": "2026-11-12T04:48:53+00:00",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16958#pullrequestreview-5866951389",
-          "https://github.com/google/gvisor/pull/16958#pullrequestreview-5867205465",
-          "https://github.com/google/gvisor/pull/17510"
-        ]
+          "https://github.com/gvisor/gvisor/commit/ce51cc8b2"
+        ],
+        "recheckCondition": "A dependent item requires this landed change.",
+        "mergeable": "MERGED"
       },
-      "updatedAt": "2026-11-12T04:51:10+00:00"
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "mergedAt": "2026-11-13T21:07:46Z",
+      "summary": "GitHub records the merge at ce51cc8b2."
     },
     {
       "id": "branch:veth-port-mtu",
@@ -93285,9 +93244,9 @@
       "url": "https://github.com/google/gvisor/pull/17105",
       "group": "bazel",
       "head": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
-      "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
-      "summary": "First Pass 3783 and main 56360 passed on b6c76ee7d. GitHub lists an outstanding review request for zkoopmans.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 2ceb88598.",
       "evidence": [
         {
           "label": "One-file Makefile change on master",
@@ -93335,20 +93294,12 @@
       "followup": {
         "sourceHead": "b6c76ee7d9bbe03c59a44bdb3f7f093371ca2324",
         "owner": "root",
-        "nextAction": "Follow the requested review and respond to feedback.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T18:09:36.827613+00:00",
-        "recheckCondition": "The reviewer responds or the PR head changes.",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17105",
-          "https://github.com/tamird/gvisor/commit/7e2c0ff44c64f2c4261c876abb687cbbf5f80ed2",
-          "https://github.com/tamird/gvisor/commit/31cd82bc4c2163ef7b914c8848208cdf9472f432",
-          "https://buildkite.com/gvisor/first-pass/builds/1536",
-          "https://buildkite.com/gvisor/first-pass/builds/1536#01a1ead5-7bb7-4dfe-942d-24b1b7cd6aa1",
-          "https://github.com/gvisor/gvisor/pull/17105#issuecomment-7383666733",
-          "https://buildkite.com/gvisor/pipeline/builds/56205",
-          "https://buildkite.com/gvisor/first-pass/builds/3783",
-          "https://buildkite.com/gvisor/pipeline/builds/56360"
+          "https://github.com/gvisor/gvisor/commit/2ceb88598"
         ],
         "attentionDispositions": [
           {
@@ -93373,7 +93324,7 @@
             }
           }
         ],
-        "disposition": "First Pass 3783 and main 56360 passed on b6c76ee7d. GitHub lists an outstanding review request for zkoopmans.",
+        "disposition": "GitHub records the merge at 2ceb88598.",
         "curatedAt": "2026-12-03T18:09:36.827613+00:00"
       },
       "dcoAmendment": {
@@ -93397,7 +93348,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "mergedAt": "2026-12-07T18:51:41Z"
     },
     {
       "id": "pr:17109",
@@ -94683,9 +94635,9 @@
       "title": "Unmap the host packet ring when its endpoint closes",
       "url": "https://github.com/google/gvisor/pull/17111",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-04T01:24:03.778819+00:00",
-      "summary": "Equivalent recovery cd0184e0c9 passed both First Pass 3869 (13m11s) and main 56415. Nybidari approved; original maintainer rexren-gif is already re-requested with native readback verified. Follow the pending Rex review. Historical 3845 daily-quota refusal and original qualification/review scopes remain recorded; no general quota-clearance or merge claim.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at fe57ee413.",
       "evidence": [
         {
           "label": "Native AF_PACKET mapping, retained UDP packet and checkpoint control",
@@ -94727,18 +94679,13 @@
       ],
       "followup": {
         "sourceHead": "cd0184e0c9d82956b32078d2cabd6bd0cd4deb60",
-        "owner": "approved_rebase_queue",
-        "nextAction": "Follow the existing rexren-gif maintainer request and actual native approval/governance state. Both current CI pipelines passed; no retry, parallel polling or duplicate request.",
-        "mergeable": "UNKNOWN",
-        "observedAt": "2026-12-03T23:10:11.684052+00:00",
-        "recheckCondition": "Native maintainer review, source or governance event.",
+        "owner": "root",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17111",
-          "https://github.com/tamird/gvisor/commit/2ab3d20352bb6bd468cbd6d4d1d9d7b7b955bdc9",
-          "https://github.com/tamird/gvisor/commit/6f4000d8646a9e7b5d7f11d22856d445184c3da4",
-          "https://buildkite.com/gvisor/first-pass/builds/1537",
-          "https://buildkite.com/gvisor/first-pass/builds/1537#01a1eae2-6cbd-48f5-84ba-c8b65e9e8987",
-          "https://buildkite.com/gvisor/first-pass/builds/1537#01a1eae2-6cc1-466b-9fa5-92a4ec2d4e05"
+          "https://github.com/gvisor/gvisor/commit/fe57ee413"
         ],
         "attentionDispositions": [
           {
@@ -94765,7 +94712,7 @@
           }
         ],
         "technicalOwner": "approved_rebase_queue",
-        "disposition": "Equivalent recovery cd0184e0c9 passed both First Pass 3869 (13m11s) and main 56415. Nybidari approved; original maintainer rexren-gif is already re-requested with native readback verified. Follow the pending Rex review. Historical 3845 daily-quota refusal and original qualification/review scopes remain recorded; no general quota-clearance or merge claim.",
+        "disposition": "GitHub records the merge at fe57ee413.",
         "curatedAt": "2026-12-04T01:24:03.778819+00:00",
         "stage": "Equivalent recovery delivered; native admission/CI/review follow-up.",
         "currentRebase": {
@@ -94863,7 +94810,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Native maintainer review, source or governance event."
+      "recheckCondition": "Native maintainer review, source or governance event.",
+      "mergedAt": "2026-12-07T23:09:33Z"
     },
     {
       "id": "pr:16081",
@@ -107740,13 +107688,13 @@
       "repo": "google/gvisor",
       "number": 17226,
       "url": "https://github.com/google/gvisor/pull/17226",
-      "status": "open",
+      "status": "merged",
       "ref": "research/netgofer-lifecycle-lock",
       "head": "dd6abaaa2da5dc48ca0e77a3ec2ddfb1bb88bafa",
       "title": "Check locking of netgofer child state",
       "group": "analysis",
-      "updatedAt": "2026-12-03T22:59:01.299718+00:00",
-      "summary": "Equivalent bootstrap-recovery rebase dd6abaaa2d and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 0b779c8a9.",
       "evidence": [
         {
           "label": "Guarded and unguarded reads and writes on AMD64 and ARM64",
@@ -107781,49 +107729,16 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "dd6abaaa2da5dc48ca0e77a3ec2ddfb1bb88bafa",
-        "observedAt": "2026-12-03T22:57:48.012371+00:00",
-        "disposition": "Equivalent bootstrap-recovery rebase dd6abaaa2d and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
-        "nextAction": "Follow exact-head CI and maintainer review through the ordinary collector. Retain native snapshot observation times; no duplicate qualification, pending review requests or unchanged-source CI retries.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 0b779c8a9.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17226",
-          "https://github.com/tamird/gvisor/commit/2d4ed70f4",
-          "https://github.com/gvisor/gvisor/pull/17226",
-          "https://github.com/tamird/gvisor/commit/2d4ed70f4c00016a4d3fdff2d5491f3b2f7d71b2",
-          "https://github.com/tamird/gvisor/commit/273ea1c621aeb191c05ebf4d1e35559e8eeff84f",
-          "https://buildkite.com/gvisor/first-pass/builds/1553",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60b6-4b11-b613-ee86c01832f9",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60b7-49b7-a942-daf0f66154f2",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60b8-4e5c-a048-7523c5e5f4fc",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60b8-418e-96de-e46b0bea24a6",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60b9-4c45-b634-624a1eafa003",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60ba-483c-8759-144065b64f55",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60ba-4487-a387-2d1c08416eb1",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bb-4b7a-aaa3-ad72c9b6c655",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bb-457b-8738-af9c689dee0a",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bb-436b-9006-4e9ca450ed1a",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bc-4067-896c-e6a0bad17d59",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bc-4c54-b535-ab170cd42a0d",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bc-4671-beab-0d620a5572ac",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bc-4672-b06e-35b6e96aae42",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bc-4f60-9a23-f91632c8d141",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bd-49e4-9d23-9c1fb82ab3d6",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bd-4846-ba49-47196b4c59c3",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bd-44cd-aa2d-be0fefa5c12d",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60be-4eca-bedc-74ac5c8e154b",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60be-4a24-8b68-b7163758f858",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60be-46c2-97b1-8197c75926a6",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60be-47a3-a170-3901e3855c39",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60be-4700-89b6-c89035c6c393",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bf-4902-994f-aceb2e536f54",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bf-429d-a6b3-67fd3866cb79",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bf-4a3c-9702-3d91c43d1a3e",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60bf-4e13-bc26-deb119e5d6dc",
-          "https://buildkite.com/gvisor/first-pass/builds/1553#01a1ead9-60c0-4d0c-8fa6-60b3c39c5b5e"
+          "https://github.com/gvisor/gvisor/commit/0b779c8a9"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI result, substantive review or source/import lifecycle change.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -107967,7 +107882,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "mergedAt": "2026-12-07T20:08:14Z"
     },
     {
       "id": "pr:17227",
@@ -109661,13 +109577,13 @@
       "repo": "google/gvisor",
       "number": 17233,
       "url": "https://github.com/google/gvisor/pull/17233",
-      "status": "open",
+      "status": "merged",
       "ref": "research/state-size-exact-values",
       "head": "886bd0438458f472bd11b3d208176a1e2543d074",
       "title": "Reserve graph prefixes for inexact values",
       "group": "runtime",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
-      "summary": "Equivalent recovery 886bd04384 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3857 and main 56409 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 4eba4e77b.",
       "evidence": [
         {
           "label": "Combined checkpoint comparison of #17231, #17232 and #17233 on 50,000 files",
@@ -109714,50 +109630,16 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "886bd0438458f472bd11b3d208176a1e2543d074",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery 886bd04384 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3857 and main 56409 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
-        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 4eba4e77b.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17233",
-          "https://github.com/tamird/gvisor/commit/576430c42e0bb216b2611274a20d08463741c8a9",
-          "https://github.com/google/gvisor/pull/17233#pullrequestreview-5822006118",
-          "https://github.com/gvisor/gvisor/pull/17233",
-          "https://github.com/tamird/gvisor/commit/62fcd9150dab868889a3ca19af1144b62a75b688",
-          "https://buildkite.com/gvisor/first-pass/builds/1558",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a4-49ed-83b9-fe9e96e0305c",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a5-4dc7-b758-2d82b45e15af",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a6-417b-acff-67d3dd182124",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a6-4d85-a71b-07457a4ecdd8",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a7-4b8e-a609-853bb4f3a796",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a8-4323-a6a3-82d5407c65ab",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8a9-4528-bb4d-8ac1095b315a",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8aa-4795-8488-5e57c9091d17",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8aa-4979-8941-4c998bd558ed",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8aa-4d0f-86a0-46481aebbe5b",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ab-43de-acaf-e9d9cb11f1cb",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ab-4d65-b3ef-fc8bf5ebcb14",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ab-4331-a871-cc44a499bd87",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-4fcb-8d78-814952cd9b17",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-47e0-a613-1115a1797e6b",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-4060-858f-33a0fcfc0e18",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-46c1-81d0-a7c785e4c4f4",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-4a30-ab3e-6d4faecf4a97",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ac-492c-8883-161c98a1fe2d",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-4b81-a9ba-5c4452370d9d",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-4459-af98-0c10d5bb078e",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-4a6d-a2de-0ae88914575a",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-40c3-9df9-266350fee8ea",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-4568-a7f7-8478228e2f28",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ad-410b-b382-b28dfdddd8be",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ae-4a12-8baa-0839d1a1c4dc",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ae-416a-ba58-f5890f038e65",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8ae-479b-bbe7-b498919b2e45",
-          "https://buildkite.com/gvisor/first-pass/builds/1558#01a1ead9-a8af-4fa4-bd7a-85cbcbc39514"
+          "https://github.com/gvisor/gvisor/commit/4eba4e77b"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -110603,7 +110485,8 @@
         "priorOwner": "Upstream review"
       },
       "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
-      "reviewDecision": "REVIEW_REQUIRED"
+      "reviewDecision": "REVIEW_REQUIRED",
+      "mergedAt": "2026-12-07T20:22:39Z"
     },
     {
       "id": "pr:17234",
@@ -111476,9 +111359,9 @@
       "title": "Store each checkpoint object's address range once",
       "url": "https://github.com/google/gvisor/pull/17240",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-04T01:07:41.525877+00:00",
-      "summary": "Equivalent recovery e6b0bba472 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3856 and main 56408 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 5b71d0baf.",
       "evidence": [
         {
           "label": "Signed single-commit fork proposal",
@@ -111525,23 +111408,16 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "e6b0bba472e1d361d1322302bddfe4a6882a0ecb",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent recovery e6b0bba472 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3856 and main 56408 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
-        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 5b71d0baf.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/26a561422",
-          "https://github.com/google/gvisor/pull/17240",
-          "https://github.com/google/gvisor/pull/17240#pullrequestreview-5822054359",
-          "https://github.com/gvisor/gvisor/pull/17240",
-          "https://github.com/tamird/gvisor/commit/26a5614227cc0f8401458f2d8beab6a5f02abcc1",
-          "https://github.com/tamird/gvisor/commit/b2bd2fd55badd184c83835883d14e26e38af499c",
-          "https://buildkite.com/gvisor/first-pass/builds/1563",
-          "https://buildkite.com/gvisor/first-pass/builds/1563#01a1eae1-48c3-4eed-8e1b-7559d1aa4e1b"
+          "https://github.com/gvisor/gvisor/commit/5b71d0baf"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -112359,7 +112235,8 @@
         "priorOwner": "Upstream review"
       },
       "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
-      "reviewDecision": "REVIEW_REQUIRED"
+      "reviewDecision": "REVIEW_REQUIRED",
+      "mergedAt": "2026-12-07T20:55:27Z"
     },
     {
       "id": "pr:bazel-contrib/bazel-gazelle:2510",
@@ -114983,13 +114860,13 @@
       "repo": "google/gvisor",
       "number": 17279,
       "url": "https://github.com/google/gvisor/pull/17279",
-      "status": "open",
+      "status": "merged",
       "ref": "research/syscall-overlay-test-scratch",
       "head": "1616a727c758fb29e57684bf054a0a613a9af0fa",
       "title": "Use test scratch for syscall overlay backing",
       "group": "tests",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
-      "summary": "Ayush confirmed the root-mount EBUSY fix in his latest reply. His native review request is still pending.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 3c5333a5e.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -115052,29 +114929,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1616a727c758fb29e57684bf054a0a613a9af0fa",
-        "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Ayush confirmed the root-mount EBUSY fix in his latest reply. His native review request is still pending.",
-        "nextAction": "Follow Ayush’s requested review.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 3c5333a5e.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17279",
-          "https://github.com/tamird/gvisor/commit/3ff1e7080",
-          "https://github.com/gvisor/gvisor/pull/17279",
-          "https://github.com/tamird/gvisor/commit/3ff1e708095db91e220a653d170a8c1f46a4ea82",
-          "https://github.com/tamird/gvisor/commit/81cb24649b2eea459d219bd0a21d3c5a4d94ccfd",
-          "https://buildkite.com/gvisor/first-pass/builds/1573",
-          "https://buildkite.com/gvisor/first-pass/builds/1573#01a1eae0-9400-4fbf-89e3-2c387b6e72ec",
-          "https://github.com/gvisor/gvisor/pull/17279#issuecomment-7383667785",
-          "https://buildkite.com/gvisor/pipeline/builds/56201",
-          "https://buildkite.com/gvisor/first-pass/builds/3784",
-          "https://buildkite.com/gvisor/pipeline/builds/56361",
-          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4787938968",
-          "https://github.com/tamird/gvisor/commit/1616a727c758fb29e57684bf054a0a613a9af0fa",
-          "https://github.com/tamird/gvisor/actions/runs/47171408942/artifacts/15758164503",
-          "https://github.com/tamird/gvisor/actions/runs/47174241919",
-          "https://github.com/gvisor/gvisor/pull/17279#discussion_r4790264366"
+          "https://github.com/gvisor/gvisor/commit/3c5333a5e"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Ayush submits a review or the PR revision changes.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -115130,7 +114992,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Ayush submits a review or the PR revision changes."
+      "recheckCondition": "Ayush submits a review or the PR revision changes.",
+      "mergedAt": "2026-12-07T20:44:41Z"
     },
     {
       "id": "pr:17280",
@@ -116100,9 +115963,9 @@
       "head": "958557f426297669b88535d49acfeb8316df6da3",
       "url": "https://github.com/google/gvisor/pull/17288",
       "title": "Retry interrupted PacketImpact address dumps",
-      "status": "open",
-      "updatedAt": "2026-12-03T22:59:01.299718+00:00",
-      "summary": "Equivalent bootstrap-recovery rebase 958557f426 and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 71a26dcfa.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -116158,22 +116021,16 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "958557f426297669b88535d49acfeb8316df6da3",
-        "disposition": "Equivalent bootstrap-recovery rebase 958557f426 and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
-        "nextAction": "Follow exact-head CI and maintainer review through the ordinary collector. Retain native snapshot observation times; no duplicate qualification, pending review requests or unchanged-source CI retries.",
-        "observedAt": "2026-12-03T22:57:49.406550+00:00",
+        "disposition": "GitHub records the merge at 71a26dcfa.",
+        "nextAction": "PR delivery is complete.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17288",
-          "https://github.com/tamird/gvisor/commit/e18f42092",
-          "https://github.com/gvisor/gvisor/pull/17288",
-          "https://github.com/tamird/gvisor/commit/e18f42092698397c1d1ca248b6bc95bec1c910a2",
-          "https://github.com/tamird/gvisor/commit/e27dd41fd170c5470dbef219681cdd82f12257f0",
-          "https://buildkite.com/gvisor/first-pass/builds/1568",
-          "https://buildkite.com/gvisor/first-pass/builds/1568#01a1eae0-91b4-45aa-b4dc-1ccd8ad668f9"
+          "https://github.com/gvisor/gvisor/commit/71a26dcfa"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI result, substantive review or source/import lifecycle change.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -116257,7 +116114,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "mergedAt": "2026-12-07T20:45:32Z"
     },
     {
       "id": "pr:17292",
@@ -116883,9 +116741,9 @@
       "url": "https://github.com/google/gvisor/pull/17296",
       "group": "rbe",
       "head": "f209b9ee6884042ac2022df1e5c5693718df252c",
-      "status": "open",
-      "updatedAt": "2026-12-03T22:59:01.299718+00:00",
-      "summary": "Equivalent bootstrap-recovery rebase f209b9ee68 and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 9394c2231.",
       "evidence": [
         {
           "label": "Original and corrected runner results for all six process outcomes",
@@ -116915,19 +116773,14 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "f209b9ee6884042ac2022df1e5c5693718df252c",
-        "observedAt": "2026-12-03T22:57:50.749975+00:00",
-        "disposition": "Equivalent bootstrap-recovery rebase f209b9ee68 and factual notice are published. The approved logical patch and DCO are unchanged; native DCO passes, pending reviewers are preserved and new-head CI has launched. Curated source evidence is newer than the ordinary native snapshot; previous qualification/reviews retain their stated scope.",
-        "nextAction": "Follow exact-head CI and maintainer review through the ordinary collector. Retain native snapshot observation times; no duplicate qualification, pending review requests or unchanged-source CI retries.",
-        "recheckCondition": "Exact-head CI result, substantive review or source/import lifecycle change.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 9394c2231.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17296#pullrequestreview-5896774651",
-          "https://github.com/gvisor/gvisor/pull/17296",
-          "https://github.com/tamird/gvisor/commit/7e25e0168a6171890c02da0036b6e373fdc74108",
-          "https://github.com/tamird/gvisor/commit/18bb03d811c9dd9be10edf1cc42909ba48cea58b",
-          "https://buildkite.com/gvisor/first-pass/builds/1575",
-          "https://buildkite.com/gvisor/first-pass/builds/1575#01a1eae0-945b-4ae1-9d37-fd8e77b85713"
+          "https://github.com/gvisor/gvisor/commit/9394c2231"
         ],
         "attentionDispositions": [
           {
@@ -116996,7 +116849,7 @@
             }
           }
         ],
-        "mergeable": "MERGEABLE",
+        "mergeable": "MERGED",
         "technicalOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-03T22:59:01.299718+00:00",
         "stage": "Equivalent hook-recovery rebase and factual notice delivered; current CI/review follow-up.",
@@ -117093,7 +116946,8 @@
             "sourceHead": "7e25e0168a6171890c02da0036b6e373fdc74108"
           }
         ]
-      }
+      },
+      "mergedAt": "2026-12-07T20:46:19Z"
     },
     {
       "id": "pr:17297",
@@ -117868,9 +117722,9 @@
       "title": "Synchronize the FUSE create capability across mounts",
       "url": "https://github.com/google/gvisor/pull/17325",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
-      "summary": "Equivalent recovery 57b6416d38 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3853 and main 56407 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 9a05c6690.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -117924,12 +117778,12 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
-        "nextAction": "Follow the outstanding native reviewer requests and actual exact-head approval/governance state at genuine review events. CI recovery is complete; no retry, duplicate outreach, merge or auto-merge action.",
-        "recheckCondition": "New native review/source/governance event; CI success alone does not authorize merge.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17437"
+          "https://github.com/gvisor/gvisor/commit/9a05c6690"
         ],
         "currentDCOAudit": {
           "number": 17325,
@@ -118007,7 +117861,7 @@
           "decision": "No current importing-maintainer preserve-ref instruction or impending landing found in the bounded complete native feedback. Prepare only owned fork source; do not modify the foreign export, add unrelated export changes, or open a duplicate proposal.",
           "receipt": "/private/tmp/gvisor-owner-20261117.knEPWo/import-paired-diffs-20261203.json"
         },
-        "disposition": "Equivalent recovery 57b6416d38 is delivered with verified notice and preserved description/DCO. Root verified both exact-head First Pass 3853 and main 56407 SUCCESS after the 00:46 snapshot. Outstanding native reviewer requests remain; no merge or auto-merge action. Historical qualification/performance and old-source review scopes are preserved.",
+        "disposition": "GitHub records the merge at 9a05c6690.",
         "providerHead": "57b6416d38658f1c317be2223b8ab7ab5286239a",
         "firstPassAdmission": {
           "readAt": "2026-12-04T00:10:43.572746+00:00",
@@ -118555,7 +118409,9 @@
           "recordedAt": "2026-12-04T01:07:41.525877+00:00",
           "outstandingNativeReviewRequests": true,
           "scope": "Aggregate provider success. Canonical raw snapshot and its timestamps remain unchanged; existing flaky-attempt evidence and qualification limits are not erased."
-        }
+        },
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "mergeable": "MERGED"
       },
       "dcoCoordination": {
         "owner": "root",
@@ -118594,7 +118450,8 @@
         "method": "stable-patch-id",
         "oldPatchId": "d693b99103aa58e62559ceb8b9af1d3e8d8680f5",
         "newPatchId": "d693b99103aa58e62559ceb8b9af1d3e8d8680f5"
-      }
+      },
+      "mergedAt": "2026-12-07T22:36:10Z"
     },
     {
       "id": "pr:bazelbuild/bazel:32541",
@@ -119535,9 +119392,9 @@
       "title": "Update Go to 1.27.4",
       "url": "https://github.com/google/gvisor/pull/17378",
       "head": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
-      "status": "open",
-      "updatedAt": "2026-12-03T18:43:24.226Z",
-      "summary": "First Pass 3795 and main pipeline 56367 passed on the Go 1.27.4 rebase e26c2171e.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 29f9f3b0f.",
       "evidence": [
         {
           "label": "Go release notes",
@@ -119569,41 +119426,16 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue / root",
+        "owner": "root",
         "sourceHead": "e26c2171e98c787dcc86c13af80c2a074e43bcc3",
-        "observedAt": "2026-12-03T18:43:24.226Z",
-        "disposition": "First Pass 3795 and main pipeline 56367 passed on the Go 1.27.4 rebase e26c2171e.",
-        "nextAction": "Follow the remaining workload and performance gates. Retain the three baseline failures and track the helper separately.",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at 29f9f3b0f.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17378",
-          "https://github.com/tamird/gvisor/commit/3349d4ca3",
-          "https://github.com/tamird/gvisor/actions/runs/42916186044",
-          "https://github.com/tamird/gvisor/actions/runs/42916186044/artifacts/13808968222",
-          "https://github.com/gvisor/gvisor/pull/17378",
-          "https://github.com/tamird/gvisor/commit/3349d4ca3588b079322e8836942e16dc17843efb",
-          "https://github.com/tamird/gvisor/commit/47d14a74e781ae01f7b68a306d16752da43daec4",
-          "https://buildkite.com/gvisor/first-pass/builds/1586",
-          "https://buildkite.com/gvisor/first-pass/builds/1586#01a1eae1-b3eb-4216-9973-6cc1dfd28869",
-          "https://github.com/tamird/gvisor/actions/runs/44872095577",
-          "https://github.com/tamird/gvisor/actions/runs/44872097434",
-          "https://github.com/tamird/gvisor/commit/8cab980c14e1011e7855955944adc66b1b2554c4",
-          "https://github.com/gvisor/gvisor/pull/17378#issuecomment-7058409582",
-          "https://buildkite.com/gvisor/first-pass/builds/2235#01a1fcb8-ec47-40ed-a501-8aa4f7b3cb1f",
-          "https://github.com/tamird/gvisor/actions/runs/44878322802",
-          "https://github.com/tamird/gvisor/actions/runs/44878324545",
-          "https://github.com/tamird/gvisor/actions/runs/44882242022",
-          "https://github.com/tamird/gvisor/actions/runs/44882814235",
-          "https://github.com/tamird/gvisor/actions/runs/44882815977",
-          "https://github.com/tamird/gvisor/actions/runs/44883708766",
-          "https://github.com/tamird/gvisor/actions/runs/44883710577",
-          "https://github.com/tamird/gvisor/actions/runs/44884366660",
-          "https://github.com/tamird/gvisor/actions/runs/44661918915/artifacts/14595922735",
-          "https://buildkite.com/gvisor/first-pass/builds/3795",
-          "https://buildkite.com/gvisor/pipeline/builds/56367",
-          "https://github.com/gvisor/gvisor/pull/17378#issuecomment-7386716528"
+          "https://github.com/gvisor/gvisor/commit/29f9f3b0f"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Recheck on workload or performance evidence, or new feedback.",
+        "mergeable": "MERGED",
+        "recheckCondition": "A dependent item requires this landed change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -119676,7 +119508,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Recheck on workload or performance evidence, or new feedback."
+      "recheckCondition": "Recheck on workload or performance evidence, or new feedback.",
+      "mergedAt": "2026-12-07T19:42:52Z"
     },
     {
       "id": "pr:17394",
@@ -121768,9 +121601,9 @@
       "title": "Show output differences for failing PHP runtime tests",
       "url": "https://github.com/google/gvisor/pull/17470",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
-      "summary": "Explicitly authorized equivalent rebase delivered as9a23311bb1. The exact push restriction is settled; fresh exact-head CI remains separate from old green main. No source or DCO question remains.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at d0d8f23ec.",
       "evidence": [
         {
           "label": "Published diagnostic change",
@@ -121799,30 +121632,13 @@
       ],
       "followup": {
         "sourceHead": "9a23311bb1ec7a2662256dc43a8bdca92467a146",
-        "owner": "analysis_pass_inventory",
-        "nextAction": "Follow newly launched required do-tests/native CI and existing reviewer state; no duplicate push, merge or auto-merge action.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-23T23:03:59.853434+00:00",
-        "recheckCondition": "A genuine new source-head event or actually updated source-bound DCO/check/import result.",
+        "owner": "root",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17470",
-          "https://github.com/tamird/gvisor/commit/60ec8592c1c5fcec63846664b77a1bec5018b97c",
-          "https://github.com/tamird/gvisor/commit/3ee54fafb7fdd73fbd7750f58bd2a1253b4386c9",
-          "https://buildkite.com/gvisor/first-pass/builds/1587",
-          "https://buildkite.com/gvisor/first-pass/builds/1587#01a1eae1-b40d-4b62-bb80-fddf4d659f0b",
-          "https://buildkite.com/gvisor/pipeline/builds/55576#01a1fc52-5a5a-4f88-b20b-7a8a71c74659",
-          "https://github.com/gvisor/gvisor/pull/17735",
-          "https://github.com/tamird/gvisor/commit/bc55ab6327453ed38e289b2b1b1f7197b38087e8",
-          "https://github.com/gvisor/gvisor/pull/17470#issuecomment-7057355062",
-          "https://github.com/cncf/dco2",
-          "https://buildkite.com/gvisor/first-pass/builds/2223",
-          "https://github.com/gvisor/gvisor/runs/136732232020",
-          "https://github.com/cncf/dco2/issues/126",
-          "https://github.com/google/gvisor/pull/17470",
-          "https://github.com/cncf/dco2/pull/127",
-          "https://github.com/cncf/dco2/commit/2b9ce5f80e5fe366e624285b335d075feeb88c0c",
-          "https://github.com/cncf/dco2/actions/runs/45167328676",
-          "https://github.com/cncf/dco2/blob/2b9ce5f/src/dco/event/mod.rs"
+          "https://github.com/gvisor/gvisor/commit/d0d8f23ec"
         ],
         "latestReviewObservation": {
           "checkedAt": "2026-11-18T19:22:58.577211+00:00",
@@ -121849,7 +121665,7 @@
           ]
         },
         "curatedAt": "2026-12-04T15:16:16.025935+00:00",
-        "disposition": "Explicitly authorized equivalent rebase delivered as9a23311bb1. The exact push restriction is settled; fresh exact-head CI remains separate from old green main. No source or DCO question remains.",
+        "disposition": "GitHub records the merge at d0d8f23ec.",
         "currentDCOAudit": {
           "number": 17470,
           "head": "bc55ab6327453ed38e289b2b1b1f7197b38087e8",
@@ -121953,7 +121769,8 @@
           "settledAt": "2026-12-04T15:16:16.025935+00:00",
           "disposition": "Tamir explicitly approved all three exact execution overrides; root executed this operation and supplied native readback. This settles execution only, preserving source qualification and other independent limits."
         }
-      ]
+      ],
+      "mergedAt": "2026-12-07T19:52:22Z"
     },
     {
       "id": "pr:17471",
@@ -124148,9 +123965,9 @@
       "title": "Run the selected Go testdir subtests",
       "url": "https://github.com/google/gvisor/pull/17490",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-03T22:42:11.866646+00:00",
-      "summary": "Equivalent rebase 5d6acbaf75 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at fc10d7598.",
       "evidence": [
         {
           "label": "All 51 original systrap batch logs and complete case inventory",
@@ -124167,22 +123984,16 @@
       ],
       "followup": {
         "sourceHead": "5d6acbaf75044c3e75f1ce10c3b4643fc6c347b7",
-        "owner": "approved_rebase_queue",
-        "nextAction": "Await existing maintainer review/merge through the ordinary collector; no additional outreach or author recovery remains.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-03T22:32:22.496878+00:00",
-        "recheckCondition": "Exact-head CI terminal/result change, substantive reviewer feedback, or source/import lifecycle event.",
+        "owner": "root",
+        "nextAction": "PR delivery is complete.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17490",
-          "https://github.com/tamird/gvisor/commit/9f3e63e134254bd8cd2a2e0ad49790d6dfe784ce",
-          "https://github.com/tamird/gvisor/commit/3adf654e7e15881c2c526487e333ea7ace6cf776",
-          "https://buildkite.com/gvisor/first-pass/builds/1601",
-          "https://buildkite.com/gvisor/first-pass/builds/1601#01a1eae2-d98d-48a9-a83f-7e9dedeb1c66",
-          "https://github.com/gvisor/gvisor/pull/17490#pullrequestreview-6118947258",
-          "https://github.com/gvisor/gvisor/pull/17490#discussion_r4744266598"
+          "https://github.com/gvisor/gvisor/commit/fc10d7598"
         ],
         "curatedAt": "2026-12-03T23:17:27.578377+00:00",
-        "disposition": "Equivalent rebase 5d6acbaf75 is published to include the landed Buildkite bootstrap fix. The original logical patch and DCO are preserved; the factual rebase notice is posted. Native DCO succeeds and CI/review continue on the new head; prior qualification retains its stated input and workload scope.",
+        "disposition": "GitHub records the merge at fc10d7598.",
         "currentAssessment": {
           "file": "proctor17490-readiness-assessment.json",
           "sha256": "fdb2da8ee997bc83495a2cfea995ab22bbb32ac1f34b8fad6ff93c27109d34ad"
@@ -124350,7 +124161,8 @@
           "at": "2026-12-01T12:08:03.497370+00:00",
           "note": "User approved; exact source amendment, reply and relkochta re-request delivered and read back."
         }
-      ]
+      ],
+      "mergedAt": "2026-12-07T20:41:49Z"
     },
     {
       "id": "pr:17492",
@@ -133968,22 +133780,21 @@
       "repo": "google/gvisor",
       "number": 17838,
       "ref": "fixes/genrule-cc-toolchain",
-      "head": "329a5acef8c5495f66014b93aab4cf749ba8b61a",
+      "head": "d7671955037495f81602d608402eeae858fe5869",
       "title": "Resolve genrule C toolchains",
       "url": "https://github.com/google/gvisor/pull/17838",
       "group": "bazel",
-      "status": "open",
-      "summary": "The user-approved one-line C-toolchain requirement is published as #17838. Native source is OPEN/MERGEABLE and DCO passes. First Pass2166 was rejected before agent assignment by the independently verified rolling quota; no project test or source failure was observed.",
+      "status": "merged",
+      "summary": "GitHub records the merge at f44a59c73.",
       "followup": {
         "owner": "root",
-        "sourceHead": "329a5acef8c5495f66014b93aab4cf749ba8b61a",
-        "observedAt": "2026-11-20T23:41:26.383263+00:00",
-        "disposition": "Opening approval call_b505c3a223bd43bfbf6e2567304b692c item0 is consumed by actual publication. Canonical diagnosis2166: exit80, no agent/start, stack_errored and author1535036 rolling30-day360,000-compute-minute quota. The Go export watch/audit remains with the existing sidecar owner; no duplicated read. The original owner closed native Go generate/export SUCCESS in the recorded merge/export context; build/push are SKIPPED by PR policy. The separate legacy commit-status POST403 is workflow reporting with a read-only fork token, not a source-build failure or a successful status post.",
-        "nextAction": "Root follows maintainer/import review and actual admission/check events; quota diagnosis is terminal with no rerun or CI ping. The Go export watchers are closed. Root handles any reporting-auth consideration within the existing export pilot without expanding permissions.",
-        "recheckCondition": "A genuine maintainer/check event or evidenced admission recovery.",
+        "sourceHead": "d7671955037495f81602d608402eeae858fe5869",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at f44a59c73.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17838",
-          "https://buildkite.com/gvisor/first-pass/builds/2166#01a1fb36-f7ee-47a2-8fc9-edca0a001a9f"
+          "https://github.com/gvisor/gvisor/commit/f44a59c73"
         ],
         "attentionDispositions": [
           {
@@ -134007,9 +133818,12 @@
               ]
             }
           }
-        ]
+        ],
+        "mergeable": "MERGED"
       },
-      "recheckCondition": "A genuine maintainer/check event or evidenced admission recovery."
+      "recheckCondition": "A genuine maintainer/check event or evidenced admission recovery.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "mergedAt": "2026-12-07T20:44:11Z"
     },
     {
       "id": "pr:17336",
@@ -138884,9 +138698,9 @@
       "url": "https://github.com/google/gvisor/pull/18012",
       "title": "Embed the website's trust roots",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-11-28T14:39:11.468899+00:00",
-      "summary": "The f9ed/8f59 amendment and reply 7239135822 answered comment 7204934476; its exact source-bound feedback is handled. Native requests to EtiennePerot and riverafernando are verified at 8f59a623b. Await the next review/admission event. First Pass 3078 was refused before agent assignment by the author’s rolling quota; no tests ran.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at ec00c97bd.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -138925,11 +138739,11 @@
         "owner": "root",
         "sourceHead": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6",
         "providerHead": "8f59a623bf3b1c71fa780cf9f142fe6a2b10ebe6",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-28T14:39:11.468899+00:00",
-        "disposition": "The f9ed/8f59 amendment and reply 7239135822 answered comment 7204934476; its exact source-bound feedback is handled. Native requests to EtiennePerot and riverafernando are verified at 8f59a623b. Await the next review/admission event. First Pass 3078 was refused before agent assignment by the author’s rolling quota; no tests ran.",
-        "nextAction": "Await the next substantive native review or actual CI-admission event. The source-bound feedback is handled and the native review request is delivered; do not send an extra comment/request or retry unchanged CI.",
-        "recheckCondition": "New review, source or provider-admission event.",
+        "mergeable": "MERGED",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "disposition": "GitHub records the merge at ec00c97bd.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "curatedAt": "2026-11-28T14:39:11.468899+00:00",
         "bundleAvailability": {
           "currentSHA256": "ec989df46c8f4419ef2ee2517cad7619d555e4973f3307be697662aa2497e480",
@@ -138939,11 +138753,7 @@
           "future": "Mutable URL rotation can break clean old-revision fetch; no immutable copy established."
         },
         "evidence": [
-          "https://github.com/google/gvisor/pull/18012#pullrequestreview-6079556332",
-          "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7204793945",
-          "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7204934476",
-          "https://github.com/gvisor/gvisor/pull/18012#issuecomment-7205265945",
-          "https://github.com/tamird/gvisor/actions/runs/46003673648"
+          "https://github.com/gvisor/gvisor/commit/ec00c97bd"
         ],
         "firstPassAdmission": {
           "head": "b8c204be9daf2ea1132727b9e4b735f818a1ba76",
@@ -139147,7 +138957,8 @@
           "observedAt": "2026-11-28T12:30:29.204554+00:00"
         }
       ],
-      "recheckCondition": "New review, source or provider-admission event."
+      "recheckCondition": "New review, source or provider-admission event.",
+      "mergedAt": "2026-12-07T21:04:16Z"
     },
     {
       "id": "pr:18013",
@@ -140461,14 +140272,14 @@
       "url": "https://github.com/google/gvisor/pull/18044",
       "ref": "fix/website-html-nesting-20261127",
       "head": "0c9379fb03651b78918b95903651f8900f51139d",
-      "status": "open",
-      "summary": "Approved HTML-only 1be6fd509 is published at equivalent signed/DCO 0c9379fb0 as #18044. DCO passed; Ruby/checker migration remains separate. First Pass 3079: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
+      "status": "merged",
+      "summary": "GitHub records the merge at 11ac6a30a.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
       "followup": {
         "owner": "root",
-        "disposition": "Approved HTML-only 1be6fd509 is published at equivalent signed/DCO 0c9379fb0 as #18044. DCO passed; Ruby/checker migration remains separate. First Pass 3079: First Pass refused upload before agent assignment because author 1535036 reached the rolling 30-day 360,000 compute-minute quota; no tests ran in that build.",
-        "nextAction": "Follow maintainer review and actual quota admission through the existing owner; preserve passing source qualification and do not retry unchanged jobs.",
-        "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
+        "disposition": "GitHub records the merge at 11ac6a30a.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "curatedAt": "2026-11-28T12:30:29.204554+00:00",
         "sourceHead": "0c9379fb03651b78918b95903651f8900f51139d",
         "approvedSource": "1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
@@ -140494,6 +140305,11 @@
               ]
             }
           }
+        ],
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "mergeable": "MERGED",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/11ac6a30a"
         ]
       },
       "settledReviews": [
@@ -140528,7 +140344,8 @@
           "label": "First Pass 3079 admission refusal",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3079"
         }
-      ]
+      ],
+      "mergedAt": "2026-12-07T20:43:17Z"
     },
     {
       "id": "pr:18043",
@@ -141732,22 +141549,22 @@
       "title": "Use sets and slices in the license checker",
       "url": "https://github.com/google/gvisor/pull/18109",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "head": "ce7e5c9bdb465fe0eb04b993412e17cc82a74277",
-      "updatedAt": "2026-12-01T12:39:01.993429+00:00",
-      "summary": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 218d6f503.",
       "followup": {
         "owner": "root",
         "sourceHead": "ce7e5c9bdb465fe0eb04b993412e17cc82a74277",
-        "observedAt": "2026-12-01T12:39:01.993429+00:00",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
         "curatedAt": "2026-12-01T12:39:01.993429+00:00",
-        "disposition": "Approved standalone license-set/iterator cleanup is public as #18109 at ce7e5c9bd, with the exact qualified cbff tree; 50 Go/2 NoGo, 226-entry catalog and source proofs remain scoped. First Pass 3413 pipeline upload succeeded but quota refused fan-out before agent start. Follow the live PR; no opening decision remains.",
+        "disposition": "GitHub records the merge at 218d6f503.",
         "stage": "Published; quota-blocked First Pass fan-out.",
-        "nextAction": "Wait for upstream admission/review events. No retry or ping; no source/publication question.",
+        "nextAction": "PR delivery is complete.",
         "qualificationReceipt": "licensecheck-collections-final-receipt.json",
         "publicationReceipt": "16743-license-cleanup-final-publication-receipt.json",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18109"
+          "https://github.com/gvisor/gvisor/commit/218d6f503"
         ],
         "firstPassAdmission": {
           "build": 3413,
@@ -141758,8 +141575,11 @@
           "classification": "Admission/quota refusal before agent/test execution; not a source-test failure.",
           "nextAction": "Subscriber wait for actual quota/admission event; no retry or ping.",
           "source": "Root verified canonical structured Buildkite job data."
-        }
-      }
+        },
+        "recheckCondition": "A dependent item requires this landed change.",
+        "mergeable": "MERGED"
+      },
+      "mergedAt": "2026-12-07T20:59:00Z"
     },
     {
       "id": "pr:17929",
@@ -141769,23 +141589,22 @@
       "title": "Detach link endpoints without holding the stack lock",
       "url": "https://github.com/google/gvisor/pull/17929",
       "group": "runtime",
-      "status": "open",
-      "head": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-      "updatedAt": "2026-12-03T20:54:44.547592+00:00",
-      "summary": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite.",
+      "status": "merged",
+      "head": "a919d940542357887c3b400798e45d8631cee84e",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at 62e08be25.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ca5a8d73bd730af4cc8864ca385b42783e69cf9f",
-        "observedAt": "2026-12-03T20:54:44.547592+00:00",
+        "sourceHead": "a919d940542357887c3b400798e45d8631cee84e",
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
         "curatedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite.",
-        "nextAction": "Reconcile #15189 on prerequisite changes.",
+        "disposition": "GitHub records the merge at 62e08be25.",
+        "nextAction": "PR delivery is complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17929",
-          "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
-          "https://github.com/gvisor/gvisor/pull/17929#pullrequestreview-6178319785"
+          "https://github.com/gvisor/gvisor/commit/62e08be25"
         ],
-        "recheckCondition": "The prerequisite lands or its head changes."
+        "recheckCondition": "A dependent item requires this landed change.",
+        "mergeable": "MERGED"
       },
       "settledReviews": [
         {
@@ -141803,7 +141622,8 @@
           "note": "Tamir approved the port-scan guard and teardown ordering on the current revision. #15189 uses this exact prerequisite."
         }
       ],
-      "recheckCondition": "The prerequisite lands or its head changes."
+      "recheckCondition": "The prerequisite lands or its head changes.",
+      "mergedAt": "2026-12-07T18:56:18Z"
     },
     {
       "id": "pr:17930",
@@ -145171,17 +144991,17 @@
       "title": "Annotate Buildkite coordinator locks",
       "url": "https://github.com/google/gvisor/pull/18228",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
-      "summary": "Exact #18228 165e66fa79 is OPEN/MERGEABLE with Etienne exact-head APPROVED. Both Do, DCO, First Pass 4056 and main pipeline 56557 are green; initial Docker ARM64/cgroupv1 and Java failures were recovered by retries. Maintainer-approval remains PENDING and xinzhong/riverafernando already requested. Source delivery is complete; no new decision, request or merge action.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T03:49:47.291Z",
+      "summary": "GitHub records the merge at ee6884f12.",
       "followup": {
         "owner": "root",
         "sourceHead": "165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "stage": "Exact approval received; main passed, maintainer gate pending",
-        "disposition": "Exact #18228 165e66fa79 is OPEN/MERGEABLE with Etienne exact-head APPROVED. Both Do, DCO, First Pass 4056 and main pipeline 56557 are green; initial Docker ARM64/cgroupv1 and Java failures were recovered by retries. Maintainer-approval remains PENDING and xinzhong/riverafernando already requested. Source delivery is complete; no new decision, request or merge action.",
-        "nextAction": "Root follows existing xinzhong/riverafernando requests and authoritative maintainer-approval gate on exact 165. No duplicate outreach, source change, qualification or merge.",
-        "recheckCondition": "Substantive review, maintainer-gate or actual source/check change.",
+        "disposition": "GitHub records the merge at ee6884f12.",
+        "nextAction": "PR delivery is complete.",
+        "recheckCondition": "A dependent item requires this landed change.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18228",
           "head": "165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
@@ -145362,7 +145182,7 @@
         "providerObservationPending": false,
         "providerPairing": "Exact native row now present in fresh collector",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18228"
+          "https://github.com/gvisor/gvisor/commit/ee6884f12"
         ],
         "latestNativeMilestone": {
           "head": "165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
@@ -145668,7 +145488,9 @@
             "riverafernando",
             "xinzhong"
           ]
-        }
+        },
+        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "mergeable": "MERGED"
       },
       "evidence": [
         {
@@ -145679,7 +145501,8 @@
           "label": "Main pipeline 56557 passed after retries",
           "url": "https://buildkite.com/gvisor/pipeline/builds/56557"
         }
-      ]
+      ],
+      "mergedAt": "2026-12-07T20:58:31Z"
     },
     {
       "id": "pr:18229",
