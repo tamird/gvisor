@@ -649,6 +649,20 @@ function unresolvedImportChecks(imports) {
   // or merged replacement supersedes the closed attempt's checks.
   return active.length || imports.some(item => item.status === "merged") ? active : imports;
 }
+function readyApprovedDelivery(node, owner) {
+  const delivery = node.followup?.deliveryAfter;
+  return node.type === "branch" && node.repo?.split("/")[0] === owner
+    && /^[a-f0-9]{40}$/.test(node.head) && node.head === delivery?.head
+    && node.head === node.followup?.sourceHead && !historical(node)
+    && !/^(Published|Delivered)\b/i.test(node.status) && !pendingDecisions(node).length && !contributorChanges(node)
+    && Array.isArray(delivery.pullRequests) && delivery.pullRequests.length > 0
+    && delivery.pullRequests.every(id => model?.nodes.some(pr => {
+      if (pr.id !== id || pr.type !== "pr") return false;
+      const source = pr.github || pr;
+      return source.status === "merged" && Boolean(source.mergedAt);
+    }));
+}
+
 function attentionReasons(node, owner) {
   const reasons = [], add = (id, detail, title) => {
     const disposition = attentionDisposition(node, id === "agent-import-conflict" ? "author-conflicts" : id);
@@ -696,6 +710,8 @@ function attentionReasons(node, owner) {
   if (node.id === "investigation:project-feedback" && node.status === "active" && sweep?.dailyReviewDue === true
       && sweep.lastReviewed && sweep.lastReviewed === node.lastReviewedAt)
     add("agent-feedback-sweep", "Review new proposals and recently landed changes against current project guidance.");
+  if (readyApprovedDelivery(node, owner))
+    add("agent-branch-work", "Approved prerequisites have landed. Verify the exact patch, existing PRs and applicable checks before delivery.");
   if (node.type === "branch" && node.status === "Agent work" && node.repo?.split("/")[0] === owner
       && /^[a-f0-9]{40}$/.test(node.head) && node.followup?.sourceHead === node.head
       && typeof node.followup.owner === "string" && node.followup.owner.trim()

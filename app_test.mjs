@@ -2683,6 +2683,25 @@ test('owned branch work routes to the agent without inventing a contributor deci
   }
 });
 
+test('landed prerequisites route an exact approved revision to agent delivery', () => {
+  const c = client(), head = 'c'.repeat(40);
+  c.node = { type: 'branch', repo: 'tamird/gvisor', status: 'Approved; waiting', head,
+    followup: { sourceHead: head, deliveryAfter: { head, pullRequests: ['pr:1', 'pr:2'] } } };
+  c.parents = [1, 2].map(number => ({ id: `pr:${number}`, type: 'pr',
+    github: { status: 'merged', mergedAt: '2026-12-08T00:00:00Z' } }));
+  vm.runInContext('model = { nodes: parents }', c);
+  const actions = () => Array.from(vm.runInContext('attentionReasons(node, "tamird")', c), reason => reason.id);
+  assert.deepEqual(actions(), ['agent-branch-work']);
+  c.parents[1].github.status = 'open';
+  assert.deepEqual(actions(), []);
+  c.parents[1].github.status = 'merged';
+  c.node.head = 'd'.repeat(40);
+  assert.deepEqual(actions(), []);
+  c.node.head = head;
+  c.node.status = 'Published as google/gvisor#3';
+  assert.deepEqual(actions(), []);
+});
+
 test('the current project roster recognizes maintainers GitHub calls contributors', () => {
   const context = client(), { github: pr } = attentionNode();
   const review = { kind: 'review', state: 'APPROVED', author: { __typename: 'User', login: 'kerumeto' },
