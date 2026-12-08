@@ -224,7 +224,8 @@ _INTEGRATION_HELPERS = [
         name = name,
         srcs = ["integrationtest/%s.c" % name],
         copts = ["-O2"] + (["-pthread"] if name == "tcp_stress_server" else []),
-        static = True,
+        linkopts = ["-static"],
+        linkstatic = True,
         target_compatible_with = ["@platforms//os:linux"],
     )
     for name in _INTEGRATION_HELPERS
