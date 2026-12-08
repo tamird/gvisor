@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:38:06.801Z",
+    "updatedAt": "2026-12-08T10:52:07.581Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8938,7 +8938,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Carry the qualified runtime-default extraction into the native runtime-suite source cut. Move suite membership into the Bazel graph and compare selected TestRunner actions before retiring the fork selector.",
+        "nextAction": "Extract the one shared private Docker daemon owner and wire the native runtime suites on current master. Use the verified current image manifests and preserve both filesystem modes, public partitions and per-language shards. Reuse the PHP smoke for contract evidence, then qualify full workloads on the current candidate.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
@@ -8950,9 +8950,14 @@
           "source": "https://github.com/tamird/gvisor/commit/bf35b62e8e",
           "evidence": "https://app.buildbuddy.io/invocation/e04b981a-f217-44fa-b8ae-d0d31391fef3",
           "disposition": "Make dry run verified omitted and explicit controls. The existing hermetic overlay built identical runner and env-helper sources with RBE; the runner preserved all five controls. Independent review found no source blocker. Carry with the native runtime-suite extraction."
+        },
+        "phpRuntimeSmoke": {
+          "source": "https://github.com/tamird/gvisor/commit/c121bd554a",
+          "evidence": "https://app.buildbuddy.io/invocation/268a6925-a1ce-4da5-acdd-639303eef413",
+          "disposition": "All five current public runtime image manifests were verified as Linux/AMD64. The October fork prototype now also exercises the exact current PHP 8.5.11 image. Bazel expanded both filesystem suites to four intended partition targets; all four passed on RBE, with one selected PHPT batch reported successful per mode. Full workload coverage and a current-base daemon extraction remain open."
         }
       },
-      "updatedAt": "2026-12-08T10:38:06.801Z"
+      "updatedAt": "2026-12-08T10:52:07.581Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -135494,14 +135499,14 @@
       "url": "https://github.com/google/gvisor/pull/17873",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-01T19:33:30.903864+00:00",
+      "updatedAt": "2026-12-08T10:52:07.581Z",
       "summary": "Published 25eb0800a after both AMD64 Bazel targets passed and all nine benchmarks completed ten iterations. Both of relkochta’s inline comments received replies and his review was requested again.",
       "followup": {
         "owner": "root",
         "sourceHead": "e8b260ef58eae61d7a4c4b715e59952bec550d0f",
         "observedAt": "2026-12-08T10:21:58.309Z",
         "disposition": "Required main build 56501 ended after six jobs timed out in the old post-command cleanup. The unchanged benchmark patch was rebased to pick up the current hook, which removes the old make clean/bazel-shutdown path. Marshal tests and all exercised one-iteration benchmark cases passed on AMD64. GitHub still reports APPROVED; DCO is green and First Pass 4441 is pending.",
-        "nextAction": "Root follows replacement First Pass 4441 and main build 56744. The maintainer approval check passed on the verified rebased head.",
+        "nextAction": "First Pass 4441 passed on e8b260ef58; the maintainer approval gate also passed. Root follows required main build 56744 to terminal status.",
         "recheckCondition": "Terminal required check, changed approval gate, reviewer feedback, or changed source.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17873",
