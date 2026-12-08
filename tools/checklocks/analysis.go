@@ -869,6 +869,10 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		// Note that this may overwrite an existing value in the lock
 		// state, but this is intentional.
 		ls.store(x.Addr, x.Val)
+	case *ssa.MapUpdate:
+		ls.storeMapEntry(x)
+	case *ssa.Lookup:
+		ls.loadMapEntry(x)
 	case *ssa.UnOp:
 		if x.Op == token.MUL {
 			ls.load(x)

@@ -294,3 +294,11 @@ func testStoredInterfaceMapKey(locks map[any]*sync.Mutex, s *struct{ key any }) 
 	locks[s.key].Lock()
 	locks[s.key].Unlock()
 }
+
+func testUpdatedInterfaceMapEntry(locks map[any]*sync.Mutex, key any, other *sync.Mutex) {
+	mu, _ := locks[key]
+	mu.Lock()
+	locks[key] = other
+	locks[key].Unlock() // +checklocksfail
+	mu.Unlock()
+}
