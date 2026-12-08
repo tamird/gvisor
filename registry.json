@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:03:43.097960+00:00",
+    "updatedAt": "2026-12-08T20:06:48.516619+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -400,28 +400,29 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/runtime-discovery-stderr",
-      "head": "e86921d90b00db46681624bc537947aff5fa70bc",
+      "head": "0d8ca00bae00b3ead69f68d0564c534034899ca0",
       "title": "Separate discovery output from Docker diagnostics",
-      "url": "https://github.com/tamird/gvisor/commit/e86921d90b00db46681624bc537947aff5fa70bc",
+      "url": "https://github.com/tamird/gvisor/commit/0d8ca00bae00b3ead69f68d0564c534034899ca0",
       "group": "rbe",
       "status": "Independent review in progress",
-      "updatedAt": "2026-12-08T20:03:43.097960+00:00",
-      "summary": "The Exec and Logs writer revision passed both existing owning Bazel test targets with the fork’s LLVM overlay. The plain runner failed in ambient GCC dependency files before executing tests.",
+      "updatedAt": "2026-12-08T20:06:48.516619+00:00",
+      "summary": "ExecTo and LogsTo accept two writers. The review found a failing sink could block exit polling, so the amended path returns the copy error and closes the attachment. Both existing Bazel targets pass with LLVM; the runtime library result was cached.",
       "followup": {
         "owner": "root",
-        "sourceHead": "e86921d90b00db46681624bc537947aff5fa70bc",
+        "sourceHead": "0d8ca00bae00b3ead69f68d0564c534034899ca0",
         "observedAt": "2026-12-08T12:23:47.766Z",
-        "disposition": "The Exec and Logs writer revision passed both existing owning Bazel test targets with the fork’s LLVM overlay. The plain runner failed in ambient GCC dependency files before executing tests.",
-        "nextAction": "Complete independent review and verify the real Docker discovery call.",
-        "recheckCondition": "Independent review or Docker caller validation finishes.",
+        "disposition": "ExecTo and LogsTo accept two writers. The review found a failing sink could block exit polling, so the amended path returns the copy error and closes the attachment. Both existing Bazel targets pass with LLVM; the runtime library result was cached.",
+        "nextAction": "Verify the real Docker discovery call and review the focused error-handling correction before exposing a source decision.",
+        "recheckCondition": "Docker caller validation or final review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
           "https://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
           "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c",
           "https://app.buildbuddy.io/invocation/1e41228c-0304-43ec-85ce-662a5ab615ff",
-          "https://app.buildbuddy.io/invocation/f34b76b9-1467-4a3d-bcf0-3c84c8e22220"
+          "https://app.buildbuddy.io/invocation/f34b76b9-1467-4a3d-bcf0-3c84c8e22220",
+          "https://app.buildbuddy.io/invocation/06623a2f-2dd6-400b-8323-d8592b020c1f"
         ],
-        "curatedAt": "2026-12-08T20:03:43.097960+00:00"
+        "curatedAt": "2026-12-08T20:06:48.516619+00:00"
       },
       "settledReviews": [
         {
@@ -11877,7 +11878,19 @@
           "arm64Signals": "https://app.buildbuddy.io/invocation/1fa11ebf-187c-456c-9f42-12c49a06dbe3",
           "currentMaster": "84713a8f2e9cdd55a5c3d8e55c9c6628122e33bf",
           "currentHead": "0a88057dfb8c3dc919e4033e692374e88e3b2df9",
-          "currentHeaderSmoke": "https://app.buildbuddy.io/invocation/ff102d53-036f-4c6c-bda2-fc689950c922"
+          "currentHeaderSmoke": "https://app.buildbuddy.io/invocation/ff102d53-036f-4c6c-bda2-fc689950c922",
+          "signalTargets": [
+            "//test/syscalls:rtsignal_test_runsc_systrap_directfs",
+            "//test/syscalls:sigaction_test_runsc_systrap_directfs",
+            "//test/syscalls:sigreturn_test_runsc_systrap_directfs"
+          ],
+          "buildTargets": [
+            "//pkg/sentry/platform/systrap/sysmsg:sighandler_data",
+            "//runsc/fdparking:fdparking_binary",
+            "//runsc/prewarmer:prewarmer_binary",
+            "//runsc/procumounter:procumounter_binary"
+          ],
+          "targetSelection": "Reuse the passing labels for the same configured targets. Verify labels with a cheap native query before dispatching a changed overlay."
         }
       },
       "recheckCondition": "#16522 adapter review or import advances, #17067 source or conflict changes, or #17444 master approval completes."
@@ -13109,9 +13122,9 @@
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
       "status": "open",
-      "head": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-      "updatedAt": "2026-12-08T01:14:17.730Z",
-      "summary": "Amendment published and verified at 999e49f86.",
+      "head": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
+      "updatedAt": "2026-12-08T20:06:48.516619+00:00",
+      "summary": "Updated the commit message and PR description to explain the architecture variants, suites, and worker opt-in. The approved tree is identical. Ryan was notified and his approval remains.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -13343,10 +13356,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "05546c33dbcd9bae71796b11bee7f81f49a740dd",
-        "observedAt": "2026-12-08T18:20:01.862655+00:00",
-        "disposition": "Equivalent rebase preserves the C++ sidecar import. GitHub confirms mergeable. Ryan’s review is requested.",
-        "nextAction": "Check required CI and reviewer feedback on the new head.",
+        "sourceHead": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
+        "observedAt": "2026-12-08T20:06:48.516619+00:00",
+        "disposition": "Updated the commit message and PR description to explain the architecture variants, suites, and worker opt-in. The approved tree is identical. Ryan was notified and his approval remains.",
+        "nextAction": "Follow required CI and the existing reviewer requests.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -13358,10 +13371,11 @@
           "https://app.buildbuddy.io/invocation/ce076165-bda3-4f0f-9211-cda88a60ebaf",
           "https://github.com/tamird/gvisor/commit/3181c1547",
           "https://app.buildbuddy.io/invocation/562f8c75-0917-4ecd-a4e3-5502cb4e757d",
-          "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d"
+          "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d",
+          "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7529635658"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI or review feedback on 05546c33d.",
+        "recheckCondition": "Exact-head check, review or landing changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -13414,7 +13428,7 @@
             "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller."
           }
         ],
-        "curatedAt": "2026-12-07T22:44:29.440Z",
+        "curatedAt": "2026-12-08T20:06:48.516619+00:00",
         "latestRecovery": {
           "head": "eff71339188e3043bca1d5146c62648806eabcb0",
           "oldHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
@@ -116101,8 +116115,8 @@
       "url": "https://github.com/google/gvisor/pull/17284",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
-      "summary": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
+      "updatedAt": "2026-12-08T20:06:48.516619+00:00",
+      "summary": "Notified Ryan directly that the title and description now match the analysis-test commit. Ryan approved and Etienne is requested.",
       "evidence": [
         {
           "label": "Single-commit dependency checker",
@@ -116169,9 +116183,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
-        "disposition": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
-        "nextAction": "Follow exact-head CI and existing reviewer requests.",
+        "observedAt": "2026-12-08T20:06:48.516619+00:00",
+        "disposition": "Notified Ryan directly that the title and description now match the analysis-test commit. Ryan approved and Etienne is requested.",
+        "nextAction": "Follow required CI and the existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17284",
           "https://github.com/tamird/gvisor/commit/5bc259512",
@@ -116184,10 +116198,11 @@
           "https://github.com/tamird/gvisor/commit/520648745",
           "https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd",
           "https://github.com/tamird/gvisor/commit/97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
-          "https://github.com/gvisor/gvisor/pull/17284#discussion_r4846321641"
+          "https://github.com/gvisor/gvisor/pull/17284#discussion_r4846321641",
+          "https://github.com/gvisor/gvisor/pull/17284#issuecomment-7529627998"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "recheckCondition": "Exact-head check, review or landing changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -116216,7 +116231,7 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4287",
           "observedAt": "2026-12-07T20:59:41.678+00:00"
         },
-        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
+        "curatedAt": "2026-12-08T20:06:48.516619+00:00",
         "stage": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
         "nativeReviewRequests": [
           "EtiennePerot"
