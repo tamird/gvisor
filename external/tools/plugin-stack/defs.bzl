@@ -1,6 +1,7 @@
 """Build configuration for the TLDK plugin binary."""
 
 load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
+load("//tools:deps.bzl", "deps_test")
 
 def _tldk(configured):
     return configured.set(
@@ -20,3 +21,5 @@ plugin_build, _plugin_build_transition = _tldk(with_cfg(native.filegroup)).set(
     "strip",
     "sometimes",
 ).build()
+
+plugin_deps_test, _plugin_deps_transition = _tldk(with_cfg(deps_test)).build()
