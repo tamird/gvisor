@@ -221,7 +221,7 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 			if _, ok := inst.(*ssa.Go); ok {
 				return nil
 			}
-			if d, ok := inst.(*ssa.Defer); ok && (d.Call.IsInvoke() || d.Call.StaticCallee() == nil) {
+			if d, ok := inst.(*ssa.Defer); ok && !callPreservesGuardIdentity(d.Call.StaticCallee()) {
 				return nil
 			}
 			if c, ok := inst.(*ssa.Call); ok {
@@ -242,7 +242,7 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 					default:
 						return nil
 					}
-				} else if obj, ok := c.Call.StaticCallee().Object().(*types.Func); !ok || !callPreservesGuardIdentity(obj) {
+				} else if !callPreservesGuardIdentity(c.Call.StaticCallee()) {
 					// Fall back to checking the callback without borrowed locks.
 					// The call can change a guard even without receiving it as an argument.
 					return nil
@@ -268,8 +268,15 @@ func (pc *passContext) localCallbackHelper(call *ssa.Call) ssa.Value {
 
 // callPreservesGuardIdentity admits known operations on mutexes and numeric
 // atomics whose effects cannot replace a pointer used as a callback guard.
-func callPreservesGuardIdentity(fn *types.Func) bool {
-	switch fn.FullName() {
+func callPreservesGuardIdentity(fn *ssa.Function) bool {
+	if fn == nil {
+		return false
+	}
+	obj, ok := fn.Object().(*types.Func)
+	if !ok {
+		return false
+	}
+	switch obj.FullName() {
 	case "(*sync.Mutex).Lock", "(*sync.Mutex).Unlock",
 		"(*sync.RWMutex).Lock", "(*sync.RWMutex).Unlock",
 		"(*sync.RWMutex).RLock", "(*sync.RWMutex).RUnlock",
