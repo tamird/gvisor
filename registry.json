@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T08:34:36.422Z",
+    "updatedAt": "2026-12-08T08:42:07.422Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -33981,9 +33981,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fa1b424ffda1cecb818adffcaf46cfd3e0fb0028",
-        "observedAt": "2026-12-08T08:34:36.422Z",
-        "disposition": "The fork pins the pending rules_distroless fix for qualification and declares Canonical’s archive keyring. The signed package repository resolves, and the integration image manifest builds. The snapshot serves compressed indexes; the uncompressed index requests returned 404. The containing BCR release remains outstanding for upstream delivery.",
-        "nextAction": "Root compares both architecture inventories and image digests with the prior qualified images. Check for a BCR release containing rules_distroless #294 before upstream delivery.",
+        "observedAt": "2026-12-08T08:42:07.422Z",
+        "disposition": "On the signed fork candidate 82533ab417, both package layers match the reference layer digests and each has the same 64 installed package/version/architecture records and byte-identical dpkg status. The AMD64 full image differs only in the compiled helper layer; all nine helper binaries differ with the current native runner. The ARM64 full image is blocked by the AMD64 runner’s unusable cross compiler and no ARM64 workflow executor.",
+        "nextAction": "Root keeps both package layers verified. Use the existing hermetic C toolchain for a matched reference/candidate helper and full-image comparison on both architectures. Upstream delivery waits for the supplier BCR release containing rules_distroless #294.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294",
           "https://github.com/tamird/gvisor/actions/runs/41540964289/artifacts/13186473194",
@@ -33991,7 +33991,10 @@
           "https://github.com/tamird/gvisor/actions/runs/41527211267/artifacts/13180720807",
           "https://github.com/tamird/gvisor/commit/82533ab417",
           "https://app.buildbuddy.io/invocation/47524991-51a6-4086-b8b7-aa472d13ffb0",
-          "https://app.buildbuddy.io/invocation/f129f9c3-a94d-411c-ae87-958f7504ad76"
+          "https://app.buildbuddy.io/invocation/f129f9c3-a94d-411c-ae87-958f7504ad76",
+          "https://app.buildbuddy.io/invocation/c3719ffa-5b5d-4a83-9916-163fe854e468",
+          "https://app.buildbuddy.io/invocation/e11e7d56-8310-4773-adde-cf2160b6a5fe",
+          "https://app.buildbuddy.io/invocation/a2ddf941-a786-4647-8723-fb46f9ff0e4d"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -34005,7 +34008,7 @@
           "owner": "root"
         },
         "technicalOwner": "Image workstream owner",
-        "recheckCondition": "Inventory and digest comparison, or containing supplier release.",
+        "recheckCondition": "A usable matching C toolchain on the existing BuildBuddy runner, or the containing supplier release.",
         "supplierReleaseGate": {
           "owner": "root",
           "headPrefix": "af1089c91c",
