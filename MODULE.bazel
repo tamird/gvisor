@@ -21,6 +21,11 @@ git_override(
 )
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
+single_version_override(
+    module_name = "llvm",
+    patches = ["//tools:llvm-musl-archive-fallback.patch"],
+    patch_strip = 1,
+)
 bazel_dep(name = "libbpf", version = "1.7.0.bcr.1")
 bazel_dep(name = "rules_shell", version = "0.8.0")
 bazel_dep(name = "rules_qemu", version = "0.3.0")
