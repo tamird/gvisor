@@ -235,6 +235,9 @@ func (rpc *goferToHostRPC) openMountThread() error {
 	if err := unix.Unshare(unix.CLONE_FS); err != nil {
 		return fmt.Errorf("open mount thread: unshare filesystem attributes: %w", err)
 	}
+	selfUserNS, selfErr := os.Readlink("/proc/thread-self/ns/user")
+	goferUserNS, goferErr := os.Readlink(fmt.Sprintf("/proc/%d/ns/user", rpc.goferPID))
+	log.Warningf("IDMAP-NS self=%s selfErr=%v gofer=%s goferErr=%v euid=%d", selfUserNS, selfErr, goferUserNS, goferErr, os.Geteuid())
 	nsFd, err := os.Open(fmt.Sprintf("/proc/%d/ns/mnt", rpc.goferPID))
 	if err != nil {
 		return fmt.Errorf("open mount thread: open container mntns: %w", err)
