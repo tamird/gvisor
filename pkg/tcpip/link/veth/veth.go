@@ -228,8 +228,14 @@ func (e *Endpoint) SetLinkAddress(addr tcpip.LinkAddress) {
 // WritePackets stores outbound packets into the channel.
 // Multiple concurrent calls are permitted.
 //
+// +checklocksexclude:e.peer.mu
 // +checklocksexclude:e.veth.mu
 func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) {
+	// The peer MTU excludes the Ethernet and VLAN headers. TCP performs
+	// software segmentation before handing the frames to this endpoint.
+	const vlanHeaderLength = 4
+	maxFrameSize := uint64(e.peer.MTU()) + header.EthernetMinimumSize + vlanHeaderLength
+
 	e.veth.mu.RLock()
 	defer e.veth.mu.RUnlock()
 
@@ -239,6 +245,11 @@ func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) 
 
 	n := 0
 	for _, pkt := range pkts.AsSlice() {
+		if uint64(pkt.Size()) > maxFrameSize {
+			// The transmit succeeded, but the peer discards the frame.
+			n++
+			continue
+		}
 		// In order to properly loop back to the inbound side we must create a
 		// fresh packet that only contains the underlying payload with no headers
 		// or struct fields set. We must deep clone the payload to avoid
