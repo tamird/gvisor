@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T12:12:14.418Z",
+    "updatedAt": "2026-12-08T12:17:16.911Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,7 +194,7 @@
       "title": "runsc: preserve cumulative per-container CPU accounting",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
@@ -410,7 +410,7 @@
           "https://app.buildbuddy.io/invocation/a9999176-6a4a-4591-a18f-b3f42aceaec4"
         ]
       },
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
@@ -500,7 +500,7 @@
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -4226,22 +4226,23 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
-        "disposition": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
+        "disposition": "Ayush identified the remaining stale Endpoint.Close comment. The comment amendment is ready for source review.",
         "owner": "root",
         "sourceHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
-        "nextAction": "Amendment delivered and DCO passed. Replied on both threads and re-requested Ayush. Follow CI and reviewer confirmation.",
+        "nextAction": "Tamir reviews the exact amendment. Root publishes, replies to Ayush, and verifies the new head after approval.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/14338#pullrequestreview-6239478586",
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402459",
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402470",
-          "https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd"
+          "https://app.buildbuddy.io/invocation/e0a0fc80-769e-4c15-a3a8-68eeb2526ecd",
+          "https://github.com/gvisor/gvisor/pull/14338#discussion_r4840480677"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T03:40:51.140Z",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "observedAt": "2026-12-08T12:17:16.911Z",
+        "recheckCondition": "Tamir decision or upstream head change.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -4308,7 +4309,7 @@
           "publishedHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8"
         }
       },
-      "head": "edcb7192b184f16fa222c7edf19b288b29a8a272",
+      "head": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -4370,7 +4371,19 @@
           "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
         }
       },
-      "recheckCondition": "Review, remaining required check, import, or source event."
+      "recheckCondition": "Review, remaining required check, import, or source event.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
+        "head": "efbe159f91f0d32fda73c6b33159e71872824f98",
+        "url": "https://github.com/tamird/gvisor/commit/efbe159f91f0d32fda73c6b33159e71872824f98",
+        "requestedAt": "2026-12-08T12:17:16.911Z",
+        "title": "Clarify the Unix transport Close contract",
+        "summary": "Amend #14338 to efbe159f9?",
+        "body": "Ayush flagged the interface comment still describing a broader exclusion than the datagram implementation. Specify that no receive, including one already in flight, may use the receiver while Close releases it. Independent source review and diff check passed. Existing upstream head passed First Pass. The amendment only changes this comment.",
+        "reviewCommand": "git range-diff 33692bcf0^! efbe159f9^!"
+      }
     },
     {
       "id": "pr:14237",
@@ -9032,8 +9045,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Verify the recovery result and unique PHPT assignments in both filesystem modes. Reuse the existing Node pin in #17971.",
-        "recheckCondition": "Recheck on #17971 delivery or CI admission, changed daemon/suite inputs, or the next full qualification result.",
+        "nextAction": "Extract the discovery stdout fix independently from private daemon and partition ownership. Reuse the Node pin from #17971 for suite extraction.",
+        "recheckCondition": "Standalone discovery change is qualified, #17971 changes state, or daemon/suite inputs change.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
           "source": "https://github.com/tamird/gvisor/commit/c67388e54",
@@ -9077,10 +9090,11 @@
         "phpRecovery": {
           "source": "https://github.com/tamird/gvisor/commit/bd3b400fc5",
           "owner": "root",
-          "disposition": "Remote utility tests and full PHP qualification started with separate discovery stdout and a shared shard key."
+          "disposition": "All 16 PHP actions passed across DirectFS and goferfs. Saved logs show 21,872 unique PHPT assignments per mode, with no duplicate assignments or non-PHPT tokens. Both focused utility tests passed.",
+          "evidence": "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
         }
       },
-      "updatedAt": "2026-12-08T12:12:14.418Z"
+      "updatedAt": "2026-12-08T12:17:16.911Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -27265,7 +27279,7 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
@@ -49210,7 +49224,7 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
@@ -97861,7 +97875,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T12:12:14.418Z",
+      "updatedAt": "2026-12-08T12:17:16.911Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
