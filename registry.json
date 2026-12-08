@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:51:50.107Z",
+    "updatedAt": "2026-12-08T02:01:34.313Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -241,22 +241,27 @@
       "title": "Declare the shared cgroup tree mutex",
       "url": "https://github.com/google/gvisor/pull/18282",
       "group": "analysis",
-      "status": "open",
+      "status": "merged",
       "head": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
       "followup": {
         "owner": "root",
         "sourceHead": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
-        "observedAt": "2026-12-07T20:25:54.392+00:00",
-        "disposition": "The approved source-identical DCO revision is open. Ayush and Frederic have native review requests. DCO passed and First Pass is pending.",
-        "nextAction": "Follow required CI and maintainer feedback.",
-        "recheckCondition": "CI, review, conflict or merge.",
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "disposition": "GitHub confirms the squash merge at 50c7eb356.",
+        "nextAction": "Use the landed cgroup tree mutex annotations in the unused-annotation and function-ignore work.",
+        "recheckCondition": "Dependent source qualification or a new upstream change.",
         "latestFirstPass": {
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4296",
           "observedAt": "2026-12-07T20:59:41.678+00:00"
-        }
+        },
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/50c7eb356"
+        ]
       },
-      "updatedAt": "2026-12-07T20:59:41.678+00:00"
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "GitHub confirms the squash merge at 50c7eb356.",
+      "mergedAt": "2026-12-07T21:28:35Z"
     },
     {
       "id": "branch:cgroup-parent-tree-lock",
@@ -343,17 +348,22 @@
       "title": "Select syscall checkpoint tests with Bazel suites",
       "url": "https://github.com/google/gvisor/pull/18276",
       "group": "rbe",
-      "status": "open",
+      "status": "merged",
       "head": "c322f088ac2d05856653664ef88993cb943bd324",
       "followup": {
         "owner": "root",
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
-        "observedAt": "2026-12-07T19:09:36+00:00",
-        "disposition": "The approved source-identical DCO revision is open and mergeable.",
-        "nextAction": "Follow required CI and review.",
-        "recheckCondition": "New CI, review, conflict or merge."
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
+        "nextAction": "Reuse the landed Bazel checkpoint suites in the recurring matrix.",
+        "recheckCondition": "Dependent source qualification or a new upstream change.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
+        ]
       },
-      "updatedAt": "2026-12-07T19:09:36+00:00"
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
+      "mergedAt": "2026-12-07T20:05:20Z"
     },
     {
       "id": "pr:18275",
@@ -13086,22 +13096,21 @@
       "title": "Use netip for runsc network configuration",
       "url": "https://github.com/tamird/gvisor/tree/runsc-network-netip-current",
       "group": "runtime",
-      "status": "Contributor approved; awaiting prerequisite",
+      "status": "Contributor approved; adapting to landed prerequisite",
       "head": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The contributor approved this exact proposal on October 18. Open only after core #15730 lands.\n\nPrior source and validation record:\n\nFocused AMD64 and ARM64 validation passes on integration dd394e9658: eight AMD64 owners and three ARM64 owners, with no failures, skips or missing results. The existing namespace, direct configuration and RPC checks pass, alongside the owning analyzers on both architectures. Contributor review is requested for exact proposal caa1352090, with opening conditional on core #15730 landing. The original 6592 proposal and refinement command remain available.\n\nEarlier record:\n\nThe user has paused this seven-candidate netip/cleanup batch to assess an inside-out migration starting with tcpip.Address. Its review request is superseded by that architecture question; this is not awaiting PR-opening approval. Preserve the reviewed source and validation while the core representation, serialization and packet-path contracts are assessed. No upstream PR will be opened during that assessment.\n\nRetained candidate evidence:\n\nContributor review was requested on October 6 for this exact refreshed candidate in one of three concrete batches: seven netip/cleanup changes, five platform changes, and two governance/context changes. The complete source edits and records are unchanged on upstream 8a2c50492; existing validation is reused without a fresh runtime claim. No upstream PR has been authorized or opened for this candidate.\n\nRetained source and validation evidence:\n\nIndependent master-b996 migration uses typed addresses and prefixes for runsc network arguments and checked host-netlink conversion. The original hosted parent 516f7f94 remains FAILED after 292.349 seconds: seven namespace cases, both selected cgroup RPC/checkpoint suites, three Nogo owners and the XDP-tagged build pass, while the boot comparison panics on private netip fields. The corrected source uses the existing comparable-value comparison facility; focused parent da9203a0 passes in 115.968 seconds with the boot comparison and both-architecture Nogo, outcome 13b119b23ead and independent peer 8c5bdb5e1786. Earlier passing namespace and real container URPC selections are reused only for their unchanged source; boot TestNetworkConfig itself directly calls manager methods. The tested composition is integrated in the public qualification refresh 3e2d2da60051daa00d259c3ae5daecb82da8eb6a. Contributor review/open-PR permission is pending, with no upstream PR yet. The separate XDP repair is composed only to exercise the already-broken tagged consumer; these source topics have no landing dependency. No full suite, ARM runtime, GNU or AF_XDP hardware/restore qualification is claimed.",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "Core #15730 has landed. BUILD, the boot loader test and network configuration interfaces conflict with current master.",
       "followup": {
-        "disposition": "Contributor approved; awaiting prerequisite",
+        "disposition": "Core #15730 has landed. BUILD, the boot loader test and network configuration interfaces conflict with current master.",
         "owner": "root",
-        "nextAction": "Open after #15730 lands; no new contributor decision is needed.",
+        "nextAction": "Resolve the approved patch against the landed API and requalify changed inputs. Request source review only if the resolution is substantive.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-          "https://github.com/tamird/gvisor/actions/runs/39096269837",
-          "https://github.com/tamird/gvisor/actions/runs/39096271431"
+          "https://github.com/tamird/gvisor/tree/runsc-network-netip-current",
+          "https://github.com/gvisor/gvisor/pull/15730"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
         "sourceHead": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-        "observedAt": "2026-10-18T12:33:35.778908+00:00",
+        "observedAt": "2026-12-08T02:01:34.313Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "runsc-network-netip-current",
@@ -13114,7 +13123,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Rebase comparison and focused qualification."
       },
       "refinement": {
         "before": {
@@ -13133,23 +13142,21 @@
       "title": "Use netip for packetimpact fixture and packet addresses",
       "url": "https://github.com/tamird/gvisor/tree/packetimpact-netip-current",
       "group": "tests",
-      "status": "Contributor approved; awaiting prerequisite",
+      "status": "Contributor approved; adapting to landed prerequisite",
       "head": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The contributor approved this exact proposal on October 18. Open only after core #15730 lands.\n\nPrior source and validation record:\n\nAll 82 wrapper targets compile, and the corrected 30-owner validation passes with 4,818 reported passing cases, twelve existing skips and no gaps. The original validation failure remains recorded: all 24 runtime owners reached PASS but Bazel could not archive their undeclared outputs because the worker lacked file and zip. The corrected route retains the same raw evidence through the existing collector. Contributor review is requested for exact proposal 47c9cbb66, with opening conditional on core #15730 landing. The original 6228 proposal and refinement command remain available.\n\nEarlier record:\n\nThe user has paused this seven-candidate netip/cleanup batch to assess an inside-out migration starting with tcpip.Address. Its review request is superseded by that architecture question; this is not awaiting PR-opening approval. Preserve the reviewed source and validation while the core representation, serialization and packet-path contracts are assessed. No upstream PR will be opened during that assessment.\n\nRetained candidate evidence:\n\nContributor review was requested on October 6 for this exact refreshed candidate in one of three concrete batches: seven netip/cleanup changes, five platform changes, and two governance/context changes. The complete source edits and records are unchanged on upstream 8a2c50492; existing validation is reused without a fresh runtime claim. No upstream PR has been authorized or opened for this candidate.\n\nRetained source and validation evidence:\n\nOne independent proposal on master 27248 consolidates the reviewed fixture and raw packet-layer migrations. It uses typed fixture/socket addresses and owned layer cloning while preserving mapped-address, wildcard, numeric scope, JSON bootstrap and existing packet semantics. There is no pending source prerequisite. All 82 wrapper owners compile; 18 affected runtime owners plus the complete unit and both-architecture Nogo checks pass, with 2,871 passing leaves and twelve known ICMPv4 skips. Parent 99b26d6f passes in 255.362 seconds, with outcome 018b69ac6ec1 and independent saved peer 4a3827f938e2. Earlier fixture and layer refs remain preserved as superseded predecessors; the original fixture compile failure remains recorded. Contributor review/open-PR decision is pending. No full 82-owner runtime, ARM runtime, GNU or complete public-CI claim.",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "Core #15730 has landed. The PacketImpact DUT fixture conflicts in dut.go.",
       "followup": {
-        "disposition": "Contributor approved; awaiting prerequisite",
+        "disposition": "Core #15730 has landed. The PacketImpact DUT fixture conflicts in dut.go.",
         "owner": "root",
-        "nextAction": "Open after #15730 lands; no new contributor decision is needed.",
+        "nextAction": "Resolve the approved patch against the landed API and requalify changed inputs. Request source review only if the resolution is substantive.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-          "https://github.com/tamird/gvisor/actions/runs/39096563269",
-          "https://github.com/tamird/gvisor/actions/runs/39096561924",
-          "https://github.com/tamird/gvisor/actions/runs/39097150419"
+          "https://github.com/tamird/gvisor/tree/packetimpact-netip-current",
+          "https://github.com/gvisor/gvisor/pull/15730"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
         "sourceHead": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-        "observedAt": "2026-10-18T12:33:35.778908+00:00",
+        "observedAt": "2026-12-08T02:01:34.313Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "packetimpact-netip-current",
@@ -13162,7 +13169,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Rebase comparison and focused qualification."
       },
       "refinement": {
         "before": {
@@ -15412,44 +15419,20 @@
       "title": "Use netip types throughout the network stack",
       "url": "https://github.com/google/gvisor/pull/15730",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-03T21:43:41.181231+00:00",
-      "summary": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. DCO and First Pass 3821 passed.",
+      "status": "merged",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "GitHub confirms the squash merge at 1c5e804fd.",
       "followup": {
         "owner": "root",
         "sourceHead": "ad97f758f4afdc0a0008ed0f39409ab3906f8723",
-        "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Published the approved port reservation test amendment with DCO and notified reviewers. The PR is mergeable. Nybidari was re-requested, with riverafernando and zkoopmans still requested. DCO and First Pass 3821 passed.",
-        "nextAction": "Follow published-head CI and upstream review.",
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "disposition": "GitHub confirms the squash merge at 1c5e804fd.",
+        "nextAction": "Open the approved downstream netip changes after their individual source checks.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/15730",
-          "https://github.com/tamird/gvisor/commit/3aaa8098b",
-          "https://github.com/tamird/gvisor/actions/runs/43298649347/artifacts/13981800401",
-          "https://github.com/tamird/gvisor/actions/runs/43299873539",
-          "https://github.com/tamird/gvisor/actions/runs/43299873539/job/131467855388",
-          "https://github.com/tamird/gvisor/actions/runs/43299873539/artifacts/13982666321",
-          "https://github.com/tamird/gvisor/commit/6eb3e7f3e",
-          "https://github.com/tamird/gvisor/actions/runs/43305013086/artifacts/13983222922",
-          "https://github.com/google/gvisor/pull/17626",
-          "https://buildkite.com/gvisor/internal/builds/36754",
-          "https://github.com/gvisor/gvisor/pull/17626",
-          "https://github.com/tamird/gvisor/commit/3fea58323d36a6d292b78dc00e34fdb721e703d9",
-          "https://github.com/tamird/gvisor/commit/604ca4fb58c0a35af9242c64b308235bca89bf8c",
-          "https://github.com/tamird/gvisor/actions/runs/47141934232",
-          "https://github.com/tamird/gvisor/actions/runs/47146142350",
-          "https://github.com/tamird/gvisor/actions/runs/47145354041",
-          "https://github.com/tamird/gvisor/actions/runs/47147658097",
-          "https://github.com/tamird/gvisor/actions/runs/47148542947",
-          "https://github.com/tamird/gvisor/actions/runs/47148537246",
-          "https://github.com/tamird/gvisor/actions/runs/47170612743/artifacts/15758327632",
-          "https://github.com/tamird/gvisor/actions/runs/47172534458",
-          "https://buildkite.com/gvisor/first-pass/builds/3805",
-          "https://github.com/tamird/gvisor/actions/runs/47190149869",
-          "https://github.com/tamird/gvisor/actions/runs/47190150126",
-          "https://github.com/gvisor/gvisor/pull/15730#issuecomment-7391943339"
+          "https://github.com/gvisor/gvisor/commit/1c5e804fd"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "An exact-head check completes or a reviewer responds.",
+        "recheckCondition": "Dependent source qualification or a new upstream change.",
         "curatedAt": "2026-12-03T21:43:41.181231+00:00",
         "closedExportReconciliation": {
           "export": 17626,
@@ -16054,7 +16037,8 @@
         "recheckCondition": "Current-head CI, substantive technical feedback or import lifecycle changes; named technical holds remain.",
         "holdsPreserved": {}
       },
-      "recheckCondition": "An exact-head check completes or a reviewer responds."
+      "recheckCondition": "An exact-head check completes or a reviewer responds.",
+      "mergedAt": "2026-12-07T21:02:29Z"
     },
     {
       "id": "pr:15413",
@@ -26930,18 +26914,17 @@
       "title": "Keep parsed netstack addresses as netip values",
       "group": "tests",
       "url": "https://github.com/tamird/gvisor/commit/1bf0d4257bc118af562006dbf14a0dece4eb4225",
-      "status": "Contributor approved; awaiting prerequisite",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Direct netip parsing preserves mapped-address behavior and rejects zones in test address helpers. Current integration validation passes: the first run covers seven owners and 1,183 reported cases plus the echo binary; the corrected integration continuation covers three remaining owners and 1,605 reported cases, with no skips or missing results. The contributor approved this exact source; #15730 must land first.\n\nEarlier testutil comparison: git range-diff 97b26c63bd39fbf386180b2b4b396d00fe0a97ce^! 1bf0d4257bc118af562006dbf14a0dece4eb4225^!\nEarlier TUN sample comparison: git range-diff 945eb349a1524e36cf027881e720a13e386b7551^! 1bf0d4257bc118af562006dbf14a0dece4eb4225^!\n\nEarlier record:\n\nUse direct netip parsing in the test address helpers and TUN echo sample after the core migration. Preserve IPv4-mapped behavior and reject zones in test address helpers. Independent source review passes; current integration validation is pending. This reconciles the earlier testutil and sample proposals. No contributor review request is pending.",
+      "status": "Published as google/gvisor#18297",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "Published the approved netip parser patch as #18297. The changed lines are identical to 1bf0d4257 and DCO is included.",
       "followup": {
         "owner": "root",
-        "disposition": "Contributor approved; prerequisite remains open",
+        "disposition": "Published the approved netip parser patch as #18297. The changed lines are identical to 1bf0d4257 and DCO is included.",
         "sourceHead": "1bf0d4257bc118af562006dbf14a0dece4eb4225",
-        "observedAt": "2026-10-18T01:17:40.184107+00:00",
-        "nextAction": "Open the approved PR after #15730 lands. The prerequisite was verified open and unmerged at 01:11 UTC on October 18; no new contributor decision is needed.",
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "nextAction": "Follow the native PR, with Ayush and nybidari requested.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/39081093365",
-          "https://github.com/tamird/gvisor/actions/runs/39081745256"
+          "https://github.com/gvisor/gvisor/pull/18297"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -26954,7 +26937,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Native check or review event."
       },
       "refinement": {
         "before": {
@@ -26963,6 +26946,32 @@
         "after": {
           "head": "1bf0d4257bc118af562006dbf14a0dece4eb4225"
         }
+      }
+    },
+    {
+      "id": "pr:18297",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18297,
+      "title": "Keep parsed netstack addresses as netip values",
+      "url": "https://github.com/google/gvisor/pull/18297",
+      "status": "open",
+      "group": "tests",
+      "head": "8508c390883def90bdf3a6eba45e305adde84e74",
+      "ref": "delivery/netip-parser-followups",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8508c390883def90bdf3a6eba45e305adde84e74",
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "disposition": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
+        "nextAction": "Follow current-head required CI and outstanding reviewer requests.",
+        "recheckCondition": "Required check result, review, or source change.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18297",
+          "https://github.com/tamird/gvisor/commit/1bf0d4257"
+        ]
       }
     },
     {
@@ -36893,13 +36902,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "group": "bazel",
-      "head": "d2cf84747ccfd5c25b121955ef60271f8c010897",
+      "head": "89010d4343acb2565b974bf261728ff01a771d04",
       "ref": "proposal/nvidia-parser-resources-master",
       "title": "Package Clang headers with the NVIDIA parser",
       "url": "https://github.com/google/gvisor/pull/17112",
       "status": "open",
-      "summary": "Equivalent #17112 recovery d2cf84747c has DCO SUCCESS and First Pass 4045 passed after one shard retry. Follow existing reviewer requests and other current required checks; downstream declared-source proposal still awaits this merge.",
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "summary": "The failed COS GPU job used NVIDIA driver 580.196.11. Rebased the identical patch onto master containing #18251, which registers that exact driver. DCO is green and replacement First Pass and Pipeline are pending.",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
       "evidence": [
         {
           "label": "Master configures the existing LLVM source",
@@ -36992,23 +37001,17 @@
       "number": 17112,
       "followup": {
         "owner": "root",
-        "sourceHead": "d2cf84747ccfd5c25b121955ef60271f8c010897",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent #17112 recovery d2cf84747c has DCO SUCCESS and First Pass 4045 passed after one shard retry. Follow existing reviewer requests and other current required checks; downstream declared-source proposal still awaits this merge.",
-        "nextAction": "Root follows existing reviewer requests, other actual current-head required checks and merge. Preserve the downstream declared-source merge dependency; no duplicate rebase, benchmark, outreach or retry.",
+        "sourceHead": "89010d4343acb2565b974bf261728ff01a771d04",
+        "observedAt": "2026-12-08T02:01:34.313Z",
+        "disposition": "The failed COS GPU job used NVIDIA driver 580.196.11. Rebased the identical patch onto master containing #18251, which registers that exact driver. DCO is green and replacement First Pass and Pipeline are pending.",
+        "nextAction": "Follow the replacement exact-head jobs and existing reviews.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/76747cfd5",
-          "https://github.com/google/gvisor/actions/runs/42241581885/job/127972940686",
-          "https://github.com/tamird/gvisor/actions/runs/42306698223/artifacts/13546574154",
-          "https://github.com/gvisor/gvisor/pull/17112",
-          "https://github.com/tamird/gvisor/commit/76747cfd5daf8bc061c2fb5f0af3019805d8e387",
-          "https://github.com/tamird/gvisor/commit/690adff724674719991f63142fe0ba5e07c6bc62",
-          "https://buildkite.com/gvisor/first-pass/builds/1539",
-          "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a1-4591-a215-d3bf650b1b32",
-          "https://buildkite.com/gvisor/first-pass/builds/1539#01a1eae3-74a5-4e27-b4da-3b71ed608f5b"
+          "https://github.com/gvisor/gvisor/pull/17112#issuecomment-7502717198",
+          "https://github.com/gvisor/gvisor/pull/18251",
+          "https://buildkite.com/gvisor/pipeline/builds/56587"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive review, current required-check or merge/dependency change.",
+        "recheckCondition": "Buildkite terminal result or native review.",
         "historicalLifecycleDispositions": [
           {
             "head": "690adff724674719991f63142fe0ba5e07c6bc62",
@@ -139656,13 +139659,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "The focused fixture passes, including aliased map updates and removals. The third review identified a false positive for a delete on an unrelated non-interface map. The broad NoGo invocation encountered unrelated LLVM target analysis errors and does not establish corpus success.",
-      "updatedAt": "2026-12-08T01:51:50.107Z",
+      "summary": "Tamir chose to keep #18042 focused on unused annotations. The narrowed fork candidate is 88773df5d. The separate global-guard and interface-map stack is retained on the fork.",
+      "updatedAt": "2026-12-08T02:01:34.313Z",
       "followup": {
         "owner": "root",
-        "disposition": "The focused fixture passes, including aliased map updates and removals. The third review identified a false positive for a delete on an unrelated non-interface map. The broad NoGo invocation encountered unrelated LLVM target analysis errors and does not establish corpus success.",
-        "nextAction": "Tamir decides whether the broader interface-map memory analysis belongs on #18042 or in a separate follow-up.",
-        "recheckCondition": "Tamir’s scope decision or a new upstream review.",
+        "disposition": "Tamir chose to keep #18042 focused on unused annotations. The narrowed fork candidate is 88773df5d. The separate global-guard and interface-map stack is retained on the fork.",
+        "nextAction": "Complete the unused-annotation gate and review the exact narrowed amendment. Treat the broader Checklocks work separately.",
+        "recheckCondition": "Terminal NoGo result on the isolated candidate.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140122,11 +140125,10 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T01:51:50.107Z",
+        "observedAt": "2026-12-08T02:01:34.313Z",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db",
-          "https://app.buildbuddy.io/invocation/5ad5ab73-0c44-4b9a-bbcf-d111fbb21e58",
-          "https://app.buildbuddy.io/invocation/98789663-b720-4f59-8eb4-8713fdd8b1ac"
+          "https://github.com/tamird/gvisor/commit/88773df5d",
+          "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db"
         ]
       },
       "settledReviews": [
@@ -140193,6 +140195,19 @@
           "publishedHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
           "at": "2026-12-07T22:59:45.532Z"
+        },
+        {
+          "kind": "information",
+          "status": "settled",
+          "requestedAt": "2026-12-08T01:51:50.107Z",
+          "url": "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db",
+          "title": "Choose where Checklocks should model interface-keyed maps",
+          "summary": "Keep #18042 focused on unused annotations and handle general interface-map analysis separately?",
+          "body": "I recommend keeping #18042 focused on unused suppressions and preserving prior map behavior there. The broader fork stack adds 240 net lines. It passes the focused alias and mutation fixtures, but conservatively invalidates known entries after opaque calls and even after a delete on an unrelated map. No production map[any] mutex or Locker declarations turned up in a source search. The alternative is to include the broader model after narrowing the invalidation and requalifying it.",
+          "approvalOutcome": "approved",
+          "outcome": "resolved",
+          "observedAt": "2026-12-08T02:01:34.313Z",
+          "note": "Tamir chose unused annotations only for #18042."
         }
       ],
       "evidence": [
@@ -140232,16 +140247,7 @@
           "label": "Combined fork-only suppression integration",
           "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
         }
-      ],
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "requestedAt": "2026-12-08T01:51:50.107Z",
-        "url": "https://github.com/tamird/gvisor/compare/4aa3c262c...fe2f678db",
-        "title": "Choose where Checklocks should model interface-keyed maps",
-        "summary": "Keep #18042 focused on unused annotations and handle general interface-map analysis separately?",
-        "body": "I recommend keeping #18042 focused on unused suppressions and preserving prior map behavior there. The broader fork stack adds 240 net lines. It passes the focused alias and mutation fixtures, but conservatively invalidates known entries after opaque calls and even after a delete on an unrelated map. No production map[any] mutex or Locker declarations turned up in a source search. The alternative is to include the broader model after narrowing the invalidation and requalifying it."
-      }
+      ]
     },
     {
       "id": "pr:18044",
