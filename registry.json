@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:24:05.763254+00:00",
+    "updatedAt": "2026-12-08T14:25:28.375585+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -96063,7 +96063,7 @@
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T14:24:05.763254+00:00",
+      "updatedAt": "2026-12-08T14:25:28.375585+00:00",
       "summary": "Mergeable with First Pass green and exact-head approval from shayonj. Native review requests verified for fvoznika, zkoopmans, manninglucas, ayushr2.",
       "evidence": [
         {
@@ -96111,10 +96111,10 @@
       "followup": {
         "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "owner": "approved_rebase_queue",
-        "nextAction": "Tamir can review the exact amendment while root consumes the sandbox result.",
+        "nextAction": "Tamir reviews the exact amendment. Root publishes the reviewed source and replies to Ayush after approval.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:24:05.763254+00:00",
-        "recheckCondition": "Exact approval or the running sandbox gate completes.",
+        "observedAt": "2026-12-08T14:25:28.375585+00:00",
+        "recheckCondition": "Tamir’s decision or a changed PR head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c232321bfa6eddbc2e657d5dc4172fa4d959f",
@@ -96153,7 +96153,8 @@
           "https://github.com/tamird/gvisor/commit/3ba36371a719be6ebbb0691e553d52e153434079",
           "https://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c",
           "https://app.buildbuddy.io/invocation/8b2a202e-059a-4486-8062-794e97a31f6c",
-          "https://github.com/tamird/gvisor/commit/3baed3c84"
+          "https://github.com/tamird/gvisor/commit/3baed3c84",
+          "https://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b"
         ],
         "attentionDispositions": [
           {
@@ -96238,7 +96239,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3859; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "The count helper rejects a retained removed set under its existing mutex. The Go unit test and both NoGo targets passed. Direct Linux ran 28 cases, including both waiter-count removal cases, with two environment skips. Independent reviews found no blocker. The sandbox run on the full existing hermetic RBE stack remains in progress.",
+        "disposition": "The count helper rejects a retained removed set under its existing mutex. The Go unit test and both NoGo targets passed. Direct Linux ran 28 cases, including both waiter-count removal cases, with two environment skips. Independent reviews found no blocker. The shared systrap semaphore target also passed with identical semaphore source on the existing hermetic RBE stack.",
         "providerHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "nativeReviewRequests": [
           {
@@ -96997,7 +96998,7 @@
         "requestedAt": "2026-12-08T14:24:05.763254+00:00",
         "title": "Reject waiter counts after semaphore removal",
         "summary": "Review #17127 at 3ba36371a.",
-        "body": "Both waiter-count commands recheck removal under the set lock. The existing test covers the retained reference and actual waiter-list cleanup. The unit test and NoGo passed. Linux passed both removal cases. Independent reviews found no blocker. Sentry qualification is still running.\n\nhttps://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c",
+        "body": "Both waiter-count commands recheck removal under the set lock. The existing test covers the retained reference and actual waiter-list cleanup. The unit test and NoGo passed. Linux passed both removal cases. Independent reviews found no blocker. The shared systrap semaphore target passed on the hermetic RBE stack.\n\nhttps://app.buildbuddy.io/invocation/620559ab-535b-44c2-960e-6200fb09573c\nhttps://app.buildbuddy.io/invocation/83d5a767-6b0b-4547-a50d-bf04ae906a2b",
         "reviewCommand": "git range-diff f45f021a2^! 3ba36371a^!"
       }
     },
