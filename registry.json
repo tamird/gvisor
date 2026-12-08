@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T19:05:59.814959+00:00",
+    "updatedAt": "2026-12-08T19:21:14.714042+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -21653,15 +21653,15 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "time-reference-clock",
-      "head": "6e9b36738876584499c7580c6920ccd5853844a0",
+      "head": "591a2ce80a39012cfa4d1e987ede22109048c580",
       "title": "Add an explicit host-reference clock source",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
-      "updatedAt": "2026-12-04T10:09:53.834423+00:00",
-      "summary": "Ayush approved exact 6e9b367388 in review 6186889865. The source remains open; fvoznika and konstantin-s-bogom are already requested. Fresh First Pass 3916, main 56454 and maintainer approval are pending. Source/systrap/KVM evidence remains scoped; the recorded default/broad performance stability hold and all independent decisions remain.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
       "number": 15647,
-      "reviewDecision": "APPROVED",
+      "reviewDecision": "REVIEW_REQUIRED",
       "evidence": [
         {
           "label": "Broad identical-source A/A, 24 balanced pairs",
@@ -21706,10 +21706,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Ayush approved exact 6e9b367388 in review 6186889865. The source remains open; fvoznika and konstantin-s-bogom are already requested. Fresh First Pass 3916, main 56454 and maintainer approval are pending. Source/systrap/KVM evidence remains scoped; the recorded default/broad performance stability hold and all independent decisions remain.",
-        "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
-        "observedAt": "2026-11-30T12:09:44.083024+00:00",
-        "nextAction": "Follow the existing native checks/reviewer requests and separately authorized default/broad performance work. Ayush approval does not clear the independent control hold. No duplicate request, source/reply change or unchanged retry.",
+        "disposition": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
+        "sourceHead": "591a2ce80a39012cfa4d1e987ede22109048c580",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "nextAction": "Follow exact-head CI and existing reviewer requests. Resume the independent performance gate when a changed input addresses control instability.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -21748,11 +21748,13 @@
           "https://github.com/tamird/gvisor/actions/runs/46510807804",
           "https://github.com/tamird/gvisor/actions/runs/46560515319",
           "https://github.com/tamird/gvisor/actions/runs/46563812683",
-          "https://github.com/tamird/gvisor/actions/runs/46565769665"
+          "https://github.com/tamird/gvisor/actions/runs/46565769665",
+          "https://github.com/tamird/gvisor/commit/591a2ce80a39012cfa4d1e987ede22109048c580",
+          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7528042605"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
-        "curatedAt": "2026-12-04T10:09:53.834423+00:00",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "ci": "edc583a3b2df4defa5ba175e14002863dbe3e0b5",
@@ -21786,14 +21788,9 @@
         ],
         "providerHead": "6e9b36738876584499c7580c6920ccd5853844a0",
         "nativeReviewRequests": [
-          {
-            "__typename": "User",
-            "login": "fvoznika"
-          },
-          {
-            "__typename": "User",
-            "login": "konstantin-s-bogom"
-          }
+          "fvoznika",
+          "konstantin-s-bogom",
+          "ayushr2"
         ],
         "firstPassAdmission": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
@@ -21813,7 +21810,7 @@
           "owner": "existing root/provider quota workstream",
           "nextAction": "Recheck quota availability or a genuine new CI event; no unchanged retry or outreach."
         },
-        "stage": "Approved source update and three thread replies delivered.",
+        "stage": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
         "postSnapshotFeedback": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
           "author": "tamird",
@@ -45511,13 +45508,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "fixes/tcp-interrupted-sack-recovery",
-      "head": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
+      "head": "79900ef1d9340909c36add978a9b13605e28db60",
       "title": "Keep timed-out SACK recovery from restarting",
       "url": "https://github.com/google/gvisor/pull/16495",
       "group": "runtime",
       "status": "open",
-      "summary": "Published the approved RACK recovery update. GitHub reports mergeable and DCO passed. Five focused tests and the 24-pair benchmark apply to the identical tree. Reviewers were notified.",
-      "updatedAt": "2026-12-06T18:39:52.567Z",
+      "summary": "Rebased while retaining both RACK tests. The targeted suite passed and the reviewer notice is posted.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
       "refinement": {
         "before": {
           "base": "99058130824e4d3166bf0e376f9b15b6ad50146c",
@@ -45646,10 +45643,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
-        "observedAt": "2026-12-06T18:39:52.567Z",
-        "disposition": "Published the approved RACK recovery update. GitHub reports mergeable and DCO passed. Five focused tests and the 24-pair benchmark apply to the identical tree. Reviewers were notified.",
-        "nextAction": "Follow upstream checks and existing review requests.",
+        "sourceHead": "79900ef1d9340909c36add978a9b13605e28db60",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "disposition": "Rebased while retaining both RACK tests. The targeted suite passed and the reviewer notice is posted.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16495",
           "https://github.com/google/gvisor/pull/16495#event-35504395605",
@@ -45672,12 +45669,15 @@
           "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
           "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954",
           "https://app.buildbuddy.io/invocation/45c43805-cad6-4cce-b0d4-991f72f02519",
-          "https://github.com/gvisor/gvisor/pull/16495#issuecomment-7462675866"
+          "https://github.com/gvisor/gvisor/pull/16495#issuecomment-7462675866",
+          "https://github.com/tamird/gvisor/commit/79900ef1d9340909c36add978a9b13605e28db60",
+          "https://github.com/gvisor/gvisor/pull/16495#issuecomment-7528168851",
+          "https://app.buildbuddy.io/invocation/f2255e7c-5df7-4f21-b350-231f1ff0a4e9"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI result, reviewer feedback or conflicts.",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
         "implementationOwner": "approved_rebase_queue",
-        "curatedAt": "2026-12-06T18:33:16.497Z",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentBaselineQualification": {
           "source": "cc70dfc371c86a8441935f0f4f430a57dda6a9ff",
@@ -45712,7 +45712,13 @@
             "samples": "https://github.com/tamird/gvisor/actions/runs/47681208315/artifacts/16002466109",
             "benchstat": "https://app.buildbuddy.io/invocation/cd801ea6-1189-4ae4-934f-79888d50c954"
           }
-        }
+        },
+        "stage": "Rebased while retaining both RACK tests. The targeted suite passed and the reviewer notice is posted.",
+        "nativeReviewRequests": [
+          "fvoznika",
+          "nybidari",
+          "kerumeto"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "ffac28a03554b62419747c41f389bdc9bfe303d9",
@@ -45736,7 +45742,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A qualified loss comparison or a change to the public head."
+      "recheckCondition": "A qualified loss comparison or a change to the public head.",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:16499",
@@ -84917,13 +84924,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
+      "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-08T03:24:56.970Z",
-      "summary": "Amendment published and verified at abddb105c.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85212,10 +85219,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Amendment published and verified at abddb105c.",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
-        "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "observedAt": "2026-12-08T03:24:56.970Z",
+        "disposition": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests. Recheck the failed downstream jobs when the provider exposes a cause or a new check runs.",
+        "sourceHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85224,12 +85231,14 @@
           "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324",
           "https://app.buildbuddy.io/invocation/b48a08a3-5fde-47a1-aa96-c9304b5f7905",
           "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28",
-          "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24"
+          "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24",
+          "https://github.com/tamird/gvisor/commit/abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "New CI or review feedback on the published head.",
-        "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
-        "curatedAt": "2026-12-05T13:39:58.811349+00:00",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
           "cause": "Named helper inline visit unconditionally marks pc.functions; inline exit checks are skipped, so later standalone analysis can be omitted by source order.",
@@ -85524,8 +85533,13 @@
           "publishedHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
           "pullRequest": "https://github.com/gvisor/gvisor/pull/16868",
           "decision": "Approved and delivered with DCO."
-        }
-      }
+        },
+        "nativeReviewRequests": [
+          "nybidari",
+          "ayushr2"
+        ]
+      },
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "branch:go-helper-images",
@@ -91439,13 +91453,13 @@
       "number": 17067,
       "repo": "google/gvisor",
       "ref": "review/systrap-native-stub-current",
-      "head": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
+      "head": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
       "title": "Build the systrap signal stub with the C toolchain",
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "The published head conflicts. The replacement uses the landed freestanding link transition, keeps the single ELF producer, and preserves both architectures’ stub blobs and generated offsets under matched LLVM.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Published the compiler comment amendment. Generated stubs and offsets are byte-identical on both architectures, and all six signal tests passed.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91615,9 +91629,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
-        "observedAt": "2026-12-08T18:50:55.590347+00:00",
-        "disposition": "Published after dual-architecture byte equality, six signal tests and independent review. GitHub reports mergeable; Lucas and Rex are requested.",
-        "nextAction": "Check public CI and maintainer feedback.",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "disposition": "Published the compiler comment amendment. Generated stubs and offsets are byte-identical on both architectures, and all six signal tests passed.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91672,12 +91686,13 @@
           "https://app.buildbuddy.io/invocation/f74ba52f-59c2-4e2e-bf3e-a9ffe6a944bd",
           "https://github.com/tamird/gvisor/commit/e4de0bbb50",
           "https://github.com/gvisor/gvisor/pull/17067#issuecomment-7527506160",
-          "https://app.buildbuddy.io/invocation/3f579ff1-8e3f-4ef0-8db6-7c1ac2adec72"
+          "https://app.buildbuddy.io/invocation/3f579ff1-8e3f-4ef0-8db6-7c1ac2adec72",
+          "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f"
         ],
-        "recheckCondition": "New CI or review feedback on 528aa17b5.",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
-        "mergeable": "CONFLICTING",
-        "curatedAt": "2026-12-05T19:43:10.031760+00:00",
+        "mergeable": "MERGEABLE",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "actionableComment": {
           "kind": "review",
           "commentId": "PRR_kwDOB9IlXs8AAAABZMfcOw",
@@ -91767,7 +91782,12 @@
           "benchstat": "https://app.buildbuddy.io/invocation/45bbc79d-5ed6-443e-ba7f-27a8d1290323",
           "result": "Pinned Firecracker AMD64 on CPUs 2–3, 24 fresh alternating pairs per stage. Same-source paired intervals were inside ±5% and included zero for both rows. Benchstat found getpid unchanged and optimized getpid −0.95% (p=0.023).",
           "scope": "Two original syscallbench rows and AMD64 only. Qualification projections retain their exact artifact identity. All source and private-import boundaries remain."
-        }
+        },
+        "stage": "Published the compiler comment amendment. Generated stubs and offsets are byte-identical on both architectures, and all six signal tests passed.",
+        "nativeReviewRequests": [
+          "manninglucas",
+          "rexren-gif"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "005743727b3d80d373085133b5da9cd906cc9d7c",
@@ -91799,7 +91819,8 @@
         "observedDefaultHead": "e74889c017211473e1039a4e0fb4c66c7418d8af",
         "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
         "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
-      }
+      },
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:bazel-contrib/buildtools:1527",
@@ -115999,13 +116020,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "research/native-dependency-checks",
-      "head": "bc6a8e7f4486682a83239b342cc5af68add0ac03",
+      "head": "97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
       "title": "Run dependency checks without Bash",
       "url": "https://github.com/google/gvisor/pull/17284",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T20:59:41.678+00:00",
-      "summary": "Amendment published and verified at 97d85dae4.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
       "evidence": [
         {
           "label": "Single-commit dependency checker",
@@ -116071,10 +116092,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "8ae2f296a226bb2dc142a953e190c895ed514fd3",
-        "observedAt": "2026-12-08T06:14:12.125Z",
-        "disposition": "Amendment published and verified at 97d85dae4.",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "sourceHead": "97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "disposition": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17284",
           "https://github.com/tamird/gvisor/commit/5bc259512",
@@ -116085,10 +116106,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1571#01a1eae0-937f-488f-b544-99fecffa2267",
           "https://github.com/gvisor/gvisor/pull/17284#discussion_r4832852666",
           "https://github.com/tamird/gvisor/commit/520648745",
-          "https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd"
+          "https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd",
+          "https://github.com/tamird/gvisor/commit/97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
+          "https://github.com/gvisor/gvisor/pull/17284#discussion_r4846321641"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -116116,8 +116139,14 @@
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4287",
           "observedAt": "2026-12-07T20:59:41.678+00:00"
-        }
-      }
+        },
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
+        "stage": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
+        "nativeReviewRequests": [
+          "EtiennePerot"
+        ]
+      },
+      "reviewDecision": "APPROVED"
     },
     {
       "id": "pr:17286",
@@ -142888,10 +142917,10 @@
       "title": "Pin the webhook deployment to the published image for this build",
       "url": "https://github.com/google/gvisor/pull/16963",
       "ref": "review/webhook-published-manifest",
-      "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
+      "head": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
       "status": "open",
-      "updatedAt": "2026-12-08T03:40:51.140Z",
-      "summary": "Amendment published and verified at 002dd6687.",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
       "evidence": [
         {
           "label": "Delivered equivalent source",
@@ -142904,11 +142933,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
-        "curatedAt": "2026-12-07T22:42:00.898Z",
-        "stage": "Equivalent conflict rebase and notice delivered.",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "sourceHead": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
+        "stage": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests.",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -142944,14 +142973,23 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Amendment published and verified at 002dd6687.",
-        "observedAt": "2026-12-08T03:40:51.140Z",
+        "disposition": "Answered Ryan’s two webhook findings and re-requested his review. The PR body now explains the broken entrypoint and mismatched push tag.",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122",
-          "https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369"
-        ]
-      }
+          "https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369",
+          "https://github.com/tamird/gvisor/commit/002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
+          "https://github.com/gvisor/gvisor/pull/16963#pullrequestreview-6247753905"
+        ],
+        "nativeReviewRequests": [
+          "carzh",
+          "EtiennePerot",
+          "relkochta"
+        ],
+        "mergeable": "MERGEABLE"
+      },
+      "reviewDecision": "CHANGES_REQUESTED"
     },
     {
       "id": "pr:18218",
@@ -143045,17 +143083,17 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "30561a785aaa4eee5a775a8a034132048bc4d75f",
-      "updatedAt": "2026-12-07T14:09:15+00:00",
-      "summary": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
+      "head": "a6784ff2318b45e7dd924b33f6a5af6651b57495",
+      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "summary": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
       "followup": {
         "owner": "root",
-        "sourceHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
-        "curatedAt": "2026-12-05T02:52:53.087895+00:00",
-        "stage": "Required CI passed; maintainer review pending",
-        "disposition": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
-        "nextAction": "Follow existing maintainer requests on the green head.",
-        "recheckCondition": "New maintainer review or PR state change.",
+        "sourceHead": "a6784ff2318b45e7dd924b33f6a5af6651b57495",
+        "curatedAt": "2026-12-08T19:21:14.714042+00:00",
+        "stage": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
+        "disposition": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests.",
+        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -143155,7 +143193,9 @@
           "https://github.com/tamird/gvisor/commit/7b6f22d5a9448cf6bfe3c3a3e17b8275ccbf0ffb",
           "https://github.com/tamird/gvisor/actions/runs/47458881128",
           "https://github.com/tamird/gvisor/commit/51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
-          "https://buildkite.com/gvisor/first-pass/builds/4025"
+          "https://buildkite.com/gvisor/first-pass/builds/4025",
+          "https://github.com/tamird/gvisor/commit/a6784ff2318b45e7dd924b33f6a5af6651b57495",
+          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7528007396"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
@@ -143294,7 +143334,7 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-07T14:52:27+00:00",
+        "observedAt": "2026-12-08T19:21:14.714042+00:00",
         "latestContributorDecision": {
           "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
           "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
@@ -143315,7 +143355,12 @@
           "evidence": "https://github.com/gvisor/gvisor/actions/runs/47809621089/job/146596353148",
           "observedAt": "2026-12-07T12:27:47+00:00",
           "validation": "https://app.buildbuddy.io/invocation/3ff460dc-99ad-417a-9ff6-3ca875c08802"
-        }
+        },
+        "nativeReviewRequests": [
+          "fvoznika",
+          "relkochta",
+          "EtiennePerot"
+        ]
       },
       "providerObservationPending": true,
       "settledReviews": [
@@ -143357,7 +143402,8 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18220",
           "note": "Tamir expressly approved exact7b6 revision and changed-first-commit DCO. Seven signed identical-source trees/patches and native readback verified."
         }
-      ]
+      ],
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "branch:x-tools-analyzer-stack",

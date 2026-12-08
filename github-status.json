@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-08T18:59:08.328962+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-08T19:05:59.814959+00:00",
+  "registryDate": "2026-12-08T19:21:14.714042+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -533358,9 +533358,9 @@
       "number": 17284,
       "head": "97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
       "sourceNumber": 17284,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIA96ug",
       "createdAt": "2026-12-07T22:16:31Z",
@@ -533498,9 +533498,9 @@
       "number": 16868,
       "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
       "sourceNumber": 16868,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIC9K_g",
       "createdAt": "2026-12-08T02:07:42Z",
@@ -533518,9 +533518,9 @@
       "number": 16868,
       "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
       "sourceNumber": 16868,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIC9LEg",
       "createdAt": "2026-12-08T02:07:42Z",
@@ -533538,9 +533538,9 @@
       "number": 16868,
       "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
       "sourceNumber": 16868,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIC9LGg",
       "createdAt": "2026-12-08T02:07:42Z",
@@ -533558,9 +533558,9 @@
       "number": 16963,
       "head": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
       "sourceNumber": 16963,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIDGDaQ",
       "createdAt": "2026-12-08T02:25:08Z",
@@ -533578,9 +533578,9 @@
       "number": 16963,
       "head": "002dd6687126a764a5ba8e5bdb945f50d2b4a8e2",
       "sourceNumber": 16963,
-      "owner": "Agent",
-      "claimed": false,
-      "overdue": true,
+      "owner": "root",
+      "claimed": true,
+      "overdue": false,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABIDGDcg",
       "createdAt": "2026-12-08T02:25:08Z",
@@ -535402,13 +535402,13 @@
       "checkedAt": "2026-12-08T18:59:03.707884+00:00",
       "mergeabilityCheckedAt": "2026-12-08T18:59:03.707884+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "6e9b36738876584499c7580c6920ccd5853844a0",
-        "disposition": "Ayush approved exact 6e9b367388 in review 6186889865. The source remains open; fvoznika and konstantin-s-bogom are already requested. Fresh First Pass 3916, main 56454 and maintainer approval are pending. Source/systrap/KVM evidence remains scoped; the recorded default/broad performance stability hold and all independent decisions remain.",
-        "nextAction": "Follow the existing native checks/reviewer requests and separately authorized default/broad performance work. Ayush approval does not clear the independent control hold. No duplicate request, source/reply change or unchanged retry."
+        "sourceHead": "591a2ce80a39012cfa4d1e987ede22109048c580",
+        "disposition": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests. Resume the independent performance gate when a changed input addresses control instability."
       },
       "conflictObservedSince": "2026-12-08T11:40:08.217144+00:00"
     },
@@ -535450,13 +535450,13 @@
       "checkedAt": "2026-12-08T18:59:03.707884+00:00",
       "mergeabilityCheckedAt": "2026-12-08T18:59:03.707884+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "f3c5819f7c41eeca4fdadffeebfda55bed2989f1",
-        "disposition": "Published the approved RACK recovery update. GitHub reports mergeable and DCO passed. Five focused tests and the 24-pair benchmark apply to the identical tree. Reviewers were notified.",
-        "nextAction": "Follow upstream checks and existing review requests."
+        "sourceHead": "79900ef1d9340909c36add978a9b13605e28db60",
+        "disposition": "Rebased while retaining both RACK tests. The targeted suite passed and the reviewer notice is posted.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests."
       },
       "conflictObservedSince": "2026-12-08T18:59:03.707884+00:00"
     },
@@ -535810,13 +535810,13 @@
       "checkedAt": "2026-12-08T18:59:05.946086+00:00",
       "mergeabilityCheckedAt": "2026-12-08T18:59:05.946086+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
-        "disposition": "Rebased and normalized three new Apache license URLs. BuildBuddy header and governance checks passed on the exact published tree.",
-        "nextAction": "Follow existing maintainer requests on the green head."
+        "sourceHead": "a6784ff2318b45e7dd924b33f6a5af6651b57495",
+        "disposition": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
+        "nextAction": "Follow exact-head CI and existing reviewer requests."
       },
       "conflictObservedSince": "2026-12-08T12:43:51.281582+00:00"
     },
@@ -545450,7 +545450,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "pr:17128": {
@@ -546007,7 +546007,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "pr:17284": {
@@ -546555,7 +546555,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "pr:17568": {
@@ -548146,7 +548146,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:partition-local-shard-rotation": {
@@ -548155,7 +548155,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:runtime-native-test": {
@@ -548164,7 +548164,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:runtime-discovery-stderr": {
@@ -548173,7 +548173,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:runtime-shard-log-summary": {
@@ -548182,7 +548182,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:bazel-python-release": {
@@ -548191,7 +548191,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -548200,7 +548200,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:plugin-release-staging": {
@@ -548209,7 +548209,7 @@
         "since": "2026-12-07T20:07:58.403+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -548218,7 +548218,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -548227,7 +548227,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -548236,7 +548236,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -548245,7 +548245,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -548254,7 +548254,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -548263,7 +548263,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     },
     "branch:x-tools-analyzer-stack": {
@@ -548272,7 +548272,7 @@
         "since": "2026-12-07T02:47:10.473Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T19:05:59.814959+00:00"
+        "observedAt": "2026-12-08T19:21:14.714042+00:00"
       }
     }
   },
