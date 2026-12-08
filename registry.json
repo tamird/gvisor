@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:25:28.375585+00:00",
+    "updatedAt": "2026-12-08T14:40:34.062584+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,44 @@
     }
   ],
   "nodes": [
+    {
+      "id": "branch:lisafs-communicator-ownership",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/lisafs-communicator-ownership",
+      "head": "5b718964d4e539778e82a381d522e9583e74fb96",
+      "title": "Keep LISAFS communicator ownership local to each RPC",
+      "url": "https://github.com/tamird/gvisor/commit/5b718964d",
+      "group": "analysis",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T14:40:34.062584+00:00",
+      "summary": "The channel and socket branches defer cleanup where they acquire their communicator, removing the Checklocks force annotation.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "5b718964d4e539778e82a381d522e9583e74fb96",
+        "observedAt": "2026-12-08T14:40:34.062584+00:00",
+        "disposition": "All 11 LISAFS tests and NoGo targets passed. Independent review found no blockers. Both workloads passed their same-source stability controls and detected no timing difference.",
+        "nextAction": "Tamir reviews the standalone source. Root opens the upstream PR after approval.",
+        "recheckCondition": "Tamir’s decision or a changed source prerequisite.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/82bfdf29-f591-456d-9caf-16a5a3d5efe3",
+          "https://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e",
+          "https://app.buildbuddy.io/invocation/8d6c58ae-6824-434c-a65a-9c1394b398ea",
+          "https://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "baseHead": "78acc7acc9a0a988c2326cef75bda80f69c59723",
+        "head": "5b718964d4e539778e82a381d522e9583e74fb96",
+        "url": "https://github.com/tamird/gvisor/commit/5b718964d",
+        "requestedAt": "2026-12-08T14:40:34.062584+00:00",
+        "title": "Keep LISAFS communicator ownership local to each RPC",
+        "summary": "Open the one-commit LISAFS precursor?",
+        "body": "The two RPC paths defer cleanup at acquisition, removing the force annotation. All 11 LISAFS and NoGo targets passed, independent review found no blockers, and both A/A controls passed.\n\n```text\nSendRecv-2                                      7.880µ ± 2%   7.820µ ± 3%  ~ (p=0.440 n=24)\nRubyNoOpTest/page_cache.dirty/filesystem.bindfs-2  556.5m ± 4%   560.4m ± 2%  ~ (p=0.455 n=24)\n```\n\nhttps://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e\nhttps://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c"
+      }
+    },
     {
       "id": "pr:17098",
       "type": "pr",
@@ -99754,7 +99792,7 @@
       "ref": "research/unix-listener-readiness-current",
       "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
       "summary": "Current source 1a322dca25 is natively APPROVED and exactly matches open import #17304’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
-      "updatedAt": "2026-11-26T07:25:22.110658+00:00",
+      "updatedAt": "2026-12-08T14:40:34.062584+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -99813,9 +99851,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
-        "observedAt": "2026-11-09T20:14:05+00:00",
-        "disposition": "Current source 1a322dca25 is natively APPROVED and exactly matches open import #17304’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
-        "nextAction": "Root follows existing import #17304 and coordinates with its importing owner before any same-tree DCO rewrite. Preserve current source, review history and independent technical checks; do not push the export branch or request duplicate reapproval.",
+        "observedAt": "2026-12-08T14:40:34.062584+00:00",
+        "disposition": "Ryan closed import #17304 unmerged. First Pass 1035 failed during pipeline upload and has no public log. Ayush’s findings bind the current source: propagate blocking accept’s registration error and preserve EOPNOTSUPP for datagram socketpair listen.",
+        "nextAction": "Address both findings and qualify existing Unix listener tests. Preserve the current PR head and approvals while preparing the amendment.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1a322dca2",
           "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
@@ -99823,7 +99861,7 @@
           "https://github.com/google/gvisor/pull/17304",
           "https://github.com/gvisor/gvisor/pull/17304"
         ],
-        "recheckCondition": "Current import lifecycle/source binding changes, substantive reviewer feedback, or explicit importing-owner coordination.",
+        "recheckCondition": "A qualified amendment or new maintainer feedback.",
         "currentDCOAudit": {
           "number": 17170,
           "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
@@ -115897,7 +115935,7 @@
       "group": "tests",
       "status": "open",
       "head": "28488bf158719287735a39e601d9e6b819181a0e",
-      "updatedAt": "2026-12-07T21:42:12.098+00:00",
+      "updatedAt": "2026-12-08T14:40:34.062584+00:00",
       "summary": "Rebased in 4cfea9710 onto deb6b3ea1.\n\nTwo UDP syscall suites skip their broadcast and multicast tests when only loopback is available. This patch creates an addressed bridge without ports in a private network namespace. The corrected mixed build passed 146 ARM64 cases and eight AMD64 cases without skips. Two earlier ARM64 IPv4 controls each passed 38 cases. On the standalone commit, one AMD64 systrap case completed 11 restores from nonempty checkpoints. Its Bazel test exited 0 with a passing TestResult and XML. The reporting script looked for the wrong BEP finish identifier and marked the job failed. KVM execution is unverified.",
       "evidence": [
         {
@@ -115943,9 +115981,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "28488bf158719287735a39e601d9e6b819181a0e",
-        "observedAt": "2026-12-07T21:42:12.098+00:00",
-        "disposition": "First Pass 4289 executes the syscall targets but rejects the two socket buffer warnings because d6f0d4762 added the PERF prefix. The narrow candidate regex matches the two observed forms and rejects wrong device, category, errno, size, and trailing text.",
-        "nextAction": "Fix the debugger-delayed create/start namespace ownership before source review. The existing one-line PERF repair passed both live UDP fixtures.",
+        "observedAt": "2026-12-08T14:40:34.062584+00:00",
+        "disposition": "Both UDP systrap directfs targets passed with and without the debugger delay on the first shared-namespace revision. The successor preserves SIGTERM and host-limit setup and is in qualification.",
+        "nextAction": "Consume qualification and review the two corrections before presenting the amendment.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4cfea9710",
           "https://github.com/google/gvisor/pull/17283",
@@ -115958,7 +115996,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1577#01a1eae0-949c-48f9-9ca1-219661d081f9"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Debugger-path qualification or reviewer clarification.",
+        "recheckCondition": "The qualification ends or GitHub receives new feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -115983,11 +116021,9 @@
           }
         ],
         "candidate": {
-          "head": "15dffd4a8d21fc6a458a1fb3825a17ac58668e32",
-          "url": "https://github.com/tamird/gvisor/commit/15dffd4a8",
-          "failure": "https://buildkite.com/gvisor/first-pass/builds/4289",
-          "qualification": "https://app.buildbuddy.io/invocation/196a9fee-33c7-44e5-8790-20144c0674a2",
-          "debuggerFeedback": "https://github.com/gvisor/gvisor/pull/17283#discussion_r4831994255"
+          "head": "528d8078eeb162b2b9bb407753b5a9583a69ab5c",
+          "url": "https://github.com/tamird/gvisor/commit/528d8078e",
+          "previousQualification": "https://app.buildbuddy.io/invocation/cbf04989-9c28-45f0-9b22-5b09762af83d"
         }
       },
       "number": 17283,
@@ -150746,13 +150782,13 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...70f9860d4",
       "group": "analysis",
       "status": "Revising force-removal precursors after review",
-      "updatedAt": "2026-12-08T01:30:03.482Z",
+      "updatedAt": "2026-12-08T14:40:34.062584+00:00",
       "summary": "The cgroup freeze-credit precursor passed strict NoGo in the hermetic qualification. It is already on #18280, where First Pass and DCO are green and three maintainer requests are active. The earlier EROFS tests and strict NoGo also passed.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
         "sourceHead": "70f9860d445c726d83686ee56a077b6ff84e03b8",
-        "observedAt": "2026-12-08T07:17:08.331Z",
+        "observedAt": "2026-12-08T14:40:34.062584+00:00",
         "disposition": "The cgroup freeze-credit precursor passed strict NoGo in the hermetic qualification. It is already on #18280, where First Pass and DCO are green and three maintainer requests are active. The earlier EROFS tests and strict NoGo also passed.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
@@ -150779,7 +150815,7 @@
           "https://github.com/gvisor/gvisor/pull/18280",
           "https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9"
         ],
-        "nextAction": "Advance the standalone LISAFS precursor through its existing functional and performance gates. Reuse settled cgroup and EROFS evidence and follow native review on #18280.",
+        "nextAction": "Follow the standalone LISAFS ownership review and reuse settled cgroup and EROFS evidence.",
         "recheckCondition": "A prerequisite review or source change, or a new candidate ready for the final combined gate.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
