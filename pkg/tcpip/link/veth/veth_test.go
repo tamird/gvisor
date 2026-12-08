@@ -67,9 +67,12 @@ func TestWritePacket(t *testing.T) {
 
 		netProto = 55
 		nicID    = 5
+		peerMTU  = 1500
 	)
 
-	veth1, veth2 := veth.NewPair(1500, veth.DefaultBacklogSize)
+	veth1, veth2 := veth.NewPair(peerMTU, veth.DefaultBacklogSize)
+	defer veth1.Close()
+	veth1.SetMTU(3000)
 	veth1.SetLinkAddress(localLinkAddr)
 	veth2.SetLinkAddress(remoteLinkAddr)
 
@@ -83,14 +86,22 @@ func TestWritePacket(t *testing.T) {
 	veth2Ethernet := ethernet.New(veth2)
 	veth2Ethernet.Attach(sink)
 
-	if err := s.WritePacketToRemote(nicID, remoteLinkAddr, netProto, buffer.Buffer{}); err != nil {
-		t.Fatalf("s.WritePacketToRemote(%d, %s, _): %s", nicID, remoteLinkAddr, err)
+	// The peer admits space for a VLAN tag even on an untagged frame.
+	const maxPayloadSize = peerMTU + 4
+	for _, size := range []int{maxPayloadSize + 1, maxPayloadSize} {
+		data := buffer.MakeWithData(make([]byte, size))
+		if err := s.WritePacketToRemote(nicID, remoteLinkAddr, netProto, data); err != nil {
+			t.Fatalf("s.WritePacketToRemote with %d-byte payload: %s", size, err)
+		}
 	}
 	pkt := <-sink.ch
 	if pkt == nil {
 		t.Fatal("expected to read a packet")
 	}
 
+	if got := pkt.Data().Size(); got != maxPayloadSize {
+		t.Errorf("forwarded payload size = %d, want %d", got, maxPayloadSize)
+	}
 	eth := header.Ethernet(pkt.LinkHeader().Slice())
 	pkt.DecRef()
 	if got := eth.SourceAddress(); got != localLinkAddr {
