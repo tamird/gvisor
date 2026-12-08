@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:00:12.941913+00:00",
+    "updatedAt": "2026-12-08T14:09:12.888793+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -255,15 +255,31 @@
       "group": "bazel",
       "status": "open",
       "summary": "Approved and published. The fallback preserves the verified digest and is used by the hermetic LLVM musl backend. GitHub denied the native reviewer request.",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "nextAction": "Follow CI and reviewer feedback at the published head.",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "nextAction": "After Tamir reviews the amendment, publish it and reply to Fabian.",
+        "recheckCondition": "Tamir’s decision or a changed upstream head.",
         "evidence": [
-          "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533"
-        ]
+          "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533",
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/1036#discussion_r4840039068",
+          "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b"
+        ],
+        "observedAt": "2026-12-08T14:09:12.888793+00:00",
+        "disposition": "Fabian asked for the Bazel mirror. Its archive matches the existing SHA-256 pin. The fork amendment adds the mirror."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+        "head": "3c59fb2013d5e85781444954979a6e421839cb0b",
+        "url": "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b",
+        "requestedAt": "2026-12-08T14:09:12.888793+00:00",
+        "title": "Add the Bazel mirror for musl",
+        "summary": "Amend hermetic-llvm #1036 to 3c59fb201?",
+        "body": "Fabian requested the Bazel mirror. I downloaded its archive and verified it matches the pinned SHA-256.",
+        "reviewCommand": "git range-diff 13be0035d^! 3c59fb201^!"
       }
     },
     {
@@ -620,18 +636,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
-        "observedAt": "2026-12-08T13:58:59.645534+00:00",
-        "disposition": "GitHub reports a conflict. The reviewed rebase preserves the default-off selector and #17444’s musl settings. The enabled build reached the TLDK action, where the remote worker lacked GLIBC_2.27 for the Bazel-provided make.",
-        "nextAction": "Qualify the enabled build on a compatible worker before publishing the rebase.",
-        "recheckCondition": "A worker with a compatible host libc is verified.",
+        "observedAt": "2026-12-08T14:09:12.888793+00:00",
+        "disposition": "The rebased selector passes analysis. The enabled TLDK build fails on the default worker because Bazel make requires GLIBC_2.27. Running the foreign make action on a compatible driver passed that boundary but DPDK compilation still failed.",
+        "nextAction": "Compare the DPDK failure with landed #17444 using the same toolchain and driver. Preserve the verified selector result.",
+        "recheckCondition": "DPDK failure is isolated to the base or the rebased source.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/3781dd979",
-          "https://app.buildbuddy.io/invocation/70e639ea-9153-43f4-bb7b-d22a9099a6ed"
+          "https://app.buildbuddy.io/invocation/70e639ea-9153-43f4-bb7b-d22a9099a6ed",
+          "https://app.buildbuddy.io/invocation/0399f24c-3af7-4e4d-af0e-6dd22758e0ef"
         ]
       },
-      "updatedAt": "2026-12-08T13:58:59.645534+00:00",
+      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -122282,7 +122299,7 @@
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T14:00:12.941913+00:00",
+      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122297,10 +122314,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Simplify the typed-array encoding and decoding by removing legacy format accommodations. Preserve round-trip fidelity for the new encoding, including floating-point bit patterns.",
+        "nextAction": "Consume the two terminal test results. Qualify performance using the wire engine after verifying stable placement.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:00:12.941913+00:00",
-        "recheckCondition": "A simplified patch is ready for targeted state tests, source review and exact-source performance qualification.",
+        "observedAt": "2026-12-08T14:09:12.888793+00:00",
+        "recheckCondition": "Exact-source state suite results or a verified stable wire-mode benchmark worker.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122319,7 +122336,9 @@
           "https://app.buildbuddy.io/invocation/1594c58e-1fd4-46a8-9f16-96bafe1617b0",
           "https://app.buildbuddy.io/invocation/be37dccc-e160-4356-ab71-ecd45c27f276",
           "https://github.com/tamird/gvisor/commit/13c230755",
-          "https://app.buildbuddy.io/invocation/e8ba3935-ab17-4153-a664-971748f923b6"
+          "https://app.buildbuddy.io/invocation/e8ba3935-ab17-4153-a664-971748f923b6",
+          "https://github.com/tamird/gvisor/commit/4fcd40124",
+          "https://github.com/tamird/gvisor/actions/runs/48077957950"
         ],
         "attentionDispositions": [
           {
@@ -122344,7 +122363,7 @@
             }
           }
         ],
-        "disposition": "Withdrawn revision 5dbaad09d preserved legacy state-array wire encodings. Tamir confirmed that preserving the old format is outside the requirements for this change."
+        "disposition": "The fork candidate copies float and complex arrays at their encoded width and removes the old cross-width restore paths and encoding-equality test. Existing round-trip assertions cover exact NaN bits. The first revision passed the AMD64 state suite. Exact-source AMD64 and ARM64 checks are in progress for the scalar cleanup."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
