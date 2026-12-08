@@ -57,8 +57,6 @@ def _runtime_test_impl(ctx):
     if ctx.file.image_archive:
         # The worker image installs iptables and related tools under sbin.
         providers.append(RunEnvironmentInfo(environment = {
-            # All physical partitions reproduce the installed target's shard offset.
-            "GVISOR_TEST_SHARD_KEY": "//%s:%s" % (ctx.label.package, ctx.attr.image),
             "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         }))
     return providers

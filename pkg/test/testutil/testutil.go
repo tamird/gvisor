@@ -864,25 +864,20 @@ func TestIndicesForShard(numTests int) ([]int, error) {
 		}
 	}
 
-	// Combine with the partitions.
-	partitionSize := shardTotal
-	shardTotal = (*totalPartitions) * shardTotal
-	shardIndex = partitionSize*(*partition-1) + shardIndex
-
-	// Calculate!
-	offset := 0
-	key, ok := os.LookupEnv("GVISOR_TEST_SHARD_KEY")
-	if !ok {
-		key, ok = os.LookupEnv("TEST_TARGET")
-	}
-	if ok {
+	// Rotate shards within each partition. Partition targets may have
+	// different labels, so a label-specific rotation must not move tests
+	// across partitions.
+	if target, ok := os.LookupEnv("TEST_TARGET"); ok {
 		h := fnv.New32a()
-		h.Write([]byte(key))
-		offset = int(h.Sum32() % uint32(shardTotal))
+		h.Write([]byte(target))
+		offset := int(h.Sum32() % uint32(shardTotal))
+		shardIndex = (shardIndex - offset + shardTotal) % shardTotal
 	}
 
+	shardIndex += shardTotal * (*partition - 1)
+	shardTotal *= *totalPartitions
 	var indices []int
-	for i := (shardIndex - offset + shardTotal) % shardTotal; i < numTests; i += shardTotal {
+	for i := shardIndex; i < numTests; i += shardTotal {
 		indices = append(indices, i)
 	}
 	return indices, nil
