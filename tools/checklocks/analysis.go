@@ -579,9 +579,8 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 			} else {
 				pc.checkFunctionCall(call, tf, &nlff, ls)
 				if len(pc.inlineHelpers) != 0 && !callPreservesGuardIdentity(tf) {
-					// Named call facts cover lock effects, not arbitrary writes.
-					// A later callback must reload its guard from unknown memory.
-					ls.forgetStoredValues()
+					// Named call facts cover lock effects, not writes through arguments.
+					ls.forgetCallMemory(call.Common().Args)
 				}
 			}
 		} else {
