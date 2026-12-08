@@ -675,6 +675,13 @@ unexecuted work; other validation evidence is still required. The
 Other repositories, `buildkite/pipeline`, and independently observed failures
 keep their existing treatment.
 
+During reviewers’ active hours, prioritize new substantive feedback and return
+ready revisions or replies while reviewers are available. Assign independent
+items to distinct owners in existing checkouts and give each qualification run
+one completion observer. Use the existing off-hours sweep for broad CI,
+conflict, dependency and housekeeping checks. Record the exact feedback link,
+reviewed head, decision, owner and next action in the existing PR follow-up.
+
 Record an assigned top-level comment in the existing PR `followup` as
 `actionableComment: {head, commentId, url}`, with its assigned `owner`. For a
 submitted review body, add `kind: "review"` and use the review’s ID and URL.
