@@ -155,7 +155,6 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 	}
 	args := append([]string{
 		"--shared-root=" + d.root,
-		"--sidecar-usage-policy=STRICT",
 		"--debug",
 		"--debug-log=" + filepath.Join(logDir, "runsc.%TEST%.%TIMESTAMP%.%COMMAND%.log"),
 		"--allow-suid",
@@ -251,7 +250,7 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 		return fmt.Errorf("wrong daemon: data root=%q, default runtime=%q", info.DockerRootDir, info.DefaultRuntime)
 	}
 	log.Printf("Private Docker %s, runtime=%s, storage=%s, cgroup=%s/%s, root=%s", info.ServerVersion, info.DefaultRuntime, info.Driver, info.CgroupDriver, info.CgroupVersion, info.DockerRootDir)
-	log.Printf("Declared runsc=%s, strict sidecars=%s", runsc, sidecars)
+	log.Printf("Declared runsc=%s, sidecars=%s", runsc, sidecars)
 	for _, archive := range inputs.Images {
 		if err := loadImageArchive(archive); err != nil {
 			return err
