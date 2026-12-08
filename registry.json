@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T05:29:44.592Z",
+    "updatedAt": "2026-12-08T05:32:39.066Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -121929,8 +121929,8 @@
       "url": "https://github.com/google/gvisor/pull/17472",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
-      "summary": "Exact approved c7fa3456b7 delivered at 73cf9dbdba with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4089 passed. Existing qualification and independent conditions remain source-bound. Float32/Complex64 NaN payload and signed-zero preservation qualified; replacement description measurements and artifact links were published and byte-verified.",
+      "updatedAt": "2026-12-08T05:32:39.066Z",
+      "summary": "Ayush approved the exact checkpoint encoding head. DCO, First Pass and the full pipeline pass. Lucas and Parth remain requested.",
       "evidence": [
         {
           "label": "Published single-commit PR #17472",
@@ -121976,10 +121976,10 @@
       "followup": {
         "sourceHead": "73cf9dbdbad6c6c5ee3310e50f26ad0e6b7f1237",
         "owner": "root",
-        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/17472. Retain existing source-bound performance, hardware and review conditions.",
+        "nextAction": "Follow current maintainer reviews and exact upstream landing.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-20T23:27:51.953187+00:00",
-        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
+        "observedAt": "2026-12-08T05:32:39.066Z",
+        "recheckCondition": "Another review, CI change or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17472",
           "https://github.com/tamird/gvisor/commit/6827c2cfbc7102549d4ea74eb602516db2635a16",
@@ -122005,7 +122005,7 @@
         ],
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-05T22:33:37.567886+00:00",
-        "disposition": "Exact approved source delivered with normal signature and DCO; native MERGEABLE/REVIEW_REQUIRED, initial checks pending/running.",
+        "disposition": "Ayush approved the exact checkpoint encoding head. DCO, First Pass and the full pipeline pass. Lucas and Parth remain requested.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "currentCandidateProgress": {
           "candidatePrefix": "c7fa3456b7",
@@ -147981,8 +147981,8 @@
       "url": "https://github.com/google/gvisor/pull/18235",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T22:26:43.812180+00:00",
-      "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass 4062 passed; fresh cgroupv2 boot_test passed in 2.2 seconds.",
+      "updatedAt": "2026-12-08T05:32:39.066Z",
+      "summary": "DCO and First Pass pass. Etienne’s native review request is verified for the boot fixture change, alongside the existing requests.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -148006,8 +148006,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18235 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Follow review and landing, then recheck the shared-slice qualification dependency separately from timing isolation.",
+        "recheckCondition": "New review, changed native gate or a merge.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "e30c98f090d29e1d897c430048a53584e19f2907",
@@ -148021,7 +148021,9 @@
         "freshCgroupV2BootProof": {
           "job": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b",
           "result": "boot_test PASS fresh 2.2 seconds"
-        }
+        },
+        "observedAt": "2026-12-08T05:32:39.066Z",
+        "disposition": "DCO and First Pass pass. Etienne’s native review request is verified for the boot fixture change, alongside the existing requests."
       }
     },
     {
