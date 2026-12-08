@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T05:47:58.953Z",
+    "updatedAt": "2026-12-08T06:05:19.405Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -73089,14 +73089,15 @@
       "followup": {
         "sourceHead": "d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Root follows the exact-head First Pass failure. DCO and GitHub Actions passed. Lint and unrelated Buildkite jobs exited 80; the sampled Lint job returned no public log. Establish the failure cause or a supported same-head retry before changing source. Existing review requests remain open.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:04:48.755399+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
+        "observedAt": "2026-12-08T06:05:19.405Z",
+        "recheckCondition": "A readable exact-build diagnostic, supported retry, new exact-head status, or substantive review feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16784",
           "https://github.com/tamird/gvisor/commit/6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
-          "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038"
+          "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
+          "https://buildkite.com/gvisor/first-pass/builds/1490"
         ]
       },
       "dcoAmendment": {
@@ -73201,18 +73202,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "9db87a5d7eebdc69926b4cb14c97e1071c504925",
-        "observedAt": "2026-11-17T19:04:48.755399+00:00",
+        "observedAt": "2026-12-08T06:05:19.405Z",
         "disposition": "Approved amendment published",
-        "nextAction": "Follow the public checks and maintainer review on the published revision. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Root follows the exact-head First Pass failure. DCO and GitHub Actions passed. Lint and unrelated Buildkite jobs exited 80; the sampled Lint job returned no public log. Establish the failure cause or a supported same-head retry before changing source. Existing review requests remain open.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16841",
           "https://github.com/tamird/gvisor/commit/f8ca88ad9",
           "https://github.com/gvisor/gvisor/pull/16841",
           "https://github.com/tamird/gvisor/commit/482746b1ef7a77982f3d4f0c043031b16833f5c0",
-          "https://github.com/tamird/gvisor/commit/9db87a5d7eebdc69926b4cb14c97e1071c504925"
+          "https://github.com/tamird/gvisor/commit/9db87a5d7eebdc69926b4cb14c97e1071c504925",
+          "https://buildkite.com/gvisor/first-pass/builds/1504"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "A readable exact-build diagnostic, supported retry, new exact-head status, or substantive review feedback."
       },
       "dcoAmendment": {
         "oldHead": "482746b1ef7a77982f3d4f0c043031b16833f5c0",
