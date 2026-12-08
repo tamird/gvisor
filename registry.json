@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:47:50.672Z",
+    "updatedAt": "2026-12-08T07:48:53.590Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -121919,10 +121919,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Root follows the legacy float32/complex64 A/A batch (command 79633). Tamir can review exact source in parallel. Publication requires approval and resolved performance qualification.",
+        "nextAction": "Root retains identical-binary A/A and all functional results. Resume candidate comparison only with materially better-controlled worker placement. Tamir can review the exact source in parallel.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T07:47:50.672Z",
-        "recheckCondition": "Completion of the existing A/A batch, Tamir's decision, changed public head, or maintainer feedback.",
+        "observedAt": "2026-12-08T07:48:53.590Z",
+        "recheckCondition": "Verified quieter placement, Tamir’s decision, changed public head, or maintainer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -121936,7 +121936,8 @@
           "https://github.com/tamird/gvisor/commit/5dbaad09d",
           "https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a",
           "https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0",
-          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591"
+          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591",
+          "https://app.buildbuddy.io/invocation/56ae9176-f466-4ab0-810d-a5f0ce352c46"
         ],
         "attentionDispositions": [
           {
@@ -121994,7 +121995,7 @@
         "requestedAt": "2026-12-08T07:47:50.672Z",
         "title": "Preserve signaling NaNs in primitive state arrays",
         "summary": "Review the #17471 repair on 5dbaad09d.",
-        "body": "The rebase exposed an outdated Complex64 type constraint. The repair preserves float32 and complex64 bits at their original widths, matching the landed scalar change. All 15 state and NoGo targets passed on each architecture. Independent source review found no blockers. Source review can proceed while root completes the legacy-array performance check. The PR will be updated after your approval and the required validation.\n\nAMD64 https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a\nARM64 https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0",
+        "body": "The rebase exposed an outdated Complex64 type constraint. The repair preserves float32 and complex64 bits at their original widths, matching the landed scalar change. All 15 state and NoGo targets passed on each architecture. Independent source review found no blockers. In the same-binary control, one float32 encode pair differed by 53%. Source review can proceed. Publication requires a stable performance comparison on better-controlled placement.\n\nAMD64 https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a\nARM64 https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0\nA/A https://app.buildbuddy.io/invocation/56ae9176-f466-4ab0-810d-a5f0ce352c46",
         "reviewCommand": "git range-diff 2dd1673c1^! 5dbaad09d^!"
       }
     },
