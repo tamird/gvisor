@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T00:27:16.847Z",
+    "updatedAt": "2026-12-08T00:36:48.174Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -103820,8 +103820,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T23:44:46.388Z",
-      "summary": "Rebased the same patch onto master after First Pass 4336 timed out in three different generated map cases. The new base includes #18189 map-test deduplication. GitHub verified the new head is mergeable and First Pass has started.",
+      "updatedAt": "2026-12-08T00:36:48.174Z",
+      "summary": "First Pass 4367 passed on the exact rebased head after picking up #18189. GitHub reports mergeable with review requests outstanding.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -103930,6 +103930,10 @@
         {
           "label": "Verified rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17208#issuecomment-7499740382"
+        },
+        {
+          "label": "First Pass 4367 passed on the rebased head",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4367"
         }
       ],
       "settledReviews": [
@@ -103975,8 +103979,8 @@
         "owner": "root",
         "sourceHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
         "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "Rebased the same patch onto master after First Pass 4336 timed out in three different generated map cases. The new base includes #18189 map-test deduplication. GitHub verified the new head is mergeable and First Pass has started.",
-        "nextAction": "Follow First Pass on the new head and existing reviewer requests.",
+        "disposition": "First Pass 4367 passed on the exact rebased head after picking up #18189. GitHub reports mergeable with review requests outstanding.",
+        "nextAction": "Follow outstanding reviewer requests on the rebased head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -104032,7 +104036,7 @@
           "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Required checks finish, reviewer feedback arrives, or the head changes.",
+        "recheckCondition": "Reviewer feedback, required-check regression, or a head change.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -104682,7 +104686,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-07T23:44:46.388Z",
+        "curatedAt": "2026-12-08T00:36:48.174Z",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -138105,14 +138109,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T22:23:51.412Z",
-      "summary": "Approved and conflicting at ce03236ee5. #18189 merged. #18235 has green First Pass and awaits review. Upstream #17240 removed the per-block address bounds this patch uses, so the encoder change needs adaptation and renewed validation.",
+      "updatedAt": "2026-12-08T00:36:48.174Z",
+      "summary": "Fork candidate 587561c24 adapts array growth to the object-level ranges introduced by #17240. State unit and graph suites, the stacked boot test, and the added cross-block alias check passed. The approved public head still conflicts. #18235 review and fresh matched performance validation remain open.",
       "followup": {
         "owner": "root",
         "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "Approved and conflicting at ce03236ee5. #18189 merged. #18235 has green First Pass and awaits review. Upstream #17240 removed the per-block address bounds this patch uses, so the encoder change needs adaptation and renewed validation.",
-        "nextAction": "After #18235 lands, adapt the growth logic to the object-level range, verify the existing state tests and compare affected checkpoint performance.",
-        "recheckCondition": "#18235 lands, or #16874 receives new exact-head feedback.",
+        "disposition": "Fork candidate 587561c24 adapts array growth to the object-level ranges introduced by #17240. State unit and graph suites, the stacked boot test, and the added cross-block alias check passed. The approved public head still conflicts. #18235 review and fresh matched performance validation remain open.",
+        "nextAction": "Keep the qualified fork source. Establish stable matched timings against its parent using the earlier narrow/wide workload and an existing broad checkpoint benchmark. Follow #18235 landing.",
+        "recheckCondition": "#18235 lands, benchmark environment admits the control, or the public source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -138138,7 +138142,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-12-07T22:23:51.412Z",
+        "curatedAt": "2026-12-08T00:36:48.174Z",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -138537,6 +138541,18 @@
         {
           "label": "Fresh combined state and boot tests",
           "url": "https://app.buildbuddy.io/invocation/cbaa0919-c6bc-49bf-8f33-03f4a8f60c1a"
+        },
+        {
+          "label": "Array-growth candidate on object-level ranges",
+          "url": "https://github.com/tamird/gvisor/commit/587561c24"
+        },
+        {
+          "label": "State and boot tests on fork integration",
+          "url": "https://app.buildbuddy.io/invocation/7ec51976-5943-47d8-9061-ff9359c806b2"
+        },
+        {
+          "label": "Cross-block, partial-block, and overlap cases passed",
+          "url": "https://app.buildbuddy.io/invocation/86523ce6-658d-4e6b-a7c5-084a21adc4cf"
         }
       ],
       "reviewDecision": "REVIEW_REQUIRED",
