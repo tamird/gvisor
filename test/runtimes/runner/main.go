@@ -23,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	"gvisor.dev/gvisor/pkg/test/dockerutil"
 	"gvisor.dev/gvisor/pkg/test/testutil"
 	"gvisor.dev/gvisor/test/runtimes/runner/lib"
 )
@@ -43,9 +44,13 @@ var (
 func main() {
 	testing.Init()
 	flag.Parse()
+	os.Exit(dockerutil.RunTests(run))
+}
+
+func run() int {
 	if *lang == "" || *image == "" {
 		fmt.Fprintf(os.Stderr, "lang and image flags must not be empty\n")
-		os.Exit(1)
+		return 1
 	}
 	proctorSettings := lib.ProctorSettings{
 		Runner:            "test/runtimes/proctor/proctor_bin",
@@ -59,7 +64,7 @@ func main() {
 		excludeFilter, err := lib.ExcludeFilter(*excludeFile)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error getting exclude list: %s\n", err.Error())
-			os.Exit(1)
+			return 1
 		}
 		filter = excludeFilter
 	}
@@ -72,5 +77,5 @@ func main() {
 			return tests[test]
 		}
 	}
-	os.Exit(lib.RunTests(*lang, fmt.Sprintf("runtimes/%s", *image), filter, *batchSize, *timeout, proctorSettings))
+	return lib.RunTests(*lang, fmt.Sprintf("runtimes/%s", *image), filter, *batchSize, *timeout, proctorSettings)
 }

@@ -263,6 +263,16 @@ DOCKER_HUB_REGISTRIES = [
     "index.docker.io",
 ]
 
+# Public AMD64 image for images/runtimes/php8.5.11.
+img_pull(
+    name = "test_runtime_php_amd64",
+    digest = "sha256:d39b395906d819848f39fe53b73d8fc55485ba452bf7c506d36406a83a4ab64b",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/php8.5.11_x86_64",
+    tag = "f12222e8515dede0",
+)
+
 img_pull(
     name = "test_alpine",
     digest = "sha256:b276d875eeed9c7d3f1cfa7edb06b22ed22b14219a7d67c52c56612330348239",

@@ -1,4 +1,4 @@
-load("//test/runtimes:defs.bzl", "runtime_test")
+load("//test/runtimes:defs.bzl", "owned_runtime_tests", "runtime_test")
 load("//tools:defs.bzl", "bzl_library", "more_shards", "most_shards")
 
 package(
@@ -34,6 +34,14 @@ runtime_test(
     shard_count = more_shards,
 )
 
+owned_runtime_tests(
+    name = "php8.5.11",
+    archive = "//images:php_runtime_archive",
+    lang = "php",
+    partitions = 2,
+    shard_count = more_shards,
+)
+
 runtime_test(
     name = "python3.12.3",
     exclude_file = "exclude/python.csv",
@@ -45,5 +53,8 @@ bzl_library(
     name = "defs_bzl",
     srcs = ["defs.bzl"],
     visibility = ["//visibility:private"],
-    deps = ["//tools:defs_bzl"],
+    deps = [
+        "//tools:defs_bzl",
+        "@bazel_skylib//lib:shell",
+    ],
 )
