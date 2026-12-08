@@ -282,8 +282,13 @@ check_clang_tidy() {
       echo "lint: run tools/gen_compile_commands.py to create it" >&2
       return 1
     fi
+    # clang-tidy parses the compilation database with Clang's driver.
+    local -a database_options=(
+      "${BAZEL_OPTIONS[@]+"${BAZEL_OPTIONS[@]}"}"
+      --extra_toolchains=@llvm//toolchain:all
+    )
     python3 "${REPO_DIR}/tools/gen_compile_commands.py" --bazel="${BAZEL[*]}" \
-      --bazel-options="${BAZEL_OPTIONS[*]+"${BAZEL_OPTIONS[*]}"}" >&2
+      --bazel-options="${database_options[*]}" >&2
   fi
   local clang_tidy
   clang_tidy="$(install_clang_tidy)"
