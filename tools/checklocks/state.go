@@ -500,13 +500,9 @@ func (l *lockState) load(inst *ssa.UnOp) {
 
 const interfaceMapEntryPrefix = "{map-entry:"
 
-func (l *lockState) mapEntryPrefix(m ssa.Value) string {
-	base, _ := l.valueAndObject(m)
-	return fmt.Sprintf("%s%q:", interfaceMapEntryPrefix, base)
-}
-
 func (l *lockState) interfaceMapEntry(m, key ssa.Value) string {
-	return l.mapEntryPrefix(m) + l.mapKey(key) + "}"
+	base, _ := l.valueAndObject(m)
+	return fmt.Sprintf("%s%q:%s}", interfaceMapEntryPrefix, base, l.mapKey(key))
 }
 
 func (l *lockState) loadMapEntry(inst *ssa.Lookup) {
@@ -523,28 +519,23 @@ func (l *lockState) storeMapEntry(inst *ssa.MapUpdate) {
 		addr := l.interfaceMapEntry(inst.Map, inst.Key)
 		key, obj := l.valueAndObject(inst.Value)
 		value := valueIdentity{key: key, object: obj, mapKey: l.specialMapKey(inst.Value, maxMapKeyDepth)}
-		// A different symbolic key can still refer to the same entry.
-		l.forgetMapEntries(l.mapEntryPrefix(inst.Map))
+		// Different symbolic maps and keys can still refer to the same entry.
+		l.forgetMapEntries()
 		l.modify()
 		l.hasMapEntries = true
 		l.stored[addr] = value
 	}
 }
 
-func (l *lockState) forgetMapEntry(addr string) {
-	l.modify()
-	l.stored[addr] = valueIdentity{key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1))}
-}
-
 // forgetMapEntries invalidates storage without changing already loaded values.
-func (l *lockState) forgetMapEntries(prefix string) {
+func (l *lockState) forgetMapEntries() {
 	if !l.hasMapEntries {
 		return
 	}
 	l.modify()
 	for addr := range l.stored {
-		if strings.HasPrefix(addr, prefix) {
-			l.forgetMapEntry(addr)
+		if strings.HasPrefix(addr, interfaceMapEntryPrefix) {
+			l.stored[addr] = valueIdentity{key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1))}
 		}
 	}
 }

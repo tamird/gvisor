@@ -295,26 +295,27 @@ func testStoredInterfaceMapKey(locks map[any]*sync.Mutex, s *struct{ key any }) 
 	locks[s.key].Unlock()
 }
 
-func testUpdatedInterfaceMapEntry(locks map[any]*sync.Mutex, key any, other *sync.Mutex) {
+func testUpdatedInterfaceMapEntry(locks, alias map[any]*sync.Mutex, key any, original, other *sync.Mutex) {
+	locks[key] = original
 	mu, _ := locks[key]
 	mu.Lock()
-	locks[key] = other
+	alias[key] = other
 	locks[key].Unlock() // +checklocksfail
 	mu.Unlock()
 }
 
-func testRemovedInterfaceMapEntry(locks map[any]*sync.Mutex, key any) {
+func testRemovedInterfaceMapEntry(locks, alias map[any]*sync.Mutex, key any) {
 	mu := locks[key]
 	mu.Lock()
-	delete(locks, key)
+	delete(alias, key)
 	locks[key].Unlock() // +checklocksfail
 	mu.Unlock()
 }
 
-func testClearedInterfaceMapEntry(locks map[any]*sync.Mutex, key any) {
+func testClearedInterfaceMapEntry(locks, alias map[any]*sync.Mutex, key any) {
 	mu := locks[key]
 	mu.Lock()
-	clear(locks)
+	clear(alias)
 	locks[key].Unlock() // +checklocksfail
 	mu.Unlock()
 }
