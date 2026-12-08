@@ -41,9 +41,9 @@ type valueIdentity struct {
 	key    string
 	object types.Object
 
-	// interfaceKey preserves the boxed value separately from the mutex
-	// identity, which can be shared by pointers boxed under different types.
-	interfaceKey string
+	// mapKey preserves value-changing operations and boxing separately
+	// from mutex identity.
+	mapKey string
 
 	// Boolean facts are retained only for values loaded from private locals.
 	boolean      bool
@@ -316,9 +316,7 @@ func (l *lockState) store(addr ssa.Value, v ssa.Value) {
 		l.forgetContents(addrKey)
 	}
 	value := valueIdentity{key: key, object: obj, boolean: boolean && known, knownBoolean: known}
-	if types.IsInterface(v.Type()) {
-		value.interfaceKey = l.interfaceMapKey(v)
-	}
+	value.mapKey = l.specialMapKey(v)
 	l.stored[addrKey] = value
 }
 
@@ -349,8 +347,7 @@ func (l *lockState) storeValue(dst string, value valueIdentity, typ types.Type) 
 	if st, ok := typ.Underlying().(*types.Struct); ok {
 		for field := range st.Fields() {
 			src := fieldKey(value.key, field)
-			l.loadKeyAndObject(src, field)
-			l.storeValue(fieldKey(dst, field), l.stored[src], field.Type())
+			l.storeValue(fieldKey(dst, field), l.loadValue(src, field), field.Type())
 		}
 	}
 	l.modify()
@@ -374,8 +371,7 @@ func (l *lockState) snapshot(src string, obj types.Object, typ types.Type) value
 		// value distinct from mutable source storage nonetheless.
 		return valueIdentity{key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1)), object: obj}
 	default:
-		l.loadKeyAndObject(src, obj)
-		return l.stored[src]
+		return l.loadValue(src, obj)
 	}
 }
 
@@ -445,8 +441,13 @@ func (l *lockState) booleanValue(v ssa.Value) (bool, bool) {
 
 // loadKeyAndObject resolves loads from both SSA addresses and guard paths.
 func (l *lockState) loadKeyAndObject(key string, obj types.Object) (string, types.Object) {
+	value := l.loadValue(key, obj)
+	return value.key, value.object
+}
+
+func (l *lockState) loadValue(key string, obj types.Object) valueIdentity {
 	if value, ok := l.stored[key]; ok {
-		return value.key, value.object
+		return value
 	}
 	value := valueIdentity{key: fmt.Sprintf("*(%s)", key), object: obj}
 	if l.unknownMemory {
@@ -454,7 +455,7 @@ func (l *lockState) loadKeyAndObject(key string, obj types.Object) (string, type
 	}
 	l.modify()
 	l.stored[key] = value
-	return value.key, value.object
+	return value
 }
 
 // load snapshots the value when the instruction executes. A deferred argument
@@ -620,42 +621,50 @@ func (l *lockState) indexKey(v ssa.Value) string {
 	return key
 }
 
-// interfaceMapKey identifies the evaluated interface value. Boxing preserves
-// the concrete type as part of map equality, even when the locking operation
-// itself would resolve to the same underlying mutex.
-func (l *lockState) interfaceMapKey(v ssa.Value) string {
+func (l *lockState) mapKey(v ssa.Value) string {
+	if key := l.specialMapKey(v); key != "" {
+		return key
+	}
+	key, _ := l.valueAndObject(v)
+	return key
+}
+
+// specialMapKey retains value operations that mutex identity can ignore.
+func (l *lockState) specialMapKey(v ssa.Value) string {
 	switch x := l.bound(v).(type) {
 	case *ssa.MakeInterface:
-		operand := l.bound(x.X)
-		var key string
-		switch value := operand.(type) {
-		case *ssa.Const:
-			if value.Value != nil {
-				key = value.Value.ExactString()
-			}
-		case *ssa.Convert, *ssa.MultiConvert:
-			// Unlike mutex identity, key equality cannot discard a
-			// conversion that may change the operand's value.
-			key = fmt.Sprintf("{value:%d}", l.valueIDs.idFor(operand))
-		default:
-			key, _ = l.valueAndObject(operand)
-		}
-		return fmt.Sprintf("{box:%d:%q}", l.valueIDs.typeID(operand.Type()), key)
+		return fmt.Sprintf("{box:%d:%q}", l.valueIDs.typeID(x.X.Type()), l.mapKey(x.X))
 	case *ssa.ChangeInterface:
-		return l.interfaceMapKey(x.X)
+		return l.specialMapKey(x.X)
+	case *ssa.ChangeType:
+		return l.specialMapKey(x.X)
+	case *ssa.Convert:
+		return l.convertedMapKey(x.X, x.Type())
+	case *ssa.MultiConvert:
+		return l.convertedMapKey(x.X, x.Type())
+	case *ssa.BinOp:
+		return fmt.Sprintf("{bin:%s:%q:%q}", x.Op, l.mapKey(x.X), l.mapKey(x.Y))
+	case *ssa.Const:
+		if x.Value == nil {
+			return "{nil}"
+		}
+		return x.Value.ExactString()
 	case *ssa.UnOp:
-		if value, ok := l.loaded[x]; ok && value.interfaceKey != "" {
-			return value.interfaceKey
+		if x.Op == token.MUL {
+			return l.loaded[x].mapKey
+		}
+		if x.Op != token.ARROW {
+			return fmt.Sprintf("{unary:%s:%q}", x.Op, l.mapKey(x.X))
 		}
 	case *ssa.Field:
 		key, field := l.fieldStorage(x.X, x.Field)
-		l.loadKeyAndObject(key, field)
-		if value := l.stored[key]; value.interfaceKey != "" {
-			return value.interfaceKey
-		}
+		return l.loadValue(key, field).mapKey
 	}
-	key, _ := l.valueAndObject(v)
-	return fmt.Sprintf("{interface:%q}", key)
+	return ""
+}
+
+func (l *lockState) convertedMapKey(v ssa.Value, dst types.Type) string {
+	return fmt.Sprintf("{convert:%d:%d:%q}", l.valueIDs.typeID(v.Type()), l.valueIDs.typeID(dst), l.mapKey(v))
 }
 
 func (l *lockState) fieldStorage(base ssa.Value, index int) (string, types.Object) {
@@ -717,7 +726,7 @@ func (l *lockState) valueAndObject(v ssa.Value) (string, types.Object) {
 		s, _ := l.valueAndObject(x.X)
 		index := l.bound(x.Index)
 		if types.IsInterface(index.Type()) {
-			return fmt.Sprintf("%s[%s]", s, l.interfaceMapKey(index)), nil
+			return fmt.Sprintf("%s[%s]", s, l.mapKey(index)), nil
 		}
 		i, _ := l.valueAndObject(index)
 		return fmt.Sprintf("%s[%s]", s, i), nil
