@@ -61,6 +61,13 @@ single_version_override(
     patches = ["//tools:benchmark-umbrella-exports.patch"],
 )
 
+# Qualification pin for https://github.com/fmeum/with_cfg.bzl/pull/281.
+git_override(
+    module_name = "with_cfg.bzl",
+    commit = "2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
+    remote = "https://github.com/tamird/with_cfg.bzl",
+)
+
 ### LLVM
 # TODO(https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec):
 # Drop this patch once the musl mirrors are in a module release.
