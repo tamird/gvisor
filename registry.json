@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:14:17.730Z",
+    "updatedAt": "2026-12-08T01:22:33.523Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84399,8 +84399,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-07T11:13:58+00:00",
-      "summary": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
+      "updatedAt": "2026-12-08T01:22:33.523Z",
+      "summary": "The callback checker is mergeable, DCO and First Pass passed, and GitHub confirms review requests for Ayush and Nikita.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -84641,26 +84641,15 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Exact #16868 148324dfb1 recovered FirstPass4060 SUCCESS; DCO green and existing nybidari request retained. Prior checkout-only3983 failure stays historical. #14361 waits actual merge; no duplicate source decision or outreach.",
-        "nextAction": "Follow current-head CI and maintainer feedback on #16868.",
+        "disposition": "The callback checker is mergeable, DCO and First Pass passed, and GitHub confirms review requests for Ayush and Nikita.",
+        "nextAction": "Follow the existing native review requests.",
         "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "observedAt": "2026-12-07T11:13:58+00:00",
+        "observedAt": "2026-12-08T01:22:33.523Z",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16868#pullrequestreview-5866611889",
-          "https://github.com/gvisor/gvisor/pull/16868",
-          "https://github.com/tamird/gvisor/commit/d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-          "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-          "https://github.com/tamird/gvisor/commit/e2b94ed8e44ee7851d394057b1f0cc028971c8ad",
-          "https://github.com/tamird/gvisor/actions/runs/46650208210/artifacts/15489128229",
-          "https://github.com/tamird/gvisor/actions/runs/46650214102/artifacts/15489757813",
-          "https://github.com/tamird/gvisor/actions/runs/46650219270/artifacts/15488793867",
-          "https://buildkite.com/gvisor/first-pass/builds/3983",
-          "https://github.com/tamird/gvisor/commit/6d0179a5896f2c7a08df49447022a62de5809ec9",
-          "https://github.com/gvisor/gvisor/pull/16868#issuecomment-7426631357",
-          "https://buildkite.com/gvisor/first-pass/builds/3983#01a24338-17a9-4bbd-8e1d-1c3773f1905f"
+          "https://github.com/gvisor/gvisor/pull/16868"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "recheckCondition": "New review, source change, or required CI regression.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -139661,13 +139650,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "First Pass 4356 and DCO passed on 4aa3c262c. GitHub reports mergeable with reviewers requested. Fork integration with #18257 passed the Checklocks fixture.",
-      "updatedAt": "2026-12-07T23:56:31.457Z",
+      "summary": "Ayush found that captured interface keys can conflate changed entries, while separate reads of an unchanged interface field can fail to match. b1021b348 passed the focused fixture, but independent review found that computed keys and opaque writes still need a sound identity boundary.",
+      "updatedAt": "2026-12-08T01:22:33.523Z",
       "followup": {
         "owner": "root",
-        "disposition": "First Pass 4356 and DCO passed on 4aa3c262c. GitHub reports mergeable with reviewers requested. Fork integration with #18257 passed the Checklocks fixture.",
-        "nextAction": "Follow outstanding reviewer requests and native landing.",
-        "recheckCondition": "New review, required-check regression, or head change.",
+        "disposition": "Ayush found that captured interface keys can conflate changed entries, while separate reads of an unchanged interface field can fail to match. b1021b348 passed the focused fixture, but independent review found that computed keys and opaque writes still need a sound identity boundary.",
+        "nextAction": "Fix evaluated key identity for repeated computations and keep mutable aliases conservative across unmodeled writes. Qualify supported positive and negative cases before requesting source review.",
+        "recheckCondition": "Corrected fixture results and independent soundness review.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140126,7 +140115,13 @@
           "FirstPass": "Pending/running at owner handoff; normal root follow-up",
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
+        "observedAt": "2026-12-08T01:22:33.523Z",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833701403",
+          "https://github.com/tamird/gvisor/commit/b1021b348",
+          "https://app.buildbuddy.io/invocation/457e3d9a-0034-4853-bdfd-dc61d35f866d"
+        ]
       },
       "settledReviews": [
         {
