@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T05:36:19.472Z",
+    "updatedAt": "2026-12-08T05:47:58.953Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132714,7 +132714,13 @@
           "analysisEvidence": "Unconfigured query found 725 KVM syscall variants, 724 nonmanual, all with the same test.* KVM worker properties as smoke and no other syscall targets with them. BuildBuddy aquery found all eight representative AMD64 KVM TestRunner shards use Pool=gvisor-kvm, root/OCI/network off; systrap uses the same Linux platform without that pool; shared CppCompile has zero dedicated properties.",
           "limits": "Action-graph analysis only. No managed action or device workload executed and no VM provisioned.",
           "owner": "root",
-          "gpuContract": "The maintained workload lane stages images and runs Docker with registered runc and gVisor runtimes. The OCI/CDI pilot validates device visibility and direct CUDA execution. The maintained tests need an isolated Docker endpoint and declared image inputs. The COS driver catalog test instead needs a versioned image inventory and driver metadata."
+          "gpuContract": "The maintained workload lane stages images and runs Docker with registered runc and gVisor runtimes. The OCI/CDI pilot validates device visibility and direct CUDA execution. The maintained tests need an isolated Docker endpoint and declared image inputs. The COS driver catalog test instead needs a versioned image inventory and driver metadata.",
+          "arm64PilotExclusion": {
+            "head": "76c73b0eeab2ca34abc4d1b98a7ccd0792ed9016",
+            "evidence": "https://app.buildbuddy.io/invocation/dfc0b331-71ac-4ccc-b0ea-dd6bc0b3744a",
+            "result": "The pilot ARM64 wildcard matrix excludes runsc_kvm. Analysis selected the representative systrap test and excluded its KVM counterpart. No test executed.",
+            "nextAction": "Keep ARM64 KVM outside the pilot until compatible worker capacity is funded."
+          }
         },
         "scopedExecutorSupplierBuild": {
           "owner": "root",
@@ -133051,7 +133057,7 @@
           "nextAction": "Review an enforcing configuration that admits runsc self-reexec with the intended isolation before attempting real device smoke tests.",
           "recheckCondition": "A reviewed rootless runtime configuration addresses the disconnected executable path under enforcement.",
           "spend": "Existing $10 total Spot-only pilot ceiling; no new spend or access grant.",
-          "activePilotHead": "7e648ac37bc6e6cec7aaa331f6e76d3638d37a62",
+          "activePilotHead": "76c73b0eeab2ca34abc4d1b98a7ccd0792ed9016",
           "bootstrapProof": "The active fork verifies the retained image payload checksum and requires its configured enforcing AppArmor profile before fetching executor credentials. Bash and embedded Python syntax passed; Terraform files are byte-identical to the prepared private bootstrap.",
           "observedAt": "2026-12-07T14:09:15+00:00",
           "hostedDriverPreflight": {
@@ -133165,7 +133171,7 @@
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
         }
       },
-      "updatedAt": "2026-12-07T13:45:40+00:00",
+      "updatedAt": "2026-12-08T05:47:58.953Z",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -133696,6 +133702,10 @@
         {
           "label": "Hosted driver hardware and AppArmor admission",
           "url": "https://app.buildbuddy.io/invocation/639e0f14-8da0-485e-84b7-393b18cc71fb"
+        },
+        {
+          "label": "ARM64 pilot matrix excludes KVM in analysis",
+          "url": "https://app.buildbuddy.io/invocation/dfc0b331-71ac-4ccc-b0ea-dd6bc0b3744a"
         }
       ],
       "additionalReviews": []
