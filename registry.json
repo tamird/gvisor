@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:53:53.815Z",
+    "updatedAt": "2026-12-08T04:01:43.830Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -3901,28 +3901,20 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
-      "summary": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed First Pass 4067 passed. No duplicate outreach or source decision.",
+      "updatedAt": "2026-12-08T04:01:43.830Z",
+      "summary": "The equivalent rebase is live and mergeable. It preserves the upstream tmpfs symlink handling. Both tmpfs and VFS unit and NoGo targets passed. Etienne’s changes-requested state and request remain.",
       "followup": {
         "owner": "root",
-        "sourceHead": "3a3b58292ea539521982d081322112a431df334e",
-        "observedAt": "2026-12-03T20:54:44.547592+00:00",
-        "disposition": "Exact #14343 3a3b58292 has Ayush APPROVED review6203391668; Etienne changes-requested state and existing request remain. Renewed FirstPass4067/Pipeline56559 pending. No duplicate outreach or source decision.",
-        "nextAction": "Root follows retained Etienne review and renewed native CI on unchanged source; no duplicate request or retry.",
+        "sourceHead": "867ced6b08992f428e30f82e5c11b01bf4fb21f5",
+        "observedAt": "2026-12-08T04:01:43.830Z",
+        "disposition": "The equivalent rebase is live and mergeable. It preserves the upstream tmpfs symlink handling. Both tmpfs and VFS unit and NoGo targets passed. Etienne’s changes-requested state and request remain.",
+        "nextAction": "Follow current-head native CI and Etienne’s review.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/14343#discussion_r4506829771",
-          "https://github.com/google/gvisor/pull/14343#pullrequestreview-5818560303",
-          "https://github.com/google/gvisor/pull/14343#discussion_r4260325076",
-          "https://github.com/gvisor/gvisor/pull/14343",
-          "https://github.com/tamird/gvisor/commit/c84ba767743ce2c96109a89f234d234485b3a230",
-          "https://github.com/tamird/gvisor/commit/fe7a0f8e0b2e9201849722166041682662e0d21e",
-          "https://github.com/gvisor/gvisor/pull/14343#discussion_r4790247705",
-          "https://github.com/tamird/gvisor/actions/runs/47187292139",
-          "https://github.com/tamird/gvisor/actions/runs/47187322986",
-          "https://github.com/gvisor/gvisor/pull/14343#discussion_r4791331975"
+          "https://app.buildbuddy.io/invocation/7294eb58-a190-4235-9f23-9225c5631e11",
+          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7505408301"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "An exact-head check completes or either reviewer responds.",
+        "recheckCondition": "New current-head CI or substantive review feedback.",
         "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4",
         "currentPublishedChecks": {
@@ -3948,7 +3940,7 @@
           }
         }
       },
-      "head": "3a3b58292ea539521982d081322112a431df334e",
+      "head": "867ced6b08992f428e30f82e5c11b01bf4fb21f5",
       "evidence": [
         {
           "label": "TMPFS guard and unguarded control on AMD64 and ARM64",
