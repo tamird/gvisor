@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T11:41:52.131Z",
+    "updatedAt": "2026-12-08T11:58:16.299Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -185,6 +185,27 @@
     }
   ],
   "nodes": [
+    {
+      "id": "pr:17098",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 17098,
+      "url": "https://github.com/google/gvisor/pull/17098",
+      "title": "runsc: preserve cumulative per-container CPU accounting",
+      "group": "runtime",
+      "status": "open",
+      "updatedAt": "2026-12-08T11:58:16.299Z",
+      "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "dd46ab9670093dcdb82c794d93ff9cc8d25d6772",
+        "nextAction": "Follow author response and exact-head First Pass. Re-review the changed findings and current-head steady-state performance evidence.",
+        "recheckCondition": "Author replies or revises source, or required First Pass completes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17098#pullrequestreview-6239856102"
+        ]
+      }
+    },
     {
       "id": "pr:18311",
       "type": "pr",
@@ -461,11 +482,12 @@
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
         "observedAt": "2026-12-08T04:09:08.615Z",
         "disposition": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change.",
-        "nextAction": "Follow active maintainers’ review; deliver the approved dependent build-owner change after landing.",
-        "recheckCondition": "A new review, CI change, or exact upstream merge.",
-        "curatedAt": "2026-12-07T22:44:29.440Z"
+        "nextAction": "Ryan and Etienne approved and the maintainer gate, First Pass, and main Buildkite passed on 6a5d519a1. Follow the actual merge, then reconcile the tested #18261 dependency stack.",
+        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
+        "curatedAt": "2026-12-07T22:44:29.440Z",
+        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T04:09:08.615Z",
+      "updatedAt": "2026-12-08T11:58:16.299Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -8997,7 +9019,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Use the identical Node manifest already exposed by #17971 for the upstream stack. Trim the fixture and reduce repeated shard log output, then qualify the actual full configurations before replacing CI selection.",
+        "nextAction": "Consume full PHP suite result, preserving both filesystem modes and all shard outcomes. Reuse the existing Node pin from #17971 and the scoped-client gate when preparing the upstream suite.",
         "recheckCondition": "Recheck on #17971 delivery or CI admission, changed daemon/suite inputs, or the next full qualification result.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
@@ -9024,9 +9046,23 @@
           "source": "https://github.com/tamird/gvisor/commit/24e28f03af",
           "evidence": "https://app.buildbuddy.io/invocation/b395030c-233b-4a1b-adab-1e1ed59d28e0",
           "disposition": "Current-base native suites declare all five pinned images and retain the two filesystem modes. Bazel query verified 128 concrete targets and 912 total declared shards. Ten filtered targets passed on the existing hermetic RBE overlay, and their retained logs confirm the requested case reported success on private runsc in each language and mode. Full coverage pending."
+        },
+        "scopedDockerClients": {
+          "source": "https://github.com/tamird/gvisor/commit/008b17871",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/f31dd1ef-df94-49fb-807a-70c0d1d4084a",
+            "https://app.buildbuddy.io/invocation/2f97955e-7656-44ce-8a6d-da086f7bef9f"
+          ],
+          "disposition": "Scoped Docker connection settings to clients and subprocesses. Both the utility test and a real PHP case passed with intentionally invalid inherited Docker host, context and API values."
+        },
+        "phpFullQualification": {
+          "source": "https://github.com/tamird/gvisor/commit/1326393c9",
+          "evidence": "https://app.buildbuddy.io/invocation/fe05c26b-a017-45ab-a6ea-6d231cea4836",
+          "disposition": "Full DirectFS and goferfs suite remote execution launched on the earlier shared daemon candidate with the short logging change. This run is separate from the qualified scoped-client delta.",
+          "owner": "root"
         }
       },
-      "updatedAt": "2026-12-08T11:22:10.757Z"
+      "updatedAt": "2026-12-08T11:58:16.299Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -27211,19 +27247,20 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "updatedAt": "2026-12-08T11:58:16.299Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
         "sourceHead": "8508c390883def90bdf3a6eba45e305adde84e74",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
-        "nextAction": "Follow current-head required CI and outstanding reviewer requests.",
-        "recheckCondition": "Required check result, review, or source change.",
+        "nextAction": "Etienne approved exact 8508c3908. Ayush and nybidari are already requested; First Pass is green. Follow the second approval and pending required main CI.",
+        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18297",
           "https://github.com/tamird/gvisor/commit/1bf0d4257"
-        ]
+        ],
+        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18297#pullrequestreview-6239745575"
       }
     },
     {
@@ -49155,7 +49192,7 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-08T11:58:16.299Z",
       "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
@@ -49408,7 +49445,7 @@
         "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
         "disposition": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
-        "nextAction": "Root follows the existing Etienne review request and private freestanding adapter integration; react only to changed source/check/review evidence, no duplicate outreach or required-CI rerun.",
+        "nextAction": "Lucas and Etienne approved and the maintainer gate, First Pass, and main Buildkite passed on 0487b60f7. Follow actual merge and the private freestanding adapter/import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -49436,7 +49473,7 @@
           "https://github.com/gvisor/gvisor/pull/16522#discussion_r4682382293",
           "https://github.com/google/gvisor/pull/16522#pullrequestreview-6045601923"
         ],
-        "recheckCondition": "Substantive reviewer/private-adapter feedback or actual current-head source/check change.",
+        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
         "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "implementationOwner": "sidecar_visibility_feedback",
         "qualificationOwner": "approved_rebase_queue",
@@ -50335,7 +50372,8 @@
           "reviewerRequest": "Etienne already requested",
           "privateAdapter": "Open, unchanged",
           "source": "Root retained live read"
-        }
+        },
+        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/16522#pullrequestreview-6239689767"
       },
       "dcoAmendment": {
         "oldHead": "4e034130e26ee192130ec828c5ea135612536f26",
