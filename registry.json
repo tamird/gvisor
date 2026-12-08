@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:17:08.331Z",
+    "updatedAt": "2026-12-08T07:25:38.313Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -73107,18 +73107,19 @@
       "followup": {
         "sourceHead": "b90213102ce960d14acdb99c2f44f3eee3429e70",
         "owner": "root",
-        "nextAction": "Root follows DCO and First Pass on the new, verified native head. Both original and rebased patches match in git range-diff. The reviewer notice is posted. Follow existing requests and release approved dependents when their prerequisite set lands.",
+        "nextAction": "Root follows the native maintainer review and releases approved follow-ups after the complete prerequisite set merges.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T06:07:52.627Z",
-        "recheckCondition": "New exact-head CI result, substantive review feedback, or prerequisite merge.",
+        "observedAt": "2026-12-08T07:25:38.313Z",
+        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16784",
           "https://github.com/tamird/gvisor/commit/6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
           "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
           "https://buildkite.com/gvisor/first-pass/builds/1490",
-          "https://github.com/gvisor/gvisor/pull/16784#issuecomment-7507818456"
+          "https://github.com/gvisor/gvisor/pull/16784#issuecomment-7507818456",
+          "https://buildkite.com/gvisor/first-pass/builds/4411"
         ],
-        "disposition": "Patch-equivalent rebase published to refresh First Pass"
+        "disposition": "The same-patch CI refresh succeeded on the exact public head. DCO and all reported source checks are green. Ayush was added to the existing review requests."
       },
       "dcoAmendment": {
         "oldHead": "6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
@@ -73222,9 +73223,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ce2d8961dbcd56fd8a8cb636f134b2635cfc0682",
-        "observedAt": "2026-12-08T06:07:52.627Z",
-        "disposition": "Patch-equivalent rebase published to refresh First Pass",
-        "nextAction": "Root follows DCO and First Pass on the new, verified native head. Both original and rebased patches match in git range-diff. The reviewer notice is posted. Follow existing requests and release approved dependents when their prerequisite set lands.",
+        "observedAt": "2026-12-08T07:25:38.313Z",
+        "disposition": "The same-patch CI refresh succeeded on the exact public head. DCO and all reported source checks are green. Ayush was added to the existing review requests.",
+        "nextAction": "Root follows the native maintainer review and releases approved follow-ups after the complete prerequisite set merges.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16841",
           "https://github.com/tamird/gvisor/commit/f8ca88ad9",
@@ -73232,10 +73233,11 @@
           "https://github.com/tamird/gvisor/commit/482746b1ef7a77982f3d4f0c043031b16833f5c0",
           "https://github.com/tamird/gvisor/commit/9db87a5d7eebdc69926b4cb14c97e1071c504925",
           "https://buildkite.com/gvisor/first-pass/builds/1504",
-          "https://github.com/gvisor/gvisor/pull/16841#issuecomment-7507819124"
+          "https://github.com/gvisor/gvisor/pull/16841#issuecomment-7507819124",
+          "https://buildkite.com/gvisor/first-pass/builds/4410"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New exact-head CI result, substantive review feedback, or prerequisite merge."
+        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge."
       },
       "dcoAmendment": {
         "oldHead": "482746b1ef7a77982f3d4f0c043031b16833f5c0",
@@ -86572,19 +86574,21 @@
       "number": 16933,
       "followup": {
         "owner": "root",
-        "sourceHead": "dc69062cc3eabdd62732cdabbdf5fcd43dcdc60e",
+        "sourceHead": "0f569cdcb92ad1910bea09b28fa6014ca82b3ad2",
         "providerHead": "dc69062cc3eabdd62732cdabbdf5fcd43dcdc60e",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
-        "disposition": "Approved source published; public checks and review remain",
-        "nextAction": "Follow #16933 checks and maintainer feedback without requesting another decision for this unchanged source. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "observedAt": "2026-12-08T07:25:38.313Z",
+        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted.",
+        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16933",
           "https://github.com/gvisor/gvisor/pull/16933",
           "https://github.com/tamird/gvisor/commit/a795edf944519fde538e137b44875d852fe66e96",
-          "https://github.com/tamird/gvisor/commit/dc69062cc3eabdd62732cdabbdf5fcd43dcdc60e"
+          "https://github.com/tamird/gvisor/commit/dc69062cc3eabdd62732cdabbdf5fcd43dcdc60e",
+          "https://buildkite.com/gvisor/first-pass/builds/4423",
+          "https://github.com/gvisor/gvisor/pull/16933#issuecomment-7509472241"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge."
       },
       "dcoAmendment": {
         "oldHead": "a795edf944519fde538e137b44875d852fe66e96",
@@ -97652,10 +97656,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
-        "disposition": "Upstream lint passed on the published formatting amendment.",
-        "nextAction": "Await maintainer review on the published head. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "sourceHead": "58185638b6cdd4e5891e9404f1a8952809179051",
+        "observedAt": "2026-12-08T07:25:38.313Z",
+        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted.",
+        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
@@ -97663,10 +97667,12 @@
           "https://github.com/google/gvisor/actions/runs/42310119467/job/128209179856",
           "https://github.com/gvisor/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3640ab660307b0548f76087316803748",
-          "https://github.com/tamird/gvisor/commit/a158f02b7f62e87e4feb84271aeda7192cbb1a12"
+          "https://github.com/tamird/gvisor/commit/a158f02b7f62e87e4feb84271aeda7192cbb1a12",
+          "https://buildkite.com/gvisor/first-pass/builds/4422",
+          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7509472029"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge."
       },
       "updatedAt": "2026-11-17T19:04:51.199074+00:00",
       "dcoAmendment": {
@@ -121911,18 +121917,20 @@
         }
       ],
       "followup": {
-        "sourceHead": "2f7b3ff295774ee3c72f8cfba8c195fcc89f7fa2",
+        "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 2f7b3ff295774ee3c72f8cfba8c195fcc89f7fa2; observed 2026-11-17T19:29:29.454062+00:00): build 1591 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-08T07:25:38.313Z",
+        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
           "https://github.com/tamird/gvisor/commit/2f7b3ff295774ee3c72f8cfba8c195fcc89f7fa2",
           "https://buildkite.com/gvisor/first-pass/builds/1591",
-          "https://buildkite.com/gvisor/first-pass/builds/1591#01a1eae1-b57d-49ec-8028-ca829d20abb7"
+          "https://buildkite.com/gvisor/first-pass/builds/1591#01a1eae1-b57d-49ec-8028-ca829d20abb7",
+          "https://buildkite.com/gvisor/first-pass/builds/4424",
+          "https://github.com/gvisor/gvisor/pull/17471#issuecomment-7509472211"
         ],
         "attentionDispositions": [
           {
@@ -121946,7 +121954,8 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
