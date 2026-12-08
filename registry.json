@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T01:22:33.523Z",
+    "updatedAt": "2026-12-08T01:30:03.482Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139650,13 +139650,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "Ayush found that captured interface keys can conflate changed entries, while separate reads of an unchanged interface field can fail to match. b1021b348 passed the focused fixture, but independent review found that computed keys and opaque writes still need a sound identity boundary.",
-      "updatedAt": "2026-12-08T01:22:33.523Z",
+      "summary": "Computed interface keys now use evaluated operands in the fork revision. The updated fixture changes the value without changing its dynamic type. Mutable keys and map entries across unmodeled writes still need a conservative identity boundary.",
+      "updatedAt": "2026-12-08T01:30:03.482Z",
       "followup": {
         "owner": "root",
-        "disposition": "Ayush found that captured interface keys can conflate changed entries, while separate reads of an unchanged interface field can fail to match. b1021b348 passed the focused fixture, but independent review found that computed keys and opaque writes still need a sound identity boundary.",
-        "nextAction": "Fix evaluated key identity for repeated computations and keep mutable aliases conservative across unmodeled writes. Qualify supported positive and negative cases before requesting source review.",
-        "recheckCondition": "Corrected fixture results and independent soundness review.",
+        "disposition": "Computed interface keys now use evaluated operands in the fork revision. The updated fixture changes the value without changing its dynamic type. Mutable keys and map entries across unmodeled writes still need a conservative identity boundary.",
+        "nextAction": "Consume the focused fixture result, then address unmodeled mutations before source review.",
+        "recheckCondition": "BuildBuddy 70536e6f completes or a sound mutation boundary is ready.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140116,11 +140116,10 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T01:22:33.523Z",
+        "observedAt": "2026-12-08T01:30:03.482Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833701403",
-          "https://github.com/tamird/gvisor/commit/b1021b348",
-          "https://app.buildbuddy.io/invocation/457e3d9a-0034-4853-bdfd-dc61d35f866d"
+          "https://app.buildbuddy.io/invocation/70536e6f-abed-4dcc-a596-31f12e95518a"
         ]
       },
       "settledReviews": [
@@ -150041,14 +150040,14 @@
       "url": "https://github.com/tamird/gvisor/compare/24d414c71...70f9860d4",
       "group": "analysis",
       "status": "Revising force-removal precursors after review",
-      "updatedAt": "2026-12-07T21:42:12.098+00:00",
-      "summary": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.\n\nThe freeze-credit prerequisite also passes strict Checklocks with unused suppressions enforced (https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9).",
+      "updatedAt": "2026-12-08T01:30:03.482Z",
+      "summary": "The cgroup freeze-credit precursor passed strict NoGo in the hermetic qualification. It is already on #18280, where First Pass and DCO are green and three maintainer requests are active. The earlier EROFS tests and strict NoGo also passed.",
       "recheckCondition": "Source feedback, prerequisite landing, or an actual changed-input qualification issue.",
       "followup": {
         "owner": "root",
         "sourceHead": "70f9860d445c726d83686ee56a077b6ff84e03b8",
-        "observedAt": "2026-12-07T19:45:28+00:00",
-        "disposition": "EROFS now uses a diagnostic-only ignore for the release, with no runtime change. The EROFS tests and strict NoGo passed.",
+        "observedAt": "2026-12-08T01:30:03.482Z",
+        "disposition": "The cgroup freeze-credit precursor passed strict NoGo in the hermetic qualification. It is already on #18280, where First Pass and DCO are green and three maintainer requests are active. The earlier EROFS tests and strict NoGo also passed.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/24d414c719...58a573da9",
@@ -150070,10 +150069,12 @@
           "https://app.buildbuddy.io/invocation/a84eccf2-86f0-479f-9398-43f6767da136",
           "https://app.buildbuddy.io/invocation/9dbd8daa-48d0-42ab-9daf-b1a072614162",
           "https://app.buildbuddy.io/invocation/de2d3205-b1de-4acc-98d5-dc1a8624e32a",
-          "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7"
+          "https://app.buildbuddy.io/invocation/16265fed-dbb9-4991-b564-d952105277d7",
+          "https://github.com/gvisor/gvisor/pull/18280",
+          "https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9"
         ],
-        "nextAction": "Consume the strict cgroup qualification of the fork stack. Reuse the verified LISAFS and EROFS results when the remaining lock-ownership changes are ready.",
-        "recheckCondition": "Terminal strict cgroup qualification or another prerequisite change.",
+        "nextAction": "Use the settled cgroup and EROFS evidence when assembling the remaining lock-ownership changes. Follow native review on #18280.",
+        "recheckCondition": "A prerequisite review or source change, or a new candidate ready for the final combined gate.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
           "focusedRuntime": "VFS, overlay, pgalloc and sync tests passed.",
