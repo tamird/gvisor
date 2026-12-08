@@ -3831,13 +3831,18 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
                   reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
   };
   ASSERT_THAT(send_frame(100), SyscallSucceedsWithValue(ETH_HLEN + 100));
+  constexpr int kVlanHeadroom = 4;
+  const int last_fitting_payload = kPeerMtu + kVlanHeadroom;
+  const int first_oversized_payload = last_fitting_payload + 1;
+  ASSERT_THAT(send_frame(last_fitting_payload),
+              SyscallSucceedsWithValue(ETH_HLEN + last_fitting_payload));
   // Linux's packet socket can report the forwarding drop to the sender.
-  ASSERT_THAT(send_frame(2000),
-              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + 2000),
+  ASSERT_THAT(send_frame(first_oversized_payload),
+              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + first_oversized_payload),
                     SyscallFailsWithErrno(ENOBUFS)));
   ASSERT_THAT(send_frame(kPeerMtu),
               SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu));
-  for (int payload_size : {100, kPeerMtu}) {
+  for (int payload_size : {100, last_fitting_payload, kPeerMtu}) {
     struct pollfd poll_fd = {.fd = recv_fd.get(), .events = POLLIN};
     ASSERT_THAT(poll(&poll_fd, 1, 5000), SyscallSucceedsWithValue(1));
     ASSERT_THAT(recv(recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
