@@ -99906,9 +99906,9 @@
       "title": "Watch bound Unix sockets only when they listen",
       "group": "runtime",
       "ref": "research/unix-listener-readiness-current",
-      "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
-      "summary": "Amendment published and verified at d3d768c66.",
-      "updatedAt": "2026-12-08T14:48:12.613721+00:00",
+      "head": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
+      "summary": "Patch-equivalent rebase onto master; description matches the commit body. DCO passed, First Pass pending, Ryan notified and re-requested.",
+      "updatedAt": "2026-12-08T21:36:12.121306+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -99953,6 +99953,10 @@
         {
           "label": "Upstream PR #17170",
           "url": "https://github.com/google/gvisor/pull/17170"
+        },
+        {
+          "label": "Reviewer notification for equivalent rebase",
+          "url": "https://github.com/gvisor/gvisor/pull/17170#issuecomment-7531990341"
         }
       ],
       "settledReviews": [
@@ -99999,10 +100003,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
+        "sourceHead": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
         "observedAt": "2026-12-08T14:48:12.613721+00:00",
-        "disposition": "Amendment published and verified at d3d768c66.",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "disposition": "Patch-equivalent rebase onto master; description matches the commit body. DCO passed, First Pass pending, Ryan notified and re-requested.",
+        "nextAction": "Check the datagram test’s discriminating assertion and follow First Pass.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1a322dca2",
           "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
@@ -100016,7 +100020,7 @@
           "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246985",
           "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246998"
         ],
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "recheckCondition": "Exact-head CI completes or the test revision is ready.",
         "currentDCOAudit": {
           "number": 17170,
           "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
@@ -100040,7 +100044,8 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
+        "curatedAt": "2026-12-08T21:36:12.121306+00:00",
+        "stage": "Patch-equivalent rebase onto master; description matches the commit body. DCO passed, First Pass pending, Ryan notified and re-requested."
       }
     },
     {
@@ -196712,5 +196717,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:31:47.037224+00:00"
+  "updatedAt": "2026-12-08T21:36:12.121306+00:00"
 }
