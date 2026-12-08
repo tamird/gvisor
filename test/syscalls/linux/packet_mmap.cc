@@ -449,7 +449,8 @@ TEST(PacketMmapTest, PacketOptionsRequirePacketSocket) {
     socklen_t len = sizeof(stats);
     EXPECT_THAT(getsockopt(sock.get(), SOL_PACKET, PACKET_STATISTICS, &stats,
                            &len),
-                SyscallFailsWithErrno(ENOPROTOOPT));
+                SyscallFailsWithErrno(family == AF_INET ? EOPNOTSUPP
+                                                        : ENOPROTOOPT));
   }
 }
 

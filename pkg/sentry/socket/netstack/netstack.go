@@ -1931,6 +1931,9 @@ func (s *sock) getSockOptIP(t *kernel.Task, ep commonEndpoint, name int, outPtr 
 
 // getSockOptPacket implements linux getsockopt(2) when the level is SOL_PACKET.
 func (s *sock) getSockOptPacket(t *kernel.Task, ep commonEndpoint, name int, outPtr hostarch.Addr, outLen int) (marshal.Marshallable, *syserr.Error) {
+	if s.family == linux.AF_INET {
+		return nil, syserr.ErrNotSupported
+	}
 	if s.family != linux.AF_PACKET {
 		return nil, syserr.ErrProtocolNotAvailable
 	}
