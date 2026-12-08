@@ -53567,9 +53567,13 @@
         {
           "label": "Approved change published",
           "url": "https://github.com/gvisor/gvisor/pull/16594#issuecomment-7532840562"
+        },
+        {
+          "label": "Exact-head First Pass quota rejection",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4589"
         }
       ],
-      "updatedAt": "2026-12-08T22:11:42.720750+00:00",
+      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
       "status": "Approved; awaiting current-source import",
       "summary": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
       "refinement": {
@@ -53587,7 +53591,7 @@
         "sourceHead": "0457ceaff749389c8ab16b1623692cad34b3c813",
         "observedAt": "2026-12-08T20:47:05.610069+00:00",
         "disposition": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
-        "nextAction": "Follow exact-head CI and native review.",
+        "nextAction": "Reuse the exact head for a First Pass retry when author quota is available and the build is terminal.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16594",
           "https://github.com/tamird/gvisor/commit/8d9ce8738115e23dec693545967f2c21124df6df",
@@ -53608,8 +53612,8 @@
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213",
           "https://github.com/tamird/gvisor/commit/f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f"
         ],
-        "recheckCondition": "Required check completes or reviewer responds.",
-        "curatedAt": "2026-12-08T22:11:42.720750+00:00",
+        "recheckCondition": "Quota is refunded or the next applicable UTC quota window starts; confirm no active same-head check.",
+        "curatedAt": "2026-12-08T22:17:51.651897+00:00",
         "projectFeedback": {
           "source": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
           "state": "Optional early-return and regression-coverage suggestions implemented; remaining importing-maintainer/TestSudo integration wait is independent.",
@@ -53657,7 +53661,7 @@
           "head": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
           "check": "SUCCESS"
         },
-        "stage": "Approved amendment published; DCO passed and Ryan was notified and re-requested."
+        "stage": "First Pass denied 23 jobs before agent admission, with coordinator quota exit 80. DCO passed."
       },
       "reapproval": {
         "kind": "content-amendment",
@@ -99945,7 +99949,7 @@
       "ref": "research/unix-listener-readiness-current",
       "head": "75cc8882c45682e9d282bc106fd8579e4aa2609e",
       "summary": "The datagram regression assertion passed on native Linux and fixed systrap. The matched baseline systrap run failed. Ryan’s requested rebase and description update are already published.",
-      "updatedAt": "2026-12-08T21:45:42.881678+00:00",
+      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -99998,6 +100002,10 @@
         {
           "label": "Matched native and baseline/fixed systrap qualification",
           "url": "https://app.buildbuddy.io/invocation/ef78d325-d73d-4a1c-b29f-c88121c79055"
+        },
+        {
+          "label": "First Pass passed after the equivalent rebase",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4582"
         }
       ],
       "settledReviews": [
@@ -151287,15 +151295,23 @@
       "url": "https://github.com/google/gvisor/pull/18330",
       "head": "65a8ceb5aaa2ac2d7f1398f736299fe880cc3d16",
       "ref": "review/clang-tidy-skip-assembly",
-      "updatedAt": "2026-12-08T22:11:42.720750+00:00",
+      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
       "status": "open",
       "summary": "Shared assembly filter for #17067 and #16597. DCO passed; Ryan and Etienne requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "65a8ceb5aaa2ac2d7f1398f736299fe880cc3d16",
-        "nextAction": "Follow exact-head CI and both reviewers.",
-        "recheckCondition": "CI completion, review, or landing."
-      }
+        "nextAction": "Reuse the exact head for a First Pass retry when author quota is available and the build is terminal.",
+        "recheckCondition": "Quota is refunded or the next applicable UTC quota window starts; confirm no active same-head check.",
+        "stage": "First Pass denied 9 jobs before agent admission, with coordinator quota exit 80. DCO passed.",
+        "curatedAt": "2026-12-08T22:17:51.651897+00:00"
+      },
+      "evidence": [
+        {
+          "label": "Exact-head First Pass quota rejection",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4591"
+        }
+      ]
     }
   ],
   "edges": [
@@ -196812,5 +196828,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:11:42.720750+00:00"
+  "updatedAt": "2026-12-08T22:17:51.651897+00:00"
 }
