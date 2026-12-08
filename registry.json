@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T00:36:48.174Z",
+    "updatedAt": "2026-12-08T00:41:53.784Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -138109,14 +138109,14 @@
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T00:36:48.174Z",
-      "summary": "Fork candidate 587561c24 adapts array growth to the object-level ranges introduced by #17240. State unit and graph suites, the stacked boot test, and the added cross-block alias check passed. The approved public head still conflicts. #18235 review and fresh matched performance validation remain open.",
+      "updatedAt": "2026-12-08T00:41:53.784Z",
+      "summary": "The fork adaptation 587561c24 passed state, boot, and cross-block checks. The first 9.3.3 shared-runner benchmark control kept the original six shared-slice variants and the broad graph save. In 12 same-source observations per variant, odd/even median drift reached 2.23%. Within-variant spread reached 117% for graph save. The public head still conflicts, with #18235 and matched performance outstanding.",
       "followup": {
         "owner": "root",
         "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "Fork candidate 587561c24 adapts array growth to the object-level ranges introduced by #17240. State unit and graph suites, the stacked boot test, and the added cross-block alias check passed. The approved public head still conflicts. #18235 review and fresh matched performance validation remain open.",
-        "nextAction": "Keep the qualified fork source. Establish stable matched timings against its parent using the earlier narrow/wide workload and an existing broad checkpoint benchmark. Follow #18235 landing.",
-        "recheckCondition": "#18235 lands, benchmark environment admits the control, or the public source changes.",
+        "disposition": "The fork adaptation 587561c24 passed state, boot, and cross-block checks. The first 9.3.3 shared-runner benchmark control kept the original six shared-slice variants and the broad graph save. In 12 same-source observations per variant, odd/even median drift reached 2.23%. Within-variant spread reached 117% for graph save. The public head still conflicts, with #18235 and matched performance outstanding.",
+        "nextAction": "Retain the existing fixture and repeat the control only after a material placement or isolation change. Follow #18235 review and preserve the qualified functional source.",
+        "recheckCondition": "#18235 lands, isolated timing capacity becomes available, or the exact source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
@@ -138142,7 +138142,7 @@
           "noGoRecords": 1,
           "finalReview": "PASS;actual amendment/reply decision submitted"
         },
-        "curatedAt": "2026-12-08T00:36:48.174Z",
+        "curatedAt": "2026-12-08T00:41:53.784Z",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -138553,6 +138553,10 @@
         {
           "label": "Cross-block, partial-block, and overlap cases passed",
           "url": "https://app.buildbuddy.io/invocation/86523ce6-658d-4e6b-a7c5-084a21adc4cf"
+        },
+        {
+          "label": "Same-source graph and shared-slice timing control",
+          "url": "https://app.buildbuddy.io/invocation/9104d2ec-05e0-425e-ac77-2692d0e7c405"
         }
       ],
       "reviewDecision": "REVIEW_REQUIRED",
