@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:21:58.309Z",
+    "updatedAt": "2026-12-08T10:25:23.441Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140981,9 +140981,9 @@
         "owner": "root",
         "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Exact #18050 ccad3a1d05 retains green DCO/native GitHub validation and workflow-partitioned cache setup, with Milan CHANGES_REQUESTED. FirstPass3954 failed checkpoint KVM hop0 inspection after three cgroupv2 attempts. Source points to existing #17208 printer-boundary candidate; matching KVM/performance remain held. No cache-code or rebase remedy inferred.",
-        "nextAction": "Root follows existing #17208 printer candidate with its performance/KVM/review holds and #18050 reviewer state. Preserve checkpoint failure scope; no duplicate fix, run or rebase cure inferred.",
-        "recheckCondition": "Changed native checks/reviews, checkpoint correctness result or natural recurrence.",
+        "disposition": "Exact #18050 ccad3a1d05 retains green DCO/native GitHub validation and workflow-partitioned cache setup, with Milan CHANGES_REQUESTED. FirstPass3954 failed checkpoint KVM hop0 inspection after three cgroupv2 attempts. Source points to existing #17208 printer-boundary candidate; matching KVM/performance remain held. No cache-code or rebase remedy inferred. Replied to Jing’s cache-key review on the current head: workflow keys separate Governance from Go, Go PR and push jobs are mutually exclusive, and Do jobs differ by architecture. Jing, Ryan and Etienne remain requested.",
+        "nextAction": "Root follows Jing’s response and the existing requests. Preserve the independent checkpoint/KVM failure disposition.",
+        "recheckCondition": "New substantive review, changed native checks, checkpoint correctness result or natural recurrence.",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
@@ -141103,7 +141103,8 @@
         },
         "evidence": [
           "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
-          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126"
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126",
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7513933082"
         ],
         "crossPrCacheAssessment": {
           "result": "Default-branch caches are shared across pull requests; PR-created caches are merge-ref scoped.",
@@ -141141,7 +141142,7 @@
           "nextAction": "Follow substantive native review and actual CI/admission changes. The cross-PR cache question is answered; no duplicate reply, source amendment or cache-write expansion is needed.",
           "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
         },
-        "observedAt": "2026-12-01T01:20:49.383201+00:00",
+        "observedAt": "2026-12-08T10:25:23.441Z",
         "actionableComment": {
           "kind": "comment",
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
