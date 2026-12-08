@@ -123,3 +123,29 @@ func TestTestIndicesForShard(t *testing.T) {
 		t.Errorf("the first test of every target ran on the same shard")
 	}
 }
+
+func TestTestIndicesForShardAcrossTargets(t *testing.T) {
+	defer func(p, tp int) { *partition, *totalPartitions = p, tp }(*partition, *totalPartitions)
+	*totalPartitions = 2
+	t.Setenv("GVISOR_TEST_SHARD_KEY", "//test:shared")
+	t.Setenv("TEST_TOTAL_SHARDS", "1")
+	t.Setenv("TEST_SHARD_INDEX", "0")
+
+	var runs [8]int
+	for p := 1; p <= 2; p++ {
+		*partition = p
+		t.Setenv("TEST_TARGET", fmt.Sprintf("//test:partition_%d", p))
+		indices, err := TestIndicesForShard(len(runs))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, i := range indices {
+			runs[i]++
+		}
+	}
+	for i, n := range runs {
+		if n != 1 {
+			t.Errorf("test %d ran %d times, want 1", i, n)
+		}
+	}
+}
