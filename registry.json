@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:06:15.687Z",
+    "updatedAt": "2026-12-08T07:17:08.331Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -150257,7 +150257,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "70f9860d445c726d83686ee56a077b6ff84e03b8",
-        "observedAt": "2026-12-08T01:30:03.482Z",
+        "observedAt": "2026-12-08T07:17:08.331Z",
         "disposition": "The cgroup freeze-credit precursor passed strict NoGo in the hermetic qualification. It is already on #18280, where First Pass and DCO are green and three maintainer requests are active. The earlier EROFS tests and strict NoGo also passed.",
         "projection": "aa930da5df973369e7acd098c3090b18d6f29852",
         "evidence": [
@@ -150284,7 +150284,7 @@
           "https://github.com/gvisor/gvisor/pull/18280",
           "https://app.buildbuddy.io/invocation/4e343d82-6d03-4db5-b156-c2be3279e9b9"
         ],
-        "nextAction": "Use the settled cgroup and EROFS evidence when assembling the remaining lock-ownership changes. Follow native review on #18280.",
+        "nextAction": "Advance the standalone LISAFS precursor through its existing functional and performance gates. Reuse settled cgroup and EROFS evidence and follow native review on #18280.",
         "recheckCondition": "A prerequisite review or source change, or a new candidate ready for the final combined gate.",
         "qualification": {
           "amd64": "899 regular NoGo targets passed. Manual sanity_nogo emitted its expected printf diagnostic. sanity_test passed independently.",
@@ -150391,6 +150391,15 @@
           "recheckCondition": "Source review or upstream prerequisite landing.",
           "unit": "https://app.buildbuddy.io/invocation/d9c3f9c6-b94f-4ca4-9ea2-519c3180b9c9",
           "syscalls": "https://app.buildbuddy.io/invocation/7af40fbb-3e8c-4c34-b39d-46be710a9be9"
+        },
+        "lisafsPrecursor": {
+          "source": "https://github.com/tamird/gvisor/commit/5b718964d",
+          "qualification": "https://app.buildbuddy.io/invocation/82bfdf29-f591-456d-9caf-16a5a3d5efe3",
+          "baselineAA": "https://app.buildbuddy.io/invocation/41ff12b9-3e03-412c-baa5-0201da38a1ec",
+          "disposition": "The standalone precursor removes the sockMu force by keeping cleanup in each acquisition branch. All 11 LISAFS tests and NoGo targets passed. Identical-binary BenchmarkSendRecv A/A medians were 9.67 and 9.52 μs/RPC, with a maximum paired spread of 18.0%.",
+          "owner": "root",
+          "nextAction": "Keep the functional results. Resume A/A with materially better-controlled worker placement before attempting the candidate comparison. Candidate is fork-only.",
+          "recheckCondition": "Verified quieter placement or substantive review feedback."
         }
       }
     }
