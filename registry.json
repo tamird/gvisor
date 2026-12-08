@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:06:48.516619+00:00",
+    "updatedAt": "2026-12-08T20:13:57.242855+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -399,30 +399,32 @@
       "id": "branch:runtime-discovery-stderr",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/runtime-discovery-stderr",
-      "head": "0d8ca00bae00b3ead69f68d0564c534034899ca0",
-      "title": "Separate discovery output from Docker diagnostics",
-      "url": "https://github.com/tamird/gvisor/commit/0d8ca00bae00b3ead69f68d0564c534034899ca0",
+      "ref": "review/runtime-output-writers",
+      "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+      "title": "Accept output writers in Docker test helpers",
+      "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
       "group": "rbe",
-      "status": "Independent review in progress",
-      "updatedAt": "2026-12-08T20:06:48.516619+00:00",
-      "summary": "ExecTo and LogsTo accept two writers. The review found a failing sink could block exit polling, so the amended path returns the copy error and closes the attachment. Both existing Bazel targets pass with LLVM; the runtime library result was cached.",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T20:13:57.242855+00:00",
+      "summary": "Docker exec and logs accept stdout and stderr writers. Existing buffered calls delegate to the same path. A failed writer returns before exit polling, and cancellation preserves the context error. The real PHP discovery smoke passed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0d8ca00bae00b3ead69f68d0564c534034899ca0",
-        "observedAt": "2026-12-08T12:23:47.766Z",
-        "disposition": "ExecTo and LogsTo accept two writers. The review found a failing sink could block exit polling, so the amended path returns the copy error and closes the attachment. Both existing Bazel targets pass with LLVM; the runtime library result was cached.",
-        "nextAction": "Verify the real Docker discovery call and review the focused error-handling correction before exposing a source decision.",
-        "recheckCondition": "Docker caller validation or final review changes.",
+        "sourceHead": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+        "observedAt": "2026-12-08T20:13:57.242855+00:00",
+        "disposition": "Docker exec and logs accept stdout and stderr writers. Existing buffered calls delegate to the same path. A failed writer returns before exit polling, and cancellation preserves the context error. The real PHP discovery smoke passed.",
+        "nextAction": "Tamir reviews the exact replacement. Root opens the upstream PR after approval.",
+        "recheckCondition": "Tamir’s source decision.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
           "https://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
           "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c",
           "https://app.buildbuddy.io/invocation/1e41228c-0304-43ec-85ce-662a5ab615ff",
           "https://app.buildbuddy.io/invocation/f34b76b9-1467-4a3d-bcf0-3c84c8e22220",
-          "https://app.buildbuddy.io/invocation/06623a2f-2dd6-400b-8323-d8592b020c1f"
+          "https://app.buildbuddy.io/invocation/06623a2f-2dd6-400b-8323-d8592b020c1f",
+          "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
+          "https://github.com/tamird/gvisor/commit/131b7ebb84a904f01f8782e746f8a22e068f8c82"
         ],
-        "curatedAt": "2026-12-08T20:06:48.516619+00:00"
+        "curatedAt": "2026-12-08T20:13:57.242855+00:00"
       },
       "settledReviews": [
         {
@@ -438,7 +440,27 @@
           "outcome": "superseded",
           "at": "2026-12-08T19:57:11.878074+00:00"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "baseHead": "193517736fc95d1c9d414b03ead7b95cdc439cc4",
+        "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+        "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
+        "requestedAt": "2026-12-08T20:13:57.242855+00:00",
+        "title": "Accept output writers in Docker test helpers",
+        "summary": "Open the Docker output writer PR?",
+        "body": "ExecTo and LogsTo take stdout and stderr writers. A failed sink returns before exit polling; cancellation returns the context error. The real PHP DirectFS discovery smoke passed on the existing private Docker fixture, and independent review verified the cancellation fix.\n\nhttps://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
+        "reviewCommand": "git range-diff b76ddb90f^! 4e5702d9f^!"
+      },
+      "refinement": {
+        "before": {
+          "head": "b76ddb90fa5c03072ff6de1a6248e55c65f98d2d"
+        },
+        "after": {
+          "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f"
+        }
+      }
     },
     {
       "id": "branch:runtime-shard-log-summary",
