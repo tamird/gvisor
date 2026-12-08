@@ -4,10 +4,11 @@ load("@com_github_grpc_grpc//bazel:cc_grpc_library.bzl", _cc_grpc_library = "cc_
 load("@com_google_protobuf//bazel:cc_proto_library.bzl", _cc_proto_library = "cc_proto_library")
 load("@rules_cc//cc:cc_rules_extension_support.bzl", _cc_test_rule = "cc_test")
 load("@rules_cc//cc:defs.bzl", _cc_binary = "cc_binary", _cc_library = "cc_library", _cc_test = "cc_test")
-load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_variants", "with_test_architecture")
+load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_rules", "test_architecture_variants")
 
-cc_amd64_test, _cc_amd64_transition = with_test_architecture(_cc_test_rule, "amd64").build()
-cc_arm64_test, _cc_arm64_transition = with_test_architecture(_cc_test_rule, "arm64").build()
+_CC_ARCHITECTURE_TESTS = test_architecture_rules(_cc_test_rule)
+cc_amd64_test = _CC_ARCHITECTURE_TESTS["amd64"]
+cc_arm64_test = _CC_ARCHITECTURE_TESTS["arm64"]
 
 def cc_test(name, architectures = [], **kwargs):
     """Declares a C++ test and optional native architecture variants.
@@ -26,8 +27,9 @@ def cc_test(name, architectures = [], **kwargs):
     test_architecture_variants(
         name,
         architectures,
-        {"amd64": cc_amd64_test, "arm64": cc_arm64_test},
+        _CC_ARCHITECTURE_TESTS,
         kwargs,
+        constrain_test_group = True,
     )
 
 def cc_library(**kwargs):

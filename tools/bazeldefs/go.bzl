@@ -5,8 +5,7 @@ load("@bazel_lib//lib:run_binary.bzl", _run_binary = "run_binary")
 load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_binary = "go_binary", _go_context = "go_context", _go_library = "go_library", _go_path = "go_path", _go_reset_target = "go_reset_target", _go_rule = "go_rule", _go_test = "go_test")
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
 load("//tools/bazeldefs:defs.bzl", "select_arch", "select_system")
-load("//tools/bazeldefs:go_variants.bzl", "go_amd64_test", "go_arm64_test")
-load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_variants")
+load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_rules", "test_architecture_variants")
 
 gazelle = _gazelle
 
@@ -109,10 +108,6 @@ def go_importpath(target):
     """Returns the importpath for the target."""
     return target[GoLibrary].importpath
 
-def go_has_archive(target):
-    """Returns whether the target exposes a compiled Go archive."""
-    return GoArchive in target
-
 def go_source_files(target):
     """Returns the canonical source membership, including source-only embeds."""
     return target[GoInfo].srcs
@@ -189,6 +184,10 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         **kwargs
     )
 
+_GO_ARCHITECTURE_TESTS = test_architecture_rules(_go_test)
+go_amd64_test = _GO_ARCHITECTURE_TESTS["amd64"]
+go_arm64_test = _GO_ARCHITECTURE_TESTS["arm64"]
+
 def go_test(name, static = False, pure = False, library = None, architectures = [], **kwargs):
     """Build a go test.
 
@@ -221,7 +220,7 @@ def go_test(name, static = False, pure = False, library = None, architectures = 
     test_architecture_variants(
         name,
         architectures,
-        {"amd64": go_amd64_test, "arm64": go_arm64_test},
+        _GO_ARCHITECTURE_TESTS,
         kwargs,
     )
 
