@@ -528,11 +528,12 @@ TEST(PacketMmapTest, MmapCopy) {
     // Wait for the kernel to publish frame ownership before reading the ring.
     const auto deadline =
         std::chrono::steady_clock::now() + std::chrono::seconds(10);
-    auto status = __atomic_load_n(&hdr->tp_status, __ATOMIC_ACQUIRE);
+    const std::atomic_ref frame_status(hdr->tp_status);
+    auto status = frame_status.load(std::memory_order_acquire);
     while (!(status & TP_STATUS_USER) &&
            std::chrono::steady_clock::now() < deadline) {
       absl::SleepFor(absl::Milliseconds(1));
-      status = __atomic_load_n(&hdr->tp_status, __ATOMIC_ACQUIRE);
+      status = frame_status.load(std::memory_order_acquire);
     }
     ASSERT_NE(status & TP_STATUS_USER, 0) << "ring frame was not published";
     EXPECT_EQ(status & (TP_STATUS_USER | TP_STATUS_COPY),
@@ -558,7 +559,7 @@ TEST(PacketMmapTest, MmapCopy) {
     } else {
       ASSERT_THAT(received, SyscallFailsWithErrno(EAGAIN));
     }
-    __atomic_store_n(&hdr->tp_status, TP_STATUS_KERNEL, __ATOMIC_RELEASE);
+    frame_status.store(TP_STATUS_KERNEL, std::memory_order_release);
   }
 }
 
