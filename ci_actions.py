@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
-from github_identity import repository_location
+from github_identity import repository_location, repository_url
 
 # These workflows each have a single, non-matrix validation job. For Go,
 # generation and building the exported sources are separate validation steps.
@@ -62,7 +62,7 @@ def _reports(now: datetime) -> dict:
         if row["html_url"] != url or row["repository_url"] != f"https://api.github.com/repos/{REPO}":
             raise ValueError("Flake report does not identify a gVisor issue or PR")
         items.append({"number": number, "kind": "pr" if pull else "issue", "title": row["title"],
-                      "url": url, "state": "merged" if pull and pull.get("merged_at") else row["state"],
+                      "url": repository_url(url), "state": "merged" if pull and pull.get("merged_at") else row["state"],
                       "updatedAt": row["updated_at"]})
     return {"status": "ok", "checkedAt": now.isoformat(), "sample": REPORT_SAMPLE, "windowStart": start,
             "windowEnd": end, "total": total, "hasMore": total > len(items), "items": items}

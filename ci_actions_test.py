@@ -101,6 +101,8 @@ class GitHubActionsRetries(unittest.TestCase):
         reports = state["reports"]
         self.assertEqual((reports["hasMore"], reports["total"], len(reports["items"])), (True, 26, 25))
         self.assertEqual([reports["items"][0]["kind"], reports["items"][-1]["state"]], ["issue", "merged"])
+        self.assertEqual(reports["items"][0]["url"], "https://github.com/google/gvisor/issues/1")
+        self.assertEqual(reports["items"][-1]["url"], "https://github.com/google/gvisor/pull/25")
         self.assertEqual((state["observations"], state["status"], state["requestsUsed"]), ([], "deferred", 1))
 
         with mock.patch.object(ci_actions, "_read", return_value={
