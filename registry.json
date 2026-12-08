@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T15:09:26.002339+00:00",
+    "updatedAt": "2026-12-08T18:16:08.195806+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -253,13 +253,14 @@
       "url": "https://github.com/google/gvisor/pull/18311",
       "group": "runtime",
       "status": "open",
-      "summary": "Approved and published. Boot, focused loopback namespace cases and matched-release RPC passed. Three route classification failures were reproduced on the original parent and remain separately tracked. Ayush and Etienne requested.",
+      "summary": "Amendment published and verified at c0ac8651d.",
       "updatedAt": "2026-12-08T13:30:27.752Z",
+      "head": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
       "followup": {
         "owner": "root",
         "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
-        "nextAction": "Tamir reviews the exact amendment. Root updates #18311 and replies to Ayush after approval.",
-        "recheckCondition": "Tamir decision or native review or head change.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/c8155182-a4a1-40f2-84d2-045a22bb3626",
           "https://app.buildbuddy.io/invocation/d0312592-2480-4acd-b399-f0bdd9916185",
@@ -267,20 +268,7 @@
           "https://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5"
         ],
         "observedAt": "2026-12-08T12:30:44.818Z",
-        "disposition": "Ayush found a host family-conversion regression. The amendment is ready for source review."
-      },
-      "head": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
-        "head": "7e732d5183ec4dc6977877f023bd21d4f3044f20",
-        "url": "https://github.com/tamird/gvisor/commit/7e732d5183ec4dc6977877f023bd21d4f3044f20",
-        "requestedAt": "2026-12-08T12:30:44.818Z",
-        "title": "Preserve the host address family in runsc routes",
-        "summary": "Amend #18311 to 7e732d518?",
-        "body": "An IPv6-width mapped destination could turn into an IPv4 default. Only unmap prefixes with a 32-bit mask and preserve the gateway width supplied by netlink. The mapped address regression and sandbox NoGo passed on AMD64 RBE. Independent source review passed.\n\nhttps://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5",
-        "reviewCommand": "git range-diff a60e848e7^! 7e732d518^!"
+        "disposition": "Amendment published and verified at c0ac8651d."
       }
     },
     {
@@ -292,32 +280,20 @@
       "url": "https://github.com/hermeticbuild/hermetic-llvm/pull/1036",
       "group": "bazel",
       "status": "open",
-      "summary": "Approved and published. The fallback preserves the verified digest and is used by the hermetic LLVM musl backend. GitHub denied the native reviewer request.",
+      "summary": "Amendment published and verified at 3c59fb201.",
       "updatedAt": "2026-12-08T14:15:10.027991+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "nextAction": "After Tamir reviews the amendment, publish it and reply to Fabian.",
-        "recheckCondition": "Tamir’s decision or a changed upstream head.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533",
           "https://github.com/hermeticbuild/hermetic-llvm/pull/1036#discussion_r4840039068",
           "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b"
         ],
         "observedAt": "2026-12-08T14:15:10.027991+00:00",
-        "disposition": "Fabian asked for the Bazel mirror. Its archive matches the existing SHA-256 pin. The fork amendment adds the mirror."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "head": "3c59fb2013d5e85781444954979a6e421839cb0b",
-        "url": "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b",
-        "requestedAt": "2026-12-08T14:09:12.888793+00:00",
-        "title": "Add the Bazel mirror for musl",
-        "summary": "Amend hermetic-llvm #1036 to 3c59fb201?",
-        "body": "Fabian requested the Bazel mirror. I downloaded its archive and verified it matches the pinned SHA-256.",
-        "reviewCommand": "git range-diff 13be0035d^! 3c59fb201^!"
+        "disposition": "Amendment published and verified at 3c59fb201."
       }
     },
     {
@@ -577,9 +553,9 @@
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
         "observedAt": "2026-12-08T12:30:44.818Z",
-        "disposition": "Tamir asked why the dispatcher and method need distinct names. The qualified rename is available while Jing’s rationale is pending.",
-        "nextAction": "Follow Jing’s reply or Tamir’s decision on the prepared rename.",
-        "recheckCondition": "Jing reply, Tamir decision, or upstream head change.",
+        "disposition": "Tamir asked what problem the shared name causes. The reviewer has not answered.",
+        "nextAction": "Check for the reviewer’s answer before changing the name.",
+        "recheckCondition": "Reviewer answers Tamir’s question.",
         "latestFirstPass": {
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4270",
@@ -591,19 +567,7 @@
           "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840545217"
         ]
       },
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "head": "2a3439690e223b981040ffbbe122e4c9cd86caba",
-        "url": "https://github.com/tamird/gvisor/commit/2a3439690e223b981040ffbbe122e4c9cd86caba",
-        "requestedAt": "2026-12-08T12:12:14.418Z",
-        "title": "Rename the cgroup freeze-credit dispatcher",
-        "summary": "Amend #18280 to 2a3439690?",
-        "body": "Jing asked that the dispatcher and the cgroup method have distinct names. Rename the free function to `applyFreezeCreditToOwnerLocked` in production and tests. The cgroup tests and NoGo passed on AMD64 with the existing hermetic overlay. Independent review confirmed all old free-function calls were updated.\n\nhttps://app.buildbuddy.io/invocation/a9999176-6a4a-4591-a18f-b3f42aceaec4",
-        "reviewCommand": "git range-diff 439ebc839^! 2a3439690^!"
-      }
+      "updatedAt": "2026-12-08T13:30:27.752Z"
     },
     {
       "id": "branch:cgroup-freeze-credit-lock-contract",
@@ -4416,12 +4380,75 @@
       "status": "open",
       "reviewDecision": "",
       "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
+      "summary": "Amendment published and verified at 489b46087.",
+      "head": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
+      "evidence": [
+        {
+          "label": "Published post-16046 rebase",
+          "url": "https://github.com/tamird/gvisor/commit/048d2635a582ab85720274b3cd8e515a781a3409"
+        },
+        {
+          "label": "Fork candidate retaining the restore guard",
+          "url": "https://github.com/tamird/gvisor/commit/65a54cd87"
+        },
+        {
+          "label": "Native Linux transport, systrap restore, and Nogo qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/43096485597"
+        },
+        {
+          "label": "Linux restore, transport and analyzer run after the first job failed to start",
+          "url": "https://github.com/tamird/gvisor/actions/runs/43105440950"
+        },
+        {
+          "label": "Six native systrap cases, 142 restores and all three Nogo owners",
+          "url": "https://github.com/tamird/gvisor/actions/runs/43105440950/artifacts/13894402364"
+        },
+        {
+          "label": "Named Linux Unix transport package results",
+          "url": "https://github.com/tamird/gvisor/actions/runs/43108334219"
+        },
+        {
+          "label": "Thirteen passing Linux transport records, including the seven SCM-rights subcases",
+          "url": "https://github.com/tamird/gvisor/actions/runs/43108334219/artifacts/13894349383"
+        },
+        {
+          "label": "Fork-only KVM runner admission boundary",
+          "url": "https://github.com/tamird/gvisor/actions/runs/47491455566/artifacts/15921065840"
+        }
+      ],
+      "dcoAmendment": {
+        "oldHead": "65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
+        "newHead": "698999a443ac6d2b1a564292b78020da109a4cad",
+        "tree": "1e64d7acbf3c1c96b72a09765daf601a7ea9e32c",
+        "identicalTree": true,
+        "identicalParents": true,
+        "identicalAuthorAndDate": true,
+        "trailerOnly": true,
+        "publishedAt": "2026-11-17T18:36:55.021332+00:00",
+        "observedAt": "2026-11-17T19:05:00.391405+00:00",
+        "dco": "SUCCESS",
+        "sourceState": "OPEN",
+        "mergeable": "MERGEABLE",
+        "owner": "root",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/14338",
+          "https://github.com/tamird/gvisor/commit/65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
+          "https://github.com/tamird/gvisor/commit/698999a443ac6d2b1a564292b78020da109a4cad"
+        ],
+        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
+        "priorOwner": "Agent",
+        "priorReviewState": {
+          "sourceHead": "65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
+          "reviewDecision": null,
+          "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
+        }
+      },
+      "recheckCondition": "Review, remaining required check, import, or source event.",
       "followup": {
-        "disposition": "Ayush identified the remaining stale Endpoint.Close comment. The comment amendment is ready for source review.",
+        "disposition": "Amendment published and verified at 489b46087.",
         "owner": "root",
         "sourceHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes, replies to Ayush, and verifies the new head after approval.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/14338#pullrequestreview-6239478586",
           "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402459",
@@ -4431,7 +4458,7 @@
         ],
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T12:17:16.911Z",
-        "recheckCondition": "Tamir decision or upstream head change.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -4497,81 +4524,6 @@
           "note": "Amendment delivered and DCO passed. Replied on both threads and re-requested Ayush. Follow CI and reviewer confirmation.",
           "publishedHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8"
         }
-      },
-      "head": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
-      "evidence": [
-        {
-          "label": "Published post-16046 rebase",
-          "url": "https://github.com/tamird/gvisor/commit/048d2635a582ab85720274b3cd8e515a781a3409"
-        },
-        {
-          "label": "Fork candidate retaining the restore guard",
-          "url": "https://github.com/tamird/gvisor/commit/65a54cd87"
-        },
-        {
-          "label": "Native Linux transport, systrap restore, and Nogo qualification",
-          "url": "https://github.com/tamird/gvisor/actions/runs/43096485597"
-        },
-        {
-          "label": "Linux restore, transport and analyzer run after the first job failed to start",
-          "url": "https://github.com/tamird/gvisor/actions/runs/43105440950"
-        },
-        {
-          "label": "Six native systrap cases, 142 restores and all three Nogo owners",
-          "url": "https://github.com/tamird/gvisor/actions/runs/43105440950/artifacts/13894402364"
-        },
-        {
-          "label": "Named Linux Unix transport package results",
-          "url": "https://github.com/tamird/gvisor/actions/runs/43108334219"
-        },
-        {
-          "label": "Thirteen passing Linux transport records, including the seven SCM-rights subcases",
-          "url": "https://github.com/tamird/gvisor/actions/runs/43108334219/artifacts/13894349383"
-        },
-        {
-          "label": "Fork-only KVM runner admission boundary",
-          "url": "https://github.com/tamird/gvisor/actions/runs/47491455566/artifacts/15921065840"
-        }
-      ],
-      "dcoAmendment": {
-        "oldHead": "65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
-        "newHead": "698999a443ac6d2b1a564292b78020da109a4cad",
-        "tree": "1e64d7acbf3c1c96b72a09765daf601a7ea9e32c",
-        "identicalTree": true,
-        "identicalParents": true,
-        "identicalAuthorAndDate": true,
-        "trailerOnly": true,
-        "publishedAt": "2026-11-17T18:36:55.021332+00:00",
-        "observedAt": "2026-11-17T19:05:00.391405+00:00",
-        "dco": "SUCCESS",
-        "sourceState": "OPEN",
-        "mergeable": "MERGEABLE",
-        "owner": "root",
-        "evidence": [
-          "https://github.com/gvisor/gvisor/pull/14338",
-          "https://github.com/tamird/gvisor/commit/65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
-          "https://github.com/tamird/gvisor/commit/698999a443ac6d2b1a564292b78020da109a4cad"
-        ],
-        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
-        "priorOwner": "Agent",
-        "priorReviewState": {
-          "sourceHead": "65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
-          "reviewDecision": null,
-          "reviewedAt": "2026-10-09T12:32:47.367276+00:00"
-        }
-      },
-      "recheckCondition": "Review, remaining required check, import, or source event.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "33692bcf0ad8e81734769bb9afabdd195c868cb8",
-        "head": "efbe159f91f0d32fda73c6b33159e71872824f98",
-        "url": "https://github.com/tamird/gvisor/commit/efbe159f91f0d32fda73c6b33159e71872824f98",
-        "requestedAt": "2026-12-08T12:17:16.911Z",
-        "title": "Clarify the Unix transport Close contract",
-        "summary": "Amend #14338 to efbe159f9?",
-        "body": "Ayush flagged the interface comment still describing a broader exclusion than the datagram implementation. Specify that no receive, including one already in flight, may use the receiver while Close releases it. Independent source review and diff check passed. Existing upstream head passed First Pass. The amendment only changes this comment.",
-        "reviewCommand": "git range-diff 33692bcf0^! efbe159f9^!"
       }
     },
     {
@@ -8271,100 +8223,8 @@
       "url": "https://github.com/google/gvisor/pull/15449",
       "group": "runtime",
       "status": "open",
-      "summary": "The benchmark response is posted; source rebase remains delivered and the optional PR-body paragraph is superseded.",
+      "summary": "Amendment published and verified at 72c7b6aae.",
       "updatedAt": "2026-12-08T14:56:12.760050+00:00",
-      "followup": {
-        "disposition": "Direct reads preserve segmented header semantics. Five TUN, NoGo and systrap targets passed on the hermetic stack. A matched warmed probe reduced TUN and TAP allocations from 3 and 4 per write to zero in both cases. Independent reviews found no source blockers.",
-        "owner": "root",
-        "nextAction": "Tamir can review the exact amendment. Root keeps representative timing qualification separate from the allocation result.",
-        "sourceHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-        "evidence": [
-          "https://github.com/google/gvisor/pull/15449",
-          "https://github.com/google/gvisor/actions/runs/37655169313/job/112908325933",
-          "https://github.com/tamird/gvisor/commit/ad6ccc6be2369707e07deac0670a15f340041c4d",
-          "https://github.com/tamird/gvisor/commit/57834789e0f3343fc67a6bf2eb12544ea867a632",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544574527",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544574534",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544574539",
-          "https://github.com/tamird/gvisor/commit/b332e9477",
-          "https://github.com/tamird/gvisor/actions/runs/43126721673",
-          "https://github.com/tamird/gvisor/actions/runs/43126721673/artifacts/13902419255",
-          "https://github.com/tamird/gvisor/commit/0441369f5",
-          "https://github.com/tamird/gvisor/actions/runs/43128154178/artifacts/13904721689",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544888779",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544888983",
-          "https://github.com/google/gvisor/pull/15449#discussion_r4544889131",
-          "https://github.com/google/gvisor/pull/15449#pullrequestreview-5866955549",
-          "https://github.com/gvisor/gvisor/pull/15449",
-          "https://github.com/tamird/gvisor/commit/0441369f5058b76a6e38677f3e501022f6c07e15",
-          "https://github.com/tamird/gvisor/commit/fdce23a34c322b076944df7369772ec68ea78254",
-          "https://github.com/google/gvisor/pull/15449#pullrequestreview-6029040089",
-          "https://buildkite.com/gvisor/pipeline/builds/55733",
-          "https://github.com/gvisor/gvisor/pull/17735",
-          "https://github.com/gvisor/gvisor/commit/909c3dce2edc3a9ff9525168d9c71e17a91f7321",
-          "https://github.com/tamird/gvisor/actions/runs/45715198464",
-          "https://github.com/tamird/gvisor/actions/runs/45715202026",
-          "https://github.com/tamird/gvisor/actions/runs/45717265861",
-          "https://github.com/tamird/gvisor/actions/runs/45717943665",
-          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7177600158",
-          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7198724056",
-          "https://github.com/tamird/gvisor/commit/659560a35",
-          "https://app.buildbuddy.io/invocation/2618b974-4de9-4176-9632-0dda9ee4f4e6",
-          "https://app.buildbuddy.io/invocation/9626061f-48fd-435e-b3d5-9edbad42bb63",
-          "https://github.com/gvisor/gvisor/pull/15449#discussion_r4832812733"
-        ],
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:56:12.760050+00:00",
-        "recheckCondition": "Tamir’s decision, a changed upstream head, or representative tunnel workload evidence.",
-        "providerHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-        "curatedAt": "2026-11-26T17:20:00.247741+00:00",
-        "candidate": {
-          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-          "ciPrefix": "ce9e04b793f1",
-          "state": "Published under existing grant; scoped TUN result retained; optional body paragraph pending",
-          "upstreamPublished": true
-        },
-        "tunReadAB": {
-          "run": 45717943665,
-          "artifact": 15070593278,
-          "pairs": 24,
-          "baselineNs": 589.7,
-          "candidateNs": 526,
-          "changePercent": -10.8,
-          "bytesPerOp": 8,
-          "allocsPerOp": 1,
-          "scope": "Fresh1500-byte three-view outgoing queue/Read/Release;not user-memory copy/guest RTT;broadernetworking open"
-        },
-        "currentPublishedLifecycle": {
-          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-          "status": "open",
-          "mergeable": "MERGEABLE",
-          "githubReviewDecision": "APPROVED",
-          "notice": "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7177600158",
-          "descriptionUnchanged": true,
-          "autoMergeRequest": null,
-          "firstPass": {
-            "state": "SUCCESS",
-            "url": "https://buildkite.com/gvisor/first-pass/builds/2925"
-          },
-          "provenance": "Saved delivery/checkpoint receipts; full API clock unchanged",
-          "effectiveReviewDecision": "REVIEW_REQUIRED",
-          "reviewRequests": [],
-          "latestFullAPICheckedAt": "2026-11-26T00:19:47.268281+00:00",
-          "scope": "Publication receipt retained; current source/check/review state now observed in the full API sample.",
-          "maintainerDescription": "Maintainer approvals: 1, needs 2."
-        },
-        "receiptCheckpoint": {
-          "at": "2026-11-25T23:48:00Z",
-          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-          "mergeable": "MERGEABLE",
-          "githubReviewDecision": "APPROVED",
-          "reviewRequests": [],
-          "maintainerDescription": "Maintainer approvals: 1, needs 2.",
-          "mainObserved": false,
-          "scope": "Saved source-bound checkpoint, not a new global API sample"
-        }
-      },
       "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
       "number": 15449,
       "evidence": [
@@ -8498,17 +8358,97 @@
         }
       },
       "recheckCondition": "Substantive response, changed source or relevant new evidence.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
-        "head": "659560a35a4f6c8ed495cf5f39135ceec4d3665a",
-        "url": "https://github.com/tamird/gvisor/commit/659560a35",
-        "requestedAt": "2026-12-08T14:56:12.760050+00:00",
-        "title": "Read TUN and TAP headers directly from segmented buffers",
-        "summary": "Review #15449 at 659560a35.",
-        "body": "Check byte counts directly across buffer views. In the warmed 64-byte write probe TUN went from 3 allocations to 0 and TAP from 4 to 0, relative to the current PR. The five TUN, NoGo and systrap targets passed. The probe measured allocations. Representative timing remains separate.\n\nhttps://app.buildbuddy.io/invocation/2618b974-4de9-4176-9632-0dda9ee4f4e6\nhttps://app.buildbuddy.io/invocation/9626061f-48fd-435e-b3d5-9edbad42bb63",
-        "reviewCommand": "git range-diff a78af8fa3^! 659560a35^!"
+      "followup": {
+        "disposition": "Amendment published and verified at 72c7b6aae.",
+        "owner": "root",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "sourceHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/15449",
+          "https://github.com/google/gvisor/actions/runs/37655169313/job/112908325933",
+          "https://github.com/tamird/gvisor/commit/ad6ccc6be2369707e07deac0670a15f340041c4d",
+          "https://github.com/tamird/gvisor/commit/57834789e0f3343fc67a6bf2eb12544ea867a632",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544574527",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544574534",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544574539",
+          "https://github.com/tamird/gvisor/commit/b332e9477",
+          "https://github.com/tamird/gvisor/actions/runs/43126721673",
+          "https://github.com/tamird/gvisor/actions/runs/43126721673/artifacts/13902419255",
+          "https://github.com/tamird/gvisor/commit/0441369f5",
+          "https://github.com/tamird/gvisor/actions/runs/43128154178/artifacts/13904721689",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544888779",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544888983",
+          "https://github.com/google/gvisor/pull/15449#discussion_r4544889131",
+          "https://github.com/google/gvisor/pull/15449#pullrequestreview-5866955549",
+          "https://github.com/gvisor/gvisor/pull/15449",
+          "https://github.com/tamird/gvisor/commit/0441369f5058b76a6e38677f3e501022f6c07e15",
+          "https://github.com/tamird/gvisor/commit/fdce23a34c322b076944df7369772ec68ea78254",
+          "https://github.com/google/gvisor/pull/15449#pullrequestreview-6029040089",
+          "https://buildkite.com/gvisor/pipeline/builds/55733",
+          "https://github.com/gvisor/gvisor/pull/17735",
+          "https://github.com/gvisor/gvisor/commit/909c3dce2edc3a9ff9525168d9c71e17a91f7321",
+          "https://github.com/tamird/gvisor/actions/runs/45715198464",
+          "https://github.com/tamird/gvisor/actions/runs/45715202026",
+          "https://github.com/tamird/gvisor/actions/runs/45717265861",
+          "https://github.com/tamird/gvisor/actions/runs/45717943665",
+          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7177600158",
+          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7198724056",
+          "https://github.com/tamird/gvisor/commit/659560a35",
+          "https://app.buildbuddy.io/invocation/2618b974-4de9-4176-9632-0dda9ee4f4e6",
+          "https://app.buildbuddy.io/invocation/9626061f-48fd-435e-b3d5-9edbad42bb63",
+          "https://github.com/gvisor/gvisor/pull/15449#discussion_r4832812733"
+        ],
+        "mergeable": "MERGEABLE",
+        "observedAt": "2026-12-08T14:56:12.760050+00:00",
+        "recheckCondition": "New CI or review feedback on the published head.",
+        "providerHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+        "curatedAt": "2026-11-26T17:20:00.247741+00:00",
+        "candidate": {
+          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+          "ciPrefix": "ce9e04b793f1",
+          "state": "Published under existing grant; scoped TUN result retained; optional body paragraph pending",
+          "upstreamPublished": true
+        },
+        "tunReadAB": {
+          "run": 45717943665,
+          "artifact": 15070593278,
+          "pairs": 24,
+          "baselineNs": 589.7,
+          "candidateNs": 526,
+          "changePercent": -10.8,
+          "bytesPerOp": 8,
+          "allocsPerOp": 1,
+          "scope": "Fresh1500-byte three-view outgoing queue/Read/Release;not user-memory copy/guest RTT;broadernetworking open"
+        },
+        "currentPublishedLifecycle": {
+          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+          "status": "open",
+          "mergeable": "MERGEABLE",
+          "githubReviewDecision": "APPROVED",
+          "notice": "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7177600158",
+          "descriptionUnchanged": true,
+          "autoMergeRequest": null,
+          "firstPass": {
+            "state": "SUCCESS",
+            "url": "https://buildkite.com/gvisor/first-pass/builds/2925"
+          },
+          "provenance": "Saved delivery/checkpoint receipts; full API clock unchanged",
+          "effectiveReviewDecision": "REVIEW_REQUIRED",
+          "reviewRequests": [],
+          "latestFullAPICheckedAt": "2026-11-26T00:19:47.268281+00:00",
+          "scope": "Publication receipt retained; current source/check/review state now observed in the full API sample.",
+          "maintainerDescription": "Maintainer approvals: 1, needs 2."
+        },
+        "receiptCheckpoint": {
+          "at": "2026-11-25T23:48:00Z",
+          "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+          "mergeable": "MERGEABLE",
+          "githubReviewDecision": "APPROVED",
+          "reviewRequests": [],
+          "maintainerDescription": "Maintainer approvals: 1, needs 2.",
+          "mainObserved": false,
+          "scope": "Saved source-bound checkpoint, not a new global API sample"
+        }
       }
     },
     {
@@ -12424,72 +12364,8 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-11-17T19:04:43.853615+00:00",
-      "summary": "Both sides added tests at the end of save_restore_test.go. The rebase preserves the published restore test and the newly merged exit-after-saving tests. All 69 allocator cases passed together on Linux AMD64, with no skips.\n\nPrior source-specific evidence:\n\nThe approved runtime page-size amendment is published in #15322 at 7b9b29bfb, replacing 8cb774707. No contributor decision remains pending. The earlier restore regression treated hostarch.PageSize as a constant. The runtime page-size change in #15802 makes it a variable and removes the save/restore test guards. This five-expression amendment uses a uint64 runtime value and adjusts the comparisons and casts; the production restore guard is unchanged.\n\nThe actual combined #15322/#15802 product source on ec4ced798 passed TestLoadFromWithUpdateUsage in a real ARM64 guest with 65,536-byte pages. The source had no test build tags. Exactly one regression executed, and its result was authenticated 4.80 seconds after native execution. This is focused runtime page-size compatibility evidence, not a new full allocator or race run.\n\nPublished 7b9b29bfb has the same tree as the qualified five-expression revision. Earlier full-suite and race results remain bound to 8cb774707; current public checks and maintainer review are tracked separately.\n\nEarlier 8cb774707 regression and validation:\n\nThe published amendment pauses memory accounting scans while restore installs the saved commitment ranges. In the regression, a scan counted an omitted page halfway through restore: both control runs reported 8,192 committed bytes when only 4,096 had been restored. The full allocator suite, both Nogo architectures, and two race-enabled executions passed on the published commit. Ayush has the results and the revised patch.",
+      "summary": "Amendment published and verified at 3108c83a0.",
       "number": 15322,
-      "followup": {
-        "disposition": "First Pass 1451 failed during obsolete queue selection. The patch applies unchanged to current master, but #18090 changed the test helper signature. Two calls now pass the empty directory for the same memfd-backed fixture. Pgalloc tests and NoGo passed and independent review found no blockers.",
-        "owner": "root",
-        "nextAction": "Tamir reviews the test-only amendment. Root publishes with DCO after approval and confirms the new First Pass admission.",
-        "evidence": [
-          "https://github.com/tamird/gvisor/commit/7b9b29bfb883412abd3f0cebf1c08e33b930af38",
-          "https://github.com/tamird/gvisor/compare/8cb774707423e9bce5656fff4f242459964523d8..7b9b29bfb883412abd3f0cebf1c08e33b930af38",
-          "https://app.buildbuddy.io/invocation/3c34efd9-dab5-4cb6-bcd2-1244e9d57697",
-          "https://github.com/google/gvisor/pull/15802",
-          "https://github.com/google/gvisor/pull/15322",
-          "https://github.com/tamird/gvisor/commit/7a0b5bb44e53d46b30df93d813b08c1a5bf143a6",
-          "https://app.buildbuddy.io/invocation/297da469-0931-42e3-a213-9f7124543cf0",
-          "https://github.com/tamird/gvisor/commit/1644e8205f63bc3c0886221e22b0bfe61f949e17",
-          "https://app.buildbuddy.io/invocation/af70d136-107c-47c8-9ecd-f89178749ab0",
-          "https://github.com/tamird/gvisor/commit/34f0facf9e5b6de03fa2713ca66b2a04bf26ecd8",
-          "https://github.com/tamird/gvisor/commit/b0c562f07ba202abb6dd087274d4a2012c4055ad",
-          "https://github.com/tamird/gvisor/commit/1f9c427d908d8c78a0b69530e8ce315cab885948",
-          "https://github.com/tamird/gvisor/commit/a7f35b400764316010694138e85fe238993ce3d2",
-          "https://app.buildbuddy.io/invocation/1a657cd8-e361-4e52-8316-7292d51c8e98",
-          "https://app.buildbuddy.io/invocation/8fde74ac-d386-4c0e-b9a8-d4b327fd04b8",
-          "https://app.buildbuddy.io/invocation/8c669d84-e98d-4ce3-b4d1-a95f51a3ae0f",
-          "https://app.buildbuddy.io/invocation/3945be01-d3ca-4a5c-b5f7-6a6b94fd35f3",
-          "https://github.com/google/gvisor/pull/15322#issuecomment-6406458429",
-          "https://github.com/tamird/gvisor/commit/8cb774707423e9bce5656fff4f242459964523d8",
-          "https://app.buildbuddy.io/invocation/b5043696-15c5-48dd-97e9-72125aa5cf5b",
-          "https://github.com/google/gvisor/pull/15322#issuecomment-6406902083",
-          "https://app.buildbuddy.io/invocation/b1bb84d1-7089-4ce8-aeea-1fbd426c913a",
-          "https://github.com/gvisor/gvisor/pull/15322",
-          "https://github.com/tamird/gvisor/commit/3562ce1685038ecf0455cebfc1de40e2bace13f9",
-          "https://github.com/tamird/gvisor/commit/19ed01e640aab0d5020177949bf5958bb008534b",
-          "https://buildkite.com/gvisor/first-pass/builds/1451",
-          "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637",
-          "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
-          "https://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
-          "https://app.buildbuddy.io/invocation/ee163a10-1f21-41f4-b2e2-fd811cdf3f40"
-        ],
-        "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-        "observedAt": "2026-12-08T10:06:56.363Z",
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s decision, changed public head, or new substantive feedback.",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1451: existing exact-source untrusted-queue admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637"
-            ],
-            "binding": {
-              "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxwuMAg",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1451",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ]
-      },
       "head": "19ed01e640aab0d5020177949bf5958bb008534b",
       "refinement": {
         "before": {
@@ -12595,17 +12471,69 @@
           "reviewedAt": "2026-10-26T02:34:15.299322+00:00"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-        "head": "bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
-        "url": "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
-        "requestedAt": "2026-12-08T09:24:56.641Z",
-        "title": "Adapt the checkpoint regression test to the current fixture",
-        "summary": "Amend #15322 to bbdd451776?",
-        "body": "The new base changes the memory-file test constructor. The amendment supplies the empty directory at both call sites to keep the original memfd backing. Pgalloc and NoGo passed. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
-        "reviewCommand": "git range-diff 19ed01e640^! bbdd451776^!"
+      "followup": {
+        "disposition": "Amendment published and verified at 3108c83a0.",
+        "owner": "root",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/7b9b29bfb883412abd3f0cebf1c08e33b930af38",
+          "https://github.com/tamird/gvisor/compare/8cb774707423e9bce5656fff4f242459964523d8..7b9b29bfb883412abd3f0cebf1c08e33b930af38",
+          "https://app.buildbuddy.io/invocation/3c34efd9-dab5-4cb6-bcd2-1244e9d57697",
+          "https://github.com/google/gvisor/pull/15802",
+          "https://github.com/google/gvisor/pull/15322",
+          "https://github.com/tamird/gvisor/commit/7a0b5bb44e53d46b30df93d813b08c1a5bf143a6",
+          "https://app.buildbuddy.io/invocation/297da469-0931-42e3-a213-9f7124543cf0",
+          "https://github.com/tamird/gvisor/commit/1644e8205f63bc3c0886221e22b0bfe61f949e17",
+          "https://app.buildbuddy.io/invocation/af70d136-107c-47c8-9ecd-f89178749ab0",
+          "https://github.com/tamird/gvisor/commit/34f0facf9e5b6de03fa2713ca66b2a04bf26ecd8",
+          "https://github.com/tamird/gvisor/commit/b0c562f07ba202abb6dd087274d4a2012c4055ad",
+          "https://github.com/tamird/gvisor/commit/1f9c427d908d8c78a0b69530e8ce315cab885948",
+          "https://github.com/tamird/gvisor/commit/a7f35b400764316010694138e85fe238993ce3d2",
+          "https://app.buildbuddy.io/invocation/1a657cd8-e361-4e52-8316-7292d51c8e98",
+          "https://app.buildbuddy.io/invocation/8fde74ac-d386-4c0e-b9a8-d4b327fd04b8",
+          "https://app.buildbuddy.io/invocation/8c669d84-e98d-4ce3-b4d1-a95f51a3ae0f",
+          "https://app.buildbuddy.io/invocation/3945be01-d3ca-4a5c-b5f7-6a6b94fd35f3",
+          "https://github.com/google/gvisor/pull/15322#issuecomment-6406458429",
+          "https://github.com/tamird/gvisor/commit/8cb774707423e9bce5656fff4f242459964523d8",
+          "https://app.buildbuddy.io/invocation/b5043696-15c5-48dd-97e9-72125aa5cf5b",
+          "https://github.com/google/gvisor/pull/15322#issuecomment-6406902083",
+          "https://app.buildbuddy.io/invocation/b1bb84d1-7089-4ce8-aeea-1fbd426c913a",
+          "https://github.com/gvisor/gvisor/pull/15322",
+          "https://github.com/tamird/gvisor/commit/3562ce1685038ecf0455cebfc1de40e2bace13f9",
+          "https://github.com/tamird/gvisor/commit/19ed01e640aab0d5020177949bf5958bb008534b",
+          "https://buildkite.com/gvisor/first-pass/builds/1451",
+          "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637",
+          "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+          "https://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
+          "https://app.buildbuddy.io/invocation/ee163a10-1f21-41f4-b2e2-fd811cdf3f40"
+        ],
+        "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
+        "observedAt": "2026-12-08T10:06:56.363Z",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "New CI or review feedback on the published head.",
+        "attentionDispositions": [
+          {
+            "reason": "author-public-checks",
+            "action": "ci-infrastructure-retry",
+            "title": "First Pass 1451: existing exact-source untrusted-queue admission diagnosis",
+            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
+            "evidence": [
+              "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637"
+            ],
+            "binding": {
+              "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
+              "checks": [
+                {
+                  "id": "SC_kwDOB9IlXs8AAAANxwuMAg",
+                  "name": "buildkite/first-pass/pr",
+                  "state": "FAILURE",
+                  "url": "https://buildkite.com/gvisor/first-pass/builds/1451",
+                  "kind": "status"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -13120,7 +13048,7 @@
       "status": "open",
       "head": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
       "updatedAt": "2026-12-08T01:14:17.730Z",
-      "summary": "All five tests passed in one dual-architecture BuildBuddy RBE invocation at e83005bd8. The full Make-equivalent //pkg/... cquery passed in both single-architecture configurations on that hermetic integration base, with 1,518 targets analyzed per lane.",
+      "summary": "Amendment published and verified at 999e49f86.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -13328,12 +13256,34 @@
           "postedURL": "https://github.com/tamird/gvisor/commit/d41dcb174"
         }
       ],
+      "dcoAmendment": {
+        "oldHead": "70c6454fef55f460afb8d0bcbe977cacbaeff07b",
+        "newHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
+        "tree": "d6cf3fd992bbaf5b24c8d58541a9c47e19edd86b",
+        "identicalTree": true,
+        "identicalParents": true,
+        "identicalAuthorAndDate": true,
+        "trailerOnly": true,
+        "publishedAt": "2026-11-17T18:40:48.616746+00:00",
+        "observedAt": "2026-11-17T19:04:43.853615+00:00",
+        "dco": "SUCCESS",
+        "sourceState": "OPEN",
+        "mergeable": "MERGEABLE",
+        "owner": "root",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/15370",
+          "https://github.com/tamird/gvisor/commit/70c6454fef55f460afb8d0bcbe977cacbaeff07b",
+          "https://github.com/tamird/gvisor/commit/5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3"
+        ],
+        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
+        "priorOwner": "Maintainer review"
+      },
       "followup": {
         "owner": "root",
         "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
         "observedAt": "2026-12-08T06:36:38.078Z",
-        "disposition": "All five Ryan findings addressed and independently reviewed. The actual Make cquery passed for AMD64 and ARM64; the hermetic variant suite reused all five passing results. The last diff documents the worker opt-in and changes comments only.",
-        "nextAction": "Tamir reviews the exact amendment. Root then publishes it, replies to Ryan and re-requests review. Keep hookup to the recurring dual-platform RBE invocation with the hermetic rollout.",
+        "disposition": "Amendment published and verified at 999e49f86.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -13348,7 +13298,7 @@
           "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir's exact decision, changed public head or new reviewer feedback.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -13423,40 +13373,6 @@
           "owner": "root"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7497924405"
-      },
-      "dcoAmendment": {
-        "oldHead": "70c6454fef55f460afb8d0bcbe977cacbaeff07b",
-        "newHead": "5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3",
-        "tree": "d6cf3fd992bbaf5b24c8d58541a9c47e19edd86b",
-        "identicalTree": true,
-        "identicalParents": true,
-        "identicalAuthorAndDate": true,
-        "trailerOnly": true,
-        "publishedAt": "2026-11-17T18:40:48.616746+00:00",
-        "observedAt": "2026-11-17T19:04:43.853615+00:00",
-        "dco": "SUCCESS",
-        "sourceState": "OPEN",
-        "mergeable": "MERGEABLE",
-        "owner": "root",
-        "evidence": [
-          "https://github.com/gvisor/gvisor/pull/15370",
-          "https://github.com/tamird/gvisor/commit/70c6454fef55f460afb8d0bcbe977cacbaeff07b",
-          "https://github.com/tamird/gvisor/commit/5b4f8097b06a9f9d68150eb6a02a91ff757cd7f3"
-        ],
-        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
-        "priorOwner": "Maintainer review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-        "head": "3181c1547c06a6f7484ab9e71bf432f39631f517",
-        "url": "https://github.com/tamird/gvisor/commit/3181c1547",
-        "requestedAt": "2026-12-08T06:36:38.078Z",
-        "title": "Run Go and C++ tests on native architectures",
-        "summary": "Approve amending #15370 to 3181c1547?",
-        "body": "Uses native Bazel rule inheritance and documents the opt-in for suites with both worker architectures. Make's wildcard cquery returned 1,730 paths for each target configuration. The exact hermetic overlay reused five passing results, and the standalone Go and NoGo caller tests passed. Final source changes after qualification are comments only.\n\nWildcard https://app.buildbuddy.io/invocation/562f8c75-0917-4ecd-a4e3-5502cb4e757d\nMatrix https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d",
-        "reviewCommand": "git range-diff 4c00d64a2^! 3181c1547^!"
       }
     },
     {
@@ -85002,7 +84918,7 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-12-08T03:24:56.970Z",
-      "summary": "The full amendment is ready for review. Helpers with opaque calls use conservative callback checking, alias joins retain held locks, and ordinary calls skip the helper body walk.",
+      "summary": "Amendment published and verified at abddb105c.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85257,10 +85173,42 @@
         }
       ],
       "number": 16868,
+      "dcoAmendment": {
+        "oldHead": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
+        "newHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
+        "tree": "79d8dda79117fa3296c5d62dfaf69019829ebf92",
+        "identicalTree": true,
+        "identicalParents": true,
+        "identicalAuthorAndDate": true,
+        "trailerOnly": true,
+        "publishedAt": "2026-11-17T18:45:29.840620+00:00",
+        "observedAt": "2026-11-17T19:04:51.199074+00:00",
+        "dco": "SUCCESS",
+        "sourceState": "OPEN",
+        "mergeable": "MERGEABLE",
+        "owner": "root",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16868",
+          "https://github.com/tamird/gvisor/commit/d5cd4802bf8f5576d374b00616a9b8f5251057ba",
+          "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d"
+        ],
+        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
+        "priorOwner": "Upstream review"
+      },
+      "links": [
+        {
+          "label": "Existing Checklocks fixture and systrap",
+          "url": "https://app.buildbuddy.io/invocation/9bb65119-9c7f-4ef7-973f-645dbc4b1c1c"
+        },
+        {
+          "label": "Matched native Checklocks comparison",
+          "url": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
+        }
+      ],
       "followup": {
         "owner": "root",
-        "disposition": "The full amendment is ready for review. Helpers with opaque calls use conservative callback checking, alias joins retain held locks, and ordinary calls skip the helper body walk.",
-        "nextAction": "Tamir to review the complete single-commit amendment. After approval, publish it, reply to Ayush and re-request review.",
+        "disposition": "Amendment published and verified at abddb105c.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
         "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
         "observedAt": "2026-12-08T03:24:56.970Z",
         "evidence": [
@@ -85274,7 +85222,7 @@
           "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
@@ -85572,50 +85520,6 @@
           "pullRequest": "https://github.com/gvisor/gvisor/pull/16868",
           "decision": "Approved and delivered with DCO."
         }
-      },
-      "dcoAmendment": {
-        "oldHead": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-        "newHead": "7c55bad5bb6d5db5cd84c315746e0c5bb080506d",
-        "tree": "79d8dda79117fa3296c5d62dfaf69019829ebf92",
-        "identicalTree": true,
-        "identicalParents": true,
-        "identicalAuthorAndDate": true,
-        "trailerOnly": true,
-        "publishedAt": "2026-11-17T18:45:29.840620+00:00",
-        "observedAt": "2026-11-17T19:04:51.199074+00:00",
-        "dco": "SUCCESS",
-        "sourceState": "OPEN",
-        "mergeable": "MERGEABLE",
-        "owner": "root",
-        "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16868",
-          "https://github.com/tamird/gvisor/commit/d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-          "https://github.com/tamird/gvisor/commit/7c55bad5bb6d5db5cd84c315746e0c5bb080506d"
-        ],
-        "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
-        "priorOwner": "Upstream review"
-      },
-      "links": [
-        {
-          "label": "Existing Checklocks fixture and systrap",
-          "url": "https://app.buildbuddy.io/invocation/9bb65119-9c7f-4ef7-973f-645dbc4b1c1c"
-        },
-        {
-          "label": "Matched native Checklocks comparison",
-          "url": "https://app.buildbuddy.io/invocation/7bdba073-8e17-4af3-86a1-434898413a78"
-        }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-        "url": "https://github.com/tamird/gvisor/commit/abddb105c",
-        "requestedAt": "2026-12-08T03:24:56.970Z",
-        "title": "Address the callback lock review on #16868",
-        "summary": "Approve the complete Checklocks amendment abddb105c?",
-        "body": "Helpers with opaque calls or deferred calls use ordinary closure checking without borrowing caller locks. Alias joins retain the caller’s held-lock representation, and ordinary calls skip helper body scans. The callback fixtures and dual-architecture LISAFS and systrap NoGo checks passed.\n\nValidation https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24",
-        "reviewCommand": "git range-diff 00f35a8ba^! abddb105c^!"
       }
     },
     {
@@ -91892,13 +91796,13 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-        "head": "77dec4d7da273801ca5d2b95b21b889fe72d032b",
-        "url": "https://github.com/tamird/gvisor/commit/77dec4d7da273801ca5d2b95b21b889fe72d032b",
-        "requestedAt": "2026-12-08T13:14:54.509Z",
+        "head": "f024e909982070db0a6e8378421968b2d4a2eaa2",
+        "url": "https://github.com/tamird/gvisor/commit/f024e909982070db0a6e8378421968b2d4a2eaa2",
+        "requestedAt": "2026-12-08T18:16:08.195806+00:00",
         "title": "Build the systrap signal stub with the C toolchain",
-        "summary": "Amend #17067 to 77dec4d7d?",
-        "body": "Uses #16522’s landed transition and keeps current master’s single ELF generator and ARM64 runtime page sizing. Both blobs and generated offsets match LLVM references byte for byte. AMD64 and native ARM64 systrap tests passed, plus AMD64 sysmsg NoGo, formatting, and independent review. The reference genrules were given the same linker and, on ARM64, the same pinned headers.\n\nhttps://app.buildbuddy.io/invocation/79da78b2-286e-46ff-9bd6-348ccb24e8ba\nhttps://app.buildbuddy.io/invocation/1e960c14-5063-48fe-bf3d-817f3750d1ff\nhttps://app.buildbuddy.io/invocation/e36ee3b2-e60c-4e62-ab57-a95f69b80481\nhttps://app.buildbuddy.io/invocation/f74ba52f-59c2-4e2e-bf3e-a9ffe6a944bd",
-        "reviewCommand": "git range-diff a3ca22afe^! 77dec4d7d^!"
+        "summary": "Review the revised amendment for #17067.",
+        "body": "Restore the rationale for excluding DWARF paths from the stub and retaining ARM64 optimization.",
+        "reviewCommand": "git range-diff a3ca22afe^! f024e9099^!"
       }
     },
     {
@@ -99812,7 +99716,7 @@
       "group": "runtime",
       "ref": "research/unix-listener-readiness-current",
       "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
-      "summary": "Current source 1a322dca25 is natively APPROVED and exactly matches open import #17304’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
+      "summary": "Amendment published and verified at d3d768c66.",
       "updatedAt": "2026-12-08T14:48:12.613721+00:00",
       "evidence": [
         {
@@ -99869,51 +99773,6 @@
           "postedURL": "https://github.com/google/gvisor/pull/17170"
         }
       ],
-      "followup": {
-        "owner": "root",
-        "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
-        "observedAt": "2026-12-08T14:48:12.613721+00:00",
-        "disposition": "Six native, systrap, transport, and NoGo targets passed on the hermetic stack with the same amended functions and C++ fixture. Independent reviews found no source blockers. The old import remains closed.",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes it and replies to the two findings after approval.",
-        "evidence": [
-          "https://github.com/tamird/gvisor/commit/1a322dca2",
-          "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
-          "https://github.com/google/gvisor/pull/17170#discussion_r4517215881",
-          "https://github.com/google/gvisor/pull/17304",
-          "https://github.com/gvisor/gvisor/pull/17304",
-          "https://github.com/tamird/gvisor/commit/ff47f9d3c",
-          "https://github.com/tamird/gvisor/commit/388a23acc",
-          "https://github.com/tamird/gvisor/commit/aceb75e69",
-          "https://app.buildbuddy.io/invocation/7fd022a0-4090-47bf-8cce-bbb0035b98ba",
-          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246985",
-          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246998"
-        ],
-        "recheckCondition": "Tamir’s decision or a changed upstream head.",
-        "currentDCOAudit": {
-          "number": 17170,
-          "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
-          "reviewDecision": "APPROVED",
-          "mergeable": "MERGEABLE",
-          "commitCount": 1,
-          "signedOff": false,
-          "dcoRuns": 0,
-          "dcoSuites": 0,
-          "activeImports": [
-            {
-              "number": 17304,
-              "head": "ed8b099f173452267703132a8a28298614021978",
-              "status": "open",
-              "body": null,
-              "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
-              "sourceRevision": null
-            }
-          ],
-          "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
-          "observedAt": "2026-11-26T07:22:31.393956+00:00",
-          "requiredApp": 974774
-        },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
-      },
       "id": "pr:17170",
       "type": "pr",
       "repo": "google/gvisor",
@@ -99947,17 +99806,50 @@
         "summary": "Start the updateEventsLocked doc comment with Ryan’s suggested sentence. The executable source is identical.",
         "evidence": "https://github.com/google/gvisor/pull/17170#discussion_r4517282604"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
-        "head": "aceb75e69c77b0233fe07498a4ac686e0d8f3e54",
-        "url": "https://github.com/tamird/gvisor/commit/aceb75e69",
-        "requestedAt": "2026-12-08T14:48:12.613721+00:00",
-        "title": "Handle waiter registration failure and preserve datagram listen errno",
-        "summary": "Review #17170 at aceb75e69.",
-        "body": "Blocking accept returns registration errors before it waits. A bound datagram socketpair rejects listen with EOPNOTSUPP. Native and systrap syscall tests, transport tests, and NoGo passed on the existing hermetic stack. Independent checks found no blockers. The registration failure path was reviewed in source.\n\nhttps://app.buildbuddy.io/invocation/7fd022a0-4090-47bf-8cce-bbb0035b98ba",
-        "reviewCommand": "git range-diff 1a322dca25^! aceb75e69^!"
+      "followup": {
+        "owner": "root",
+        "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
+        "observedAt": "2026-12-08T14:48:12.613721+00:00",
+        "disposition": "Amendment published and verified at d3d768c66.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/1a322dca2",
+          "https://github.com/google/gvisor/pull/17170#discussion_r4517282604",
+          "https://github.com/google/gvisor/pull/17170#discussion_r4517215881",
+          "https://github.com/google/gvisor/pull/17304",
+          "https://github.com/gvisor/gvisor/pull/17304",
+          "https://github.com/tamird/gvisor/commit/ff47f9d3c",
+          "https://github.com/tamird/gvisor/commit/388a23acc",
+          "https://github.com/tamird/gvisor/commit/aceb75e69",
+          "https://app.buildbuddy.io/invocation/7fd022a0-4090-47bf-8cce-bbb0035b98ba",
+          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246985",
+          "https://github.com/gvisor/gvisor/pull/17170#discussion_r4832246998"
+        ],
+        "recheckCondition": "New CI or review feedback on the published head.",
+        "currentDCOAudit": {
+          "number": 17170,
+          "head": "1a322dca25c58e1f3088921133c346b77f2246e0",
+          "reviewDecision": "APPROVED",
+          "mergeable": "MERGEABLE",
+          "commitCount": 1,
+          "signedOff": false,
+          "dcoRuns": 0,
+          "dcoSuites": 0,
+          "activeImports": [
+            {
+              "number": 17304,
+              "head": "ed8b099f173452267703132a8a28298614021978",
+              "status": "open",
+              "body": null,
+              "sourceHead": "1a322dca25c58e1f3088921133c346b77f2246e0",
+              "sourceRevision": null
+            }
+          ],
+          "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
+          "observedAt": "2026-11-26T07:22:31.393956+00:00",
+          "requiredApp": 974774
+        },
+        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
       }
     },
     {
@@ -116095,13 +115987,13 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "28488bf158719287735a39e601d9e6b819181a0e",
-        "head": "528d8078eeb162b2b9bb407753b5a9583a69ab5c",
-        "url": "https://github.com/tamird/gvisor/commit/528d8078e",
-        "requestedAt": "2026-12-08T14:44:28.114792+00:00",
+        "head": "3b73da86c4eb2bdcc737f042af62cbd294140390",
+        "url": "https://github.com/tamird/gvisor/commit/3b73da86c4eb2bdcc737f042af62cbd294140390",
+        "requestedAt": "2026-12-08T18:16:08.195806+00:00",
         "title": "Keep delayed UDP startup in one user namespace",
-        "summary": "Review #17283 at 528d8078e.",
-        "body": "The delayed create and start share the fixture’s owning user namespace. The amendment also recognizes the actual PERF warning prefix. Both UDP variants passed with and without a debugger delay, and NoGo passed. Cancellation forwarding and privileged host-limit ordering were checked in source review.\n\nhttps://app.buildbuddy.io/invocation/7707aef1-b771-49f0-9f04-4247897d6f18\nhttps://app.buildbuddy.io/invocation/cbc87da3-ad22-46fd-a04e-c0aa1f41e065\nhttps://app.buildbuddy.io/invocation/8b0035c8-c098-4b5f-8b63-82a5f5060593",
-        "reviewCommand": "git range-diff 28488bf15^! 528d8078e^!"
+        "summary": "Review the revised amendment for #17283.",
+        "body": "Cite socket(7) and the exact Linux capability checks.",
+        "reviewCommand": "git range-diff 28488bf15^! 3b73da86c^!"
       }
     },
     {
@@ -116115,7 +116007,7 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-07T20:59:41.678+00:00",
-      "summary": "The netstack, runsc and Sentry dependency tests traverse the configured dependency graph in an aspect. Their generated executables use Bash even for a passing graph, and the shell expands dollar signs in forbidden labels. Using Bazel’s AnalysisTestResultInfo still requires /bin/sh. It also drops transitive validation outputs: on both CPU configurations, the original netstack, runsc and Sentry owners exposed zero, one and two validation artifacts respectively. The runsc and Sentry validations cover prebuilt Protobuf tools. With an intentionally failing validation action, the original rule failed and the analysis-test replacement passed without running that action.\n\nThe single-commit change keeps the ordinary test rule and includes its diagnostic in the test runfiles. All three real TestRunners passed uncached on native AMD64 with /bin and /usr/bin masked for the test child. A forbidden edge printed the literal label price$usd and exited 1. The AMD64 and ARM64 executables also returned the expected statuses in empty roots, with ARM64 executed under QEMU on AMD64. With the executable and test label unchanged, a fresh pass was followed by a cached pass. Changing just the generated report produced a fresh failure. The deliberate transitive validation still failed.\n\nThe same patch on the compiler integration at 08ca50082 passed all three tests on each of the native AMD64 and ARM64 remote workers. Both Bazel invocations exited 0. The original receipt records six uncached remote TestResults and their XML and log digests. It binds the requested worker image and runtime wrapper to the netstack owner on both architectures. The reporter subsequently failed when it looked for private _validation outputs in ordinary target-completion events. The separate native/QEMU qualification verified validation propagation and the failing action directly.",
+      "summary": "Amendment published and verified at 97d85dae4.",
       "evidence": [
         {
           "label": "Single-commit dependency checker",
@@ -116142,55 +116034,6 @@
           "url": "https://github.com/google/gvisor/pull/17284"
         }
       ],
-      "followup": {
-        "owner": "root",
-        "sourceHead": "8ae2f296a226bb2dc142a953e190c895ed514fd3",
-        "observedAt": "2026-12-08T06:14:12.125Z",
-        "disposition": "Ryan requested Bazel analysis tests. The equivalent qualified rule implementation is on current master in fork candidate 520648745. All three actual dependency tests passed on the Linux remote runner; independent review found no blockers.",
-        "nextAction": "Tamir reviews the exact one-commit replacement. Root then updates the PR, replies to Ryan, and re-requests review.",
-        "evidence": [
-          "https://github.com/google/gvisor/pull/17284",
-          "https://github.com/tamird/gvisor/commit/5bc259512",
-          "https://github.com/gvisor/gvisor/pull/17284",
-          "https://github.com/tamird/gvisor/commit/5bc25951220fabd92bee33b5862da3271391ada8",
-          "https://github.com/tamird/gvisor/commit/bc6a8e7f4486682a83239b342cc5af68add0ac03",
-          "https://buildkite.com/gvisor/first-pass/builds/1571",
-          "https://buildkite.com/gvisor/first-pass/builds/1571#01a1eae0-937f-488f-b544-99fecffa2267",
-          "https://github.com/gvisor/gvisor/pull/17284#discussion_r4832852666",
-          "https://github.com/tamird/gvisor/commit/520648745",
-          "https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd"
-        ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir's decision, changed PR head, or new review feedback.",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1571: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1571#01a1eae0-937f-488f-b544-99fecffa2267"
-            ],
-            "binding": {
-              "sourceHead": "bc6a8e7f4486682a83239b342cc5af68add0ac03",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxx9SRw",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1571",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ],
-        "latestFirstPass": {
-          "state": "success",
-          "url": "https://buildkite.com/gvisor/first-pass/builds/4287",
-          "observedAt": "2026-12-07T20:59:41.678+00:00"
-        }
-      },
       "settledReviews": [
         {
           "kind": "proposal",
@@ -116228,17 +116071,54 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "8ae2f296a226bb2dc142a953e190c895ed514fd3",
-        "head": "5206487455545c6798c73fffe3beefe988a6898c",
-        "url": "https://github.com/tamird/gvisor/commit/520648745",
-        "requestedAt": "2026-12-08T06:14:12.125Z",
-        "title": "Report dependency checks as Bazel analysis tests",
-        "summary": "Approve amending #17284 to 520648745?",
-        "body": "Ryan suggested returning the result directly to Bazel. The amendment changes one Starlark file and drops the new Go reporter. All three dependency tests passed on the Linux BuildBuddy runner. A standalone run checks the graph only. Full source presubmit builds the inspected targets and runs their validation actions.\n\nValidation https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd",
-        "reviewCommand": "git range-diff 8ae2f296a^! 520648745^!"
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8ae2f296a226bb2dc142a953e190c895ed514fd3",
+        "observedAt": "2026-12-08T06:14:12.125Z",
+        "disposition": "Amendment published and verified at 97d85dae4.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/17284",
+          "https://github.com/tamird/gvisor/commit/5bc259512",
+          "https://github.com/gvisor/gvisor/pull/17284",
+          "https://github.com/tamird/gvisor/commit/5bc25951220fabd92bee33b5862da3271391ada8",
+          "https://github.com/tamird/gvisor/commit/bc6a8e7f4486682a83239b342cc5af68add0ac03",
+          "https://buildkite.com/gvisor/first-pass/builds/1571",
+          "https://buildkite.com/gvisor/first-pass/builds/1571#01a1eae0-937f-488f-b544-99fecffa2267",
+          "https://github.com/gvisor/gvisor/pull/17284#discussion_r4832852666",
+          "https://github.com/tamird/gvisor/commit/520648745",
+          "https://app.buildbuddy.io/invocation/12413381-90af-43dc-9017-0b9f306515cd"
+        ],
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "New CI or review feedback on the published head.",
+        "attentionDispositions": [
+          {
+            "reason": "author-public-checks",
+            "action": "ci-infrastructure-retry",
+            "title": "First Pass 1571: existing exact-source daily-quota admission diagnosis",
+            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
+            "evidence": [
+              "https://buildkite.com/gvisor/first-pass/builds/1571#01a1eae0-937f-488f-b544-99fecffa2267"
+            ],
+            "binding": {
+              "sourceHead": "bc6a8e7f4486682a83239b342cc5af68add0ac03",
+              "checks": [
+                {
+                  "id": "SC_kwDOB9IlXs8AAAANxx9SRw",
+                  "name": "buildkite/first-pass/pr",
+                  "state": "FAILURE",
+                  "url": "https://buildkite.com/gvisor/first-pass/builds/1571",
+                  "kind": "status"
+                }
+              ]
+            }
+          }
+        ],
+        "latestFirstPass": {
+          "state": "success",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4287",
+          "observedAt": "2026-12-07T20:59:41.678+00:00"
+        }
       }
     },
     {
@@ -122426,10 +122306,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Tamir can review the exact source. Root retains the separate performance gate until a wire-mode restore comparison is stable.",
+        "nextAction": "Qualify the exact candidate with matched wire-mode Nginx checkpoint and restore measurements after a stable same-source control.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T14:15:10.027991+00:00",
-        "recheckCondition": "Tamir’s decision, a changed source, or verified stable wire-mode benchmark placement.",
+        "recheckCondition": "A current worker and runner can execute the wire-mode workload.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122479,7 +122359,7 @@
             }
           }
         ],
-        "disposition": "All 15 state and NoGo targets passed on each architecture. The candidate removes cross-width array restoration and the encoded-byte equality assertion. Exact-bit round trips remain covered. Independent reviews found no blocker."
+        "disposition": "Correctness and NoGo passed. No benchmark measures this exact revision."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122502,18 +122382,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
-        "head": "4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
-        "url": "https://github.com/tamird/gvisor/commit/4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
-        "requestedAt": "2026-12-08T14:15:10.027991+00:00",
-        "title": "Restore primitive arrays at their encoded width",
-        "summary": "Review the simplified #17471 amendment at 4fcd40124.",
-        "body": "The four float and complex array types restore with a direct copy. Existing round-trip tests verify signaling NaN bits. All 15 state and NoGo targets passed on each architecture. Independent reviews found no blocker. Wire-mode performance qualification is still separate.\n\nhttps://github.com/tamird/gvisor/actions/runs/48078374730",
-        "reviewCommand": "git range-diff 2dd1673c1^! 4fcd40124^!"
       }
     },
     {
@@ -127354,22 +127222,13 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "e8ae523034538f36932aed11016bcdb7f5935842",
-        "head": "9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-        "url": "https://github.com/tamird/gvisor/commit/9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-        "requestedAt": "2026-12-08T10:03:48.320Z",
+        "head": "d08033b2448fd0b3b60b9b96013267e02afe0bca",
+        "url": "https://github.com/tamird/gvisor/commit/d08033b2448fd0b3b60b9b96013267e02afe0bca",
+        "requestedAt": "2026-12-08T18:16:08.195806+00:00",
         "title": "Keep the coverage SDK usable when gVisor is a dependency",
-        "summary": "Amend #17555 to the two-commit SDK-compatible range?",
-        "body": "The existing dependency-policy patch rebases unchanged. A second commit replaces the root-only named coverage SDK with the host SDK label that rules_go exports. A downstream module built seqnum and waiter, and gVisor built its coverage SDK. Buildifier and independent review passed.\n\nDownstream build https://app.buildbuddy.io/invocation/16e38f9b-1508-40c7-b8b0-fce27b630d89\nCoverage build https://app.buildbuddy.io/invocation/f944b70d-756e-4b50-b2d8-bdaa3cb858e8\nFormatting https://app.buildbuddy.io/invocation/654bf340-0b30-4f4c-b7fc-67094369a7dc\nFull two-commit comparison https://github.com/tamird/gvisor/compare/b31d3d6ac7860923abca1e4a996248b71f957dd5...9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-        "reviewCommand": "git range-diff e8ae523034^! 9ee2b294ab~2..9ee2b294ab"
-      },
-      "refinement": {
-        "before": {
-          "head": "e8ae523034538f36932aed11016bcdb7f5935842"
-        },
-        "after": {
-          "head": "9ee2b294abe864cdd9b0734ce4f4c0a9636df500",
-          "base": "b31d3d6ac7860923abca1e4a996248b71f957dd5"
-        }
+        "summary": "Review the revised amendment for #17555.",
+        "body": "Fold the coverage SDK fix into the amended commit. The tree matches the previously qualified two-commit candidate.",
+        "reviewCommand": "git range-diff e8ae52303^! d08033b24^!"
       }
     },
     {
@@ -143025,14 +142884,24 @@
       "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
       "status": "open",
       "updatedAt": "2026-12-08T03:40:51.140Z",
-      "summary": "The full webhook amendment removes redundant configuration and renders the manifest before opening the output.",
+      "summary": "Amendment published and verified at 002dd6687.",
+      "evidence": [
+        {
+          "label": "Delivered equivalent source",
+          "url": "https://github.com/tamird/gvisor/commit/bdce24975e732d7fe55696f742a793a79a9779c1"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7420315686"
+        }
+      ],
       "followup": {
         "owner": "root",
         "sourceHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
         "curatedAt": "2026-12-07T22:42:00.898Z",
         "stage": "Equivalent conflict rebase and notice delivered.",
-        "nextAction": "Tamir to review the complete amendment. After approval, update the PR, answer the review threads and re-request review.",
-        "recheckCondition": "Tamir’s decision on the exact fork commit or a substantive change to the public head.",
+        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "recheckCondition": "New CI or review feedback on the published head.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -143068,35 +142937,13 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "The full webhook amendment removes redundant configuration and renders the manifest before opening the output.",
+        "disposition": "Amendment published and verified at 002dd6687.",
         "observedAt": "2026-12-08T03:40:51.140Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122",
           "https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369"
         ]
-      },
-      "evidence": [
-        {
-          "label": "Delivered equivalent source",
-          "url": "https://github.com/tamird/gvisor/commit/bdce24975e732d7fe55696f742a793a79a9779c1"
-        },
-        {
-          "label": "Rebase notice",
-          "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7420315686"
-        }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
-        "head": "efd519145883fa19395e0260d08ec6eb24280957",
-        "url": "https://github.com/tamird/gvisor/commit/efd519145",
-        "requestedAt": "2026-12-08T03:40:51.140Z",
-        "title": "Simplify the webhook manifest update",
-        "summary": "Approve the complete #16963 amendment efd519145?",
-        "body": "The commit message now explains the broken entrypoint and unpublished tag. The recipe keeps the empty-digest check because jq -e accepts an empty string. Five cases passed using the actual recipe and stubbed registry output. Both image targets built. The final write can leave partial output if interrupted.\n\nValidation https://app.buildbuddy.io/invocation/dc290823-d654-4cb8-8470-899f98116369",
-        "reviewCommand": "git range-diff bdce24975^! efd519145^!"
       }
     },
     {
@@ -144611,9 +144458,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000036895,
+              "a": 3.6895e-06,
               "aCI": "1%",
-              "b": 0.0000037015,
+              "b": 3.7015e-06,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -144623,9 +144470,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010075,
+              "a": 1.0075e-06,
               "aCI": "2%",
-              "b": 0.0000010035000000000002,
+              "b": 1.0035000000000002e-06,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -144635,9 +144482,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.0000010910000000000002,
+              "a": 1.0910000000000002e-06,
               "aCI": "2%",
-              "b": 0.0000010960000000000002,
+              "b": 1.0960000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -144647,9 +144494,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001031,
+              "a": 1.031e-06,
               "aCI": "3%",
-              "b": 0.0000010395,
+              "b": 1.0395e-06,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -144695,9 +144542,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000037095000000000002,
+              "a": 3.7095000000000002e-06,
               "aCI": "1%",
-              "b": 0.0000037075000000000005,
+              "b": 3.7075000000000005e-06,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -144707,9 +144554,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010265,
+              "a": 1.0265e-06,
               "aCI": "2%",
-              "b": 0.0000010215,
+              "b": 1.0215e-06,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -144719,9 +144566,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.000001088,
+              "a": 1.088e-06,
               "aCI": "1%",
-              "b": 0.0000010935000000000002,
+              "b": 1.0935000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -144731,9 +144578,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001029,
+              "a": 1.029e-06,
               "aCI": "2%",
-              "b": 0.0000010435,
+              "b": 1.0435e-06,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -180509,9 +180356,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000036895,
+              "a": 3.6895e-06,
               "aCI": "1%",
-              "b": 0.0000037015,
+              "b": 3.7015e-06,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -180521,9 +180368,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010075,
+              "a": 1.0075e-06,
               "aCI": "2%",
-              "b": 0.0000010035000000000002,
+              "b": 1.0035000000000002e-06,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -180533,9 +180380,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.0000010910000000000002,
+              "a": 1.0910000000000002e-06,
               "aCI": "2%",
-              "b": 0.0000010960000000000002,
+              "b": 1.0960000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -180545,9 +180392,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001031,
+              "a": 1.031e-06,
               "aCI": "3%",
-              "b": 0.0000010395,
+              "b": 1.0395e-06,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -180593,9 +180440,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000037095000000000002,
+              "a": 3.7095000000000002e-06,
               "aCI": "1%",
-              "b": 0.0000037075000000000005,
+              "b": 3.7075000000000005e-06,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -180605,9 +180452,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010265,
+              "a": 1.0265e-06,
               "aCI": "2%",
-              "b": 0.0000010215,
+              "b": 1.0215e-06,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -180617,9 +180464,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.000001088,
+              "a": 1.088e-06,
               "aCI": "1%",
-              "b": 0.0000010935000000000002,
+              "b": 1.0935000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -180629,9 +180476,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001029,
+              "a": 1.029e-06,
               "aCI": "2%",
-              "b": 0.0000010435,
+              "b": 1.0435e-06,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
