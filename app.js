@@ -1582,6 +1582,16 @@ function explicitRereview(pr, review) {
       && event.reviewer?.login?.toLowerCase() === login && event.actor?.__typename === "User"
       && Date.parse(event.at) > Date.parse(review.submittedAt));
 }
+function oldUnansweredReviewRequest(pr, login, checkedAt) {
+  if (!pr.reviewsComplete) return false;
+  const at = Math.max(0, ...(pr.reviewTimeline?.items || [])
+    .filter(event => event.kind === "request" && event.reviewer?.login?.toLowerCase() === login.toLowerCase())
+    .map(event => Date.parse(event.at)).filter(Number.isFinite));
+  const fortnight = 14 * 24 * 60 * 60 * 1000;
+  return at > 0 && Date.parse(checkedAt) - at >= fortnight
+    && !(pr.feedback?.items || []).some(review => review.kind === "review" && review.state !== "PENDING"
+      && review.author?.login?.toLowerCase() === login.toLowerCase() && Date.parse(review.submittedAt) >= at);
+}
 function reviewCandidates(pr, snapshot) {
   const approved = new Set(planningApprovers(pr)), author = (pr.authorLogin || pr.headOwner || "").toLowerCase();
   const active = new Set(snapshot?.reviewerActivity?.logins || []), choices = new Map();
@@ -1597,10 +1607,16 @@ function reviewCandidates(pr, snapshot) {
       && (pr.repo === "google/gvisor" ? maintainerReview(pr, item)
         : item.author?.__typename === "User" && ["MEMBER", "OWNER", "COLLABORATOR"].includes(item.authorAssociation)))
     offer(item.author.login, 3, "Reviewed this PR", item.url);
-  for (const item of pr.reviewRequests || []) if (item.login && item.__typename !== "Team")
-    offer(item.login, 4, (pr.reviewOpinions?.head === pr.head ? pr.reviewOpinions.items : pr.feedback?.items || [])
-      .some(review => review.state === "APPROVED" && review.author?.login?.toLowerCase() === item.login.toLowerCase() && explicitRereview(pr, review))
-      ? "Re-review explicitly requested after approval" : "Review already requested", pr.url);
+  for (const item of pr.reviewRequests || []) {
+    if (!item.login || item.__typename === "Team") continue;
+    const old = oldUnansweredReviewRequest(pr, item.login, snapshot?.checkedAt);
+    const rereview = (pr.reviewOpinions?.head === pr.head ? pr.reviewOpinions.items : pr.feedback?.items || [])
+      .some(review => review.state === "APPROVED" && review.author?.login?.toLowerCase() === item.login.toLowerCase() && explicitRereview(pr, review));
+    const reason = old ? "Requested 14+ days ago, no review since request"
+      : rereview ? "Re-review explicitly requested after approval" : "Review already requested";
+    offer(item.login, 4, reason, pr.url);
+    if (old && choices.has(item.login.toLowerCase())) choices.get(item.login.toLowerCase()).oldRequest = true;
+  }
   if (pr.repo !== "google/gvisor") return [...choices.values()];
   for (const item of snapshot?.reviewerActivity?.authored || []) if (item.paths.some(path => (pr.files || []).includes(path)))
     offer(item.login, 2, "Authored a changed file", item.url);
@@ -1611,7 +1627,7 @@ function reviewCandidates(pr, snapshot) {
     const time = Date.parse(at);
     if (Number.isFinite(time) && time > (latestReview.get(login) || 0)) latestReview.set(login, time);
   }
-  return [...choices.values()].sort((a, b) => b.level - a.level || Number(b.requested) - Number(a.requested)
+  return [...choices.values()].sort((a, b) => Number(Boolean(a.oldRequest)) - Number(Boolean(b.oldRequest)) || b.level - a.level || Number(b.requested) - Number(a.requested)
     || (latestReview.get(b.login) || 0) - (latestReview.get(a.login) || 0) || a.login.localeCompare(b.login));
 }
 // These are diff-footprint bands, not measured review time or complexity.
