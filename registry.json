@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:56:12.760050+00:00",
+    "updatedAt": "2026-12-08T15:09:26.002339+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -73505,7 +73505,7 @@
       "group": "runtime",
       "status": "open",
       "summary": "The contributor-approved change is open as #16784. On Linux and gVisor all 34 packet cases passed. Each delivered 128 bytes with timestamps and 16 without. The preceding build passed 493 TCP cases and five analyzers.",
-      "updatedAt": "2026-11-17T19:04:48.755399+00:00",
+      "updatedAt": "2026-12-08T15:09:26.002339+00:00",
       "evidence": [
         {
           "label": "All five original packet reports",
@@ -73523,19 +73523,21 @@
       "followup": {
         "sourceHead": "b90213102ce960d14acdb99c2f44f3eee3429e70",
         "owner": "root",
-        "nextAction": "Root follows the native maintainer review and releases approved follow-ups after the complete prerequisite set merges.",
+        "nextAction": "Consume the late-cookie compatibility and NoGo gates. Extend the existing late-ACK fixture if it still only asserts establishment, then qualify and independently review the final source.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T07:25:38.313Z",
-        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge.",
+        "observedAt": "2026-12-08T15:09:26.002339+00:00",
+        "recheckCondition": "The in-flight Bazel qualification exits or the upstream head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16784",
           "https://github.com/tamird/gvisor/commit/6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
           "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
           "https://buildkite.com/gvisor/first-pass/builds/1490",
           "https://github.com/gvisor/gvisor/pull/16784#issuecomment-7507818456",
-          "https://buildkite.com/gvisor/first-pass/builds/4411"
+          "https://buildkite.com/gvisor/first-pass/builds/4411",
+          "https://github.com/gvisor/gvisor/pull/16784#discussion_r4837664916",
+          "https://github.com/tamird/gvisor/commit/02a29dfda"
         ],
-        "disposition": "The same-patch CI refresh succeeded on the exact public head. DCO and all reported source checks are green. Ayush was added to the existing review requests."
+        "disposition": "The fork amendment shares cookie peer-scale decoding and applies the original cookie’s receive and send window units after the existing handshake validations."
       },
       "dcoAmendment": {
         "oldHead": "6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
@@ -87080,13 +87082,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "updatedAt": "2026-12-08T15:09:26.002339+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T07:06:15.687Z",
-        "disposition": "Candidate 81c7e8722 passed the veth forwarding test and veth NoGo. Netstack NoGo passed on patch-equivalent hermetic projection dfe828871. Creation cases passed native and systrap/directfs. A/A on identical forwarding baseline binary: median 23.88 and 24.02 μs per 32-frame batch; largest paired spread 9.8%. No candidate comparison. Native Linux delivered both 1,518-byte controls and discarded the 1,519-byte frame on a 1,500-MTU peer. The new forwarding assertion failed on the old implementation for the expected size (1,505-byte payload received, wanted 1,504).",
-        "nextAction": "Root retains the completed functional gates. Resume forwarding performance validation only when worker placement materially improves; repeat A/A before comparing candidates and run the relevant existing broad network cases. No upstream amendment is authorized.",
+        "observedAt": "2026-12-08T15:09:26.002339+00:00",
+        "disposition": "81c7e8722 retains passing native creation, systrap DirectFS, and veth and netstack analyzer evidence. The non-boot CPU control passed in the first worker, but its remote execution was canceled after 19 of 24 candidate pairs. Detached admission passed. The detached run completed and its same-source interval was −6.24% to +6.57%, outside the ±5% acceptance band. It did not start A/B.",
+        "nextAction": "Keep the functional evidence and timing hold. Use a materially quieter runner for the unchanged same-source control and representative forwarding workload when available.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87153,10 +87155,13 @@
           "https://app.buildbuddy.io/invocation/fac15976-8f32-45f1-9952-db4a2864c201",
           "https://app.buildbuddy.io/invocation/7790012b-75c9-4e44-b0e5-2169d8864f64",
           "https://app.buildbuddy.io/invocation/ece1f7cd-3a8d-42a6-b411-1651433a9693",
-          "https://app.buildbuddy.io/invocation/9d0e3762-f94e-486a-9f18-8ec6c5064a2d"
+          "https://app.buildbuddy.io/invocation/9d0e3762-f94e-486a-9f18-8ec6c5064a2d",
+          "https://app.buildbuddy.io/invocation/508c753b-cb91-4ddc-a23f-c5125d210373",
+          "https://app.buildbuddy.io/invocation/57621aad-8c32-4ff7-9b45-1014dd38803e",
+          "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A quiet, independently verified placement for the existing veth fixture, new substantive feedback, or changed public head.",
+        "recheckCondition": "A verified quieter runner, a changed performance-relevant input, or new reviewer feedback.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
