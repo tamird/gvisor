@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T19:26:56.024310+00:00",
+    "updatedAt": "2026-12-08T19:28:47.292721+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -119662,10 +119662,10 @@
       "title": "Build the wrk2 benchmark image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17376",
       "ref": "review/wrk2-upstream-build-file",
-      "head": "daa5f1d55031c774e593bbe281330b44de8d73b4",
+      "head": "1cd745bf47ba19fee6ef966ceddb7dbbce1e8cd4",
       "status": "open",
-      "updatedAt": "2026-12-03T11:58:20.309Z",
-      "summary": "Rebased on master at daa5f1d55. GitHub reports the PR mergeable and First Pass passed. Reviewers received the rebase notice. Review re-requested from zkoopmans.",
+      "updatedAt": "2026-12-08T19:28:47.292721+00:00",
+      "summary": "Mergeable. Exact-head First Pass 4508 failed when the Docker sandbox-posture test could not open its cgroup.procs during teardown. Its retry exited 80 with no visible log or established cause.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -119703,9 +119703,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1cd745bf47ba19fee6ef966ceddb7dbbce1e8cd4",
-        "observedAt": "2026-12-08T19:05:59.814959+00:00",
-        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
-        "nextAction": "Follow remaining checks and respond to maintainer feedback.",
+        "observedAt": "2026-12-08T19:28:47.292721+00:00",
+        "disposition": "Mergeable. Exact-head First Pass 4508 failed when the Docker sandbox-posture test could not open its cgroup.procs during teardown. Its retry exited 80 with no visible log or established cause.",
+        "nextAction": "Recheck on a native same-head retry or a verified landed fix to this root test. Existing review requests remain.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -119723,9 +119723,11 @@
           "https://github.com/tamird/gvisor/actions/runs/45712762297",
           "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
           "https://buildkite.com/gvisor/first-pass/builds/2928",
-          "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435"
+          "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25709-fcdb-41fe-bc13-cbb9764eb54d",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25712-231e-476f-8106-9c620a36751b"
         ],
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "recheckCondition": "First Pass retry, root-test fix landing, or new reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -119749,7 +119751,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-03T15:49:37.252732+00:00",
+        "curatedAt": "2026-12-08T19:28:47.292721+00:00",
         "candidate": {
           "head": "b57013d8abd255b013ab99c924139853eb3b3e7a",
           "base": "e28474f026f4f6d6cfa46710e34f01786d54477e",
