@@ -36,6 +36,9 @@ import (
 
 var dockerTestConfig = flag.String("docker_test_config", "", "declared runtime and image inputs for a private Docker test daemon")
 
+// privateDockerHost is set before the suite runs and cleared after it exits.
+var privateDockerHost string
+
 // daemonInputs is written by the Docker test configuration rule. All paths are
 // relative to the test's runfiles root.
 type daemonInputs struct {
@@ -82,7 +85,7 @@ func RunTests(run func() int) (status int) {
 	return run()
 }
 
-// testDaemon owns suite-wide environment and runtime state. It is initialized
+// testDaemon owns suite-wide Docker and runtime state. It is initialized
 // before m.Run and closed after m.Run, never concurrently with a test.
 type testDaemon struct {
 	root       string
@@ -92,7 +95,6 @@ type testDaemon struct {
 	cmd        *exec.Cmd
 	done       chan struct{}
 	waitErr    error
-	env        map[string]*string
 	oldRuntime string
 	oldConfig  string
 	configured bool
@@ -179,30 +181,13 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 	if err := os.WriteFile(configPath, cfg, 0600); err != nil {
 		return err
 	}
-	d.env = make(map[string]*string)
-	environment := map[string]string{
-		"DOCKER_HOST":                 host,
-		"DOCKER_TLS_VERIFY":           "",
-		"DOCKER_CERT_PATH":            "",
-		"DOCKER_CONTEXT":              "",
-		"DOCKER_API_VERSION":          "",
-		"GVISOR_SIDECAR_BINARIES_DIR": sidecars,
-	}
-	for key, value := range environment {
-		if old, ok := os.LookupEnv(key); ok {
-			d.env[key] = &old
-		} else {
-			d.env[key] = nil
-		}
-		if err := os.Setenv(key, value); err != nil {
-			return err
-		}
-	}
+	privateDockerHost = host
 	d.oldRuntime, d.oldConfig = *runtime, *config
 	*runtime, *config = runtimeName, configPath
 	d.configured = true
 
 	d.cmd = exec.Command("dockerd", "--config-file", configPath)
+	d.cmd.Env = append(d.cmd.Environ(), "GVISOR_SIDECAR_BINARIES_DIR="+sidecars)
 	d.cmd.Stdout, d.cmd.Stderr = d.logs, d.logs
 	// Give cleanup a separate process group to stop during startup or shutdown.
 	d.cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
@@ -234,7 +219,7 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 		d.waitErr = d.cmd.Wait()
 		close(d.done)
 	}()
-	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	cli, err := client.NewClientWithOpts(client.WithHost(host), client.WithAPIVersionNegotiation())
 	if err != nil {
 		return err
 	}
@@ -279,7 +264,9 @@ func loadImageArchive(archive string) error {
 	// The existing Docker CLI handles HTTP and streamed image-load errors.
 	// Only declared archives are loaded; the fixture does not pull images.
 	// Image imports share the test action's timeout budget.
-	output, err := exec.Command(dockerCLIPath(), "load", "--input", archive).CombinedOutput()
+	cmd := exec.Command(dockerCLIPath(), "load", "--input", archive)
+	setDockerCommandHost(cmd)
+	output, err := cmd.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("load declared image archive %q: %w\n%s", archive, err, output)
 	}
@@ -348,18 +335,8 @@ func (d *testDaemon) close(failed bool) error {
 		}
 	}
 	if d.configured {
+		privateDockerHost = ""
 		*runtime, *config = d.oldRuntime, d.oldConfig
-	}
-	for key, value := range d.env {
-		var err error
-		if value == nil {
-			err = os.Unsetenv(key)
-		} else {
-			err = os.Setenv(key, *value)
-		}
-		if err != nil {
-			errs = append(errs, fmt.Errorf("restore environment %q: %w", key, err))
-		}
 	}
 	return errors.Join(errs...)
 }

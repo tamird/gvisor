@@ -81,6 +81,20 @@ func dockerCLIPath() string {
 	return "docker"
 }
 
+func setDockerCommandHost(cmd *exec.Cmd) {
+	if privateDockerHost == "" {
+		return
+	}
+	// The private Unix socket does not use the caller's Docker context or TLS.
+	cmd.Env = append(cmd.Environ(),
+		"DOCKER_HOST="+privateDockerHost,
+		"DOCKER_CONTEXT=",
+		"DOCKER_TLS_VERIFY=",
+		"DOCKER_CERT_PATH=",
+		"DOCKER_API_VERSION=",
+	)
+}
+
 // PrintDockerConfig prints the whole Docker configuration file to the log.
 func PrintDockerConfig() {
 	configBytes, err := os.ReadFile(*config)
@@ -94,6 +108,7 @@ func dockerVersion() (int, int, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, dockerCLIPath(), "version", "--format", "{{.Server.Version}}")
+	setDockerCommandHost(cmd)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
@@ -137,6 +152,7 @@ func EnsureSupportedDockerVersion() {
 // EnsureDockerExperimentalEnabled ensures that Docker has experimental features enabled.
 func EnsureDockerExperimentalEnabled() {
 	cmd := exec.Command(dockerCLIPath(), "version", "--format={{.Server.Experimental}}")
+	setDockerCommandHost(cmd)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
@@ -343,6 +359,7 @@ func runtimeMap() (map[string]any, error) {
 // This is called by criutil in order to import imports.
 func Save(logger testutil.Logger, image string, w io.Writer) error {
 	cmd := testutil.Command(logger, dockerCLIPath(), "save", testutil.ImageByName(image))
+	setDockerCommandHost(cmd)
 	cmd.Stdout = w // Send directly to the writer.
 	return cmd.Run()
 }
