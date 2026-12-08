@@ -151155,6 +151155,36 @@
           "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c"
         ]
       }
+    },
+    {
+      "id": "branch:clang-tidy-skip-assembly",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/clang-tidy-skip-assembly",
+      "head": "752f93ea57256337203582aabfe75bd58dbc0fbb",
+      "title": "Skip assembly in clang-tidy",
+      "url": "https://github.com/tamird/gvisor/commit/752f93ea57256337203582aabfe75bd58dbc0fbb",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T21:22:57.986927+00:00",
+      "summary": "Shared three-line prerequisite for #17067 and #16597. Tamir owns the publication decision.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "752f93ea57256337203582aabfe75bd58dbc0fbb",
+        "baseHead": "4a44833e773bb6b600f4a996e28f7025d82d147e",
+        "url": "https://github.com/tamird/gvisor/commit/752f93ea57256337203582aabfe75bd58dbc0fbb",
+        "title": "Open the shared clang-tidy fix",
+        "body": "Skip .s and .S when selecting clang-tidy inputs. Keep their compiler commands in the database for other consumers.",
+        "summary": "The identical filter passed clang-tidy on 383 sources in the #17067 overlay with matched LLVM and the landed FUSE fix.",
+        "requestedAt": "2026-12-08T21:22:57.986927+00:00"
+      },
+      "evidence": [
+        {
+          "label": "Combined clang-tidy qualification",
+          "url": "https://app.buildbuddy.io/invocation/7f599f0a-f02a-488e-9c23-b9b8c8560ff0"
+        }
+      ]
     }
   ],
   "edges": [
@@ -196671,5 +196701,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:20:20.347238+00:00"
+  "updatedAt": "2026-12-08T21:22:57.986927+00:00"
 }
