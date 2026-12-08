@@ -821,9 +821,9 @@ func (c *cgroup) attach(ctx context.Context, actx *attachCtx) {
 			panic("cgroup tree inconsistency: task has no cgroup2 node")
 		}
 
-		delete(oldNode.tasks, t)             // +checklocksforce: c.fs.tasksMu is locked
-		if oldNode.tasksCount.Add(-1) == 0 { // +checklocksforce: c.fs.tasksMu is locked
-			oldNode.updatePopulated(ctx, false) // +checklocksforce: c.fs.tasksMu is locked
+		delete(oldNode.tasks, t) // +checklocksforce: c.fs.tasksMu is locked
+		if oldNode.tasksCount.Add(-1) == 0 {
+			oldNode.updatePopulated(ctx, false)
 		}
 
 		c.tasks[t] = struct{}{}
@@ -1343,8 +1343,8 @@ func (c *cgroup) freeze(ctx context.Context, freezeRequested bool) error {
 	}
 	c.walkSubtreeLocked(func(child *cgroup) bool {
 		childEff := child.freezeOrderedLocked() // +checklocksforce: c.fs.tasksMu is locked
-		for t := range child.tasks {            // +checklocksforce: c.fs.tasksMu is locked
-			delta, creditCg := t.ApplyFreezeTasksLocked(child, childEff) // +checklocksforce: c.fs.tasksMu is locked
+		for t := range child.tasks {
+			delta, creditCg := t.ApplyFreezeTasksLocked(child, childEff)
 			applyFreezeCreditDeltaLocked(ctx, delta, creditCg, false)
 		}
 		return true
