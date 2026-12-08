@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T06:21:36.218Z",
+    "updatedAt": "2026-12-08T06:36:38.078Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12934,9 +12934,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
-        "observedAt": "2026-12-08T06:21:36.218Z",
-        "disposition": "Ported the existing native Bazel rule approach to current upstream in 9c3953836. The production AMD64 wildcard analysis passed. Prior hermetic qualification passed both native execution lanes; the standalone candidate has a dedicated opt-in for multi-architecture workers.",
-        "nextAction": "Root owns the live exact-fork BuildBuddy batch for ARM64 wildcard analysis plus existing Go, C++ and NoGo callers (command session 42021). Inspect its terminal result, verify remaining matrix admission and request independent review before surfacing a source decision.",
+        "observedAt": "2026-12-08T06:36:38.078Z",
+        "disposition": "All five Ryan findings addressed and independently reviewed. The actual Make cquery passed for AMD64 and ARM64; the hermetic variant suite reused all five passing results. The last diff documents the worker opt-in and changes comments only.",
+        "nextAction": "Tamir reviews the exact amendment. Root then publishes it, replies to Ryan and re-requests review. Keep hookup to the recurring dual-platform RBE invocation with the hermetic rollout.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -12945,10 +12945,13 @@
           "https://app.buildbuddy.io/invocation/69c7ecee-6591-46f3-bc43-5784470bc759",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4833912560",
           "https://github.com/tamird/gvisor/commit/9c3953836",
-          "https://app.buildbuddy.io/invocation/ce076165-bda3-4f0f-9211-cda88a60ebaf"
+          "https://app.buildbuddy.io/invocation/ce076165-bda3-4f0f-9211-cda88a60ebaf",
+          "https://github.com/tamird/gvisor/commit/3181c1547",
+          "https://app.buildbuddy.io/invocation/562f8c75-0917-4ecd-a4e3-5502cb4e757d",
+          "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The exact-fork BuildBuddy batch completes or Ryan adds substantive feedback.",
+        "recheckCondition": "Tamir's exact decision, changed public head or new reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -13045,6 +13048,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc",
+        "head": "3181c1547c06a6f7484ab9e71bf432f39631f517",
+        "url": "https://github.com/tamird/gvisor/commit/3181c1547",
+        "requestedAt": "2026-12-08T06:36:38.078Z",
+        "title": "Run Go and C++ tests on native architectures",
+        "summary": "Approve amending #15370 to 3181c1547?",
+        "body": "Uses native Bazel rule inheritance and documents the opt-in for suites with both worker architectures. Make's wildcard cquery returned 1,730 paths for each target configuration. The exact hermetic overlay reused five passing results, and the standalone Go and NoGo caller tests passed. Final source changes after qualification are comments only.\n\nWildcard https://app.buildbuddy.io/invocation/562f8c75-0917-4ecd-a4e3-5502cb4e757d\nMatrix https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d",
+        "reviewCommand": "git range-diff 4c00d64a2^! 3181c1547^!"
       }
     },
     {
@@ -86649,9 +86664,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T05:36:19.472Z",
-        "disposition": "Lucas approved the exact veth MTU head and public CI passes. Ayush, who recently reviewed veth and namespace changes, is now requested alongside existing reviewers.",
-        "nextAction": "Follow outstanding maintainer review and retain existing import and qualification requirements.",
+        "observedAt": "2026-12-08T06:36:38.078Z",
+        "disposition": "Ayush identified two compatibility gaps. Creation-only fork amendment ba4fbd6fa copies validated creation MTU to an implicit peer and extends the existing unnamed-peer test. The default BuildBuddy runner has no CAP_NET_ADMIN and rejected unshare --net. The distinct forwarding change needs peer MTU and software GSO reasoning plus scoped correctness and performance evidence.",
+        "nextAction": "Root uses a host that admits the actual native netlink and systrap fixtures to validate the creation revision. Address forwarding independently and qualify the affected data path before presenting a complete update.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -86704,10 +86719,14 @@
           "https://github.com/tamird/gvisor/actions/runs/45697075772",
           "https://github.com/tamird/gvisor/actions/runs/45701628353",
           "https://github.com/tamird/gvisor/actions/runs/45701634290",
-          "https://github.com/gvisor/gvisor/pull/16957#issuecomment-7198809952"
+          "https://github.com/gvisor/gvisor/pull/16957#issuecomment-7198809952",
+          "https://github.com/gvisor/gvisor/pull/16957#discussion_r4836747913",
+          "https://github.com/gvisor/gvisor/pull/16957#discussion_r4836747917",
+          "https://github.com/tamird/gvisor/commit/ba4fbd6fa",
+          "https://app.buildbuddy.io/invocation/c4b92f76-c1b1-4a6f-8f02-3cc2f8d90dab"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New native maintainer review, CI or import state.",
+        "recheckCondition": "Actual native and systrap fixture results, scoped forwarding patch and measurements, or revised reviewer feedback.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
