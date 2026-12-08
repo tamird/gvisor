@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T05:17:19.348Z",
+    "updatedAt": "2026-12-08T05:29:44.592Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -5779,6 +5779,52 @@
         "title": "Use a matched LLVM toolchain for clang-tidy",
         "summary": "Approve opening the standalone clang-tidy precursor after #18237 lands?",
         "body": "Use LLVM to generate the lint database and run its matching clang-tidy. Bazel now materializes generated toolchain headers, and the lint database leaves an existing editor database intact. The strict caller passed on 378 AMD64 and 376 ARM64-target sources using #18237 in qualification. The ARM64 target used an AMD64 driver. Independent review found no remaining blocker.\n\nAMD64 https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3\nARM64 target https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
+      }
+    },
+    {
+      "id": "branch:hermetic-llvm-musl-archive-fallback",
+      "type": "branch",
+      "repo": "tamird/hermetic-llvm",
+      "ref": "fix/musl-archive-mirror",
+      "head": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+      "title": "Add a fallback URL for the musl source archive",
+      "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
+      "group": "release",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T05:29:44.592Z",
+      "summary": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
+      "evidence": [
+        {
+          "label": "Native Bazel mirror validation",
+          "url": "https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80"
+        },
+        {
+          "label": "Dependent race NoGo checks",
+          "url": "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+        "observedAt": "2026-12-08T05:29:44.592Z",
+        "disposition": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
+        "nextAction": "Tamir to review the supplier commit. On approval, open upstream and follow review and release.",
+        "recheckCondition": "Exact approval or upstream change affecting the pinned archive.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80",
+          "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
+        "baseHead": "ed465209766ae8ef5a91a5fa4c5891a7716283e7",
+        "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
+        "requestedAt": "2026-12-08T05:29:44.592Z",
+        "title": "Add a fallback URL for the musl source archive",
+        "summary": "Approve opening the one-commit hermetic-llvm mirror fix?",
+        "body": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin. Both dependent race NoGo targets passed with those bytes. Independent review found no blocker.\n\nValidation https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80"
       }
     },
     {
@@ -139683,13 +139729,13 @@
       "ref": "review/checklocks-unused-lines-20261128",
       "head": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
       "status": "open",
-      "summary": "All 898 completed NoGo checks passed. A fork-only overlay fix resolved the LLVM feature-flag analysis error. An incremental run of only the two race targets then stopped on a musl archive download timeout.",
-      "updatedAt": "2026-12-08T04:42:39.591Z",
+      "summary": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
+      "updatedAt": "2026-12-08T05:29:44.592Z",
       "followup": {
         "owner": "root",
-        "disposition": "All 898 completed NoGo checks passed. A fork-only overlay fix resolved the LLVM feature-flag analysis error. An incremental run of only the two race targets then stopped on a musl archive download timeout.",
-        "nextAction": "Retain the exact source decision and the earlier NoGo results. Resolve download access before qualifying the two race targets.",
-        "recheckCondition": "Tamir’s decision on 44b44758a, or a verified change to the musl download route.",
+        "disposition": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
+        "nextAction": "Await Tamir’s decision on the existing complete amendment, then publish and follow native CI.",
+        "recheckCondition": "Exact approval or a changed public head.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "4aa3c262ce53c8799b1749e93fc6c03196efd453",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140149,12 +140195,13 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T04:42:39.591Z",
+        "observedAt": "2026-12-08T05:29:44.592Z",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/44b44758a",
           "https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
           "https://app.buildbuddy.io/invocation/a9d29a60-ab1d-4d62-94e4-57ce6e892833",
-          "https://app.buildbuddy.io/invocation/19475210-db44-4efd-99ba-637239ad6893"
+          "https://app.buildbuddy.io/invocation/19475210-db44-4efd-99ba-637239ad6893",
+          "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
         ]
       },
       "settledReviews": [
@@ -140283,7 +140330,7 @@
         "requestedAt": "2026-12-08T02:24:09.116Z",
         "title": "Amend #18042 with unused annotations only",
         "summary": "Approve the complete narrowed amendment 44b44758a?",
-        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 completed NoGo checks passed. The LLVM projection analysis issue was repaired. The two remaining race targets are unverified because the follow-up stopped at a musl archive download timeout.\n\nValidation https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b",
+        "body": "The full amendment keeps unused-annotation reporting and accounts for the landed cgroup tree mutex. Independent review found no blockers. All 898 earlier NoGo checks passed. The two race targets passed separately with the repaired qualification overlay and the checksum-verified musl archive.\n\nEarlier run https://app.buildbuddy.io/invocation/490cb3b9-1d4f-4af4-9e04-90fe16f7128b\nRace NoGo https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4",
         "reviewCommand": "git range-diff 363d694af^..4aa3c262c 44b44758a^!"
       }
     },
