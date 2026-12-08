@@ -1608,6 +1608,13 @@ function oldUnansweredReviewRequest(pr, login, checkedAt) {
     && !(pr.feedback?.items || []).some(review => review.kind === "review" && review.state !== "PENDING"
       && review.author?.login?.toLowerCase() === login.toLowerCase() && Date.parse(review.submittedAt) >= at);
 }
+function requestsOutsideMaintainerRoster(pr, snapshot) {
+  const roster = snapshot?.reviewerActivity?.logins;
+  if (pr.repo !== "google/gvisor" || !roster?.length) return [];
+  const active = new Set(roster.map(login => login.toLowerCase()));
+  return (pr.reviewRequests || []).filter(request => request.login && request.__typename !== "Team"
+    && !active.has(request.login.toLowerCase()));
+}
 function reviewCandidates(pr, snapshot) {
   const approved = new Set(planningApprovers(pr)), author = (pr.authorLogin || pr.headOwner || "").toLowerCase();
   const active = new Set(snapshot?.reviewerActivity?.logins || []), choices = new Map();
@@ -1888,6 +1895,11 @@ function drawReviewPlans() {
       const row = element("p", "review-candidate");
       row.append(button(`@${person.login}`, () => { reviewerFilter = person.login; render(false, "push"); }, "subtle"),
         element("span", "", person.requested ? " · already requested" : ""), link(person.reason, person.evidence)); people.append(row);
+    }
+    const outsideRoster = requestsOutsideMaintainerRoster(node.github, liveSnapshot);
+    if (outsideRoster.length) {
+      const names = outsideRoster.map(request => `@${request.login}`).join(", ");
+      people.append(element("p", "detail-meta", `Requested outside the active maintainer roster · ${names}`));
     }
     if (activeReviewHold(node, node.github)) people.append(element("p", "notice", "Review outreach is explicitly held."));
     tr.append(name, value, effort, people); body.append(tr);

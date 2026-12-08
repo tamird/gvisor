@@ -4142,6 +4142,11 @@ test('review suggestions preserve native approvals independently of merge readin
   assert.deepEqual(Array.from(candidates(), x => x.login), ['recent', 'other', 'requested']);
   assert.equal(candidates().at(-1).requested, true);
   assert.equal(candidates().at(-1).oldRequest, true);
+  c.pr.reviewRequests.push({ login: 'on-hiatus' }, { __typename: 'Team', login: 'team' });
+  const outsideRoster = () => vm.runInContext('requestsOutsideMaintainerRoster(pr, snapshot)', c);
+  assert.deepEqual(Array.from(outsideRoster(), x => x.login), ['on-hiatus']);
+  assert.deepEqual(Array.from(candidates(), x => x.login), ['recent', 'other', 'requested']);
+
   c.pr.reviewTimeline.items[0].at = '2026-11-30T10:00:00Z';
   assert.equal(candidates()[0].login, 'requested');
   // #16962: native approval survives reassociation to a head pushed later.
