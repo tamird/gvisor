@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:51:16.584Z",
+    "updatedAt": "2026-12-08T03:53:53.815Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -36956,8 +36956,8 @@
       "title": "Package Clang headers with the NVIDIA parser",
       "url": "https://github.com/google/gvisor/pull/17112",
       "status": "open",
-      "summary": "The failed COS GPU job used NVIDIA driver 580.196.11. Rebased the identical patch onto master containing #18251, which registers that exact driver. DCO is green and replacement First Pass and Pipeline are pending.",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "summary": "DCO, First Pass and the full Buildkite pipeline passed on the equivalent rebase. The rebase picked up the landed NVIDIA driver prerequisite.",
+      "updatedAt": "2026-12-08T03:53:53.815Z",
       "evidence": [
         {
           "label": "Master configures the existing LLVM source",
@@ -37051,16 +37051,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "89010d4343acb2565b974bf261728ff01a771d04",
-        "observedAt": "2026-12-08T02:01:34.313Z",
-        "disposition": "The failed COS GPU job used NVIDIA driver 580.196.11. Rebased the identical patch onto master containing #18251, which registers that exact driver. DCO is green and replacement First Pass and Pipeline are pending.",
-        "nextAction": "Follow the replacement exact-head jobs and existing reviews.",
+        "observedAt": "2026-12-08T03:53:53.815Z",
+        "disposition": "DCO, First Pass and the full Buildkite pipeline passed on the equivalent rebase. The rebase picked up the landed NVIDIA driver prerequisite.",
+        "nextAction": "Follow outstanding nybidari and parth-opensrc review requests.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17112#issuecomment-7502717198",
-          "https://github.com/gvisor/gvisor/pull/18251",
-          "https://buildkite.com/gvisor/pipeline/builds/56587"
+          "https://buildkite.com/gvisor/first-pass/builds/4391",
+          "https://buildkite.com/gvisor/pipeline/builds/56734"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Buildkite terminal result or native review.",
+        "recheckCondition": "A new review, required check change, or landing.",
         "historicalLifecycleDispositions": [
           {
             "head": "690adff724674719991f63142fe0ba5e07c6bc62",
@@ -90442,8 +90441,8 @@
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
       "status": "open",
-      "updatedAt": "2026-12-08T01:32:40.101Z",
-      "summary": "The approved amendment was published as 70ed799c5 with DCO. GitHub confirms the PR is mergeable; First Pass is pending. Replied to the review and re-requested carzh.",
+      "updatedAt": "2026-12-08T03:53:53.815Z",
+      "summary": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -90494,15 +90493,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
-        "observedAt": "2026-12-08T01:32:40.101Z",
-        "disposition": "The approved amendment was published as 70ed799c5 with DCO. GitHub confirms the PR is mergeable; First Pass is pending. Replied to the review and re-requested carzh.",
-        "nextAction": "Follow First Pass and the outstanding native review requests.",
+        "observedAt": "2026-12-08T03:53:53.815Z",
+        "disposition": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
+        "nextAction": "Keep the reviewer requests active and watch for a same-head First Pass retry or a landed CI/toolchain fix that addresses the compile timeouts.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17051#discussion_r4834634824",
-          "https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c"
+          "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0168-4737-bab5-4b535c74921e",
+          "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0169-4dee-b450-283f48584913"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A native review, required check result, or published head change.",
+        "recheckCondition": "Native First Pass retry or a demonstrated compiler-path improvement on master.",
         "approvedSource": "a77743401576e71aa1782a9bf10f459264c9d1c1"
       },
       "dcoAmendment": {
