@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-08T15:59:59.859487+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-08T18:50:55.590347+00:00",
+  "registryDate": "2026-12-08T18:55:46.074284+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -531255,9 +531255,9 @@
       "number": 15064,
       "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
       "sourceNumber": 15064,
-      "owner": "root",
-      "claimed": true,
-      "overdue": false,
+      "owner": "Agent",
+      "claimed": false,
+      "overdue": true,
       "kind": "inline",
       "id": "PRRC_kwDOB9IlXs8AAAABFF6qzg",
       "createdAt": "2026-11-19T23:57:13Z",
@@ -533471,12 +533471,12 @@
       "checkedAt": "2026-12-08T15:59:18.274143+00:00",
       "mergeabilityCheckedAt": "2026-12-08T15:57:16.515218+00:00",
       "sourceBranchMismatch": false,
-      "owner": "root",
+      "owner": "Agent",
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
-        "disposition": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
+        "sourceHead": "bb2305ea460f726280343777fbcc9ecc42192037",
+        "disposition": "Equivalent rebase preserved both test includes. GitHub reports mergeable. Separate performance qualification remains open.",
         "nextAction": "Reuse the verified release, capture workload and correctness evidence. Reopen timing when an isolated receive-path metric or a justified higher-precision workload is available. Preserve separate copy-enabled coverage and public review."
       },
       "conflictObservedSince": "2026-12-03T21:33:44.375738+00:00"
@@ -533692,8 +533692,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
-        "disposition": "Public c4934d7dd is CONFLICTING against 24d414c719 in graph_encode_unsafe.go. Private bc6b6695c applies cleanly and is functionally qualified; its changed hunk preserves the upstream zeroTargets pool-cap check. Existing performance instability remains a hold.",
-        "nextAction": "Root rechecks after a stable changed measurement environment or source/base change. Retain bc6b6695c and the upstream pool-cap guard; preserve the performance hold and source review boundary."
+        "disposition": "Public head still conflicts. Fork candidate 955ae9199 retains master’s byte accounting and zero-target pool bound.",
+        "nextAction": "Collect the candidate state-suite result and requalify performance on the new base before source review."
       },
       "conflictObservedSince": "2026-12-02T22:01:05.703459+00:00"
     },
@@ -543789,7 +543789,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "pr:17128": {
@@ -544346,7 +544346,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "pr:17284": {
@@ -544887,7 +544887,7 @@
         "since": "2026-12-08T18:16:08.195806+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "pr:17568": {
@@ -546453,7 +546453,7 @@
         "since": "2026-12-08T14:48:12.613721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:partition-local-shard-rotation": {
@@ -546462,7 +546462,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:runtime-native-test": {
@@ -546471,7 +546471,7 @@
         "since": "2026-12-08T13:30:27.752Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:runtime-discovery-stderr": {
@@ -546480,7 +546480,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:runtime-shard-log-summary": {
@@ -546489,7 +546489,7 @@
         "since": "2026-12-08T12:30:44.818Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:bazel-python-release": {
@@ -546498,7 +546498,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:bazel-clang-tidy-llvm": {
@@ -546507,7 +546507,7 @@
         "since": "2026-11-11T00:17:51+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:plugin-release-staging": {
@@ -546516,7 +546516,7 @@
         "since": "2026-12-07T20:07:58.403+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:rbe-declared-lint-tools": {
@@ -546525,7 +546525,7 @@
         "since": "2026-11-22T10:27:43+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:nvproxy-declared-sources": {
@@ -546534,7 +546534,7 @@
         "since": "2026-11-13T16:29:28.570953+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -546543,7 +546543,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:declared-jekyll-site": {
@@ -546552,7 +546552,7 @@
         "since": "2026-11-27T16:01:57.617996+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -546561,7 +546561,7 @@
         "since": "2026-11-11T19:24:40+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -546570,7 +546570,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     },
     "branch:x-tools-analyzer-stack": {
@@ -546579,7 +546579,7 @@
         "since": "2026-12-07T02:47:10.473Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-08T18:50:55.590347+00:00"
+        "observedAt": "2026-12-08T18:55:46.074284+00:00"
       }
     }
   },

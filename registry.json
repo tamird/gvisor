@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T18:50:55.590347+00:00",
+    "updatedAt": "2026-12-08T18:55:46.074284+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2927,7 +2927,7 @@
       "updatedAt": "2026-12-06T14:38:46.156980+00:00",
       "summary": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
       "followup": {
-        "disposition": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
+        "disposition": "Equivalent rebase preserved both test includes. GitHub reports mergeable. Separate performance qualification remains open.",
         "owner": "root",
         "nextAction": "Reuse the verified release, capture workload and correctness evidence. Reopen timing when an isolated receive-path metric or a justified higher-precision workload is available. Preserve separate copy-enabled coverage and public review.",
         "evidence": [
@@ -2957,11 +2957,12 @@
           "https://app.buildbuddy.io/invocation/ef1150a5-9947-46a9-bf3e-57bc7083c090",
           "https://github.com/tamird/gvisor/commit/9f089c36b",
           "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a",
-          "https://app.buildbuddy.io/invocation/589da2d0-7daf-4074-b88c-52c35da4fab0"
+          "https://app.buildbuddy.io/invocation/589da2d0-7daf-4074-b88c-52c35da4fab0",
+          "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7527579510"
         ],
-        "sourceHead": "acf93596eddca6ca31f652d75b207a8da544ff54",
-        "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-07T06:51:22.212Z",
+        "sourceHead": "bb2305ea460f726280343777fbcc9ecc42192037",
+        "mergeable": "MERGEABLE",
+        "observedAt": "2026-12-08T18:55:46.074284+00:00",
         "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change.",
         "curatedAt": "2026-12-06T14:38:46.156980+00:00",
         "nativeAdmission": {
@@ -46947,7 +46948,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
-        "observedAt": "2026-12-07T15:25:56+00:00",
+        "observedAt": "2026-12-08T18:55:46.074284+00:00",
         "disposition": "First Pass 4241 has one failed AMD64 syscall shard. It timed out cloning github.com over HTTPS before reaching the test command; no failed Bazel target was recorded. Etienne’s review request remains active.",
         "nextAction": "Follow the single shard retry through the upstream Buildkite owner. No Buildkite write credential is available in this session.",
         "evidence": [
@@ -47051,7 +47052,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45821799969/artifacts/15119296597",
           "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
         ],
-        "mergeable": "CONFLICTING",
+        "mergeable": "MERGEABLE",
         "recheckCondition": "The failed shard is retried, the required check changes, or a maintainer responds.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
@@ -75660,20 +75661,22 @@
       "followup": {
         "sourceHead": "c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
         "owner": "root",
-        "nextAction": "Root rechecks after a stable changed measurement environment or source/base change. Retain bc6b6695c and the upstream pool-cap guard; preserve the performance hold and source review boundary.",
+        "nextAction": "Collect the candidate state-suite result and requalify performance on the new base before source review.",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "recheckCondition": "Stable changed measurement environment or substantive source/base change.",
+        "observedAt": "2026-12-08T18:55:46.074284+00:00",
+        "recheckCondition": "BuildBuddy state suite 1b83ee10 completes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16853",
           "https://github.com/tamird/gvisor/commit/d7f75a4d80d375c20efa602d0ea0c0869b2ecdf7",
           "https://github.com/tamird/gvisor/commit/c4934d7dd521ebfbff70dd9aae69df69ac2c9a01",
           "https://github.com/tamird/gvisor/commit/bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
-          "https://github.com/tamird/gvisor/actions/runs/47140875695"
+          "https://github.com/tamird/gvisor/actions/runs/47140875695",
+          "https://github.com/tamird/gvisor/commit/955ae91996",
+          "https://app.buildbuddy.io/invocation/1b83ee10-9073-4a00-a3fb-8812b08f6a81"
         ],
         "candidateHead": "bc6b6695ccbbd7d5fb1e895693cf920c3d34c55d",
         "curatedAt": "2026-12-05T20:05:06.603220+00:00",
-        "disposition": "Public c4934d7dd is CONFLICTING against 24d414c719 in graph_encode_unsafe.go. Private bc6b6695c applies cleanly and is functionally qualified; its changed hunk preserves the upstream zeroTargets pool-cap check. Existing performance instability remains a hold.",
+        "disposition": "Public head still conflicts. Fork candidate 955ae9199 retains master’s byte accounting and zero-target pool bound.",
         "retainedPerformanceHold": {
           "priorDisposition": "The functional tests and NoGo passed on both architectures for the rebase. Same-source A/A drift exceeded 0.5% on all three workload shapes. Performance qualification is held.",
           "observation": "Same-source A/A drift exceeded0.5% on all three workload shapes",
