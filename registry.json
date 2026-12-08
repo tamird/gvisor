@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T02:24:09.116Z",
+    "updatedAt": "2026-12-08T02:33:34.382Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -13092,25 +13092,27 @@
       "id": "branch:runsc-network-netip",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "runsc-network-netip-current",
+      "ref": "delivery/runsc-network-netip",
       "title": "Use netip for runsc network configuration",
-      "url": "https://github.com/tamird/gvisor/tree/runsc-network-netip-current",
+      "url": "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
       "group": "runtime",
-      "status": "Contributor approved; adapting to landed prerequisite",
-      "head": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-      "updatedAt": "2026-12-08T02:14:37.375Z",
-      "summary": "Resolved the approved runsc patch at 0668e239a, preserving landed multicast, RDMA exclusion, and netgofer loopback routes. Two namespace tests failed before setup because the OCI worker denied unshare.",
+      "status": "Needs review of adapted source",
+      "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
+      "updatedAt": "2026-12-08T02:33:34.382Z",
+      "summary": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
       "followup": {
-        "disposition": "Resolved the approved runsc patch at 0668e239a, preserving landed multicast, RDMA exclusion, and netgofer loopback routes. Two namespace tests failed before setup because the OCI worker denied unshare.",
+        "disposition": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
         "owner": "root",
-        "nextAction": "Consume the remaining compile and focused results, then run the namespace cases on a capable worker before requesting exact source review.",
+        "nextAction": "Review the port of the approved patch through the landed network changes, then open its upstream PR.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/0668e239a",
-          "https://app.buildbuddy.io/invocation/4febf773-5f1a-4708-8272-c8ef33940405"
+          "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
+          "https://app.buildbuddy.io/invocation/4febf773-5f1a-4708-8272-c8ef33940405",
+          "https://app.buildbuddy.io/invocation/7bdece02-82d6-491f-b531-579ba50cb071",
+          "https://app.buildbuddy.io/invocation/a0c959c3-a575-4d76-b699-90fc87eab5bb"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
-        "sourceHead": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
-        "observedAt": "2026-12-08T02:14:37.375Z",
+        "sourceHead": "0668e239adab07c58227a20f193e90e4f6f54a62",
+        "observedAt": "2026-12-08T02:33:34.382Z",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "runsc-network-netip-current",
@@ -13123,15 +13125,27 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Terminal compile results or successful namespace worker admission."
+        "recheckCondition": "Tamir’s source decision or a change to the conflicting upstream inputs."
       },
       "refinement": {
         "before": {
-          "head": "6592ae1e1b7d3596266dfeb50d45e05be2e99044"
+          "head": "caa1352090c3936e04d3a9b714f39d5e44c0c53e"
         },
         "after": {
-          "head": "caa1352090c3936e04d3a9b714f39d5e44c0c53e"
+          "head": "0668e239adab07c58227a20f193e90e4f6f54a62"
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "baseHead": "caa1352090c3936e04d3a9b714f39d5e44c0c53e",
+        "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
+        "url": "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
+        "requestedAt": "2026-12-08T02:33:34.382Z",
+        "title": "Use netip for runsc network configuration",
+        "summary": "Approve opening #15730’s adapted runsc follow-up at 0668e239a?",
+        "body": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.\n\nMatched-release RPC qualification https://app.buildbuddy.io/invocation/a0c959c3-a575-4d76-b699-90fc87eab5bb",
+        "reviewCommand": "git range-diff caa135209^! 0668e239a^!"
       }
     },
     {
