@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T05:32:39.066Z",
+    "updatedAt": "2026-12-08T05:36:19.472Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12305,23 +12305,24 @@
       "url": "https://github.com/google/gvisor/pull/15321",
       "group": "tests",
       "status": "open",
-      "summary": "Current source 75bfe16012 is natively APPROVED and exactly matches open import #17414’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
-      "updatedAt": "2026-11-26T07:25:22.110658+00:00",
+      "summary": "Konstantin’s approval and the import are bound to the exact source. The sole prior request was to Nayana, who is on hiatus. Lucas is now requested.",
+      "updatedAt": "2026-12-08T05:36:19.472Z",
       "number": 15321,
       "followup": {
         "owner": "root",
-        "disposition": "Current source 75bfe16012 is natively APPROVED and exactly matches open import #17414’s source binding. Its single commit lacks a sign-off and has no DCO run/suite. Preserve the imported revision; no stale earlier-source reapproval/import-refresh wait remains.",
+        "disposition": "Konstantin’s approval and the import are bound to the exact source. The sole prior request was to Nayana, who is on hiatus. Lucas is now requested.",
         "sourceHead": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
-        "observedAt": "2026-10-22T00:33:19.689675+00:00",
-        "nextAction": "Root follows existing import #17414 and coordinates with its importing owner before any same-tree DCO rewrite. Preserve current source, review history and independent technical checks; do not push the export branch or request duplicate reapproval.",
+        "observedAt": "2026-12-08T05:36:19.472Z",
+        "nextAction": "Follow active networking review and the existing import. Preserve the imported ref and coordinate with its owner before any same-tree sign-off rewrite.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15321#issuecomment-6286956687",
           "https://github.com/google/gvisor/pull/15598#issuecomment-6306857960",
           "https://github.com/google/gvisor/commit/a9e9db418362cc12913dd3e75fa26285653d1d16",
           "https://github.com/tamird/gvisor/commit/f2a8ca99073d65942e559209b87c9be8606e5849",
-          "https://github.com/gvisor/gvisor/pull/17414"
+          "https://github.com/gvisor/gvisor/pull/17414",
+          "https://github.com/gvisor/gvisor/pull/15321"
         ],
-        "recheckCondition": "Current import lifecycle/source binding changes, substantive reviewer feedback, or explicit importing-owner coordination.",
+        "recheckCondition": "New native maintainer review, CI or import state.",
         "currentDCOAudit": {
           "number": 15321,
           "head": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
@@ -86596,7 +86597,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "New native approval from manninglucas is recorded on exact 299a4bf8f4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
+      "summary": "Lucas approved the exact veth MTU head and public CI passes. Ayush, who recently reviewed veth and namespace changes, is now requested alongside existing reviewers.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -86636,13 +86637,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-26T17:23:22.513386+00:00",
+      "updatedAt": "2026-12-08T05:36:19.472Z",
       "followup": {
-        "owner": "root / approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-11-26T17:22:22.003322+00:00",
-        "disposition": "New native approval from manninglucas is recorded on exact 299a4bf8f4. No new source revision is requested in the audited review/inline feedback. This is not merge readiness: existing governance, CI, import and qualification requirements remain.",
-        "nextAction": "Existing owner follows the actual governance/check/import lifecycle and outstanding scoped qualification. No source amendment or duplicate review request is justified by this approval alone. Retain independent prior requirements: Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
+        "observedAt": "2026-12-08T05:36:19.472Z",
+        "disposition": "Lucas approved the exact veth MTU head and public CI passes. Ayush, who recently reviewed veth and namespace changes, is now requested alongside existing reviewers.",
+        "nextAction": "Follow outstanding maintainer review and retain existing import and qualification requirements.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -86698,7 +86699,7 @@
           "https://github.com/gvisor/gvisor/pull/16957#issuecomment-7198809952"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event.",
+        "recheckCondition": "New native maintainer review, CI or import state.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-01T01:20:49.383201+00:00",
         "candidate": {
@@ -108012,8 +108013,8 @@
       "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
       "title": "Check locking for TCP zero-window probes",
       "group": "analysis",
-      "updatedAt": "2026-12-04T19:36:00.882524+00:00",
-      "summary": "Exact e6050f62cb has green CI and two native GitHub approvals, but the authoritative maintainer gate records 1, needs 2: nybidari qualifies under the current roster; shayonj does not. Dashboard review cost already correctly renders one more agreement, with parth-opensrc eligible and already requested. Any-reviewer filters remain separate. No code fix, duplicate outreach or retry is needed.",
+      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "summary": "CI passes. GitHub shows two approvals and the maintainer gate counts one. Lucas’s request is verified alongside the existing requests.",
       "evidence": [
         {
           "label": "Runtime test and three guard findings on both architectures",
@@ -108056,11 +108057,11 @@
         }
       ],
       "followup": {
-        "owner": "approved_rebase_queue",
+        "owner": "root",
         "sourceHead": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact e6050f62cb has green CI and two native GitHub approvals, but the authoritative maintainer gate records 1, needs 2: nybidari qualifies under the current roster; shayonj does not. Dashboard review cost already correctly renders one more agreement, with parth-opensrc eligible and already requested. Any-reviewer filters remain separate. No code fix, duplicate outreach or retry is needed.",
-        "nextAction": "Wait for the existing eligible parth-opensrc review request and authoritative maintainer gate. One further maintainer agreement is needed despite two native GitHub approvals; no duplicate outreach or CI retry.",
+        "observedAt": "2026-12-08T05:36:19.472Z",
+        "disposition": "CI passes. GitHub shows two approvals and the maintainer gate counts one. Lucas’s request is verified alongside the existing requests.",
+        "nextAction": "Follow outstanding networking review and the authoritative maintainer gate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17228",
           "https://github.com/tamird/gvisor/commit/e7991239d",
@@ -108098,7 +108099,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1556#01a1ead9-6b9a-4acc-955a-90b6d444df62"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Changed exact-head authoritative maintainer gate or substantive reviewer feedback.",
+        "recheckCondition": "New native maintainer review, CI or import state.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -115180,8 +115181,8 @@
       "group": "bazel",
       "status": "open",
       "head": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-      "updatedAt": "2026-12-03T15:07:48.586022+00:00",
-      "summary": "First Pass 3776 and main pipeline 56355 passed on f8678a79f. The affected cgroup v1/v2, lockdep AMD64 and ARM64 unit jobs passed. GitHub reports the PR approved.",
+      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "summary": "First Pass and the full pipeline pass. GitHub shows two approvals, but the project gate counts one qualifying approval and requires two. Etienne’s new request is verified.",
       "evidence": [
         {
           "label": "Signed single-commit amendment 7622671f0",
@@ -115240,9 +115241,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "First Pass 3776 and main pipeline 56355 passed on f8678a79f. The affected cgroup v1/v2, lockdep AMD64 and ARM64 unit jobs passed. GitHub reports the PR approved.",
-        "nextAction": "Follow the upstream landing decision and respond to new feedback.",
+        "observedAt": "2026-12-08T05:36:19.472Z",
+        "disposition": "First Pass and the full pipeline pass. GitHub shows two approvals, but the project gate counts one qualifying approval and requires two. Etienne’s new request is verified.",
+        "nextAction": "Follow the maintainer gate and release-pipeline review.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42809893341/artifacts/13760489108",
           "https://github.com/google/gvisor/pull/17281",
@@ -115261,7 +115262,7 @@
           "https://buildkite.com/gvisor/pipeline/builds/56355"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The PR lands, a reviewer responds or required checks change.",
+        "recheckCondition": "New native maintainer review, CI or import state.",
         "curatedAt": "2026-12-03T15:46:03.204916+00:00",
         "attentionDispositions": [
           {
@@ -117129,8 +117130,8 @@
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T07:09:08.813430+00:00",
-      "summary": "Mergeable at 421cba014 with Manning's approval. CI passed. The maintainer-approval check is still pending.",
+      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "summary": "Lucas approved the exact futex head and CI passes. Ayush’s native review request is verified; he recently reviewed futex_waitv.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -117176,9 +117177,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "421cba014b4740cfe0e15813f30937913be8241f",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact 421cba014b now has DCO, both Do 47420316681 checks and First Pass 3969 SUCCESS. Manning remains requested/review required. Latest native mergeability was UNKNOWN (prior MERGEABLE verified); keep that unresolved rather than asserting readiness. Root owns normal follow-up; no retry or duplicate watcher.",
-        "nextAction": "Follow the pending maintainer-approval check and respond to further feedback.",
+        "observedAt": "2026-12-08T05:36:19.472Z",
+        "disposition": "Lucas approved the exact futex head and CI passes. Ayush’s native review request is verified; he recently reviewed futex_waitv.",
+        "nextAction": "Follow the pending maintainer-approval check and substantive feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
@@ -117191,7 +117192,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Maintainer-approval status changes, a review lands, or the head changes.",
+        "recheckCondition": "New native maintainer review, CI or import state.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
