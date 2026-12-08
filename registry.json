@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T00:41:53.784Z",
+    "updatedAt": "2026-12-08T01:04:40.580Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -90342,8 +90342,8 @@
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
       "status": "open",
-      "updatedAt": "2026-12-08T01:01:10.430Z",
-      "summary": "Prepared 103988d3f with the plugin forwarding getter and the proc mount restore assertion. The first qualification exposed an ambient compiler failure and an incorrect systrap label. The hermetic retry uses 41084e50c.",
+      "updatedAt": "2026-12-08T01:04:40.580Z",
+      "summary": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -90377,16 +90377,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6cf24e63040edc784a04ccc845636b30203f5246",
-        "observedAt": "2026-12-08T01:01:10.430Z",
-        "disposition": "Prepared 103988d3f with the plugin forwarding getter and the proc mount restore assertion. The first qualification exposed an ambient compiler failure and an incorrect systrap label. The hermetic retry uses 41084e50c.",
-        "nextAction": "Verify the plugin build and focused native and systrap cases, then review the full amended patch.",
+        "observedAt": "2026-12-08T01:04:40.580Z",
+        "disposition": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base.",
+        "nextAction": "Tamir reviews the complete amendment; then publish, reply on the review and request re-review.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17051#pullrequestreview-6231416271",
-          "https://github.com/tamird/gvisor/commit/103988d3f",
-          "https://app.buildbuddy.io/invocation/b14f4c83-de94-480a-952c-09a4da3a1229"
+          "https://github.com/tamird/gvisor/commit/a77743401",
+          "https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "BuildBuddy invocation b14f4c83 completes or the upstream head changes."
+        "recheckCondition": "Tamir’s decision or an upstream head change."
       },
       "dcoAmendment": {
         "oldHead": "32b85608b36ff7aa43ffac9d702a24bf008cb111",
@@ -90409,6 +90408,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "6cf24e63040edc784a04ccc845636b30203f5246",
+        "head": "a77743401576e71aa1782a9bf10f459264c9d1c1",
+        "url": "https://github.com/tamird/gvisor/commit/a77743401",
+        "requestedAt": "2026-12-08T01:04:40.580Z",
+        "title": "Amend #17051 with the forwarding review fixes",
+        "summary": "Approve the complete amended commit a77743401?",
+        "body": "The complete amendment implements the plugin forwarding getter and verifies sysctl restoration through the original proc mount. The plugin built and both focused Linux and systrap targets passed on the hermetic integration base. Focused Go and C++ format checks passed. The independent review identified a pre-existing plugin setter issue outside the getter change.\n\nValidation https://app.buildbuddy.io/invocation/766a81bd-107d-4dca-8db3-cc80251c133c",
+        "reviewCommand": "git range-diff 6cf24e630^! a77743401^!"
       }
     },
     {
