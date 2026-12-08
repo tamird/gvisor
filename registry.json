@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+    "updatedAt": "2026-12-08T20:33:45.820236+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -52890,6 +52890,10 @@
               ]
             }
           }
+        ],
+        "nativeReviewRequests": [
+          "fvoznika",
+          "milantracy"
         ]
       },
       "settledReviews": [
@@ -87070,7 +87074,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "Lucas approved the exact veth MTU head and public CI passes. Ayush, who recently reviewed veth and namespace changes, is now requested alongside existing reviewers.",
+      "summary": "Ayush raised two veth MTU compatibility findings. The fork candidate now initializes implicit peers from the configured endpoint, and the implicit and explicit creation assertions passed on native Linux and systrap. Receive-side MTU enforcement and its performance gate are open.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -87110,13 +87114,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-08T15:09:26.002339+00:00",
+      "updatedAt": "2026-12-08T20:33:45.820236+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-08T15:09:26.002339+00:00",
-        "disposition": "81c7e8722 retains passing native creation, systrap DirectFS, and veth and netstack analyzer evidence. The non-boot CPU control passed in the first worker, but its remote execution was canceled after 19 of 24 candidate pairs. Detached admission passed. The detached run completed and its same-source interval was −6.24% to +6.57%, outside the ±5% acceptance band. It did not start A/B.",
-        "nextAction": "Keep the functional evidence and timing hold. Use a materially quieter runner for the unchanged same-source control and representative forwarding workload when available.",
+        "disposition": "Ayush raised two veth MTU compatibility findings. The fork candidate now initializes implicit peers from the configured endpoint, and the implicit and explicit creation assertions passed on native Linux and systrap. Receive-side MTU enforcement and its performance gate are open.",
+        "nextAction": "Correct receive-side forwarding MTU behavior with GSO and link-header handling, then validate and review the combined revision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87189,9 +87193,9 @@
           "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A verified quieter runner, a changed performance-relevant input, or new reviewer feedback.",
+        "recheckCondition": "Forwarding correction, reproducible performance control, or new review feedback.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
-        "curatedAt": "2026-12-01T01:20:49.383201+00:00",
+        "curatedAt": "2026-12-08T20:33:45.820236+00:00",
         "candidate": {
           "head": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
           "publication": "Delivered as 299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
@@ -87377,7 +87381,13 @@
           "nextAction": "Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
           "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
         },
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "stage": "Approval recorded; no new source request, independent gates remain.",
+        "implicitPeerMtu": {
+          "head": "7709c10350",
+          "nativeLinux": "https://app.buildbuddy.io/invocation/9d9b156e-82a8-43ee-9965-0a3122f6f995",
+          "systrap": "https://app.buildbuddy.io/invocation/d4949be4-bd84-4abe-b267-65aafcfba61a",
+          "qualificationRef": "qualification/veth-implicit-peer-mtu-llvm"
+        }
       },
       "refinement": {
         "before": {
