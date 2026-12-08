@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T12:23:47.766Z",
+    "updatedAt": "2026-12-08T12:30:44.818Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,7 +194,7 @@
       "title": "runsc: preserve cumulative per-container CPU accounting",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
@@ -216,16 +216,33 @@
       "group": "runtime",
       "status": "open",
       "summary": "Approved and published. Boot, focused loopback namespace cases and matched-release RPC passed. Three route classification failures were reproduced on the original parent and remain separately tracked. Ayush and Etienne requested.",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "followup": {
         "owner": "root",
         "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
-        "nextAction": "Follow CI and reviewer feedback at the published head.",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "nextAction": "Tamir reviews the exact amendment. Root updates #18311 and replies to Ayush after approval.",
+        "recheckCondition": "Tamir decision or native review or head change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/c8155182-a4a1-40f2-84d2-045a22bb3626",
-          "https://app.buildbuddy.io/invocation/d0312592-2480-4acd-b399-f0bdd9916185"
-        ]
+          "https://app.buildbuddy.io/invocation/d0312592-2480-4acd-b399-f0bdd9916185",
+          "https://github.com/gvisor/gvisor/pull/18311#discussion_r4840656949",
+          "https://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5"
+        ],
+        "observedAt": "2026-12-08T12:30:44.818Z",
+        "disposition": "Ayush found a host family-conversion regression. The amendment is ready for source review."
+      },
+      "head": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
+        "head": "7e732d5183ec4dc6977877f023bd21d4f3044f20",
+        "url": "https://github.com/tamird/gvisor/commit/7e732d5183ec4dc6977877f023bd21d4f3044f20",
+        "requestedAt": "2026-12-08T12:30:44.818Z",
+        "title": "Preserve the host address family in runsc routes",
+        "summary": "Amend #18311 to 7e732d518?",
+        "body": "An IPv6-width mapped destination could turn into an IPv4 default. Only unmap prefixes with a 32-bit mask and preserve the gateway width supplied by netlink. The mapped address regression and sandbox NoGo passed on AMD64 RBE. Independent source review passed.\n\nhttps://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5",
+        "reviewCommand": "git range-diff a60e848e7^! 7e732d518^!"
       }
     },
     {
@@ -259,7 +276,7 @@
       "url": "https://github.com/tamird/gvisor/commit/b76ddb90f",
       "group": "rbe",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "Keep runsc diagnostics out of the test-name list while preserving Docker exec’s default combined output.",
       "followup": {
         "owner": "root",
@@ -433,10 +450,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-08T12:12:14.418Z",
-        "disposition": "Jing’s helper rename is qualified and ready for source review.",
-        "nextAction": "Tamir reviews the amendment. Root publishes with DCO and replies to Jing after approval.",
-        "recheckCondition": "Tamir decision or upstream head change.",
+        "observedAt": "2026-12-08T12:30:44.818Z",
+        "disposition": "Tamir asked why the dispatcher and method need distinct names. The qualified rename is available while Jing’s rationale is pending.",
+        "nextAction": "Follow Jing’s reply or Tamir’s decision on the prepared rename.",
+        "recheckCondition": "Jing reply, Tamir decision, or upstream head change.",
         "latestFirstPass": {
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4270",
@@ -444,10 +461,11 @@
         },
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840376926",
-          "https://app.buildbuddy.io/invocation/a9999176-6a4a-4591-a18f-b3f42aceaec4"
+          "https://app.buildbuddy.io/invocation/a9999176-6a4a-4591-a18f-b3f42aceaec4",
+          "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840545217"
         ]
       },
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
@@ -537,7 +555,7 @@
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -4263,7 +4281,7 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "The full Unix transport amendment documents the in-flight pathname lookup and limits the release suppression to the buffered control message.",
       "followup": {
         "disposition": "Ayush identified the remaining stale Endpoint.Close comment. The comment amendment is ready for source review.",
@@ -9131,7 +9149,7 @@
           "evidence": "https://app.buildbuddy.io/invocation/250cfa8e-bd9f-46f3-bd3c-50ab1831006c"
         }
       },
-      "updatedAt": "2026-12-08T12:23:47.766Z"
+      "updatedAt": "2026-12-08T12:30:44.818Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -27316,7 +27334,7 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
@@ -49261,7 +49279,7 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
@@ -97912,7 +97930,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T12:23:47.766Z",
+      "updatedAt": "2026-12-08T12:30:44.818Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
