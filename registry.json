@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T11:58:16.299Z",
+    "updatedAt": "2026-12-08T12:07:20.866Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -194,7 +194,7 @@
       "title": "runsc: preserve cumulative per-container CPU accounting",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T11:58:16.299Z",
+      "updatedAt": "2026-12-08T12:07:20.866Z",
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
@@ -396,20 +396,20 @@
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-08T09:37:54.461Z",
-        "disposition": "Published head 439ebc839 has green required CI and DCO. Ayush, Fabian and Lucas remain requested.",
-        "nextAction": "Root follows substantive maintainer feedback and the native merge event.",
-        "recheckCondition": "New review or merge, changed head, or check regression.",
+        "observedAt": "2026-12-08T12:07:20.866Z",
+        "disposition": "Jing requested renaming the free function to distinguish it from the cgroup method.",
+        "nextAction": "Root qualifies the rename and presents the exact amendment for review.",
+        "recheckCondition": "Rename qualification result or native review or head changes.",
         "latestFirstPass": {
           "state": "success",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4270",
           "observedAt": "2026-12-07T20:59:41.678+00:00"
         },
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18280"
+          "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840376926"
         ]
       },
-      "updatedAt": "2026-12-07T20:59:41.678+00:00"
+      "updatedAt": "2026-12-08T12:07:20.866Z"
     },
     {
       "id": "branch:cgroup-freeze-credit-lock-contract",
@@ -487,7 +487,7 @@
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636"
       },
-      "updatedAt": "2026-12-08T11:58:16.299Z",
+      "updatedAt": "2026-12-08T12:07:20.866Z",
       "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
     },
     {
@@ -9019,7 +9019,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Consume full PHP suite result, preserving both filesystem modes and all shard outcomes. Reuse the existing Node pin from #17971 and the scoped-client gate when preparing the upstream suite.",
+        "nextAction": "Verify the recovery result and unique PHPT assignments in both filesystem modes. Reuse the existing Node pin in #17971.",
         "recheckCondition": "Recheck on #17971 delivery or CI admission, changed daemon/suite inputs, or the next full qualification result.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
@@ -9058,11 +9058,16 @@
         "phpFullQualification": {
           "source": "https://github.com/tamird/gvisor/commit/1326393c9",
           "evidence": "https://app.buildbuddy.io/invocation/fe05c26b-a017-45ab-a6ea-6d231cea4836",
-          "disposition": "Full DirectFS and goferfs suite remote execution launched on the earlier shared daemon candidate with the short logging change. This run is separate from the qualified scoped-client delta.",
+          "disposition": "All 16 PHP actions completed: 2 passed and 14 failed. Discovery consumed stderr warnings as test names and repeated 8,200 PHPT assignments per filesystem mode.",
           "owner": "root"
+        },
+        "phpRecovery": {
+          "source": "https://github.com/tamird/gvisor/commit/bd3b400fc5",
+          "owner": "root",
+          "disposition": "Remote utility tests and full PHP qualification started with separate discovery stdout and a shared shard key."
         }
       },
-      "updatedAt": "2026-12-08T11:58:16.299Z"
+      "updatedAt": "2026-12-08T12:07:20.866Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
@@ -27247,7 +27252,7 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T11:58:16.299Z",
+      "updatedAt": "2026-12-08T12:07:20.866Z",
       "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
       "followup": {
         "owner": "root",
@@ -49192,7 +49197,7 @@
       "url": "https://github.com/google/gvisor/pull/16522",
       "group": "release",
       "status": "open",
-      "updatedAt": "2026-12-08T11:58:16.299Z",
+      "updatedAt": "2026-12-08T12:07:20.866Z",
       "summary": "Equivalent #16522 exact 0487b60f71 remains delivered; all published checks are green with no failures. Etienne is already requested and the private freestanding adapter integration remains open. Existing public-toolchain/archive evidence retains its exact scope; no duplicate outreach or source refresh.",
       "evidence": [
         {
@@ -97734,7 +97739,7 @@
       "repo": "google/gvisor",
       "number": 16875,
       "ref": "research/ipv6-multicast-socket-options",
-      "head": "58185638b6cdd4e5891e9404f1a8952809179051",
+      "head": "8c328048584a0fc04e1e317de5fbb10c91650b09",
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
@@ -97843,7 +97848,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-08T12:07:20.866Z",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
