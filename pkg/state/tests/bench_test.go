@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"slices"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/state"
@@ -248,4 +249,32 @@ type countingWriter struct {
 func (w *countingWriter) Write(p []byte) (int, error) {
 	w.n += len(p)
 	return len(p), nil
+}
+
+// BenchmarkSharedSliceSave varies the order in which Save discovers the
+// capacity of one backing array. All windows have the same first byte.
+func BenchmarkSharedSliceSave(b *testing.B) {
+	previous := state.GraphEngineEnabled()
+	state.EnableGraphEngine(true)
+	b.Cleanup(func() { state.EnableGraphEngine(previous) })
+	for _, n := range []int{128, 512, 2048} {
+		for _, order := range []string{"narrow", "wide"} {
+			b.Run(fmt.Sprintf("windows=%d/%s", n, order), func(b *testing.B) {
+				backing := make([]byte, n)
+				windows := make([][]byte, n)
+				for i := range windows {
+					windows[i] = backing[: 1 : i+1]
+				}
+				if order == "wide" {
+					slices.Reverse(windows)
+				}
+				b.ReportAllocs()
+				for b.Loop() {
+					if _, err := state.Save(b.Context(), io.Discard, &windows); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+		}
+	}
 }
