@@ -62,7 +62,6 @@ def select_system(linux = ["__linux__"], darwin = [], **_kwargs):
 arch_config = [
     "@io_bazel_rules_go//go/config:race",
     "//command_line_option:cpu",
-    "//command_line_option:crosstool_top",
     "//command_line_option:platforms",
 ]
 
@@ -78,17 +77,22 @@ linux_architecture_settings = {
 }
 
 def arm64_config(_settings, _attr):
-    return _generator_config("arm64")
+    settings = dict(linux_architecture_settings["arm64"])
+    settings.update({
+        # Disable the inherited race setting for cross-architecture generation.
+        # Targets with an explicit race attribute still use instrumentation.
+        "@io_bazel_rules_go//go/config:race": False,
+        # Permit targets that explicitly enable race instrumentation to use cgo.
+        # Ordinary targets still inherit the pure build setting from .bazelrc.
+    })
+    return settings
 
 def amd64_config(_settings, _attr):
-    return _generator_config("amd64")
-
-def _generator_config(architecture):
-    settings = dict(linux_architecture_settings[architecture])
+    settings = dict(linux_architecture_settings["amd64"])
     settings.update({
-        # Do not inherit race instrumentation for cross-architecture generation.
+        # See above.
         "@io_bazel_rules_go//go/config:race": False,
-        "//command_line_option:crosstool_top": "@crosstool//:toolchains",
+        # See above.
     })
     return settings
 
