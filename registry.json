@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
-      "summary": "Native cpplint rejected chrono. The proposed amendment uses the existing monotonic timer helper. Both 19-case packet suites passed along with cpplint and clang-format.",
+      "updatedAt": "2026-12-08T23:00:01.191691+00:00",
+      "summary": "The qualified monotonic-helper lint fix is published. DCO passed and the three native reviewer requests remain active.",
       "followup": {
-        "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
+        "disposition": "The qualified monotonic-helper lint fix is published. DCO passed and the three native reviewer requests remain active.",
         "owner": "root",
-        "nextAction": "Tamir reviews the narrow lint amendment; root publishes after approval.",
+        "nextAction": "Follow new head’s CI and existing reviews. Keep the approved packet atomic replacement dependent on this PR landing.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3038,11 +3038,11 @@
           "https://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
           "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8"
         ],
-        "sourceHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+        "sourceHead": "9be017762292c2a8658986d55e291222f2048121",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T21:02:36.679323+00:00",
-        "recheckCondition": "Contributor decision or exact-head feedback.",
-        "curatedAt": "2026-12-08T22:55:41.659862+00:00",
+        "recheckCondition": "CI, review, or landing changes.",
+        "curatedAt": "2026-12-08T23:00:01.191691+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -3086,7 +3086,7 @@
           "link": "https://github.com/tamird/gvisor/commit/4abb5f1228c04a85070b16f9012732405e0f1dbf",
           "publication": "Fork qualification"
         },
-        "stage": "Published both packet ring review fixes and notified the reviewers. Native Linux and systrap passed; DCO passed. The C++ atomic cleanup is separate.",
+        "stage": "The qualified monotonic-helper lint fix is published. DCO passed and the three native reviewer requests remain active.",
         "releaseBuild": {
           "source": "55ffb38132916f518a2edc601cf1da1a40879478",
           "patchId": "9840cc6369528c623b54742d41fa1e08813ff225",
@@ -3158,7 +3158,7 @@
           "observed": "Native Linux IPv4 returned ENOPROTOOPT; native driver lacked IPv6. Old gVisor returned success for both families. Fixed fork passed the native IPv4 syscall case and all 18 systrap/directfs cases."
         }
       },
-      "head": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+      "head": "9be017762292c2a8658986d55e291222f2048121",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -3187,6 +3187,10 @@
         {
           "label": "Native and systrap packet targets after lint correction",
           "url": "https://app.buildbuddy.io/invocation/5b7a3005-ca70-4cbb-babc-d771f3c27b00"
+        },
+        {
+          "label": "Published and signed packet test lint repair",
+          "url": "https://github.com/gvisor/gvisor/commit/9be017762292c2a8658986d55e291222f2048121"
         }
       ],
       "dcoAmendment": {
@@ -3247,19 +3251,22 @@
           "outcome": "approved",
           "at": "2026-12-08T22:22:09.523412+00:00",
           "note": "Published as 002fc7b56; native DCO passed. https://github.com/gvisor/gvisor/pull/15064#issuecomment-7533111729"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
+          "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
+          "url": "https://github.com/tamird/gvisor/commit/8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
+          "title": "Amend #15064 to fix the chrono lint failure",
+          "body": "Use the existing Now(CLOCK_MONOTONIC) test helper and keep the ten-second timeout and acquire polling.",
+          "summary": "Clang-format, cpplint, native and systrap passed. Independent review found no issues.\n\ngit range-diff 002fc7b568^! 8f49ef712d^!",
+          "requestedAt": "2026-12-08T22:55:41.659862+00:00",
+          "outcome": "approved",
+          "at": "2026-12-08T23:00:01.191691+00:00",
+          "note": "Approved tree published as 9be017762; native DCO passed."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
-        "baseHead": "002fc7b56830c300b3620d6d777bb6e8b348ed6e",
-        "url": "https://github.com/tamird/gvisor/commit/8f49ef712d1339f341d9ce1c3e9af8c214fd90ff",
-        "title": "Amend #15064 to fix the chrono lint failure",
-        "body": "Use the existing Now(CLOCK_MONOTONIC) test helper and keep the ten-second timeout and acquire polling.",
-        "summary": "Clang-format, cpplint, native and systrap passed. Independent review found no issues.\n\ngit range-diff 002fc7b568^! 8f49ef712d^!",
-        "requestedAt": "2026-12-08T22:55:41.659862+00:00"
-      }
+      ]
     },
     {
       "id": "pr:15062",
@@ -196991,5 +196998,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T22:55:41.659862+00:00"
+  "updatedAt": "2026-12-08T23:00:01.191691+00:00"
 }
