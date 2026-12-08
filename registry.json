@@ -90284,11 +90284,11 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/tcp-timeout-and-close-timer-locks",
-      "head": "ff70bb3ca122e9a4aa0f94b7b2979d0a0607cc0f",
+      "head": "fb633837a2025a79aaf16944dbc20a9d83803c7b",
       "url": "https://github.com/google/gvisor/pull/17046",
       "title": "Check locking for TCP timeout options and close timers",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
+      "updatedAt": "2026-12-08T21:51:41.042656+00:00",
       "summary": "Socket option calls take the endpoint mutex when changing the user timeout, deferred accept interval, or FIN-WAIT-2 linger timeout. The handshake, retransmission and close paths read them under the same lock.",
       "evidence": [
         {
@@ -90310,6 +90310,10 @@
         {
           "label": "Guarded and unguarded runs, including the collector mismatch",
           "url": "https://github.com/tamird/gvisor/actions/runs/41990824589/artifacts/13397499747"
+        },
+        {
+          "label": "Patch-equivalent rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7532368242"
         }
       ],
       "settledReviews": [
@@ -90325,12 +90329,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "ff70bb3ca122e9a4aa0f94b7b2979d0a0607cc0f",
+        "sourceHead": "fb633837a2025a79aaf16944dbc20a9d83803c7b",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source ff70bb3ca122e9a4aa0f94b7b2979d0a0607cc0f; observed 2026-11-17T19:29:29.454062+00:00): build 1525 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Follow new exact-head First Pass and Parth’s review.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "First Pass or review changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17046",
           "https://github.com/tamird/gvisor/commit/f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -90414,7 +90418,9 @@
               ]
             }
           }
-        ]
+        ],
+        "stage": "Rebased an unchanged patch after the obsolete pipeline could not fetch the fork ref.",
+        "curatedAt": "2026-12-08T21:51:41.042656+00:00"
       },
       "dcoAmendment": {
         "oldHead": "f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -115055,17 +115061,21 @@
       "repo": "google/gvisor",
       "number": 17265,
       "ref": "botir/gro-checksum-upstream",
-      "head": "6bbb910969fb2d87e1333c1df4e937f8545563a1",
+      "head": "54f7c322412c6ad53293765151a6e47692e30a6e",
       "title": "Preserve software-validated receive checksums",
       "url": "https://github.com/google/gvisor/pull/17265",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-19T16:20:03.380488+00:00",
-      "summary": "Foreign author source is now 6bbb91096, natively MERGEABLE/REVIEW_REQUIRED. Prior source reviews, functional results and external performance claims do not qualify this changed head. Root current-source reviewer follow-through remains unfinished under the confirmed sensitive-feature hold; the foreign author retains implementation ownership. The existing external review record now refers to this head; this is not our approval or release of the hold.",
+      "updatedAt": "2026-12-08T21:51:41.042656+00:00",
+      "summary": "Botir owns the source. GitHub shows approvals from Zach, Ayush and Nirbhay. Exact-head First Pass failed its race NoGo test; checkescape logged objdump text file busy. Existing independent review hold remains.",
       "evidence": [
         {
           "label": "IPv4 and IPv6 segment input and reset count",
           "url": "https://github.com/google/gvisor/blob/71815c05082d0da50424737d5afbeacbd2608340/pkg/tcpip/stack/gro/gro_test.go#L195-L220"
+        },
+        {
+          "label": "Exact-head First Pass NoGo failure",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4578"
         }
       ],
       "followup": {
@@ -115073,11 +115083,11 @@
         "currentStateObservedAt": "2026-11-22T21:44:27.177935+00:00",
         "providerHead": "6bbb910969fb2d87e1333c1df4e937f8545563a1",
         "mergeable": "MERGEABLE",
-        "sourceHead": "6bbb910969fb2d87e1333c1df4e937f8545563a1",
+        "sourceHead": "54f7c322412c6ad53293765151a6e47692e30a6e",
         "observedAt": "2026-11-24T17:06:51.520893+00:00",
         "disposition": "Foreign author source is now 6bbb91096, natively MERGEABLE/REVIEW_REQUIRED. Prior source reviews, functional results and external performance claims do not qualify this changed head. Root current-source reviewer follow-through remains unfinished under the confirmed sensitive-feature hold; the foreign author retains implementation ownership. The existing external review record now refers to this head; this is not our approval or release of the hold.",
-        "nextAction": "Root retains current-source review under the sensitive hold. Follow actual author/provider evidence without protected source reads, tests, timings, foreign edits, duplicate outreach or transfer of old-head approval. No unchanged CI retry.",
-        "recheckCondition": "Actual new author/provider evidence, changed source/base or user releases the hold.",
+        "nextAction": "Follow a same-head First Pass retry by the author or CI maintainer and retain the independent review hold.",
+        "recheckCondition": "Required CI reruns or the author updates the head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17265",
           "https://github.com/google/gvisor/commit/e12bd9b418c580df05fe4abd323c2b4c8fea4193",
@@ -115086,7 +115096,7 @@
           "https://github.com/google/gvisor/pull/17265#pullrequestreview-6015779953"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
-        "curatedAt": "2026-11-19T16:20:03.380488+00:00",
+        "curatedAt": "2026-12-08T21:51:41.042656+00:00",
         "footerHeadReconciliation": {
           "old": "71815c05082d0da50424737d5afbeacbd2608340",
           "new": "b90cd49da574e19ecfa51decee22213d2936d61a",
@@ -196747,5 +196757,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T21:48:03.905186+00:00"
+  "updatedAt": "2026-12-08T21:51:41.042656+00:00"
 }
