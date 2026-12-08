@@ -3826,12 +3826,17 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   eth.h_source[0] = 0x02;
   eth.h_proto = htons(kProtocol);
   memcpy(frame, &eth, sizeof(eth));
-  for (int payload_size : {100, 2000, kPeerMtu}) {
-    const int frame_size = ETH_HLEN + payload_size;
-    ASSERT_THAT(sendto(send_fd.get(), frame, frame_size, 0,
-                       reinterpret_cast<sockaddr*>(&addr), sizeof(addr)),
-                SyscallSucceedsWithValue(frame_size));
-  }
+  auto send_frame = [&](int payload_size) {
+    return sendto(send_fd.get(), frame, ETH_HLEN + payload_size, 0,
+                  reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
+  };
+  ASSERT_THAT(send_frame(100), SyscallSucceedsWithValue(ETH_HLEN + 100));
+  // Linux's packet socket can report the forwarding drop to the sender.
+  ASSERT_THAT(send_frame(2000),
+              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + 2000),
+                    SyscallFailsWithErrno(ENOBUFS)));
+  ASSERT_THAT(send_frame(kPeerMtu),
+              SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu));
   for (int payload_size : {100, kPeerMtu}) {
     struct pollfd poll_fd = {.fd = recv_fd.get(), .events = POLLIN};
     ASSERT_THAT(poll(&poll_fd, 1, 5000), SyscallSucceedsWithValue(1));
