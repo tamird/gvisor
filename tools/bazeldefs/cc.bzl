@@ -4,7 +4,51 @@ load("@com_github_grpc_grpc//bazel:cc_grpc_library.bzl", _cc_grpc_library = "cc_
 load("@com_google_protobuf//bazel:cc_proto_library.bzl", _cc_proto_library = "cc_proto_library")
 load("@llvm//toolchain/runtimes:cc_runtime_binary.bzl", "cc_runtime_stage0_binary", "cc_runtime_stage1_hosted_binary")
 load("@rules_cc//cc:defs.bzl", _cc_binary = "cc_binary", _cc_library = "cc_library", _cc_test = "cc_test")
-load(":defs.bzl", "transition_allowlist")
+load("@with_cfg.bzl", "frontend_test", "with_cfg")
+load(":defs.bzl", "LINUX_ARCHITECTURES", "transition_allowlist")
+load(":test_architectures.bzl", "test_architecture_variants")
+
+def _configured_test_frontend(architecture):
+    settings = LINUX_ARCHITECTURES[architecture].settings
+    return with_cfg(frontend_test).set(
+        "cpu",
+        settings["//command_line_option:cpu"],
+    ).set(
+        "platforms",
+        [Label(settings["//command_line_option:platforms"])],
+    ).build()
+
+_amd64_frontend_test, _ = _configured_test_frontend("amd64")
+_arm64_frontend_test, _ = _configured_test_frontend("arm64")
+
+_cc_amd64_test, _cc_amd64_alias = with_cfg(_cc_test, test_frontend = _amd64_frontend_test).build()
+_cc_arm64_test, _cc_arm64_alias = with_cfg(_cc_test, test_frontend = _arm64_frontend_test).build()
+
+def _cc_platform_test(name, test_architecture, **kwargs):
+    configured_test = {
+        "amd64": _cc_amd64_test,
+        "arm64": _cc_arm64_test,
+    }[test_architecture]
+    configured_test(name = name, **kwargs)
+
+def cc_test(name, platforms = [], **kwargs):
+    """Declares a C++ test and optional native architecture variants.
+
+    Args:
+        name: Name of the test target.
+        platforms: Additional target platform labels for the test.
+        **kwargs: Attributes passed to rules_cc's cc_test.
+    """
+    _cc_test(name = name, **kwargs)
+
+    if platforms:
+        test_architecture_variants(
+            name,
+            platforms,
+            _cc_platform_test,
+            kwargs,
+            constrain_test_group = True,
+        )
 
 def cc_library(**kwargs):
     """Wraps _cc_library and deduplicates deps.
@@ -23,7 +67,6 @@ def cc_library(**kwargs):
     _cc_library(**kwargs)
 
 cc_proto_library = _cc_proto_library
-cc_test = _cc_test
 cc_toolchain = "@bazel_tools//tools/cpp:toolchain_type"
 cc_objcopy = "@llvm//tools:llvm-objcopy"
 cc_objdump = "@llvm//tools:llvm-objdump"
