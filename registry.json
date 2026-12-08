@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T10:25:23.441Z",
+    "updatedAt": "2026-12-08T10:38:06.801Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8938,16 +8938,21 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the existing Combine target-owned qualification lanes work into the reviewed Bazel-native source scope, preserve its declared suppliers and bounded qualification, then seek contributor review before upstream publication.",
+        "nextAction": "Carry the qualified runtime-default extraction into the native runtime-suite source cut. Move suite membership into the Bazel graph and compare selected TestRunner actions before retiring the fork selector.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
         "observedAt": "2026-11-17T19:58:24.544939+00:00",
         "packetimpactMembership": {
           "source": "https://github.com/tamird/gvisor/commit/c67388e54",
           "evidence": "https://app.buildbuddy.io/invocation/31ff49aa-1668-4e91-81e9-11b34cd1a4d0",
           "disposition": "Current master and the explicit-list patch both pass strict suite expansion and select the same 41 native and 41 netstack labels. Carry explicit membership with the architecture variant change that introduces the non-test helpers."
+        },
+        "runtimeControls": {
+          "source": "https://github.com/tamird/gvisor/commit/bf35b62e8e",
+          "evidence": "https://app.buildbuddy.io/invocation/e04b981a-f217-44fa-b8ae-d0d31391fef3",
+          "disposition": "Make dry run verified omitted and explicit controls. The existing hermetic overlay built identical runner and env-helper sources with RBE; the runner preserved all five controls. Independent review found no source blocker. Carry with the native runtime-suite extraction."
         }
       },
-      "updatedAt": "2026-12-07T20:25:54.392+00:00"
+      "updatedAt": "2026-12-08T10:38:06.801Z"
     },
     {
       "id": "branch:rbe-filtered-test-selection",
