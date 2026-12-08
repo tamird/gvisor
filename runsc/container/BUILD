@@ -1,4 +1,5 @@
 load("//tools:defs.bzl", "default_platform", "go_library", "go_test", "most_shards", "platforms")
+load("//tools/bazeldefs:defs.bzl", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -78,6 +79,7 @@ go_test(
         "//test/cmd/test_app",
     ],
     embed = [":container"],
+    exec_properties = requires_cap_sys_admin(ipv6 = True) | {"test.network": "off"},
     shard_count = most_shards,
     tags = ["requires-kvm"],
     deps = [
