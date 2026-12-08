@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:09:12.888793+00:00",
+    "updatedAt": "2026-12-08T14:15:10.027991+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -255,7 +255,7 @@
       "group": "bazel",
       "status": "open",
       "summary": "Approved and published. The fallback preserves the verified digest and is used by the hermetic LLVM musl backend. GitHub denied the native reviewer request.",
-      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
+      "updatedAt": "2026-12-08T14:15:10.027991+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
@@ -266,7 +266,7 @@
           "https://github.com/hermeticbuild/hermetic-llvm/pull/1036#discussion_r4840039068",
           "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b"
         ],
-        "observedAt": "2026-12-08T14:09:12.888793+00:00",
+        "observedAt": "2026-12-08T14:15:10.027991+00:00",
         "disposition": "Fabian asked for the Bazel mirror. Its archive matches the existing SHA-256 pin. The fork amendment adds the mirror."
       },
       "contributorReview": {
@@ -96060,7 +96060,7 @@
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T22:42:00.898Z",
+      "updatedAt": "2026-12-08T14:15:10.027991+00:00",
       "summary": "Mergeable with First Pass green and exact-head approval from shayonj. Native review requests verified for fvoznika, zkoopmans, manninglucas, ayushr2.",
       "evidence": [
         {
@@ -96108,10 +96108,10 @@
       "followup": {
         "sourceHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "owner": "approved_rebase_queue",
-        "nextAction": "Follow the outstanding reviewer requests and verify remaining required checks.",
+        "nextAction": "Complete the running remote gate and independent review, then present the exact amendment.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New review, check result, or published head change.",
+        "observedAt": "2026-12-08T14:15:10.027991+00:00",
+        "recheckCondition": "The semaphore qualification exits or the upstream head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c232321bfa6eddbc2e657d5dc4172fa4d959f",
@@ -96144,7 +96144,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1542#01a1ead7-fd34-47fe-a965-73997522cc89",
           "https://buildkite.com/gvisor/first-pass/builds/1542#01a1ead7-fd34-4f3c-8108-6afa0f749417",
           "https://buildkite.com/gvisor/first-pass/builds/1542#01a1ead7-fd34-4faa-9624-0ecfb931813e",
-          "https://buildkite.com/gvisor/first-pass/builds/1542#01a1ead7-fd35-4662-b67f-39e5a727fc3d"
+          "https://buildkite.com/gvisor/first-pass/builds/1542#01a1ead7-fd35-4662-b67f-39e5a727fc3d",
+          "https://github.com/google/gvisor/pull/17127#discussion_r4833574331",
+          "https://github.com/tamird/gvisor/commit/3ba36371a"
         ],
         "attentionDispositions": [
           {
@@ -96229,7 +96231,7 @@
           "historical": true,
           "currentEvidence": "Actual downstream admission in exact-head First Pass3859; this does not erase earlier failures or establish general author quota recovery."
         },
-        "disposition": "Mergeable with First Pass green and exact-head approval from shayonj. Native review requests verified for fvoznika, zkoopmans, manninglucas, ayushr2.",
+        "disposition": "The candidate checks whether removal won the race under the set lock. TestUnregister now checks that the actual waiter list is empty and the retained reference returns EIDRM.",
         "providerHead": "f45f021a24979646e2f72b7d447cecb858444f83",
         "nativeReviewRequests": [
           {
@@ -122299,7 +122301,7 @@
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T14:09:12.888793+00:00",
+      "updatedAt": "2026-12-08T14:15:10.027991+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122314,10 +122316,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Consume the two terminal test results. Qualify performance using the wire engine after verifying stable placement.",
+        "nextAction": "Tamir can review the exact source. Root retains the separate performance gate until a wire-mode restore comparison is stable.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T14:09:12.888793+00:00",
-        "recheckCondition": "Exact-source state suite results or a verified stable wire-mode benchmark worker.",
+        "observedAt": "2026-12-08T14:15:10.027991+00:00",
+        "recheckCondition": "Tamir’s decision, a changed source, or verified stable wire-mode benchmark placement.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122338,7 +122340,11 @@
           "https://github.com/tamird/gvisor/commit/13c230755",
           "https://app.buildbuddy.io/invocation/e8ba3935-ab17-4153-a664-971748f923b6",
           "https://github.com/tamird/gvisor/commit/4fcd40124",
-          "https://github.com/tamird/gvisor/actions/runs/48077957950"
+          "https://github.com/tamird/gvisor/actions/runs/48077957950",
+          "https://github.com/tamird/gvisor/commit/4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
+          "https://github.com/tamird/gvisor/actions/runs/48078374730",
+          "https://github.com/google/gvisor/pull/17471#discussion_r4837790693",
+          "https://github.com/google/gvisor/pull/17471#discussion_r4837790697"
         ],
         "attentionDispositions": [
           {
@@ -122363,7 +122369,7 @@
             }
           }
         ],
-        "disposition": "The fork candidate copies float and complex arrays at their encoded width and removes the old cross-width restore paths and encoding-equality test. Existing round-trip assertions cover exact NaN bits. The first revision passed the AMD64 state suite. Exact-source AMD64 and ARM64 checks are in progress for the scalar cleanup."
+        "disposition": "All 15 state and NoGo targets passed on each architecture. The candidate removes cross-width array restoration and the encoded-byte equality assertion. Exact-bit round trips remain covered. Independent reviews found no blocker."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122386,6 +122392,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
+        "head": "4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
+        "url": "https://github.com/tamird/gvisor/commit/4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
+        "requestedAt": "2026-12-08T14:15:10.027991+00:00",
+        "title": "Restore primitive arrays at their encoded width",
+        "summary": "Review the simplified #17471 amendment at 4fcd40124.",
+        "body": "The four float and complex array types restore with a direct copy. Existing round-trip tests verify signaling NaN bits. All 15 state and NoGo targets passed on each architecture. Independent reviews found no blocker. Wire-mode performance qualification is still separate.\n\nhttps://github.com/tamird/gvisor/actions/runs/48078374730",
+        "reviewCommand": "git range-diff 2dd1673c1^! 4fcd40124^!"
       }
     },
     {
