@@ -570,10 +570,10 @@ func (pc *passContext) checkCall(call callCommon, pos token.Pos, lff *lockFuncti
 		pc.checkClosure(call, pos, fn, lff, ls)
 	case *ssa.Builtin:
 		if ls.hasMapEntries && (fn.Name() == "delete" || fn.Name() == "clear") {
-			ls.forgetMapEntries(ls.mapEntryPrefix(call.Common().Args[0]))
+			ls.forgetMapEntries()
 		}
 	default:
-		ls.forgetMapEntries(interfaceMapEntryPrefix)
+		ls.forgetMapEntries()
 	}
 }
 
@@ -724,11 +724,11 @@ func (pc *passContext) checkFunctionCall(call callCommon, callPos token.Pos, fn 
 		}
 		// Interface dispatch can run a user-defined Locker method.
 		if call.Common().Method != nil {
-			ls.forgetMapEntries(interfaceMapEntryPrefix)
+			ls.forgetMapEntries()
 		}
 	} else {
 		// An opaque callee can mutate keys or entries through an alias.
-		ls.forgetMapEntries(interfaceMapEntryPrefix)
+		ls.forgetMapEntries()
 	}
 }
 
