@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T09:15:37.012Z",
+    "updatedAt": "2026-12-08T09:24:56.641Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12047,9 +12047,9 @@
       "summary": "Both sides added tests at the end of save_restore_test.go. The rebase preserves the published restore test and the newly merged exit-after-saving tests. All 69 allocator cases passed together on Linux AMD64, with no skips.\n\nPrior source-specific evidence:\n\nThe approved runtime page-size amendment is published in #15322 at 7b9b29bfb, replacing 8cb774707. No contributor decision remains pending. The earlier restore regression treated hostarch.PageSize as a constant. The runtime page-size change in #15802 makes it a variable and removes the save/restore test guards. This five-expression amendment uses a uint64 runtime value and adjusts the comparisons and casts; the production restore guard is unchanged.\n\nThe actual combined #15322/#15802 product source on ec4ced798 passed TestLoadFromWithUpdateUsage in a real ARM64 guest with 65,536-byte pages. The source had no test build tags. Exactly one regression executed, and its result was authenticated 4.80 seconds after native execution. This is focused runtime page-size compatibility evidence, not a new full allocator or race run.\n\nPublished 7b9b29bfb has the same tree as the qualified five-expression revision. Earlier full-suite and race results remain bound to 8cb774707; current public checks and maintainer review are tracked separately.\n\nEarlier 8cb774707 regression and validation:\n\nThe published amendment pauses memory accounting scans while restore installs the saved commitment ranges. In the regression, a scan counted an omitted page halfway through restore: both control runs reported 8,192 committed bytes when only 4,096 had been restored. The full allocator suite, both Nogo architectures, and two race-enabled executions passed on the published commit. Ayush has the results and the revised patch.",
       "number": 15322,
       "followup": {
-        "disposition": "Conflict repaired and published",
+        "disposition": "First Pass 1451 failed during obsolete queue selection. The patch applies unchanged to current master, but #18090 changed the test helper signature. Two calls now pass the empty directory for the same memfd-backed fixture. Pgalloc tests and NoGo passed and independent review found no blockers.",
         "owner": "root",
-        "nextAction": "Follow review and checks on #15322. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 19ed01e640aab0d5020177949bf5958bb008534b; observed 2026-11-17T19:29:29.454062+00:00): build 1451 has buildkite/first-pass/pr FAILURE. Pipeline upload exits 1: Queue 'default' does not exist in the 'untrusted' cluster. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Coordinate source pipeline agent selection with the actual upstream cluster queue policy; confirm the accepted configuration before any authorized retry. Recheck: Supported source/queue configuration is confirmed and provider quota permits validation.",
+        "nextAction": "Tamir reviews the test-only amendment. Root publishes with DCO after approval and confirms the new First Pass admission.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/7b9b29bfb883412abd3f0cebf1c08e33b930af38",
           "https://github.com/tamird/gvisor/compare/8cb774707423e9bce5656fff4f242459964523d8..7b9b29bfb883412abd3f0cebf1c08e33b930af38",
@@ -12077,12 +12077,15 @@
           "https://github.com/tamird/gvisor/commit/3562ce1685038ecf0455cebfc1de40e2bace13f9",
           "https://github.com/tamird/gvisor/commit/19ed01e640aab0d5020177949bf5958bb008534b",
           "https://buildkite.com/gvisor/first-pass/builds/1451",
-          "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637"
+          "https://buildkite.com/gvisor/first-pass/builds/1451#01a1ead4-809d-4593-8b29-d6b3eebd8637",
+          "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+          "https://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
+          "https://app.buildbuddy.io/invocation/ee163a10-1f21-41f4-b2e2-fd811cdf3f40"
         ],
         "sourceHead": "19ed01e640aab0d5020177949bf5958bb008534b",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
+        "observedAt": "2026-12-08T09:24:56.641Z",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nSupported source/queue configuration is confirmed and provider quota permits validation.",
+        "recheckCondition": "Tamir’s decision, changed public head, or new substantive feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -12105,7 +12108,19 @@
               ]
             }
           }
-        ]
+        ],
+        "contributorReview": {
+          "kind": "amendment",
+          "status": "pending",
+          "baseHead": "19ed01e640aab0d5020177949bf5958bb008534b",
+          "head": "bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+          "url": "https://github.com/tamird/gvisor/commit/bbdd451776136bf1aba90b31ad67e72d16c8d0d6",
+          "requestedAt": "2026-12-08T09:24:56.641Z",
+          "title": "Adapt the checkpoint regression test to the current fixture",
+          "summary": "Amend #15322 to bbdd451776?",
+          "body": "The new base changes the memory-file test constructor. The amendment supplies the empty directory at both call sites to keep the original memfd backing. Pgalloc and NoGo passed. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a9adc98e-017b-45e7-b0a5-45d3897e42d5",
+          "reviewCommand": "git range-diff 19ed01e640^! bbdd451776^!"
+        }
       },
       "head": "19ed01e640aab0d5020177949bf5958bb008534b",
       "refinement": {
@@ -52375,9 +52390,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
-        "observedAt": "2026-12-08T08:03:31.644Z",
-        "disposition": "Equivalent rebase published after the focused generator test and NoGo preflight passed. GitHub shows DCO green and Etienne’s approval on the refreshed head; existing fvoznika request remains. Rebase notice posted.",
-        "nextAction": "Root follows First Pass 4430, the outstanding native review request, and any exact-head delivery event.",
+        "observedAt": "2026-12-08T09:24:56.641Z",
+        "disposition": "First Pass 4430 passed on the published rebase. DCO is green and Etienne’s approval remains; fvoznika is requested.",
+        "nextAction": "Root follows the remaining native review and delivery.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16590#issuecomment-6766521802",
           "https://github.com/google/gvisor/pull/16590#issuecomment-6758509238",
@@ -52420,7 +52435,7 @@
           "https://github.com/gvisor/gvisor/pull/16590#issuecomment-7510349944"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass terminal result, substantive reviewer feedback, changed public head, or import event.",
+        "recheckCondition": "Reviewer response, changed head, or import.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -52904,9 +52919,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
-        "observedAt": "2026-12-08T08:06:45.180Z",
-        "disposition": "Patch-equivalent rebase published to restore First Pass. All four licensecheck and NoGo targets passed. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "Root follows First Pass 4431 and the existing maintainer requests.",
+        "observedAt": "2026-12-08T09:24:56.641Z",
+        "disposition": "First Pass 4431 passed on the published rebase. DCO is green and the rebase notice is posted.",
+        "nextAction": "Root follows existing maintainer review and import.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8cf81d364",
           "https://github.com/tamird/gvisor/actions/runs/42009758023/artifacts/13405339592",
@@ -52946,7 +52961,7 @@
           "https://github.com/gvisor/gvisor/pull/16589#issuecomment-7510423934"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass terminal result, exact-head reviewer feedback, or import change.",
+        "recheckCondition": "Substantive feedback, changed head, or import.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
