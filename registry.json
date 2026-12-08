@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T07:25:38.313Z",
+    "updatedAt": "2026-12-08T07:40:09.846Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -121919,10 +121919,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Root follows current DCO, First Pass and pending reviews. Release approved dependents after prerequisites merge.",
+        "nextAction": "Root follows the exact ARM64 state suite (command 68806), then finishes source and performance review for the revised patch before requesting approval. Keep the approved reference-array follow-up gated on #17471 landing.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T07:25:38.313Z",
-        "recheckCondition": "A new exact-head check, substantive review, or prerequisite merge.",
+        "observedAt": "2026-12-08T07:40:09.846Z",
+        "recheckCondition": "ARM64 state suite completion, current source change, or maintainer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -121930,7 +121930,11 @@
           "https://buildkite.com/gvisor/first-pass/builds/1591",
           "https://buildkite.com/gvisor/first-pass/builds/1591#01a1eae1-b57d-49ec-8028-ca829d20abb7",
           "https://buildkite.com/gvisor/first-pass/builds/4424",
-          "https://github.com/gvisor/gvisor/pull/17471#issuecomment-7509472211"
+          "https://github.com/gvisor/gvisor/pull/17471#issuecomment-7509472211",
+          "https://buildkite.com/gvisor/first-pass/builds/4424#01a2548d-1eaa-40f9-b61f-6446eb47a05b",
+          "https://github.com/gvisor/gvisor/commit/da3010935",
+          "https://github.com/tamird/gvisor/commit/5dbaad09d",
+          "https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a"
         ],
         "attentionDispositions": [
           {
@@ -121955,7 +121959,7 @@
             }
           }
         ],
-        "disposition": "Patch-equivalent rebase published and native head verified. The previous infrastructure-red First Pass was replaced by a new pending build; reviewer notice posted."
+        "disposition": "First Pass 4424 exposed a source compile failure after rebase. Upstream now represents wire.Complex64 at its natural width; the typed-array decoder still required complex128. Changes to array capture and restore also preserve same-width signaling NaNs. Fork candidate 5dbaad09d passed all 15 AMD64 state and NoGo targets on matching hermetic sources."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",

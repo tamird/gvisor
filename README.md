@@ -642,6 +642,11 @@ next action in the active handoff. The agent prepares rebases on our gVisor PRs.
 A `followup` with the current `sourceHead`, `owner` and `nextAction` keeps
 that assignment authoritative as master advances. An explicit `sourceConflict`
 assignment for the same head takes precedence. Neither clears the conflict.
+
+Before pushing an equivalent rebase, inspect intervening changes to the
+surrounding code and the types or APIs used by the patch. When those changes
+affect the patch, run a focused compile or analysis check before updating
+the PR. Identical added and removed lines alone can miss an integration break.
 Do not repeatedly notify an owner already working on the same evidence. A free-text "waiting for synchronization"
 disposition is not resolution: verify the actual PR head, fork head and current
 base, and distinguish a source conflict from stale provider metadata. Preserve
