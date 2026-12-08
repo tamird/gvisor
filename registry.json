@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:48:32.673673+00:00",
+    "updatedAt": "2026-12-08T21:02:36.679323+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -2999,12 +2999,12 @@
       "group": "runtime",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-06T14:38:46.156980+00:00",
-      "summary": "Single-commit fork candidate 9f089c36b addresses the SOL_PACKET review finding and passed the native IPv4 test and all 18 systrap/directfs cases. Release built on both architectures with the prior runtime-equivalent packet path. Tcpdump mapped-ring A/A ran 24 pairs with a paired interval of −2.48% to +5.34%; performance qualification remains open.",
+      "updatedAt": "2026-12-08T21:02:36.679323+00:00",
+      "summary": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
       "followup": {
-        "disposition": "Equivalent rebase preserved both test includes. GitHub reports mergeable. Separate performance qualification remains open.",
+        "disposition": "The revised #15064 rejects SOL_PACKET options on other socket families and waits for frame ownership before reading the ring test header. All three changed cases pass on native Linux and systrap. Independent review is clear. The existing receive-path timing hold remains separate.",
         "owner": "root",
-        "nextAction": "Reuse the verified release, capture workload and correctness evidence. Reopen timing when an isolated receive-path metric or a justified higher-precision workload is available. Preserve separate copy-enabled coverage and public review.",
+        "nextAction": "Tamir reviews the exact amendment. After approval, publish it and answer both native threads.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3033,13 +3033,16 @@
           "https://github.com/tamird/gvisor/commit/9f089c36b",
           "https://app.buildbuddy.io/invocation/fc89958e-141a-4c7c-a78a-fc4f21d57a1a",
           "https://app.buildbuddy.io/invocation/589da2d0-7daf-4074-b88c-52c35da4fab0",
-          "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7527579510"
+          "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7527579510",
+          "https://app.buildbuddy.io/invocation/1ae40ae9-2188-4e57-a284-f1e6fe8d3de0",
+          "https://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
+          "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8"
         ],
         "sourceHead": "bb2305ea460f726280343777fbcc9ecc42192037",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T18:55:46.074284+00:00",
-        "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change.",
-        "curatedAt": "2026-12-06T14:38:46.156980+00:00",
+        "observedAt": "2026-12-08T21:02:36.679323+00:00",
+        "recheckCondition": "Contributor decision or changed receive-path timing evidence.",
+        "curatedAt": "2026-12-08T21:02:36.679323+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
           "artifact": "https://github.com/tamird/gvisor/actions/runs/44647566688/artifacts/14589417191",
@@ -3155,7 +3158,7 @@
           "observed": "Native Linux IPv4 returned ENOPROTOOPT; native driver lacked IPv6. Old gVisor returned success for both families. Fixed fork passed the native IPv4 syscall case and all 18 systrap/directfs cases."
         }
       },
-      "head": "acf93596eddca6ca31f652d75b207a8da544ff54",
+      "head": "bb2305ea460f726280343777fbcc9ecc42192037",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -3216,7 +3219,19 @@
           "reviewedAt": "2026-10-08T00:44:30.969242+00:00"
         }
       },
-      "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change."
+      "recheckCondition": "Concrete receive-path measurement input with finer resolution, copy-enabled workload admission, or public source change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "bb2305ea460f726280343777fbcc9ecc42192037",
+        "head": "ba6a35be0076f91063e75cc683c8d053904f742f",
+        "url": "https://github.com/tamird/gvisor/commit/ba6a35be0076f91063e75cc683c8d053904f742f",
+        "requestedAt": "2026-12-08T21:02:36.679323+00:00",
+        "title": "Amend #15064 for the packet family and ring test feedback",
+        "summary": "Review the tested revision addressing both open threads.",
+        "body": "Reject SOL_PACKET options on non-packet sockets and match the Linux IPv4 and IPv6 errno behavior. The ring test now waits for frame ownership after poll. All three changed cases passed natively and on systrap. Independent review is clear. The earlier receive-path performance hold remains independent.\n\nhttps://app.buildbuddy.io/invocation/1ae40ae9-2188-4e57-a284-f1e6fe8d3de0\nhttps://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
+        "reviewCommand": "git range-diff bb2305ea4^! ba6a35be0^!"
+      }
     },
     {
       "id": "pr:15062",
@@ -87144,8 +87159,8 @@
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-08T20:43:33.578274+00:00",
-        "disposition": "The fork revision fixes implicit-peer MTU initialization and drops frames that exceed the receiver's MTU before copying. Native Linux and systrap pass the plain Ethernet size cases. VLAN allowance, independent final review, and forwarding timing remain open.",
-        "nextAction": "Match the measured four-byte Ethernet allowance, then verify the tagged-frame contract and rerun the systrap boundary case.",
+        "disposition": "The fork revision matches the measured plain Ethernet allowance and passes the Linux and systrap boundary tests.",
+        "nextAction": "Verify actual tagged-frame behavior and complete the forwarding timing and independent review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87220,7 +87235,7 @@
         "mergeable": "MERGEABLE",
         "recheckCondition": "New Ethernet boundary evidence or a suitable isolated timing worker.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
-        "curatedAt": "2026-12-08T20:48:32.673673+00:00",
+        "curatedAt": "2026-12-08T21:02:36.679323+00:00",
         "candidate": {
           "head": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
           "publication": "Delivered as 299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
@@ -87414,14 +87429,15 @@
           "qualificationRef": "qualification/veth-implicit-peer-mtu-llvm"
         },
         "forwardingMtu": {
-          "head": "a8a0780c3ff9cd60f83d8cf8815fd0081945377c",
+          "head": "187d84873ef3f9bdeafbbdb72d44ecfbdf705960",
           "nativeLinux": "https://app.buildbuddy.io/invocation/5e64930a-b18a-4a47-9ead-e17dbcee0917",
           "systrap": "https://app.buildbuddy.io/invocation/db975cce-d5be-4cf5-afc5-1e6de3cc5e65",
-          "nativeUntagedBoundary": {
+          "nativeUntaggedBoundary": {
             "acceptedPayloadBytes": 1464,
             "droppedPayloadBytes": 1465,
             "evidence": "https://app.buildbuddy.io/invocation/e957e6eb-4de2-4785-b674-173ee1e37093"
-          }
+          },
+          "systrapBoundary": "https://app.buildbuddy.io/invocation/1dc3b366-36cc-4398-8e4f-7d2b4cfddc82"
         }
       },
       "refinement": {
