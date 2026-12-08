@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T20:43:33.578274+00:00",
+    "updatedAt": "2026-12-08T20:47:05.610069+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -12732,13 +12732,13 @@
       "group": "tests",
       "status": "open",
       "summary": "Konstantin’s approval and the import are bound to the exact source. The sole prior request was to Nayana, who is on hiatus. Lucas is now requested.",
-      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
       "number": 15321,
       "followup": {
         "owner": "root",
         "disposition": "Konstantin approved the current head. The code checks are green and maintainer approval is pending. Parth, who added IPv6 iptables test coverage, was added as a native reviewer. Nayana and Lucas stay requested.",
-        "sourceHead": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
-        "observedAt": "2026-12-08T09:43:13.625Z",
+        "sourceHead": "649cb488563f25f2915fdf58cd7cfc079e521604",
+        "observedAt": "2026-12-08T20:47:05.610069+00:00",
         "nextAction": "Root follows maintainer review. Open the approved netfilter follow-up after #15321 lands.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15321#issuecomment-6286956687",
@@ -12748,7 +12748,8 @@
           "https://github.com/gvisor/gvisor/pull/17414",
           "https://github.com/gvisor/gvisor/pull/15321",
           "https://github.com/gvisor/gvisor/pull/15321",
-          "https://github.com/gvisor/gvisor/commit/5b986d1c4"
+          "https://github.com/gvisor/gvisor/commit/5b986d1c4",
+          "https://github.com/tamird/gvisor/commit/649cb488563f25f2915fdf58cd7cfc079e521604"
         ],
         "recheckCondition": "New qualifying review, changed source/checks, or native merge.",
         "currentDCOAudit": {
@@ -12774,11 +12775,16 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00",
-        "historicalCuratedSource": "f2a8ca99073d65942e559209b87c9be8606e5849"
+        "curatedAt": "2026-12-08T20:47:05.610069+00:00",
+        "historicalCuratedSource": "f2a8ca99073d65942e559209b87c9be8606e5849",
+        "dcoOnlyUpdate": {
+          "previousHead": "ffce4f68b8df1d3daaed2df410f0dc4951473dec",
+          "head": "649cb488563f25f2915fdf58cd7cfc079e521604",
+          "check": "SUCCESS"
+        }
       },
       "reviewDecision": "APPROVED",
-      "head": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
+      "head": "649cb488563f25f2915fdf58cd7cfc079e521604",
       "evidence": [
         {
           "label": "Current Go-export cleanup failure",
@@ -53467,7 +53473,7 @@
       "number": 16594,
       "group": "runtime",
       "ref": "review/mount-promise-waiter-notification",
-      "head": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
+      "head": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
       "title": "Avoid closing a registered mount promise waiter",
       "url": "https://github.com/google/gvisor/pull/16594",
       "evidence": [
@@ -53540,7 +53546,7 @@
           "url": "https://github.com/gvisor/gvisor/pull/17556"
         }
       ],
-      "updatedAt": "2026-11-26T07:41:31.491746+00:00",
+      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
       "status": "Approved; awaiting current-source import",
       "summary": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
       "refinement": {
@@ -53555,8 +53561,8 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
-        "observedAt": "2026-11-17T19:01:06.487079+00:00",
+        "sourceHead": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
+        "observedAt": "2026-12-08T20:47:05.610069+00:00",
         "disposition": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
         "nextAction": "Importing owner refreshes #16647 onto the #17556 fix and qualifies the affected integration partition.",
         "evidence": [
@@ -53576,10 +53582,11 @@
           "https://github.com/gvisor/gvisor/pull/17412",
           "https://github.com/gvisor/gvisor/pull/17556",
           "https://github.com/gvisor/gvisor/pull/16647",
-          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
+          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213",
+          "https://github.com/tamird/gvisor/commit/f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f"
         ],
         "recheckCondition": "New head or integration partition result on #16647.",
-        "curatedAt": "2026-12-03T19:16:32.198787+00:00",
+        "curatedAt": "2026-12-08T20:47:05.610069+00:00",
         "projectFeedback": {
           "source": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
           "state": "Optional early-return and regression-coverage suggestions implemented; remaining importing-maintainer/TestSudo integration wait is independent.",
@@ -53621,7 +53628,12 @@
           "checkout403": 0,
           "fixAncestryAbsent": true
         },
-        "privateCause": "Unknown for internal36128/36132/36082; not equated with public timeouts"
+        "privateCause": "Unknown for internal36128/36132/36082; not equated with public timeouts",
+        "dcoOnlyUpdate": {
+          "previousHead": "5c080ff8a1dfd9389e8eb1c973a4c9f00eecc503",
+          "head": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
+          "check": "SUCCESS"
+        }
       },
       "reapproval": {
         "kind": "content-amendment",
@@ -71070,10 +71082,10 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/inotify-mask-create",
-      "head": "daa2d24389d1fea28197add328e4e875488c306d",
+      "head": "138e50094437a771ddd6ca3a4b834e9e7ba184d2",
       "title": "Honor IN_MASK_CREATE when adding inotify watches",
       "url": "https://github.com/google/gvisor/pull/16842",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
+      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
       "status": "open",
       "summary": "The approved comment asking maintainers to refresh three imports onto #17556 and rerun integration is posted. Existing daa2d2438 source and earlier Alexander reply remain delivered; private integration causes and source/DCO coordination stay separate.",
       "evidence": [
@@ -71191,8 +71203,8 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "daa2d24389d1fea28197add328e4e875488c306d",
-        "observedAt": "2026-11-17T19:01:06.487079+00:00",
+        "sourceHead": "138e50094437a771ddd6ca3a4b834e9e7ba184d2",
+        "observedAt": "2026-12-08T20:47:05.610069+00:00",
         "disposition": "The approved comment asking maintainers to refresh three imports onto #17556 and rerun integration is posted. Existing daa2d2438 source and earlier Alexander reply remain delivered; private integration causes and source/DCO coordination stay separate.",
         "nextAction": "Follow importing-owner response or refreshed source/base and owning integration evidence; no repeated outreach or export-branch edits.",
         "evidence": [
@@ -71207,7 +71219,8 @@
           "https://github.com/gvisor/gvisor/pull/17412",
           "https://github.com/gvisor/gvisor/pull/17556",
           "https://github.com/gvisor/gvisor/pull/17398",
-          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213"
+          "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213",
+          "https://github.com/tamird/gvisor/commit/138e50094437a771ddd6ca3a4b834e9e7ba184d2"
         ],
         "recheckCondition": "Substantive author/reviewer/importing-owner response or changed source/evidence.",
         "currentDCOAudit": {
@@ -71233,7 +71246,7 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-27T12:43:45.159584+00:00",
+        "curatedAt": "2026-12-08T20:47:05.610069+00:00",
         "publicTestSudoReconciliation": {
           "export": 17398,
           "head": "414a285f63dfc554b34610240fe344665291f91e",
@@ -71251,6 +71264,11 @@
           "scope": "Move the inotify mask error explanation beside its check; already-posted Nov10 reply to Alexander",
           "postedURL": "https://github.com/google/gvisor/pull/16842#discussion_r4529053275",
           "distinctOutreach": "Pending single comment asking importing maintainers to refresh #16842/#16594/#16854 onto #17556 and rerun integration. No public send."
+        },
+        "dcoOnlyUpdate": {
+          "previousHead": "94e5075500da4518d310b162de299058ab1b80ce",
+          "head": "138e50094437a771ddd6ca3a4b834e9e7ba184d2",
+          "check": "SUCCESS"
         }
       },
       "dcoCoordination": {
@@ -117626,9 +117644,9 @@
       "title": "Return write errors from the state graph printer",
       "url": "https://github.com/google/gvisor/pull/17297",
       "group": "runtime",
-      "head": "0cc542e1feffe9f26b4d3657511be4e7b79fb11d",
+      "head": "878fc4656c38a0f8dda8b7171b130ce15fc4a04a",
       "status": "open",
-      "updatedAt": "2026-11-09T19:26:47+00:00",
+      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
       "summary": "When the output pipe closed inside an array, PrintGraph returned nil for both text and HTML. The revision returns each nested write error directly and retains the existing panic handling for the shared decoder and reflection. The same fixture passed 5 of 6 cases on stock and all 6 on the revision.",
       "evidence": [
         {
@@ -117676,11 +117694,12 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0cc542e1feffe9f26b4d3657511be4e7b79fb11d",
+        "sourceHead": "878fc4656c38a0f8dda8b7171b130ce15fc4a04a",
         "nextAction": "Follow the existing exact source/import delivery. DCO import coordination: Root coordinates #17340 at 11d39530205f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch. DCO audit: this exact unsigned head has no DCO run/suite and remains bound to a live exact-source import; preserve it until importing-owner coordination before any same-tree sign-off rewrite.",
         "recheckCondition": "New substantive feedback or source/import status change. DCO coordination recheck: The listed exact import merges/closes, changes its footer source revision, or its importing maintainer explicitly confirms the source metadata rewrite can proceed. Recheck live source/fork heads immediately before any write.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17340"
+          "https://github.com/gvisor/gvisor/pull/17340",
+          "https://github.com/tamird/gvisor/commit/878fc4656c38a0f8dda8b7171b130ce15fc4a04a"
         ],
         "currentDCOAudit": {
           "number": 17297,
@@ -117705,7 +117724,13 @@
           "observedAt": "2026-11-26T07:22:31.393956+00:00",
           "requiredApp": 974774
         },
-        "curatedAt": "2026-11-26T07:25:22.110658+00:00"
+        "curatedAt": "2026-12-08T20:47:05.610069+00:00",
+        "observedAt": "2026-12-08T20:47:05.610069+00:00",
+        "dcoOnlyUpdate": {
+          "previousHead": "aca9747554b8f2de2f7fd30256177abcf9309286",
+          "head": "878fc4656c38a0f8dda8b7171b130ce15fc4a04a",
+          "check": "SUCCESS"
+        }
       },
       "dcoCoordination": {
         "owner": "root",
