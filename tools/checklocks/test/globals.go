@@ -302,3 +302,31 @@ func testUpdatedInterfaceMapEntry(locks map[any]*sync.Mutex, key any, other *syn
 	locks[key].Unlock() // +checklocksfail
 	mu.Unlock()
 }
+
+func testRemovedInterfaceMapEntry(locks map[any]*sync.Mutex, key any) {
+	mu := locks[key]
+	mu.Lock()
+	delete(locks, key)
+	locks[key].Unlock() // +checklocksfail
+	mu.Unlock()
+}
+
+func testClearedInterfaceMapEntry(locks map[any]*sync.Mutex, key any) {
+	mu := locks[key]
+	mu.Lock()
+	clear(locks)
+	locks[key].Unlock() // +checklocksfail
+	mu.Unlock()
+}
+
+func replaceInterfaceMapKey(key *any) {
+	*key = "replacement"
+}
+
+func testOpaqueInterfaceMapKey(locks map[any]*sync.Mutex, key *any) {
+	mu := locks[*key]
+	mu.Lock()
+	replaceInterfaceMapKey(key)
+	locks[*key].Unlock() // +checklocksfail
+	mu.Unlock()
+}

@@ -74,6 +74,10 @@ type lockState struct {
 	// cache it until the contents change or a join loses that fact.
 	unknownMemory bool
 
+	// hasMapEntries avoids scanning stored values in states that never
+	// resolved an interface-keyed map entry.
+	hasMapEntries bool
+
 	// memoryIDs allocates identities shared across forks and inline calls.
 	// Its progress is not part of the facts compared at control-flow joins.
 	memoryIDs *atomic.Uint64
@@ -177,6 +181,7 @@ func (l *lockState) fork() *lockState {
 		bindings:      l.bindings,
 		stored:        l.stored,
 		unknownMemory: l.unknownMemory,
+		hasMapEntries: l.hasMapEntries,
 		memoryIDs:     l.memoryIDs,
 		valueIDs:      l.valueIDs,
 		loaded:        l.loaded,
@@ -493,16 +498,22 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
-// interfaceMapEntry identifies the storage associated with an evaluated key.
-func (l *lockState) interfaceMapEntry(m, key ssa.Value) string {
+const interfaceMapEntryPrefix = "{map-entry:"
+
+func (l *lockState) mapEntryPrefix(m ssa.Value) string {
 	base, _ := l.valueAndObject(m)
-	return fmt.Sprintf("&(%s[%s])", base, l.mapKey(key))
+	return fmt.Sprintf("%s%q:", interfaceMapEntryPrefix, base)
+}
+
+func (l *lockState) interfaceMapEntry(m, key ssa.Value) string {
+	return l.mapEntryPrefix(m) + l.mapKey(key) + "}"
 }
 
 func (l *lockState) loadMapEntry(inst *ssa.Lookup) {
 	if types.IsInterface(inst.Index.Type()) {
 		value := l.loadValue(l.interfaceMapEntry(inst.X, inst.Index), nil)
 		l.modify()
+		l.hasMapEntries = true
 		l.loaded[inst] = value
 	}
 }
@@ -512,8 +523,29 @@ func (l *lockState) storeMapEntry(inst *ssa.MapUpdate) {
 		addr := l.interfaceMapEntry(inst.Map, inst.Key)
 		key, obj := l.valueAndObject(inst.Value)
 		value := valueIdentity{key: key, object: obj, mapKey: l.specialMapKey(inst.Value, maxMapKeyDepth)}
+		// A different symbolic key can still refer to the same entry.
+		l.forgetMapEntries(l.mapEntryPrefix(inst.Map))
 		l.modify()
+		l.hasMapEntries = true
 		l.stored[addr] = value
+	}
+}
+
+func (l *lockState) forgetMapEntry(addr string) {
+	l.modify()
+	l.stored[addr] = valueIdentity{key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1))}
+}
+
+// forgetMapEntries invalidates storage without changing already loaded values.
+func (l *lockState) forgetMapEntries(prefix string) {
+	if !l.hasMapEntries {
+		return
+	}
+	l.modify()
+	for addr := range l.stored {
+		if strings.HasPrefix(addr, prefix) {
+			l.forgetMapEntry(addr)
+		}
 	}
 }
 
@@ -540,6 +572,7 @@ func (l *lockState) intersect(other *lockState) {
 	// Once any memory facts disagree, missing entries cannot mean untouched
 	// initial contents. Cached reads that agree remain valid across the join.
 	l.unknownMemory = l.unknownMemory || other.unknownMemory || !maps.Equal(l.stored, other.stored)
+	l.hasMapEntries = l.hasMapEntries || other.hasMapEntries
 	maps.DeleteFunc(l.stored, func(key string, value valueIdentity) bool { return other.stored[key] != value })
 	maps.DeleteFunc(l.loaded, func(key ssa.Value, value valueIdentity) bool { return other.loaded[key] != value })
 }
