@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T04:42:39.591Z",
+    "updatedAt": "2026-12-08T05:17:19.348Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -5728,6 +5728,57 @@
         "title": "Run clang-tidy through Bazel compile actions",
         "body": "A source file can compile with different flags and headers in different\ntargets. Running clang-tidy once per source in a local execution root\nmisses those differences and keeps Bazel from scheduling lint remotely.\n\nRun the LLVM toolchain's clang-tidy for each configured compilation of\nrepository sources. Pass the compile action's arguments, declared\ninputs and clang-tidy's matching builtin headers. Share header\ndiscovery with the editor's compilation database and include transitive\ngenerated sources in that database. Keep generated and third-party\nsources outside the lint selection.\n\nDeclare a serialized Clang frontend diagnostics file for each action.\nClang writes it even on a clean run, so Bazel can invoke clang-tidy\ndirectly without a shell. Read clang-tidy findings in the Bazel action\nlog. With warnings treated as errors, clang-tidy's exit status replaces\nthe Python diagnostic parser and thread pool.",
         "summary": "Open this clang-tidy change after the compiler migration lands? The C correction in #17446 has landed. Both architecture selections passed. Across each full and focused invocation, the verified diagnostics cover all 380 AMD64 and 379 ARM64 C/C++ units. The aggregate reporter expected four cached stub actions to repeat.\n\ngit -C ~/code/gvisor range-diff 49c4a3a92^! 89a85fa8f^!"
+      }
+    },
+    {
+      "id": "branch:clang-tidy-matched-llvm-inputs",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "fix/clang-tidy-hermetic-inputs",
+      "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
+      "title": "Use a matched LLVM toolchain for clang-tidy",
+      "url": "https://github.com/tamird/gvisor/commit/a907cbd94",
+      "group": "release",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-08T05:17:19.348Z",
+      "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
+      "evidence": [
+        {
+          "label": "AMD64 strict caller with editor database",
+          "url": "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3"
+        },
+        {
+          "label": "ARM64 target strict caller and editor database on AMD64 driver",
+          "url": "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
+        },
+        {
+          "label": "Existing FUSE prerequisite",
+          "url": "https://github.com/gvisor/gvisor/pull/18237"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
+        "observedAt": "2026-12-08T05:17:19.348Z",
+        "disposition": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
+        "nextAction": "Tamir reviews the standalone precursor. Publish after approval and #18237 lands. Keep the per-action Bazel lint migration separately tracked.",
+        "recheckCondition": "Exact source approval and landed #18237.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
+          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
+          "https://github.com/gvisor/gvisor/pull/18237"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "a907cbd9432fceb7f26da55da7287e5f25d0261f",
+        "baseHead": "78acc7acc9a0a988c2326cef75bda80f69c59723",
+        "url": "https://github.com/tamird/gvisor/commit/a907cbd94",
+        "requestedAt": "2026-12-08T05:17:19.348Z",
+        "title": "Use a matched LLVM toolchain for clang-tidy",
+        "summary": "Approve opening the standalone clang-tidy precursor after #18237 lands?",
+        "body": "Use LLVM to generate the lint database and run its matching clang-tidy. Bazel now materializes generated toolchain headers, and the lint database leaves an existing editor database intact. The strict caller passed on 378 AMD64 and 376 ARM64-target sources using #18237 in qualification. The ARM64 target used an AMD64 driver. Independent review found no remaining blocker.\n\nAMD64 https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3\nARM64 target https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
       }
     },
     {
@@ -137029,21 +137080,21 @@
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-08T04:42:39.591Z",
+      "updatedAt": "2026-12-08T05:17:19.348Z",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "LLVM removes the GCC-only option on actual AMD64 and ARM64 compile actions. The native strict lint caller on fork ddbb162e0 generated 383 entries, then failed on missing libc++ __config. First Pass remains red.",
+      "summary": "The separate matched-LLVM precursor passed both strict lint configurations when qualified with existing #18237. First Pass on the current public strict-driver head remains red.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "LLVM removes the GCC-only option on actual AMD64 and ARM64 compile actions. The native strict lint caller on fork ddbb162e0 generated 383 entries, then failed on missing libc++ __config. First Pass remains red.",
-        "nextAction": "Verify the compiler database materializes the selected toolchain’s generated libc++ headers. Keep the supplier replacement and this scoped correction separate.",
-        "recheckCondition": "A verified header-materialization change or a compatible supplier release.",
-        "observedAt": "2026-12-08T04:42:39.591Z",
+        "disposition": "The separate matched-LLVM precursor passed both strict lint configurations when qualified with existing #18237. First Pass on the current public strict-driver head remains red.",
+        "nextAction": "Deliver the approved compiler database precursor after #18237 lands, then integrate it into #17963.",
+        "recheckCondition": "Precursor approval and #18237 landing, followed by the exact current First Pass result.",
+        "observedAt": "2026-12-08T05:17:19.348Z",
         "evidence": [
           "https://github.com/google/gvisor/pull/17963",
           "https://buildkite.com/gvisor/first-pass/builds/2807",
@@ -137052,7 +137103,10 @@
           "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397",
           "https://github.com/tamird/gvisor/commit/ddbb162e0",
           "https://app.buildbuddy.io/invocation/21d1f793-46de-44a6-9817-4168b91becac",
-          "https://app.buildbuddy.io/invocation/6feff638-6724-4922-bb96-ac2418ddd6f5"
+          "https://app.buildbuddy.io/invocation/6feff638-6724-4922-bb96-ac2418ddd6f5",
+          "https://github.com/tamird/gvisor/commit/a907cbd94",
+          "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
+          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
         ],
         "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
