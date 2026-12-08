@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T03:24:56.970Z",
+    "updatedAt": "2026-12-08T03:30:21.463Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -4118,33 +4118,20 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "",
-      "updatedAt": "2026-12-07T04:08:20.587Z",
-      "summary": "The published context-only rebase 65a54cd87 is mergeable. All 200 added and removed lines match the previous change after accounting for indentation, and the surrounding restore guard remains intact. All three Nogo targets passed using native macOS Bazel launchers, each checking Linux AMD64 and ARM64 findings. Native Linux Bazel passed all five targets uncached. All six abstract socket namespace cases passed in systrap with 142 restore invocations. Each of the three Nogo owners passed its Linux AMD64 and ARM64 checks. The initial Go transport invocation returned PASS with empty nonverbose XML. A second, uncached run of that package produced 13 passing XML records with no skips, including TestEnqueueRightsOwnership and all seven of its subcases.\n\nEarlier qualification:\n\nThe requested post-#16046 rebase is published at 048d2635a582 on master 077ee528716d, which contains 82aa7f55a. Independent review verified patch equivalence. Earlier validation, approvals and reviewer requests retain their original source identities; this rebase does not claim fresh approval or passing current-head CI.\n\nPreserved earlier source record:\n\nThe user-approved Unix-only change is delivered at a76235cf8 and PR #14338 is ready for maintainer review. Seven fresh unit, race and analyzer actions passed before delivery. The original b912f6375 source and nine residual TCP/UDP/fragmentation paths remain preserved; no contributor decision remains for this delivery. Current-head GitHub checks and review are tracked separately.\n\nEarlier observations:\n\nThe separate Unix-only proposal at a76235cf8 has passed its seven-action validation and independent reviews. The user has been asked to review that exact proposal and authorize replacing this broad draft. This live b912f6375 PR remains draft and unchanged; its proposed-update link carries the separate contributor decision.\n\nEarlier observations:\n\nA separate public proposal at a76235cf8 contains the narrowed Unix ownership scope. Its seven-action validation was accepted; the proposed-update link opens that exact source. The live b912f6375 PR remains draft and unchanged.\n\nEarlier observations:\n\nThe requested readiness audit confirms all seven original replacement PRs (#14354 and #14366–#14371) have merged, and prerequisite #14237 landed through #15208. The remaining Unix ownership scope is being separated from the broad b912f6375 patch and revalidated; unrelated residual TCP/UDP/fragmentation edits are being preserved. The live PR remains draft until the narrowed review unit is ready. No new contributor decision has been requested.\n\nEarlier observations:\n\nThe authorized October 2/3 rebase is published at b912f6375382d99e0d2bea545e816857120ec8b5 on then-current master b65c70734a1bc7df49d000b911848b3ad2a9cce0. The requested attributed comment to @EtiennePerot is verified at https://github.com/google/gvisor/pull/14338#issuecomment-5963583912. Current checks and feedback are recorded in the GitHub snapshot; mergeability does not establish review or CI completion. The independently reviewed rebase preserves the broad unlanded topic scope and newer master contracts, removing already-landed overlap. The PR remains draft; no new runtime or import-readiness claim is made.",
+      "updatedAt": "2026-12-08T03:30:21.463Z",
+      "summary": "Ayush identified an in-flight pathname datagram lookup and an overly broad lock contract on receiver release.",
       "followup": {
-        "disposition": "Patch-equivalent rebase delivered. Exact-head First Pass 4185 and DCO passed.",
+        "disposition": "Ayush identified an in-flight pathname datagram lookup and an overly broad lock contract on receiver release.",
         "owner": "root",
         "sourceHead": "edcb7192b184f16fa222c7edf19b288b29a8a272",
-        "nextAction": "Follow maintainer review and import.",
+        "nextAction": "Clarify the queue-pointer lifetime and check whether a line-local suppression can replace the receiver release contract.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/14338",
-          "https://github.com/google/gvisor/pull/14338#issuecomment-6080694275",
-          "https://github.com/tamird/gvisor/commit/048d2635a582ab85720274b3cd8e515a781a3409",
-          "https://github.com/tamird/gvisor/commit/65a54cd87",
-          "https://github.com/tamird/gvisor/actions/runs/43096485597",
-          "https://github.com/tamird/gvisor/actions/runs/43105440950",
-          "https://github.com/tamird/gvisor/actions/runs/43105440950/artifacts/13894402364",
-          "https://github.com/tamird/gvisor/actions/runs/43108334219",
-          "https://github.com/tamird/gvisor/actions/runs/43108334219/artifacts/13894349383",
-          "https://github.com/gvisor/gvisor/pull/14338",
-          "https://github.com/tamird/gvisor/commit/65a54cd879a8ed66ac93d2ec15ab39bbf94e8d95",
-          "https://github.com/tamird/gvisor/commit/698999a443ac6d2b1a564292b78020da109a4cad",
-          "https://buildkite.com/gvisor/first-pass/builds/1444#01a1eae7-109d-402d-86e9-591196acec82",
-          "https://buildkite.com/gvisor/first-pass/builds/4185",
-          "https://github.com/gvisor/gvisor/pull/14338#issuecomment-7470924673"
+          "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402459",
+          "https://github.com/gvisor/gvisor/pull/14338#discussion_r4835402470"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T04:08:20.587Z",
-        "recheckCondition": "Review, remaining required check, import, or source event.",
+        "observedAt": "2026-12-08T03:30:21.463Z",
+        "recheckCondition": "Exact fork candidate review or a change to the public head.",
         "qualificationHistory": [
           {
             "state": "Historical current state before scoped qualification results",
@@ -13217,19 +13204,31 @@
       "group": "tests",
       "head": "458a40593ac95ac21660137af89d3aca283ec995",
       "ref": "delivery/packetimpact-netip-current",
-      "updatedAt": "2026-12-08T02:14:37.375Z",
-      "summary": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
+      "updatedAt": "2026-12-08T03:30:21.463Z",
+      "summary": "The complete amendment uses the same field comparison for matching and diagnostics. The mapped-address and TTL regression passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "458a40593ac95ac21660137af89d3aca283ec995",
-        "observedAt": "2026-12-08T02:14:37.375Z",
-        "disposition": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
-        "nextAction": "Follow current-head required CI and requested reviews.",
-        "recheckCondition": "Native check, review, or source change.",
+        "observedAt": "2026-12-08T03:30:21.463Z",
+        "disposition": "The complete amendment uses the same field comparison for matching and diagnostics. The mapped-address and TTL regression passed.",
+        "nextAction": "Tamir to review the complete amendment. Then update the PR and reply to Ayush.",
+        "recheckCondition": "Exact fork candidate review or a change to the public head.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/18298",
-          "https://app.buildbuddy.io/invocation/eb468cbe-8d40-464b-89d6-253f25d9f955"
+          "https://github.com/gvisor/gvisor/pull/18298#discussion_r4835297445",
+          "https://app.buildbuddy.io/invocation/07dc0877-ab03-45a7-856e-ddfc58864313"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "458a40593ac95ac21660137af89d3aca283ec995",
+        "head": "05360467aad4f838cb9ba20882477eb36b7ace78",
+        "url": "https://github.com/tamird/gvisor/commit/05360467a",
+        "requestedAt": "2026-12-08T03:30:21.463Z",
+        "title": "Make PacketImpact diagnostics use the matching comparison",
+        "summary": "Approve the complete #18298 amendment 05360467a?",
+        "body": "When a captured IPv4 address and a mapped IPv4 expectation match, a TTL mismatch now reports only TTL. The testbench suite passed with the new case in TestLayersDiff. The final candidate adds a comment correction.\n\nValidation https://app.buildbuddy.io/invocation/07dc0877-ab03-45a7-856e-ddfc58864313",
+        "reviewCommand": "git range-diff 458a40593^! 05360467a^!"
       }
     },
     {
@@ -142493,15 +142492,15 @@
       "ref": "review/webhook-published-manifest",
       "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
       "status": "open",
-      "updatedAt": "2026-12-07T22:42:00.898Z",
-      "summary": "Mergeable with First Pass green and exact-head approval from zkoopmans. Native review requests verified for EtiennePerot, carzh, relkochta.",
+      "updatedAt": "2026-12-08T03:30:21.463Z",
+      "summary": "Ryan identified redundant runfiles configuration and suggested simplifying manifest output.",
       "followup": {
         "owner": "root",
         "sourceHead": "bdce24975e732d7fe55696f742a793a79a9779c1",
         "curatedAt": "2026-12-07T22:42:00.898Z",
         "stage": "Equivalent conflict rebase and notice delivered.",
-        "nextAction": "Follow the outstanding reviewer requests and verify remaining required checks.",
-        "recheckCondition": "New review, check result, or published head change.",
+        "nextAction": "Remove the redundant attribute and evaluate direct output against failure during manifest rendering.",
+        "recheckCondition": "Exact fork candidate review or a change to the public head.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -142537,7 +142536,12 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Mergeable with First Pass green and exact-head approval from zkoopmans. Native review requests verified for EtiennePerot, carzh, relkochta."
+        "disposition": "Ryan identified redundant runfiles configuration and suggested simplifying manifest output.",
+        "observedAt": "2026-12-08T03:30:21.463Z",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
+          "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122"
+        ]
       },
       "evidence": [
         {
