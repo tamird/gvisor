@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T14:48:12.613721+00:00",
+    "updatedAt": "2026-12-08T14:56:12.760050+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -8272,11 +8272,11 @@
       "group": "runtime",
       "status": "open",
       "summary": "The benchmark response is posted; source rebase remains delivered and the optional PR-body paragraph is superseded.",
-      "updatedAt": "2026-11-26T17:20:00.247741+00:00",
+      "updatedAt": "2026-12-08T14:56:12.760050+00:00",
       "followup": {
-        "disposition": "The benchmark response is posted; source rebase remains delivered and the optional PR-body paragraph is superseded.",
+        "disposition": "Direct reads preserve segmented header semantics. Five TUN, NoGo and systrap targets passed on the hermetic stack. A matched warmed probe reduced TUN and TAP allocations from 3 and 4 per write to zero in both cases. Independent reviews found no source blockers.",
         "owner": "root",
-        "nextAction": "Follow substantive author/reviewer response and independent technical or performance requirements.",
+        "nextAction": "Tamir can review the exact amendment. Root keeps representative timing qualification separate from the allocation result.",
         "sourceHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
         "evidence": [
           "https://github.com/google/gvisor/pull/15449",
@@ -8307,11 +8307,15 @@
           "https://github.com/tamird/gvisor/actions/runs/45717265861",
           "https://github.com/tamird/gvisor/actions/runs/45717943665",
           "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7177600158",
-          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7198724056"
+          "https://github.com/gvisor/gvisor/pull/15449#issuecomment-7198724056",
+          "https://github.com/tamird/gvisor/commit/659560a35",
+          "https://app.buildbuddy.io/invocation/2618b974-4de9-4176-9632-0dda9ee4f4e6",
+          "https://app.buildbuddy.io/invocation/9626061f-48fd-435e-b3d5-9edbad42bb63",
+          "https://github.com/gvisor/gvisor/pull/15449#discussion_r4832812733"
         ],
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-23T22:28:52.692599+00:00",
-        "recheckCondition": "Substantive response, changed source or relevant new evidence.",
+        "observedAt": "2026-12-08T14:56:12.760050+00:00",
+        "recheckCondition": "Tamir’s decision, a changed upstream head, or representative tunnel workload evidence.",
         "providerHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
         "curatedAt": "2026-11-26T17:20:00.247741+00:00",
         "candidate": {
@@ -8493,7 +8497,19 @@
           "reviewedAt": "2026-10-09T19:16:38.099061+00:00"
         }
       },
-      "recheckCondition": "Substantive response, changed source or relevant new evidence."
+      "recheckCondition": "Substantive response, changed source or relevant new evidence.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
+        "head": "659560a35a4f6c8ed495cf5f39135ceec4d3665a",
+        "url": "https://github.com/tamird/gvisor/commit/659560a35",
+        "requestedAt": "2026-12-08T14:56:12.760050+00:00",
+        "title": "Read TUN and TAP headers directly from segmented buffers",
+        "summary": "Review #15449 at 659560a35.",
+        "body": "Check byte counts directly across buffer views. In the warmed 64-byte write probe TUN went from 3 allocations to 0 and TAP from 4 to 0, relative to the current PR. The five TUN, NoGo and systrap targets passed. The probe measured allocations. Representative timing remains separate.\n\nhttps://app.buildbuddy.io/invocation/2618b974-4de9-4176-9632-0dda9ee4f4e6\nhttps://app.buildbuddy.io/invocation/9626061f-48fd-435e-b3d5-9edbad42bb63",
+        "reviewCommand": "git range-diff a78af8fa3^! 659560a35^!"
+      }
     },
     {
       "id": "branch:rbe-platform-matrix",
