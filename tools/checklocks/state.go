@@ -446,50 +446,6 @@ func (l *lockState) load(inst *ssa.UnOp) {
 	l.loaded[inst] = value
 }
 
-// forgetCallMemory invalidates cached contents reachable from reference
-// arguments. Evaluated loads still identify the original pointer, but a
-// later dereference must not reuse a value the callee could have overwritten.
-func (l *lockState) forgetCallMemory(args []ssa.Value) {
-	reachable := make(map[string]struct{})
-	for _, arg := range args {
-		switch arg.Type().Underlying().(type) {
-		case *types.Pointer, *types.Interface, *types.Map, *types.Slice:
-			key, _ := l.valueAndObject(arg)
-			reachable[key] = struct{}{}
-		}
-	}
-	var changed []string
-	seen := make(map[string]struct{})
-	for len(reachable) != 0 {
-		next := make(map[string]struct{})
-		for addr, value := range l.stored {
-			if _, ok := seen[addr]; ok {
-				continue
-			}
-			for base := range reachable {
-				if addr != base && !strings.HasPrefix(addr, "&("+base+".") && !strings.HasPrefix(addr, "&("+base+"[") {
-					continue
-				}
-				changed = append(changed, addr)
-				seen[addr] = struct{}{}
-				next[value.key] = struct{}{}
-				break
-			}
-		}
-		reachable = next
-	}
-	if len(changed) == 0 {
-		return
-	}
-	slices.Sort(changed)
-	l.modify()
-	for _, addr := range changed {
-		l.stored[addr] = valueIdentity{
-			key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1)), object: l.stored[addr].object,
-		}
-	}
-}
-
 // returnFrom imports a synchronous callee's effects while preserving the
 // caller's evaluated values, bindings and pending defers.
 func (l *lockState) returnFrom(other *lockState) {

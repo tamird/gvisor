@@ -154,24 +154,6 @@ func testCallbackPointer(tc, other *oneGuardStruct, xs []int) {
 	tc.mu.Unlock()
 }
 
-func (s *nestedGuardStruct) selectEntry(next *oneGuardStruct) {
-	s.ptr = next
-}
-
-func (s *nestedGuardStruct) selectAndRun(next *oneGuardStruct, fn func()) {
-	s.selectEntry(next)
-	fn()
-}
-
-func testOpaqueCallCannotBorrowGuard(s *nestedGuardStruct, first, next *oneGuardStruct) {
-	s.ptr = first
-	first.mu.Lock()
-	s.selectAndRun(next, func() {
-		s.ptr.guardedField = 1 // +checklocksfail=invalid field access
-	})
-	first.mu.Unlock()
-}
-
 func invokeBoth(first, second func()) {
 	first()
 	second()

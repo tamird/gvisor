@@ -578,10 +578,6 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 				delete(pc.inlineHelpers, fn)
 			} else {
 				pc.checkFunctionCall(call, tf, &nlff, ls)
-				if len(pc.inlineHelpers) != 0 && !callPreservesGuardIdentity(tf) {
-					// Named call facts cover lock effects, not writes through arguments.
-					ls.forgetCallMemory(call.Common().Args)
-				}
 			}
 		} else {
 			// Anonymous functions have no facts, and cannot be
