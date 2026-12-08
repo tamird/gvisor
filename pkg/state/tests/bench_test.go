@@ -75,6 +75,24 @@ func buildAdoptionObject(n int, captured bool) *benchAdoption {
 var allObjects = map[string]struct {
 	New func(int) any
 }{
+	"float32_array": {
+		New: func(n int) any {
+			values := make([]float32, n)
+			for i := range values {
+				values[i] = float32(i) + 0.25
+			}
+			return &values
+		},
+	},
+	"complex64_array": {
+		New: func(n int) any {
+			values := make([]complex64, n)
+			for i := range values {
+				values[i] = complex(float32(i), float32(i)+0.25)
+			}
+			return &values
+		},
+	},
 	"ptr": {
 		New: buildPtrObject,
 	},
@@ -163,6 +181,9 @@ var allAlgos = map[string]struct {
 }
 
 func BenchmarkEncoding(b *testing.B) {
+	previous := state.GraphEngineEnabled()
+	state.EnableGraphEngine(false)
+	defer state.EnableGraphEngine(previous)
 	for objName, objInfo := range allObjects {
 		for algoName, algoInfo := range allAlgos {
 			b.Run(fmt.Sprintf("%s/%s", objName, algoName), func(b *testing.B) {
@@ -179,6 +200,9 @@ func BenchmarkEncoding(b *testing.B) {
 }
 
 func BenchmarkDecoding(b *testing.B) {
+	previous := state.GraphEngineEnabled()
+	state.EnableGraphEngine(false)
+	defer state.EnableGraphEngine(previous)
 	for objName, objInfo := range allObjects {
 		for algoName, algoInfo := range allAlgos {
 			b.Run(fmt.Sprintf("%s/%s", objName, algoName), func(b *testing.B) {
