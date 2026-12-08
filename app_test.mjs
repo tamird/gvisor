@@ -928,7 +928,8 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   context.navigator = { clipboard: { writeText: async value => { copied = value; } } };
   vm.runInContext('appendRangeDiffCommand(parentInput, refinementComparison(nodeInput))', context);
   const [description, input, copy, message] = context.parentInput.children[0].children;
-  const expected = `git -C ~/code/gvisor range-diff --creation-factor=999 ${before}^! ${after}^!`;
+  const fetch = `git -C ~/code/gvisor fetch --no-tags https://github.com/tamird/gvisor.git ${before} ${after}`;
+  const expected = `${fetch} && git -C ~/code/gvisor range-diff --creation-factor=999 ${before}^! ${after}^!`;
   assert.equal(vm.runInContext('refinementComparison(nodeInput).label', context),
     'Revised proposal 7e371d8ac → ca492fef9');
   assert.match(description.textContent, /Earlier revision 7e371d8ac → current revision ca492fef9/);
@@ -952,7 +953,7 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   node.refinement.before.base = 'a'.repeat(40);
   node.refinement.after.base = 'b'.repeat(40);
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
-    `git -C ~/code/gvisor range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);
+    `${fetch} && git -C ~/code/gvisor range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);
   node.repo = 'tamird/rules_go';
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
     `git range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);

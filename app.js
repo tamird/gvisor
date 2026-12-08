@@ -2332,8 +2332,12 @@ function refinementComparison(node, decision = contributorDecision(node)) {
   const before = revision.before.head.slice(0, 9), after = revision.after.head.slice(0, 9);
   const range = ({ head, base }) => base ? `${base}..${head}` : `${head}^!`;
   const options = !revision.before.base && !revision.after.base ? "--creation-factor=999 " : "";
+  let command = rangeDiffCommand(node.repo, `${options}${range(revision.before)} ${range(revision.after)}`);
+  if (node.type === "branch" && node.repo === "tamird/gvisor") {
+    command = `git -C ~/code/gvisor fetch --no-tags https://github.com/tamird/gvisor.git ${revision.before.head} ${revision.after.head} && ${command}`;
+  }
   return {
-    command: rangeDiffCommand(node.repo, `${options}${range(revision.before)} ${range(revision.after)}`),
+    command,
     label: `${amendment ? "Amendment" : "Revised proposal"} ${before} → ${after}`,
     description: amendment ? `${node.github?.head ? "Published" : "Recorded PR"} revision ${before} → proposed revision ${after}`
                            : `Earlier revision ${before} → current revision ${after}`,
