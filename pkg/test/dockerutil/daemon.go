@@ -40,10 +40,8 @@ var dockerTestConfig = flag.String("docker_test_config", "", "declared runtime a
 // relative to the test's runfiles root.
 type daemonInputs struct {
 	Runsc       string   `json:"runsc"`
-	Native      bool     `json:"native"`
 	Images      []string `json:"images"`
 	RuntimeArgs []string `json:"runtime_args"`
-	IPv6        bool     `json:"ipv6"`
 }
 
 // RunTests runs a Docker suite after its flags are parsed. A supplied
@@ -62,12 +60,8 @@ func RunTests(run func() int) (status int) {
 		log.Printf("decode Docker test configuration: %v", err)
 		return 1
 	}
-	if inputs.Native && (inputs.Runsc != "" || len(inputs.RuntimeArgs) != 0) {
-		log.Print("Native Docker configuration cannot declare runsc or its arguments")
-		return 1
-	}
-	if !inputs.Native && inputs.Runsc == "" {
-		log.Print("Docker test configuration must declare a runtime or select native mode")
+	if inputs.Runsc == "" {
+		log.Print("Docker test configuration must declare a runtime")
 		return 1
 	}
 	d := &testDaemon{}
@@ -107,29 +101,20 @@ type testDaemon struct {
 
 func (d *testDaemon) start(inputs daemonInputs) error {
 	runtimeName := *runtime
-	var runsc, sidecars string
-	var err error
-	if inputs.Native {
-		if runtimeName != "" && runtimeName != "runc" {
-			return fmt.Errorf("native Docker configuration requires runc, got %q", runtimeName)
-		}
-		runtimeName = "runc"
-	} else {
-		if runtimeName == "" {
-			runtimeName = "runsc"
-		}
-		runsc, err = filepath.Abs(inputs.Runsc)
-		if err != nil {
-			return err
-		}
-		sidecars = filepath.Join(filepath.Dir(runsc), "gvisor-bin")
-		st, err := os.Stat(sidecars)
-		if err != nil {
-			return fmt.Errorf("inspect declared sidecars at %q: %w", sidecars, err)
-		}
-		if !st.IsDir() {
-			return fmt.Errorf("declared sidecar path %q is not a directory", sidecars)
-		}
+	if runtimeName == "" {
+		runtimeName = "runsc"
+	}
+	runsc, err := filepath.Abs(inputs.Runsc)
+	if err != nil {
+		return err
+	}
+	sidecars := filepath.Join(filepath.Dir(runsc), "gvisor-bin")
+	st, err := os.Stat(sidecars)
+	if err != nil {
+		return fmt.Errorf("inspect declared sidecars at %q: %w", sidecars, err)
+	}
+	if !st.IsDir() {
+		return fmt.Errorf("declared sidecar path %q is not a directory", sidecars)
 	}
 	// Both dockerd and containerd put Unix sockets below this directory. Bazel's
 	// TMPDIR can exceed sockaddr_un's path limit, so keep the owned root short.
@@ -166,28 +151,19 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 		"default-runtime": runtimeName,
 		"experimental":    true,
 	}
-	if !inputs.Native {
-		args := append([]string{
-			"--shared-root=" + d.root,
-			"--sidecar-usage-policy=STRICT",
-			"--debug",
-			"--debug-log=" + filepath.Join(logDir, "runsc.%TEST%.%TIMESTAMP%.%COMMAND%.log"),
-			"--allow-suid",
-			"--TESTONLY-test-name-env=RUNSC_TEST_NAME",
-		}, inputs.RuntimeArgs...)
-		daemonConfig["runtimes"] = map[string]any{
-			runtimeName: struct {
-				Path string   `json:"path"`
-				Args []string `json:"runtimeArgs"`
-			}{Path: runsc, Args: args},
-		}
-	}
-
-	if inputs.IPv6 {
-		// Match the bridge configuration required by the iptables/nftables
-		// suites. Each owned daemon runs in its own test network namespace.
-		daemonConfig["ipv6"] = true
-		daemonConfig["fixed-cidr-v6"] = "2001:db8:1::/64"
+	args := append([]string{
+		"--shared-root=" + d.root,
+		"--sidecar-usage-policy=STRICT",
+		"--debug",
+		"--debug-log=" + filepath.Join(logDir, "runsc.%TEST%.%TIMESTAMP%.%COMMAND%.log"),
+		"--allow-suid",
+		"--TESTONLY-test-name-env=RUNSC_TEST_NAME",
+	}, inputs.RuntimeArgs...)
+	daemonConfig["runtimes"] = map[string]any{
+		runtimeName: struct {
+			Path string   `json:"path"`
+			Args []string `json:"runtimeArgs"`
+		}{Path: runsc, Args: args},
 	}
 	var cgroupParent string
 	if cgroup.IsOnlyV2() {
@@ -205,14 +181,12 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 	}
 	d.env = make(map[string]*string)
 	environment := map[string]string{
-		"DOCKER_HOST":        host,
-		"DOCKER_TLS_VERIFY":  "",
-		"DOCKER_CERT_PATH":   "",
-		"DOCKER_CONTEXT":     "",
-		"DOCKER_API_VERSION": "",
-	}
-	if !inputs.Native {
-		environment["GVISOR_SIDECAR_BINARIES_DIR"] = sidecars
+		"DOCKER_HOST":                 host,
+		"DOCKER_TLS_VERIFY":           "",
+		"DOCKER_CERT_PATH":            "",
+		"DOCKER_CONTEXT":              "",
+		"DOCKER_API_VERSION":          "",
+		"GVISOR_SIDECAR_BINARIES_DIR": sidecars,
 	}
 	for key, value := range environment {
 		if old, ok := os.LookupEnv(key); ok {
@@ -292,9 +266,7 @@ func (d *testDaemon) start(inputs daemonInputs) error {
 		return fmt.Errorf("wrong daemon: data root=%q, default runtime=%q", info.DockerRootDir, info.DefaultRuntime)
 	}
 	log.Printf("Private Docker %s, runtime=%s, storage=%s, cgroup=%s/%s, root=%s", info.ServerVersion, info.DefaultRuntime, info.Driver, info.CgroupDriver, info.CgroupVersion, info.DockerRootDir)
-	if !inputs.Native {
-		log.Printf("Declared runsc=%s, strict sidecars=%s", runsc, sidecars)
-	}
+	log.Printf("Declared runsc=%s, strict sidecars=%s", runsc, sidecars)
 	for _, archive := range inputs.Images {
 		if err := loadImageArchive(archive); err != nil {
 			return err

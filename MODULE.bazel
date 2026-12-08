@@ -263,6 +263,37 @@ DOCKER_HUB_REGISTRIES = [
     "index.docker.io",
 ]
 
+# Public AMD64 image for images/runtimes/go1.22.
+img_pull(
+    name = "test_runtime_go_amd64",
+    digest = "sha256:420458255f43ecad02efc8dbb3446c0dc09a34bfaeaec2dacdf7ee84b2bc8f47",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/go1.22_x86_64",
+    tag = "554d28f5e3db7cfa",
+)
+
+# Public AMD64 image for images/runtimes/java21.
+img_pull(
+    name = "test_runtime_java_amd64",
+    digest = "sha256:c5a1419701eea132bc82193018a09a91296a8d9e96492495a72dd84040e0bb47",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/java21_x86_64",
+    tag = "9f025a576ab7b95d",
+)
+
+# Public AMD64 image for images/runtimes/nodejs22.2.0.
+# AMD64 manifest from index sha256:35f519bc1da54d1e66f704fc8b09b59869eccc3586b6cfb522a049d7826eda83.
+img_pull(
+    name = "test_runtime_nodejs_amd64",
+    digest = "sha256:68af6d298e743e15b8e8b518393d4dd023dcb8209d718bd9d0fcae66a088006e",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/nodejs22.2.0_x86_64",
+    tag = "0ff5c9981b4fd7e7",
+)
+
 # Public AMD64 image for images/runtimes/php8.5.11.
 img_pull(
     name = "test_runtime_php_amd64",
@@ -271,6 +302,16 @@ img_pull(
     registries = ["us-central1-docker.pkg.dev"],
     repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/php8.5.11_x86_64",
     tag = "f12222e8515dede0",
+)
+
+# Public AMD64 image for images/runtimes/python3.12.3.
+img_pull(
+    name = "test_runtime_python_amd64",
+    digest = "sha256:207921e49c91b81de35ec3ac8d82839c0a7566a9650f2c4584929aa1e946a540",
+    layer_handling = "eager",
+    registries = ["us-central1-docker.pkg.dev"],
+    repository = "gvisor-presubmit/gvisor-presubmit-images/runtimes/python3.12.3_x86_64",
+    tag = "7a7d668f713e8d7c",
 )
 
 img_pull(
