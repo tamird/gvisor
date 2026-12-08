@@ -4,14 +4,8 @@ load("@rules_img//img:load.bzl", "image_load")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files")
 load("//tools:defs.bzl", "pkg_tar")
 
-def image_outputs(name, image, image_name):
-    """Exposes a Docker-save archive and Make's content-addressed context.
-
-    Args:
-      name: Prefix for the archive and context target names.
-      image: The image_manifest target.
-      image_name: Stable image name relative to images/, such as basic/alpine.
-    """
+def image_archive(name, image, image_name, visibility = None):
+    """Exposes the pinned image as a Docker-save archive."""
     image_load(
         name = name + "_load",
         image = image,
@@ -22,8 +16,13 @@ def image_outputs(name, image, image_name):
         name = name + "_archive",
         srcs = [":" + name + "_load"],
         output_group = "tarball",
+        visibility = visibility,
         tags = ["manual"],
     )
+
+def image_outputs(name, image, image_name):
+    """Exposes a Docker-save archive and Make's content-addressed context."""
+    image_archive(name, image, image_name)
     pkg_files(
         name = name + "_files",
         srcs = [":" + name + "_archive"],

@@ -1,5 +1,5 @@
 load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
-load("//images:img.bzl", "image_outputs")
+load("//images:img.bzl", "image_archive", "image_outputs")
 load("//tools:defs.bzl", "go_binary", "pkg_tar")
 
 package(
@@ -18,6 +18,13 @@ filegroup(
         "//images/compatibility:sources",
         "//images/gpu/ollama/client:sources",
     ],
+)
+
+image_archive(
+    name = "php_runtime",
+    image = "@test_runtime_php_amd64",
+    image_name = "runtimes/php8.5.11",
+    visibility = ["//test/runtimes:__pkg__"],
 )
 
 # Build the CUDA sample runners with the repository Go toolchain.
