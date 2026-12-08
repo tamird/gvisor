@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T13:58:59.645534+00:00",
+    "updatedAt": "2026-12-08T14:00:12.941913+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -122277,12 +122277,12 @@
       "repo": "google/gvisor",
       "number": 17471,
       "ref": "proposal/wire-primitive-array-storage",
-      "head": "2f7b3ff295774ee3c72f8cfba8c195fcc89f7fa2",
+      "head": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
       "title": "Capture primitive state arrays in typed storage",
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "updatedAt": "2026-12-08T14:00:12.941913+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122297,10 +122297,10 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Root retains both A/A failures and all functional results. The isolated TestRunner changed placement and removed the build driver but still had a 23% float32 encode pair spread. Resume only with independently verified quieter hardware or a concrete noise mechanism that can be corrected. Tamir can review exact source independently.",
+        "nextAction": "Simplify the typed-array encoding and decoding by removing legacy format accommodations. Preserve round-trip fidelity for the new encoding, including floating-point bit patterns.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T07:57:52.132Z",
-        "recheckCondition": "Verified controlled hardware or diagnosed noise mechanism, Tamir’s decision, changed public head, or maintainer feedback.",
+        "observedAt": "2026-12-08T14:00:12.941913+00:00",
+        "recheckCondition": "A simplified patch is ready for targeted state tests, source review and exact-source performance qualification.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17471",
           "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122344,7 +122344,7 @@
             }
           }
         ],
-        "disposition": "The original CI compile failure is repaired in candidate 5dbaad09d. All 15 state and NoGo targets passed on each ISA using matching hermetic sources; independent source review found no blockers. The full Nginx benchmark in the existing PR description applies to the earlier revision."
+        "disposition": "Withdrawn revision 5dbaad09d preserved legacy state-array wire encodings. Tamir confirmed that preserving the old format is outside the requirements for this change."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122367,18 +122367,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
-        "head": "5dbaad09d614ddf75e35111ff704d256fe266752",
-        "url": "https://github.com/tamird/gvisor/commit/5dbaad09d",
-        "requestedAt": "2026-12-08T07:47:50.672Z",
-        "title": "Preserve signaling NaNs in primitive state arrays",
-        "summary": "Review the #17471 repair on 5dbaad09d.",
-        "body": "The rebase exposed an outdated Complex64 type constraint. The repair preserves float32 and complex64 bits at their original widths, matching the landed scalar change. All 15 state and NoGo targets passed on each architecture. Independent source review found no blockers. The same-binary float32 encode control differed by 53% on the hosted driver and 23% in a separate Firecracker TestRunner. Source review can proceed. Publication requires a stable performance comparison on better-controlled placement.\n\nAMD64 https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a\nARM64 https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0\nA/A https://app.buildbuddy.io/invocation/56ae9176-f466-4ab0-810d-a5f0ce352c46\nIsolated A/A https://app.buildbuddy.io/invocation/e8ba3935-ab17-4153-a664-971748f923b6",
-        "reviewCommand": "git range-diff 2dd1673c1^! 5dbaad09d^!"
       }
     },
     {
