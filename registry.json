@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T02:46:20.240Z",
+    "updatedAt": "2026-12-08T03:02:42.474Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84527,8 +84527,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-08T02:46:20.240Z",
-      "summary": "Callback fixtures pass with the review fixes; both production Nogo gates report the same two LISAFS lock-state diagnostics on AMD64 and ARM64.",
+      "updatedAt": "2026-12-08T03:02:42.474Z",
+      "summary": "Alias-join control passes. The complete candidate 64e6fbdb9 passes the callback fixture, LISAFS and systrap Nogo; source review found that opaque calls can still replace a borrowed guard through globals or escaped aliases.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -84657,6 +84657,14 @@
         {
           "label": "Candidate 7a90e25b58: callback fixtures pass; production Nogo fails on two LISAFS diagnostics",
           "url": "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324"
+        },
+        {
+          "label": "Alias-only control passes the callback fixture and LISAFS Nogo",
+          "url": "https://app.buildbuddy.io/invocation/b48a08a3-5fde-47a1-aa96-c9304b5f7905"
+        },
+        {
+          "label": "Scoped helper invalidation passes all three affected targets",
+          "url": "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28"
         }
       ],
       "refinement": {
@@ -84773,19 +84781,21 @@
       "number": 16868,
       "followup": {
         "owner": "root",
-        "disposition": "Callback fixtures pass with the review fixes; both production Nogo gates report the same two LISAFS lock-state diagnostics on AMD64 and ARM64.",
-        "nextAction": "Isolate the alias-join change from opaque-call invalidation. Trace the generated OpenFDRefs lock-state join and the destroyLocked guard reload before changing the analyzer.",
+        "disposition": "Alias-join control passes. The complete candidate 64e6fbdb9 passes the callback fixture, LISAFS and systrap Nogo; source review found that opaque calls can still replace a borrowed guard through globals or escaped aliases.",
+        "nextAction": "Make helper admission conservative for unmodeled writes before the callback. Preserve production coverage through explicit, checked proof of safety where needed.",
         "sourceHead": "00f35a8baf330e3bdb14a1bbf3dac5dee175c9e3",
-        "observedAt": "2026-12-08T02:46:20.240Z",
+        "observedAt": "2026-12-08T03:02:42.474Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937618",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937626",
-          "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324"
+          "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324",
+          "https://app.buildbuddy.io/invocation/b48a08a3-5fde-47a1-aa96-c9304b5f7905",
+          "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Rerun the focused callback and production Nogo gates after a source change that addresses both failures.",
+        "recheckCondition": "Recheck direct, global and escaped guard replacement after revising the source. Return the complete amendment for approval after independent review and both production gates pass.",
         "stage": "Equivalent recovery delivered; terminal First Pass checkout timeout",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "reviewFinding": {
