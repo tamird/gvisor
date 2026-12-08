@@ -104,6 +104,35 @@ func TestWritePacket(t *testing.T) {
 	}
 }
 
+func BenchmarkForwardThroughVeth(b *testing.B) {
+	const batchSize = 32
+	const frameSize = 1514
+	left, right := veth.NewPair(1500, batchSize)
+	defer left.Close()
+	var wg sync.WaitGroup
+	sink := &testNetworkDispatcher{ch: make(chan *stack.PacketBuffer, batchSize), wg: &wg}
+	right.Attach(sink)
+
+	frame := stack.NewPacketBuffer(stack.PacketBufferOptions{
+		Payload: buffer.MakeWithData(make([]byte, frameSize)),
+	})
+	defer frame.DecRef()
+	var frames stack.PacketBufferList
+	for range batchSize {
+		frames.PushBack(frame)
+	}
+	b.SetBytes(batchSize * frameSize)
+	b.ReportAllocs()
+	for b.Loop() {
+		if n, err := left.WritePackets(frames); n != batchSize || err != nil {
+			b.Fatalf("WritePackets = (%d, %v), want (%d, nil)", n, err, batchSize)
+		}
+		for range batchSize {
+			(<-sink.ch).DecRef()
+		}
+	}
+}
+
 func TestVethOverflows(t *testing.T) {
 	const (
 		localLinkAddr  = tcpip.LinkAddress("\x02\x02\x03\x04\x05\x06")
