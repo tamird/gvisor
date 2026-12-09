@@ -151675,23 +151675,29 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "open",
+      "status": "Security revision and privileged test pending",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-09T10:45:17.018Z",
-      "summary": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
+      "updatedAt": "2026-12-09T12:15:28Z",
+      "summary": "An uncommitted replacement candidate compiles on the remote Linux runner, but independent review found nonrecursive protected mounts cloned recursively, missing nil RPC validation, and a permanently parked launcher thread per protected container. No privileged kernel>=6.3 behavior has run: the pilot project has no live registered KVM worker. The public PR remains at 1b7653e9.",
       "followup": {
         "owner": "root",
         "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Design and verify a protected namespace copy that sets requested atime before the copy while preserving inherited mount locks and preventing host propagation; amend #18313 after source review and tests.",
-        "recheckCondition": "Protected-copy design proof, source revision and security qualification, or new reviewer feedback.",
+        "nextAction": "Fix the recursive clone, nil request and launcher-thread lifetime findings in the preserved main checkout; rerun focused compile/source checks. Establish one registered Spot KVM worker under the authorized $10 pilot and run the no-skip TestIDMappedMount(Source|Flags|Propagation)$ gate, then present the source for Tamir review before amending #18313.",
+        "recheckCondition": "Revised source/compile result, verified KVM worker registration, no-skip privileged test, or new review feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
           "https://github.com/tamird/gvisor/actions/runs/48197195577"
         ],
-        "observedAt": "2026-12-09T10:45:17.018Z",
+        "observedAt": "2026-12-09T12:15:28Z",
         "disposition": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
-        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
+        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
+        "candidateFingerprint": {
+          "trackedPatchSha256": "fae8f192b4a2216d392f644a7edffc945ddc2b2a6f8d3c2283fff926996a5139",
+          "protectedMountSha256": "d7416fa15becb8827defeb7a62bce4db8e0a3638cbda3883e454238fd229804b",
+          "publicBase": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+          "state": "uncommitted in main checkout"
+        }
       },
       "evidence": [
         {
@@ -151747,7 +151753,13 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "Protected-copy design proof, source revision and security qualification, or new reviewer feedback."
+      "recheckCondition": "Revised source/compile result, verified KVM worker registration, no-skip privileged test, or new review feedback.",
+      "links": [
+        {
+          "label": "Candidate Linux compile",
+          "url": "https://app.buildbuddy.io/invocation/901ce82b-47b3-41b1-b458-c364df39a628"
+        }
+      ]
     },
     {
       "id": "pr:18342",
@@ -156296,6 +156308,15 @@
       "to": "pr:18342",
       "type": "depends_on",
       "reason": "gVisor carries the launcher fix as a temporary patch until the supplier publishes a release."
+    },
+    {
+      "from": "pr:18313",
+      "to": "branch:rbe-byo-device-pilot",
+      "type": "depends_on",
+      "reason": "The protected ID-mapped mount behavior requires a privileged kernel>=6.3 KVM worker; no BYO pilot worker is currently registered.",
+      "evidence": [
+        "https://github.com/tamird/gvisor/commit/5b006a34c7c97deb9600f2941a8ad32a5e6cbfdf"
+      ]
     }
   ],
   "investigations": [
@@ -197538,5 +197559,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T12:12:17Z"
+  "updatedAt": "2026-12-09T12:15:28Z"
 }
