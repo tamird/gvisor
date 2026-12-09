@@ -151926,6 +151926,37 @@
           "url": "https://github.com/gvisor/gvisor/pull/18354"
         }
       ]
+    },
+    {
+      "id": "branch:rbe-byo-device-pilot",
+      "type": "branch",
+      "group": "rbe",
+      "repo": "tamird/gvisor",
+      "ref": "review/pilot-private-executor-image",
+      "head": "2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a",
+      "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
+      "url": "https://github.com/tamird/gvisor/tree/review/pilot-private-executor-image",
+      "status": "KVM worker setup needed",
+      "updatedAt": "2026-12-09T12:11:27Z",
+      "summary": "The authorized pilot project has a private subnet, KVM service account and two READY payload images, but zero live worker VMs or verified BuildBuddy registration. The reviewed pilot source pins an older executor digest than the current private image; an existing qualification branch carries a dynamic digest contract. No private boot image with the required enforcing AppArmor profile was found. The #18313 privileged mount test cannot be claimed on hosted workers.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "5b006a34c7",
+        "nextAction": "Reconcile the existing digest-qualified Terraform source with the private image, verify a pinned boot image with enforcing AppArmor, estimate the Spot KVM attempt under the $10 pilot ceiling, then launch one worker and prove placement/no skips/teardown before the #18313 test.",
+        "recheckCondition": "Boot image and digest admission verified, Spot cost estimate, worker registration, or infrastructure error.",
+        "observedAt": "2026-12-09T12:11:27Z"
+      },
+      "recheckCondition": "Boot image and digest admission verified, Spot cost estimate, worker registration, or infrastructure error.",
+      "links": [
+        {
+          "label": "Private executor image proposal",
+          "url": "https://github.com/tamird/gvisor/commit/2ff1a528798ecb7d3cf66b6e6c8c84f9d924121a"
+        },
+        {
+          "label": "Digest-qualified pilot source",
+          "url": "https://github.com/tamird/gvisor/commit/5b006a34c7"
+        }
+      ]
     }
   ],
   "edges": [
@@ -197507,5 +197538,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T12:03:33Z"
+  "updatedAt": "2026-12-09T12:11:27Z"
 }
