@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T06:13:52.748699+00:00",
+    "updatedAt": "2026-12-09T07:17:56.313180+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -151637,6 +151637,50 @@
           "https://github.com/tamird/gvisor/actions/runs/48209173831",
           "https://github.com/keith/buildifier-prebuilt/actions/runs/48209890569"
         ]
+      }
+    },
+    {
+      "id": "pr:18270",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18270,
+      "ref": "qualification/root-device-probe-child",
+      "group": "tests",
+      "head": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+      "title": "Run the device cgroup probe in a child process",
+      "url": "https://github.com/google/gvisor/pull/18270",
+      "status": "Tamir review requested",
+      "updatedAt": "2026-12-09T07:17:56.313180+00:00",
+      "summary": "Milan found that a child probe failure stops later posture checks in both callers. One-commit fork amendment 20591ad7 reports the failure without stopping those checks. Remote compilation was blocked by the ambient Abseil absolute-include toolchain error; the runner has no Docker daemon for the posture test. Three focused independent reviews found no source issue. Public PR remains unchanged.",
+      "evidence": [
+        {
+          "label": "Reviewer finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18270#discussion_r4849957148"
+        },
+        {
+          "label": "One-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/20591ad7c3d29afbd46234a8ed1786572b9dc199"
+        },
+        {
+          "label": "Remote compilation failure",
+          "url": "https://app.buildbuddy.io/invocation/70776500-fbde-484c-ad9b-3268b4ad3a79"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+        "nextAction": "After Tamir reviews the exact amendment, add DCO, update #18270, reply to Milan, re-request review, and follow exact-head CI.",
+        "recheckCondition": "Tamir source decision, new reviewer feedback, public head change, or a hermetic toolchain qualification path."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "20591ad7c3d29afbd46234a8ed1786572b9dc199",
+        "baseHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+        "url": "https://github.com/tamird/gvisor/commit/20591ad7c3d29afbd46234a8ed1786572b9dc199",
+        "title": "Review #18270 nonfatal probe amendment",
+        "summary": "Approve the one-commit amendment that keeps later posture checks running after a device-probe failure.",
+        "body": "Milan is right: the child joins and runs all device checks, but Fatalf in the parent stops later posture checks. The amendment reports the child failure with Errorf and logs child output only on successful exit. Independent review found no source issue. The affected Bazel target could not compile on the remote runner because the existing ambient compiler reports absolute Abseil includes; Docker-dependent execution was unavailable. The public PR is unchanged.\n\ngit range-diff 4415993f05^! 20591ad7c3^!"
       }
     }
   ],
