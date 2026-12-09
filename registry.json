@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T08:12:59.748906+00:00",
+    "updatedAt": "2026-12-09T09:07:41.311918+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -86920,7 +86920,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "The fork revision fixes implicit-peer MTU initialization and drops frames that exceed the receiver's MTU before copying. Native Linux and systrap pass the plain Ethernet size cases. VLAN allowance, independent final review, and forwarding timing remain open.",
+      "summary": "The fork candidate fixes implicit-peer MTU initialization and drops oversized frames at the receiving veth. The tagged and untagged boundary test executed and passed on native Linux and systrap using a capable BuildBuddy RBE worker. The ordinary remote runner lacks CAP_NET_ADMIN and silently skips the native case; its green result is not validation. Controlled forwarding performance and final independent review remain open.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -86965,16 +86965,24 @@
         {
           "label": "Posted reply to Ayush’s review",
           "url": "https://github.com/gvisor/gvisor/pull/16957#discussion_r4849233866"
+        },
+        {
+          "label": "Current fork candidate with tagged boundary",
+          "url": "https://github.com/tamird/gvisor/commit/5e01a08797b0a56b9f36579d8b62b066a1dd85d1"
+        },
+        {
+          "label": "Native Linux and systrap tagged boundary, both executed",
+          "url": "https://app.buildbuddy.io/invocation/d0f19f09-31c4-45ce-ab85-483f180ebac3"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-08T20:43:33.578274+00:00",
+      "updatedAt": "2026-12-09T09:07:41.311918+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-08T20:43:33.578274+00:00",
-        "disposition": "The fork revision matches the measured plain Ethernet allowance and passes the Linux and systrap boundary tests.",
-        "nextAction": "Verify actual tagged-frame behavior and complete the forwarding timing and independent review.",
+        "disposition": "Functional veth boundary qualified on a capable RBE worker; source amendment is still on the fork.",
+        "nextAction": "Establish same-source A/A stability for veth forwarding, then compare the candidate and obtain final independent review before presenting the amendment to Tamir.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87047,7 +87055,7 @@
           "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New Ethernet boundary evidence or a suitable isolated timing worker.",
+        "recheckCondition": "Performance control result, reviewer feedback, or a change to the public PR head.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-08T21:02:36.679323+00:00",
         "candidate": {
@@ -87235,7 +87243,7 @@
           "nextAction": "Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
           "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
         },
-        "stage": "Approval recorded; no new source request, independent gates remain.",
+        "stage": "Fork amendment functionally qualified; performance and independent review open.",
         "implicitPeerMtu": {
           "head": "7709c10350",
           "nativeLinux": "https://app.buildbuddy.io/invocation/9d9b156e-82a8-43ee-9965-0a3122f6f995",
@@ -87251,8 +87259,18 @@
             "droppedPayloadBytes": 1465,
             "evidence": "https://app.buildbuddy.io/invocation/e957e6eb-4de2-4785-b674-173ee1e37093"
           },
-          "systrapBoundary": "https://app.buildbuddy.io/invocation/1dc3b366-36cc-4398-8e4f-7d2b4cfddc82"
-        }
+          "systrapBoundary": "https://app.buildbuddy.io/invocation/1dc3b366-36cc-4398-8e4f-7d2b4cfddc82",
+          "taggedBoundary": {
+            "candidateHead": "5e01a08797b0a56b9f36579d8b62b066a1dd85d1",
+            "equivalentLlvmHead": "1e5b5b5ffa366e10a2f4d9fecefc92c801ee467b",
+            "nativeLinuxAndSystrap": "https://app.buildbuddy.io/invocation/d0f19f09-31c4-45ce-ab85-483f180ebac3",
+            "executedTests": 2,
+            "nativeSkipCaveat": "Local BuildBuddy runner lacks CAP_NET_ADMIN; qualifying invocation used --config=rbe and a capable Firecracker worker."
+          }
+        },
+        "candidateHead": "5e01a08797b0a56b9f36579d8b62b066a1dd85d1",
+        "qualificationSourceHead": "1e5b5b5ffa366e10a2f4d9fecefc92c801ee467b",
+        "qualificationAt": "2026-12-09T09:07:41.311918+00:00"
       },
       "refinement": {
         "before": {
@@ -87350,7 +87368,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
       },
-      "recheckCondition": "Actual source-bound CI/reviewer or lifecycle event."
+      "recheckCondition": "Performance control result, reviewer feedback, or a change to the public PR head."
     },
     {
       "id": "pr:16958",
@@ -197276,5 +197294,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-09T01:30:30.614454+00:00"
+  "updatedAt": "2026-12-09T09:07:41.311918+00:00"
 }
