@@ -121371,14 +121371,14 @@
       "url": "https://github.com/google/gvisor/pull/17445",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-09T03:58:44Z",
-      "summary": "Rebased on master and removed the image-helper edit already landed in #17836. The remaining approved dockerutil change preserves partial output on stream or exit-status errors. DCO passes and the PR is mergeable; fresh checks and the prior approver’s rereview are pending. A BuildBuddy test stopped at unrelated ambient GCC header errors before execution.",
+      "updatedAt": "2026-12-09T04:13:40Z",
+      "summary": "The narrowed one-file Docker exec fix is mergeable, DCO signed, and all exact-head public checks including First Pass 4654 pass. The focused dockerutil Bazel test passed on the existing hermetic LLVM/RBE overlay with the modified file and patch identical to the PR. aaltinaydev and three other reviewers are requested; no current approval.",
       "followup": {
         "owner": "root",
         "sourceHead": "e5c76567ebe0270266b115e9852d0678db731b63",
-        "observedAt": "2026-12-09T03:58:44Z",
-        "disposition": "Rebased on master and removed the image-helper edit already landed in #17836. The remaining approved dockerutil change preserves partial output on stream or exit-status errors. DCO passes and the PR is mergeable; fresh checks and the prior approver’s rereview are pending. A BuildBuddy test stopped at unrelated ambient GCC header errors before execution.",
-        "nextAction": "Follow exact-head public checks and aaltinaydev’s re-review; investigate a source failure if one appears. The prior Docker image control passed on the older source, while the latest BuildBuddy attempt never reached the test.",
+        "observedAt": "2026-12-09T04:13:40Z",
+        "disposition": "The narrowed one-file Docker exec fix is mergeable, DCO signed, and all exact-head public checks including First Pass 4654 pass. The focused dockerutil Bazel test passed on the existing hermetic LLVM/RBE overlay with the modified file and patch identical to the PR. aaltinaydev and three other reviewers are requested; no current approval.",
+        "nextAction": "Follow native reviewer requests and any integration feedback; recheck only on review, source movement, or a new check result.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17445",
           "https://github.com/google/gvisor/pull/17445#pullrequestreview-5881337735",
@@ -121389,9 +121389,11 @@
           "https://github.com/gvisor/gvisor/actions/runs/44286110197",
           "https://github.com/tamird/gvisor/commit/e5c76567ebe0270266b115e9852d0678db731b63",
           "https://github.com/gvisor/gvisor/pull/17445#issuecomment-7539789689",
-          "https://app.buildbuddy.io/invocation/83b28325-7bd2-494c-a49e-88f4785b0331"
+          "https://app.buildbuddy.io/invocation/83b28325-7bd2-494c-a49e-88f4785b0331",
+          "https://buildkite.com/gvisor/first-pass/builds/4654",
+          "https://app.buildbuddy.io/invocation/fc833630-8350-40f8-8430-5f5f67e2f2e6"
         ],
-        "recheckCondition": "Exact-head CI terminal result, reviewer response, or maintainer import event.",
+        "recheckCondition": "Reviewer response, source/head change, or maintainer import event.",
         "dcoCoordinationHistory": [
           {
             "sourceHead": "4cd80a062199ce7ddab3e8e73e6e05900a09f530",
@@ -121401,14 +121403,16 @@
           }
         ],
         "currentCI": {
-          "observedAt": "2026-12-09T03:58:44Z",
+          "observedAt": "2026-12-09T04:13:40Z",
           "exactHead": "e5c76567ebe0270266b115e9852d0678db731b63",
           "state": "open",
           "mergeable": true,
           "DCO": "SUCCESS",
-          "GitHubChecks": "PENDING",
-          "firstPass": "PENDING",
-          "qualificationLimitation": "BuildBuddy 83b28325 stopped before test execution on ambient GCC headers"
+          "GitHubChecks": "SUCCESS",
+          "firstPass": {
+            "build": 4654,
+            "state": "passed"
+          }
         },
         "pendingAcknowledgement": {
           "state": "completed",
@@ -121600,7 +121604,7 @@
         "method": "stable-patch-id",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
       },
-      "recheckCondition": "Exact-head CI terminal result, reviewer response, or maintainer import event."
+      "recheckCondition": "Reviewer response, source/head change, or maintainer import event."
     },
     {
       "id": "pr:17446",
