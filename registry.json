@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T05:52:06.607503+00:00",
+    "updatedAt": "2026-12-09T06:11:33.213806+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -151215,16 +151215,16 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T05:52:06.607503+00:00",
-      "status": "Fork amendment under ABI qualification",
-      "summary": "The fork amendment ef43e7a19c adds six public driver source pins, module imports and audited licenses; caches the 20 GB installer check; fixes the update instructions; and keeps license queries usable on native Bazel and Docker-backed hosts. The remote license test and catalog verification passed. The public PR head is unchanged. The ABI test is running with the carried hermetic LLVM toolchain after the worker GCC produced absolute-path include failures.",
+      "updatedAt": "2026-12-09T06:11:33.213806+00:00",
+      "status": "Tamir review requested",
+      "summary": "The one-commit fork amendment ef43e7a19c addresses all three Ayush comments. Canonical source pins and license records are complete. The license audit, Go test and full ABI test passed; the ABI test used the carried hermetic LLVM toolchain and BuildBuddy RBE. The public PR remains at 0e5abdfd9.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ef43e7a19c",
-        "nextAction": "Consume the single hermetic LLVM ABI test result, then request Tamir’s source review of the one-commit amendment; add DCO and update #18332 only after approval.",
-        "recheckCondition": "Hermetic LLVM ABI invocation fccc42dc completes or receives a concrete failure.",
-        "stage": "Canonical pin generation and license fetch passed; focused license test and catalog verification passed; independent amendment review cleared.",
-        "curatedAt": "2026-12-09T05:52:06.607503+00:00"
+        "sourceHead": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
+        "nextAction": "After Tamir reviews this exact amendment, add DCO, update #18332, reply to Ayush’s three threads, re-request review, and follow CI.",
+        "recheckCondition": "Tamir decision, new reviewer feedback, or public head change.",
+        "stage": "Five independent review lenses cleared. Final licensecheck test/verify and full ABI test passed.",
+        "curatedAt": "2026-12-09T06:11:33.213806+00:00"
       },
       "evidence": [
         {
@@ -151248,10 +151248,28 @@
           "url": "https://app.buildbuddy.io/invocation/0cadbd82-ea0e-4ecc-9c87-11c5a50423a8"
         },
         {
-          "label": "Hermetic LLVM ABI run",
+          "label": "Hermetic ABI attempt timed out while compiling LLVM locally",
           "url": "https://app.buildbuddy.io/invocation/fccc42dc-2ede-44e8-b217-7f39c09e91db"
+        },
+        {
+          "label": "Full ABI test passed with hermetic LLVM and RBE",
+          "url": "https://app.buildbuddy.io/invocation/4b733137-7372-4b93-8732-62f20e333a9c"
+        },
+        {
+          "label": "RBE preflight",
+          "url": "https://app.buildbuddy.io/invocation/5f0d3bad-92eb-4439-8eb3-986e40b1b92a"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
+        "baseHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
+        "url": "https://github.com/tamird/gvisor/commit/ef43e7a19cf05158f8dafacb83a9126ba2264820",
+        "title": "Review #18332 NVIDIA source-index amendment",
+        "summary": "Approve the reviewer-driven one-commit amendment before updating #18332.",
+        "body": "Pinned all six missing supported driver sources and audited their licenses. The installer checksum test now caches unchanged results; both update instructions are corrected. The license audit uses native Bazel on remote runners and keeps Docker-backed hosts working. The remote license test and catalog verification passed. The full ABI test passed with the carried hermetic LLVM toolchain and BuildBuddy RBE; the default worker GCC failed its absolute-include check before testing. Independent reviews found no remaining issue. The public PR is unchanged.\n\ngit range-diff 0e5abdfd94^! ef43e7a19c^!"
+      }
     },
     {
       "id": "branch:packet-ring-standard-atomics",
