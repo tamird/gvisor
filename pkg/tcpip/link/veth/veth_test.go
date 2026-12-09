@@ -192,6 +192,34 @@ func TestMTU(t *testing.T) {
 	}
 }
 
+func BenchmarkVethWritePackets(b *testing.B) {
+	const payloadSize = 512
+	first, second := veth.NewPair(1500, 1)
+	defer first.Close()
+	sink := &testNetworkDispatcher{
+		ch: make(chan *stack.PacketBuffer, 1),
+		wg: &sync.WaitGroup{},
+	}
+	second.Attach(sink)
+	pkt := stack.NewPacketBuffer(stack.PacketBufferOptions{
+		ReserveHeaderBytes: int(header.EthernetMinimumSize),
+		Payload:            buffer.MakeWithData(make([]byte, payloadSize)),
+	})
+	defer pkt.DecRef()
+	ethernet.NewWithNetworkMTU(first).AddHeader(pkt)
+	var packets stack.PacketBufferList
+	packets.PushBack(pkt)
+	b.SetBytes(payloadSize)
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		if n, err := first.WritePackets(packets); n != 1 || err != nil {
+			b.Fatalf("WritePackets: sent %d packets, err = %v", n, err)
+		}
+		(<-sink.ch).DecRef()
+	}
+	b.StopTimer()
+}
+
 func TestMain(m *testing.M) {
 	refs.SetLeakMode(refs.LeaksPanic)
 	code := m.Run()
