@@ -151967,32 +151967,32 @@
       "group": "rbe",
       "repo": "tamird/gvisor",
       "ref": "review/pilot-boot-image",
-      "head": "ea4e2f15bf86c898cab02a38ff6fe45faf4b4bc5",
+      "head": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
-      "status": "KVM smoke reached worker; AppArmor mount denial",
-      "updatedAt": "2026-12-09T13:00:00Z",
-      "summary": "The pinned Ubuntu boot image passed a cheap Spot preflight: KVM API 12 and an enforcing OCI AppArmor profile. A private N2 Spot executor registered with BuildBuddy, and native BuildBuddy Run dispatched a real KVM boot test to it. The test failed during runsc startup: AppArmor denied unbindable /proc/fs and read-only remount/bind /tmp operations. The worker, both disks, NAT, and router were deleted after the run. GPU smoke and #18313 privileged behavior remain unverified.",
+      "status": "KVM action exposed procfs policy conflict",
+      "updatedAt": "2026-12-09T13:26:05.162152Z",
+      "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ea4e2f15bf86c898cab02a38ff6fe45faf4b4bc5",
-        "nextAction": "Review the two exact AppArmor mount denials against the rootless KVM startup contract. Narrowly permit required combinations, obtain security review, then run one new KVM smoke on a bounded Spot worker. Keep GPU smoke separate; do not grant host CAP_SYS_ADMIN for #18313.",
-        "recheckCondition": "Reviewed policy revision or a new KVM smoke result; GPU worker admission separately.",
-        "observedAt": "2026-12-09T13:00:00Z"
+        "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
+        "nextAction": "Resolve runsc staging versus the AppArmor /proc write deny at its owning boundary. Verify whether the pinned OCI read-only /proc/fs mask permits a narrow safe exception; otherwise move gofer staging outside /proc with the same security invariants. Review the chosen design and affected runsc callers before another Spot smoke. Keep GPU admission separate.",
+        "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
+        "observedAt": "2026-12-09T13:26:05.162152Z"
       },
-      "recheckCondition": "Reviewed policy revision or a new KVM smoke result; GPU worker admission separately.",
+      "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
       "links": [
         {
-          "label": "Fork-only pilot source",
-          "url": "https://github.com/tamird/gvisor/commit/ea4e2f15bf86c898cab02a38ff6fe45faf4b4bc5"
+          "label": "Current fork pilot source",
+          "url": "https://github.com/tamird/gvisor/commit/ebf59c2a98fed2910a07f63f4ab4a99dddce8e87"
         },
         {
-          "label": "Native BuildBuddy KVM smoke",
-          "url": "https://app.buildbuddy.io/invocation/dfba49a3-f8f9-4944-bc87-d6b0c60b0c7e"
+          "label": "Diagnostic native KVM run",
+          "url": "https://app.buildbuddy.io/invocation/6bcafd69-a871-4932-8d18-8dca0282db3b"
         },
         {
-          "label": "Bazel test invocation",
-          "url": "https://app.buildbuddy.io/invocation/87ad2c8d-fd8a-4c01-ae5d-1145ac26a153"
+          "label": "Diagnostic Bazel test",
+          "url": "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495"
         }
       ]
     }
