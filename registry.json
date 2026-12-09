@@ -151290,23 +151290,36 @@
       "title": "Skip assembly in clang-tidy",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18330",
-      "head": "65a8ceb5aaa2ac2d7f1398f736299fe880cc3d16",
+      "head": "fe45f5b5901e43606af4beb93097087331a6c20f",
       "ref": "review/clang-tidy-skip-assembly",
-      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
+      "updatedAt": "2026-12-09T04:06:48Z",
       "status": "open",
-      "summary": "Shared assembly filter for #17067 and #16597. DCO passed; Ryan and Etienne requested.",
+      "summary": "Patch-identical rebase on current master cleared the previous quota-blocked First Pass state. DCO passes and First Pass 4657 is running on the new head. Ryan and Etienne remain requested. This assembly filter is required before #17067 can clear its clang-tidy CI failure.",
       "followup": {
         "owner": "root",
-        "sourceHead": "65a8ceb5aaa2ac2d7f1398f736299fe880cc3d16",
-        "nextAction": "Reuse the exact head for a First Pass retry when author quota is available and the build is terminal.",
-        "recheckCondition": "Quota is refunded or the next applicable UTC quota window starts; confirm no active same-head check.",
-        "stage": "First Pass denied 9 jobs before agent admission, with coordinator quota exit 80. DCO passed.",
-        "curatedAt": "2026-12-08T22:17:51.651897+00:00"
+        "sourceHead": "fe45f5b5901e43606af4beb93097087331a6c20f",
+        "nextAction": "Follow First Pass 4657 to a terminal result and pursue #18330 review. After the filter lands, advance #17067 and the LLVM compiler prerequisite. Reconcile feedback without retrying an active check.",
+        "recheckCondition": "First Pass 4657 terminates, reviewer feedback arrives, or source/head changes.",
+        "stage": "Previous First Pass 4591 was rejected by quota; exact-head First Pass 4657 is pending. DCO SUCCESS.",
+        "curatedAt": "2026-12-08T22:17:51.651897+00:00",
+        "observedAt": "2026-12-09T04:06:48Z"
       },
       "evidence": [
         {
           "label": "Exact-head First Pass quota rejection",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4591"
+        },
+        {
+          "label": "Current patch-identical rebase",
+          "url": "https://github.com/tamird/gvisor/commit/fe45f5b5901e43606af4beb93097087331a6c20f"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4657"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18330#issuecomment-7539953761"
         }
       ]
     },
