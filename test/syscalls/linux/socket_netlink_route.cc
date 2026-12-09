@@ -3797,9 +3797,11 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   ASSERT_NO_ERRNO(NetlinkRequestAckOrError(nl, kSeq, &req, req.hdr.nlmsg_len));
   const auto links = ASSERT_NO_ERRNO_AND_VALUE(DumpLinks(nl));
   const Link sender = ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth1"));
-  const Link receiver = ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth2"));
+  const Link receiver =
+      ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth2"));
   MtuRequest set_mtu = GetMtuRequest(receiver, RTM_SETLINK, kPeerMtu);
-  ASSERT_NO_ERRNO(NetlinkRequestAckOrError(nl, kSeq, &set_mtu, sizeof(set_mtu)));
+  ASSERT_NO_ERRNO(
+      NetlinkRequestAckOrError(nl, kSeq, &set_mtu, sizeof(set_mtu)));
   ASSERT_NO_ERRNO(LinkChangeFlags(sender.index, IFF_UP, IFF_UP));
   ASSERT_NO_ERRNO(LinkChangeFlags(receiver.index, IFF_UP, IFF_UP));
 
@@ -3807,15 +3809,15 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   constexpr uint16_t kProtocol = 0x88b5;
   const FileDescriptor send_fd =
       ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_PACKET, SOCK_RAW, 0));
-  const FileDescriptor recv_fd = ASSERT_NO_ERRNO_AND_VALUE(
-      Socket(AF_PACKET, SOCK_RAW, htons(kProtocol)));
+  const FileDescriptor recv_fd =
+      ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_PACKET, SOCK_RAW, htons(kProtocol)));
   struct sockaddr_ll addr = {};
   addr.sll_family = AF_PACKET;
   addr.sll_protocol = htons(kProtocol);
   addr.sll_ifindex = receiver.index;
-  ASSERT_THAT(bind(recv_fd.get(), reinterpret_cast<sockaddr*>(&addr),
-                   sizeof(addr)),
-              SyscallSucceeds());
+  ASSERT_THAT(
+      bind(recv_fd.get(), reinterpret_cast<sockaddr*>(&addr), sizeof(addr)),
+      SyscallSucceeds());
   addr.sll_ifindex = sender.index;
   addr.sll_halen = ETH_ALEN;
   memset(addr.sll_addr, 0xff, ETH_ALEN);
@@ -3837,9 +3839,10 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   ASSERT_THAT(send_frame(last_fitting_payload),
               SyscallSucceedsWithValue(ETH_HLEN + last_fitting_payload));
   // Linux's packet socket can report the forwarding drop to the sender.
-  ASSERT_THAT(send_frame(first_oversized_payload),
-              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + first_oversized_payload),
-                    SyscallFailsWithErrno(ENOBUFS)));
+  ASSERT_THAT(
+      send_frame(first_oversized_payload),
+      AnyOf(SyscallSucceedsWithValue(ETH_HLEN + first_oversized_payload),
+            SyscallFailsWithErrno(ENOBUFS)));
   ASSERT_THAT(send_frame(kPeerMtu),
               SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu));
   for (int payload_size : {100, last_fitting_payload, kPeerMtu}) {
@@ -3855,8 +3858,9 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   const uint16_t inner_protocol = htons(kProtocol);
   memcpy(frame + ETH_HLEN + sizeof(uint16_t), &inner_protocol,
          sizeof(inner_protocol));
-  const FileDescriptor tagged_recv_fd = ASSERT_NO_ERRNO_AND_VALUE(
-      Socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ALL)));
+  // A tagged frame is not always classified by its inner EtherType.
+  const FileDescriptor tagged_recv_fd =
+      ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ALL)));
   addr.sll_protocol = htons(ETH_P_ALL);
   addr.sll_ifindex = receiver.index;
   ASSERT_THAT(bind(tagged_recv_fd.get(), reinterpret_cast<sockaddr*>(&addr),
@@ -3865,23 +3869,27 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
   addr.sll_ifindex = sender.index;
   addr.sll_protocol = htons(kProtocol);
   auto send_tagged_frame = [&](int payload_size) {
-    return sendto(send_fd.get(), frame,
-                  ETH_HLEN + kVlanHeadroom + payload_size, 0,
-                  reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
+    return sendto(send_fd.get(), frame, ETH_HLEN + kVlanHeadroom + payload_size,
+                  0, reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
   };
   ASSERT_THAT(send_tagged_frame(kPeerMtu),
               SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom + kPeerMtu));
-  ASSERT_THAT(send_tagged_frame(kPeerMtu + 1),
-              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom +
-                                            kPeerMtu + 1),
-                    SyscallFailsWithErrno(ENOBUFS)));
-  struct pollfd poll_fd = {.fd = tagged_recv_fd.get(), .events = POLLIN};
-  ASSERT_THAT(poll(&poll_fd, 1, 5000), SyscallSucceedsWithValue(1));
-  // The receive path may strip the VLAN tag before packet-socket delivery.
-  ASSERT_THAT(recv(tagged_recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
-              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu),
-                    SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom +
-                                            kPeerMtu)));
+  ASSERT_THAT(
+      send_tagged_frame(kPeerMtu + 1),
+      AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom + kPeerMtu + 1),
+            SyscallFailsWithErrno(ENOBUFS)));
+  ASSERT_THAT(send_tagged_frame(kPeerMtu),
+              SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom + kPeerMtu));
+  // The second fitting frame confirms that the oversized frame was processed.
+  for (int i = 0; i < 2; ++i) {
+    struct pollfd poll_fd = {.fd = tagged_recv_fd.get(), .events = POLLIN};
+    ASSERT_THAT(poll(&poll_fd, 1, 5000), SyscallSucceedsWithValue(1));
+    // The receive path may strip the VLAN tag before packet-socket delivery.
+    ASSERT_THAT(
+        recv(tagged_recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
+        AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu),
+              SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom + kPeerMtu)));
+  }
   EXPECT_THAT(recv(tagged_recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
               SyscallFailsWithErrno(EAGAIN));
 }
@@ -4187,7 +4195,8 @@ TEST(NetlinkRouteTest, VethAddUnnamedPeer) {
             mtu);
   EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth0")).mtu, mtu);
   EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "veth5")).mtu, mtu);
-  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "vethp")).mtu, 1500);
+  EXPECT_EQ(ASSERT_NO_ERRNO_AND_VALUE(FindLinkByName(links, "vethp")).mtu,
+            1500);
 }
 
 // Returns whether a socket can bind to addr. Linux allows that only once addr
