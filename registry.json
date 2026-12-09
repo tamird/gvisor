@@ -84905,9 +84905,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Fork revision needed after independent review",
-      "updatedAt": "2026-12-09T12:12:17Z",
-      "summary": "Fork-only candidate c8bca0bb9 passed focused Checklocks NoGo on AMD64/ARM64, but independent review found a comma-ok map lookup identity false positive. The owner is fixing it in a focused fixture. Public #16868 remains at abddb105c3; no source approval or DCO yet.",
+      "status": "Fork revision ready for source review",
+      "updatedAt": "2026-12-09T12:29:22Z",
+      "summary": "Fork-only callback checker revision fixes comma-ok map lookup identity. Focused AMD64/ARM64 NoGo and independent follow-up review passed. Public #16868 remains unchanged; Tamir source review and DCO precede amendment.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85072,15 +85072,24 @@
         {
           "label": "Focused AMD64 and ARM64 NoGo",
           "url": "https://app.buildbuddy.io/invocation/23170e27-ddb1-4aa6-9b30-01e067db134d"
+        },
+        {
+          "label": "Reviewed fork-only checker candidate",
+          "url": "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4"
+        },
+        {
+          "label": "Comma-ok fixture and AMD64/ARM64 NoGo",
+          "url": "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812"
         }
       ],
       "refinement": {
         "before": {
-          "head": "b968f4defe4632c2f168af37003ca59216fd4027"
+          "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a"
         },
         "after": {
-          "head": "d5cd4802bf8f5576d374b00616a9b8f5251057ba",
-          "base": "deb6b3ea1355ea9798c043cf33bc02804e86ed53"
+          "head": "633840044c828d35c5f602d4d27cb377bff07af4",
+          "base": "24d414c719b49530eeae5180e89b80f753f6de4a"
         }
       },
       "settledReviews": [
@@ -85220,10 +85229,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
-        "nextAction": "Fix comma-ok map Lookup/Extract identity and add a focused valid/invalid fixture; rerun affected NoGo and independent review before Tamir source/DCO approval.",
-        "sourceHead": "c8bca0bb979b6edba4f71a9c75a30cd73f662970",
-        "observedAt": "2026-12-09T12:12:17Z",
+        "disposition": "The fork-only checker revision passed focused AMD64/ARM64 NoGo and independent follow-up review. Public #16868 is unchanged pending Tamir source review.",
+        "nextAction": "Tamir reviews the complete fork candidate. After approval, add DCO, update the existing #16868 PR, reply to relevant feedback, and re-request review.",
+        "sourceHead": "633840044c828d35c5f602d4d27cb377bff07af4",
+        "observedAt": "2026-12-09T12:29:22Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85234,10 +85243,12 @@
           "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28",
           "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24",
           "https://github.com/tamird/gvisor/commit/abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730"
+          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730",
+          "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
+          "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Revised fork source and focused AMD64/ARM64 NoGo result, or new public review feedback.",
+        "recheckCondition": "Tamir decision on exact candidate, or new public review feedback.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85550,7 +85561,18 @@
         }
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Revised fork source and focused AMD64/ARM64 NoGo result, or new public review feedback."
+      "recheckCondition": "Tamir source decision, or new public review feedback.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "633840044c828d35c5f602d4d27cb377bff07af4",
+        "baseHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+        "url": "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
+        "requestedAt": "2026-12-09T12:29:22Z",
+        "title": "Review #16868 callback checker revision",
+        "summary": "Review the complete amended checker patch before updating the existing PR.",
+        "body": "The revised checker handles synchronous callback locks and invalidates map identities after writes or opaque effects. The final fix preserves identity for comma-ok map lookups; its existing fixture distinguishes a locked entry from a replacement. Focused AMD64/ARM64 NoGo passed. Independent follow-up review found no blocker. The commit message was wrapped without changing the tested source. DCO will be added after approval.\n\nFull patch: https://github.com/tamird/gvisor/compare/24d414c71...633840044\n\ngit range-diff 24d414c71..abddb105c 24d414c71..633840044"
+      }
     },
     {
       "id": "branch:go-helper-images",
@@ -197559,5 +197581,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T12:15:28Z"
+  "updatedAt": "2026-12-09T12:29:22Z"
 }

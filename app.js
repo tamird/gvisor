@@ -2313,9 +2313,8 @@ function drawTable(nodes) {
     }
   }
 }
-function rangeDiffCommand(repo, args) {
-  const git = ["google/gvisor", "tamird/gvisor"].includes(repo) ? "git -C ~/code/gvisor" : "git";
-  return `${git} range-diff ${args}`;
+function rangeDiffCommand(args) {
+  return `git range-diff ${args}`;
 }
 function refinementComparison(node, decision = contributorDecision(node)) {
   const amendment = decision?.kind === "amendment";
@@ -2332,9 +2331,9 @@ function refinementComparison(node, decision = contributorDecision(node)) {
   const before = revision.before.head.slice(0, 9), after = revision.after.head.slice(0, 9);
   const range = ({ head, base }) => base ? `${base}..${head}` : `${head}^!`;
   const options = !revision.before.base && !revision.after.base ? "--creation-factor=999 " : "";
-  let command = rangeDiffCommand(node.repo, `${options}${range(revision.before)} ${range(revision.after)}`);
+  let command = rangeDiffCommand(`${options}${range(revision.before)} ${range(revision.after)}`);
   if (node.type === "branch" && node.repo === "tamird/gvisor") {
-    command = `git -C ~/code/gvisor fetch --no-tags https://github.com/tamird/gvisor.git ${revision.before.head} ${revision.after.head} && ${command}`;
+    command = `git fetch --no-tags https://github.com/tamird/gvisor.git ${revision.before.head} ${revision.after.head} && ${command}`;
   }
   return {
     command,
@@ -2369,7 +2368,7 @@ function appendRangeDiff(parent, edge, nodes) {
   const oldHead = pr?.head, newHead = proposal?.head;
   if (![oldHead, newHead].every(head => /^[a-f0-9]{40}$/.test(head)) || oldHead === newHead) return;
   appendRangeDiffCommand(parent, {
-    command: rangeDiffCommand(nodes.get(edge.to)?.repo || proposal.repo, `${oldHead}...${newHead}`),
+    command: rangeDiffCommand(`${oldHead}...${newHead}`),
     description: `Published ${oldHead.slice(0, 9)} → proposed ${newHead.slice(0, 9)} · snapshot ${date(pr.checkedAt)}`,
   });
 }

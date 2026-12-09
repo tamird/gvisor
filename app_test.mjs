@@ -928,8 +928,8 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   context.navigator = { clipboard: { writeText: async value => { copied = value; } } };
   vm.runInContext('appendRangeDiffCommand(parentInput, refinementComparison(nodeInput))', context);
   const [description, input, copy, message] = context.parentInput.children[0].children;
-  const fetch = `git -C ~/code/gvisor fetch --no-tags https://github.com/tamird/gvisor.git ${before} ${after}`;
-  const expected = `${fetch} && git -C ~/code/gvisor range-diff --creation-factor=999 ${before}^! ${after}^!`;
+  const fetch = `git fetch --no-tags https://github.com/tamird/gvisor.git ${before} ${after}`;
+  const expected = `${fetch} && git range-diff --creation-factor=999 ${before}^! ${after}^!`;
   assert.equal(vm.runInContext('refinementComparison(nodeInput).label', context),
     'Revised proposal 7e371d8ac → ca492fef9');
   assert.match(description.textContent, /Earlier revision 7e371d8ac → current revision ca492fef9/);
@@ -944,7 +944,7 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   vm.runInContext('appendRangeDiff(parentInput, {role: "proposed_update", from: "branch", to: "pr"}, edgeNodes)', context);
   const edgeCopy = context.parentInput.children[1].children[2];
   await edgeCopy.listeners.click();
-  assert.equal(copied, `git -C ~/code/gvisor range-diff ${before}...${after}`);
+  assert.equal(copied, `git range-diff ${before}...${after}`);
   context.navigator.clipboard.writeText = async () => { throw Error('Denied'); };
   await copy.listeners.click();
   assert.equal(input.focused, true);
@@ -953,7 +953,7 @@ test('branch refinements render and copy the reviewed commit ranges without a PR
   node.refinement.before.base = 'a'.repeat(40);
   node.refinement.after.base = 'b'.repeat(40);
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
-    `${fetch} && git -C ~/code/gvisor range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);
+    `${fetch} && git range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);
   node.repo = 'tamird/rules_go';
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
     `git range-diff ${'a'.repeat(40)}..${before} ${'b'.repeat(40)}..${after}`);
@@ -1009,9 +1009,9 @@ test('promotion uses an exact-head branch refinement when the PR comparison is s
     assert.equal(vm.runInContext('model.nodes.length', context), 1);
     const command = vm.runInContext('refinementComparison(model.nodes[0])?.command ?? null', context);
     if (prRefinement === series) {
-      assert.equal(command, `git -C ~/code/gvisor range-diff ${old}..${after} ${before}..${earlier}`);
+      assert.equal(command, `git range-diff ${old}..${after} ${before}..${earlier}`);
     } else {
-      assert.equal(command, expectedBefore ? `git -C ~/code/gvisor range-diff --creation-factor=999 ${expectedBefore}^! ${after}^!` : null);
+      assert.equal(command, expectedBefore ? `git range-diff --creation-factor=999 ${expectedBefore}^! ${after}^!` : null);
     }
   }
 });
@@ -1060,7 +1060,7 @@ test('offline amendment cards show their own recorded ranges above the proposed 
     const prose = section.children.find(child => child.textContent === 'Read draft');
     assert.ok(section.children.indexOf(group) < section.children.indexOf(prose));
     assert.match(group.children[0].textContent, /Recorded PR revision/);
-    assert.equal(group.children[1].value, `git -C ~/code/gvisor range-diff ${expected}`);
+    assert.equal(group.children[1].value, `git range-diff ${expected}`);
   }
   assert.ok(!details.children.some(child => child.className === 'range-diff'));
   node.head = alternate;
@@ -1444,12 +1444,12 @@ test('PR amendments keep the proposed commit and published base distinct', () =>
   assert.equal(reasonsFor(node).find(reason => reason.id === 'review-changes').owner, 'user');
   assert.equal(vm.runInContext('contributorDecisionHeadChanged(nodeInput)', context), false);
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
-    `git -C ~/code/gvisor range-diff --creation-factor=999 ${node.github.head}^! ${head}^!`);
+    `git range-diff --creation-factor=999 ${node.github.head}^! ${head}^!`);
   // An appended follow-up needs comparison against the whole proposed series.
   const seriesBase = '1'.repeat(40);
   node.refinement = { before: { head: node.github.head }, after: { base: seriesBase, head } };
   assert.equal(vm.runInContext('refinementComparison(nodeInput).command', context),
-    `git -C ~/code/gvisor range-diff ${node.github.head}^! ${seriesBase}..${head}`);
+    `git range-diff ${node.github.head}^! ${seriesBase}..${head}`);
   const groups = vm.runInContext('attentionGroups([nodeInput], "tamird", false, new Set(["review-changes"]))', context);
   assert.equal(groups[0].entries[0].copyURL, `https://tamird.github.io/gvisor/?view=table&reason=review-changes#${encodeURIComponent(node.id)}`);
   node.github.head = 'd'.repeat(40);
