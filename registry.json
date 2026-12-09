@@ -150800,8 +150800,8 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4826",
       "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
       "status": "open",
-      "updatedAt": "2026-12-06T23:07:17.955Z",
-      "summary": "The approved trailing-directive test amendment is published and the review received its reply.",
+      "updatedAt": "2026-12-09T03:31:41.438334+00:00",
+      "summary": "The approved trailing-directive amendment is published. No native reviewer request is present; the attempted request returned 404 and the account lacks permission to inspect collaborator access (403).",
       "links": [
         {
           "label": "Published test-coverage reply",
@@ -150819,11 +150819,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6c1860fda98e53e63e77e85f49837dc03a061595",
-        "stage": "Published",
-        "nextAction": "Follow exact-head CI and maintainer review.",
-        "recheckCondition": "New check, review, source revision or merge.",
-        "curatedAt": "2026-12-06T23:07:17.955Z"
-      }
+        "stage": "Awaiting maintainer review; native assignment blocked",
+        "nextAction": "The native request for fmeum returned HTTP 404. A read-only collaborator-permission check returned HTTP 403 (push access required), so no reviewer request was recorded. Follow maintainer review or a changed repository permission; do not retry the unchanged request.",
+        "recheckCondition": "A maintainer assigns review, submits feedback, or repository permissions change.",
+        "curatedAt": "2026-12-09T03:31:41.438334+00:00"
+      },
+      "recheckCondition": "A maintainer assigns review, submits feedback, or repository permissions change."
     },
     {
       "id": "pr:18259",
