@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:45:17.018Z",
+    "updatedAt": "2026-12-09T10:53:22.960Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-09T10:45:17.018Z",
+    "registryDate": "2026-12-09T10:53:22.960Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -23326,16 +23326,16 @@
       "head": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
       "title": "Preserve ioctl results while reporting",
       "group": "runtime",
-      "summary": "Ayush identified the only terminal First Pass failure: include-cleaner attributes the used pid_t to glibc <sched.h>. One-commit fork amendment 2b6ae989 adds that direct include. Root read the exact diagnostic; Ayush verified the direct include clears it in a pinned clang-tidy reproduction. Three independent source reviews found no blocker. Public PR remains at 9b9623f.",
+      "summary": "Tamir approved fork amendment 2b6ae98908. Add the authorized DCO trailer, amend #15668 with an exact lease, answer Ayush and re-request review; follow First Pass.",
       "url": "https://github.com/google/gvisor/pull/15668",
       "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T07:26:06.163770+00:00",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
       "followup": {
         "owner": "root",
         "sourceHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
-        "observedAt": "2026-12-08T08:06:45.180Z",
+        "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "Patch-equivalent rebase published to restore First Pass. Both ioctl monitor tests passed with the existing hermetic compiler on identical source. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "After Tamir reviews the exact one-commit amendment, add DCO, update #15668, reply to Ayush, re-request review, and follow exact-head First Pass.",
+        "nextAction": "Add the authorized DCO trailer, amend #15668 with an exact lease, answer Ayush and re-request review; follow First Pass.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15668#discussion_r4526788902",
           "https://github.com/google/gvisor/pull/15668",
@@ -23349,7 +23349,7 @@
           "https://github.com/gvisor/gvisor/pull/15668#issuecomment-7510423876"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir source decision, public head change, or new reviewer feedback."
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change."
       },
       "number": 15668,
       "evidence": [
@@ -23412,6 +23412,19 @@
           "outcome": "approved",
           "at": "2026-11-10T15:29:56+00:00",
           "note": "Published the one-commit amendment 17594d7c0 and replied to Ayush on his original thread. The bridge test reads the ordinary frame and the exit-handler frame from the same socket. A worker thread still closes its socket on exit."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "2b6ae98908e5f20c303344599cd5b0a21aa920a0",
+          "baseHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
+          "url": "https://github.com/tamird/gvisor/commit/2b6ae98908e5f20c303344599cd5b0a21aa920a0",
+          "title": "Review #15668 direct sched.h include",
+          "summary": "Approve the one-commit amendment for the sole terminal C++ lint diagnostic.",
+          "body": "First Pass 4432 reports no directly included header for pid_t in sniffer_bridge.cc. Ayush traced glibc include order to sched.h and verified a direct include clears the pinned clang-tidy 22.1.8 warning. The candidate adds only that include. The Root tests failed once and passed on retry; C++ lint remains the sole terminal failure. Independent source review found no remaining issue. The public PR is unchanged.\n\ngit range-diff 9b9623fd48^! 2b6ae98908^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
       ],
       "dcoAmendment": {
@@ -23435,16 +23448,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "2b6ae98908e5f20c303344599cd5b0a21aa920a0",
-        "baseHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
-        "url": "https://github.com/tamird/gvisor/commit/2b6ae98908e5f20c303344599cd5b0a21aa920a0",
-        "title": "Review #15668 direct sched.h include",
-        "summary": "Approve the one-commit amendment for the sole terminal C++ lint diagnostic.",
-        "body": "First Pass 4432 reports no directly included header for pid_t in sniffer_bridge.cc. Ayush traced glibc include order to sched.h and verified a direct include clears the pinned clang-tidy 22.1.8 warning. The candidate adds only that include. The Root tests failed once and passed on retry; C++ lint remains the sole terminal failure. Independent source review found no remaining issue. The public PR is unchanged.\n\ngit range-diff 9b9623fd48^! 2b6ae98908^!"
       }
     },
     {
@@ -54677,8 +54680,8 @@
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
-      "summary": "Ayush found that the secfuzz coverage test selected the fallback instead of generated fuzz branches and was absent from unit-tests. A one-commit fork amendment aaa6797b17 adds gotags=fuzz and the exact unit-test target; the tagged Bazel test passed, its compile action has -tags fuzz, and independent reviews found no issue. Public #16604 remains at 63010c26e pending Tamir source review.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment aaa6797b1. Add the authorized DCO trailer, amend #16604 with an exact lease, answer Ayush and re-request review; follow CI.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -54724,12 +54727,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
-        "nextAction": "Await Tamir source review. On approval, add the DCO trailer, amend public #16604, reply to Ayush, and re-request review.",
-        "recheckCondition": "Tamir review decision or public source change.",
+        "nextAction": "Add the authorized DCO trailer, amend #16604 with an exact lease, answer Ayush and re-request review; follow CI.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/8f561b44-00ca-4e3a-9417-298ac3cc2fb2",
           "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b"
-        ]
+        ],
+        "observedAt": "2026-12-09T10:53:22.960Z"
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -54778,16 +54782,21 @@
         "oldPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e",
         "newPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
-        "baseHead": "63010c26e3050a362dcfd2bf307472f8ac98aa1d",
-        "url": "https://github.com/tamird/gvisor/commit/aaa6797b179f0889b37af56fbc0af61f0b2f9590",
-        "title": "Review #16604 fuzz-tagged CI test",
-        "summary": "Approve the two-line build selection fix before amending public #16604.",
-        "body": "Ayush found that TestInstructionCoverage used the fallback loops in a default build and was omitted from unit-tests. The amendment gives the existing test gotags=fuzz and adds its exact target to unit-tests. The remote Bazel test passed and aquery confirmed -tags fuzz on its compile action. Independent reviews found no issue. The fork-only candidate omits DCO until approval.\n\ngit range-diff 63010c26e^! aaa6797b17^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
+          "baseHead": "63010c26e3050a362dcfd2bf307472f8ac98aa1d",
+          "url": "https://github.com/tamird/gvisor/commit/aaa6797b179f0889b37af56fbc0af61f0b2f9590",
+          "title": "Review #16604 fuzz-tagged CI test",
+          "summary": "Approve the two-line build selection fix before amending public #16604.",
+          "body": "Ayush found that TestInstructionCoverage used the fallback loops in a default build and was omitted from unit-tests. The amendment gives the existing test gotags=fuzz and adds its exact target to unit-tests. The remote Bazel test passed and aquery confirmed -tags fuzz on its compile action. Independent reviews found no issue. The fork-only candidate omits DCO until approval.\n\ngit range-diff 63010c26e^! aaa6797b17^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        }
+      ]
     },
     {
       "id": "pr:16606",
@@ -86953,7 +86962,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "One-commit fork amendment d32c39b8a1 fixes implicit-peer MTU and oversized forwarded frames, with an atomic per-endpoint limit. Native and systrap tagged boundary tests executed and passed on capable RBE workers; both ISA builds and owning Go/NoGo checks passed. The corrected matched forwarding benchmark remains inconclusive because same-source A/A drift exceeds the candidate difference. Source review is ready; public amendment remains held.",
+      "summary": "Tamir approved fork revision d32c39b8a1 for #16957. Functional checks passed; corrected matched forwarding timing remains inconclusive because baseline drift exceeds the candidate difference. Public amendment is held for stable performance evidence.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -87029,13 +87038,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-09T10:14:20.090Z",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-09T10:14:20.090Z",
+        "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Obtain Tamir’s source review through the live card. Preserve the performance hold; use an isolated worker or another concrete new control before publishing a performance claim or public amendment.",
+        "nextAction": "Source is approved. Preserve the performance hold; obtain stable representative forwarding evidence on a concrete changed control before public amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87108,7 +87117,7 @@
           "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s source review, a changed performance control on an isolated worker, or a new public PR head/reviewer finding.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-08T21:02:36.679323+00:00",
         "candidate": {
@@ -87330,6 +87339,11 @@
           "paired": "https://app.buildbuddy.io/invocation/b9ec96c6-4acf-4011-81c5-a6972064f164",
           "affinityAA": "https://app.buildbuddy.io/invocation/7cf0ad68-5726-47fc-a28c-73e9265761ba",
           "result": "Corrected Ethernet-header path: paired baseline 1235.5 ns, candidate 1227 ns; baseline visits drifted 3.3%. Pinned A/A differed 10.3%. Inconclusive; no speedup or no-regression claim."
+        },
+        "sourceApproval": {
+          "head": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
+          "at": "2026-12-09T10:53:22.960Z",
+          "scope": "Source and DCO approved; performance qualification remains required before publication."
         }
       },
       "refinement": {
@@ -87404,6 +87418,19 @@
           "note": "Exact approved amendment and asked notice/reply delivered; actual provider head verified.",
           "recordedAt": "2026-11-26T17:20:00.247741+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/16957#issuecomment-7198809952"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
+          "baseHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
+          "url": "https://github.com/tamird/gvisor/commit/d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
+          "title": "Review #16957 veth MTU amendment",
+          "summary": "Review the complete one-commit source revision; publication remains held on stable forwarding performance evidence.",
+          "body": "The amendment fixes the implicit peer MTU and rejects frames above the receiving endpoint limit. It stores each limit atomically for forwarding. Native and systrap tagged boundary tests, affected Go/NoGo checks, and AMD64/ARM64 C++ builds passed. Independent security, correctness, testing, and performance reviews found no remaining source issue. The corrected Ethernet-header benchmark is inconclusive: same-source drift exceeds the candidate difference. This asks for source review, not publication while the performance gate is open.\n\ngit range-diff 299a4bf8f^! d32c39b8a^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
       ],
       "dcoAmendment": {
@@ -87428,17 +87455,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
       },
-      "recheckCondition": "Tamir’s source review, a changed performance control on an isolated worker, or a new public PR head/reviewer finding.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
-        "baseHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "url": "https://github.com/tamird/gvisor/commit/d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
-        "title": "Review #16957 veth MTU amendment",
-        "summary": "Review the complete one-commit source revision; publication remains held on stable forwarding performance evidence.",
-        "body": "The amendment fixes the implicit peer MTU and rejects frames above the receiving endpoint limit. It stores each limit atomically for forwarding. Native and systrap tagged boundary tests, affected Go/NoGo checks, and AMD64/ARM64 C++ builds passed. Independent security, correctness, testing, and performance reviews found no remaining source issue. The corrected Ethernet-header benchmark is inconclusive: same-source drift exceeds the candidate difference. This asks for source review, not publication while the performance gate is open.\n\ngit range-diff 299a4bf8f^! d32c39b8a^!"
-      }
+      "recheckCondition": "Tamir’s source review, a changed performance control on an isolated worker, or a new public PR head/reviewer finding."
     },
     {
       "id": "pr:16958",
@@ -88069,8 +88086,8 @@
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T07:02:19Z",
-      "summary": "Ayush found that parallel Bazel-backed image checks can each start the same cold Docker builder. One-commit fork amendment e4ac2a8b1c starts it once in the parent when selected images need Bazel; two nonempty Dockerfile-only GPU shards still skip it. All 12 configured routes passed a Linux preflight; cold Docker integration awaits CI after source approval.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment e4ac2a8b1. Add the authorized DCO trailer, amend #16951 with an exact lease, answer Ayush and re-request review; follow Docker-capable CI.",
       "evidence": [
         {
           "label": "Cold-builder race finding",
@@ -88135,6 +88152,19 @@
           "body": "Buildkite checks CPU and GPU images in shards. A shard containing only Dockerfiles can check manifests and rebuild missing images with Docker alone. Loading the Bazel wrappers first starts a builder that the shard never uses.\n\nLoad the public Bazel wrappers only when an inventory or image check also requests a goal that needs them. Images with Bazel-built contexts already invoke a separate make copy, which keeps the caller’s choice of native Bazel or the Docker builder.\n\nAll 12 shard selections kept their image names, order and context targets. The routing checks ran on AMD64; ARM64 selection was checked without building ARM64 images. In a real AMD64 run, native Bazel staged the Alpine image and Docker built the symlink-resolv Dockerfile. Once both manifests were in the loopback registry, Make found them without another Docker build or load.",
           "outcome": "approved",
           "at": "2026-11-04T11:05:10.787984+00:00"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
+          "baseHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+          "url": "https://github.com/tamird/gvisor/commit/e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
+          "title": "Review #16951 shared image-builder amendment",
+          "summary": "Approve the one-commit amendment that prevents concurrent cold-builder startup.",
+          "body": "The parent starts the Bazel builder once when a selected image shard has Bazel-built contexts; Dockerfile-only shards still skip it. Current x86 GPU shards 3 and 4 contain five Dockerfile-only images. A Linux BuildBuddy preflight verified all 12 configured CPU/GPU shard routes and found no Docker daemon, so cold Docker startup remains for upstream CI. Independent reviews found no source blocker. The public PR is unchanged.\n\ngit range-diff d39380bf0^! e4ac2a8b1c^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
       ],
       "number": 16951,
@@ -88142,9 +88172,9 @@
         "owner": "root",
         "sourceHead": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-09T07:02:19Z",
+        "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "Ayush's source finding is valid. e4ac2a8b1c fixes parent startup while preserving Dockerfile-only shards. The Linux selection preflight passed; managed BuildBuddy has no Docker daemon, so actual cold startup remains unverified.",
-        "nextAction": "After Tamir reviews the exact amendment, add DCO, update public #16951, reply to Ayush, re-request review, and follow Docker-capable CI.",
+        "nextAction": "Add the authorized DCO trailer, amend #16951 with an exact lease, answer Ayush and re-request review; follow Docker-capable CI.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -88183,7 +88213,7 @@
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
           "https://buildkite.com/gvisor/pipeline/builds/56203"
         ],
-        "recheckCondition": "Tamir source decision, new review feedback, or Docker-capable CI on the revised public head.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88280,16 +88310,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
-        "baseHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "url": "https://github.com/tamird/gvisor/commit/e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
-        "title": "Review #16951 shared image-builder amendment",
-        "summary": "Approve the one-commit amendment that prevents concurrent cold-builder startup.",
-        "body": "The parent starts the Bazel builder once when a selected image shard has Bazel-built contexts; Dockerfile-only shards still skip it. Current x86 GPU shards 3 and 4 contain five Dockerfile-only images. A Linux BuildBuddy preflight verified all 12 configured CPU/GPU shard routes and found no Docker daemon, so cold Docker startup remains for upstream CI. Independent reviews found no source blocker. The public PR is unchanged.\n\ngit range-diff d39380bf0^! e4ac2a8b1c^!"
       }
     },
     {
@@ -104583,8 +104603,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-09T03:16:28.906850+00:00",
-      "summary": "A rebased fork candidate integrates the PR’s root metadata API with the upstream PrintGraph write-error path. It also preserves reader I/O failures and updates the proto version comment. The public PR remains at a94ebdc8d3 and conflicts.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment a517742a4d. Add the authorized DCO trailer, amend #17208 with an exact lease, notify and re-request reviewers; follow CI.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -104740,14 +104760,27 @@
           "at": "2026-11-08T17:07:54+00:00",
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17208#discussion_r4507076013"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "a517742a4d6965cdf66344f077fc4c09197fc93e",
+          "baseHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
+          "url": "https://github.com/tamird/gvisor/commit/a517742a4d6965cdf66344f077fc4c09197fc93e",
+          "title": "Review #17208 printer integration",
+          "summary": "Review the substantive rebase against the upstream write-error printer and the reader-error fix before amending the public PR.",
+          "body": "The one-commit rebase retains PrintGraph write-error propagation while adding PrintGraphRoot metadata. It preserves non-EOF read failures and updates the metadata version comment. The new reader-error test fails under the previous behavior. AMD64 and ARM64 affected tests and NoGo passed.",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
-        "observedAt": "2026-12-07T22:00:04.028+00:00",
+        "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "A rebased fork candidate integrates the PR’s root metadata API with the upstream PrintGraph write-error path. It also preserves reader I/O failures and updates the proto version comment. The public PR remains at a94ebdc8d3 and conflicts.",
-        "nextAction": "Tamir reviews the linked a517742a4 candidate and range-diff. On approval, amend #17208 with an exact lease, notify and re-request reviewers, then follow exact-head CI.",
+        "nextAction": "Add the authorized DCO trailer, amend #17208 with an exact lease, notify and re-request reviewers; follow CI.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -104808,7 +104841,7 @@
           "https://github.com/tamird/gvisor/actions/runs/48219132204"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir decision on a517742a4, new public feedback, or changed public head.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -105797,17 +105830,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Tamir decision on a517742a4, new public feedback, or changed public head.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "a517742a4d6965cdf66344f077fc4c09197fc93e",
-        "baseHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
-        "url": "https://github.com/tamird/gvisor/commit/a517742a4d6965cdf66344f077fc4c09197fc93e",
-        "title": "Review #17208 printer integration",
-        "summary": "Review the substantive rebase against the upstream write-error printer and the reader-error fix before amending the public PR.",
-        "body": "The one-commit rebase retains PrintGraph write-error propagation while adding PrintGraphRoot metadata. It preserves non-EOF read failures and updates the metadata version comment. The new reader-error test fails under the previous behavior. AMD64 and ARM64 affected tests and NoGo passed."
-      }
+      "recheckCondition": "Tamir decision on a517742a4, new public feedback, or changed public head."
     },
     {
       "id": "pr:17209",
@@ -127389,8 +127412,8 @@
       "url": "https://github.com/google/gvisor/pull/17555",
       "group": "bazel",
       "status": "open",
-      "summary": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
-      "updatedAt": "2026-12-09T04:34:55Z",
+      "summary": "Tamir approved fork amendment f4395a599. Add the authorized DCO trailer, amend #17555 with an exact lease, notify and re-request reviewers; follow CI.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
       "head": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
       "evidence": [
         {
@@ -127475,14 +127498,27 @@
           "publishedHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
           "postedURL": "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757",
           "at": "2026-12-08T20:20:12.542004+00:00"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "f4395a599bfba392f7b72616dc858175d4bc7a20",
+          "baseHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
+          "url": "https://github.com/tamird/gvisor/commit/f4395a599bfba392f7b72616dc858175d4bc7a20",
+          "title": "Review the #17555 Hey override rebase",
+          "summary": "Approve the substantive current-master integration before updating #17555.",
+          "body": "Current master added Hey’s Gazelle override. The amended one-commit PR moves that override into the development-only go_deps use, alongside the protobuf overrides. The previously approved SDK change is unchanged. A downstream module built seqnum; the gVisor root built Hey and //tools:go_cover_toolchain. Final Buildifier and independent reviews passed. The old First Pass timed out in NoGo.\n\ngit range-diff 7e805e9c40^! f4395a599b^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
-        "observedAt": "2026-12-09T04:34:55Z",
+        "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
-        "nextAction": "Tamir reviews the fork-published amended commit and range-diff. On approval, exact-lease amend #17555, notify and re-request reviewers, then follow fresh CI. Preserve the separate #16507 coverage rewrite dependency.",
+        "nextAction": "Add the authorized DCO trailer, amend #17555 with an exact lease, notify and re-request reviewers; follow CI.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -127501,7 +127537,7 @@
           "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir decision, current public source movement, new reviewer feedback, or prerequisite landing.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -127552,16 +127588,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "f4395a599bfba392f7b72616dc858175d4bc7a20",
-        "baseHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
-        "url": "https://github.com/tamird/gvisor/commit/f4395a599bfba392f7b72616dc858175d4bc7a20",
-        "title": "Review the #17555 Hey override rebase",
-        "summary": "Approve the substantive current-master integration before updating #17555.",
-        "body": "Current master added Hey’s Gazelle override. The amended one-commit PR moves that override into the development-only go_deps use, alongside the protobuf overrides. The previously approved SDK change is unchanged. A downstream module built seqnum; the gVisor root built Hey and //tools:go_cover_toolchain. Final Buildifier and independent reviews passed. The old First Pass timed out in NoGo.\n\ngit range-diff 7e805e9c40^! f4395a599b^!"
       },
       "recheckCondition": "Tamir decision, current public source movement, new reviewer feedback, or prerequisite landing."
     },
@@ -148924,8 +148950,8 @@
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
       "status": "Tamir review requested",
-      "updatedAt": "2026-12-08T19:50:44.907814+00:00",
-      "summary": "Ayush found two gaps in --logs: cached Bazel failure summaries were missed, and automatic test-log downloads were unbounded. One-commit fork amendment 9619a0927b fixes both. Focused Bazel test and replay of the cited public failure passed; public #18236 remains at f637287999 pending Tamir's review.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment 9619a0927. Add the authorized DCO trailer, amend #18236 with an exact lease, answer both Ayush findings and re-request review; follow CI.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -148965,8 +148991,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "After Tamir reviews the exact amendment, add DCO, update public #18236, reply to Ayush's two findings, re-request review, and follow CI.",
-        "recheckCondition": "Tamir source decision, new reviewer feedback, or public head change.",
+        "nextAction": "Add the authorized DCO trailer, amend #18236 with an exact lease, answer both Ayush findings and re-request review; follow CI.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
@@ -148981,18 +149007,23 @@
           "konstantin-s-bogom",
           "relkochta"
         ],
-        "observedAt": "2026-12-08T19:50:44.907814+00:00"
+        "observedAt": "2026-12-09T10:53:22.960Z"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9619a0927b46b8d04485dbd5c13b54a172a1e18b",
-        "baseHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
-        "url": "https://github.com/tamird/gvisor/commit/9619a0927b46b8d04485dbd5c13b54a172a1e18b",
-        "title": "Review #18236 cached-status and bounded-log amendment",
-        "summary": "Approve the one-commit amendment addressing Ayush's two review findings.",
-        "body": "The reader now recognizes Bazel's (N/M cached) failure line and stops automatic test.log downloads after 4 MiB, recording a per-target error while retaining the link. The existing fixture covers both findings, and a direct HTTP test checks the bounded read. The Bazel test passed; a Bazel-built replay of Pipeline 53678 recovered its container_test failure. Independent reviews found no remaining blocker. Full candidate CI is pending; the public PR is unchanged.\n\ngit range-diff f637287999^! 9619a0927b^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "9619a0927b46b8d04485dbd5c13b54a172a1e18b",
+          "baseHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+          "url": "https://github.com/tamird/gvisor/commit/9619a0927b46b8d04485dbd5c13b54a172a1e18b",
+          "title": "Review #18236 cached-status and bounded-log amendment",
+          "summary": "Approve the one-commit amendment addressing Ayush's two review findings.",
+          "body": "The reader now recognizes Bazel's (N/M cached) failure line and stops automatic test.log downloads after 4 MiB, recording a per-target error while retaining the link. The existing fixture covers both findings, and a direct HTTP test checks the bounded read. The Bazel test passed; a Bazel-built replay of Pipeline 53678 recovered its container_test failure. Independent reviews found no remaining blocker. Full candidate CI is pending; the public PR is unchanged.\n\ngit range-diff f637287999^! 9619a0927b^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        }
+      ]
     },
     {
       "id": "pr:18237",
@@ -151558,15 +151589,17 @@
       "title": "Use atomic_ref for the pidfd test futex word",
       "url": "https://github.com/google/gvisor/pull/18334",
       "group": "bazel",
-      "status": "open",
+      "status": "closed",
       "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
-      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
-      "summary": "Ayush found that the target-local C++20 flag changes absl::Time's definition while Abseil remains C++17. This PR has no safe change left after retaining the existing acquire builtin. The review reply is posted; closure needs Tamir's decision.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Closed at bd0145ddc after Ayush identified a C++17/C++20 Abseil definition mismatch. The existing acquire builtin remains.",
       "followup": {
         "owner": "root",
         "sourceHead": "bd0145ddcc8e689665c8895640b45926ca1f1552",
-        "nextAction": "After Tamir approves closure, close #18334. Keep the existing acquire builtin until the test and Abseil dependencies use the same C++ dialect.",
-        "recheckCondition": "Tamir closure decision or a verified C++17-compatible replacement."
+        "nextAction": "No further action on this PR; evaluate a consistent global C++20 dialect after hermetic LLVM adoption in the separate investigation.",
+        "recheckCondition": "New C++20 toolchain investigation evidence.",
+        "observedAt": "2026-12-09T10:53:22.960Z",
+        "disposition": "Closed at bd0145ddc after Ayush identified a C++17/C++20 Abseil definition mismatch. The existing acquire builtin remains."
       },
       "evidence": [
         {
@@ -151574,15 +151607,21 @@
           "url": "https://github.com/gvisor/gvisor/pull/18334#discussion_r4852497353"
         }
       ],
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
-        "url": "https://github.com/google/gvisor/pull/18334",
-        "title": "Close #18334 after the C++ dialect review finding",
-        "summary": "Approve closing #18334 and retaining the existing acquire builtin.",
-        "body": "The sole change enables C++20 only for pidfd_test to use std::atomic_ref. Pinned Abseil conditionally changes absl::Time under C++20, while its library is compiled as C++17. Ayush identified the resulting definition mismatch, and I confirmed the condition in Abseil 20260817.0. Reverting the flag and atomic_ref leaves no PR change. I replied on the review thread: https://github.com/gvisor/gvisor/pull/18334#discussion_r4852497353"
-      }
+      "settledReviews": [
+        {
+          "kind": "closure",
+          "status": "delivered",
+          "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
+          "url": "https://github.com/google/gvisor/pull/18334",
+          "title": "Close #18334 after the C++ dialect review finding",
+          "summary": "Approve closing #18334 and retaining the existing acquire builtin.",
+          "body": "The sole change enables C++20 only for pidfd_test to use std::atomic_ref. Pinned Abseil conditionally changes absl::Time under C++20, while its library is compiled as C++17. Ayush identified the resulting definition mismatch, and I confirmed the condition in Abseil 20260817.0. Reverting the flag and atomic_ref leaves no PR change. I replied on the review thread: https://github.com/gvisor/gvisor/pull/18334#discussion_r4852497353",
+          "outcome": "executed",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18334",
+          "publishedHead": "bd0145ddcc8e689665c8895640b45926ca1f1552"
+        }
+      ]
     },
     {
       "id": "pr:18313",
@@ -151701,16 +151740,17 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-09T04:49:04.067411+00:00",
-      "summary": "Ayush found seven addrtype test cases still using net.IP action signatures after the interface changed to netip.Addr. The one-commit amendment a3ae828509 fixes all 14 methods. Both iptables Bazel binaries built on the existing hermetic LLVM overlay; independent reviews found no issue. The public PR remains at e2182c8a9c pending Tamir source review.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment a3ae828509. Add the authorized DCO trailer, amend #18343 with an exact lease, answer Ayush and re-request review; follow exact-head CI.",
       "followup": {
         "owner": "root",
         "sourceHead": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
-        "nextAction": "Await Tamir source approval; add authorized DCO trailer, amend public #18343, reply to Ayush, and re-request review.",
-        "recheckCondition": "Tamir review decision or change to public PR head.",
+        "nextAction": "Add the authorized DCO trailer, amend #18343 with an exact lease, answer Ayush and re-request review; follow exact-head CI.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
-        ]
+        ],
+        "observedAt": "2026-12-09T10:53:22.960Z"
       },
       "evidence": [
         {
@@ -151726,16 +151766,21 @@
           "url": "https://github.com/tamird/gvisor/commit/a3ae828509dd0a98fd32fe5900501b926676d4a4"
         }
       ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
-        "baseHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
-        "url": "https://github.com/tamird/gvisor/commit/a3ae828509dd0a98fd32fe5900501b926676d4a4",
-        "title": "Review #18343 addrtype compile fix",
-        "summary": "Approve the one-file amendment before updating the public PR.",
-        "body": "Ayush found seven addrtype cases whose action methods still used net.IP, so neither iptables binary compiled. This amendment changes their 14 action signatures and the import to netip.Addr. Both binaries built on the hermetic LLVM overlay, and independent reviews found no further issue. The fork-only candidate has no DCO trailer; approval authorizes adding it before publication.\n\ngit range-diff e2182c8a9c^! a3ae828509^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
+          "baseHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
+          "url": "https://github.com/tamird/gvisor/commit/a3ae828509dd0a98fd32fe5900501b926676d4a4",
+          "title": "Review #18343 addrtype compile fix",
+          "summary": "Approve the one-file amendment before updating the public PR.",
+          "body": "Ayush found seven addrtype cases whose action methods still used net.IP, so neither iptables binary compiled. This amendment changes their 14 action signatures and the import to netip.Addr. Both binaries built on the hermetic LLVM overlay, and independent reviews found no further issue. The fork-only candidate has no DCO trailer; approval authorizes adding it before publication.\n\ngit range-diff e2182c8a9c^! a3ae828509^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
@@ -151773,8 +151818,8 @@
       "title": "Run the device cgroup probe in a child process",
       "url": "https://github.com/google/gvisor/pull/18270",
       "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T07:17:56.313180+00:00",
-      "summary": "Milan found that a child probe failure stops later posture checks in both callers. One-commit fork amendment 20591ad7 reports the failure without stopping those checks. Remote compilation was blocked by the ambient Abseil absolute-include toolchain error; the runner has no Docker daemon for the posture test. Three focused independent reviews found no source issue. Public PR remains unchanged.",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "Tamir approved fork amendment 20591ad7c3. Add the authorized DCO trailer, amend #18270 with an exact lease, answer Milan and re-request review; follow CI.",
       "evidence": [
         {
           "label": "Reviewer finding",
@@ -151792,19 +151837,25 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
-        "nextAction": "After Tamir reviews the exact amendment, add DCO, update #18270, reply to Milan, re-request review, and follow exact-head CI.",
-        "recheckCondition": "Tamir source decision, new reviewer feedback, public head change, or a hermetic toolchain qualification path."
+        "nextAction": "Add the authorized DCO trailer, amend #18270 with an exact lease, answer Milan and re-request review; follow CI.",
+        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "observedAt": "2026-12-09T10:53:22.960Z"
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "20591ad7c3d29afbd46234a8ed1786572b9dc199",
-        "baseHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
-        "url": "https://github.com/tamird/gvisor/commit/20591ad7c3d29afbd46234a8ed1786572b9dc199",
-        "title": "Review #18270 nonfatal probe amendment",
-        "summary": "Approve the one-commit amendment that keeps later posture checks running after a device-probe failure.",
-        "body": "Milan is right: the child joins and runs all device checks, but Fatalf in the parent stops later posture checks. The amendment reports the child failure with Errorf and logs child output only on successful exit. Independent review found no source issue. The affected Bazel target could not compile on the remote runner because the existing ambient compiler reports absolute Abseil includes; Docker-dependent execution was unavailable. The public PR is unchanged.\n\ngit range-diff 4415993f05^! 20591ad7c3^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "20591ad7c3d29afbd46234a8ed1786572b9dc199",
+          "baseHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+          "url": "https://github.com/tamird/gvisor/commit/20591ad7c3d29afbd46234a8ed1786572b9dc199",
+          "title": "Review #18270 nonfatal probe amendment",
+          "summary": "Approve the one-commit amendment that keeps later posture checks running after a device-probe failure.",
+          "body": "Milan is right: the child joins and runs all device checks, but Fatalf in the parent stops later posture checks. The amendment reports the child failure with Errorf and logs child output only on successful exit. Independent review found no source issue. The affected Bazel target could not compile on the remote runner because the existing ambient compiler reports absolute Abseil includes; Docker-dependent execution was unavailable. The public PR is unchanged.\n\ngit range-diff 4415993f05^! 20591ad7c3^!",
+          "outcome": "approved",
+          "approvedAt": "2026-12-09T10:53:22.960Z",
+          "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        }
+      ]
     }
   ],
   "edges": [
@@ -197336,6 +197387,46 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18051"
         }
       ]
+    },
+    {
+      "id": "investigation:cpp20-hermetic-toolchain",
+      "title": "Evaluate global C++20 with hermetic LLVM",
+      "status": "active",
+      "owner": "root",
+      "group": "bazel",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "#18334 exposed an ODR mismatch when one test uses C++20 while its pinned Abseil dependency uses C++17. Evaluate a consistent repo-wide dialect after hermetic LLVM adoption.",
+      "nextStep": "Verify the hermetic LLVM adoption path and test a single Bazel C++20 toolchain setting across gVisor and Abseil dependencies; identify incompatible targets and compile/runtime costs before proposing a change.",
+      "recheckCondition": "Hermetic LLVM adoption advances or a bounded C++20 toolchain preflight produces evidence.",
+      "evidence": [
+        {
+          "label": "Closed mixed-dialect PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18334"
+        },
+        {
+          "label": "Ayush ODR finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18334#discussion_r4851722631"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "id": "investigation:checklocks-phi-callbacks",
+      "title": "Track Checklocks callback provenance through SSA Phi",
+      "status": "active",
+      "owner": "root",
+      "group": "analysis",
+      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "summary": "#18257 follows transparent function conversions and assertions; branch or loop joins through SSA Phi still lose per-use attribution because different callbacks may merge and cycles are possible.",
+      "nextStep": "Design provenance-aware traversal through Phi with cycle control, add one existing-fixture case that distinguishes two call sites, and qualify it separately from #18257.",
+      "recheckCondition": "A concrete bounded Phi design/test or #18257 landing.",
+      "evidence": [
+        {
+          "label": "Current callback-source PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18257"
+        }
+      ],
+      "findings": []
     }
   ],
   "updatedAt": "2026-12-09T09:07:41.311918+00:00"
