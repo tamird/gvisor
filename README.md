@@ -942,6 +942,8 @@ these classifications in `work_states.py`, and the UI consumes its snapshot:
   snapshot is unavailable, the tracker can use the recorded PR revision
   and labels it accordingly. A conflicting observed head suppresses that
   comparison. The command is also available as selectable text.
+  Copyable range-diff commands run from the relevant repository checkout; do
+  not prefix them with `git -C`, which local approval rules reject.
   Refinements without a PR use the same copy control in their detail view.
   Record `refinement.before` and `refinement.after` with exact `head` values;
   the comparison is shown only while `after.head` matches the node head.
