@@ -41614,13 +41614,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "fix/tcp-unread-fin-window",
-      "head": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
+      "head": "ccc24a2e15feff014e3cbd23028554cf375bc80e",
       "title": "tcp: ACK window overruns while FIN is unread",
       "url": "https://github.com/google/gvisor/pull/16770",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T08:40:25.214Z",
-      "summary": "Lucas approved exact 4303b580a and First Pass passed. Native GitHub now reports a conflict. The full Buildkite job failed both unread-FIN cases added by this PR against native Linux. The existing test suite on the base did not exercise those cases, and the failing job log does not identify the Linux kernel version.",
+      "updatedAt": "2026-12-09T03:45:16Z",
+      "summary": "Rebased patch-equivalently on current master; conflict cleared and DCO passed. Prior Linux 7.0 native cases passed, while Buildkite 56549 timed out on both new native cases with its kernel version unknown. Fresh checks are pending; Lucas’s approval was dismissed on rebase and his review was re-requested.",
       "evidence": [
         {
           "label": "112 Linux and netstack wire cases: all closing cases passed",
@@ -41712,10 +41712,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
-        "observedAt": "2026-12-07T08:40:25.214Z",
-        "disposition": "Lucas approved exact 4303b580a and First Pass passed. Native GitHub now reports a conflict. The full Buildkite job failed both unread-FIN cases added by this PR against native Linux. The existing test suite on the base did not exercise those cases, and the failing job log does not identify the Linux kernel version.",
-        "nextAction": "Establish the expected native-Linux behavior and a qualifying kernel comparison before changing the tests or publishing a refreshed head. Preserve the independent performance and review gates.",
+        "sourceHead": "ccc24a2e15feff014e3cbd23028554cf375bc80e",
+        "observedAt": "2026-12-09T03:45:16Z",
+        "disposition": "Rebased patch-equivalently on current master; conflict cleared and DCO passed. Prior Linux 7.0 native cases passed, while Buildkite 56549 timed out on both new native cases with its kernel version unknown. Fresh checks are pending; Lucas’s approval was dismissed on rebase and his review was re-requested.",
+        "nextAction": "Follow fresh exact-head public checks and Lucas’s rereview. Identify the Buildkite native worker kernel or reproduce on a controlled supported kernel before changing the test expectation; the managed BuildBuddy runner is Linux 5.15 and the attempted native build stopped at ambient GCC failures before test execution.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575279",
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575285",
@@ -41732,10 +41732,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/2188#01a1fb9c-1562-4d5f-aba0-899362af4b14",
           "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400",
           "https://buildkite.com/gvisor/pipeline/builds/56549",
-          "https://github.com/gvisor/gvisor/pull/16770#pullrequestreview-6200303352"
+          "https://github.com/gvisor/gvisor/pull/16770#pullrequestreview-6200303352",
+          "https://github.com/tamird/gvisor/commit/ccc24a2e15feff014e3cbd23028554cf375bc80e",
+          "https://app.buildbuddy.io/invocation/7ec61585-111f-4e24-8d23-0ea92e5db8bd",
+          "https://app.buildbuddy.io/invocation/7d91631c-4dcd-411f-b700-ce77e19c7164"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "Version-bound native evidence, a reviewer decision on the native expectation, or a source revision.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "Exact-head CI terminal outcome, Lucas review, or controlled native-kernel evidence.",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "attentionDispositions": [
           {
@@ -41809,22 +41812,14 @@
           }
         ],
         "latestRecovery": {
-          "oldHead": "9979fae516482553fd5042632a9ca2878ef9830e",
-          "head": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
-          "base": "7f7ff12d126fa7c21430041093be94d0b88535a1",
-          "equivalence": "Sole range-diff delta is upstream-existing checklocks comment; full TCP code/tests unchanged",
-          "signature": "Signed, root verified",
+          "oldHead": "4303b580a9641beb9f987ca348fd2e8ad42e4246",
+          "head": "ccc24a2e15feff014e3cbd23028554cf375bc80e",
+          "base": "d98564f8ffcd9ef15221cdc738500b916a013222",
+          "equivalence": "Sole range-diff delta is placement beside upstream rcvCoalesceChunkCap; TCP behavior and tests unchanged",
           "DCO": "SUCCESS",
           "mergeable": "MERGEABLE",
-          "reviewDecision": "REVIEW_REQUIRED",
-          "Do": "SUCCESS, both architectures",
-          "FirstPass": "SUCCESS",
-          "autoMerge": false,
-          "notice": "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7429920400",
-          "noticeVerified": true,
-          "provenance": "Root exact native source/lease/readback, no duplicate qualification",
-          "fileheader": "SUCCESS",
-          "currentObservation": "Root verified exact live source; no duplicate native read"
+          "notice": "https://github.com/gvisor/gvisor/pull/16770#issuecomment-7539574368",
+          "reviewRerequested": "manninglucas"
         },
         "nativeFailureAttribution": {
           "invocation": "https://buildkite.com/gvisor/pipeline/builds/56549#01a2445e-6aec-4dcf-afa1-74e4aea6be0c",
@@ -41859,7 +41854,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Substantive reviewer response, changed source/check evidence or actual lifecycle event."
+      "recheckCondition": "Exact-head CI terminal outcome, Lucas review, or controlled native-kernel evidence."
     },
     {
       "id": "branch:nft-compat-inet-autoload",
