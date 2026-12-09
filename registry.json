@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T06:11:33.213806+00:00",
+    "updatedAt": "2026-12-09T06:13:52.748699+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -151215,7 +151215,7 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T06:11:33.213806+00:00",
+      "updatedAt": "2026-12-09T06:13:52.748699+00:00",
       "status": "Tamir review requested",
       "summary": "The one-commit fork amendment ef43e7a19c addresses all three Ayush comments. Canonical source pins and license records are complete. The license audit, Go test and full ABI test passed; the ABI test used the carried hermetic LLVM toolchain and BuildBuddy RBE. The public PR remains at 0e5abdfd9.",
       "followup": {
@@ -151223,8 +151223,8 @@
         "sourceHead": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
         "nextAction": "After Tamir reviews this exact amendment, add DCO, update #18332, reply to Ayush’s three threads, re-request review, and follow CI.",
         "recheckCondition": "Tamir decision, new reviewer feedback, or public head change.",
-        "stage": "Five independent review lenses cleared. Final licensecheck test/verify and full ABI test passed.",
-        "curatedAt": "2026-12-09T06:11:33.213806+00:00"
+        "stage": "Independent review cleared. Final licensecheck test/verify and full ABI test passed.",
+        "curatedAt": "2026-12-09T06:13:52.748699+00:00"
       },
       "evidence": [
         {
@@ -151258,6 +151258,10 @@
         {
           "label": "RBE preflight",
           "url": "https://app.buildbuddy.io/invocation/5f0d3bad-92eb-4439-8eb3-986e40b1b92a"
+        },
+        {
+          "label": "Default worker GCC absolute-include failure before ABI test",
+          "url": "https://app.buildbuddy.io/invocation/ce1374fc-8d5b-4cef-bfb9-0d1b66a73989"
         }
       ],
       "contributorReview": {
