@@ -54600,13 +54600,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/secfuzz-bounded-coverage-generator",
-      "head": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
+      "head": "63010c26e3050a362dcfd2bf307472f8ac98aa1d",
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
-      "summary": "Existing AMD64/ARM64 counter-oracle and formatting/integration evidence retain their verified source scopes; public 7cc5ad9 remains unchanged. Exact proposed source 8c5ce1e2b4ca0d53d2face2afa95f556831d2ac3 and its existing publication boundary are preserved. Prior handoffs describe a source question, but no original request/approval provenance is currently available; this is root-owned source-bound authorization reconciliation, not an asserted pending user decision, approval or refusal.",
+      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
+      "summary": "Ayush found that the secfuzz coverage test selected the fallback instead of generated fuzz branches and was absent from unit-tests. A one-commit fork amendment aaa6797b17 adds gotags=fuzz and the exact unit-test target; the tagged Bazel test passed, its compile action has -tags fuzz, and independent reviews found no issue. Public #16604 remains at 63010c26e pending Tamir source review.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -54643,193 +54643,21 @@
         {
           "label": "Published as one commit on 509ad5337, with the same tree as de106f647",
           "url": "https://github.com/tamird/gvisor/commit/d62755110"
+        },
+        {
+          "label": "Fork-only fuzz-tagged CI test candidate",
+          "url": "https://github.com/tamird/gvisor/commit/aaa6797b179f0889b37af56fbc0af61f0b2f9590"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
-        "observedAt": "2026-11-08T13:23:10Z",
-        "disposition": "Existing AMD64/ARM64 counter-oracle and formatting/integration evidence retain their verified source scopes; public 7cc5ad9 remains unchanged. Exact proposed source 8c5ce1e2b4ca0d53d2face2afa95f556831d2ac3 and its existing publication boundary are preserved. Prior handoffs describe a source question, but no original request/approval provenance is currently available; this is root-owned source-bound authorization reconciliation, not an asserted pending user decision, approval or refusal.",
-        "nextAction": "Root verifies original request, any approval/supersession and exact source binding before projecting a contributor queue or publishing. Preserve qualification and current public source; do not re-ask, assume approval or add a manual-DCO task.",
+        "sourceHead": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
+        "nextAction": "Await Tamir source review. On approval, add the DCO trailer, amend public #16604, reply to Ayush, and re-request review.",
+        "recheckCondition": "Tamir review decision or public source change.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16604",
-          "https://github.com/tamird/gvisor/compare/509ad5337346f8cbdba515cefadd542de28d6156...de106f647e5e2157aa3d6ac91d09727f698daca4",
-          "https://github.com/tamird/gvisor/commit/a82fee74de5e90ef3f015c2ac566fc88745046ba",
-          "https://github.com/tamird/gvisor/commit/de106f647e5e2157aa3d6ac91d09727f698daca4",
-          "https://app.buildbuddy.io/invocation/4ef1de4e-3809-4f9d-9bab-740c83a3a82c",
-          "https://app.buildbuddy.io/invocation/34ca302a-90fa-4123-b1d4-6c1d759a6bd5",
-          "https://app.buildbuddy.io/invocation/ffb30ec2-2ae4-46e9-8d6a-8b913509d48b",
-          "https://app.buildbuddy.io/invocation/5db47752-0b5b-4d00-8857-be90ae4d4362",
-          "https://github.com/gvisor/gvisor/pull/17677",
-          "https://github.com/tamird/gvisor/actions/runs/44622042580",
-          "https://github.com/tamird/gvisor/actions/runs/44628753098"
-        ],
-        "recheckCondition": "Verified original request/approval provenance or substantive source/qualification change.",
-        "curatedAt": "2026-11-20T15:15:34.980085+00:00",
-        "priorImportNextAction": "Follow upstream checks and maintainer review on #16604. DCO import coordination: Root coordinates #17677 at 5371cb7c75de. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
-        "closedExportReconciliation": {
-          "export": 17677,
-          "state": "CLOSED UNMERGED bymilantracy; no statedreason/replacement",
-          "openReplacementInCompleteInventory": false,
-          "footerMatchesCurrent": false,
-          "sourceState": "OPEN at delivered production-only rebase7cc5; topic patch unchanged, current checks green.",
-          "DCO": "SUCCESS",
-          "sourceAPIExactHeadApprovals": [
-            {
-              "author": "EtiennePerot",
-              "head": "d6275511008e4970b13afec999be79bb8358fd1b"
-            }
-          ],
-          "importApprovalBinding": "Preserve canonical import binding separately from exact source API approval",
-          "namedHoldsPreserved": [],
-          "closureReceipt": {
-            "file": "0223-fuse-all-eleven-export-dispositions.json",
-            "sha256": "cc8e7b9c9d5199d7a2fb843a9aeac90c588f30f79854ea6150b5c6f1fad9da0c"
-          },
-          "sourceAuthorityReceipt": {
-            "file": "export-eleven-source-authority-audit.json",
-            "sha256": "4dc58ba3f345bb408280dbc8a6d9c12050720133c38cc9637450a0525fcf2a33"
-          }
-        },
-        "localDCOCandidate": {
-          "head": "19f21ceb897c7c8b31d531f5928f231882ab1f8b",
-          "original": "d6275511008e4970b13afec999be79bb8358fd1b",
-          "tree": "19feaef3ebbf8f91066eed673ef77b91f0179bba",
-          "parent": "509ad5337346f8cbdba515cefadd542de28d6156",
-          "state": "Delivered footer-only candidate; source ref and PR head exact; DCO SUCCESS. Historical preparation inputs retained.",
-          "receipt": {
-            "file": "closed-export-dco-prepared-20261119.json",
-            "sha256": "b892396fb65988e455a29ec56ded488a351ad8a7d005f3285d340d9db7cd95f0"
-          }
-        },
-        "freshCandidatePreparation": {
-          "pr": 16604,
-          "liveHead": "d6275511008e4970b13afec999be79bb8358fd1b",
-          "preparedDcoCandidate": "19f21ceb897c7c8b31d531f5928f231882ab1f8b",
-          "freshMechanicalHead": "7cc5ad9efd",
-          "freshHead": "2fe572dfdad4ef031acdca796db177246fbcfc3e",
-          "branch": "review/secfuzz-bounded-refresh-20261119",
-          "rangeDiffMechanical": "=",
-          "upstreamTopicPathsChanged": [],
-          "newDelta": "Separate one-attribute test/secfuzz/BUILD gotags=[fuzz] commit ensures existing coverage_test exercises generated implementation, not !fuzz fallback. New commit has no added Signed-off-by.",
-          "canonicalTargets": [
-            "//test/secfuzz:secfuzz_test",
-            "//runsc/boot/filter:filter_fuzz_test"
-          ],
-          "historicalEvidence": "BuildBuddy 5db47752-0b5b-4d00-8857-be90ae4d4362; 8192 distinguishable program/instruction counters historical proof retained",
-          "state": "Freshmechanical7cc5+2fe testselectionfix passed actual ordinaryGoowner preflight",
-          "receipt": {
-            "file": "closed-export-16587-16604-readiness-20261119.json",
-            "sha256": "8f1cdfb5e3b72a0fdc4a985e73957a075e30c9236af7cac0fd8f053057ad1754"
-          },
-          "oldDCOOnlyPublicationRecommendationWithdrawn": true
-        },
-        "currentNativePreflight": {
-          "source": "0aafae7e3047fc67f3f8cd533fbb05dfdc245080",
-          "run": 44450356541,
-          "url": "https://github.com/tamird/gvisor/actions/runs/44450356541",
-          "state": "PASS freshremote1run/attempt; TestInstructionCoverage plus first/second=3XML0fail/skip",
-          "receipt": {
-            "file": "secfuzz-preflight-44450356541-evidence.json",
-            "sha256": "32b423706dec749483877318cdfec20e918868ee771d266134477612fc1c53da"
-          },
-          "sourceSelection": "gotags=fuzz plus actual generatedRunBinary/internalGoCompile profile; compilerargv notretained",
-          "limits": "No8192unique instrumentedcounter/fullfiltercorpus/performance claim"
-        },
-        "validatedLocalCandidate": {
-          "branch": "review/secfuzz-bounded-refresh-20261119",
-          "previous": "2fe572dfdad4ef031acdca796db177246fbcfc3e",
-          "head": "035aadce3f14e3ee2848cb7c16dabf3340008d10",
-          "tree": "c2db87f13795fcb3f83735416850127ef9a25b24",
-          "parent": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
-          "sameFinalSourceTree": true,
-          "scope": "Validated fuzz-tag selection test commit with mechanical DCO; final tree and parent preserved.",
-          "state": "Qualified proposal ref published; its new test/source changes are not in the original PR. Separate footer-only metadata update is now delivered.",
-          "receipt": {
-            "file": "validated-test-dco-candidates-20261119.json",
-            "sha256": "3cc5e90ee2dee684465623f3c81566c0aeaa558adcff3ccdaa13ad284243df28"
-          },
-          "remainingGate": "Canonical source-format and owning bits test passed. Production-only7cc rebase is delivered with all checks green; new035/4b test changes and historical8192-observer evidence remain separate, not delivered with that rebase."
-        },
-        "publishedProposal": {
-          "repo": "tamird/gvisor",
-          "ref": "review/secfuzz-bounded-refresh-20261119",
-          "head": "035aadce3f14e3ee2848cb7c16dabf3340008d10",
-          "url": "https://github.com/tamird/gvisor/commit/035aadce3f14e3ee2848cb7c16dabf3340008d10",
-          "state": "Exact proposal ref verified; no source-code amendment from this proposal. Separate footer-only metadata update delivered."
-        },
-        "preparedSourceIntegration": {
-          "run": 44457519169,
-          "source": "8f3df93c1ec5fe8b15e676ae4c8c899c8b15e2db",
-          "url": "https://github.com/tamird/gvisor/actions/runs/44457519169",
-          "receipt": {
-            "file": "prepared-integration-44457519169-evidence.json",
-            "sha256": "b9e38075c85e365bf333b69b750bef6637f6c188aa6e89ca3ea16721bb56fe54"
-          },
-          "state": "Goimports/Buildifier fresh remote PASS; unchanged Debian seven XML or secfuzz three XML passed from valid remote cache. Other HTTP targets are compile/TestMain only.",
-          "limits": "No full Debian package, fuzz-counter uniqueness, full filter corpus, or timed benchmark claim."
-        },
-        "instrumentationReuseAssessment": {
-          "receipt": {
-            "file": "secfuzz-original-proof-reuse-assessment.json",
-            "sha256": "bc726bdd3e7cd89dbeb54d215cd2ced65329a0316e84092676ffc702ec6a9cea"
-          },
-          "state": "Original generated source and Go 1.27.3 SDK declaration match; actual original compiler flags and specialized checker are unavailable. Rules_go changed 0.63 to 0.65; this alone establishes neither validity nor invalidity. Filter production rules changed, so historical corpus PASS is not a current corpus proof.",
-          "nextGate": "Current tagged corpus now passed separately. Recover original uniqueness checker/compiler inputs or migrate that checker into the owning Bazel test before claiming current 8,192-counter uniqueness; ordinary bits and corpus tests do not establish that property.",
-          "correction": "The earlier assertion that consumer-only gotags cannot propagate through imported deps was incorrect; pinned transition and dependency attrs confirm propagation. The fallback static corpus is valid BPF testing, but does not exercise generated fuzz branches."
-        },
-        "currentDCOPublication": {
-          "head": "19f21ceb897c7c8b31d531f5928f231882ab1f8b",
-          "previous": "d6275511008e4970b13afec999be79bb8358fd1b",
-          "state": "DELIVERED: exact source ref and PR head verified; DCO SUCCESS; remaining current-head CI PENDING",
-          "sameTreeParentAuthor": true,
-          "scope": "Footer-only metadata under standing all-PR DCO authorization. Existing source-code, new-test and technical import dispositions remain separate; no new human review event, source-code change, prose, outreach or import completion claimed.",
-          "observedAt": "2026-11-19T06:07:57.963108+00:00",
-          "receipt": {
-            "file": "closed-export-dco-publication-20261119.json",
-            "sha256": "cb0cc3c51b5315e87f0cbb3f3aaca7b2a248965c63d6bac7942693e34147f7f8"
-          }
-        },
-        "currentCorpusGate": {
-          "run": 44468412723,
-          "source": "61321f857c7268a78184dc8c87eaf5280cb8631c",
-          "candidate": "4b3b687c91a62524602f48055b8a42722659c452",
-          "state": "PASS fresh remote run1/attempt1: 46,626 XML cases including static test, fuzz parent and 46,624 contiguous seeds; zero failures/errors/skips.",
-          "selectionLimit": "Generated dependency selection follows pinned tag transition/MatchFile and matching configuration inference; secfuzz archive bytes/symbols not retained. Actual secfuzz compile ran remote.",
-          "receipt": {
-            "file": "secfuzz-current-corpus-44468412723-evidence.json",
-            "sha256": "7305498cae7ff68b968b95c5035a5383f0fcf1ef9c36208333648f1837daa5f4"
-          },
-          "limits": "No 8,192 unique Go-counter oracle, active fuzzing or performance claim."
-        },
-        "currentPublishedChecks": {
-          "head": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
-          "state": "SUCCESS",
-          "checkedAt": "2026-11-19T07:22:18.089653+00:00",
-          "DCO": "SUCCESS",
-          "reviewDecision": "REVIEW_REQUIRED",
-          "scope": "Actual current-head checks; historical approvals retain their original review identity/timestamp. No new human review or import completion inferred.",
-          "nextAction": "Root follows remaining source-review or technical import disposition; current checks are green."
-        },
-        "productionOnlyRebase": {
-          "head": "7cc5ad9efdff3d4cfaa12eca45ea9156bd57492a",
-          "parent": "5be33d2bea487d01b7506d2aff0bb15d44bc2170",
-          "rangeDiff": "=",
-          "state": "Delivered; current-head First Pass1869 and all other checks SUCCESS. Only the previously approved production topic was rebased; new035/4b test attributes not delivered.",
-          "receipt": {
-            "file": "secfuzz-16604-production-rebase-publication.json",
-            "sha256": "626b83fd27e13aec23032d357fda1eea4448d9e141884caaa7da1ea78d070f95"
-          },
-          "retainedFailure": {
-            "build": 1860,
-            "source": "19f21ceb897c7c8b31d531f5928f231882ab1f8b",
-            "cause": "All three old-head pipeline uploads rejected the removed default queue before tests.",
-            "receipt": {
-              "file": "secfuzz-dco-firstpass1860-all-attempts.json",
-              "sha256": "94164698c523031b20f2cc9b541850c0b40339c2d972f3cb079632dfa8dd8c75"
-            }
-          }
-        }
+          "https://app.buildbuddy.io/invocation/8f561b44-00ca-4e3a-9417-298ac3cc2fb2",
+          "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b"
+        ]
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -54877,6 +54705,16 @@
         "method": "stable-patch-id",
         "oldPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e",
         "newPatchId": "f4b2684f08961ad8415f3ce63cf59bcd00c16f7e"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
+        "baseHead": "63010c26e3050a362dcfd2bf307472f8ac98aa1d",
+        "url": "https://github.com/tamird/gvisor/commit/aaa6797b179f0889b37af56fbc0af61f0b2f9590",
+        "title": "Review #16604 fuzz-tagged CI test",
+        "summary": "Approve the two-line build selection fix before amending public #16604.",
+        "body": "Ayush found that TestInstructionCoverage used the fallback loops in a default build and was omitted from unit-tests. The amendment gives the existing test gotags=fuzz and adds its exact target to unit-tests. The remote Bazel test passed and aquery confirmed -tags fuzz on its compile action. Independent reviews found no issue. The fork-only candidate omits DCO until approval.\n\ngit range-diff 63010c26e^! aaa6797b17^!"
       }
     },
     {
@@ -91002,12 +90840,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/proc-forwarding-mounts",
-      "head": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
+      "head": "66ca099f13ef7fab264451607441b00e9efde76c",
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
       "status": "open",
-      "updatedAt": "2026-12-08T03:53:53.815Z",
-      "summary": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
+      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
+      "summary": "Ayush reproduced cross-network-namespace forwarding leakage on the current head: the child proc read changes with the parent stack. A related opener-namespace binding is in #18267; carzh approved the current #17051 head, but the new finding needs source correction.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -91024,6 +90862,10 @@
         {
           "label": "Fixture prerequisite",
           "url": "https://github.com/google/gvisor/pull/16745"
+        },
+        {
+          "label": "New exact-head reviewer finding",
+          "url": "https://github.com/gvisor/gvisor/pull/17051#discussion_r4851627808"
         }
       ],
       "settledReviews": [
@@ -91057,16 +90899,16 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "70ed799c5b43d5ae8ababbee62136b85917d07c7",
+        "sourceHead": "66ca099f13ef7fab264451607441b00e9efde76c",
         "observedAt": "2026-12-08T03:53:53.815Z",
         "disposition": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
-        "nextAction": "Keep the reviewer requests active and watch for a same-head First Pass retry or a landed CI/toolchain fix that addresses the compile timeouts.",
+        "nextAction": "Compare #18267 against the two forwarding proc files, prepare the smallest correct integration, qualify namespace behavior, then submit a reviewed amendment and reply to Ayush.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0168-4737-bab5-4b535c74921e",
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0169-4dee-b450-283f48584913"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Native First Pass retry or a demonstrated compiler-path improvement on master.",
+        "recheckCondition": "#18267 source/landing or qualified #17051 amendment.",
         "approvedSource": "a77743401576e71aa1782a9bf10f459264c9d1c1"
       },
       "dcoAmendment": {
@@ -151373,17 +151215,23 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-08T22:55:41.659862+00:00",
+      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
       "status": "open",
-      "summary": "Declared NVIDIA source archives for ABI checks. DCO passed; Ayush and Nirbhay requested.",
+      "summary": "Ayush found six SupportedDrivers releases absent from the source index, repeated 20.05 GB checksum reads due to external tagging, and a README update command that omits unqualified parent versions. The public head remains unchanged.",
       "followup": {
         "owner": "root",
         "sourceHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
-        "nextAction": "Regenerate pins and licensing records, then qualify both ABI targets.",
-        "recheckCondition": "The exact-source pin generator completes.",
+        "nextAction": "Regenerate the missing pins/imports/licensing records, make the checksum test cacheable with explicit upstream recheck instructions, correct the README update command, then qualify and review the amendment.",
+        "recheckCondition": "Completed source amendment and affected ABI/checksum validation.",
         "stage": "First Pass ABI tests found new supported drivers missing from the source index. The canonical updater is running.",
         "curatedAt": "2026-12-08T22:55:41.659862+00:00"
-      }
+      },
+      "evidence": [
+        {
+          "label": "New exact-head reviewer finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18332#discussion_r4851534923"
+        }
+      ]
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -151503,13 +151351,13 @@
       "group": "runtime",
       "status": "open",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-09T00:59:08.330433+00:00",
-      "summary": "Security amendment published at 1b7653e9c; parent-owned mount authorization rejects altered or replayed gofer requests. DCO passed; current public checks are running.",
+      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
+      "summary": "Ayush raised five exact-head findings: mount propagation, inherited namespace mount locks, policy-capture race, cgroup-v2 test setup, and a weak authorization assertion. The public head remains unchanged; security and test corrections are required before this PR is ready.",
       "followup": {
         "owner": "root",
         "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Follow exact-head public CI and requested reviewer feedback; address any findings on the published amendment.",
-        "recheckCondition": "Required CI completion or review feedback on 1b7653e9c.",
+        "nextAction": "Investigate the mount security boundaries and policy-capture race first; revise the owned PR, then fix the two test findings and qualify the exact head before replying.",
+        "recheckCondition": "Verified design/source amendment and targeted qualification.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
@@ -151534,6 +151382,10 @@
         {
           "label": "Published amendment and reviewer notice",
           "url": "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542"
+        },
+        {
+          "label": "New exact-head reviewer finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18313#discussion_r4851626309"
         }
       ],
       "settledReviews": [
