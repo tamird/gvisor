@@ -16,6 +16,7 @@
 package veth
 
 import (
+	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/tcpip"
 	"gvisor.dev/gvisor/pkg/tcpip/header"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
@@ -35,9 +36,6 @@ type veth struct {
 	closed bool
 
 	backlogQueue chan vethPacket `state:"nosave"`
-
-	// +checklocks:mu
-	mtu uint32
 
 	endpoints [2]Endpoint
 }
@@ -85,7 +83,8 @@ type Endpoint struct {
 
 	veth *veth
 
-	mu endpointRWMutex `state:"nosave"`
+	mu  endpointRWMutex `state:"nosave"`
+	mtu atomicbitops.Uint32
 	// +checklocks:mu
 	dispatcher stack.NetworkDispatcher
 	// linkAddr is the local address of this endpoint.
@@ -100,12 +99,13 @@ type Endpoint struct {
 func NewPair(mtu, backlogQueueSize uint32) (*Endpoint, *Endpoint) {
 	veth := veth{
 		backlogQueue: make(chan vethPacket, backlogQueueSize),
-		mtu:          mtu,
 		endpoints: [2]Endpoint{
 			{
+				mtu:      atomicbitops.FromUint32(mtu),
 				linkAddr: tcpip.GetRandMacAddr(),
 			},
 			{
+				mtu:      atomicbitops.FromUint32(mtu),
 				linkAddr: tcpip.GetRandMacAddr(),
 			},
 		},
@@ -169,21 +169,13 @@ func (e *Endpoint) IsAttached() bool {
 }
 
 // MTU implements stack.LinkEndpoint.MTU.
-//
-// +checklocksexclude:e.veth.mu
 func (e *Endpoint) MTU() uint32 {
-	e.veth.mu.RLock()
-	defer e.veth.mu.RUnlock()
-	return e.veth.mtu
+	return e.mtu.Load()
 }
 
 // SetMTU implements stack.LinkEndpoint.SetMTU.
-//
-// +checklocksexclude:e.veth.mu
 func (e *Endpoint) SetMTU(mtu uint32) {
-	e.veth.mu.Lock()
-	defer e.veth.mu.Unlock()
-	e.veth.mtu = mtu
+	e.mtu.Store(mtu)
 }
 
 // Capabilities implements stack.LinkEndpoint.Capabilities.
@@ -237,8 +229,24 @@ func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) 
 		return 0, nil
 	}
 
+	peerMTU := int64(e.peer.mtu.Load())
 	n := 0
 	for _, pkt := range pkts.AsSlice() {
+		// gVisor GSO packets have already been split by the TCP sender.
+		if pkt.GSOOptions.Type == stack.GSONone || pkt.GSOOptions.Type == stack.GSOGvisor {
+			linkHeaderSize := len(pkt.LinkHeader().Slice())
+			maxFrameSize := peerMTU + int64(linkHeaderSize)
+			if linkHeaderSize == header.EthernetMinimumSize {
+				// Linux allows room for one VLAN tag even on untagged frames.
+				const vlanTagSize = 4
+				maxFrameSize += vlanTagSize
+			}
+			if int64(pkt.Size()) > maxFrameSize {
+				n++
+				continue
+			}
+		}
+
 		// In order to properly loop back to the inbound side we must create a
 		// fresh packet that only contains the underlying payload with no headers
 		// or struct fields set. We must deep clone the payload to avoid
