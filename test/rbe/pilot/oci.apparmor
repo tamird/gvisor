@@ -44,6 +44,8 @@ profile gvisor-rbe-oci flags=(attach_disconnected,mediate_deleted) {
   mount options=(rbind),
   mount options=(rslave),
   mount options=(rprivate),
+  mount options=(unbindable) -> /proc/fs/,
+  remount options=(ro, nosuid, nodev, noexec, bind) /tmp/,
   umount,
 
   deny @{PROC}/* w,
