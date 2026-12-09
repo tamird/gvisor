@@ -138870,45 +138870,32 @@
       "repo": "google/gvisor",
       "number": 16874,
       "ref": "proposal/state-shared-slice-growth",
-      "head": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
+      "head": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
       "title": "Grow shared slice backing arrays in place",
       "url": "https://github.com/google/gvisor/pull/16874",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T00:41:53.784Z",
-      "summary": "The fork adaptation 587561c24 passed state, boot, and cross-block checks. The first 9.3.3 shared-runner benchmark control kept the original six shared-slice variants and the broad graph save. In 12 same-source observations per variant, odd/even median drift reached 2.23%. Within-variant spread reached 117% for graph save. The public head still conflicts, with #18235 and matched performance outstanding.",
+      "updatedAt": "2026-12-09T02:54:12.222003+00:00",
+      "summary": "Rebased onto d98564f8f after upstream removed cached block ranges; the obsolete cached-end write is gone. State tests and NoGo passed on AMD64 and ARM64 at 14a8de94f6. The PR is mergeable. GitHub dismissed Ayush’s prior approval; Ayush and Lucas are requested. The earlier shared-runner A/A control was unstable, so no new performance comparison is claimed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
-        "disposition": "The fork adaptation 587561c24 passed state, boot, and cross-block checks. The first 9.3.3 shared-runner benchmark control kept the original six shared-slice variants and the broad graph save. In 12 same-source observations per variant, odd/even median drift reached 2.23%. Within-variant spread reached 117% for graph save. The public head still conflicts, with #18235 and matched performance outstanding.",
-        "nextAction": "Retain the existing fixture and repeat the control only after a material placement or isolation change. Follow #18235 review and preserve the qualified functional source.",
-        "recheckCondition": "#18235 lands, isolated timing capacity becomes available, or the exact source changes.",
+        "sourceHead": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
+        "disposition": "Rebased onto d98564f8f after upstream removed cached block ranges; the obsolete cached-end write is gone. State tests and NoGo passed on AMD64 and ARM64 at 14a8de94f6. The PR is mergeable. GitHub dismissed Ayush’s prior approval; Ayush and Lucas are requested. The earlier shared-runner A/A control was unstable, so no new performance comparison is claimed.",
+        "nextAction": "Follow exact-head CI and the requested reviews. Recheck performance only after a material measurement-isolation change; retain the prior A/A failure and original benchstat as historical evidence. Follow approved but unmerged #18235 separately.",
+        "recheckCondition": "Exact-head CI/review event, #18235 landing, or a material change to benchmark isolation.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "https://github.com/tamird/gvisor/actions/runs/45734696579",
           "https://github.com/tamird/gvisor/actions/runs/45734608925",
           "https://github.com/tamird/gvisor/actions/runs/45734608925/artifacts/15077564606",
           "https://github.com/tamird/gvisor/actions/runs/45734696579/artifacts/15077653617",
-          "https://github.com/gvisor/gvisor/pull/16874#discussion_r4711592365"
+          "https://github.com/gvisor/gvisor/pull/16874#discussion_r4711592365",
+          "https://github.com/tamird/gvisor/commit/14a8de94f60603e1937950a7ebc93d3ac2941f01",
+          "https://app.buildbuddy.io/invocation/e58a15e1-ae4c-43b2-b594-6e0ef8e18fe4",
+          "https://github.com/tamird/gvisor/actions/runs/48215908338",
+          "https://github.com/gvisor/gvisor/pull/16874#issuecomment-7538623252"
         ],
-        "currentCandidate": {
-          "native": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
-          "publicHead": "f0a6a2dd4027ff6bef9b0d99b043016f6a8c1665",
-          "ci": "ff5ed59c6408256cdd8b8aa144e49f1804b85a50",
-          "bazelVersion": "8.8.1",
-          "source": 45734696579,
-          "sourceState": "PASS per retained root audit",
-          "unitNoGo": 45734608925,
-          "unitNoGoState": "PASS;remote/fresh",
-          "scope": "Only graph_test.go; no production change/publication grant. Unused9.3.1 ref supplied no results.",
-          "unitArtifact": 15077564606,
-          "unitRecords": 11562,
-          "unitFailures": 0,
-          "intendedUnsupportedWindowSkips": 89,
-          "noGoRecords": 1,
-          "finalReview": "PASS;actual amendment/reply decision submitted"
-        },
-        "curatedAt": "2026-12-08T00:41:53.784Z",
+        "curatedAt": "2026-12-09T02:54:12.222003+00:00",
         "deliveryHistory": [
           {
             "owner": "root",
@@ -138944,9 +138931,9 @@
             "approvedCandidate": "4162e5c47a836f10c20292c32878b2c14d6f03f8"
           }
         ],
-        "providerHead": "ce03236ee5d8d57caa4c95f9674d732e9d3b5e63",
+        "providerHead": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-26T17:22:37.079754+00:00",
+        "observedAt": "2026-12-09T02:54:12.222003+00:00",
         "firstPassAdmission": {
           "head": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
           "build": 3033,
@@ -138955,7 +138942,7 @@
             "url": "https://buildkite.com/gvisor/first-pass/builds/3033",
             "state": "FAILURE"
           },
-          "historical": false,
+          "historical": true,
           "exitStatus": 80,
           "stackErrored": true,
           "agentAssigned": false,
@@ -139247,7 +139234,32 @@
           },
           "recheck": "Both landings before one rebase/recheck, avoiding separate First Pass attempts."
         },
-        "candidateHead": "7e81489bc97e21fd6622014c2a3cc111447a5c81"
+        "candidateHead": "7e81489bc97e21fd6622014c2a3cc111447a5c81",
+        "priorCandidate": {
+          "native": "4162e5c47a836f10c20292c32878b2c14d6f03f8",
+          "publicHead": "f0a6a2dd4027ff6bef9b0d99b043016f6a8c1665",
+          "ci": "ff5ed59c6408256cdd8b8aa144e49f1804b85a50",
+          "bazelVersion": "8.8.1",
+          "source": 45734696579,
+          "sourceState": "PASS per retained root audit",
+          "unitNoGo": 45734608925,
+          "unitNoGoState": "PASS;remote/fresh",
+          "scope": "Only graph_test.go; no production change/publication grant. Unused9.3.1 ref supplied no results.",
+          "unitArtifact": 15077564606,
+          "unitRecords": 11562,
+          "unitFailures": 0,
+          "intendedUnsupportedWindowSkips": 89,
+          "noGoRecords": 1,
+          "finalReview": "PASS;actual amendment/reply decision submitted"
+        },
+        "currentCandidate": {
+          "native": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
+          "publicHead": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
+          "source": "https://github.com/tamird/gvisor/commit/14a8de94f60603e1937950a7ebc93d3ac2941f01",
+          "amd64": "https://app.buildbuddy.io/invocation/e58a15e1-ae4c-43b2-b594-6e0ef8e18fe4",
+          "arm64": "https://github.com/tamird/gvisor/actions/runs/48215908338",
+          "scope": "State tests and NoGo on both ISAs; no exact-base performance comparison."
+        }
       },
       "settledReviews": [
         {
@@ -139323,10 +139335,25 @@
         {
           "label": "Same-source graph and shared-slice timing control",
           "url": "https://app.buildbuddy.io/invocation/9104d2ec-05e0-425e-ac77-2692d0e7c405"
+        },
+        {
+          "label": "Rebased source",
+          "url": "https://github.com/tamird/gvisor/commit/14a8de94f60603e1937950a7ebc93d3ac2941f01"
+        },
+        {
+          "label": "AMD64 remote-runner state and NoGo",
+          "url": "https://app.buildbuddy.io/invocation/e58a15e1-ae4c-43b2-b594-6e0ef8e18fe4"
+        },
+        {
+          "label": "ARM64 state and NoGo",
+          "url": "https://github.com/tamird/gvisor/actions/runs/48215908338"
         }
       ],
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Both fixture prerequisites land, or material exact-source feedback changes the diagnosis."
+      "recheckCondition": "Exact-head CI/review event, #18235 landing, or a material change to benchmark isolation.",
+      "providerHead": "14a8de94f60603e1937950a7ebc93d3ac2941f01",
+      "mergeable": "MERGEABLE",
+      "observedAt": "2026-12-09T02:54:12.222003+00:00"
     },
     {
       "id": "branch:absl-prefetch",
