@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-08T21:02:36.679323+00:00",
+    "updatedAt": "2026-12-09T00:48:30.030218+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -278,7 +278,13 @@
         ],
         "observedAt": "2026-12-08T12:30:44.818Z",
         "disposition": "Amendment published and verified at c0ac8651d."
-      }
+      },
+      "evidence": [
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/18311#discussion_r4849220032"
+        }
+      ]
     },
     {
       "id": "pr:hermeticbuild/hermetic-llvm:1036",
@@ -4540,6 +4546,10 @@
         {
           "label": "Fork-only KVM runner admission boundary",
           "url": "https://github.com/tamird/gvisor/actions/runs/47491455566/artifacts/15921065840"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/14338#discussion_r4849220009"
         }
       ],
       "dcoAmendment": {
@@ -9556,7 +9566,7 @@
         "owner": "root",
         "sourceHead": "7cd922ceae95d466200afb7e5d8578de9e2f7081",
         "observedAt": "2026-12-08T23:16:09.753493+00:00",
-        "nextAction": "Publish the approved staging patch after #18275 and the plugin build owner land. Reconcile #18261's dependency test against the same TLDK setting.",
+        "nextAction": "Publish the approved staging patch after #18275 and the plugin build owner land. The #18261 replacement reuses the same TLDK transition and passed the dependency checks.",
         "recheckCondition": "Canonical TLDK setting or plugin build owner changes or lands.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
@@ -57670,6 +57680,14 @@
         {
           "label": "Longer same-source TCP control",
           "url": "https://app.buildbuddy.io/invocation/f89f1b03-f24f-478b-927b-ad1c89c39427"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/16661#discussion_r4849233881"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/16661#discussion_r4849233885"
         }
       ],
       "status": "open",
@@ -87078,6 +87096,14 @@
         {
           "label": "Verified delivered notice/reply",
           "url": "https://github.com/gvisor/gvisor/pull/16957#issuecomment-7198809952"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/16957#discussion_r4849233869"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/16957#discussion_r4849233866"
         }
       ],
       "status": "open",
@@ -99906,6 +99932,14 @@
         {
           "label": "Reviewer reply for the published datagram assertion",
           "url": "https://github.com/gvisor/gvisor/pull/17170#discussion_r4848818451"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/17170#discussion_r4849220166"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/17170#discussion_r4849220385"
         }
       ],
       "settledReviews": [
@@ -122495,6 +122529,14 @@
         {
           "label": "Native state, wire and state/tests results",
           "url": "https://github.com/tamird/gvisor/actions/runs/43008528640/artifacts/13850005693"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/17471#discussion_r4849263162"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/17471#discussion_r4849263015"
         }
       ],
       "followup": {
@@ -141035,6 +141077,10 @@
         {
           "label": "Combined fork-only suppression integration",
           "url": "https://app.buildbuddy.io/invocation/f4f9625a-3572-4a55-8642-69c91dd4a2b8"
+        },
+        {
+          "label": "Posted reply to Ayush’s review",
+          "url": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4849219962"
         }
       ]
     },
@@ -150657,20 +150703,22 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9f1a069e31c29aac20dbc552610856678da8e5b2",
-        "nextAction": "Root follows #18275 through native merge, then verifies the stacked amendment against the landed flag and handles the exact source decision before updating #18261.",
-        "recheckCondition": "#18275 native merge, substantive feedback, or changed prerequisite source.",
+        "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+        "nextAction": "When #18275 and the shared plugin transition land, verify the replacement patch against the landed base and request exact source review before updating #18261.",
+        "recheckCondition": "#18275 or the shared plugin transition lands, changes, or receives substantive feedback.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
-        "observedAt": "2026-12-08T10:21:58.309Z",
-        "disposition": "The public #18261 source is green. Ryan asked whether it should follow #18275. The fork stack uses #18275’s TLDK flag, and both ordinary and plugin Sentry dependency tests passed together. The reply is posted.",
+        "observedAt": "2026-12-08T23:27:28.039265+00:00",
+        "disposition": "The replacement fork patch reuses the release’s existing TLDK+cgo transition instead of defining a second transition. It shares one allowlist across both tests. Both targets passed using shared cached results after new analysis. The public PR and posted reply remain in place.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18261",
           "https://buildkite.com/gvisor/first-pass/builds/4176",
           "https://github.com/gvisor/gvisor/pull/18275",
           "https://github.com/gvisor/gvisor/pull/18261#issuecomment-7513831582",
           "https://github.com/tamird/gvisor/compare/6a5d519a1...fbcdddb13",
-          "https://app.buildbuddy.io/invocation/ee39f8f2-cdb8-4898-86ec-0fa22e7553d0"
+          "https://app.buildbuddy.io/invocation/ee39f8f2-cdb8-4898-86ec-0fa22e7553d0",
+          "https://github.com/tamird/gvisor/commit/b52070174",
+          "https://app.buildbuddy.io/invocation/60f27c51-3ca6-4fd8-92b7-e9b337e41fb2"
         ]
       }
     },
@@ -151349,6 +151397,57 @@
         "nextAction": "Follow native CI and review.",
         "recheckCondition": "CI completion or review feedback."
       }
+    },
+    {
+      "id": "pr:18313",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18313,
+      "title": "Clone ID-mapped mount sources in the host namespace",
+      "url": "https://github.com/google/gvisor/pull/18313",
+      "group": "runtime",
+      "status": "open",
+      "head": "cfd4f8d339985389b03a6f9ce59af22f517828d4",
+      "updatedAt": "2026-12-09T00:43:06.628867+00:00",
+      "summary": "Security hold: the published RPC accepts a gofer-selected host source. A one-commit amendment binds privileged ID-mapped mount opens to parent-owned spec mounts and rejects altered or repeated requests.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "0bff237c6c58a4476134b3c4f11d367dfb51b781",
+        "nextAction": "After Tamir reviews the qualified one-commit security amendment, add DCO and update #18313; then notify the requested reviewers.",
+        "recheckCondition": "Tamir source review, PR feedback, or changed upstream head.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781",
+          "https://github.com/tamird/gvisor/actions/runs/48196871922",
+          "https://github.com/tamird/gvisor/actions/runs/48197195577"
+        ],
+        "observedAt": "2026-12-09T00:43:06.628867+00:00",
+        "disposition": "Upstream head remains unchanged. AMD64 selected mount tests passed; ARM64 selected authorization/source/systrap tests passed, while KVM variants could not run without /dev/kvm."
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "0bff237c6c58a4476134b3c4f11d367dfb51b781",
+        "baseHead": "cfd4f8d339985389b03a6f9ce59af22f517828d4",
+        "url": "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781",
+        "title": "Review the security amendment for #18313",
+        "summary": "Bind gofer ID-mapped mount RPCs to the parent-owned container specification before host-namespace lookup.",
+        "body": "The published PR resolves ID-mapped mount sources in the host mount namespace, but its RPC accepts a mount and flags from the less-trusted gofer. The proposed one-commit amendment authorizes only mounts in the parent-owned specification, derives the privileged inputs from that specification, and rejects altered or repeated requests. The authorization regression and existing ID-mapped source/flags tests passed on AMD64; ARM64 authorization, source, and systrap flags variants passed. ARM64 KVM variants could not run because the hosted runner lacks /dev/kvm. Independent security, hardening, and correctness reviews found no blocker. Review the complete replacement commit before the upstream PR is amended.",
+        "reviewCommand": "git range-diff cfd4f8d339985389b03a6f9ce59af22f517828d4^! 0bff237c6c58a4476134b3c4f11d367dfb51b781^!"
+      },
+      "evidence": [
+        {
+          "label": "Qualified candidate source",
+          "url": "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781"
+        },
+        {
+          "label": "AMD64 selected mount tests",
+          "url": "https://github.com/tamird/gvisor/actions/runs/48196871922"
+        },
+        {
+          "label": "ARM64 selected mount tests and KVM capability limit",
+          "url": "https://github.com/tamird/gvisor/actions/runs/48197195577"
+        }
+      ]
     }
   ],
   "edges": [
@@ -196865,5 +196964,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T23:18:58.951789+00:00"
+  "updatedAt": "2026-12-09T00:48:30.030218+00:00"
 }
