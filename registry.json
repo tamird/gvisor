@@ -127358,8 +127358,8 @@
       "url": "https://github.com/google/gvisor/pull/17555",
       "group": "bazel",
       "status": "open",
-      "summary": "Published the approved coverage SDK amendment. The commit cites the local commit inline and explains the coverage and Gazelle PR relationships.",
-      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "summary": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
+      "updatedAt": "2026-12-09T04:34:55Z",
       "head": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
       "evidence": [
         {
@@ -127389,6 +127389,26 @@
         {
           "label": "Full two-commit review range",
           "url": "https://github.com/tamird/gvisor/compare/b31d3d6ac7860923abca1e4a996248b71f957dd5...9ee2b294abe864cdd9b0734ce4f4c0a9636df500"
+        },
+        {
+          "label": "Fork-only complete one-commit amended source",
+          "url": "https://github.com/tamird/gvisor/commit/f4395a599bfba392f7b72616dc858175d4bc7a20"
+        },
+        {
+          "label": "Downstream and root Bazel analysis passed",
+          "url": "https://app.buildbuddy.io/invocation/cf3690c6-a36d-4ccc-bf38-0a4318fa1583"
+        },
+        {
+          "label": "Downstream seqnum and root Hey builds passed",
+          "url": "https://app.buildbuddy.io/invocation/ad4aa7ce-5d5e-4aed-8eda-9e69a08fdfa0"
+        },
+        {
+          "label": "Coverage SDK target built",
+          "url": "https://app.buildbuddy.io/invocation/b46125ea-0756-4196-9216-59a3c3d342da"
+        },
+        {
+          "label": "Final exact-source Buildifier passed",
+          "url": "https://app.buildbuddy.io/invocation/11c2a33d-4a47-4a96-8f1b-c1a69d545048"
         }
       ],
       "number": 17555,
@@ -127429,9 +127449,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
-        "observedAt": "2026-12-08T20:20:12.542004+00:00",
-        "disposition": "Published the approved coverage SDK amendment. The commit cites the local commit inline and explains the coverage and Gazelle PR relationships.",
-        "nextAction": "Follow exact-head checks and existing reviewer requests.",
+        "observedAt": "2026-12-09T04:34:55Z",
+        "disposition": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
+        "nextAction": "Tamir reviews the fork-published amended commit and range-diff. On approval, exact-lease amend #17555, notify and re-request reviewers, then follow fresh CI. Preserve the separate #16507 coverage rewrite dependency.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -127450,7 +127470,7 @@
           "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Native check, review, or landing changes.",
+        "recheckCondition": "Tamir decision, current public source movement, new reviewer feedback, or prerequisite landing.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -127501,7 +127521,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer review"
-      }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "f4395a599bfba392f7b72616dc858175d4bc7a20",
+        "baseHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
+        "url": "https://github.com/tamird/gvisor/commit/f4395a599bfba392f7b72616dc858175d4bc7a20",
+        "title": "Review the #17555 Hey override rebase",
+        "summary": "Approve the substantive current-master integration before updating #17555.",
+        "body": "Current master added Hey’s Gazelle override. The amended one-commit PR moves that override into the development-only go_deps use, alongside the protobuf overrides. The previously approved SDK change is unchanged. A downstream module built seqnum; the gVisor root built Hey and //tools:go_cover_toolchain. Final Buildifier and independent reviews passed. The old First Pass timed out in NoGo.\n\ngit range-diff 7e805e9c40^! f4395a599b^!"
+      },
+      "recheckCondition": "Tamir decision, current public source movement, new reviewer feedback, or prerequisite landing."
     },
     {
       "id": "issue:hermeticbuild/hermetic-launcher:95",
@@ -151296,17 +151327,17 @@
       "url": "https://github.com/google/gvisor/pull/18330",
       "head": "fe45f5b5901e43606af4beb93097087331a6c20f",
       "ref": "review/clang-tidy-skip-assembly",
-      "updatedAt": "2026-12-09T04:06:48Z",
+      "updatedAt": "2026-12-09T04:35:10Z",
       "status": "open",
-      "summary": "Patch-identical rebase on current master cleared the previous quota-blocked First Pass state. DCO passes and First Pass 4657 is running on the new head. Ryan and Etienne remain requested. This assembly filter is required before #17067 can clear its clang-tidy CI failure.",
+      "summary": "The patch-identical rebase at fe45f5b590 passes exact-head First Pass 4657, DCO and GitHub checks. The PR is mergeable; Ryan and Etienne are requested, with no current approval. #17067 still needs this assembly filter to land before its clang-tidy CI can clear.",
       "followup": {
         "owner": "root",
         "sourceHead": "fe45f5b5901e43606af4beb93097087331a6c20f",
-        "nextAction": "Follow First Pass 4657 to a terminal result and pursue #18330 review. After the filter lands, advance #17067 and the LLVM compiler prerequisite. Reconcile feedback without retrying an active check.",
-        "recheckCondition": "First Pass 4657 terminates, reviewer feedback arrives, or source/head changes.",
-        "stage": "Previous First Pass 4591 was rejected by quota; exact-head First Pass 4657 is pending. DCO SUCCESS.",
+        "nextAction": "Follow Ryan and Etienne’s native review requests. After #18330 lands, rerun #17067 First Pass on its then-current source and advance the LLVM compiler prerequisite.",
+        "recheckCondition": "Reviewer feedback, #18330 landing, or source/check change.",
+        "stage": "Exact-head First Pass 4657 and GitHub/DCO checks passed; awaiting reviewer response and landing.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
-        "observedAt": "2026-12-09T04:06:48Z"
+        "observedAt": "2026-12-09T04:35:10Z"
       },
       "evidence": [
         {
@@ -151325,7 +151356,8 @@
           "label": "Rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/18330#issuecomment-7539953761"
         }
-      ]
+      ],
+      "recheckCondition": "Reviewer feedback, #18330 landing, or source/check change."
     },
     {
       "id": "pr:18332",
@@ -151553,17 +151585,27 @@
       "group": "tests",
       "status": "open",
       "updatedAt": "2026-12-09T02:04:32.970723+00:00",
-      "summary": "Published after #15321 landed; Ryan and Ayush requested. Current-base qualification was blocked by ambient compiler builtins before tests.",
+      "summary": "Ayush found that seven addrtype cases retain net.IP action signatures after TestCase changed to netip.Addr, so the iptables targets do not compile. A one-file correction is in progress. The first remote build attempt reached the known ambient GCC-header failure before those targets; use the existing hermetic LLVM overlay for qualification.",
       "followup": {
         "owner": "root",
         "sourceHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
-        "nextAction": "Follow upstream CI and reviewer feedback; use hermetic compiler qualification if required.",
-        "recheckCondition": "Terminal CI or substantive review.",
+        "nextAction": "Validate the one-file addrtype signature correction on the hermetic LLVM overlay, review the complete amendment, publish it to #18343 after source approval, reply to Ayush and re-request review.",
+        "recheckCondition": "Hermetic qualification result or source-review decision.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/48202515814",
           "https://github.com/tamird/gvisor/actions/runs/48202779473"
         ]
-      }
+      },
+      "evidence": [
+        {
+          "label": "Ayush identifies seven stale addrtype test cases",
+          "url": "https://github.com/gvisor/gvisor/pull/18343#discussion_r4851650245"
+        },
+        {
+          "label": "Remote build blocked by ambient GCC builtins before targets",
+          "url": "https://app.buildbuddy.io/invocation/d9e281f6-5c43-44f5-86a2-e7e88a22bb1e"
+        }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
