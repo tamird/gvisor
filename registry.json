@@ -87918,10 +87918,26 @@
       "head": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
-      "status": "open",
-      "updatedAt": "2026-12-04T22:53:17.810009+00:00",
-      "summary": "Exact d39380bf0 is APPROVED/MERGEABLE with both Do checks, DCO and main 56359 SUCCESS; First Pass 3781 is the sole CI failure. Two cgroupv2 failures passed on retry, then the terminal syscall shard clone timed out connecting to github.com:443. Equivalent recovery already delivered; follow actual changed First Pass state, no repeat rebase, retry or outreach.",
+      "status": "Tamir review requested",
+      "updatedAt": "2026-12-09T07:02:19Z",
+      "summary": "Ayush found that parallel Bazel-backed image checks can each start the same cold Docker builder. One-commit fork amendment e4ac2a8b1c starts it once in the parent when selected images need Bazel; two nonempty Dockerfile-only GPU shards still skip it. All 12 configured routes passed a Linux preflight; cold Docker integration awaits CI after source approval.",
       "evidence": [
+        {
+          "label": "Cold-builder race finding",
+          "url": "https://github.com/gvisor/gvisor/pull/16951#discussion_r4850955461"
+        },
+        {
+          "label": "One-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/e4ac2a8b1cba33297860ba68ae3bbae080bc1911"
+        },
+        {
+          "label": "Linux route selection for all 12 CI shards",
+          "url": "https://app.buildbuddy.io/invocation/fa5a207e-8aff-4281-8e25-f9ce9a3d3912"
+        },
+        {
+          "label": "Full GPU shard inventory",
+          "url": "https://app.buildbuddy.io/invocation/3b8d0f0a-2461-4382-ab09-54d030c81009"
+        },
         {
           "label": "Proposed Make change (b79cad511)",
           "url": "https://github.com/tamird/gvisor/commit/b79cad511"
@@ -87974,11 +87990,11 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+        "sourceHead": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "Exact d39380bf0 is APPROVED/MERGEABLE with both Do checks, DCO and main 56359 SUCCESS; First Pass 3781 is the sole CI failure. Two cgroupv2 failures passed on retry, then the terminal syscall shard clone timed out connecting to github.com:443. Equivalent recovery already delivered; follow actual changed First Pass state, no repeat rebase, retry or outreach.",
-        "nextAction": "Root follows actual First Pass recovery or a changed check on exact d39380bf0 and existing review. Preserve observed cgroupv2 retries and clone timeout without source attribution; no repeat rebase, manual retry or outreach.",
+        "observedAt": "2026-12-09T07:02:19Z",
+        "disposition": "Ayush's source finding is valid. e4ac2a8b1c fixes parent startup while preserving Dockerfile-only shards. The Linux selection preflight passed; managed BuildBuddy has no Docker daemon, so actual cold startup remains unverified.",
+        "nextAction": "After Tamir reviews the exact amendment, add DCO, update public #16951, reply to Ayush, re-request review, and follow Docker-capable CI.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -88017,7 +88033,7 @@
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
           "https://buildkite.com/gvisor/pipeline/builds/56203"
         ],
-        "recheckCondition": "Actual exact-head First Pass/check change or substantive existing review feedback.",
+        "recheckCondition": "Tamir source decision, new review feedback, or Docker-capable CI on the revised public head.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88114,6 +88130,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
+        "baseHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+        "url": "https://github.com/tamird/gvisor/commit/e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
+        "title": "Review #16951 shared image-builder amendment",
+        "summary": "Approve the one-commit amendment that prevents concurrent cold-builder startup.",
+        "body": "The parent starts the Bazel builder once when a selected image shard has Bazel-built contexts; Dockerfile-only shards still skip it. Current x86 GPU shards 3 and 4 contain five Dockerfile-only images. A Linux BuildBuddy preflight verified all 12 configured CPU/GPU shard routes and found no Docker daemon, so cold Docker startup remains for upstream CI. Independent reviews found no source blocker. The public PR is unchanged.\n\ngit range-diff d39380bf0^! e4ac2a8b1c^!"
       }
     },
     {
