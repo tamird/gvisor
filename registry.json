@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T08:09:32.497079+00:00",
+    "updatedAt": "2026-12-09T08:12:59.748906+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -53464,11 +53464,27 @@
         {
           "label": "Exact-head First Pass quota rejection",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4589"
+        },
+        {
+          "label": "Ryan stress-test review",
+          "url": "https://github.com/gvisor/gvisor/pull/16594#pullrequestreview-6249723796"
+        },
+        {
+          "label": "Reply on wait helper",
+          "url": "https://github.com/gvisor/gvisor/pull/16594#discussion_r4853455842"
+        },
+        {
+          "label": "Reply on receive-only channel",
+          "url": "https://github.com/gvisor/gvisor/pull/16594#discussion_r4853457234"
+        },
+        {
+          "label": "Exact-head First Pass 4589",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4589"
         }
       ],
-      "updatedAt": "2026-12-08T22:17:51.651897+00:00",
-      "status": "Approved; awaiting current-source import",
-      "summary": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
+      "updatedAt": "2026-12-09T08:12:59.748906+00:00",
+      "status": "Reviewer wait",
+      "summary": "Ryan verified the mount-promise race with a stress test and left two inline nits on f5839a5. Current public head 0457ceaff updates the wait helper comment and removes the unreachable closed-channel check. Root verified the diff and replied on both threads; Ryan is already requested natively. Exact-head First Pass 4589 failed 23 jobs with exit 80 and no public job logs. Adjacent First Pass 4588 and 4590 passed; the cause of 4589 is not established.",
       "refinement": {
         "before": {
           "head": "f11e71355d869135bab5bdadb03d2a9f9ee65eab",
@@ -53484,7 +53500,7 @@
         "sourceHead": "0457ceaff749389c8ab16b1623692cad34b3c813",
         "observedAt": "2026-12-08T20:47:05.610069+00:00",
         "disposition": "Exact export #16647 at 08242cbb11 has eight latest unretried shard-4 integration timeouts, all naming TestSudo at 15 minutes. Its ancestry lacks rollback #17412 and fixed reland #17556. Public evidence supports refreshing the owning integration base; separate private internal failures remain undiagnosed.",
-        "nextAction": "Reuse the exact head for a First Pass retry when author quota is available and the build is terminal.",
+        "nextAction": "Await Ryan on the existing native review request. Investigate First Pass 4589 admission when logs or an authorized same-head retry become available; do not infer a source failure or trigger a blind rebase.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16594",
           "https://github.com/tamird/gvisor/commit/8d9ce8738115e23dec693545967f2c21124df6df",
@@ -53505,7 +53521,7 @@
           "https://github.com/gvisor/gvisor/pull/16842#issuecomment-7218410213",
           "https://github.com/tamird/gvisor/commit/f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f"
         ],
-        "recheckCondition": "Quota is refunded or the next applicable UTC quota window starts; confirm no active same-head check.",
+        "recheckCondition": "New Ryan review, Buildkite admission evidence, available same-head retry, or public head change.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
         "projectFeedback": {
           "source": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
