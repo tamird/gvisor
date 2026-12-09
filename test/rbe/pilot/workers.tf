@@ -41,7 +41,6 @@ variable "workers" {
     boot_image           = string
     service_account      = string
     executor_key_version = string
-    apparmor_profile     = string
   }))
   default = {}
 
@@ -50,10 +49,9 @@ variable "workers" {
       for profile, worker in var.workers :
       contains(["kvm", "gpu"], profile) &&
       can(regex("^projects/[^/]+/global/images/[^/]+$", worker.boot_image)) &&
-      can(regex("^projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*$", worker.executor_key_version)) &&
-      can(regex("^[A-Za-z0-9_.-]+$", worker.apparmor_profile))
+      can(regex("^projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*$", worker.executor_key_version))
     ])
-    error_message = "Use kvm or gpu profiles with explicit image names, numbered secret versions, and a simple AppArmor profile name."
+    error_message = "Use kvm or gpu profiles with explicit image names and numbered secret versions."
   }
 
   validation {
@@ -132,7 +130,7 @@ resource "google_compute_instance_template" "worker" {
     block-project-ssh-keys     = "TRUE"
     gvisor-rbe-pool            = "gvisor-${each.key}"
     gvisor-rbe-key-version     = each.value.executor_key_version
-    gvisor-rbe-aa-profile      = each.value.apparmor_profile
+    gvisor-rbe-aa-policy       = file("${path.module}/oci.apparmor")
     gvisor-rbe-executor-sha256 = var.executor_payload.sha256
   }
 

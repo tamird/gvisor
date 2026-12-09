@@ -64,7 +64,14 @@ def install_binary(path, repository, tag, asset, sha256):
 
 
 pool = metadata("instance/attributes/gvisor-rbe-pool")
-apparmor_profile = metadata("instance/attributes/gvisor-rbe-aa-profile")
+apparmor_profile = "gvisor-rbe-oci"
+profile_path = Path("/run/gvisor-rbe-oci.apparmor")
+profile_path.write_text(metadata("instance/attributes/gvisor-rbe-aa-policy"))
+subprocess.run(
+    ["/sbin/apparmor_parser", "--replace", str(profile_path)],
+    check=True,
+    timeout=30,
+)
 profiles = Path("/sys/kernel/security/apparmor/profiles").read_text().splitlines()
 if f"{apparmor_profile} (enforce)" not in profiles:
     raise SystemExit(f"AppArmor profile {apparmor_profile!r} is not loaded in enforce mode")

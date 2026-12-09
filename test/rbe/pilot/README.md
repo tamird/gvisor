@@ -14,11 +14,12 @@ before starting both.
 Startup verifies the BuildBuddy executor against its pinned checksum and
 installs crun. Set `executor_payload.image` to the private image that contains
 `executor.bin` in an ISO9660 filesystem and `executor_payload.sha256` to the
-digest of that binary. Use boot images with Python 3.11 or
-newer, a default route, and iptables with host NAT support. Set each worker's
-`apparmor_profile` to an enforcing OCI profile already loaded by its boot
-image.
-The GPU VM provides an L4-compatible driver and the NVIDIA CDI tools. A managed
+digest of that binary. The startup script loads the reviewed OCI AppArmor
+policy from `oci.apparmor` and verifies enforcement before registering. Use
+`projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261205`
+as the pinned Ubuntu 24.04 KVM boot image candidate. The first worker
+admission must verify its Python, AppArmor, and iptables support. The GPU VM
+provides an L4-compatible driver and the NVIDIA CDI tools. A managed
 Bazel action compiles vectorAdd from a pinned CUDA test image. Give each
 worker service account access to its own numbered executor-key secret version.
 
