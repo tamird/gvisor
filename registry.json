@@ -104562,8 +104562,8 @@
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T00:36:48.174Z",
-      "summary": "First Pass 4367 passed on the exact rebased head after picking up #18189. GitHub reports mergeable with review requests outstanding.",
+      "updatedAt": "2026-12-09T03:16:28.906850+00:00",
+      "summary": "A rebased fork candidate integrates the PR’s root metadata API with the upstream PrintGraph write-error path. It also preserves reader I/O failures and updates the proto version comment. The public PR remains at a94ebdc8d3 and conflicts.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -104676,6 +104676,10 @@
         {
           "label": "First Pass 4367 passed on the rebased head",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4367"
+        },
+        {
+          "label": "Reviewable rebased candidate",
+          "url": "https://github.com/tamird/gvisor/commit/a517742a4d6965cdf66344f077fc4c09197fc93e"
         }
       ],
       "settledReviews": [
@@ -104721,8 +104725,8 @@
         "owner": "root",
         "sourceHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
         "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "First Pass 4367 passed on the exact rebased head after picking up #18189. GitHub reports mergeable with review requests outstanding.",
-        "nextAction": "Follow outstanding reviewer requests on the rebased head.",
+        "disposition": "A rebased fork candidate integrates the PR’s root metadata API with the upstream PrintGraph write-error path. It also preserves reader I/O failures and updates the proto version comment. The public PR remains at a94ebdc8d3 and conflicts.",
+        "nextAction": "Tamir reviews the linked a517742a4 candidate and range-diff. On approval, amend #17208 with an exact lease, notify and re-request reviewers, then follow exact-head CI.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -104775,10 +104779,15 @@
           "https://github.com/tamird/gvisor/actions/runs/44350079319",
           "https://github.com/tamird/gvisor/actions/runs/47753672080",
           "https://github.com/tamird/gvisor/actions/runs/47754412310/artifacts/16031746087",
-          "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809"
+          "https://github.com/tamird/gvisor/actions/runs/47755741807/artifacts/16032385809",
+          "https://github.com/tamird/gvisor/commit/a517742a4d6965cdf66344f077fc4c09197fc93e",
+          "https://app.buildbuddy.io/invocation/4deb8ccb-1cc3-4f95-95d0-111f9c812743",
+          "https://github.com/tamird/gvisor/actions/runs/48218109252",
+          "https://app.buildbuddy.io/invocation/b2e37bdf-316a-4314-abe1-9912219e0f10",
+          "https://github.com/tamird/gvisor/actions/runs/48219132204"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Reviewer feedback, required-check regression, or a head change.",
+        "recheckCondition": "Tamir decision on a517742a4, new public feedback, or changed public head.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -105428,7 +105437,7 @@
             "limits": "No whole-run restoration/statistical/runtime-effect/ARM/KVM qualification. No private payload copied or uploaded."
           }
         },
-        "curatedAt": "2026-12-08T00:36:48.174Z",
+        "curatedAt": "2026-12-09T03:16:28.906850+00:00",
         "technicalOwner": "coverage_security_review",
         "rollbackOnlyProposal": {
           "manifestSHA256": "1dc6c94a53c3e7e4d1d77efe297ae85ed58fc05bbc13a50ba4a13e1c3993445f",
@@ -105734,16 +105743,15 @@
         "reviewReply": {
           "head": "1b2101f3140e48037dcae628350e081dbb3d6f07",
           "url": "https://github.com/gvisor/gvisor/pull/17208#discussion_r4832649686"
-        }
+        },
+        "candidateHead": "a517742a4d6965cdf66344f077fc4c09197fc93e"
       },
       "refinement": {
         "before": {
-          "head": "ebcea451de61a61957c82527fa94241827267cde",
-          "base": "9ee2906f518e1d0f9fd109e9e1feb2812096418b"
+          "head": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2"
         },
         "after": {
-          "head": "912702589414e631909e449f5926b66fa6d5a2c1",
-          "base": "9ee2906f518e1d0f9fd109e9e1feb2812096418b"
+          "head": "a517742a4d6965cdf66344f077fc4c09197fc93e"
         }
       },
       "dcoAmendment": {
@@ -105768,7 +105776,17 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "A changed printer input or implementation is ready for same-source stability control, or source/review changes."
+      "recheckCondition": "Tamir decision on a517742a4, new public feedback, or changed public head.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "a517742a4d6965cdf66344f077fc4c09197fc93e",
+        "baseHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
+        "url": "https://github.com/tamird/gvisor/commit/a517742a4d6965cdf66344f077fc4c09197fc93e",
+        "title": "Review #17208 printer integration",
+        "summary": "Review the substantive rebase against the upstream write-error printer and the reader-error fix before amending the public PR.",
+        "body": "The one-commit rebase retains PrintGraph write-error propagation while adding PrintGraphRoot metadata. It preserves non-EOF read failures and updates the metadata version comment. The new reader-error test fails under the previous behavior. AMD64 and ARM64 affected tests and NoGo passed."
+      }
     },
     {
       "id": "pr:17209",
