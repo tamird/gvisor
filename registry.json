@@ -84905,9 +84905,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Tamir direction requested",
-      "updatedAt": "2026-12-09T10:45:17.018Z",
-      "summary": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
+      "status": "Independent source review in progress",
+      "updatedAt": "2026-12-09T12:03:33Z",
+      "summary": "Fork-only checker revision at c8bca0bb9 passes focused Checklocks NoGo on AMD64 and ARM64. The public PR remains at abddb105c3. Independent correctness and simplification review is in progress; Tamir source approval and DCO remain before publication.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85064,6 +85064,14 @@
         {
           "label": "Exact-source 3-target NoGo batch",
           "url": "https://app.buildbuddy.io/invocation/ee62d006-3c25-4c1a-bbfe-211abb033fcf"
+        },
+        {
+          "label": "Current fork-only checker candidate",
+          "url": "https://github.com/tamird/gvisor/commit/c8bca0bb979b6edba4f71a9c75a30cd73f662970"
+        },
+        {
+          "label": "Focused AMD64 and ARM64 NoGo",
+          "url": "https://app.buildbuddy.io/invocation/23170e27-ddb1-4aa6-9b30-01e067db134d"
         }
       ],
       "refinement": {
@@ -85213,9 +85221,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
-        "nextAction": "Continue the existing #16868 checker revision: model synchronized Go/send/receive memory effects and deduplicate builtin invalidation, then rerun focused NoGo and independent review before public amendment.",
-        "sourceHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-        "observedAt": "2026-12-09T10:45:17.018Z",
+        "nextAction": "Complete independent review of the fork candidate, address findings, then present the exact amendment and range-diff for Tamir source/DCO approval before updating #16868.",
+        "sourceHead": "c8bca0bb979b6edba4f71a9c75a30cd73f662970",
+        "observedAt": "2026-12-09T12:03:33Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85229,7 +85237,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Soundness fix, focused NoGo result, independent review, or new maintainer feedback.",
+        "recheckCondition": "Independent review result, new public feedback, or source change.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85531,10 +85539,18 @@
           "nybidari",
           "ayushr2"
         ],
-        "userDirection": "Continue review rounds; do not stop solely because a third round found code changes."
+        "userDirection": "Continue review rounds; do not stop solely because a third round found code changes.",
+        "currentCandidate": {
+          "head": "c8bca0bb979b6edba4f71a9c75a30cd73f662970",
+          "url": "https://github.com/tamird/gvisor/commit/c8bca0bb979b6edba4f71a9c75a30cd73f662970",
+          "publicHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+          "qualification": "Focused AMD64 and ARM64 Checklocks NoGo passed",
+          "sourceReview": "Independent correctness and simplification reviews in progress; no Tamir approval yet",
+          "dco": "No Signed-off-by trailer on fork-only candidate"
+        }
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Soundness fix, focused NoGo result, independent review, or new maintainer feedback."
+      "recheckCondition": "Independent review result, new public feedback, or source change."
     },
     {
       "id": "branch:go-helper-images",
@@ -197491,5 +197507,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T11:56:56Z"
+  "updatedAt": "2026-12-09T12:03:33Z"
 }
