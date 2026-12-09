@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T00:59:08.330433+00:00",
+    "updatedAt": "2026-12-09T01:30:30.614454+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91587,8 +91587,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-08T21:20:20.347238+00:00",
-      "summary": "Six signal tests passed across both architectures. First Pass 4505 treats assembly as C. With the existing #16597 assembly filter, #18314 matched LLVM, and the landed #18237 FUSE fix applied, native BuildBuddy clang-tidy passed all 383 sources. Agent next action: reuse the assembly filter as a shared prerequisite for #17067 and #16597. Recheck when that prerequisite lands or an approved integration is available.",
+      "updatedAt": "2026-12-09T01:30:30.614454+00:00",
+      "summary": "Six signal tests passed across both architectures. First Pass 4505 feeds systrap assembly compile actions to clang-tidy as C. #18330 filters assembly from lint while retaining its compilation commands; the filter passed clang-tidy on 383 sources in the #17067 overlay. #18330 is an independent required-CI prerequisite for #17067 and remains open.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91762,9 +91762,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
-        "observedAt": "2026-12-08T19:26:56.024310+00:00",
-        "disposition": "Replied in the original linker review thread after incorporating #16522. Generated stubs and offsets match on both architectures; all six signal tests passed.",
-        "nextAction": "Follow Lucas and Rex’s existing requests and the internal-toolchain import.",
+        "observedAt": "2026-12-09T01:30:30.614454+00:00",
+        "disposition": "The signal-stub source is unchanged. Its First Pass clang-tidy failure is addressed by open #18330, verified on an integration overlay.",
+        "nextAction": "Track #18330 through First Pass and review. Once its assembly filter lands, rerun #17067 First Pass at the current head; follow Lucas and Rex’s review requests and the compiler import separately.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91823,10 +91823,10 @@
           "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
           "https://github.com/gvisor/gvisor/pull/17067#discussion_r4846398341"
         ],
-        "recheckCondition": "Native review, required check, import or landing changes.",
+        "recheckCondition": "#18330 passes or merges, its source changes, or #17067 receives feedback or a new CI result.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-08T19:26:56.024310+00:00",
+        "curatedAt": "2026-12-09T01:30:30.614454+00:00",
         "actionableComment": {
           "kind": "review",
           "commentId": "PRR_kwDOB9IlXs8AAAABZMfcOw",
@@ -155780,6 +155780,16 @@
       "to": "branch:plugin-release-staging",
       "type": "depends_on",
       "reason": "The runtime staging target reuses the shared plugin configuration from the plugin build prerequisite."
+    },
+    {
+      "from": "pr:18330",
+      "to": "pr:17067",
+      "type": "depends_on",
+      "reason": "#17067 adds systrap assembly CppCompile actions that clang-tidy treats as C; #18330 filters those actions from lint. This is a required-CI dependency, not a source ancestry dependency.",
+      "evidence": [
+        "https://buildkite.com/gvisor/first-pass/builds/4505",
+        "https://github.com/gvisor/gvisor/pull/18330"
+      ]
     }
   ],
   "investigations": [
@@ -196973,5 +196983,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-09T00:59:08.330433+00:00"
+  "updatedAt": "2026-12-09T01:30:30.614454+00:00"
 }
