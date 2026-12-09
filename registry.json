@@ -73478,13 +73478,13 @@
       "repo": "google/gvisor",
       "number": 16784,
       "ref": "tcp-cookie-window-scale",
-      "head": "d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
+      "head": "b90213102ce960d14acdb99c2f44f3eee3429e70",
       "title": "Preserve TCP window scaling under SYN cookies",
       "url": "https://github.com/google/gvisor/pull/16784",
       "group": "runtime",
       "status": "open",
-      "summary": "The contributor-approved change is open as #16784. On Linux and gVisor all 34 packet cases passed. Each delivered 128 bytes with timestamps and 16 without. The preceding build passed 493 TCP cases and five analyzers.",
-      "updatedAt": "2026-12-08T15:09:26.002339+00:00",
+      "summary": "Public head remains b90213102. Fork revision 174c61c166 fixes the late-cookie scaling review finding and strengthens the existing late-ACK fixture. AMD64 and ARM64 focused tests, both affected NoGo targets, the full AMD64 TCP end-to-end target, and Go formatting pass. The candidate has not been published to the PR.",
+      "updatedAt": "2026-12-09T02:29:20.916429+00:00",
       "evidence": [
         {
           "label": "All five original packet reports",
@@ -73500,23 +73500,18 @@
         }
       ],
       "followup": {
-        "sourceHead": "b90213102ce960d14acdb99c2f44f3eee3429e70",
         "owner": "root",
-        "nextAction": "Consume the late-cookie compatibility and NoGo gates. Extend the existing late-ACK fixture if it still only asserts establishment, then qualify and independently review the final source.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T15:09:26.002339+00:00",
-        "recheckCondition": "The in-flight Bazel qualification exits or the upstream head changes.",
+        "sourceHead": "174c61c166264849de777830e557d139fb35637d",
+        "observedAt": "2026-12-09T02:29:20.916429+00:00",
+        "nextAction": "Assess targeted SYN-cookie performance against same-source A/A stability, complete independent source review, then present the substantive amendment for Tamir review.",
+        "recheckCondition": "Performance evidence, independent findings, public-head change, or new reviewer feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16784",
-          "https://github.com/tamird/gvisor/commit/6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
-          "https://github.com/tamird/gvisor/commit/d09c871fc1d40cdc74317a58fbf3eb6927b3b038",
-          "https://buildkite.com/gvisor/first-pass/builds/1490",
-          "https://github.com/gvisor/gvisor/pull/16784#issuecomment-7507818456",
-          "https://buildkite.com/gvisor/first-pass/builds/4411",
-          "https://github.com/gvisor/gvisor/pull/16784#discussion_r4837664916",
-          "https://github.com/tamird/gvisor/commit/02a29dfda"
-        ],
-        "disposition": "The fork amendment shares cookie peer-scale decoding and applies the original cookie’s receive and send window units after the existing handshake validations."
+          "https://github.com/tamird/gvisor/actions/runs/48212156857",
+          "https://github.com/tamird/gvisor/actions/runs/48212449323",
+          "https://github.com/tamird/gvisor/actions/runs/48212599248",
+          "https://github.com/tamird/gvisor/actions/runs/48213016901",
+          "https://github.com/tamird/gvisor/commit/174c61c166264849de777830e557d139fb35637d"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "6da6fe15fe3eb04c6d95df3fb912abf71250f6c2",
@@ -151487,16 +151482,17 @@
       "url": "https://github.com/keith/buildifier-prebuilt/pull/182",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
-      "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it. Synthetic test removed; supplier CI rerunning.",
+      "updatedAt": "2026-12-09T02:29:20.916429+00:00",
+      "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it; the synthetic test was removed. All 40 supplier CI checks passed on 047537106; maintainer review is outstanding.",
       "followup": {
         "owner": "root",
         "sourceHead": "047537106de6ebc8cd69341edff644f8f7800e60",
-        "nextAction": "Follow supplier CI and Keith review; update gVisor #18342 after release.",
-        "recheckCondition": "Terminal CI or reviewer feedback.",
+        "nextAction": "Follow Keith review; after a supplier release, replace the temporary gVisor patch in #18342.",
+        "recheckCondition": "Maintainer feedback, upstream merge/release, or a check-state change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/48209170340",
-          "https://github.com/tamird/gvisor/actions/runs/48209173831"
+          "https://github.com/tamird/gvisor/actions/runs/48209173831",
+          "https://github.com/keith/buildifier-prebuilt/actions/runs/48209890569"
         ]
       }
     }
