@@ -2980,6 +2980,65 @@ func TestIDMappedMount(t *testing.T) {
 	}
 }
 
+func TestIDMappedMountRequestMatchesContainerSpec(t *testing.T) {
+	mount := specs.Mount{
+		Source:      "/host/source",
+		Destination: "/container/destination",
+		Type:        "bind",
+		Options:     []string{"bind", "idmap", "noatime"},
+		UIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
+		GIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
+	}
+	flags := specutils.OptionsToFlags(mount.Options) | unix.MS_BIND
+	newRPC := func() *goferToHostRPC {
+		return &goferToHostRPC{
+			mounts: []specs.Mount{mount},
+			mountConfs: specutils.GoferMountConfFlags{
+				{Lower: specutils.Lisafs}, // Root filesystem.
+				{Lower: specutils.Lisafs},
+			},
+		}
+	}
+	rpc := newRPC()
+	trustedReq, ok := rpc.authorizeIDMappedMount(&OpenMountArgs{Mount: &mount, Flags: flags})
+	if !ok {
+		t.Fatal("request matching the container specification was rejected")
+	}
+	if trustedReq.Mount != &rpc.mounts[0] {
+		t.Fatal("authorized request did not use the parent-owned mount")
+	}
+	if _, ok := rpc.authorizeIDMappedMount(&OpenMountArgs{Mount: &mount, Flags: flags}); ok {
+		t.Fatal("replayed request matching the container specification was accepted")
+	}
+
+	for name, mutate := range map[string]func(*OpenMountArgs){
+		"source": func(req *OpenMountArgs) {
+			req.Mount.Source = "/host/other"
+		},
+		"mapping": func(req *OpenMountArgs) {
+			req.Mount.UIDMappings[0].HostID = 1
+		},
+		"options": func(req *OpenMountArgs) {
+			req.Mount.Options = append(req.Mount.Options, "rro")
+		},
+		"flags": func(req *OpenMountArgs) {
+			req.Flags |= unix.MS_RDONLY
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			got := mount
+			got.Options = slices.Clone(mount.Options)
+			got.UIDMappings = slices.Clone(mount.UIDMappings)
+			got.GIDMappings = slices.Clone(mount.GIDMappings)
+			req := OpenMountArgs{Mount: &got, Flags: flags}
+			mutate(&req)
+			if err := newRPC().OpenMount(&req, &OpenMountResult{}); err == nil {
+				t.Errorf("OpenMount accepted request differing from the container specification: %+v", req)
+			}
+		})
+	}
+}
+
 func TestIDMappedMountSource(t *testing.T) {
 	kernelVersion, err := hostos.KernelVersion()
 	if err != nil {

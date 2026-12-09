@@ -47,6 +47,9 @@ type goferToHostRPC struct {
 	mu                sync.Mutex
 	openMountRequests chan *openMountRequest
 	goferPID          int
+	mounts            []specs.Mount
+	mountConfs        specutils.GoferMountConfFlags
+	openedIDMapped    []bool
 }
 
 // OpenMountResult is a result of the rpcp.OpenMount call.
@@ -207,21 +210,28 @@ func (rpc *goferToHostRPC) openMountThread() error {
 // OpenMount opens a specified mount and returns a file descriptor to it. It is
 // used when the mount isn't accessible from the gofer user namespace.
 func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult) error {
+	rpc.mu.Lock()
+	defer rpc.mu.Unlock()
+
+	if reqArg == nil || reqArg.Mount == nil {
+		return fmt.Errorf("mount request is missing a mount")
+	}
 	if specutils.IsIDMappedMount(*reqArg.Mount) {
+		trustedReq, ok := rpc.authorizeIDMappedMount(reqArg)
+		if !ok {
+			return fmt.Errorf("id-mapped mount request does not match the container specification")
+		}
 		// Clone the host source before entering the gofer's mount namespace.
 		// Inherited mounts in its user namespace have locked atime flags,
 		// which would prevent applying the requested mount options. Resolving
 		// the source here also keeps gofer mount staging from redirecting it.
-		fd, err := openIDMappedMount(reqArg)
+		fd, err := openIDMappedMount(trustedReq)
 		if err != nil {
 			return err
 		}
 		res.Files = []*os.File{fd}
 		return nil
 	}
-
-	rpc.mu.Lock()
-	defer rpc.mu.Unlock()
 
 	if rpc.openMountRequests == nil {
 		rpc.openMountRequests = make(chan *openMountRequest)
@@ -247,4 +257,44 @@ func (rpc *goferToHostRPC) OpenMount(reqArg *OpenMountArgs, res *OpenMountResult
 	rpc.openMountRequests <- &req
 	err := <-req.done
 	return err
+}
+
+func (rpc *goferToHostRPC) authorizeIDMappedMount(req *OpenMountArgs) (*OpenMountArgs, bool) {
+	mountConfIdx := 1 // Index 0 is the root filesystem.
+	for i := range rpc.mounts {
+		mount := &rpc.mounts[i]
+		if !specutils.HasMountConfig(*mount) {
+			continue
+		}
+		if mountConfIdx >= len(rpc.mountConfs) {
+			return nil, false
+		}
+		mountConf := rpc.mountConfs[mountConfIdx]
+		mountConfIdx++
+		if !mountConf.ShouldUseLisafs() || !specutils.IsIDMappedMount(*mount) {
+			continue
+		}
+		flags := specutils.OptionsToFlags(mount.Options) | unix.MS_BIND
+		if mountConf.ShouldUseOverlayfs() {
+			flags |= unix.MS_RDONLY
+		}
+		matches := flags == req.Flags &&
+			mount.Source == req.Mount.Source &&
+			mount.Destination == req.Mount.Destination &&
+			mount.Type == req.Mount.Type &&
+			slices.Equal(mount.Options, req.Mount.Options) &&
+			slices.Equal(mount.UIDMappings, req.Mount.UIDMappings) &&
+			slices.Equal(mount.GIDMappings, req.Mount.GIDMappings)
+		if matches {
+			if len(rpc.openedIDMapped) == 0 {
+				rpc.openedIDMapped = make([]bool, len(rpc.mounts))
+			}
+			if rpc.openedIDMapped[i] {
+				continue
+			}
+			rpc.openedIDMapped[i] = true
+			return &OpenMountArgs{Mount: mount, Flags: flags}, true
+		}
+	}
+	return nil, false
 }
