@@ -121366,19 +121366,19 @@
       "repo": "google/gvisor",
       "number": 17445,
       "ref": "proposal/dind-exec-deadline",
-      "head": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
-      "title": "Honor the DinD exec deadline",
+      "head": "e5c76567ebe0270266b115e9852d0678db731b63",
+      "title": "Preserve Docker exec output on deadline errors",
       "url": "https://github.com/google/gvisor/pull/17445",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
-      "summary": "The published revision returns completed Docker stdout and stderr alongside read and inspect errors. Its native Linux controls retained output on both cancellation and timeout.",
+      "updatedAt": "2026-12-09T03:58:44Z",
+      "summary": "Rebased on master and removed the image-helper edit already landed in #17836. The remaining approved dockerutil change preserves partial output on stream or exit-status errors. DCO passes and the PR is mergeable; fresh checks and the prior approver’s rereview are pending. A BuildBuddy test stopped at unrelated ambient GCC header errors before execution.",
       "followup": {
         "owner": "root",
-        "sourceHead": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
-        "observedAt": "2026-11-18T10:42:43.629789+00:00",
-        "disposition": "The maintainer closed the old exact export and requested source DCO certification. The standing-authorized sign-off amendment is published with identical tree, parents, original author/date and original message body. DCO passes on the exact new source head. First Pass and Go generation are still running; no terminal source failure was observed in the bounded check. Exact-head First Pass and GitHub/DCO checks now pass; the PR remains open, mergeable and unmerged. Earlier failed automatic attempts remain recorded in currentCI.",
-        "nextAction": "Follow existing human review and import obligations; exact-head First Pass and GitHub/DCO checks passed. Preserve the recorded failed automatic attempts and their passing retries; no merge, new approval or performance waiver is implied.",
+        "sourceHead": "e5c76567ebe0270266b115e9852d0678db731b63",
+        "observedAt": "2026-12-09T03:58:44Z",
+        "disposition": "Rebased on master and removed the image-helper edit already landed in #17836. The remaining approved dockerutil change preserves partial output on stream or exit-status errors. DCO passes and the PR is mergeable; fresh checks and the prior approver’s rereview are pending. A BuildBuddy test stopped at unrelated ambient GCC header errors before execution.",
+        "nextAction": "Follow exact-head public checks and aaltinaydev’s re-review; investigate a source failure if one appears. The prior Docker image control passed on the older source, while the latest BuildBuddy attempt never reached the test.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17445",
           "https://github.com/google/gvisor/pull/17445#pullrequestreview-5881337735",
@@ -121386,9 +121386,12 @@
           "https://github.com/google/gvisor/pull/17445#issuecomment-6975578168",
           "https://github.com/tamird/gvisor/commit/94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
           "https://buildkite.com/gvisor/first-pass/builds/1687",
-          "https://github.com/gvisor/gvisor/actions/runs/44286110197"
+          "https://github.com/gvisor/gvisor/actions/runs/44286110197",
+          "https://github.com/tamird/gvisor/commit/e5c76567ebe0270266b115e9852d0678db731b63",
+          "https://github.com/gvisor/gvisor/pull/17445#issuecomment-7539789689",
+          "https://app.buildbuddy.io/invocation/83b28325-7bd2-494c-a49e-88f4785b0331"
         ],
-        "recheckCondition": "Current-head CI changes or becomes terminal, maintainer integration/new feedback, an actual new import, source movement or acknowledgement approval.",
+        "recheckCondition": "Exact-head CI terminal result, reviewer response, or maintainer import event.",
         "dcoCoordinationHistory": [
           {
             "sourceHead": "4cd80a062199ce7ddab3e8e73e6e05900a09f530",
@@ -121398,38 +121401,22 @@
           }
         ],
         "currentCI": {
-          "observedAt": "2026-11-18T12:12:59.828888+00:00",
-          "pr": 17445,
-          "exactHead": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
+          "observedAt": "2026-12-09T03:58:44Z",
+          "exactHead": "e5c76567ebe0270266b115e9852d0678db731b63",
           "state": "open",
           "mergeable": true,
-          "merged": false,
-          "mergedAt": null,
-          "feedbackSince": "2026-11-18T10:53:50Z",
-          "newFeedback": [],
           "DCO": "SUCCESS",
-          "firstPass": {
-            "build": 1687,
-            "state": "passed",
-            "failedAttempts": [
-              {
-                "job": "01a1ee37-a1e4-4804-8b84-9c0c29fa5b85",
-                "target": "//runsc/container:container_test",
-                "actualFailure": "TestCheckpointRestoreHostinet/systrap: NEW_TCP_WRITE missing; /kvm: setup hostinet-sr.log missing",
-                "retry": "passed"
-              }
-            ],
-            "sourceHeadVerifiedByHelper": true
-          },
-          "GitHubChecks": "all SUCCESS",
-          "receipt": "own-dco-and-15181-20261118T121259Z.json"
+          "GitHubChecks": "PENDING",
+          "firstPass": "PENDING",
+          "qualificationLimitation": "BuildBuddy 83b28325 stopped before test execution on ambient GCC headers"
         },
         "pendingAcknowledgement": {
-          "state": "awaiting contributor approval",
-          "sourceHead": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
-          "body": "Added the DCO sign-off to the source commit; the code is unchanged. DCO now passes.\n\nPosted by Codex on behalf of @tamird.",
+          "state": "completed",
+          "sourceHead": "e5c76567ebe0270266b115e9852d0678db731b63",
+          "body": "Rebased on master. #17836 already switched the image helper to Container.Exec, so this PR now changes only how dockerutil returns output read before an error. The current commit is signed off and DCO passes. The focused BuildBuddy test stopped at an ambient GCC header error before test execution; fresh PR checks are running.\n\nPosted by Codex on behalf of @tamird.",
           "humanRequestURL": "https://github.com/google/gvisor/pull/17445#issuecomment-6975578168",
-          "posted": false
+          "posted": true,
+          "url": "https://github.com/gvisor/gvisor/pull/17445#issuecomment-7539789689"
         },
         "curatedAt": "2026-11-18T12:19:41.750038+00:00",
         "ciHistory": [
@@ -121445,6 +121432,33 @@
             "goGenerateURL": "https://github.com/gvisor/gvisor/actions/runs/44286110197",
             "goGenerateState": "running",
             "limits": "No full CI clearance; additional failures remain possible."
+          },
+          {
+            "observedAt": "2026-11-18T12:12:59.828888+00:00",
+            "pr": 17445,
+            "exactHead": "94c7a5be59a53b5bb8dd4221a12b51e60fca2409",
+            "state": "open",
+            "mergeable": true,
+            "merged": false,
+            "mergedAt": null,
+            "feedbackSince": "2026-11-18T10:53:50Z",
+            "newFeedback": [],
+            "DCO": "SUCCESS",
+            "firstPass": {
+              "build": 1687,
+              "state": "passed",
+              "failedAttempts": [
+                {
+                  "job": "01a1ee37-a1e4-4804-8b84-9c0c29fa5b85",
+                  "target": "//runsc/container:container_test",
+                  "actualFailure": "TestCheckpointRestoreHostinet/systrap: NEW_TCP_WRITE missing; /kvm: setup hostinet-sr.log missing",
+                  "retry": "passed"
+                }
+              ],
+              "sourceHeadVerifiedByHelper": true
+            },
+            "GitHubChecks": "all SUCCESS",
+            "receipt": "own-dco-and-15181-20261118T121259Z.json"
           }
         ]
       },
@@ -121585,7 +121599,8 @@
         "result": "equivalent",
         "method": "stable-patch-id",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
-      }
+      },
+      "recheckCondition": "Exact-head CI terminal result, reviewer response, or maintainer import event."
     },
     {
       "id": "pr:17446",
