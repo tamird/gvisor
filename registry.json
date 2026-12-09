@@ -151351,13 +151351,13 @@
       "group": "runtime",
       "status": "open",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
-      "summary": "Ayush raised five exact-head findings: mount propagation, inherited namespace mount locks, policy-capture race, cgroup-v2 test setup, and a weak authorization assertion. The public head remains unchanged; security and test corrections are required before this PR is ready.",
+      "updatedAt": "2026-12-09T05:05:47.110350+00:00",
+      "summary": "Security review found the current host-clone path loses kernel mount locks on inherited read-only, device, suid, executable, atime, and covered-child mounts; a shared source can also retain host propagation. A recursive slave conversion fixes propagation only. The protected-view path preserves locks but rejects conflicting atime flags. The PR is held pending a closure decision or a separately reviewed redesign.",
       "followup": {
         "owner": "root",
         "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Investigate the mount security boundaries and policy-capture race first; revise the owned PR, then fix the two test findings and qualify the exact head before replying.",
-        "recheckCondition": "Verified design/source amendment and targeted qualification.",
+        "nextAction": "Await Tamir decision on closing #18313. Do not publish the current host-clone design; if closure is approved, post the concise security rationale and close the PR. A replacement requires a separate security-qualified namespace-copy design.",
+        "recheckCondition": "Tamir closure decision or demonstrably safe alternative with kernel-lock and propagation evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
@@ -151386,6 +151386,22 @@
         {
           "label": "New exact-head reviewer finding",
           "url": "https://github.com/gvisor/gvisor/pull/18313#discussion_r4851626309"
+        },
+        {
+          "label": "Reviewer finds lost inherited mount locks",
+          "url": "https://github.com/gvisor/gvisor/pull/18313#discussion_r4851626321"
+        },
+        {
+          "label": "Reviewer finds host propagation",
+          "url": "https://github.com/gvisor/gvisor/pull/18313#discussion_r4851626309"
+        },
+        {
+          "label": "Linux v6.6 namespace copy and mount attachment",
+          "url": "https://raw.githubusercontent.com/torvalds/linux/v6.6/fs/namespace.c"
+        },
+        {
+          "label": "Linux shared-subtree propagation semantics",
+          "url": "https://docs.kernel.org/filesystems/sharedsubtree.html"
         }
       ],
       "settledReviews": [
@@ -151403,7 +151419,16 @@
           "observedAt": "2026-12-09T00:59:08.330433+00:00",
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+        "url": "https://github.com/google/gvisor/pull/18313",
+        "title": "Close unsafe host-clone proposal #18313",
+        "summary": "Approve closing this synthetic compatibility PR while retaining the protected mount path.",
+        "body": "Linux applies inherited mount locks when copying a mount namespace into a new user namespace. #18313 clones in the host namespace and attaches that mount later, which does not apply those locks to the source. A shared source may also propagate mounts toward the host. Converting it to slave addresses only propagation. The protected gofer-namespace opener preserves the security boundary but may reject requested atime options.\n\nI recommend closing #18313 rather than shipping a host clone. A future design would need to set atime before a protected namespace copy and verify the resulting locks. This is a source-based security assessment, not an exploit reproduction.\n\nhttps://github.com/gvisor/gvisor/pull/18313#discussion_r4851626321\nhttps://raw.githubusercontent.com/torvalds/linux/v6.6/fs/namespace.c\nhttps://docs.kernel.org/filesystems/sharedsubtree.html"
+      }
     },
     {
       "id": "pr:18342",
