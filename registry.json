@@ -91548,8 +91548,8 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-09T01:30:30.614454+00:00",
-      "summary": "Six signal tests passed across both architectures. First Pass 4505 feeds systrap assembly compile actions to clang-tidy as C. #18330 filters assembly from lint while retaining its compilation commands; the filter passed clang-tidy on 383 sources in the #17067 overlay. #18330 is an independent required-CI prerequisite for #17067 and remains open.",
+      "updatedAt": "2026-12-09T04:51:35.881920+00:00",
+      "summary": "Six signal tests passed across both architectures. First Pass 4505 fed systrap assembly to clang-tidy as C. #18330 filters assembly while retaining its compile commands and passed First Pass 4657; Ayush independently reproduced the failure and was directed to that fix. #17067 remains dependent on #18330 landing for lint CI.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91682,6 +91682,10 @@
         {
           "label": "Matched LLVM lint with assembly filter and landed FUSE fix (383 sources)",
           "url": "https://app.buildbuddy.io/invocation/7f599f0a-f02a-488e-9c23-b9b8c8560ff0"
+        },
+        {
+          "label": "Reply to Ayush identifying the independent lint fix",
+          "url": "https://github.com/gvisor/gvisor/pull/17067#discussion_r4851765460"
         }
       ],
       "settledReviews": [
@@ -91724,8 +91728,8 @@
         "owner": "root",
         "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
         "observedAt": "2026-12-09T01:30:30.614454+00:00",
-        "disposition": "The signal-stub source is unchanged. Its First Pass clang-tidy failure is addressed by open #18330, verified on an integration overlay.",
-        "nextAction": "Track #18330 through First Pass and review. Once its assembly filter lands, rerun #17067 First Pass at the current head; follow Lucas and Rex’s review requests and the compiler import separately.",
+        "disposition": "Source head 528aa17b5b is unchanged. Ayush reproduced the exact lint failure; open #18330 fixes it and passes First Pass 4657.",
+        "nextAction": "Follow #18330 reviews and landing. Then rerun #17067 First Pass at its current head; follow existing native reviewer requests and compiler import separately.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91784,7 +91788,7 @@
           "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
           "https://github.com/gvisor/gvisor/pull/17067#discussion_r4846398341"
         ],
-        "recheckCondition": "#18330 passes or merges, its source changes, or #17067 receives feedback or a new CI result.",
+        "recheckCondition": "Reviewer feedback, #18330 landing, or #17067 source/check change.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-09T01:30:30.614454+00:00",
@@ -151327,17 +151331,17 @@
       "url": "https://github.com/google/gvisor/pull/18330",
       "head": "fe45f5b5901e43606af4beb93097087331a6c20f",
       "ref": "review/clang-tidy-skip-assembly",
-      "updatedAt": "2026-12-09T04:35:10Z",
+      "updatedAt": "2026-12-09T04:51:35.881920+00:00",
       "status": "open",
-      "summary": "The patch-identical rebase at fe45f5b590 passes exact-head First Pass 4657, DCO and GitHub checks. The PR is mergeable; Ryan and Etienne are requested, with no current approval. #17067 still needs this assembly filter to land before its clang-tidy CI can clear.",
+      "summary": "Patch-identical rebase fe45f5b590 passes First Pass 4657 and exact-head GitHub/DCO checks. Ryan, Etienne and Ayush are natively requested; Ayush independently reproduced the #17067 clang-tidy failure. #17067 needs this filter to land for its lint CI.",
       "followup": {
         "owner": "root",
         "sourceHead": "fe45f5b5901e43606af4beb93097087331a6c20f",
-        "nextAction": "Follow Ryan and Etienne’s native review requests. After #18330 lands, rerun #17067 First Pass on its then-current source and advance the LLVM compiler prerequisite.",
+        "nextAction": "Follow Ryan, Etienne and Ayush native review requests. After #18330 lands, rerun #17067 First Pass at its then-current head.",
         "recheckCondition": "Reviewer feedback, #18330 landing, or source/check change.",
         "stage": "Exact-head First Pass 4657 and GitHub/DCO checks passed; awaiting reviewer response and landing.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
-        "observedAt": "2026-12-09T04:35:10Z"
+        "observedAt": "2026-12-09T04:51:35.881920+00:00"
       },
       "evidence": [
         {
