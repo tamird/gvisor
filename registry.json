@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T01:30:30.614454+00:00",
+    "updatedAt": "2026-12-09T05:52:06.607503+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -151215,21 +151215,41 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T05:00:31.480548+00:00",
-      "status": "open",
-      "summary": "Ayush found six SupportedDrivers releases absent from the source index, repeated 20.05 GB checksum reads due to external tagging, and a README update command that omits unqualified parent versions. The public head remains unchanged.",
+      "updatedAt": "2026-12-09T05:52:06.607503+00:00",
+      "status": "Fork amendment under ABI qualification",
+      "summary": "The fork amendment ef43e7a19c adds six public driver source pins, module imports and audited licenses; caches the 20 GB installer check; fixes the update instructions; and keeps license queries usable on native Bazel and Docker-backed hosts. The remote license test and catalog verification passed. The public PR head is unchanged. The ABI test is running with the carried hermetic LLVM toolchain after the worker GCC produced absolute-path include failures.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
-        "nextAction": "Regenerate the missing pins/imports/licensing records, make the checksum test cacheable with explicit upstream recheck instructions, correct the README update command, then qualify and review the amendment.",
-        "recheckCondition": "Completed source amendment and affected ABI/checksum validation.",
-        "stage": "First Pass ABI tests found new supported drivers missing from the source index. The canonical updater is running.",
-        "curatedAt": "2026-12-08T22:55:41.659862+00:00"
+        "sourceHead": "ef43e7a19c",
+        "nextAction": "Consume the single hermetic LLVM ABI test result, then request Tamir’s source review of the one-commit amendment; add DCO and update #18332 only after approval.",
+        "recheckCondition": "Hermetic LLVM ABI invocation fccc42dc completes or receives a concrete failure.",
+        "stage": "Canonical pin generation and license fetch passed; focused license test and catalog verification passed; independent amendment review cleared.",
+        "curatedAt": "2026-12-09T05:52:06.607503+00:00"
       },
       "evidence": [
         {
           "label": "New exact-head reviewer finding",
           "url": "https://github.com/gvisor/gvisor/pull/18332#discussion_r4851534923"
+        },
+        {
+          "label": "One-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/ef43e7a19c"
+        },
+        {
+          "label": "Canonical pins",
+          "url": "https://app.buildbuddy.io/invocation/e0d50546-7268-4937-a9c8-7becf1cf4bc3"
+        },
+        {
+          "label": "License audit and tidy",
+          "url": "https://app.buildbuddy.io/invocation/bd8120d3-26a8-4369-859d-693be7e40e5e"
+        },
+        {
+          "label": "Final license test and catalog verification",
+          "url": "https://app.buildbuddy.io/invocation/0cadbd82-ea0e-4ecc-9c87-11c5a50423a8"
+        },
+        {
+          "label": "Hermetic LLVM ABI run",
+          "url": "https://app.buildbuddy.io/invocation/fccc42dc-2ede-44e8-b217-7f39c09e91db"
         }
       ]
     },
