@@ -148742,13 +148742,29 @@
       "title": "Recover Bazel test output omitted by CI",
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
-      "status": "open",
+      "status": "Tamir review requested",
       "updatedAt": "2026-12-08T19:50:44.907814+00:00",
-      "summary": "Zach approved. Konstantin and Ryan are requested. Buildkite and the maintainer approval check are pending.",
+      "summary": "Ayush found two gaps in --logs: cached Bazel failure summaries were missed, and automatic test-log downloads were unbounded. One-commit fork amendment 9619a0927b fixes both. Focused Bazel test and replay of the cited public failure passed; public #18236 remains at f637287999 pending Tamir's review.",
       "evidence": [
         {
           "label": "Verified native publication",
           "url": "https://github.com/gvisor/gvisor/pull/18236"
+        },
+        {
+          "label": "Reviewer findings",
+          "url": "https://github.com/gvisor/gvisor/pull/18236#discussion_r4851454398"
+        },
+        {
+          "label": "Bounded-download finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18236#discussion_r4851454407"
+        },
+        {
+          "label": "One-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/9619a0927b46b8d04485dbd5c13b54a172a1e18b"
+        },
+        {
+          "label": "Public failure replayed",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/53678#01a1adda-c906-4b1a-9892-62c1f2adc405"
         }
       ],
       "followup": {
@@ -148768,8 +148784,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Follow existing native checks and reviewer requests.",
-        "recheckCondition": "A required check or reviewer decision changes.",
+        "nextAction": "After Tamir reviews the exact amendment, add DCO, update public #18236, reply to Ayush's two findings, re-request review, and follow CI.",
+        "recheckCondition": "Tamir source decision, new reviewer feedback, or public head change.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
@@ -148779,12 +148795,22 @@
           "FirstPass": "PENDING at owner handoff",
           "provenance": "Root native exact-head readback; no mirrored observation"
         },
-        "disposition": "Zach approved. Konstantin and Ryan are requested. Buildkite and the maintainer approval check are pending.",
+        "disposition": "The previous public head had Zach's approval. Ayush's two findings require a new source review; 9619a0927b is qualified locally and published only on the fork.",
         "nativeReviewRequests": [
           "konstantin-s-bogom",
           "relkochta"
         ],
         "observedAt": "2026-12-08T19:50:44.907814+00:00"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9619a0927b46b8d04485dbd5c13b54a172a1e18b",
+        "baseHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+        "url": "https://github.com/tamird/gvisor/commit/9619a0927b46b8d04485dbd5c13b54a172a1e18b",
+        "title": "Review #18236 cached-status and bounded-log amendment",
+        "summary": "Approve the one-commit amendment addressing Ayush's two review findings.",
+        "body": "The reader now recognizes Bazel's (N/M cached) failure line and stops automatic test.log downloads after 4 MiB, recording a per-target error while retaining the link. The existing fixture covers both findings, and a direct HTTP test checks the bounded read. The Bazel test passed; a Bazel-built replay of Pipeline 53678 recovered its container_test failure. Independent reviews found no remaining blocker. Full candidate CI is pending; the public PR is unchanged.\n\ngit range-diff f637287999^! 9619a0927b^!"
       }
     },
     {
