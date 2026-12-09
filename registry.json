@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:14:20.090Z",
+    "updatedAt": "2026-12-09T10:16:58.079Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-09T10:14:20.090Z",
+    "registryDate": "2026-12-09T10:16:58.079Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -91537,7 +91537,7 @@
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-09T04:51:35.881920+00:00",
+      "updatedAt": "2026-12-09T10:16:58.079Z",
       "summary": "Six signal tests passed across both architectures. First Pass 4505 fed systrap assembly to clang-tidy as C. #18330 filters assembly while retaining its compile commands and passed First Pass 4657; Ayush independently reproduced the failure and was directed to that fix. #17067 remains dependent on #18330 landing for lint CI.",
       "evidence": [
         {
@@ -91899,7 +91899,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "root / existing Systrap native stub workstream"
       },
-      "recheckCondition": "#16522 or its export advances, or the public source or conflict changes.",
+      "recheckCondition": "#18330 lands or changes; #16522/export advances; or #17067 source, CI or reviewer feedback changes.",
       "sourceConflict": {
         "sourceHead": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
         "owner": "root",
