@@ -151442,26 +151442,22 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
-      "status": "revision in progress",
-      "summary": "Tamir requested network-free tests. The prior checksum test fetched NVIDIA installers; the reduced patch removes it from the parity suite while retaining offline downloader unit tests. Remote test is running.",
+      "updatedAt": "2026-12-09T11:14:36.956Z",
+      "status": "Tamir source review requested",
+      "summary": "Revised fork amendment removes the live 20 GB NVIDIA installer checksum test from the parity suite. The ABI test uses declared SHA-pinned archives; production installation still rejects hash mismatches. Offline downloader test passed; parity target analysis passed. A fresh combined ABI run stopped during local LLVM compilation before testing; the same ABI source passed on the prior candidate.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
-        "nextAction": "Finish the network-free parity and downloader test, review the reduced amendment, then replace the stale ef43e7a19 decision with a new exact candidate.",
-        "recheckCondition": "Remote test completes or source review finds an issue.",
+        "sourceHead": "030220de03c554355e2f4b12e91233f238c8fb66",
+        "nextAction": "After Tamir reviews this exact amendment, add DCO, update #18332, reply to Ayush’s three threads, re-request review and follow CI.",
+        "recheckCondition": "Tamir decision, new review feedback, or public head change.",
         "stage": "Independent review cleared. Final licensecheck test/verify and full ABI test passed.",
         "curatedAt": "2026-12-09T06:13:52.748699+00:00",
-        "observedAt": "2026-12-09T11:09:08.005Z"
+        "observedAt": "2026-12-09T11:14:36.956Z"
       },
       "evidence": [
         {
           "label": "New exact-head reviewer finding",
           "url": "https://github.com/gvisor/gvisor/pull/18332#discussion_r4851534923"
-        },
-        {
-          "label": "One-commit fork amendment",
-          "url": "https://github.com/tamird/gvisor/commit/ef43e7a19c"
         },
         {
           "label": "Canonical pins",
@@ -151490,8 +151486,34 @@
         {
           "label": "Default worker GCC absolute-include failure before ABI test",
           "url": "https://app.buildbuddy.io/invocation/ce1374fc-8d5b-4cef-bfb9-0d1b66a73989"
+        },
+        {
+          "label": "Revised one-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/030220de03c554355e2f4b12e91233f238c8fb66"
+        },
+        {
+          "label": "Offline downloader unit test passed",
+          "url": "https://app.buildbuddy.io/invocation/e0acf029-0f54-4d30-840b-c10a54bf5717"
+        },
+        {
+          "label": "Parity label analysis",
+          "url": "https://app.buildbuddy.io/invocation/eeb0f2da-189d-4ff1-ae48-58ef37eb0978"
+        },
+        {
+          "label": "Fresh combined ABI run stopped in LLVM build",
+          "url": "https://app.buildbuddy.io/invocation/c8f4b007-0f52-467b-910c-fa24d4a8b814"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "030220de03c554355e2f4b12e91233f238c8fb66",
+        "baseHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
+        "url": "https://github.com/tamird/gvisor/commit/030220de03c554355e2f4b12e91233f238c8fb66",
+        "title": "Review #18332 offline parity amendment",
+        "summary": "Use SHA-pinned source archives for the ABI test and remove its live installer-download check.",
+        "body": "The parity label is a single go_test. Its action has no network access; a cold Bazel fetch still downloads the pinned source archives. Removing the separate live installer test loses automatic comparison against current NVIDIA .run bytes and 404s. Production installation rejects a hash mismatch, and the downloader’s offline unit test passed. The full ABI test passed on the prior candidate with identical test source and inputs; this fresh run stopped during LLVM compilation before testing.\n\nhttps://app.buildbuddy.io/invocation/e0acf029-0f54-4d30-840b-c10a54bf5717\nhttps://app.buildbuddy.io/invocation/eeb0f2da-189d-4ff1-ae48-58ef37eb0978\n\n```sh\ngit range-diff 0e5abdfd94^! 030220de03^!\n```"
+      }
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -197430,5 +197452,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T11:09:08.005Z"
+  "updatedAt": "2026-12-09T11:14:36.956Z"
 }
