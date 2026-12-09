@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T09:07:41.311918+00:00",
+    "updatedAt": "2026-12-09T10:14:20.090Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-08T01:01:10.430Z",
+    "registryDate": "2026-12-09T10:14:20.090Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -86920,7 +86920,7 @@
       "title": "Keep the MTU on each veth endpoint",
       "url": "https://github.com/google/gvisor/pull/16957",
       "group": "runtime",
-      "summary": "The fork candidate fixes implicit-peer MTU initialization and drops oversized frames at the receiving veth. The tagged and untagged boundary test executed and passed on native Linux and systrap using a capable BuildBuddy RBE worker. The ordinary remote runner lacks CAP_NET_ADMIN and silently skips the native case; its green result is not validation. Controlled forwarding performance and final independent review remain open.",
+      "summary": "One-commit fork amendment d32c39b8a1 fixes implicit-peer MTU and oversized forwarded frames, with an atomic per-endpoint limit. Native and systrap tagged boundary tests executed and passed on capable RBE workers; both ISA builds and owning Go/NoGo checks passed. The corrected matched forwarding benchmark remains inconclusive because same-source A/A drift exceeds the candidate difference. Source review is ready; public amendment remains held.",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -86973,16 +86973,36 @@
         {
           "label": "Native Linux and systrap tagged boundary, both executed",
           "url": "https://app.buildbuddy.io/invocation/d0f19f09-31c4-45ce-ab85-483f180ebac3"
+        },
+        {
+          "label": "Current fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/d32c39b8a1e66f16e41aeb3c54ab665d62503b17"
+        },
+        {
+          "label": "Final tagged boundary native and systrap",
+          "url": "https://app.buildbuddy.io/invocation/a1482ce5-2d25-467a-bc77-ac5029543a20"
+        },
+        {
+          "label": "Final ARM64 C++ and runsc build",
+          "url": "https://github.com/tamird/gvisor/actions/runs/48277721257"
+        },
+        {
+          "label": "Corrected paired forwarding benchmark",
+          "url": "https://app.buildbuddy.io/invocation/b9ec96c6-4acf-4011-81c5-a6972064f164"
+        },
+        {
+          "label": "Pinned same-source A/A control",
+          "url": "https://app.buildbuddy.io/invocation/7cf0ad68-5726-47fc-a28c-73e9265761ba"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-09T09:07:41.311918+00:00",
+      "updatedAt": "2026-12-09T10:14:20.090Z",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
-        "observedAt": "2026-12-08T20:43:33.578274+00:00",
-        "disposition": "Functional veth boundary qualified on a capable RBE worker; source amendment is still on the fork.",
-        "nextAction": "Establish same-source A/A stability for veth forwarding, then compare the candidate and obtain final independent review before presenting the amendment to Tamir.",
+        "observedAt": "2026-12-09T10:14:20.090Z",
+        "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
+        "nextAction": "Obtain Tamir’s source review through the live card. Preserve the performance hold; use an isolated worker or another concrete new control before publishing a performance claim or public amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -87055,7 +87075,7 @@
           "https://app.buildbuddy.io/invocation/f3df7671-9075-4139-bfe1-c0c158b126e3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Performance control result, reviewer feedback, or a change to the public PR head.",
+        "recheckCondition": "Tamir’s source review, a changed performance control on an isolated worker, or a new public PR head/reviewer finding.",
         "base": "53e36ddeb73d8176d7ee2c40c5c8afc3b7030cda",
         "curatedAt": "2026-12-08T21:02:36.679323+00:00",
         "candidate": {
@@ -87243,7 +87263,7 @@
           "nextAction": "Follow actual new-head CI and substantive review/lifecycle events. Source amendment approval is fulfilled; preserve independent performance and import conditions.",
           "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4"
         },
-        "stage": "Fork amendment functionally qualified; performance and independent review open.",
+        "stage": "Source review ready; performance gate open.",
         "implicitPeerMtu": {
           "head": "7709c10350",
           "nativeLinux": "https://app.buildbuddy.io/invocation/9d9b156e-82a8-43ee-9965-0a3122f6f995",
@@ -87268,9 +87288,16 @@
             "nativeSkipCaveat": "Local BuildBuddy runner lacks CAP_NET_ADMIN; qualifying invocation used --config=rbe and a capable Firecracker worker."
           }
         },
-        "candidateHead": "5e01a08797b0a56b9f36579d8b62b066a1dd85d1",
+        "candidateHead": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
         "qualificationSourceHead": "1e5b5b5ffa366e10a2f4d9fecefc92c801ee467b",
-        "qualificationAt": "2026-12-09T09:07:41.311918+00:00"
+        "qualificationAt": "2026-12-09T10:14:20.090Z",
+        "performanceControl": {
+          "baseline": "https://github.com/tamird/gvisor/commit/239deb5795e2d080d35a39a3bdcac6ffe562a247",
+          "candidate": "https://github.com/tamird/gvisor/commit/2cc1d20fe1acab0971fc75f841c124cac5ff93cc",
+          "paired": "https://app.buildbuddy.io/invocation/b9ec96c6-4acf-4011-81c5-a6972064f164",
+          "affinityAA": "https://app.buildbuddy.io/invocation/7cf0ad68-5726-47fc-a28c-73e9265761ba",
+          "result": "Corrected Ethernet-header path: paired baseline 1235.5 ns, candidate 1227 ns; baseline visits drifted 3.3%. Pinned A/A differed 10.3%. Inconclusive; no speedup or no-regression claim."
+        }
       },
       "refinement": {
         "before": {
@@ -87368,7 +87395,17 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
       },
-      "recheckCondition": "Performance control result, reviewer feedback, or a change to the public PR head."
+      "recheckCondition": "Tamir’s source review, a changed performance control on an isolated worker, or a new public PR head/reviewer finding.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
+        "baseHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
+        "url": "https://github.com/tamird/gvisor/commit/d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
+        "title": "Review #16957 veth MTU amendment",
+        "summary": "Review the complete one-commit source revision; publication remains held on stable forwarding performance evidence.",
+        "body": "The amendment fixes the implicit peer MTU and rejects frames above the receiving endpoint limit. It stores each limit atomically for forwarding. Native and systrap tagged boundary tests, affected Go/NoGo checks, and AMD64/ARM64 C++ builds passed. Independent security, correctness, testing, and performance reviews found no remaining source issue. The corrected Ethernet-header benchmark is inconclusive: same-source drift exceeds the candidate difference. This asks for source review, not publication while the performance gate is open.\n\ngit range-diff 299a4bf8f^! d32c39b8a^!"
+      }
     },
     {
       "id": "pr:16958",
