@@ -3848,6 +3848,42 @@ TEST(NetlinkRouteTest, VethDropsFramesAbovePeerMtu) {
     ASSERT_THAT(recv(recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
                 SyscallSucceedsWithValue(ETH_HLEN + payload_size));
   }
+
+  // Check the receiving limit when the Ethernet frame carries a VLAN tag.
+  eth.h_proto = htons(ETH_P_8021Q);
+  memcpy(frame, &eth, sizeof(eth));
+  const uint16_t inner_protocol = htons(kProtocol);
+  memcpy(frame + ETH_HLEN + sizeof(uint16_t), &inner_protocol,
+         sizeof(inner_protocol));
+  const FileDescriptor tagged_recv_fd = ASSERT_NO_ERRNO_AND_VALUE(
+      Socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ALL)));
+  addr.sll_protocol = htons(ETH_P_ALL);
+  addr.sll_ifindex = receiver.index;
+  ASSERT_THAT(bind(tagged_recv_fd.get(), reinterpret_cast<sockaddr*>(&addr),
+                   sizeof(addr)),
+              SyscallSucceeds());
+  addr.sll_ifindex = sender.index;
+  addr.sll_protocol = htons(kProtocol);
+  auto send_tagged_frame = [&](int payload_size) {
+    return sendto(send_fd.get(), frame,
+                  ETH_HLEN + kVlanHeadroom + payload_size, 0,
+                  reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
+  };
+  ASSERT_THAT(send_tagged_frame(kPeerMtu),
+              SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom + kPeerMtu));
+  ASSERT_THAT(send_tagged_frame(kPeerMtu + 1),
+              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom +
+                                            kPeerMtu + 1),
+                    SyscallFailsWithErrno(ENOBUFS)));
+  struct pollfd poll_fd = {.fd = tagged_recv_fd.get(), .events = POLLIN};
+  ASSERT_THAT(poll(&poll_fd, 1, 5000), SyscallSucceedsWithValue(1));
+  // The receive path may strip the VLAN tag before packet-socket delivery.
+  ASSERT_THAT(recv(tagged_recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
+              AnyOf(SyscallSucceedsWithValue(ETH_HLEN + kPeerMtu),
+                    SyscallSucceedsWithValue(ETH_HLEN + kVlanHeadroom +
+                                            kPeerMtu)));
+  EXPECT_THAT(recv(tagged_recv_fd.get(), frame, sizeof(frame), MSG_DONTWAIT),
+              SyscallFailsWithErrno(EAGAIN));
 }
 
 TEST(NetlinkRouteTest, DeleteRouteRemovesFirstMatchOnly) {
