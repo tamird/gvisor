@@ -197443,10 +197443,10 @@
       "status": "active",
       "owner": "root",
       "group": "bazel",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "#18334 exposed an ODR mismatch when one test uses C++20 while its pinned Abseil dependency uses C++17. Evaluate a consistent repo-wide dialect after hermetic LLVM adoption.",
-      "nextStep": "Verify the hermetic LLVM adoption path and test a single Bazel C++20 toolchain setting across gVisor and Abseil dependencies; identify incompatible targets and compile/runtime costs before proposing a change.",
-      "recheckCondition": "Hermetic LLVM adoption advances or a bounded C++20 toolchain preflight produces evidence.",
+      "updatedAt": "2026-12-09T11:24:49.460Z",
+      "summary": "The mixed-dialect #18334 finding is real: current .bazelrc globally selects C++17 for target and host actions, while its pidfd-only C++20 flag changed the Abseil definition seen by one translation unit. Abseil requires dialect-affecting flags across the whole build. Hermetic compiler adoption is still fork-only at 87cfd11a4 and uses older LLVM 0.8.24 than current master’s 0.8.27; refresh that prerequisite before qualifying C++20.",
+      "nextStep": "After the hermetic compiler replacement reaches current master, change global target and host C++ dialect together. Preflight the pidfd/Abseil link and C++ test matrix on a remote runner; inspect the freestanding vDSO/RSEQ overrides separately, and measure any build/runtime impact before proposal.",
+      "recheckCondition": "Compiler adoption/refresh delivers a current-base candidate, or a focused C++20 preflight on that source finishes.",
       "evidence": [
         {
           "label": "Closed mixed-dialect PR",
@@ -197455,6 +197455,14 @@
         {
           "label": "Ayush ODR finding",
           "url": "https://github.com/gvisor/gvisor/pull/18334#discussion_r4851722631"
+        },
+        {
+          "label": "Abseil global dialect guidance",
+          "url": "https://github.com/abseil/abseil-cpp/blob/master/FAQ.md#how-do-i-set-the-c-dialect-used-to-build-abseil"
+        },
+        {
+          "label": "Current fork-only compiler replacement",
+          "url": "https://github.com/tamird/gvisor/commit/87cfd11a48dbc80beffc410423856d1092442916"
         }
       ],
       "findings": []
@@ -197478,5 +197486,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T11:16:27.074Z"
+  "updatedAt": "2026-12-09T11:24:49.460Z"
 }
