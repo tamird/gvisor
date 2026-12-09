@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T00:48:30.030218+00:00",
+    "updatedAt": "2026-12-09T00:59:08.330433+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -151407,32 +151407,21 @@
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
       "status": "open",
-      "head": "cfd4f8d339985389b03a6f9ce59af22f517828d4",
-      "updatedAt": "2026-12-09T00:43:06.628867+00:00",
-      "summary": "Security hold: the published RPC accepts a gofer-selected host source. A one-commit amendment binds privileged ID-mapped mount opens to parent-owned spec mounts and rejects altered or repeated requests.",
+      "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+      "updatedAt": "2026-12-09T00:59:08.330433+00:00",
+      "summary": "Security amendment published at 1b7653e9c; parent-owned mount authorization rejects altered or replayed gofer requests. DCO passed; current public checks are running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0bff237c6c58a4476134b3c4f11d367dfb51b781",
-        "nextAction": "After Tamir reviews the qualified one-commit security amendment, add DCO and update #18313; then notify the requested reviewers.",
-        "recheckCondition": "Tamir source review, PR feedback, or changed upstream head.",
+        "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+        "nextAction": "Follow exact-head public CI and requested reviewer feedback; address any findings on the published amendment.",
+        "recheckCondition": "Required CI completion or review feedback on 1b7653e9c.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781",
+          "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
           "https://github.com/tamird/gvisor/actions/runs/48197195577"
         ],
-        "observedAt": "2026-12-09T00:43:06.628867+00:00",
-        "disposition": "Upstream head remains unchanged. AMD64 selected mount tests passed; ARM64 selected authorization/source/systrap tests passed, while KVM variants could not run without /dev/kvm."
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "0bff237c6c58a4476134b3c4f11d367dfb51b781",
-        "baseHead": "cfd4f8d339985389b03a6f9ce59af22f517828d4",
-        "url": "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781",
-        "title": "Review the security amendment for #18313",
-        "summary": "Bind gofer ID-mapped mount RPCs to the parent-owned container specification before host-namespace lookup.",
-        "body": "The published PR resolves ID-mapped mount sources in the host mount namespace, but its RPC accepts a mount and flags from the less-trusted gofer. The proposed one-commit amendment authorizes only mounts in the parent-owned specification, derives the privileged inputs from that specification, and rejects altered or repeated requests. The authorization regression and existing ID-mapped source/flags tests passed on AMD64; ARM64 authorization, source, and systrap flags variants passed. ARM64 KVM variants could not run because the hosted runner lacks /dev/kvm. Independent security, hardening, and correctness reviews found no blocker. Review the complete replacement commit before the upstream PR is amended.",
-        "reviewCommand": "git range-diff cfd4f8d339985389b03a6f9ce59af22f517828d4^! 0bff237c6c58a4476134b3c4f11d367dfb51b781^!"
+        "observedAt": "2026-12-09T00:59:08.330433+00:00",
+        "disposition": "One-commit amendment is published and DCO passed. The selected AMD64 mount suite passed; ARM64 systrap passed and KVM was unavailable on the hosted runner. Ryan and Andrei remain requested."
       },
       "evidence": [
         {
@@ -151446,6 +151435,26 @@
         {
           "label": "ARM64 selected mount tests and KVM capability limit",
           "url": "https://github.com/tamird/gvisor/actions/runs/48197195577"
+        },
+        {
+          "label": "Published amendment and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542"
+        }
+      ],
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "0bff237c6c58a4476134b3c4f11d367dfb51b781",
+          "baseHead": "cfd4f8d339985389b03a6f9ce59af22f517828d4",
+          "url": "https://github.com/tamird/gvisor/commit/0bff237c6c58a4476134b3c4f11d367dfb51b781",
+          "title": "Review the security amendment for #18313",
+          "summary": "Bind gofer ID-mapped mount RPCs to the parent-owned container specification before host-namespace lookup.",
+          "body": "The published PR resolves ID-mapped mount sources in the host mount namespace, but its RPC accepts a mount and flags from the less-trusted gofer. The proposed one-commit amendment authorizes only mounts in the parent-owned specification, derives the privileged inputs from that specification, and rejects altered or repeated requests. The authorization regression and existing ID-mapped source/flags tests passed on AMD64; ARM64 authorization, source, and systrap flags variants passed. ARM64 KVM variants could not run because the hosted runner lacks /dev/kvm. Independent security, hardening, and correctness reviews found no blocker. Review the complete replacement commit before the upstream PR is amended.",
+          "reviewCommand": "git range-diff cfd4f8d339985389b03a6f9ce59af22f517828d4^! 0bff237c6c58a4476134b3c4f11d367dfb51b781^!",
+          "outcome": "approved and published",
+          "observedAt": "2026-12-09T00:59:08.330433+00:00",
+          "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ]
     }
@@ -196964,5 +196973,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-09T00:48:30.030218+00:00"
+  "updatedAt": "2026-12-09T00:59:08.330433+00:00"
 }
