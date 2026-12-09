@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:26:56.806Z",
+    "updatedAt": "2026-12-09T10:45:17.018Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-09T10:26:56.806Z",
+    "registryDate": "2026-12-09T10:45:17.018Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -84897,8 +84897,8 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "Tamir direction requested",
-      "updatedAt": "2026-12-09T08:09:32.497079+00:00",
-      "summary": "Ayush found map-entry replacement and unsupported generated refs.DecRef in callback inference. Fork candidate d3a256b fixes direct and opaque synchronous map mutations and narrows the destructor claim; three remote NoGo targets passed. Third-round adversarial review found synchronized goroutine/channel mutation can still leave stale guard facts, plus duplicate delete/clear invalidation. Candidate is held and public #16868 is unchanged.",
+      "updatedAt": "2026-12-09T10:45:17.018Z",
+      "summary": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85203,10 +85203,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
-        "nextAction": "Wait for Tamir direction under AGENTS.md third-round review stop. If authorized to continue, fix synchronized Go/send/receive memory effects and duplicate builtin invalidation, then rerun focused NoGo and independent review before public amendment.",
+        "disposition": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
+        "nextAction": "Continue the existing #16868 checker revision: model synchronized Go/send/receive memory effects and deduplicate builtin invalidation, then rerun focused NoGo and independent review before public amendment.",
         "sourceHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "observedAt": "2026-12-09T10:45:17.018Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85220,7 +85220,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Tamir direction, public head change, or new maintainer feedback.",
+        "recheckCondition": "Soundness fix, focused NoGo result, independent review, or new maintainer feedback.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85521,17 +85521,11 @@
         "nativeReviewRequests": [
           "nybidari",
           "ayushr2"
-        ]
+        ],
+        "userDirection": "Continue review rounds; do not stop solely because a third round found code changes."
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "url": "https://github.com/tamird/gvisor/commit/d3a256b528e469e61a3d78b2a4039a2023d3fa67",
-        "title": "Choose #16868 review continuation",
-        "summary": "The third adversarial round found another checker soundness gap; decide whether to continue revision or hold this PR.",
-        "body": "The current fork candidate fixes direct and opaque synchronous map replacement and passed the checklocks fixture, LisaFS, and VFS NoGo targets. It is not ready to update #16868: a borrowed callback can wait for a goroutine or channel operation that replaces a map entry, but the walker does not invalidate the cached guard identity. The review also found duplicate delete/clear invalidation. AGENTS.md says to stop and ask after a third consecutive review round still requires code or test changes. May I continue with a fourth revision and review round for these concurrency effects, or should #16868 remain held while that mechanism is developed separately? No public source change is included in this decision."
-      }
+      "recheckCondition": "Soundness fix, focused NoGo result, independent review, or new maintainer feedback."
     },
     {
       "id": "branch:go-helper-images",
@@ -151600,20 +151594,21 @@
       "group": "runtime",
       "status": "open",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-09T05:05:47.110350+00:00",
-      "summary": "Security review found the current host-clone path loses kernel mount locks on inherited read-only, device, suid, executable, atime, and covered-child mounts; a shared source can also retain host propagation. A recursive slave conversion fixes propagation only. The protected-view path preserves locks but rejects conflicting atime flags. The PR is held pending a closure decision or a separately reviewed redesign.",
+      "updatedAt": "2026-12-09T10:45:17.018Z",
+      "summary": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
       "followup": {
         "owner": "root",
         "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Await Tamir decision on closing #18313. Do not publish the current host-clone design; if closure is approved, post the concise security rationale and close the PR. A replacement requires a separate security-qualified namespace-copy design.",
-        "recheckCondition": "Tamir closure decision or demonstrably safe alternative with kernel-lock and propagation evidence.",
+        "nextAction": "Design and verify a protected namespace copy that sets requested atime before the copy while preserving inherited mount locks and preventing host propagation; amend #18313 after source review and tests.",
+        "recheckCondition": "Protected-copy design proof, source revision and security qualification, or new reviewer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
           "https://github.com/tamird/gvisor/actions/runs/48197195577"
         ],
-        "observedAt": "2026-12-09T00:59:08.330433+00:00",
-        "disposition": "One-commit amendment is published and DCO passed. The selected AMD64 mount suite passed; ARM64 systrap passed and KVM was unavailable on the hosted runner. Ryan and Andrei remain requested."
+        "observedAt": "2026-12-09T10:45:17.018Z",
+        "disposition": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
+        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
         {
@@ -151669,15 +151664,7 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "url": "https://github.com/google/gvisor/pull/18313",
-        "title": "Close unsafe host-clone proposal #18313",
-        "summary": "Approve closing this synthetic compatibility PR while retaining the protected mount path.",
-        "body": "Linux applies inherited mount locks when copying a mount namespace into a new user namespace. #18313 clones in the host namespace and attaches that mount later, which does not apply those locks to the source. A shared source may also propagate mounts toward the host. Converting it to slave addresses only propagation. The protected gofer-namespace opener preserves the security boundary but may reject requested atime options.\n\nI recommend closing #18313 rather than shipping a host clone. A future design would need to set atime before a protected namespace copy and verify the resulting locks. This is a source-based security assessment, not an exploit reproduction.\n\nhttps://github.com/gvisor/gvisor/pull/18313#discussion_r4851626321\nhttps://raw.githubusercontent.com/torvalds/linux/v6.6/fs/namespace.c\nhttps://docs.kernel.org/filesystems/sharedsubtree.html"
-      }
+      "recheckCondition": "Protected-copy design proof, source revision and security qualification, or new reviewer feedback."
     },
     {
       "id": "pr:18342",
