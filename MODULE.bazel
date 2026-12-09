@@ -1177,3 +1177,8 @@ go_deps.gazelle_override(
     ],
     path = "k8s.io/apimachinery",
 )
+
+include(
+    "//tools/nvidia_driver_differ:drivers.MODULE.bazel",
+    dev_dependency = True,
+)
