@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T07:17:56.313180+00:00",
+    "updatedAt": "2026-12-09T07:26:06.163770+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -23289,19 +23289,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "fixes/ioctl-sniffer-frames",
-      "head": "8bdfa6d8877646ece6ed528d463054c08a5c82f3",
+      "head": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
       "title": "Preserve ioctl results while reporting",
       "group": "runtime",
-      "summary": "Published the one-commit amendment 17594d7c0 and replied to Ayush on his original thread. The bridge test reads the ordinary frame and the exit-handler frame from the same socket. A worker thread still closes its socket on exit.\n\nThe original parent remains Failed because its final inspector assumed a transitioned ARM output existed locally. Recovery verifies the advertised target/configuration/output identities without repeating workloads or claiming independent full ELF hashing. The earlier errno failure stays at its actual source. GPU execution and forced short-write, interruption, fork, exec or concurrent-initialization coverage are not claimed. Unreadable ioctl arguments and descriptors inherited from other vanished threads remain separate follow-ups. The independent PR is open, ready for upstream review and mergeable; current-head CI is being followed by the existing watcher. The separate unreadable-argument follow-up is not part of this approved PR.",
+      "summary": "Ayush identified the only terminal First Pass failure: include-cleaner attributes the used pid_t to glibc <sched.h>. One-commit fork amendment 2b6ae989 adds that direct include. Root read the exact diagnostic; Ayush verified the direct include clears it in a pinned clang-tidy reproduction. Three independent source reviews found no blocker. Public PR remains at 9b9623f.",
       "url": "https://github.com/google/gvisor/pull/15668",
-      "status": "open",
-      "updatedAt": "2026-11-17T19:04:43.853615+00:00",
+      "status": "Tamir review requested",
+      "updatedAt": "2026-12-09T07:26:06.163770+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
         "observedAt": "2026-12-08T08:06:45.180Z",
         "disposition": "Patch-equivalent rebase published to restore First Pass. Both ioctl monitor tests passed with the existing hermetic compiler on identical source. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "Root follows First Pass 4432 and the existing maintainer requests.",
+        "nextAction": "After Tamir reviews the exact one-commit amendment, add DCO, update #15668, reply to Ayush, re-request review, and follow exact-head First Pass.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15668#discussion_r4526788902",
           "https://github.com/google/gvisor/pull/15668",
@@ -23315,7 +23315,7 @@
           "https://github.com/gvisor/gvisor/pull/15668#issuecomment-7510423876"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass terminal result, exact-head reviewer feedback, or import change."
+        "recheckCondition": "Tamir source decision, public head change, or new reviewer feedback."
       },
       "number": 15668,
       "evidence": [
@@ -23342,6 +23342,18 @@
         {
           "label": "Published post-16046 rebase",
           "url": "https://github.com/tamird/gvisor/commit/4215bbbbfc1ac58009b4afe6704d6b06cf64f599"
+        },
+        {
+          "label": "Exact-head C++ lint finding",
+          "url": "https://github.com/gvisor/gvisor/pull/15668#discussion_r4851276309"
+        },
+        {
+          "label": "One-commit fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/2b6ae98908e5f20c303344599cd5b0a21aa920a0"
+        },
+        {
+          "label": "First Pass 4432 terminal lint failure",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/4432#01a254c4-ed06-4bec-b61c-b5f9ed4a4c9d"
         }
       ],
       "refinement": {
@@ -23389,6 +23401,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "2b6ae98908e5f20c303344599cd5b0a21aa920a0",
+        "baseHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
+        "url": "https://github.com/tamird/gvisor/commit/2b6ae98908e5f20c303344599cd5b0a21aa920a0",
+        "title": "Review #15668 direct sched.h include",
+        "summary": "Approve the one-commit amendment for the sole terminal C++ lint diagnostic.",
+        "body": "First Pass 4432 reports no directly included header for pid_t in sniffer_bridge.cc. Ayush traced glibc include order to sched.h and verified a direct include clears the pinned clang-tidy 22.1.8 warning. The candidate adds only that include. The Root tests failed once and passed on retry; C++ lint remains the sole terminal failure. Independent source review found no remaining issue. The public PR is unchanged.\n\ngit range-diff 9b9623fd48^! 2b6ae98908^!"
       }
     },
     {
