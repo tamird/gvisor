@@ -16,6 +16,7 @@
 package veth
 
 import (
+	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/tcpip"
 	"gvisor.dev/gvisor/pkg/tcpip/header"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
@@ -82,9 +83,8 @@ type Endpoint struct {
 
 	veth *veth
 
-	mu endpointRWMutex `state:"nosave"`
-	// +checklocks:mu
-	mtu uint32
+	mu  endpointRWMutex `state:"nosave"`
+	mtu atomicbitops.Uint32
 	// +checklocks:mu
 	dispatcher stack.NetworkDispatcher
 	// linkAddr is the local address of this endpoint.
@@ -101,11 +101,11 @@ func NewPair(mtu, backlogQueueSize uint32) (*Endpoint, *Endpoint) {
 		backlogQueue: make(chan vethPacket, backlogQueueSize),
 		endpoints: [2]Endpoint{
 			{
-				mtu:      mtu,
+				mtu:      atomicbitops.FromUint32(mtu),
 				linkAddr: tcpip.GetRandMacAddr(),
 			},
 			{
-				mtu:      mtu,
+				mtu:      atomicbitops.FromUint32(mtu),
 				linkAddr: tcpip.GetRandMacAddr(),
 			},
 		},
@@ -169,21 +169,13 @@ func (e *Endpoint) IsAttached() bool {
 }
 
 // MTU implements stack.LinkEndpoint.MTU.
-//
-// +checklocksexclude:e.mu
 func (e *Endpoint) MTU() uint32 {
-	e.mu.RLock()
-	defer e.mu.RUnlock()
-	return e.mtu
+	return e.mtu.Load()
 }
 
 // SetMTU implements stack.LinkEndpoint.SetMTU.
-//
-// +checklocksexclude:e.mu
 func (e *Endpoint) SetMTU(mtu uint32) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	e.mtu = mtu
+	e.mtu.Store(mtu)
 }
 
 // Capabilities implements stack.LinkEndpoint.Capabilities.
@@ -229,7 +221,6 @@ func (e *Endpoint) SetLinkAddress(addr tcpip.LinkAddress) {
 // Multiple concurrent calls are permitted.
 //
 // +checklocksexclude:e.veth.mu
-// +checklocksexclude:e.peer.mu
 func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) {
 	e.veth.mu.RLock()
 	defer e.veth.mu.RUnlock()
@@ -238,7 +229,7 @@ func (e *Endpoint) WritePackets(pkts stack.PacketBufferList) (int, tcpip.Error) 
 		return 0, nil
 	}
 
-	peerMTU := int64(e.peer.MTU())
+	peerMTU := int64(e.peer.mtu.Load())
 	n := 0
 	for _, pkt := range pkts.AsSlice() {
 		// gVisor GSO packets have already been split by the TCP sender.
