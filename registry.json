@@ -73483,8 +73483,8 @@
       "url": "https://github.com/google/gvisor/pull/16784",
       "group": "runtime",
       "status": "open",
-      "summary": "Public head remains b90213102. Fork revision 174c61c166 fixes the late-cookie scaling review finding and strengthens the existing late-ACK fixture. AMD64 and ARM64 focused tests, both affected NoGo targets, the full AMD64 TCP end-to-end target, and Go formatting pass. The candidate has not been published to the PR.",
-      "updatedAt": "2026-12-09T02:29:20.916429+00:00",
+      "summary": "Public head remains b90213102. Fork candidate 53300c43dc fixes the late-cookie scaling review finding and checks the accepted connection; it differs from tested 174c61c166 only in the test comment. AMD64 and ARM64 focused tests, both affected NoGo targets, the full AMD64 TCP end-to-end target, and Go formatting passed on 174c61c166. Two independent source reviews found no blocking correctness issue. Performance qualification remains.",
+      "updatedAt": "2026-12-09T02:33:59.476740+00:00",
       "evidence": [
         {
           "label": "All five original packet reports",
@@ -73501,8 +73501,8 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "174c61c166264849de777830e557d139fb35637d",
-        "observedAt": "2026-12-09T02:29:20.916429+00:00",
+        "sourceHead": "53300c43dc24f2da71dc65c5e445fb0570e3c9cc",
+        "observedAt": "2026-12-09T02:33:59.476740+00:00",
         "nextAction": "Assess targeted SYN-cookie performance against same-source A/A stability, complete independent source review, then present the substantive amendment for Tamir review.",
         "recheckCondition": "Performance evidence, independent findings, public-head change, or new reviewer feedback.",
         "evidence": [
@@ -73510,7 +73510,8 @@
           "https://github.com/tamird/gvisor/actions/runs/48212449323",
           "https://github.com/tamird/gvisor/actions/runs/48212599248",
           "https://github.com/tamird/gvisor/actions/runs/48213016901",
-          "https://github.com/tamird/gvisor/commit/174c61c166264849de777830e557d139fb35637d"
+          "https://github.com/tamird/gvisor/commit/174c61c166264849de777830e557d139fb35637d",
+          "https://github.com/tamird/gvisor/commit/53300c43dc24f2da71dc65c5e445fb0570e3c9cc"
         ]
       },
       "dcoAmendment": {
