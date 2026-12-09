@@ -119842,10 +119842,10 @@
       "title": "Build the wrk2 benchmark image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17376",
       "ref": "review/wrk2-upstream-build-file",
-      "head": "1cd745bf47ba19fee6ef966ceddb7dbbce1e8cd4",
+      "head": "3649637fd36ae119561ba9b274599247009f51e3",
       "status": "open",
-      "updatedAt": "2026-12-08T19:28:47.292721+00:00",
-      "summary": "Mergeable. Exact-head First Pass 4508 failed when the Docker sandbox-posture test could not open its cgroup.procs during teardown. Its retry exited 80 with no visible log or established cause.",
+      "updatedAt": "2026-12-09T03:26:53.450458+00:00",
+      "summary": "Rebased onto d98564f8f, preserving upstream’s profile-helper source entry. The wrk2 image archive built and the license-check test passed on AMD64 and ARM64 at 3649637fd3. The PR is mergeable; exact-head public checks are in progress and three reviewer requests remain.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -119878,14 +119878,26 @@
         {
           "label": "First Pass on the rebased head",
           "url": "https://buildkite.com/gvisor/first-pass/builds/3765"
+        },
+        {
+          "label": "Rebased source",
+          "url": "https://github.com/tamird/gvisor/commit/3649637fd36ae119561ba9b274599247009f51e3"
+        },
+        {
+          "label": "AMD64 wrk2 archive and license-check test",
+          "url": "https://app.buildbuddy.io/invocation/afd67cb3-5dab-4b5c-916b-6ba833207428"
+        },
+        {
+          "label": "ARM64 wrk2 archive and license-check test",
+          "url": "https://github.com/tamird/gvisor/actions/runs/48220471119"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1cd745bf47ba19fee6ef966ceddb7dbbce1e8cd4",
-        "observedAt": "2026-12-08T19:28:47.292721+00:00",
-        "disposition": "Mergeable. Exact-head First Pass 4508 failed when the Docker sandbox-posture test could not open its cgroup.procs during teardown. Its retry exited 80 with no visible log or established cause.",
-        "nextAction": "Recheck on a native same-head retry or a verified landed fix to this root test. Existing review requests remain.",
+        "sourceHead": "3649637fd36ae119561ba9b274599247009f51e3",
+        "observedAt": "2026-12-09T03:26:53.450458+00:00",
+        "disposition": "Rebased onto d98564f8f, preserving upstream’s profile-helper source entry. The wrk2 image archive built and the license-check test passed on AMD64 and ARM64 at 3649637fd3. The PR is mergeable; exact-head public checks are in progress and three reviewer requests remain.",
+        "nextAction": "Follow exact-head public CI and the existing native requests to trantoji, zkoopmans and EtiennePerot; diagnose any renewed First Pass failure against this head.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -119905,9 +119917,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/2928",
           "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435",
           "https://buildkite.com/gvisor/first-pass/builds/4508#01a25709-fcdb-41fe-bc13-cbb9764eb54d",
-          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25712-231e-476f-8106-9c620a36751b"
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25712-231e-476f-8106-9c620a36751b",
+          "https://github.com/tamird/gvisor/commit/3649637fd36ae119561ba9b274599247009f51e3",
+          "https://app.buildbuddy.io/invocation/afd67cb3-5dab-4b5c-916b-6ba833207428",
+          "https://github.com/tamird/gvisor/actions/runs/48220471119",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7539238755"
         ],
-        "recheckCondition": "First Pass retry, root-test fix landing, or new reviewer feedback.",
+        "recheckCondition": "Exact-head CI terminal result or new reviewer feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -119931,7 +119947,7 @@
             }
           }
         ],
-        "curatedAt": "2026-12-08T19:28:47.292721+00:00",
+        "curatedAt": "2026-12-09T03:26:53.450458+00:00",
         "candidate": {
           "head": "b57013d8abd255b013ab99c924139853eb3b3e7a",
           "base": "e28474f026f4f6d6cfa46710e34f01786d54477e",
@@ -120005,7 +120021,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Agent"
       },
-      "recheckCondition": "Actual maintainer/main/source event. No recurring CI watch.",
+      "recheckCondition": "Exact-head CI terminal result or new reviewer feedback.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -120023,7 +120039,11 @@
           "publicationURL": "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
           "authority": "branch:rules-img-wrk2-image.settledReviews approved2ed4732163867b699554c75d7b49c1d8c08d2797 on2026-11-10; all11changedpaths/additions/deletionsidentical2ed→cbb→b570, newpubliccontextreplaycleanexacttree60b25b536b2b1493a78f52008e5b798afd0f3c5b; standinguserrebase/push/noticegrant"
         }
-      ]
+      ],
+      "providerHead": "3649637fd36ae119561ba9b274599247009f51e3",
+      "mergeable": "MERGEABLE",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "observedAt": "2026-12-09T03:26:53.450458+00:00"
     },
     {
       "id": "pr:17377",
