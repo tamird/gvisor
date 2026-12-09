@@ -90845,7 +90845,7 @@
       "title": "Read IP forwarding from the network stack",
       "status": "open",
       "updatedAt": "2026-12-09T05:00:31.480548+00:00",
-      "summary": "Ayush reproduced cross-network-namespace forwarding leakage on the current head: the child proc read changes with the parent stack. A related opener-namespace binding is in #18267; carzh approved the current #17051 head, but the new finding needs source correction.",
+      "summary": "Ayush reproduced cross-network-namespace forwarding leakage on the current head. #18267 carries this patch unchanged and adds opener-namespace binding for both forwarding files. Ayush was requested on #18267; #17051 must not land alone.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -90866,6 +90866,10 @@
         {
           "label": "New exact-head reviewer finding",
           "url": "https://github.com/gvisor/gvisor/pull/17051#discussion_r4851627808"
+        },
+        {
+          "label": "Reply and stacked fix",
+          "url": "https://github.com/gvisor/gvisor/pull/17051#discussion_r4852424098"
         }
       ],
       "settledReviews": [
@@ -90902,13 +90906,13 @@
         "sourceHead": "66ca099f13ef7fab264451607441b00e9efde76c",
         "observedAt": "2026-12-08T03:53:53.815Z",
         "disposition": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
-        "nextAction": "Compare #18267 against the two forwarding proc files, prepare the smallest correct integration, qualify namespace behavior, then submit a reviewed amendment and reply to Ayush.",
+        "nextAction": "Follow Ayush's requested review of #18267. Coordinate landing the complete namespace fix before or with #17051; do not treat #17051's prior approval as sufficient to merge it alone.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0168-4737-bab5-4b535c74921e",
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0169-4dee-b450-283f48584913"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "#18267 source/landing or qualified #17051 amendment.",
+        "recheckCondition": "Ayush's review or revision of #18267, or a qualified integrated #17051 amendment.",
         "approvedSource": "a77743401576e71aa1782a9bf10f459264c9d1c1"
       },
       "dcoAmendment": {
