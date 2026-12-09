@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:16:58.079Z",
+    "updatedAt": "2026-12-09T10:24:16.891Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-09T10:16:58.079Z",
+    "registryDate": "2026-12-09T10:24:16.891Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -186,21 +186,21 @@
   ],
   "nodes": [
     {
-      "id": "branch:lisafs-communicator-ownership",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "qualification/lisafs-communicator-ownership",
-      "head": "5b718964d4e539778e82a381d522e9583e74fb96",
+      "id": "pr:18318",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "ref": "delivery/lisafs-communicator-ownership",
+      "head": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
       "title": "Keep LISAFS communicator ownership local to each RPC",
-      "url": "https://github.com/tamird/gvisor/commit/5b718964d",
+      "url": "https://github.com/google/gvisor/pull/18318",
       "group": "analysis",
-      "status": "Published as #18318",
-      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "status": "open",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "summary": "Published as #18318 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "sourceHead": "5b718964d4e539778e82a381d522e9583e74fb96",
-        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "sourceHead": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Published as #18318 with DCO and verified native reviewer assignments.",
         "nextAction": "Follow required checks and existing reviewers on #18318.",
         "recheckCondition": "Exact-head CI or review changes.",
@@ -211,7 +211,8 @@
           "https://app.buildbuddy.io/invocation/17555b8a-829e-4d56-9c35-a33710357c4c",
           "https://github.com/gvisor/gvisor/pull/18318"
         ],
-        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00",
+        "mergeable": "MERGEABLE"
       },
       "settledReviews": [
         {
@@ -229,6 +230,13 @@
           "publishedHead": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18318",
           "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ],
+      "number": 18318,
+      "evidence": [
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/tamird/gvisor/commit/5b718964d"
         }
       ]
     },
@@ -312,20 +320,20 @@
       }
     },
     {
-      "id": "branch:partition-local-shard-rotation",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/partition-local-shard-rotation",
-      "head": "6e5da4a3d66d997cde57c25e42b74d65c062b89e",
+      "id": "pr:18320",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "ref": "delivery/partition-local-shard-rotation",
+      "head": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
       "title": "Keep test shard rotation within its partition",
-      "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d",
+      "url": "https://github.com/google/gvisor/pull/18320",
       "group": "rbe",
-      "status": "Published as #18320",
-      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "status": "open",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Published as #18320 with DCO and verified native reviewer assignments.",
         "nextAction": "Follow required checks and existing reviewers on #18320.",
         "recheckCondition": "Exact-head CI or review changes.",
@@ -334,7 +342,9 @@
           "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5",
           "https://github.com/gvisor/gvisor/pull/18320"
         ],
-        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00",
+        "sourceHead": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
+        "mergeable": "MERGEABLE"
       },
       "settledReviews": [
         {
@@ -353,24 +363,31 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/18320",
           "at": "2026-12-08T19:57:11.878074+00:00"
         }
+      ],
+      "number": 18320,
+      "evidence": [
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d"
+        }
       ]
     },
     {
-      "id": "branch:runtime-native-test",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/runtime-native-test",
-      "head": "71e20ac0e9952c2a42d3e0007b308c8790fa7efe",
+      "id": "pr:18321",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "ref": "delivery/runtime-native-test",
+      "head": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
       "title": "Pass runtime test arguments through Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/71e20ac0e",
+      "url": "https://github.com/google/gvisor/pull/18321",
       "group": "rbe",
-      "status": "Published as #18321",
-      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "status": "open",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "summary": "Published as #18321 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "sourceHead": "71e20ac0e9952c2a42d3e0007b308c8790fa7efe",
-        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "sourceHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Published as #18321 with DCO and verified native reviewer assignments.",
         "nextAction": "Follow required checks and existing reviewers on #18321.",
         "recheckCondition": "Exact-head CI or review changes.",
@@ -380,7 +397,8 @@
           "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416",
           "https://github.com/gvisor/gvisor/pull/18321"
         ],
-        "curatedAt": "2026-12-08T19:57:11.878074+00:00"
+        "curatedAt": "2026-12-08T19:57:11.878074+00:00",
+        "mergeable": "MERGEABLE"
       },
       "settledReviews": [
         {
@@ -398,6 +416,13 @@
           "publishedHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18321",
           "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ],
+      "number": 18321,
+      "evidence": [
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/tamird/gvisor/commit/71e20ac0e"
         }
       ]
     },
@@ -474,27 +499,29 @@
       }
     },
     {
-      "id": "branch:runtime-shard-log-summary",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/runtime-shard-log-summary",
-      "head": "30f2f96e1c78907715d14a9bccc0402896793a51",
+      "id": "pr:18319",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "ref": "delivery/runtime-shard-log-summary",
+      "head": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
       "title": "Summarize runtime shard selection in test logs",
-      "url": "https://github.com/tamird/gvisor/commit/30f2f96e1",
+      "url": "https://github.com/google/gvisor/pull/18319",
       "group": "rbe",
-      "status": "Published as #18319",
-      "updatedAt": "2026-12-08T19:57:11.878074+00:00",
+      "status": "open",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "summary": "Published as #18319 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
         "nextAction": "Follow required checks and existing reviewers on #18319.",
         "recheckCondition": "Exact-head CI or review changes.",
         "disposition": "Published as #18319 with DCO and verified native reviewer assignments.",
-        "observedAt": "2026-12-08T19:57:11.878074+00:00",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18319"
-        ]
+        ],
+        "sourceHead": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
+        "mergeable": "MERGEABLE"
       },
       "settledReviews": [
         {
@@ -512,6 +539,13 @@
           "publishedHead": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18319",
           "at": "2026-12-08T19:57:11.878074+00:00"
+        }
+      ],
+      "number": 18319,
+      "evidence": [
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/tamird/gvisor/commit/30f2f96e1"
         }
       ]
     },
@@ -42547,14 +42581,14 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T21:24:16.883+00:00",
-      "summary": "Current exact 4fcc431aa6 is MERGEABLE; 335 zero-context edit records match the earlier source with context-only range-diff changes. Lucas approved this exact head; xinzhong already requested. 14 checks successful, 2 skipped, maintainer-approval pending. Prior throughput evidence retains its original source/scope; no new rebase or review ask.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "summary": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection. Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
       "followup": {
         "owner": "root",
         "sourceHead": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
-        "observedAt": "2026-11-20T23:31:27.372182+00:00",
-        "disposition": "Current exact 4fcc431aa6 is MERGEABLE; 335 zero-context edit records match the earlier source with context-only range-diff changes. Lucas approved this exact head; xinzhong already requested. 14 checks successful, 2 skipped, maintainer-approval pending. Prior throughput evidence retains its original source/scope; no new rebase or review ask.",
-        "nextAction": "Root follows the existing xinzhong request and authoritative maintainer-approval gate on exact 4fcc431aa6. No duplicate ask, source rebase or broad performance claim.",
+        "observedAt": "2026-12-09T10:24:16.891Z",
+        "disposition": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection.",
+        "nextAction": "Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16419",
           "https://github.com/google/gvisor/pull/16419#discussion_r4504268180",
@@ -42593,7 +42627,7 @@
           "https://github.com/tamird/gvisor/actions/runs/45710153246",
           "https://github.com/gvisor/gvisor/pull/16419#discussion_r4719441892"
         ],
-        "recheckCondition": "Exact current-head review/gate/source change.",
+        "recheckCondition": "Reproduction, changed source, reviewer feedback or CI.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "qualificationHistory": [
@@ -43055,7 +43089,7 @@
           "https://github.com/tamird/gvisor/commit/0ae405ec7d1ace5894645c28910c69605c0de20e"
         ]
       },
-      "recheckCondition": "Substantive author/reviewer/importing-owner response or changed source/evidence."
+      "recheckCondition": "Reproduction, changed source, reviewer feedback or CI."
     },
     {
       "id": "pr:17114",
@@ -77624,8 +77658,8 @@
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "The author addressed Shayon’s read/readv and compatibility comments on 3b5903907. Tamir’s earlier review thread is resolved.",
-      "updatedAt": "2026-12-03T20:16:11.864864+00:00",
+      "summary": "Author replaced the skipped case with a RawSocketTest and supplied Linux arm64 native/hostinet before-after results. Review its coverage against Shayon’s finding and reply on the thread if sufficient.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "evidence": [
         {
           "label": "Reply about packet socket reads after shutdown fails",
@@ -77701,11 +77735,11 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "mergeable": "MERGEABLE",
-        "sourceHead": "3b5903907d8eb468df3c13845e1c3b212690438b",
-        "observedAt": "2026-12-01T12:12:55.380159+00:00",
-        "disposition": "The author addressed Shayon’s read/readv and compatibility comments on 3b5903907. Tamir’s earlier review thread is resolved.",
-        "nextAction": "The native reviewers assess the remaining discussions and author responses.",
-        "recheckCondition": "Responsible-owner assessment, substantive author response or exact-head review/source/check change.",
+        "sourceHead": "457e8d0f7fc27235ceac830c28901d10a1b725ad",
+        "observedAt": "2026-12-09T10:24:16.891Z",
+        "disposition": "Author replaced the skipped case with a RawSocketTest and supplied Linux arm64 native/hostinet before-after results.",
+        "nextAction": "Review its coverage against Shayon’s finding and reply on the thread if sufficient.",
+        "recheckCondition": "New source, author evidence or reviewer reply.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16793",
           "https://github.com/google/gvisor/pull/16793#pullrequestreview-6104958479",
@@ -77920,7 +77954,8 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/16793#discussion_r4753895621",
           "isResolved": true
         }
-      }
+      },
+      "recheckCondition": "New source, author evidence or reviewer reply."
     },
     {
       "id": "pr:15867",
@@ -120248,8 +120283,8 @@
       "url": "https://github.com/google/gvisor/pull/17394",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-03T14:59:19.496581+00:00",
-      "summary": "Tamir’s review asks for the differing header bytes in failure output. Zach also requested two assertion changes. Pratham owns the revision.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "summary": "Pratham updated the current test assertions and answered the independent-invariant question on 1423f1629. Inspect the changed assertions and failure output, then resolve or follow up on Tamir’s threads.",
       "evidence": [
         {
           "label": "PR and author’s test results",
@@ -120269,15 +120304,15 @@
         }
       ],
       "followup": {
-        "owner": "Pratham Handa",
+        "owner": "root",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
         "mergeable": "MERGEABLE",
-        "sourceHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
-        "observedAt": "2026-12-03T15:59:35.413723+00:00",
-        "disposition": "Tamir’s review asks for the differing header bytes in failure output. Zach also requested two assertion changes. Pratham owns the revision.",
-        "nextAction": "Pratham addresses the assertion feedback. Root checks the revised tests when posted.",
-        "recheckCondition": "The author replies or publishes a revision.",
+        "sourceHead": "1423f16296f423b9b36fd8f2b0cbc707c7774668",
+        "observedAt": "2026-12-09T10:24:16.891Z",
+        "disposition": "Pratham updated the current test assertions and answered the independent-invariant question on 1423f1629.",
+        "nextAction": "Inspect the changed assertions and failure output, then resolve or follow up on Tamir’s threads.",
+        "recheckCondition": "Source change or new author/reviewer response.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17394",
           "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
@@ -120298,7 +120333,8 @@
           "outcome": "posted",
           "postedURL": "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
         }
-      ]
+      ],
+      "recheckCondition": "Source change or new author/reviewer response."
     },
     {
       "id": "branch:netgofer-wait-for-idle-slot",
@@ -150543,16 +150579,16 @@
       }
     },
     {
-      "id": "branch:checklocks-sync-atomic-counters",
-      "type": "branch",
+      "id": "pr:18262",
+      "type": "pr",
       "group": "analysis",
-      "repo": "tamird/gvisor",
+      "repo": "google/gvisor",
       "ref": "review/checklocks-sync-typed-atomics",
       "title": "Use typed atomics for the Gate and SeqCount counters",
-      "status": "Published as gVisor #18262",
+      "status": "open",
       "head": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
-      "url": "https://github.com/gvisor/gvisor/pull/18262",
-      "updatedAt": "2026-12-06T23:39:36.160Z",
+      "url": "https://github.com/google/gvisor/pull/18262",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "summary": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads.",
       "evidence": [
         {
@@ -150566,6 +150602,10 @@
         {
           "label": "Sync package test passed before a separate overlay setup failure",
           "url": "https://app.buildbuddy.io/invocation/4d440956-2364-48ba-a397-e3bd3784cde8"
+        },
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/gvisor/gvisor/pull/18262"
         }
       ],
       "followup": {
@@ -150580,9 +150620,11 @@
           "https://github.com/gvisor/gvisor/pull/18262"
         ],
         "sourceHead": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
-        "observedAt": "2026-12-06T23:39:36.160Z",
-        "disposition": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads."
-      }
+        "observedAt": "2026-12-09T10:24:16.891Z",
+        "disposition": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads.",
+        "mergeable": "MERGEABLE"
+      },
+      "number": 18262
     },
     {
       "id": "branch:nogo-native-nilness",
@@ -150759,17 +150801,17 @@
       }
     },
     {
-      "id": "branch:sentry-deps-plugin-config",
-      "type": "branch",
+      "id": "pr:18261",
+      "type": "pr",
       "group": "rbe",
-      "repo": "tamird/gvisor",
+      "repo": "google/gvisor",
       "ref": "review/sentry-deps-bazel-config",
-      "head": "9f1a069e31c29aac20dbc552610856678da8e5b2",
+      "head": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
       "title": "Configure the TLDK Sentry dependency check in Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/9f1a069e3",
+      "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
-      "status": "Published as gVisor #18261",
-      "updatedAt": "2026-12-06T23:32:55.254Z",
+      "status": "open",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
       "links": [
         {
           "label": "gVisor #18261",
@@ -150799,11 +150841,11 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "nextAction": "When #18275 and the shared plugin transition land, verify the replacement patch against the landed base and request exact source review before updating #18261.",
-        "recheckCondition": "#18275 or the shared plugin transition lands, changes, or receives substantive feedback.",
+        "nextAction": "Follow #18275 and the shared plugin transition; then verify and review the replacement patch before updating this PR.",
+        "recheckCondition": "#18275 or shared plugin transition lands, reviewer feedback, or CI/source change.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
-        "observedAt": "2026-12-08T23:27:28.039265+00:00",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "The replacement fork patch reuses the release’s existing TLDK+cgo transition instead of defining a second transition. It shares one allowlist across both tests. Both targets passed using shared cached results after new analysis. The public PR and posted reply remain in place.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18261",
@@ -150814,8 +150856,16 @@
           "https://app.buildbuddy.io/invocation/ee39f8f2-cdb8-4898-86ec-0fa22e7553d0",
           "https://github.com/tamird/gvisor/commit/b52070174",
           "https://app.buildbuddy.io/invocation/60f27c51-3ca6-4fd8-92b7-e9b337e41fb2"
-        ]
-      }
+        ],
+        "mergeable": "MERGEABLE"
+      },
+      "number": 18261,
+      "evidence": [
+        {
+          "label": "Published fork source",
+          "url": "https://github.com/tamird/gvisor/commit/9f1a069e3"
+        }
+      ]
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
@@ -150949,8 +150999,8 @@
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-07T23:56:31.457Z",
-      "summary": "First Pass 4355 and DCO passed on eeae9049d. GitHub reports mergeable with reviewers requested.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "summary": "Ayush reports that positioned ChangeType and MakeInterface conversions stop consumer traversal and hide an unlocked callback call. Reproduce both conversions; fix consumer traversal while retaining position fallback if confirmed, then run focused Checklocks/NoGo checks and review.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -150972,9 +151022,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
-        "nextAction": "Follow outstanding reviewer requests and native landing.",
-        "recheckCondition": "New review, required-check regression, or head change.",
-        "observedAt": "2026-12-07T21:42:12.098+00:00",
+        "nextAction": "Reproduce both conversions; fix consumer traversal while retaining position fallback if confirmed, then run focused Checklocks/NoGo checks and review.",
+        "recheckCondition": "Reproduction, changed source or reviewer feedback.",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
           "publishedHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
@@ -150982,7 +151032,7 @@
           "decision": "Approved and delivered with DCO."
         },
         "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
-        "disposition": "First Pass 4355 and DCO passed on eeae9049d. GitHub reports mergeable with reviewers requested.",
+        "disposition": "Ayush reports that positioned ChangeType and MakeInterface conversions stop consumer traversal and hide an unlocked callback call.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131"
       },
@@ -151009,7 +151059,8 @@
           "label": "First Pass on exact current head",
           "url": "https://buildkite.com/gvisor/first-pass/builds/4355"
         }
-      ]
+      ],
+      "recheckCondition": "Reproduction, changed source or reviewer feedback."
     },
     {
       "id": "branch:checklocks-log-map-init",
@@ -151295,46 +151346,6 @@
           "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c"
         ]
       }
-    },
-    {
-      "id": "branch:clang-tidy-skip-assembly",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/clang-tidy-skip-assembly",
-      "head": "65a8ceb5aaa2ac2d7f1398f736299fe880cc3d16",
-      "title": "Skip assembly in clang-tidy",
-      "url": "https://github.com/tamird/gvisor/commit/752f93ea57256337203582aabfe75bd58dbc0fbb",
-      "group": "bazel",
-      "status": "Delivered as #18330",
-      "updatedAt": "2026-12-08T22:11:42.720750+00:00",
-      "summary": "Published as #18330 at 65a8ceb5a. DCO passed; Ryan and Etienne requested.",
-      "evidence": [
-        {
-          "label": "Combined clang-tidy qualification",
-          "url": "https://app.buildbuddy.io/invocation/7f599f0a-f02a-488e-9c23-b9b8c8560ff0"
-        },
-        {
-          "label": "Approved change published",
-          "url": "https://github.com/gvisor/gvisor/pull/18330"
-        }
-      ],
-      "settledReviews": [
-        {
-          "kind": "proposal",
-          "status": "settled",
-          "head": "752f93ea57256337203582aabfe75bd58dbc0fbb",
-          "baseHead": "4a44833e773bb6b600f4a996e28f7025d82d147e",
-          "url": "https://github.com/tamird/gvisor/commit/752f93ea57256337203582aabfe75bd58dbc0fbb",
-          "title": "Open the shared clang-tidy fix",
-          "body": "Skip .s and .S when selecting clang-tidy inputs. Keep their compiler commands in the database for other consumers.",
-          "summary": "The identical filter passed clang-tidy on 383 sources in the #17067 overlay with matched LLVM and the landed FUSE fix.",
-          "requestedAt": "2026-12-08T21:22:57.986927+00:00",
-          "outcome": "approved",
-          "at": "2026-12-08T22:11:42.720750+00:00",
-          "note": "Published as 65a8ceb5a; native DCO passed. https://github.com/gvisor/gvisor/pull/18330"
-        }
-      ],
-      "inactive": true
     },
     {
       "id": "pr:18330",
@@ -167555,8 +167566,8 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-05T21:11:50.862330+00:00",
-      "summary": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "summary": "Scheduled freshness has intermittent gaps. The 21:29 UTC guard failure remains with the existing root owner; a manual tracker write is not proof of unattended recovery.",
       "findings": [
         {
           "text": "At the 11 October schedule audit, the default-branch workflow was configured for minutes 18 and 48 of each UTC hour. The latest scheduled run observed by that audit was created at 01:01:30 UTC on 11 October and completed the 01:03:14 snapshot in status-only commit 560dd0edb. That newer automated snapshot was preserved before the curated update. Five earlier scheduled runs succeeded on 10 October, created at 01:18, 07:45, 13:59, 18:39 and 22:00 UTC. Successful execution is established, but the observed multi-hour gaps before event creation do not demonstrate regular 30-minute cadence. Their cause remains unexplained.",
@@ -167811,7 +167822,7 @@
         }
       ],
       "technicalOwner": "Codex",
-      "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
+      "recheckCondition": "Native unattended collector delivery and published readback, an owner-assigned freshness check, or demonstrated collector defect.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
@@ -167822,9 +167833,9 @@
           "https://tamird.github.io/gvisor/github-status.json",
           "https://github.com/tamird/gvisor/actions/workflows/work-map.yml"
         ],
-        "disposition": "Read the live GitHub snapshot timestamp in the page header or github-status.json.checkedAt; use the Refresh work map workflow inventory for actual collector handles and outcomes. Dated findings are historical evidence, not the current run. Scheduled delivery has gaps and reliable recurring cadence remains unproven. Missed-delivery ownership evidence and the bounded 503 read retry remain retained.",
-        "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
-        "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row.",
+        "disposition": "21:29 UTC guard failed; no later unattended recovery verified.",
+        "nextAction": "At the next assigned guard, inspect native scheduler handle and Pages delivery; keep the gap open until an unattended run succeeds.",
+        "recheckCondition": "Native unattended collector delivery and published readback, an owner-assigned freshness check, or demonstrated collector defect.",
         "owner": "root",
         "curatedAt": "2026-12-05T21:11:50.862330+00:00",
         "nativeScheduleEvidence": {
@@ -167894,7 +167905,8 @@
           "workflowDispatchRuns": 20,
           "interpretation": "Observed delivery gaps only; cause unverified, no automatic one-hour SLA",
           "source": "Root public REST created-event-window audit; no duplicate collector"
-        }
+        },
+        "observedAt": "2026-12-09T10:24:16.891Z"
       },
       "healthHistory": [
         {
@@ -177322,9 +177334,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-08T04:09:08.615Z",
-      "lastReviewedAt": "2026-12-08T03:17:22.434753+00:00",
-      "summary": "Reconciled the 03:17 UTC snapshot. New review leads on #16868, #16963, #18298 and #14338 have qualified amendments on the tracker. #15449’s new review reported no findings. Gazelle #2510 received the matched downstream results and a reply. All four observed publication decisions were already retired. No incoming review requests.",
+      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "lastReviewedAt": "2026-12-09T08:24:44.312633+00:00",
+      "summary": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Substantive follow-ups on #16793, #17394, #18257 and #16419 have exact owners and next actions; other late entries were approvals, merges, or feedback already represented by current item actions.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -177886,7 +177898,7 @@
       ],
       "group": "tests",
       "technicalOwner": "Codex",
-      "recheckCondition": "New substantive feedback, changed public source, or the next daily pass.",
+      "recheckCondition": "New substantive feedback, changed source head, or next daily UTC pass.",
       "lifecycleCoordination": {
         "owner": "root",
         "nextAction": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
@@ -177894,11 +177906,11 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-08T03:17:22.434753+00:00",
+        "observedAt": "2026-12-09T10:24:16.891Z",
         "curatedAt": "2026-12-08T04:09:08.615Z",
-        "disposition": "Reconciled the 03:17 UTC snapshot. New review leads on #16868, #16963, #18298 and #14338 have qualified amendments on the tracker. #15449’s new review reported no findings. Gazelle #2510 received the matched downstream results and a reply. All four observed publication decisions were already retired. No incoming review requests.",
-        "nextAction": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
-        "recheckCondition": "New substantive feedback, changed public source, or the next daily pass.",
+        "disposition": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Substantive follow-ups on #16793, #17394, #18257 and #16419 have exact owners and next actions; other late entries were approvals, merges, or feedback already represented by current item actions.",
+        "nextAction": "Handle the four assigned follow-ups; run the next pass on a newer provider or UTC day.",
+        "recheckCondition": "New substantive feedback, changed source head, or next daily UTC pass.",
         "lastAudit": {
           "completedAt": "2026-12-05T02:09:24.759042+00:00",
           "sourceObservationAt": "2026-12-05T02:04:22.254746+00:00",
