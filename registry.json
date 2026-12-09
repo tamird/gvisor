@@ -84905,9 +84905,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Independent source review in progress",
-      "updatedAt": "2026-12-09T12:03:33Z",
-      "summary": "Fork-only checker revision at c8bca0bb9 passes focused Checklocks NoGo on AMD64 and ARM64. The public PR remains at abddb105c3. Independent correctness and simplification review is in progress; Tamir source approval and DCO remain before publication.",
+      "status": "Fork revision needed after independent review",
+      "updatedAt": "2026-12-09T12:12:17Z",
+      "summary": "Fork-only candidate c8bca0bb9 passed focused Checklocks NoGo on AMD64/ARM64, but independent review found a comma-ok map lookup identity false positive. The owner is fixing it in a focused fixture. Public #16868 remains at abddb105c3; no source approval or DCO yet.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85221,9 +85221,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Tamir authorized continued checker revision. The fork candidate d3a256b remains held on synchronized goroutine/channel mutation and duplicate delete/clear invalidation; the public PR is unchanged.",
-        "nextAction": "Complete independent review of the fork candidate, address findings, then present the exact amendment and range-diff for Tamir source/DCO approval before updating #16868.",
+        "nextAction": "Fix comma-ok map Lookup/Extract identity and add a focused valid/invalid fixture; rerun affected NoGo and independent review before Tamir source/DCO approval.",
         "sourceHead": "c8bca0bb979b6edba4f71a9c75a30cd73f662970",
-        "observedAt": "2026-12-09T12:03:33Z",
+        "observedAt": "2026-12-09T12:12:17Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85237,7 +85237,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Independent review result, new public feedback, or source change.",
+        "recheckCondition": "Revised fork source and focused AMD64/ARM64 NoGo result, or new public review feedback.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85550,7 +85550,7 @@
         }
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Independent review result, new public feedback, or source change."
+      "recheckCondition": "Revised fork source and focused AMD64/ARM64 NoGo result, or new public review feedback."
     },
     {
       "id": "branch:go-helper-images",
@@ -151941,7 +151941,7 @@
       "summary": "The authorized pilot project has a private subnet, KVM service account and two READY payload images, but zero live worker VMs or verified BuildBuddy registration. The reviewed pilot source pins an older executor digest than the current private image; an existing qualification branch carries a dynamic digest contract. No private boot image with the required enforcing AppArmor profile was found. The #18313 privileged mount test cannot be claimed on hosted workers.",
       "followup": {
         "owner": "root",
-        "sourceHead": "5b006a34c7",
+        "sourceHead": "5b006a34c7c97deb9600f2941a8ad32a5e6cbfdf",
         "nextAction": "Reconcile the existing digest-qualified Terraform source with the private image, verify a pinned boot image with enforcing AppArmor, estimate the Spot KVM attempt under the $10 pilot ceiling, then launch one worker and prove placement/no skips/teardown before the #18313 test.",
         "recheckCondition": "Boot image and digest admission verified, Spot cost estimate, worker registration, or infrastructure error.",
         "observedAt": "2026-12-09T12:11:27Z"
@@ -197538,5 +197538,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T12:11:27Z"
+  "updatedAt": "2026-12-09T12:12:17Z"
 }
