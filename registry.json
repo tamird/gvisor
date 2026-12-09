@@ -23323,19 +23323,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "fixes/ioctl-sniffer-frames",
-      "head": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
+      "head": "bca3f29767d23dd914040d763f610bc5da8f53ee",
       "title": "Preserve ioctl results while reporting",
       "group": "runtime",
-      "summary": "Tamir approved fork amendment 2b6ae98908. Add the authorized DCO trailer, amend #15668 with an exact lease, answer Ayush and re-request review; follow First Pass.",
+      "summary": "Approved amendment published at bca3f29767 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "url": "https://github.com/google/gvisor/pull/15668",
-      "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "status": "open",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "9b9623fd48ce6de49b9919410edafd8475e63a4a",
-        "observedAt": "2026-12-09T10:53:22.960Z",
+        "sourceHead": "bca3f29767d23dd914040d763f610bc5da8f53ee",
+        "observedAt": "2026-12-09T11:09:08.005Z",
         "disposition": "Patch-equivalent rebase published to restore First Pass. Both ioctl monitor tests passed with the existing hermetic compiler on identical source. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "Add the authorized DCO trailer, amend #15668 with an exact lease, answer Ayush and re-request review; follow First Pass.",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15668#discussion_r4526788902",
           "https://github.com/google/gvisor/pull/15668",
@@ -23349,7 +23349,7 @@
           "https://github.com/gvisor/gvisor/pull/15668#issuecomment-7510423876"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change."
+        "recheckCondition": "New CI result, review, or mergeability change."
       },
       "number": 15668,
       "evidence": [
@@ -54675,13 +54675,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/secfuzz-bounded-coverage-generator",
-      "head": "63010c26e3050a362dcfd2bf307472f8ac98aa1d",
+      "head": "859a702577d2580cdf8a3bf231a6d366c0f5af17",
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment aaa6797b1. Add the authorized DCO trailer, amend #16604 with an exact lease, answer Ayush and re-request review; follow CI.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at 859a702577 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -54726,14 +54726,14 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "aaa6797b179f0889b37af56fbc0af61f0b2f9590",
-        "nextAction": "Add the authorized DCO trailer, amend #16604 with an exact lease, answer Ayush and re-request review; follow CI.",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "sourceHead": "859a702577d2580cdf8a3bf231a6d366c0f5af17",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/8f561b44-00ca-4e3a-9417-298ac3cc2fb2",
           "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b"
         ],
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-09T11:09:08.005Z"
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -88082,12 +88082,12 @@
       "repo": "google/gvisor",
       "ref": "proposal/image-check-dispatch",
       "group": "bazel",
-      "head": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
+      "head": "df204b5dad9eb9f0769d230a03799a130c14a5fc",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
-      "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment e4ac2a8b1. Add the authorized DCO trailer, amend #16951 with an exact lease, answer Ayush and re-request review; follow Docker-capable CI.",
+      "status": "open",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at df204b5dad with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
           "label": "Cold-builder race finding",
@@ -88170,11 +88170,11 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "e4ac2a8b1cba33297860ba68ae3bbae080bc1911",
+        "sourceHead": "df204b5dad9eb9f0769d230a03799a130c14a5fc",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-09T10:53:22.960Z",
+        "observedAt": "2026-12-09T11:09:08.005Z",
         "disposition": "Ayush's source finding is valid. e4ac2a8b1c fixes parent startup while preserving Dockerfile-only shards. The Linux selection preflight passed; managed BuildBuddy has no Docker daemon, so actual cold startup remains unverified.",
-        "nextAction": "Add the authorized DCO trailer, amend #16951 with an exact lease, answer Ayush and re-request review; follow Docker-capable CI.",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -88213,7 +88213,7 @@
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
           "https://buildkite.com/gvisor/pipeline/builds/56203"
         ],
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -104598,13 +104598,13 @@
       "repo": "google/gvisor",
       "number": 17208,
       "ref": "proposal/checkpoint-inspector-format-tests",
-      "head": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
+      "head": "a517742a4d6965cdf66344f077fc4c09197fc93e",
       "title": "Inspect inline MemoryFiles in Sentry checkpoint dumps",
       "url": "https://github.com/google/gvisor/pull/17208",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment a517742a4d. Add the authorized DCO trailer, amend #17208 with an exact lease, notify and re-request reviewers; follow CI.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at a517742a4d with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
           "label": "Eight restored guest checkpoints, two failing stock header offsets and independently decoded MemoryFile regions",
@@ -104777,10 +104777,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a94ebdc8d3759f4fe35c716484270a8a5a0a0dc2",
-        "observedAt": "2026-12-09T10:53:22.960Z",
+        "sourceHead": "a517742a4d6965cdf66344f077fc4c09197fc93e",
+        "observedAt": "2026-12-09T11:09:08.005Z",
         "disposition": "A rebased fork candidate integrates the PR’s root metadata API with the upstream PrintGraph write-error path. It also preserves reader I/O failures and updates the proto version comment. The public PR remains at a94ebdc8d3 and conflicts.",
-        "nextAction": "Add the authorized DCO trailer, amend #17208 with an exact lease, notify and re-request reviewers; follow CI.",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17208",
           "https://github.com/tamird/gvisor/commit/912702589",
@@ -104841,7 +104841,7 @@
           "https://github.com/tamird/gvisor/actions/runs/48219132204"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "qualificationHistory": [
           {
             "sourceHead": "440aba98a0f5249ef2fd746a5cf47fafd560b6f3",
@@ -127412,9 +127412,9 @@
       "url": "https://github.com/google/gvisor/pull/17555",
       "group": "bazel",
       "status": "open",
-      "summary": "Tamir approved fork amendment f4395a599. Add the authorized DCO trailer, amend #17555 with an exact lease, notify and re-request reviewers; follow CI.",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "head": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
+      "summary": "Approved amendment published at f4395a599b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "head": "f4395a599bfba392f7b72616dc858175d4bc7a20",
       "evidence": [
         {
           "label": "Single-commit change to the gVisor root Go dependency policy",
@@ -127515,10 +127515,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "7e805e9c40b4ec9c72658791d37b588f8aa12a53",
-        "observedAt": "2026-12-09T10:53:22.960Z",
+        "sourceHead": "f4395a599bfba392f7b72616dc858175d4bc7a20",
+        "observedAt": "2026-12-09T11:09:08.005Z",
         "disposition": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
-        "nextAction": "Add the authorized DCO trailer, amend #17555 with an exact lease, notify and re-request reviewers; follow CI.",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -127537,7 +127537,7 @@
           "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -144891,9 +144891,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.6895e-06,
+              "a": 0.0000036895,
               "aCI": "1%",
-              "b": 3.7015e-06,
+              "b": 0.0000037015,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -144903,9 +144903,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0075e-06,
+              "a": 0.0000010075,
               "aCI": "2%",
-              "b": 1.0035000000000002e-06,
+              "b": 0.0000010035000000000002,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -144915,9 +144915,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.0910000000000002e-06,
+              "a": 0.0000010910000000000002,
               "aCI": "2%",
-              "b": 1.0960000000000002e-06,
+              "b": 0.0000010960000000000002,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -144927,9 +144927,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.031e-06,
+              "a": 0.000001031,
               "aCI": "3%",
-              "b": 1.0395e-06,
+              "b": 0.0000010395,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -144975,9 +144975,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.7095000000000002e-06,
+              "a": 0.0000037095000000000002,
               "aCI": "1%",
-              "b": 3.7075000000000005e-06,
+              "b": 0.0000037075000000000005,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -144987,9 +144987,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0265e-06,
+              "a": 0.0000010265,
               "aCI": "2%",
-              "b": 1.0215e-06,
+              "b": 0.0000010215,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -144999,9 +144999,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.088e-06,
+              "a": 0.000001088,
               "aCI": "1%",
-              "b": 1.0935000000000002e-06,
+              "b": 0.0000010935000000000002,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -145011,9 +145011,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.029e-06,
+              "a": 0.000001029,
               "aCI": "2%",
-              "b": 1.0435e-06,
+              "b": 0.0000010435,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -148945,13 +148945,13 @@
       "repo": "google/gvisor",
       "number": 18236,
       "ref": "review/buildkite-truncated-test-output",
-      "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+      "head": "2a2000e1270f7ec63b46578e9815f9a02d729b59",
       "title": "Recover Bazel test output omitted by CI",
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
-      "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment 9619a0927. Add the authorized DCO trailer, amend #18236 with an exact lease, answer both Ayush findings and re-request review; follow CI.",
+      "status": "open",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at 2a2000e127 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -148976,7 +148976,7 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
+        "sourceHead": "2a2000e1270f7ec63b46578e9815f9a02d729b59",
         "curatedAt": "2026-12-08T19:50:44.907814+00:00",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18236",
@@ -148991,8 +148991,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Add the authorized DCO trailer, amend #18236 with an exact lease, answer both Ayush findings and re-request review; follow CI.",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
@@ -149007,7 +149007,7 @@
           "konstantin-s-bogom",
           "relkochta"
         ],
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-09T11:09:08.005Z"
       },
       "settledReviews": [
         {
@@ -151032,8 +151032,8 @@
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
       "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Ayush reports that positioned ChangeType and MakeInterface conversions stop consumer traversal and hide an unlocked callback call. Reproduce both conversions; fix consumer traversal while retaining position fallback if confirmed, then run focused Checklocks/NoGo checks and review.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Ayush’s positioned conversion finding is fixed on the fork. Follow ChangeType, MakeInterface, TypeAssert and comma-ok Extract to each consumer; focused AMD64/ARM64 Checklocks tests passed.",
       "links": [
         {
           "label": "First Pass diagnostics",
@@ -151054,10 +151054,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
-        "nextAction": "Reproduce both conversions; fix consumer traversal while retaining position fallback if confirmed, then run focused Checklocks/NoGo checks and review.",
-        "recheckCondition": "Reproduction, changed source or reviewer feedback.",
-        "observedAt": "2026-12-09T10:24:16.891Z",
+        "sourceHead": "d67c47e1edc21f3d6320f128e0878b23e5162f04",
+        "nextAction": "Tamir reviews the amended commit; then add DCO, update #18257, reply to Ayush and re-request review.",
+        "recheckCondition": "Tamir decision or new public feedback.",
+        "observedAt": "2026-12-09T11:09:08.005Z",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
           "publishedHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
@@ -151093,7 +151093,17 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4355"
         }
       ],
-      "recheckCondition": "Reproduction, changed source or reviewer feedback."
+      "recheckCondition": "Reproduction, changed source or reviewer feedback.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d67c47e1edc21f3d6320f128e0878b23e5162f04",
+        "baseHead": "eeae9049dc9d33fca9ed968c7e205cea026f5410",
+        "url": "https://github.com/tamird/gvisor/commit/d67c47e1edc21f3d6320f128e0878b23e5162f04",
+        "title": "Review #18257 conversion-consumer amendment",
+        "summary": "Follow positioned conversions and assertions through to each callback use; one ignore no longer hides a later unlocked call.",
+        "body": "Existing-fixture cases cover ChangeType, MakeInterface, TypeAssert and comma-ok Extract. AMD64/ARM64 focused NoGo passed: https://app.buildbuddy.io/invocation/3247bf6a-44fb-4f48-a0b3-5d9aec8bfc5d . Phi joins need a separate provenance design.\n\n```sh\ngit range-diff eeae9049dc^! d67c47e1ed^!\n```"
+      }
     },
     {
       "id": "branch:checklocks-log-map-init",
@@ -151432,16 +151442,17 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T06:13:52.748699+00:00",
-      "status": "Tamir review requested",
-      "summary": "The one-commit fork amendment ef43e7a19c addresses all three Ayush comments. Canonical source pins and license records are complete. The license audit, Go test and full ABI test passed; the ABI test used the carried hermetic LLVM toolchain and BuildBuddy RBE. The public PR remains at 0e5abdfd9.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "status": "revision in progress",
+      "summary": "Tamir requested network-free tests. The prior checksum test fetched NVIDIA installers; the reduced patch removes it from the parity suite while retaining offline downloader unit tests. Remote test is running.",
       "followup": {
         "owner": "root",
         "sourceHead": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
-        "nextAction": "After Tamir reviews this exact amendment, add DCO, update #18332, reply to Ayush’s three threads, re-request review, and follow CI.",
-        "recheckCondition": "Tamir decision, new reviewer feedback, or public head change.",
+        "nextAction": "Finish the network-free parity and downloader test, review the reduced amendment, then replace the stale ef43e7a19 decision with a new exact candidate.",
+        "recheckCondition": "Remote test completes or source review finds an issue.",
         "stage": "Independent review cleared. Final licensecheck test/verify and full ABI test passed.",
-        "curatedAt": "2026-12-09T06:13:52.748699+00:00"
+        "curatedAt": "2026-12-09T06:13:52.748699+00:00",
+        "observedAt": "2026-12-09T11:09:08.005Z"
       },
       "evidence": [
         {
@@ -151480,17 +151491,7 @@
           "label": "Default worker GCC absolute-include failure before ABI test",
           "url": "https://app.buildbuddy.io/invocation/ce1374fc-8d5b-4cef-bfb9-0d1b66a73989"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ef43e7a19cf05158f8dafacb83a9126ba2264820",
-        "baseHead": "0e5abdfd94f1895f075c740ee2e5169dc2641ff6",
-        "url": "https://github.com/tamird/gvisor/commit/ef43e7a19cf05158f8dafacb83a9126ba2264820",
-        "title": "Review #18332 NVIDIA source-index amendment",
-        "summary": "Approve the reviewer-driven one-commit amendment before updating #18332.",
-        "body": "Pinned all six missing supported driver sources and audited their licenses. The installer checksum test now caches unchanged results; both update instructions are corrected. The license audit uses native Bazel on remote runners and keeps Docker-backed hosts working. The remote license test and catalog verification passed. The full ABI test passed with the carried hermetic LLVM toolchain and BuildBuddy RBE; the default worker GCC failed its absolute-include check before testing. Independent reviews found no remaining issue. The public PR is unchanged.\n\ngit range-diff 0e5abdfd94^! ef43e7a19c^!"
-      }
+      ]
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -151735,22 +151736,22 @@
       "repo": "google/gvisor",
       "number": 18343,
       "ref": "review/netfilter-action-landed-base",
-      "head": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
+      "head": "51791a067b8ce447e77bc9e1e1f421c668c78257",
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment a3ae828509. Add the authorized DCO trailer, amend #18343 with an exact lease, answer Ayush and re-request review; follow exact-head CI.",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
-        "nextAction": "Add the authorized DCO trailer, amend #18343 with an exact lease, answer Ayush and re-request review; follow exact-head CI.",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
+        "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
         ],
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-09T11:09:08.005Z"
       },
       "evidence": [
         {
@@ -151814,12 +151815,12 @@
       "number": 18270,
       "ref": "qualification/root-device-probe-child",
       "group": "tests",
-      "head": "4415993f05d0e5d3d39be94564ec3464963aeca0",
+      "head": "0ec43951fa7da0c528ccbad1175b6febb14ba41d",
       "title": "Run the device cgroup probe in a child process",
       "url": "https://github.com/google/gvisor/pull/18270",
-      "status": "Tamir review requested",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
-      "summary": "Tamir approved fork amendment 20591ad7c3. Add the authorized DCO trailer, amend #18270 with an exact lease, answer Milan and re-request review; follow CI.",
+      "status": "open",
+      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "summary": "Approved amendment published at 0ec43951fa with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
           "label": "Reviewer finding",
@@ -151836,10 +151837,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4415993f05d0e5d3d39be94564ec3464963aeca0",
-        "nextAction": "Add the authorized DCO trailer, amend #18270 with an exact lease, answer Milan and re-request review; follow CI.",
-        "recheckCondition": "Exact public head, CI/review event, or prerequisite/performance gate change.",
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "sourceHead": "0ec43951fa7da0c528ccbad1175b6febb14ba41d",
+        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "recheckCondition": "New CI result, review, or mergeability change.",
+        "observedAt": "2026-12-09T11:09:08.005Z"
       },
       "settledReviews": [
         {
@@ -181395,9 +181396,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.6895e-06,
+              "a": 0.0000036895,
               "aCI": "1%",
-              "b": 3.7015e-06,
+              "b": 0.0000037015,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -181407,9 +181408,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0075e-06,
+              "a": 0.0000010075,
               "aCI": "2%",
-              "b": 1.0035000000000002e-06,
+              "b": 0.0000010035000000000002,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -181419,9 +181420,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.0910000000000002e-06,
+              "a": 0.0000010910000000000002,
               "aCI": "2%",
-              "b": 1.0960000000000002e-06,
+              "b": 0.0000010960000000000002,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -181431,9 +181432,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.031e-06,
+              "a": 0.000001031,
               "aCI": "3%",
-              "b": 1.0395e-06,
+              "b": 0.0000010395,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -181479,9 +181480,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 3.7095000000000002e-06,
+              "a": 0.0000037095000000000002,
               "aCI": "1%",
-              "b": 3.7075000000000005e-06,
+              "b": 0.0000037075000000000005,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -181491,9 +181492,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 1.0265e-06,
+              "a": 0.0000010265,
               "aCI": "2%",
-              "b": 1.0215e-06,
+              "b": 0.0000010215,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -181503,9 +181504,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 1.088e-06,
+              "a": 0.000001088,
               "aCI": "1%",
-              "b": 1.0935000000000002e-06,
+              "b": 0.0000010935000000000002,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -181515,9 +181516,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 1.029e-06,
+              "a": 0.000001029,
               "aCI": "2%",
-              "b": 1.0435e-06,
+              "b": 0.0000010435,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -197429,5 +197430,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T09:07:41.311918+00:00"
+  "updatedAt": "2026-12-09T11:09:08.005Z"
 }
