@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:24:16.891Z",
+    "updatedAt": "2026-12-09T10:26:56.806Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -50,7 +50,7 @@
       "esnet/iperf",
       "rakyll/hey"
     ],
-    "registryDate": "2026-12-09T10:24:16.891Z",
+    "registryDate": "2026-12-09T10:26:56.806Z",
     "branchCleanup": {
       "lastResult": "Removed 148 local branches and 67 fork branches. Local branches went from 2,704 to 2,556 and fork branches from 3,676 to 3,609. The 227 open upstream PR heads and 1 open fork PR head all matched their published branches. refs/branch-cleanup/archive at 3f221e657 preserves 177 distinct tips and all 148 original local reflogs.",
       "owner": "root",
@@ -77653,13 +77653,13 @@
       "repo": "google/gvisor",
       "number": 16793,
       "ref": "hostinet-shutdown-rd-recv",
-      "head": "3b5903907d8eb468df3c13845e1c3b212690438b",
+      "head": "457e8d0f7fc27235ceac830c28901d10a1b725ad",
       "title": "Review hostinet read shutdown across TCP reconnect",
       "url": "https://github.com/google/gvisor/pull/16793",
       "group": "runtime",
       "status": "open",
-      "summary": "Author replaced the skipped case with a RawSocketTest and supplied Linux arm64 native/hostinet before-after results. Review its coverage against Shayon’s finding and reply on the thread if sufficient.",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "summary": "Reviewed replacement RawSocketTest: the four TCP/UDP × IPv4/IPv6 cases run natively and on hostinet with CAP_NET_RAW; netstack is explicitly skipped. Author supplied before/after Linux arm64 results. This covers Shayon’s skipped ping-socket finding.",
+      "updatedAt": "2026-12-09T10:26:56.806Z",
       "evidence": [
         {
           "label": "Reply about packet socket reads after shutdown fails",
@@ -77696,6 +77696,10 @@
         {
           "label": "Author’s fix and results for the packet-socket review",
           "url": "https://github.com/google/gvisor/pull/16793#discussion_r4462404944"
+        },
+        {
+          "label": "Reviewed author revision",
+          "url": "https://github.com/gvisor/gvisor/pull/16793#discussion_r4835803974"
         }
       ],
       "settledReviews": [
@@ -77736,10 +77740,10 @@
         "providerHead": "856ba0e2a119657f32d7393835fcccdc56361bb2",
         "mergeable": "MERGEABLE",
         "sourceHead": "457e8d0f7fc27235ceac830c28901d10a1b725ad",
-        "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "Author replaced the skipped case with a RawSocketTest and supplied Linux arm64 native/hostinet before-after results.",
-        "nextAction": "Review its coverage against Shayon’s finding and reply on the thread if sufficient.",
-        "recheckCondition": "New source, author evidence or reviewer reply.",
+        "observedAt": "2026-12-09T10:26:56.806Z",
+        "disposition": "Reviewed replacement RawSocketTest: the four TCP/UDP × IPv4/IPv6 cases run natively and on hostinet with CAP_NET_RAW; netstack is explicitly skipped. Author supplied before/after Linux arm64 results. This covers Shayon’s skipped ping-socket finding.",
+        "nextAction": "Await Shayon’s reassessment and native PR feedback; no further test amendment is currently indicated.",
+        "recheckCondition": "New reviewer finding, changed source or CI result.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16793",
           "https://github.com/google/gvisor/pull/16793#pullrequestreview-6104958479",
@@ -77955,7 +77959,7 @@
           "isResolved": true
         }
       },
-      "recheckCondition": "New source, author evidence or reviewer reply."
+      "recheckCondition": "New reviewer finding, changed source or CI result."
     },
     {
       "id": "pr:15867",
@@ -120278,13 +120282,13 @@
       "repo": "google/gvisor",
       "number": 17394,
       "ref": "fix/issue-16742-forwarding-header-lifetime",
-      "head": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
+      "head": "1423f16296f423b9b36fd8f2b0cbc707c7774668",
       "title": "pkg/tcpip/stack: Don't move the source packet backing in DeepCopyForForwarding",
       "url": "https://github.com/google/gvisor/pull/17394",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Pratham updated the current test assertions and answered the independent-invariant question on 1423f1629. Inspect the changed assertions and failure output, then resolve or follow up on Tamir’s threads.",
+      "updatedAt": "2026-12-09T10:26:56.806Z",
+      "summary": "Reviewed exact test revision: both header-content failures show actual and expected bytes; length guards prevent empty-slice indexing and independent source-backing checks remain visible. The author answered Tamir’s requested output change.",
       "evidence": [
         {
           "label": "PR and author’s test results",
@@ -120301,6 +120305,10 @@
         {
           "label": "PR source",
           "url": "https://github.com/google/gvisor/commit/f20fd5892"
+        },
+        {
+          "label": "Reviewed author revision",
+          "url": "https://github.com/gvisor/gvisor/pull/17394#issuecomment-7510527698"
         }
       ],
       "followup": {
@@ -120309,10 +120317,10 @@
         "providerHead": "f20fd589275a6a8bbb60110e4858b5c7159b4893",
         "mergeable": "MERGEABLE",
         "sourceHead": "1423f16296f423b9b36fd8f2b0cbc707c7774668",
-        "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "Pratham updated the current test assertions and answered the independent-invariant question on 1423f1629.",
-        "nextAction": "Inspect the changed assertions and failure output, then resolve or follow up on Tamir’s threads.",
-        "recheckCondition": "Source change or new author/reviewer response.",
+        "observedAt": "2026-12-09T10:26:56.806Z",
+        "disposition": "Reviewed exact test revision: both header-content failures show actual and expected bytes; length guards prevent empty-slice indexing and independent source-backing checks remain visible. The author answered Tamir’s requested output change.",
+        "nextAction": "Follow upstream review and CI; no additional Tamir test comment is needed on this revision.",
+        "recheckCondition": "New reviewer finding, changed source or CI result.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17394",
           "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
@@ -120334,7 +120342,7 @@
           "postedURL": "https://github.com/gvisor/gvisor/pull/17394#pullrequestreview-6173379529"
         }
       ],
-      "recheckCondition": "Source change or new author/reviewer response."
+      "recheckCondition": "New reviewer finding, changed source or CI result."
     },
     {
       "id": "branch:netgofer-wait-for-idle-slot",
@@ -177334,9 +177342,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "updatedAt": "2026-12-09T10:26:56.806Z",
       "lastReviewedAt": "2026-12-09T08:24:44.312633+00:00",
-      "summary": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Substantive follow-ups on #16793, #17394, #18257 and #16419 have exact owners and next actions; other late entries were approvals, merges, or feedback already represented by current item actions.",
+      "summary": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Reviewed the author revisions on #16793 and #17394 with no further source issue. #18257 and #16419 retain assigned substantive findings.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -177906,10 +177914,10 @@
       },
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-09T10:24:16.891Z",
+        "observedAt": "2026-12-09T10:26:56.806Z",
         "curatedAt": "2026-12-08T04:09:08.615Z",
-        "disposition": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Substantive follow-ups on #16793, #17394, #18257 and #16419 have exact owners and next actions; other late entries were approvals, merges, or feedback already represented by current item actions.",
-        "nextAction": "Handle the four assigned follow-ups; run the next pass on a newer provider or UTC day.",
+        "disposition": "Triaged 142 accumulated leads through the 08:24 UTC snapshot. Six published PRs are now first-class records and the duplicate #18330 branch card is retired. Reviewed the author revisions on #16793 and #17394 with no further source issue. #18257 and #16419 retain assigned substantive findings.",
+        "nextAction": "Work assigned #18257 and #16419 findings; run the next daily pass on a newer provider.",
         "recheckCondition": "New substantive feedback, changed source head, or next daily UTC pass.",
         "lastAudit": {
           "completedAt": "2026-12-05T02:09:24.759042+00:00",
