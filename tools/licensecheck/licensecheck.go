@@ -546,22 +546,38 @@ func (mod BazelMod) readRepoMapping(repo string) (map[string]string, error) {
 	return mapping, nil
 }
 
-func qemuUserRepoRefs(mapping map[string]string) ([]repoRef, error) {
+func mappedArchiveRefs(mapping map[string]string, prefix string) ([]repoRef, error) {
 	var refs []repoRef
 	for name, canonical := range mapping {
-		if !strings.HasPrefix(name, "qemu_user_prebuilt_") {
+		if !strings.HasPrefix(name, prefix) {
 			continue
 		}
 		if canonical == "" {
-			return nil, fmt.Errorf("QEMU archive %s has no canonical repository name", name)
+			return nil, fmt.Errorf("archive %s has no canonical repository name", name)
 		}
 		refs = append(refs, repoRef{"@@" + canonical, name})
 	}
 	if len(refs) == 0 {
-		return nil, errors.New("QEMU user toolchain exposes no emulator archives")
+		return nil, fmt.Errorf("no archives with repository prefix %q", prefix)
 	}
 	slices.SortFunc(refs, func(a, b repoRef) int { return strings.Compare(a.name, b.name) })
 	return refs, nil
+}
+
+func (mod BazelMod) extensionArchiveRefs(importName, archivePrefix string) ([]repoRef, error) {
+	root, err := mod.readRepoMapping("")
+	if err != nil {
+		return nil, err
+	}
+	repo := root[importName]
+	if repo == "" {
+		return nil, fmt.Errorf("repository %q is not imported", importName)
+	}
+	mapping, err := mod.readRepoMapping(repo)
+	if err != nil {
+		return nil, err
+	}
+	return mappedArchiveRefs(mapping, archivePrefix)
 }
 
 // BazelMod queries the module graph selected by the caller.
@@ -611,6 +627,13 @@ func (graph *modGraph) repoRefs(mod BazelMod) ([]repoRef, error) {
 			// http_archive/http_file declared directly in MODULE.bazel.
 		case u.Key == "@@llvm+//extensions:llvm.bzl%llvm":
 			// The public LLVM source extension supplies linked Clang libraries.
+		case u.Key == "@@//tools/nvidia_driver_differ:driver_sources.bzl%driver_sources":
+			driverRefs, err := mod.extensionArchiveRefs("nvidia_sources", "nvidia_driver_")
+			if err != nil {
+				return nil, err
+			}
+			refs = append(refs, driverRefs...)
+			continue
 		case strings.HasSuffix(u.Key, "%go_deps"):
 			// Go repos imported from the gazelle go_deps extension.
 		case strings.HasSuffix(u.Key, "%pip"):
@@ -618,19 +641,7 @@ func (graph *modGraph) repoRefs(mod BazelMod) ([]repoRef, error) {
 		case strings.HasSuffix(u.Key, "//qemu/extension:qemu.bzl%qemu"):
 			// The public user toolchain refers to indirect archive repos. Audit
 			// its complete user-mode family, including unselected architectures.
-			root, err := mod.readRepoMapping("")
-			if err != nil {
-				return nil, err
-			}
-			hub := root["qemu_user_toolchains"]
-			if hub == "" {
-				return nil, errors.New("QEMU user toolchain repository is not imported")
-			}
-			mapping, err := mod.readRepoMapping(hub)
-			if err != nil {
-				return nil, err
-			}
-			qemuRefs, err := qemuUserRepoRefs(mapping)
+			qemuRefs, err := mod.extensionArchiveRefs("qemu_user_toolchains", "qemu_user_prebuilt_")
 			if err != nil {
 				return nil, err
 			}
