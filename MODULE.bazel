@@ -44,13 +44,6 @@ bazel_dep(name = "cel-spec", version = "0.25.1")
 governance = use_extension("//governance/tools/maintainers:repositories.bzl", "governance")
 use_repo(governance, "governance_areas")
 
-# The launcher needs its sibling runfiles tree in lint actions.
-single_version_override(
-    module_name = "buildifier_prebuilt",
-    patch_strip = 1,
-    patches = ["//tools:buildifier_prebuilt_runfiles.patch"],
-)
-
 single_version_override(
     module_name = "rules_go",
     patch_strip = 1,
