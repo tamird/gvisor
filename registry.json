@@ -151379,12 +151379,27 @@
       "status": "open",
       "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
       "updatedAt": "2026-12-08T22:55:41.659862+00:00",
-      "summary": "Pidfd futex word uses std::atomic_ref. DCO passed; Milan and Ryan requested.",
+      "summary": "Ayush found that the target-local C++20 flag changes absl::Time's definition while Abseil remains C++17. This PR has no safe change left after retaining the existing acquire builtin. The review reply is posted; closure needs Tamir's decision.",
       "followup": {
         "owner": "root",
         "sourceHead": "bd0145ddcc8e689665c8895640b45926ca1f1552",
-        "nextAction": "Follow native CI and review.",
-        "recheckCondition": "CI completion or review feedback."
+        "nextAction": "After Tamir approves closure, close #18334. Keep the existing acquire builtin until the test and Abseil dependencies use the same C++ dialect.",
+        "recheckCondition": "Tamir closure decision or a verified C++17-compatible replacement."
+      },
+      "evidence": [
+        {
+          "label": "Ayush's dialect finding and response",
+          "url": "https://github.com/gvisor/gvisor/pull/18334#discussion_r4852497353"
+        }
+      ],
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
+        "url": "https://github.com/google/gvisor/pull/18334",
+        "title": "Close #18334 after the C++ dialect review finding",
+        "summary": "Approve closing #18334 and retaining the existing acquire builtin.",
+        "body": "The sole change enables C++20 only for pidfd_test to use std::atomic_ref. Pinned Abseil conditionally changes absl::Time under C++20, while its library is compiled as C++17. Ayush identified the resulting definition mismatch, and I confirmed the condition in Abseil 20260817.0. Reverting the flag and atomic_ref leaves no PR change. I replied on the review thread: https://github.com/gvisor/gvisor/pull/18334#discussion_r4852497353"
       }
     },
     {
@@ -151559,11 +151574,11 @@
       "group": "rbe",
       "status": "open",
       "updatedAt": "2026-12-09T02:29:20.916429+00:00",
-      "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it; the synthetic test was removed. All 40 supplier CI checks passed on 047537106; maintainer review is outstanding.",
+      "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it; the synthetic test was removed. All 40 supplier CI checks passed on 047537106. Native request for Keith's review returned HTTP 404 under this account, so maintainer review remains outstanding.",
       "followup": {
         "owner": "root",
         "sourceHead": "047537106de6ebc8cd69341edff644f8f7800e60",
-        "nextAction": "Follow Keith review; after a supplier release, replace the temporary gVisor patch in #18342.",
+        "nextAction": "Follow maintainer review through the PR notification; native reviewer assignment returned HTTP 404. After a supplier release, replace the temporary gVisor patch in #18342.",
         "recheckCondition": "Maintainer feedback, upstream merge/release, or a check-state change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/48209170340",
