@@ -151584,16 +151584,15 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "open",
-      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
-      "summary": "Ayush found that seven addrtype cases retain net.IP action signatures after TestCase changed to netip.Addr, so the iptables targets do not compile. A one-file correction is in progress. The first remote build attempt reached the known ambient GCC-header failure before those targets; use the existing hermetic LLVM overlay for qualification.",
+      "updatedAt": "2026-12-09T04:49:04.067411+00:00",
+      "summary": "Ayush found seven addrtype test cases still using net.IP action signatures after the interface changed to netip.Addr. The one-commit amendment a3ae828509 fixes all 14 methods. Both iptables Bazel binaries built on the existing hermetic LLVM overlay; independent reviews found no issue. The public PR remains at e2182c8a9c pending Tamir source review.",
       "followup": {
         "owner": "root",
-        "sourceHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
-        "nextAction": "Validate the one-file addrtype signature correction on the hermetic LLVM overlay, review the complete amendment, publish it to #18343 after source approval, reply to Ayush and re-request review.",
-        "recheckCondition": "Hermetic qualification result or source-review decision.",
+        "sourceHead": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
+        "nextAction": "Await Tamir source approval; add authorized DCO trailer, amend public #18343, reply to Ayush, and re-request review.",
+        "recheckCondition": "Tamir review decision or change to public PR head.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/48202515814",
-          "https://github.com/tamird/gvisor/actions/runs/48202779473"
+          "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
         ]
       },
       "evidence": [
@@ -151602,10 +151601,24 @@
           "url": "https://github.com/gvisor/gvisor/pull/18343#discussion_r4851650245"
         },
         {
-          "label": "Remote build blocked by ambient GCC builtins before targets",
-          "url": "https://app.buildbuddy.io/invocation/d9e281f6-5c43-44f5-86a2-e7e88a22bb1e"
+          "label": "Hermetic LLVM overlay builds both iptables binaries",
+          "url": "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
+        },
+        {
+          "label": "Fork-only amended one-commit source",
+          "url": "https://github.com/tamird/gvisor/commit/a3ae828509dd0a98fd32fe5900501b926676d4a4"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "a3ae828509dd0a98fd32fe5900501b926676d4a4",
+        "baseHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
+        "url": "https://github.com/tamird/gvisor/commit/a3ae828509dd0a98fd32fe5900501b926676d4a4",
+        "title": "Review #18343 addrtype compile fix",
+        "summary": "Approve the one-file amendment before updating the public PR.",
+        "body": "Ayush found seven addrtype cases whose action methods still used net.IP, so neither iptables binary compiled. This amendment changes their 14 action signatures and the import to netip.Addr. Both binaries built on the hermetic LLVM overlay, and independent reviews found no further issue. The fork-only candidate has no DCO trailer; approval authorizes adding it before publication.\n\ngit range-diff e2182c8a9c^! a3ae828509^!"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
