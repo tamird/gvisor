@@ -13157,40 +13157,14 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/tamird/gvisor/commit/103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
       "group": "tests",
-      "status": "Contributor approved; awaiting prerequisite",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The current proposal retains typed Docker/netfilter addresses and shared nftables listeners while adapting the newer conntrack and mangle tests. Both independent source reviews pass. The integration passes all 14 analyzer/stack owners and all 93 selected IPv4/IPv6 runtime cases, with no skips or missing results. The contributor approved this exact source; #15321 must land first. The context and cancellation prerequisites have landed. The core netip migration is not a prerequisite, but combined validation preserves its UDS consumer. The original proposal branch is preserved.\n\nEarlier record:\n\nThe shared context prerequisite #15388 merged on October 8. The typed peer-address prerequisite #15321 remains open; reconcile the retained action proposal with that source and the implemented core netip migration #15730 before delivery. No contributor decision is pending.\n\nEarlier record:\n\nCurrent disposition: source prerequisites remain. Listener cancellation PR #15316 has landed through #15380. The action proposal still needs the peer-address source in #15321 and the shared context source now delivered as #15388, plus root reconciliation against that revised implementation. Preserve the existing source; no new approval question or upstream readiness is inferred.\n\nEarlier source and validation record (historical request wording does not establish a current unanswered question):\n\nPublished amendment 32444be3ffdf845113daf95afbfdacca926ee726 extends the existing unopened action proposal to use the typed listener helpers in nftables. It retains the checked Docker FindIP boundary, action/helper migration and full original-destination checks. The source explicitly carries listener cancellation from PR #15316, in addition to PR #15321 and the complete shared context proposal. These are actual source prerequisites, not review holds. The prior 4e371a5e1 and 0810 refs remain preserved as predecessors; contributor review remains pending and no new PR or independent candidate was created.\n\nExact validation composition 5362ff558 passes parent 1dbd7eb8 in 155.678 seconds: six existing tcpSNAT/mapTest/ctTest IPv4/IPv6 leaves, no skips, one original 900-second AMD64 Firecracker TestRunner. Independent saved peer 07bcd990ea92 closes that scope. The dormant UDP path is compile-only. Prior 621c evidence still records twelve consumer builds and fourteen runtime leaves for the earlier source. No full netfilter, ARM, kernel-rollout or worker-capacity claim.",
+      "status": "published",
+      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "summary": "Delivered as pr:18343.",
       "head": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
       "followup": {
         "owner": "root",
-        "disposition": "Contributor approved; prerequisite remains open",
-        "sourceHead": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
-        "observedAt": "2026-10-18T01:17:40.184107+00:00",
-        "nextAction": "Open the approved PR after #15321 lands. The prerequisite was verified open and unmerged at 01:11 UTC on October 18; no new contributor decision is needed.",
-        "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/39083014657",
-          "https://github.com/tamird/gvisor/actions/runs/39083028129",
-          "https://github.com/tamird/gvisor/commit/52563723e0c68ff528be476a9ba3375e0900062c"
-        ],
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "netfilter-action-netip-current",
-          "head": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
-          "observedAt": "2026-11-17T19:58:24.545008+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
-        "technicalOwner": "work_map_current",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "deliveryAfter": {
-          "head": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
-          "pullRequests": [
-            "pr:15321"
-          ]
-        }
+        "nextAction": "Follow pr:18343.",
+        "recheckCondition": "New feedback or publication state change."
       },
       "refinement": {
         "before": {
@@ -13953,33 +13927,29 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
       "group": "rbe",
-      "status": "Contributor source review requested",
-      "updatedAt": "2026-12-08T23:18:58.951789+00:00",
-      "summary": "The Aya/bpf-linker Aspect pattern covers all 639 tracked Starlark inputs, including 41 .bzl files. The registration is mechanical across roughly 600 BUILD files.",
+      "status": "published",
+      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "summary": "Delivered as pr:18342.",
       "followup": {
         "owner": "root",
-        "sourceHead": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
-        "observedAt": "2026-12-08T23:18:58.951789+00:00",
-        "nextAction": "After Tamir reviews the candidate, open the upstream PR.",
-        "recheckCondition": "Tamir’s source review or a changed dependency.",
-        "evidence": [
-          "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
-          "https://app.buildbuddy.io/invocation/1dffb662-e812-4e13-9d37-1d41b5afcef7",
-          "https://app.buildbuddy.io/invocation/fa98d87a-bb5c-40ba-b57c-6e3135369b6b"
-        ]
+        "nextAction": "Follow pr:18342.",
+        "recheckCondition": "New feedback or publication state change."
       },
       "recheckCondition": "Tamir’s source review or a changed dependency.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
-        "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
-        "url": "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
-        "title": "Review the Aya-style Bazel Buildifier check",
-        "summary": "The Aya/bpf-linker Aspect pattern covers all 639 tracked Starlark inputs, including 41 .bzl files. The registration is mechanical across roughly 600 BUILD files.",
-        "body": "Open a gVisor PR for this Aya/bpf-linker Buildifier port? The Bazel test covers extensionless BUILD, BUILD.bazel, MODULE.bazel and .bzl files. It replaces the check path in make lint and preserves the existing fixer and warning policy. The patch moves seven TLDK overlay inputs out of Bazel’s reserved external/ path. Local and Linux RBE lint, a negative .bzl formatting probe, Gazelle, and the 227-entry license audit passed. The license entry is the only change since the RBE and Gazelle runs. Aspect’s launcher currently assumes Starlark filenames lack shell metacharacters and spaces, as all tracked inputs do. [Buildifier and lint caller](https://app.buildbuddy.io/invocation/1dffb662-e812-4e13-9d37-1d41b5afcef7) · [Gazelle](https://app.buildbuddy.io/invocation/fa98d87a-bb5c-40ba-b57c-6e3135369b6b)",
-        "requestedAt": "2026-12-08T23:18:58.951789+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "delivered",
+          "head": "72f9b980fd71c95f722a3849c37c5f72f52ba7bf",
+          "baseHead": "b1f1a144b98986fbde19ecd591926b358872c4a7",
+          "url": "https://github.com/tamird/gvisor/compare/b1f1a144b...72f9b980f",
+          "title": "Review the Aya-style Bazel Buildifier check",
+          "summary": "The Aya/bpf-linker Aspect pattern covers all 639 tracked Starlark inputs, including 41 .bzl files. The registration is mechanical across roughly 600 BUILD files.",
+          "body": "Open a gVisor PR for this Aya/bpf-linker Buildifier port? The Bazel test covers extensionless BUILD, BUILD.bazel, MODULE.bazel and .bzl files. It replaces the check path in make lint and preserves the existing fixer and warning policy. The patch moves seven TLDK overlay inputs out of Bazel’s reserved external/ path. Local and Linux RBE lint, a negative .bzl formatting probe, Gazelle, and the 227-entry license audit passed. The license entry is the only change since the RBE and Gazelle runs. Aspect’s launcher currently assumes Starlark filenames lack shell metacharacters and spaces, as all tracked inputs do. [Buildifier and lint caller](https://app.buildbuddy.io/invocation/1dffb662-e812-4e13-9d37-1d41b5afcef7) · [Gazelle](https://app.buildbuddy.io/invocation/fa98d87a-bb5c-40ba-b57c-6e3135369b6b)",
+          "requestedAt": "2026-12-08T23:18:58.951789+00:00",
+          "outcome": "published as pr:18342"
+        }
+      ]
     },
     {
       "id": "branch:rbe-license-headers",
@@ -151457,6 +151427,78 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ]
+    },
+    {
+      "id": "pr:18342",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18342,
+      "ref": "qualification/starlark-buildifier",
+      "head": "2630086f43a9ee509d48acf1ebf706494e95d796",
+      "title": "Check Starlark sources with Buildifier in Bazel",
+      "url": "https://github.com/google/gvisor/pull/18342",
+      "group": "rbe",
+      "status": "open",
+      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "summary": "Published. Exact-head Starlark format target passed in matched AMD64 qualification. Upstream review and CI pending.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "2630086f43a9ee509d48acf1ebf706494e95d796",
+        "nextAction": "Follow upstream CI/review; update supplier patch once #182 lands.",
+        "recheckCondition": "Terminal CI, reviewer feedback, or #182 merge.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/48209173831",
+          "https://github.com/keith/buildifier-prebuilt/pull/182"
+        ]
+      }
+    },
+    {
+      "id": "pr:18343",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18343,
+      "ref": "review/netfilter-action-landed-base",
+      "head": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
+      "title": "Use typed addresses throughout netfilter tests",
+      "url": "https://github.com/google/gvisor/pull/18343",
+      "group": "tests",
+      "status": "open",
+      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "summary": "Published after #15321 landed; Ryan and Ayush requested. Current-base qualification was blocked by ambient compiler builtins before tests.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e2182c8a9c561a34f6839775657fa4dcc5b94e53",
+        "nextAction": "Follow upstream CI and reviewer feedback; use hermetic compiler qualification if required.",
+        "recheckCondition": "Terminal CI or substantive review.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/48202515814",
+          "https://github.com/tamird/gvisor/actions/runs/48202779473"
+        ]
+      }
+    },
+    {
+      "id": "pr:keith/buildifier-prebuilt:182",
+      "type": "pr",
+      "repo": "keith/buildifier-prebuilt",
+      "number": 182,
+      "ref": "fix/binary-runfiles-tree",
+      "head": "047537106de6ebc8cd69341edff644f8f7800e60",
+      "title": "Resolve binary runfiles beside action launchers",
+      "url": "https://github.com/keith/buildifier-prebuilt/pull/182",
+      "group": "rbe",
+      "status": "open",
+      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it. Synthetic test removed; supplier CI rerunning.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "047537106de6ebc8cd69341edff644f8f7800e60",
+        "nextAction": "Follow supplier CI and Keith review; update gVisor #18342 after release.",
+        "recheckCondition": "Terminal CI or reviewer feedback.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/48209170340",
+          "https://github.com/tamird/gvisor/actions/runs/48209173831"
+        ]
+      }
     }
   ],
   "edges": [
@@ -155790,6 +155832,12 @@
         "https://buildkite.com/gvisor/first-pass/builds/4505",
         "https://github.com/gvisor/gvisor/pull/18330"
       ]
+    },
+    {
+      "from": "pr:keith/buildifier-prebuilt:182",
+      "to": "pr:18342",
+      "type": "depends_on",
+      "reason": "gVisor carries the launcher fix as a temporary patch until the supplier publishes a release."
     }
   ],
   "investigations": [
