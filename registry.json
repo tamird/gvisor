@@ -151697,25 +151697,27 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Security revision and privileged test pending",
+      "status": "Security revision and privileged qualification pending",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-09T12:15:28Z",
-      "summary": "An uncommitted replacement candidate compiles on the remote Linux runner, but independent review found nonrecursive protected mounts cloned recursively, missing nil RPC validation, and a permanently parked launcher thread per protected container. No privileged kernel>=6.3 behavior has run: the pilot project has no live registered KVM worker. The public PR remains at 1b7653e9.",
+      "updatedAt": "2026-12-12T03:33:11.973362+00:00",
+      "summary": "The preserved uncommitted replacement candidate now includes fixes for the earlier recursive clone, nil RPC request, and launcher-thread lifetime findings; its exact current source has not been qualified. A private Spot N2 worker registered and ran a real rootless KVM boot diagnostic without skips. That diagnostic failed at gofer staging with AppArmor denying mkdir /proc/fs/proc; it did not exercise the privileged ID-mapped mount behavior of this PR. The worker and associated resources were removed. Public PR head remains 1b7653e9.",
       "followup": {
         "owner": "root",
         "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Fix the recursive clone, nil request and launcher-thread lifetime findings in the preserved main checkout; rerun focused compile/source checks. Establish one registered Spot KVM worker under the authorized $10 pilot and run the no-skip TestIDMappedMount(Source|Flags|Propagation)$ gate, then present the source for Tamir review before amending #18313.",
-        "recheckCondition": "Revised source/compile result, verified KVM worker registration, no-skip privileged test, or new review feedback.",
+        "nextAction": "Resolve the AppArmor /proc staging conflict without weakening the host boundary, then establish a safe privileged user-namespace mount-test mechanism; run the no-skip TestIDMappedMount(Source|Flags|Propagation)$ gate on a registered KVM worker. Recheck current candidate source and focused checks, obtain security review, and present the substantive amendment for Tamir review before updating #18313.",
+        "recheckCondition": "Safe staging design, privileged test mechanism, current candidate qualification, or new reviewer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
           "https://github.com/tamird/gvisor/actions/runs/48196871922",
-          "https://github.com/tamird/gvisor/actions/runs/48197195577"
+          "https://github.com/tamird/gvisor/actions/runs/48197195577",
+          "https://app.buildbuddy.io/invocation/6bcafd69-a871-4932-8d18-8dca0282db3b",
+          "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495"
         ],
-        "observedAt": "2026-12-09T12:15:28Z",
+        "observedAt": "2026-12-12T03:33:11.973362+00:00",
         "disposition": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
         "candidateFingerprint": {
-          "trackedPatchSha256": "fae8f192b4a2216d392f644a7edffc945ddc2b2a6f8d3c2283fff926996a5139",
+          "trackedPatchSha256": "f1f0966dc3c976d8cff1ccebd1e9ca411424182abe602f32faa4873c8a52a7f2",
           "protectedMountSha256": "d7416fa15becb8827defeb7a62bce4db8e0a3638cbda3883e454238fd229804b",
           "publicBase": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
           "state": "uncommitted in main checkout"
@@ -151775,11 +151777,15 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "Revised source/compile result, verified KVM worker registration, no-skip privileged test, or new review feedback.",
+      "recheckCondition": "Safe staging design, privileged test mechanism, current candidate qualification, or new reviewer feedback.",
       "links": [
         {
           "label": "Candidate Linux compile",
           "url": "https://app.buildbuddy.io/invocation/901ce82b-47b3-41b1-b458-c364df39a628"
+        },
+        {
+          "label": "Private-worker rootless KVM diagnostic (AppArmor staging failure)",
+          "url": "https://app.buildbuddy.io/invocation/6bcafd69-a871-4932-8d18-8dca0282db3b"
         }
       ]
     },
@@ -177528,9 +177534,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-09T11:56:56Z",
-      "lastReviewedAt": "2026-12-09T11:44:07.400293+00:00",
-      "summary": "Reconciled the 12 changed leads in the 11:44 UTC snapshot against this workstream’s published amendments, #18334 closure and #18354 instruction PR. No new external source finding; active CI and review follow-ups remain on their PR cards.",
+      "updatedAt": "2026-12-12T03:33:11.973362+00:00",
+      "lastReviewedAt": "2026-12-12T03:33:11.973362+00:00",
+      "summary": "Triaged the 03:33 UTC provider snapshot: 73 changed leads (54 open PRs, 17 merged, one closed, one pilot branch). New human reviews and unresolved inline findings remain on their owning PR queues; #18313 now distinguishes its private-worker diagnostic from the still-missing privileged behavior gate. This pass did not requalify changed source heads or publish replies.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -178071,7 +178077,7 @@
           ]
         }
       ],
-      "nextStep": "Follow exact pending source decisions and new native reviewer or prerequisite changes.",
+      "nextStep": "Owners address the changed PR review threads and exact-source follow-ups; at the next fresh provider snapshot inspect newly changed leads and source heads.",
       "evidence": [
         {
           "label": "TCP review map",
