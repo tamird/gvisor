@@ -84919,9 +84919,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Gofer NoGo diagnostic remains after focused fixes",
-      "updatedAt": "2026-12-13T20:10:02.973683+00:00",
-      "summary": "Fork candidate e912f100da passes checker fixtures and shim cleanup. Both FUSE NoGo targets pass with the same checker and FUSE source on the existing hermetic RBE overlay. Gofer still reports a return-contract mismatch on both architectures after WithChildrenMu: the caller lock remains held but callback memory invalidation discards its guard path identity.",
+      "status": "Focused regression checks pass; awaiting full NoGo",
+      "updatedAt": "2026-12-13T20:22:43.091126+00:00",
+      "summary": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. Full NoGo on the exact PR tree has started after compiler setup.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85110,6 +85110,18 @@
         {
           "label": "FUSE NoGo passes with hermetic RBE",
           "url": "https://app.buildbuddy.io/invocation/8dc372de-7098-4f0c-aaa3-b48f082097d6"
+        },
+        {
+          "label": "Fork amendment",
+          "url": "https://github.com/tamird/gvisor/commit/a90dbb21c9"
+        },
+        {
+          "label": "Gofer runtime and NoGo pass",
+          "url": "https://app.buildbuddy.io/invocation/c5b254ba-8943-412f-bcf5-cb4662b37d12"
+        },
+        {
+          "label": "Exact PR source aggregate NoGo",
+          "url": "https://app.buildbuddy.io/invocation/96ddd0d3-b2fa-4cd9-9bf0-175658fe9da1"
         }
       ],
       "refinement": {
@@ -85259,10 +85271,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fork candidate e912f100da passes checker fixtures and shim cleanup. Both FUSE NoGo targets pass with the same checker and FUSE source on the existing hermetic RBE overlay. Gofer still reports a return-contract mismatch on both architectures after WithChildrenMu: the caller lock remains held but callback memory invalidation discards its guard path identity.",
-        "nextAction": "Resolve the gofer guard identity without retaining stale aliases across mutable callbacks. Run full NoGo with the hermetic toolchain before presenting the amendment.",
-        "sourceHead": "e912f100dae69ef57e40adab22b06bb505f408fe",
-        "observedAt": "2026-12-13T20:10:02.973683+00:00",
+        "disposition": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. Full NoGo on the exact PR tree has started after compiler setup.",
+        "nextAction": "Collect exact-source NoGo, review the complete amendment, and request source approval once qualification is settled.",
+        "sourceHead": "a90dbb21c9e66293b98970bdc510a308fbdbd6b3",
+        "observedAt": "2026-12-13T20:22:43.091126+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85280,7 +85292,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Changed checker source with gofer and aggregate NoGo results.",
+        "recheckCondition": "Terminal exact-source NoGo or new reviewer feedback.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
