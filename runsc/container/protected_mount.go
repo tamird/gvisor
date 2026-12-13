@@ -110,17 +110,16 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 	}
 	defer usernsFD.Close()
 
-	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC)
-	if req.flags&unix.MS_REC != 0 {
-		openTreeFlags |= unix.AT_RECURSIVE
-	}
+	// Keep covering mounts until the gofer inherits the tree. Its namespace
+	// can then enforce the inherited mount locks on a nonrecursive clone.
+	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC | unix.AT_RECURSIVE)
 	fd, err := unix.OpenTree(unix.AT_FDCWD, req.mount.Source, openTreeFlags)
 	if err != nil {
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.mount.Source, err)
 	}
 
 	setattrFlags := uint(unix.AT_EMPTY_PATH)
-	if slices.Contains(req.mount.Options, "ridmap") {
+	if req.flags&unix.MS_REC != 0 && slices.Contains(req.mount.Options, "ridmap") {
 		setattrFlags |= unix.AT_RECURSIVE
 	}
 	if err := unix.MountSetattr(fd, "", setattrFlags, &unix.MountAttr{
@@ -135,7 +134,7 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 	if atimeFlags != 0 {
 		attrSet, attrClr := specutils.MountAttrsFromFlags(atimeFlags)
 		flags := uint(unix.AT_EMPTY_PATH)
-		if req.flags&unix.MS_REC != 0 || slices.Contains(req.mount.Options, "rro") {
+		if req.flags&unix.MS_REC != 0 {
 			flags |= unix.AT_RECURSIVE
 		}
 		if err := unix.MountSetattr(fd, "", flags, &unix.MountAttr{Attr_set: attrSet, Attr_clr: attrClr}); err != nil {
@@ -151,17 +150,29 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 }
 
 func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) error {
-	if err := unix.Mount("runsc-protected-mounts", stagingRoot, "tmpfs", unix.MS_NOSUID|unix.MS_NODEV|unix.MS_NOEXEC, ""); err != nil {
-		return fmt.Errorf("mounting protected mount staging filesystem: %w", err)
-	}
-	for i, req := range reqs {
+	// Capture all sources before staging changes the mount tree. A source
+	// can contain the staging path or resolve through it.
+	mounts := make([]*os.File, 0, len(reqs))
+	defer func() {
+		for _, mount := range mounts {
+			mount.Close()
+		}
+	}()
+	for _, req := range reqs {
 		mount, err := openIDMappedMount(req)
 		if err != nil {
 			return err
 		}
+		mounts = append(mounts, mount)
+	}
+	if err := unix.Mount("runsc-protected-mounts", stagingRoot, "tmpfs", unix.MS_NOSUID|unix.MS_NODEV|unix.MS_NOEXEC, ""); err != nil {
+		return fmt.Errorf("mounting protected mount staging filesystem: %w", err)
+	}
+	for i, mount := range mounts {
+		req := reqs[i]
+		var err error
 		var stat unix.Stat_t
 		if err := unix.Fstat(int(mount.Fd()), &stat); err != nil {
-			mount.Close()
 			return fmt.Errorf("stat protected mount %q: %w", req.mount.Source, err)
 		}
 		target := filepath.Join(stagingRoot, fmt.Sprintf("%d", i))
@@ -175,14 +186,11 @@ func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) erro
 			}
 		}
 		if err != nil {
-			mount.Close()
 			return fmt.Errorf("creating protected mount target: %w", err)
 		}
 		if err := unix.MoveMount(int(mount.Fd()), "", unix.AT_FDCWD, target, unix.MOVE_MOUNT_F_EMPTY_PATH); err != nil {
-			mount.Close()
 			return fmt.Errorf("attaching protected mount %q: %w", req.mount.Source, err)
 		}
-		mount.Close()
 	}
 	return nil
 }

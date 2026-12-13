@@ -205,7 +205,7 @@ func startInNSWithMountSetup(cmd *exec.Cmd, nss []specs.LinuxNamespace, setup fu
 		var pidfdErr error
 		if setup != nil && err == nil {
 			cmd.Process.WithHandle(func(handle uintptr) {
-				pidfd, pidfdErr = unix.Dup(int(handle))
+				pidfd, pidfdErr = unix.FcntlInt(handle, unix.F_DUPFD_CLOEXEC, 0)
 			})
 			if pidfd < 0 && pidfdErr == nil {
 				pidfdErr = fmt.Errorf("process has no pidfd handle")
