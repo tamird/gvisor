@@ -151726,23 +151726,24 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork-only candidate fails inherited mount lock; public PR held",
+      "status": "Fork-only security candidate passes targeted AMD64; independent review pending",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-13T17:21:46.535722+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. Fork-only single-commit revision 24fcfd0130 stages protected ID-mapped mounts before gofer root setup. An unchanged-source control in the production-style gofer namespace reproduced the earlier ordinary TEST_TMPDIR bind failure; removing the test helper’s redundant temp-directory bind made that control pass both systrap variants. With the same fixture fix, the candidate passes TestIDMappedMountSource and both TestIDMappedMountPropagation variants. TestIDMappedMountFlags fails both variants: clearing an inherited read-only mount attribute succeeds instead of returning EPERM. The candidate therefore does not preserve the kernel mount lock required by Ayush’s review. No substantive amendment has been published to #18313; no private pilot VM is running.",
+      "updatedAt": "2026-12-13T17:25:57.012760+00:00",
+      "summary": "Public #18313 remains at 1b7653e9. Fork-only revision 5386f36b stages ID-mapped sources before the gofer user namespace and fixes the propagation test fixture. The unchanged-source production-mode control passed after removing the redundant TEST_TMPDIR bind. On the source-equivalent hermetic integration, TestIDMappedMountSource and both TestIDMappedMountPropagation variants pass. The earlier inherited-lock failure used a source mount made read-only only after handoff; with the inherited source made read-only before handoff, both TestIDMappedMountFlags variants reject clearing it and pass. This establishes the tested read-only lock, not all possible MNT_LOCK_* flags or the complete security contract. No substantive amendment has been published to #18313; no private pilot VM is running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "24fcfd0130acf0833531622f2788b02de2c9cb6a",
-        "nextAction": "Redesign the protected source handoff to retain inherited MNT_LOCK_* enforcement while binding host source selection to the parent-owned specification and preventing host propagation. Reuse the corrected fixture and rerun Source, Flags and Propagation without skips on the same source; then obtain security review and Tamir source approval before amending the same PR.",
-        "recheckCondition": "A changed source design that preserves inherited mount locks, or new reviewer feedback.",
+        "sourceHead": "5386f36b21b7baec5aa84f342c68fb78d7515763",
+        "nextAction": "Review the full fork candidate for mount-lock inheritance, host propagation, authorization, launcher lifecycle and simplification. Qualify source formatting, affected builds and relevant tests on the exact reviewed source; resolve findings, then present the complete single-commit range to Tamir for source approval before amending the same PR.",
+        "recheckCondition": "Independent review findings, changed source, or exact-source qualification result.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/24fcfd0130acf0833531622f2788b02de2c9cb6a",
+          "https://github.com/tamird/gvisor/commit/5386f36b21b7baec5aa84f342c68fb78d7515763",
           "https://app.buildbuddy.io/invocation/0ad05ab7-801f-463f-9902-ee81cee979af",
           "https://app.buildbuddy.io/invocation/b78dc7c7-1a11-42ca-971e-4d7f6b6b7207",
-          "https://app.buildbuddy.io/invocation/51a53225-b3d2-405c-8bd0-75e3b51aebcd"
+          "https://app.buildbuddy.io/invocation/51a53225-b3d2-405c-8bd0-75e3b51aebcd",
+          "https://app.buildbuddy.io/invocation/ed4d3039-1d6c-41b3-b348-0ca5871c5799"
         ],
-        "observedAt": "2026-12-13T17:21:46.535722+00:00",
-        "disposition": "Exact changed-fixture tests separate the preexisting bind failure from the security regression: Source and Propagation pass, inherited read-only enforcement fails. Public #18313 remains held.",
+        "observedAt": "2026-12-13T17:25:57.012760+00:00",
+        "disposition": "Corrected production-mode controls pass for source, propagation and inherited read-only lock; full security review and publication approval remain outstanding.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151799,11 +151800,11 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "A changed source design that preserves inherited mount locks, or new reviewer feedback.",
+      "recheckCondition": "Independent review findings, changed source, or exact-source qualification result.",
       "links": [
         {
-          "label": "Fork-only candidate",
-          "url": "https://github.com/tamird/gvisor/commit/24fcfd0130acf0833531622f2788b02de2c9cb6a"
+          "label": "Fork-only current candidate",
+          "url": "https://github.com/tamird/gvisor/commit/5386f36b21b7baec5aa84f342c68fb78d7515763"
         },
         {
           "label": "Passing unchanged-source fixture control",
@@ -151814,8 +151815,8 @@
           "url": "https://app.buildbuddy.io/invocation/b78dc7c7-1a11-42ca-971e-4d7f6b6b7207"
         },
         {
-          "label": "Failing inherited mount lock gate",
-          "url": "https://app.buildbuddy.io/invocation/51a53225-b3d2-405c-8bd0-75e3b51aebcd"
+          "label": "Passing inherited source lock gate",
+          "url": "https://app.buildbuddy.io/invocation/ed4d3039-1d6c-41b3-b348-0ca5871c5799"
         }
       ]
     },
