@@ -59321,49 +59321,15 @@
       "updatedAt": "2026-12-07T04:08:20.587Z",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-07T04:08:20.587Z",
         "sourceHead": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
-        "disposition": "Patch-equivalent rebase delivered. Exact-head First Pass 4186 and DCO passed.",
-        "nextAction": "Follow maintainer review and import.",
+        "mergeable": "CONFLICTING",
+        "observedAt": "2026-12-13T22:43:17.521Z",
+        "nextAction": "After Tamir approves closure, close the exact open head with the prepared note. The fix and migration coverage are already on master via #17960.",
+        "recheckCondition": "Tamir’s closure decision or a native head/state change.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16666",
-          "https://github.com/tamird/gvisor/commit/5edf5d13c7a6749df466add29d8811260edb4cda",
-          "https://github.com/gvisor/gvisor/pull/16666",
-          "https://github.com/tamird/gvisor/commit/5292190ed8d36179f1df5f590a43f78164e0aecf",
-          "https://buildkite.com/gvisor/first-pass/builds/1481",
-          "https://buildkite.com/gvisor/first-pass/builds/1481#01a1ead5-9b9d-422b-9cbe-b174b47993e9",
-          "https://buildkite.com/gvisor/first-pass/builds/1481#01a1ead1-ddf5-454c-be0b-03d900e80c2a",
-          "https://github.com/gvisor/gvisor/pull/16666#issuecomment-7054651074",
-          "https://buildkite.com/gvisor/first-pass/builds/2187#01a1fb9a-ec9a-465d-ab9a-99b4cb720cae",
-          "https://buildkite.com/gvisor/first-pass/builds/4186",
-          "https://github.com/gvisor/gvisor/pull/16666#issuecomment-7471127300"
-        ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "Review, remaining required check, import, or source event.",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass2187: independently diagnosed rolling30-day quota admission failure",
-            "nextAction": "Follow the existing exact-head reviewer/import and actor-owned CI watches. Recheck admission only after actual provider recovery or a new source/check event; no retry, duplicate notification or automatic merge.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/2187#01a1fb9a-ec9a-465d-ab9a-99b4cb720cae"
-            ],
-            "binding": {
-              "sourceHead": "718e0616e8fb5295b88691f7d2a9171bd4a2c9df",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAAN3Cbxvw",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/2187",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ],
-        "curatedAt": "2026-11-21T01:10:25.460Z"
+          "https://github.com/gvisor/gvisor/pull/17960",
+          "https://github.com/gvisor/gvisor/commit/025370c725"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "5edf5d13c7a6749df466add29d8811260edb4cda",
@@ -59386,7 +59352,17 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Review, remaining required check, import, or source event."
+      "recheckCondition": "Review, remaining required check, import, or source event.",
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
+        "url": "https://github.com/google/gvisor/pull/16666",
+        "requestedAt": "2026-12-13T22:43:17.521Z",
+        "title": "Close superseded TCP segmentation PR #16666",
+        "summary": "Merged #17960 covers the same TCP restore fix and adds broader route-change and smaller-MTU SACK tests.",
+        "body": "#17960 landed the TCP segmentation restore fix and covers the route-change cases in its migration tests. Closing this duplicate.\n\nPosted by Codex on behalf of @tamird."
+      }
     },
     {
       "id": "pr:16667",
