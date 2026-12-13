@@ -125510,10 +125510,10 @@
       "url": "https://github.com/google/gvisor/pull/16871",
       "number": 16871,
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "head": "cfa7b698219f70f727d9a90f7d423c30974efa08",
-      "updatedAt": "2026-12-08T04:13:29.221Z",
-      "summary": "DCO and First Pass pass. Zach has been requested for his benchmark-image expertise. GitHub confirms the assignment alongside the three existing requests.",
+      "updatedAt": "2026-12-13T21:38:37.752Z",
+      "summary": "Merged as 694e97254. The Bazel-built Hey image uses the pinned v0.1.5 module, which also satisfies #17780's source-version requirement.",
       "refinement": {
         "before": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
@@ -125527,10 +125527,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cfa7b698219f70f727d9a90f7d423c30974efa08",
-        "observedAt": "2026-12-08T04:13:29.221Z",
+        "observedAt": "2026-12-13T21:38:37.752Z",
         "mergeable": "MERGEABLE",
-        "disposition": "DCO and First Pass pass. Zach has been requested for his benchmark-image expertise. GitHub confirms the assignment alongside the three existing requests.",
-        "nextAction": "Follow native review and landing for the approved Hey placement direction.",
+        "disposition": "Merged as 694e97254. The Bazel-built Hey image uses the pinned v0.1.5 module, which also satisfies #17780's source-version requirement.",
+        "nextAction": "Delivery complete. Follow the #17780 benchmark prerequisite.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24959d472baf3aa7405ac1d3d3b88e47af8f7f76",
           "https://github.com/tamird/gvisor/actions/runs/45330782866",
@@ -125540,7 +125540,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/2650#01a20d8e-11f1-4c9f-a90e-7666c0c6704c",
           "https://github.com/gvisor/gvisor/pull/16871"
         ],
-        "recheckCondition": "New review, changed head or merge.",
+        "recheckCondition": "A dependent lands or a substantive regression is reported.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -129035,20 +129035,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/hey-json-preflight-20261118",
-      "head": "e845a7bfddfaa63aeccbf611b04ae21964093651",
+      "head": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
       "title": "Correct HTTP benchmark timing and reporting",
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
-      "summary": "Exact #17780 e845a7bfdd remains OPEN/MERGEABLE with First Pass and DCO green. Its patch matches recorded 4ef1c7dd6. Kerumeto’s old 5c8a182619 changes-requested review remains; kerumeto/parth-opensrc are already requested. Utility placement still waits for both prerequisite landings.",
+      "updatedAt": "2026-12-13T21:41:01.111Z",
+      "summary": "Rebased and verified mergeable. Master now pins Hey v0.1.5 through its Bazel image, and the five benchmark Go files are unchanged. The parser tests and DCO passed. The image-context and caller builds run with declared LLVM after the hosted GCC failed on Abseil.",
       "followup": {
         "owner": "root",
-        "sourceHead": "e845a7bfddfaa63aeccbf611b04ae21964093651",
-        "observedAt": "2026-12-05T01:21:00.411417+00:00",
-        "disposition": "Exact #17780 e845a7bfdd remains OPEN/MERGEABLE with First Pass and DCO green. Its patch matches recorded 4ef1c7dd6. Kerumeto’s old 5c8a182619 changes-requested review remains; kerumeto/parth-opensrc are already requested. Utility placement still waits for both prerequisite landings.",
-        "nextAction": "Root follows existing kerumeto/parth-opensrc requests and actual landing. Preserve delivered helper-rename/reply evidence and utility placement gate.",
-        "recheckCondition": "Actual new review/check/source or prerequisite/merge event.",
+        "sourceHead": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
+        "observedAt": "2026-12-13T21:41:01.111Z",
+        "disposition": "Rebased and verified mergeable. Master now pins Hey v0.1.5 through its Bazel image, and the five benchmark Go files are unchanged. The parser tests and DCO passed. The image-context and caller builds run with declared LLVM after the hosted GCC failed on Abseil.",
+        "nextAction": "Read the exact LLVM build result and native CI, and follow the existing review requests.",
+        "recheckCondition": "Terminal build or review response.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -129084,7 +129084,10 @@
           "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
           "https://github.com/gvisor/gvisor/actions/runs/47460676422",
           "https://buildkite.com/gvisor/first-pass/builds/4020",
-          "https://github.com/tamird/gvisor/commit/e845a7bfddfaa63aeccbf611b04ae21964093651"
+          "https://github.com/tamird/gvisor/commit/e845a7bfddfaa63aeccbf611b04ae21964093651",
+          "https://app.buildbuddy.io/invocation/46ce03a2-bd1f-4fda-9c3d-3c9506e048f3",
+          "https://app.buildbuddy.io/invocation/7046713c-8771-40f2-b662-11a95959fd73",
+          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7680894241"
         ],
         "qualificationHistory": [
           {
@@ -143642,17 +143645,17 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "a6784ff2318b45e7dd924b33f6a5af6651b57495",
-      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
-      "summary": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
+      "head": "c14c75662fafd189df3804bcdb3cada94f7a0a87",
+      "updatedAt": "2026-12-13T21:38:37.752Z",
+      "summary": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a6784ff2318b45e7dd924b33f6a5af6651b57495",
+        "sourceHead": "c14c75662fafd189df3804bcdb3cada94f7a0a87",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "stage": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
-        "disposition": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
-        "nextAction": "Follow exact-head CI and existing reviewer requests.",
-        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "disposition": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
+        "nextAction": "Follow current-head CI and the existing review requests.",
+        "recheckCondition": "Current-head CI or a review response.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -143754,7 +143757,9 @@
           "https://github.com/tamird/gvisor/commit/51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "https://buildkite.com/gvisor/first-pass/builds/4025",
           "https://github.com/tamird/gvisor/commit/a6784ff2318b45e7dd924b33f6a5af6651b57495",
-          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7528007396"
+          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7528007396",
+          "https://app.buildbuddy.io/invocation/b0e1fa98-2c7e-4612-9e0c-c431cfee1633",
+          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7680841273"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
@@ -143893,7 +143898,7 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "observedAt": "2026-12-13T21:38:37.752Z",
         "latestContributorDecision": {
           "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
           "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
@@ -143919,7 +143924,8 @@
           "fvoznika",
           "relkochta",
           "EtiennePerot"
-        ]
+        ],
+        "mergeable": "MERGEABLE"
       },
       "providerObservationPending": true,
       "settledReviews": [
@@ -196412,13 +196418,13 @@
       "status": "active",
       "owner": "root",
       "updatedAt": "2026-12-08T04:13:29.221Z",
-      "summary": "The utility-image candidate waits for #16871 and #17780. Zach’s native request on #16871 is verified. #17780’s naming request is implemented and answered; the original reviewer is already requested.",
+      "summary": "The pinned Bazel Hey image landed in #16871. The utility-image candidate still needs #17780, which is now rebased and mergeable.",
       "nextStep": "Recheck the utility-image candidate against both landed prerequisites.",
       "followup": {
         "owner": "root",
-        "disposition": "The utility-image candidate waits for #16871 and #17780. Zach’s native request on #16871 is verified. #17780’s naming request is implemented and answered; the original reviewer is already requested.",
-        "nextAction": "Recheck the utility-image candidate against both landed prerequisites.",
-        "recheckCondition": "Both prerequisite PRs land or substantive review changes the agreed route.",
+        "disposition": "The pinned Bazel Hey image landed in #16871. The utility-image candidate still needs #17780, which is now rebased and mergeable.",
+        "nextAction": "Verify the utility-image candidate against master after #17780 lands.",
+        "recheckCondition": "#17780 lands or its source contract changes.",
         "curatedAt": "2026-12-05T20:05:06.603220+00:00",
         "evidence": [
           "https://github.com/rakyll/hey/pull/348",
@@ -196533,7 +196539,7 @@
             "replayedFrom": "24959d472baf3aa7405ac1d3d3b88e47af8f7f76"
           }
         ],
-        "observedAt": "2026-12-08T04:13:29.221Z"
+        "observedAt": "2026-12-13T21:41:01.111Z"
       },
       "evidence": [
         {
