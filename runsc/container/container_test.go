@@ -98,6 +98,8 @@ func TestProtectedMountNamespaceHelper(t *testing.T) {
 			t.Fatalf("clearing inherited read-only lock returned %v, want EPERM", err)
 		}
 	case "mount":
+		_, statErr := os.Stat(path)
+		t.Logf("mount target after setns %q: %v", path, statErr)
 		if err := unix.Mount("tmpfs", path, "tmpfs", 0, ""); err != nil {
 			t.Fatal(err)
 		}
@@ -3685,6 +3687,8 @@ func TestIDMappedMountPropagation(t *testing.T) {
 
 			// Default propagation must not preserve the source's host peer group.
 			goferMountpoint := filepath.Join(fmt.Sprintf("/proc/%d/root", c.GoferPid.Load()), defaultPath, "sub", "backprop")
+			_, statErr := os.Stat(goferMountpoint)
+			t.Logf("gofer mount target before setns %q: %v", goferMountpoint, statErr)
 			runProtectedMountNamespaceHelper(t, c.GoferPid.Load(), "mount", goferMountpoint)
 			if _, err := os.Stat(filepath.Join(subDir, "backprop", "marker")); !errors.Is(err, os.ErrNotExist) {
 				t.Fatalf("mount below ID-mapped source propagated to host: stat error %v", err)
