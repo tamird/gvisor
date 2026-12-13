@@ -152051,17 +152051,20 @@
       "status": "open",
       "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
       "updatedAt": "2026-12-13T14:36:12Z",
-      "summary": "Approved overlay waiter correction published after #17295 merged. The exact head ccc4852583 changes the tested af12f0dfb3 source only by a Buildifier blank line. AMD64 and ARM64 affected tests passed at af12f0dfb3; exact-head public CI is running. DCO passed; Ayush and Lucas are requested.",
+      "summary": "At ccc4852583, native AMD64 and ARM64 do-tests, lint, DCO, license, Gazelle, fileheader and governance checks passed. The fork affected tests passed on both architectures at the source-equivalent pre-format head af12f0dfb3. Generate and First Pass #5552 remain pending; Ayush and Lucas have native review requests. The patch remains mergeable.",
       "followup": {
         "owner": "root",
         "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "Follow required exact-head CI, review feedback and mergeability; respond to substantive findings and deliver revisions as needed.",
-        "recheckCondition": "Required CI completes, reviewer replies, head changes, or mergeability changes.",
+        "nextAction": "Follow the current generate and First Pass #5552 outcomes and both requested reviews; diagnose any exact-head failures and revise only if needed.",
+        "recheckCondition": "Generate or First Pass reaches a terminal result, either reviewer responds, or the exact head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
           "https://github.com/tamird/gvisor/actions/runs/49121697263",
-          "https://github.com/gvisor/gvisor/pull/18627#issuecomment-7674249404"
+          "https://github.com/gvisor/gvisor/pull/18627#issuecomment-7674249404",
+          "https://github.com/gvisor/gvisor/actions/runs/49122708115",
+          "https://github.com/gvisor/gvisor/actions/runs/49122708166",
+          "https://buildkite.com/gvisor/first-pass/builds/5552"
         ]
       }
     }
