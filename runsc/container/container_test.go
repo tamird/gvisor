@@ -3495,6 +3495,8 @@ func TestIDMappedMountFlags(t *testing.T) {
 func TestIDMappedMountPropagation(t *testing.T) {
 	for name, conf := range configs(t, false /* noOverlay */) {
 		t.Run(name, func(t *testing.T) {
+			conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
+			conf.IgnoreCgroups = true
 			kernelVersion, err := hostos.KernelVersion()
 			if err != nil {
 				t.Fatalf("Failed to check kernel version: %v", err)
