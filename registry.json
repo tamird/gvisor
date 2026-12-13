@@ -136623,21 +136623,21 @@
       "type": "pr",
       "number": 17885,
       "repo": "google/gvisor",
-      "head": "be1c0a4b02854152b37c11254161764f0bf963b9",
+      "head": "edc602ef341a5e08ef3e1dca82db13c30ec5f148",
       "title": "Backport Node's local TLS fallback test",
       "url": "https://github.com/google/gvisor/pull/17885",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-04T15:16:16.025935+00:00",
-      "summary": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
+      "updatedAt": "2026-12-13T21:31:39.256Z",
+      "summary": "Rebased and verified mergeable. The TLS fallback backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Previous dual-ISA results apply to the old head.",
       "followup": {
         "owner": "analysis_pass_inventory",
-        "sourceHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
+        "sourceHead": "edc602ef341a5e08ef3e1dca82db13c30ec5f148",
         "providerHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
-        "observedAt": "2026-11-24T06:20:46.557823+00:00",
-        "disposition": "Equivalent source recovery and factual rebase notice are delivered. Required dual-ISA do-tests passed; native First Pass/main and existing independent import/image/V8 limits remain separately scoped.",
-        "nextAction": "Follow native CI and existing reviewers/independent blockers; no duplicate notice or source update.",
-        "recheckCondition": "An existing authorized fork pipeline/build handle, a qualified same-build artifact handoff, or a source-bound published patched image. First Pass success alone is not main-build artifact proof.",
+        "observedAt": "2026-12-13T21:31:39.256Z",
+        "disposition": "Rebased and verified mergeable. The TLS fallback backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Previous dual-ISA results apply to the old head.",
+        "nextAction": "Follow exact-head CI and the native review requests. Retain the independent Node image recovery work.",
+        "recheckCondition": "Terminal required checks, reviewer response, or a compatible Node image.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17885",
           "https://buildkite.com/gvisor/first-pass/builds/2468",
@@ -136648,7 +136648,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/2904",
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a215b7-64b2-429c-9851-b459d26fe16d",
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a214b6-9c62-4297-8edd-1426545fee1a",
-          "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7428339536"
+          "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7428339536",
+          "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7680750276"
         ],
         "curatedAt": "2026-12-04T15:16:16.025935+00:00",
         "mainTerminal": {
@@ -136931,7 +136932,12 @@
           "scope": "Maintainer says tests were retried and VM/capacity may affect Node build; may switch if they fail again. This is a maintainer statement, not demonstrated failure causation or agent retry authority.",
           "next": "Observe the existing native result/maintainer choice; no duplicate retry/outreach",
           "sourceObservationAt": "2026-12-05T02:04:22.254746+00:00"
-        }
+        },
+        "mergeable": "MERGEABLE",
+        "nativeReviewRequests": [
+          "zkoopmans",
+          "carzh"
+        ]
       },
       "recheckCondition": "An existing authorized fork pipeline/build handle, a qualified same-build artifact handoff, or a source-bound published patched image. First Pass success alone is not main-build artifact proof.",
       "evidence": [
@@ -141646,17 +141652,17 @@
       "group": "ci-flakes",
       "title": "Backport Node's header-timeout test fix",
       "url": "https://github.com/google/gvisor/pull/18048",
-      "head": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+      "head": "e5cc1a77dbd7ea05493cf4bdaf64e191f5644df2",
       "status": "open",
-      "summary": "Both required maintainers approved be6c26bd8. Main 56088 failed on the missing Node image. Fork proposal 984fa963d removes the source rebuild path. The legacy Docker cache cannot share the first Ubuntu layer.",
-      "updatedAt": "2026-12-03T21:28:39.124323+00:00",
+      "summary": "Rebased and verified mergeable. The header-timeout backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Main 56088 failed on the missing Node image. Follow the new head before revisiting that diagnosis.",
+      "updatedAt": "2026-12-13T21:31:39.256Z",
       "followup": {
         "owner": "stack_review",
-        "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1",
+        "sourceHead": "e5cc1a77dbd7ea05493cf4bdaf64e191f5644df2",
         "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "disposition": "Both required maintainers approved be6c26bd8. Main 56088 failed on the missing Node image. Fork proposal 984fa963d removes the source rebuild path. The legacy Docker cache cannot share the first Ubuntu layer.",
-        "nextAction": "Keep the source recipe on the public PR. stack_review reassesses image recovery when a compatible image becomes available, #17971 changes, or new CI evidence arrives.",
-        "recheckCondition": "A compatible image becomes available, #17971 changes, or a new CI result changes the diagnosis.",
+        "disposition": "Rebased and verified mergeable. The header-timeout backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Main 56088 failed on the missing Node image. Follow the new head before revisiting that diagnosis.",
+        "nextAction": "Follow exact-head CI and the native review requests. Retain the independent Node image recovery work.",
+        "recheckCondition": "Terminal required checks, reviewer response, or a compatible Node image.",
         "curatedAt": "2026-12-03T21:28:39.124323+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
         "admission": {
@@ -141699,7 +141705,17 @@
           "nextAction": "Follow existing native review requests and actual quota admission through the current owner. Preserve passing source qualification; no code-test failure or unchanged rerun follows from this pre-agent refusal.",
           "sourceHead": "be6c26bd809f7a1c1bcf976fe0678e7ee3eb72b1"
         },
-        "stage": "Approval recorded; no new source request, independent gates remain."
+        "stage": "Approval recorded; no new source request, independent gates remain.",
+        "observedAt": "2026-12-13T21:31:39.256Z",
+        "mergeable": "MERGEABLE",
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "rexren-gif",
+          "relkochta"
+        ],
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18048#issuecomment-7680742885"
+        ]
       },
       "evidence": [
         {
