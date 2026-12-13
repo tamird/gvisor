@@ -88636,9 +88636,9 @@
         "owner": "root",
         "sourceHead": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
         "providerHead": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
-        "observedAt": "2026-12-13T07:49:26.354458+00:00",
-        "disposition": "The author added the requested Windows version gate and retained both revised tests. The author added their own DCO trailer with identical tree/parents/author/date; original source reviews and qualification scopes remain valid only within their recorded limits, with no new approval inferred.",
-        "nextAction": "Wait for trantoji or another maintainer to review the exact revised head; revisit only if CI, source, or review state changes.",
+        "observedAt": "2026-12-13T22:33:09.734Z",
+        "disposition": "Both review findings are addressed at 6197a15c9. The existing restore test now exercises NewStdClock with aged bases and a 20 ms Windows timer allowance. The author reported 500/500 passes each on Windows Server 2022 and 2025 with Go 1.27. QPC initialization checks the frequency bound before enabling tick conversion. Native DCO, First Pass and both architecture checks passed.",
+        "nextAction": "Await Lucas’s requested review. No Tamir decision is pending.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16952#discussion_r4476840572",
           "https://github.com/google/gvisor/pull/16952#discussion_r4476840773",
@@ -88653,7 +88653,7 @@
         ],
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New maintainer response, exact-head CI result, or changed source.",
+        "recheckCondition": "New review, exact-head check, import or source change.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-11-18T12:19:41.750038+00:00",
         "ownAuthorDCOLineage": {
