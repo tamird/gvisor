@@ -3385,6 +3385,9 @@ func TestIDMappedMountFlags(t *testing.T) {
 			rro.Destination = t.TempDir()
 			rro.Options = []string{"rbind", "idmap", "rro", "noexec"}
 			child := filepath.Join(inherited, "child")
+			if err := os.Mkdir(child, 0755); err != nil {
+				t.Fatal(err)
+			}
 			if err := os.Mkdir(filepath.Join(inherited, "overmount"), 0755); err != nil {
 				t.Fatal(err)
 			}
@@ -3420,6 +3423,9 @@ func TestIDMappedMountFlags(t *testing.T) {
 				m.Source = src
 				m.Options = []string{"bind", "idmap", am.option}
 				spec.Mounts = append(spec.Mounts, m)
+			}
+			if err := unix.Mount("", inherited, "", unix.MS_BIND|unix.MS_REMOUNT|unix.MS_RDONLY, ""); err != nil {
+				t.Fatal(err)
 			}
 			spec.Root.Readonly = false
 
