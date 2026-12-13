@@ -84919,9 +84919,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Amended at approved head; CI and maintainer review pending",
-      "updatedAt": "2026-12-13T15:15:00Z",
-      "summary": "Tamir approved the complete checker revision. The one-commit PR now carries cf9e19ef2 with DCO; its source tree matches the reviewed 633840044 candidate. Focused AMD64/ARM64 NoGo passed on that tree. The MapUpdate and generated-destructor review threads have published replies, and Ayush and Nybidari are requested. Required CI is running on the new head.",
+      "status": "First Pass NoGo regression under investigation",
+      "updatedAt": "2026-12-13T19:56:06.885874+00:00",
+      "summary": "First Pass 5555 failed NoGo on both architectures at cf9e19ef2. The exact parent passed 899 NoGo tests from cache. The candidate reports QF1003 and lock identity mismatches in FUSE, shim cleanup, and gofer. The FUSE path takes and releases the same receiver lock around a select, which now invalidates stored identity facts.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85094,6 +85094,14 @@
         {
           "label": "Comma-ok fixture and AMD64/ARM64 NoGo",
           "url": "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812"
+        },
+        {
+          "label": "Failing First Pass NoGo",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/5555#01a27028-b9af-40e1-a32b-b70695337412"
+        },
+        {
+          "label": "Parent NoGo passes",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/56558#01a24613-ae3a-4529-92db-bc0338616d85"
         }
       ],
       "refinement": {
@@ -85244,9 +85252,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Approved checker revision published as one DCO commit; both outstanding review findings answered on the new head.",
-        "nextAction": "Follow exact-head CI and Ayush/Nybidari reviews; address new substantive findings or a verified required-check failure.",
+        "nextAction": "Trace identity invalidation across select and opaque calls. Preserve stable receiver identities without dropping invalidation for mutable captures, then run aggregate NoGo before presenting an amendment.",
         "sourceHead": "cf9e19ef22156a765f49558196f91ba428776a09",
-        "observedAt": "2026-12-13T15:15:00Z",
+        "observedAt": "2026-12-13T19:56:06.885874+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85264,7 +85272,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes.",
+        "recheckCondition": "Revised analyzer and full NoGo result, or new reviewer feedback.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
