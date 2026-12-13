@@ -3621,6 +3621,9 @@ func TestIDMappedMountPropagation(t *testing.T) {
 				}},
 			})
 			spec.Root.Readonly = false
+			spec.Mounts = slices.DeleteFunc(spec.Mounts, func(m specs.Mount) bool {
+				return m.Type == "bind" && m.Source == testutil.TmpDir() && m.Destination == testutil.TmpDir()
+			})
 
 			_, bundleDir, cleanup, err := testutil.SetupContainer(spec, conf)
 			if err != nil {
