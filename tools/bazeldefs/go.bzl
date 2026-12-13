@@ -84,6 +84,7 @@ def _static_cgo_binary(name, tags = [], visibility = None, **kwargs):
         ),
         tags = ["manual"],
         target = ":" + impl,
+        testonly = kwargs.get("testonly", False),
         visibility = ["//visibility:private"],
     )
 
@@ -99,6 +100,7 @@ def _static_cgo_binary(name, tags = [], visibility = None, **kwargs):
             "//tools/bazeldefs:static_cgo_link_native_arm64": ":" + musl,
             "//conditions:default": ":" + impl,
         }),
+        testonly = kwargs.get("testonly", False),
         visibility = visibility,
     )
 
