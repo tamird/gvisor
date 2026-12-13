@@ -84915,13 +84915,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
+      "head": "cf9e19ef22156a765f49558196f91ba428776a09",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Fork revision ready for source review",
-      "updatedAt": "2026-12-09T12:29:22Z",
-      "summary": "Fork-only callback checker revision fixes comma-ok map lookup identity. Focused AMD64/ARM64 NoGo and independent follow-up review passed. Public #16868 remains unchanged; Tamir source review and DCO precede amendment.",
+      "status": "Amended at approved head; CI and maintainer review pending",
+      "updatedAt": "2026-12-13T15:15:00Z",
+      "summary": "Tamir approved the complete checker revision. The one-commit PR now carries cf9e19ef2 with DCO; its source tree matches the reviewed 633840044 candidate. Focused AMD64/ARM64 NoGo passed on that tree. The MapUpdate and generated-destructor review threads have published replies, and Ayush and Nybidari are requested. Required CI is running on the new head.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85243,10 +85243,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The fork-only checker revision passed focused AMD64/ARM64 NoGo and independent follow-up review. Public #16868 is unchanged pending Tamir source review.",
-        "nextAction": "Tamir reviews the complete fork candidate. After approval, add DCO, update the existing #16868 PR, reply to relevant feedback, and re-request review.",
-        "sourceHead": "633840044c828d35c5f602d4d27cb377bff07af4",
-        "observedAt": "2026-12-09T12:29:22Z",
+        "disposition": "Approved checker revision published as one DCO commit; both outstanding review findings answered on the new head.",
+        "nextAction": "Follow exact-head CI and Ayush/Nybidari reviews; address new substantive findings or a verified required-check failure.",
+        "sourceHead": "cf9e19ef22156a765f49558196f91ba428776a09",
+        "observedAt": "2026-12-13T15:15:00Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85259,10 +85259,12 @@
           "https://github.com/tamird/gvisor/commit/abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730",
           "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
-          "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812"
+          "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904743185",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Tamir decision on exact candidate, or new public review feedback.",
+        "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85570,23 +85572,12 @@
           "url": "https://github.com/tamird/gvisor/commit/c8bca0bb979b6edba4f71a9c75a30cd73f662970",
           "publicHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
           "qualification": "Focused AMD64 and ARM64 Checklocks NoGo passed",
-          "sourceReview": "Independent correctness and simplification reviews in progress; no Tamir approval yet",
-          "dco": "No Signed-off-by trailer on fork-only candidate"
+          "sourceReview": "Tamir approved the complete candidate; published as cf9e19ef2",
+          "dco": "Signed-off-by trailer added to the published same-tree amendment"
         }
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Tamir source decision, or new public review feedback.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "633840044c828d35c5f602d4d27cb377bff07af4",
-        "baseHead": "abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-        "url": "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
-        "requestedAt": "2026-12-09T12:29:22Z",
-        "title": "Review #16868 callback checker revision",
-        "summary": "Review the complete amended checker patch before updating the existing PR.",
-        "body": "The revised checker handles synchronous callback locks and invalidates map identities after writes or opaque effects. The final fix preserves identity for comma-ok map lookups; its existing fixture distinguishes a locked entry from a replacement. Focused AMD64/ARM64 NoGo passed. Independent follow-up review found no blocker. The commit message was wrapped without changing the tested source. DCO will be added after approval.\n\nFull patch: https://github.com/tamird/gvisor/compare/24d414c71...633840044\n\ngit range-diff 24d414c71..abddb105c 24d414c71..633840044"
-      }
+      "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes."
     },
     {
       "id": "branch:go-helper-images",
@@ -152051,12 +152042,12 @@
       "status": "open",
       "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
       "updatedAt": "2026-12-13T14:36:12Z",
-      "summary": "At ccc4852583, native AMD64 and ARM64 do-tests, lint, DCO, license, Gazelle, fileheader and governance checks passed. The fork affected tests passed on both architectures at the source-equivalent pre-format head af12f0dfb3. Generate and First Pass #5552 remain pending; Ayush and Lucas have native review requests. The patch remains mergeable.",
+      "summary": "At ccc4852583, all GitHub checks and First Pass #5552 passed. The affected tests also passed on AMD64 and ARM64 at source-equivalent af12f0dfb3. A fork-only integration with the approved hermetic toolchain branch preserved this patch and passed overlay_waiter_test on a native BuildBuddy remote runner; this is integration evidence, not an exact-head PR check. Ayush and Lucas have native review requests.",
       "followup": {
         "owner": "root",
         "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "Follow the current generate and First Pass #5552 outcomes and both requested reviews; diagnose any exact-head failures and revise only if needed.",
-        "recheckCondition": "Generate or First Pass reaches a terminal result, either reviewer responds, or the exact head changes.",
+        "nextAction": "Follow Ayush and Lucas's requested reviews; address substantive feedback if either responds.",
+        "recheckCondition": "Either reviewer responds, required checks change, or the exact head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
@@ -152064,7 +152055,8 @@
           "https://github.com/gvisor/gvisor/pull/18627#issuecomment-7674249404",
           "https://github.com/gvisor/gvisor/actions/runs/49122708115",
           "https://github.com/gvisor/gvisor/actions/runs/49122708166",
-          "https://buildkite.com/gvisor/first-pass/builds/5552"
+          "https://buildkite.com/gvisor/first-pass/builds/5552",
+          "https://app.buildbuddy.io/invocation/4bf7814b-481c-464e-b767-bc67926f950e"
         ]
       }
     }
