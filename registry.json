@@ -61818,13 +61818,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "revision/overlay-waiter-current",
-      "head": "d01969e4cf73163e16243bd0d8edb666fce733db",
+      "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
       "title": "Remove overlay waiters from the file that accepted them",
       "url": "https://github.com/tamird/gvisor/commit/d01969e4c",
       "group": "runtime",
-      "status": "Contributor approved; awaiting prerequisite",
+      "status": "Published as google/gvisor#18627",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Stock overlay could still wake a canceled waiter after chmod copied up its open file. The fix unregisters from the original backing file. If a lower file has waiters at copy-up, the outer overlay can keep one additional backing file open until close, when Release drops it using the caller’s context. The ordinary cancellation test passed and the open file count returned to its starting value.",
+      "summary": "The approved d01969e4c overlay patch was rebased on master after #17295 merged. Only the new test target name changed to coexist with the upstream overlay_test target; source and test logic are unchanged. AMD64 and ARM64 affected tests passed at af12f0dfb3. Published as #18627 with DCO and native requests to Ayush and Lucas.",
       "evidence": [
         {
           "label": "Revised backing-file ownership on the current overlay lock implementation",
@@ -61961,6 +61961,18 @@
         {
           "label": "One comment separator since the qualified overlay proposal; the prerequisite is unchanged",
           "url": "https://github.com/tamird/gvisor/compare/65b461121..424cb3f06"
+        },
+        {
+          "label": "Published overlay PR",
+          "url": "https://github.com/gvisor/gvisor/pull/18627"
+        },
+        {
+          "label": "AMD64 affected tests",
+          "url": "https://github.com/tamird/gvisor/actions/runs/49121694041"
+        },
+        {
+          "label": "ARM64 affected tests",
+          "url": "https://github.com/tamird/gvisor/actions/runs/49121697263"
         }
       ],
       "refinement": {
@@ -62017,10 +62029,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "d01969e4cf73163e16243bd0d8edb666fce733db",
+        "sourceHead": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
         "observedAt": "2026-11-10T11:21:05+00:00",
         "disposition": "Approved with the nested race results and the limits of the two task-based race cases documented.",
-        "nextAction": "Open the approved overlay waiter fix after #17295 lands.",
+        "nextAction": "Follow #18627 exact-head CI and reviews; the canonical PR owns delivery.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/d01969e4c",
           "https://github.com/google/gvisor/pull/17295",
@@ -62029,23 +62041,25 @@
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "revision/overlay-waiter-current",
-          "head": "d01969e4cf73163e16243bd0d8edb666fce733db",
-          "observedAt": "2026-11-17T19:58:26.701939+00:00",
+          "ref": "review/overlay-waiter-upstream-20261213",
+          "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
           "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "canonicalPRs": [
+            "pr:18627"
+          ],
+          "observedAt": "2026-12-13T14:36:12Z"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "recheckCondition": "Exact-head CI, reviewer feedback, mergeability or import change on #18627.",
         "deliveryAfter": {
           "head": "d01969e4cf73163e16243bd0d8edb666fce733db",
           "pullRequests": [
             "pr:17295"
           ]
-        }
+        },
+        "canonicalPRs": [
+          "pr:18627"
+        ]
       }
     },
     {
@@ -152025,6 +152039,30 @@
           "url": "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495"
         }
       ]
+    },
+    {
+      "id": "pr:18627",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18627,
+      "title": "overlay: unregister waiters from original file",
+      "url": "https://github.com/google/gvisor/pull/18627",
+      "group": "runtime",
+      "status": "open",
+      "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+      "updatedAt": "2026-12-13T14:36:12Z",
+      "summary": "Approved overlay waiter correction published after #17295 merged. Source and test logic match d01969e4c; the rebase renamed only its test target. Both architecture affected tests passed. DCO passed and Ayush and Lucas are requested; public CI is running.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+        "nextAction": "Follow required exact-head CI, review feedback and mergeability; respond to substantive findings and deliver revisions as needed.",
+        "recheckCondition": "Required CI completes, reviewer replies, head changes, or mergeability changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18627",
+          "https://github.com/tamird/gvisor/actions/runs/49121694041",
+          "https://github.com/tamird/gvisor/actions/runs/49121697263"
+        ]
+      }
     }
   ],
   "edges": [
