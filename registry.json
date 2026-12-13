@@ -128130,13 +128130,13 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4774,
       "ref": "fix/stdlib-sdk-sources",
-      "head": "346925e825b7992d2d5839765e8afd9c2c94d30d",
+      "head": "44984751914d396d73bf74615f94a2c89c98e16a",
       "title": "Build the standard library from declared sources",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4774",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T20:03:21.158Z",
-      "summary": "Upstream Buildkite 9402 passed on 346925e82. GitHub reports the PR mergeable, with no human reviews or outstanding review requests.",
+      "updatedAt": "2026-12-13T20:29:18.327380+00:00",
+      "summary": "Rebased on master with only context changes around upstream FIPS handling. GitHub confirms mergeable and the rebase notice is posted.",
       "evidence": [
         {
           "label": "Published issue: Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
@@ -128165,6 +128165,10 @@
         {
           "label": "Package lister and both upstream FIPS modes",
           "url": "https://github.com/tamird/rules_go/actions/runs/47099435255"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4774#issuecomment-7679779935"
         }
       ],
       "settledReviews": [
@@ -128198,11 +128202,11 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
         "mergeable": "MERGEABLE",
-        "sourceHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
-        "observedAt": "2026-12-06T20:03:21.158Z",
+        "sourceHead": "44984751914d396d73bf74615f94a2c89c98e16a",
+        "observedAt": "2026-12-13T20:29:18.327380+00:00",
         "disposition": "Buildkite 9402 passed. No review request is outstanding. Fabian was tagged on Dec 3 after the update for the landed FIPS snapshot changes.",
-        "nextAction": "Await maintainer review of the declared standard-library sources and FIPS integration. Fabian was tagged on December 3.",
-        "recheckCondition": "A maintainer replies, requests a revision, or the native head or checks change.",
+        "nextAction": "Follow CI and maintainer review.",
+        "recheckCondition": "New review, CI result, or mergeability change.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/bazel-contrib/rules_go/blob/10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3/go/tools/builders/stdliblist_test.go",
@@ -150815,20 +150819,24 @@
         {
           "label": "Local GOTOOLCHAIN consolidation passed the launcher integration",
           "url": "https://app.buildbuddy.io/invocation/87b3e3f7-f825-4f34-bd28-7b57742eacf4"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7679793726"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c5bf1874cdeea45ce1660331d2b12882442e8497",
-        "observedAt": "2026-12-06T21:16:06.527Z",
+        "sourceHead": "30352ec8aba61b463f64a6a33095af32dff1eb66",
+        "observedAt": "2026-12-13T20:29:18.327380+00:00",
         "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "Check native CI and new reviewer feedback on the amended head.",
-        "recheckCondition": "Native CI completes or a new review arrives.",
+        "nextAction": "Follow CI and maintainer review.",
+        "recheckCondition": "New review, CI result, or mergeability change.",
         "stage": "Awaiting CI and review"
       },
-      "head": "c5bf1874cdeea45ce1660331d2b12882442e8497",
-      "updatedAt": "2026-12-06T21:16:06.527Z",
-      "summary": "The approved amendment centralizes GOTOOLCHAIN in workspaceCommand and caps caller-owned environment slices before appending."
+      "head": "30352ec8aba61b463f64a6a33095af32dff1eb66",
+      "updatedAt": "2026-12-13T20:29:18.327380+00:00",
+      "summary": "Rebased on master, preserving upstream FIPS linker handling. All 11 builder tests passed and the rebase notice is posted."
     },
     {
       "id": "branch:rules-go-unused-nolint",
