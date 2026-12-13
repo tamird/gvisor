@@ -65696,18 +65696,22 @@
       },
       "followup": {
         "owner": "root",
-        "disposition": "The review verified the TUN read ordering and recommended approval. GitHub records the review as a comment.",
-        "nextAction": "Await maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "disposition": "The fork revision preserves master’s segmented TUN read path, writes the packet-info header separately, and migrates master’s unit test to the destination-based API. AMD64 Go tests and NoGo passed. The native and systrap syscall targets stopped at base toolchain errors. They are now running on the carried hermetic compiler stack with identical TUN and syscall sources.",
+        "nextAction": "Verify the actual native and systrap case results and skips on the existing BuildBuddy run. Complete source review before proposing the substantive rebase.",
         "sourceHead": "541f3ffcd0c32636d2b9845770fd968ba0205ee9",
-        "observedAt": "2026-11-17T19:04:46.312467+00:00",
+        "observedAt": "2026-12-13T23:01:36.829Z",
         "evidence": [
           "https://github.com/google/gvisor/pull/16764#pullrequestreview-5866953232",
           "https://github.com/gvisor/gvisor/pull/16764",
           "https://github.com/tamird/gvisor/commit/12141aeb30fa79076391cbb6b111cf3c8378e68e",
-          "https://github.com/tamird/gvisor/commit/541f3ffcd0c32636d2b9845770fd968ba0205ee9"
+          "https://github.com/tamird/gvisor/commit/541f3ffcd0c32636d2b9845770fd968ba0205ee9",
+          "https://github.com/tamird/gvisor/commit/59bced63d",
+          "https://app.buildbuddy.io/invocation/69404140-0914-40d0-80f8-730bfe2f7b3e",
+          "https://app.buildbuddy.io/invocation/756d1563-65c4-4f3f-abb5-f17d76ca42ef"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change."
+        "mergeable": "CONFLICTING",
+        "recheckCondition": "Terminal BuildBuddy invocation 756d1563-65c4-4f3f-abb5-f17d76ca42ef or public head change.",
+        "candidateHead": "59bced63d2ce1a48df5a65602623b8eca27a6cf6"
       },
       "dcoAmendment": {
         "oldHead": "12141aeb30fa79076391cbb6b111cf3c8378e68e",
