@@ -24,6 +24,7 @@ go_binary(
         "xattr.go",
         "zombies.go",
     ],
+    pure = False,
     static = True,
     visibility = [
         "//runsc/container:__pkg__",
