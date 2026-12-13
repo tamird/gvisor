@@ -65696,10 +65696,10 @@
       },
       "followup": {
         "owner": "root",
-        "disposition": "The fork revision preserves master’s segmented TUN read path, writes the packet-info header separately, and migrates master’s unit test to the destination-based API. AMD64 Go tests and NoGo passed. The native and systrap syscall targets stopped at base toolchain errors. They are now running on the carried hermetic compiler stack with identical TUN and syscall sources.",
-        "nextAction": "Verify the actual native and systrap case results and skips on the existing BuildBuddy run. Complete source review before proposing the substantive rebase.",
+        "disposition": "The fork rebase preserves segmented I/O and passes AMD64 unit and NoGo checks. The hermetic compiler overlay ran the systrap suite with 27 passes and one existing skip; ReadPacketInfoHeader passed. The native target built but failed because the managed executor lacks /dev/net/tun. The identical ReadPacketInfoHeader case had prior native Linux evidence on the earlier source.",
+        "nextAction": "Verify the historical native receipt and complete independent source review of the segmented read adaptation. Keep the current native executor limitation visible in the approval card.",
         "sourceHead": "541f3ffcd0c32636d2b9845770fd968ba0205ee9",
-        "observedAt": "2026-12-13T23:01:36.829Z",
+        "observedAt": "2026-12-13T23:05:23.043Z",
         "evidence": [
           "https://github.com/google/gvisor/pull/16764#pullrequestreview-5866953232",
           "https://github.com/gvisor/gvisor/pull/16764",
@@ -65707,10 +65707,11 @@
           "https://github.com/tamird/gvisor/commit/541f3ffcd0c32636d2b9845770fd968ba0205ee9",
           "https://github.com/tamird/gvisor/commit/59bced63d",
           "https://app.buildbuddy.io/invocation/69404140-0914-40d0-80f8-730bfe2f7b3e",
-          "https://app.buildbuddy.io/invocation/756d1563-65c4-4f3f-abb5-f17d76ca42ef"
+          "https://app.buildbuddy.io/invocation/756d1563-65c4-4f3f-abb5-f17d76ca42ef",
+          "https://app.buildbuddy.io/invocation/ada311cc-363d-4a7c-be9b-94d6df22904e"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "Terminal BuildBuddy invocation 756d1563-65c4-4f3f-abb5-f17d76ca42ef or public head change.",
+        "recheckCondition": "Completed source review and native evidence reconciliation, or public head change.",
         "candidateHead": "59bced63d2ce1a48df5a65602623b8eca27a6cf6"
       },
       "dcoAmendment": {
