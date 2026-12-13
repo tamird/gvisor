@@ -97721,9 +97721,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "68ce82efe49dc8f43b998ac0fa40b0fddbb6fd64",
-        "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "First Pass and DCO passed on the amended head. GitHub shows requests for Ayush, Manning, and rexren-gif.",
-        "nextAction": "Follow the outstanding native reviewer requests and remaining required checks.",
+        "observedAt": "2026-12-13T22:52:40.576Z",
+        "disposition": "Public head conflicts with the landed RecvMMsg EOF fix. The fork rebase preserves the landed socket-type check and peer-close tests and uses the attached processor manager to deliver the final packet batch. The first build identified the stale receiver field and a missing ambient compiler. The corrected candidate is qualifying with hermetic LLVM.",
+        "nextAction": "Read the existing race and NoGo gate, then publish a verified patch-equivalent rebase with an exact lease and notify reviewers.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -97735,10 +97735,12 @@
           "https://github.com/tamird/gvisor/actions/runs/45714876845",
           "https://github.com/tamird/gvisor/actions/runs/45716033027",
           "https://github.com/gvisor/gvisor/pull/17929",
-          "https://github.com/gvisor/gvisor/pull/17930"
+          "https://github.com/gvisor/gvisor/pull/17930",
+          "https://github.com/tamird/gvisor/commit/fe1c993c7",
+          "https://app.buildbuddy.io/invocation/f3f54226-042c-4e69-8585-a510bed24592"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New review, check result, or published head change.",
+        "mergeable": "CONFLICTING",
+        "recheckCondition": "Terminal BuildBuddy invocation f3f54226-042c-4e69-8585-a510bed24592 or a public head change.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "attentionDispositions": [
           {
@@ -97991,7 +97993,8 @@
           "head": "6cbf65d595540634b02df1fcd7422fefa80311f1",
           "disposition": "Patch-equivalent rebase. Preserves the upstream receive-header reset. DCO passed, First Pass pending and existing review requests remain.",
           "notice": "https://github.com/google/gvisor/pull/17131#issuecomment-7495209164"
-        }
+        },
+        "candidateHead": "fe1c993c7cea55a97bfa33775f502453d7acd737"
       },
       "dcoAmendment": {
         "oldHead": "98e6e5430c348b8078a6627b227ab342f5388493",
