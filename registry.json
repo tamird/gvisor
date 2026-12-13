@@ -84922,9 +84922,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Full NoGo passed; checker soundness fixes needed",
-      "updatedAt": "2026-12-13T21:13:33.049Z",
-      "summary": "The First Pass-equivalent NoGo build passed on a90dbb21c9. Independent review found caller-side synchronization can pass stale facts into a borrowed callback, and mutable pointees can be mistaken for immutable value snapshots.",
+      "status": "Corrected callback analysis in full NoGo qualification",
+      "updatedAt": "2026-12-13T21:20:27.678Z",
+      "summary": "The corrected analyzer invalidates mutable facts at caller-side synchronization and distinguishes value snapshots from mutable pointer referents. Its focused fixture passed, including the added caller-side synchronization case. First Pass-equivalent full NoGo is running on the complete amended commit.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85278,10 +85278,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The First Pass-equivalent NoGo build passed on a90dbb21c9. Independent review found caller-side synchronization can pass stale facts into a borrowed callback, and mutable pointees can be mistaken for immutable value snapshots.",
-        "nextAction": "Fix both facts invalidation boundaries, then verify the existing checker fixtures and affected consumers before seeking approval.",
-        "sourceHead": "a90dbb21c9e66293b98970bdc510a308fbdbd6b3",
-        "observedAt": "2026-12-13T21:13:33.049Z",
+        "disposition": "The corrected analyzer invalidates mutable facts at caller-side synchronization and distinguishes value snapshots from mutable pointer referents. Its focused fixture passed, including the added caller-side synchronization case. First Pass-equivalent full NoGo is running on the complete amended commit.",
+        "nextAction": "Read the existing full NoGo result and disposition diagnostics before requesting source review.",
+        "sourceHead": "8e4daa71f243537ced1c98ad7d6acaad63b8d66f",
+        "observedAt": "2026-12-13T21:20:27.678Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85297,10 +85297,13 @@
           "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904743185",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109",
-          "https://github.com/tamird/gvisor/actions/runs/49160302632"
+          "https://github.com/tamird/gvisor/actions/runs/49160302632",
+          "https://github.com/tamird/gvisor/commit/8e4daa71f",
+          "https://app.buildbuddy.io/invocation/833ef546-9f5e-412a-a62b-83d5703cc47f",
+          "https://github.com/tamird/gvisor/actions/runs/49165215802"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Corrected source with the two cases checked.",
+        "recheckCondition": "Terminal run 49165215802.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -140737,17 +140740,17 @@
       "title": "Reject unused line-level checklocks annotations",
       "url": "https://github.com/google/gvisor/pull/18042",
       "ref": "review/checklocks-unused-lines-20261128",
-      "head": "c919c494f853d4eac78bfa96b66f2b54011b330e",
+      "head": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
       "status": "open",
-      "summary": "All 900 NoGo targets are now covered by passing results: 898 from the prior run and both remaining race targets after the qualification-overlay repair. The race checks used the byte-verified Debian copy of the pinned musl archive.",
-      "updatedAt": "2026-12-08T13:58:59.645534+00:00",
+      "summary": "Rebased onto master and verified mergeable. The landed cgroup refactor already removed two directives. The range comparison shows no other patch changes. DCO passed, CI is running, and Lucas and Ayush remain requested.",
+      "updatedAt": "2026-12-13T21:20:27.678Z",
       "followup": {
         "owner": "root",
-        "disposition": "Rebased after #18286 moved task removal. The three Checklocks and cgroup targets passed. GitHub no longer reports a conflict, and Lucas, Ayush and Jing remain requested.",
-        "nextAction": "Follow current-head First Pass and outstanding reviews.",
-        "recheckCondition": "A current-head CI result or review arrives.",
+        "disposition": "Rebased onto master and verified mergeable. The landed cgroup refactor already removed two directives. The range comparison shows no other patch changes. DCO passed, CI is running, and Lucas and Ayush remain requested.",
+        "nextAction": "Follow First Pass and existing review requests on 3a74dd587.",
+        "recheckCondition": "Current-head CI or a review event.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
-        "sourceHead": "c919c494f853d4eac78bfa96b66f2b54011b330e",
+        "sourceHead": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
         "attentionDispositions": [
           {
@@ -141206,7 +141209,7 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-08T13:58:59.645534+00:00",
+        "observedAt": "2026-12-13T21:20:27.678Z",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
@@ -141215,7 +141218,8 @@
           "https://app.buildbuddy.io/invocation/19475210-db44-4efd-99ba-637239ad6893",
           "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4",
           "https://app.buildbuddy.io/invocation/91a6fb77-10c9-4f6f-adf3-bd59f6ec51c5",
-          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7519259514"
+          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7519259514",
+          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7680576267"
         ]
       },
       "settledReviews": [
