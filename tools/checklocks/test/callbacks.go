@@ -159,6 +159,12 @@ func testSynchronizedCallback(entries map[string]*oneGuardStruct, key string, si
 		entries[key].guardedField++ // +checklocksfail=invalid field access
 		return false
 	})
+	entries[key] = old
+	<-ready
+	slices.ContainsFunc([]int{0}, func(int) bool {
+		entries[key].guardedField++ // +checklocksfail=invalid field access
+		return false
+	})
 	old.mu.Unlock()
 }
 
