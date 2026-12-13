@@ -88419,13 +88419,13 @@
       "repo": "google/gvisor",
       "number": 16952,
       "ref": "stdclock-windows-qpc",
-      "head": "c8cbd3e8f8d18e7bfc66ecfeb7ee733091e4640f",
+      "head": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
       "title": "Review the Windows monotonic clock",
       "url": "https://github.com/google/gvisor/pull/16952",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-11-18T12:19:41.750038+00:00",
-      "summary": "The QPC fallback now builds on Windows only before Go 1.28. The resolution test remains enabled on all versions: it counts 10,000 positive steps below 50 µs before an independent deadline. The restore test still loads into a fresh clock. The author reports passing runs on Windows Server 2022 and 2025 with Go 1.27.3 and with the Go 1.28 development toolchain. Both test concerns and the version-gating request are addressed.",
+      "status": "Latest review findings addressed; maintainer review pending",
+      "updatedAt": "2026-12-13T07:49:26.354458+00:00",
+      "summary": "At 6197a15c9, the author folded the restore coverage into the landed TestSaveStdClock, initializes both clock bases, and allows one Windows timer tick. The QPC setup rejects frequencies that could overflow its remainder conversion. These source changes address the Dec 11 restore-test and frequency findings. The author reports 500/500 Windows runs on each Server 2022/2025 runner with the padded bound; this is author evidence, not an independently rerun test. The two threads remain open and no new approval is recorded.",
       "evidence": [
         {
           "label": "Revised resolution and state round-trip tests",
@@ -88474,6 +88474,14 @@
         {
           "label": "Windows fallback and Go version constraint",
           "url": "https://github.com/google/gvisor/blob/bce7246e2/pkg/tcpip/stdclock_windows_unsafe.go"
+        },
+        {
+          "label": "Restore-test response",
+          "url": "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952387"
+        },
+        {
+          "label": "QPC frequency response",
+          "url": "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952495"
         }
       ],
       "settledReviews": [
@@ -88499,11 +88507,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c8cbd3e8f8d18e7bfc66ecfeb7ee733091e4640f",
-        "providerHead": "c8cbd3e8f8d18e7bfc66ecfeb7ee733091e4640f",
-        "observedAt": "2026-11-05T15:56:30.976528Z",
+        "sourceHead": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
+        "providerHead": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
+        "observedAt": "2026-12-13T07:49:26.354458+00:00",
         "disposition": "The author added the requested Windows version gate and retained both revised tests. The author added their own DCO trailer with identical tree/parents/author/date; original source reviews and qualification scopes remain valid only within their recorded limits, with no new approval inferred.",
-        "nextAction": "No response or code change is outstanding from this review.",
+        "nextAction": "Wait for trantoji or another maintainer to review the exact revised head; revisit only if CI, source, or review state changes.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16952#discussion_r4476840572",
           "https://github.com/google/gvisor/pull/16952#discussion_r4476840773",
@@ -88512,11 +88520,13 @@
           "https://github.com/golang/go/commit/16d46baf6",
           "https://github.com/google/gvisor/pull/16952#issuecomment-6656512634",
           "https://github.com/google/gvisor/pull/16952#issuecomment-6662368836",
-          "https://github.com/google/gvisor/pull/16952"
+          "https://github.com/google/gvisor/pull/16952",
+          "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952387",
+          "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952495"
         ],
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "recheckCondition": "New maintainer response, exact-head CI result, or changed source.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-11-18T12:19:41.750038+00:00",
         "ownAuthorDCOLineage": {
@@ -88605,6 +88615,20 @@
             "head": "fb98ff4ca16818deea71b420bef46b956c4b258f",
             "updatedAt": "2026-11-05T05:12:26Z",
             "evidence": "https://github.com/google/gvisor/pull/16952#issuecomment-6656512634"
+          },
+          {
+            "id": "PRRC_kwDOB9IlXs8AAAABJD0dww",
+            "url": "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952387",
+            "head": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
+            "updatedAt": "2026-12-13T07:27:43Z",
+            "evidence": "https://github.com/gvisor/gvisor/pull/16952"
+          },
+          {
+            "id": "PRRC_kwDOB9IlXs8AAAABJD0eLw",
+            "url": "https://github.com/gvisor/gvisor/pull/16952#discussion_r4902952495",
+            "head": "6197a15c946b2cd3c52af5e89a42c13ebc3f0993",
+            "updatedAt": "2026-12-13T07:27:46Z",
+            "evidence": "https://github.com/gvisor/gvisor/pull/16952"
           }
         ]
       }
@@ -91077,9 +91101,9 @@
       "head": "66ca099f13ef7fab264451607441b00e9efde76c",
       "url": "https://github.com/google/gvisor/pull/17051",
       "title": "Read IP forwarding from the network stack",
-      "status": "open",
+      "status": "merged",
       "updatedAt": "2026-12-09T05:00:31.480548+00:00",
-      "summary": "Ayush reproduced cross-network-namespace forwarding leakage on the current head. #18267 carries this patch unchanged and adds opener-namespace binding for both forwarding files. Ayush was requested on #18267; #17051 must not land alone.",
+      "summary": "Merged as 233471cc1 on Dec 12. The separate opener-namespace correction remains open as #18267; its reviewers own that follow-up.",
       "evidence": [
         {
           "label": "Published rebase 32b85608b",
@@ -91140,13 +91164,13 @@
         "sourceHead": "66ca099f13ef7fab264451607441b00e9efde76c",
         "observedAt": "2026-12-08T03:53:53.815Z",
         "disposition": "DCO and GitHub validation pass. First Pass timed out in Nogo and cgroupv2 during compilation, with no source diagnostic identified. The GitHub retrigger workflow starts only the full pipeline; this session has no Buildkite write credential for a same-head First Pass retry.",
-        "nextAction": "Follow Ayush's requested review of #18267. Coordinate landing the complete namespace fix before or with #17051; do not treat #17051's prior approval as sufficient to merge it alone.",
+        "nextAction": "No action on merged #17051. Track the outstanding namespace correction on #18267.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0168-4737-bab5-4b535c74921e",
           "https://buildkite.com/gvisor/first-pass/builds/4387#01a25348-0169-4dee-b450-283f48584913"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Ayush's review or revision of #18267, or a qualified integrated #17051 amendment.",
+        "recheckCondition": "#18267 review or integration outcome.",
         "approvedSource": "a77743401576e71aa1782a9bf10f459264c9d1c1"
       },
       "dcoAmendment": {
@@ -177534,9 +177558,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-12T03:33:11.973362+00:00",
-      "lastReviewedAt": "2026-12-12T03:33:11.973362+00:00",
-      "summary": "Triaged the 03:33 UTC provider snapshot: 73 changed leads (54 open PRs, 17 merged, one closed, one pilot branch). New human reviews and unresolved inline findings remain on their owning PR queues; #18313 now distinguishes its private-worker diagnostic from the still-missing privileged behavior gate. This pass did not requalify changed source heads or publish replies.",
+      "updatedAt": "2026-12-13T07:49:26.354458+00:00",
+      "lastReviewedAt": "2026-12-13T07:49:26.354458+00:00",
+      "summary": "Triaged seven changed leads in the 07:49 UTC provider snapshot. Verified #16952 exact-head source and both author replies against the restore and QPC-frequency findings; the objections are addressed, with maintainer review still pending. Retired merged #17051 and kept its separate namespace correction on #18267. Other changed heads remain on their owning PR queues.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
@@ -178077,7 +178101,7 @@
           ]
         }
       ],
-      "nextStep": "Owners address the changed PR review threads and exact-source follow-ups; at the next fresh provider snapshot inspect newly changed leads and source heads.",
+      "nextStep": "Owners follow new exact-head reviews and CI; repeat the feedback pass at the next due provider snapshot.",
       "evidence": [
         {
           "label": "TCP review map",
