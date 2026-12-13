@@ -73,6 +73,12 @@ func TestProtectedMountNamespaceHelper(t *testing.T) {
 	if pid == "" {
 		return
 	}
+	path := os.Getenv(protectedMountHelperPath)
+	fd, err := unix.Open(path, unix.O_PATH|unix.O_CLOEXEC, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Close(fd)
 	runtime.LockOSThread()
 	if err := unix.Unshare(unix.CLONE_FS); err != nil {
 		t.Fatal(err)
@@ -85,25 +91,14 @@ func TestProtectedMountNamespaceHelper(t *testing.T) {
 	if err := unix.Setns(int(ns.Fd()), unix.CLONE_NEWNS); err != nil {
 		t.Fatal(err)
 	}
-	path := os.Getenv(protectedMountHelperPath)
 	switch os.Getenv(protectedMountHelperOp) {
 	case "clear-readonly":
-		fd, err := unix.Open(path, unix.O_PATH|unix.O_CLOEXEC, 0)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer unix.Close(fd)
 		err = unix.MountSetattr(fd, "", unix.AT_EMPTY_PATH, &unix.MountAttr{Attr_clr: unix.MOUNT_ATTR_RDONLY})
 		if !errors.Is(err, unix.EPERM) {
 			t.Fatalf("clearing inherited read-only lock returned %v, want EPERM", err)
 		}
 	case "mount":
-		_, statErr := os.Stat(path)
-		t.Logf("mount target after setns %q: %v", path, statErr)
-		if err := unix.Mount("tmpfs", path, "tmpfs", 0, ""); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(filepath.Join(path, "marker"), nil, 0600); err != nil {
+		if err := unix.Mount("tmpfs", fmt.Sprintf("/proc/self/fd/%d", fd), "tmpfs", 0, ""); err != nil {
 			t.Fatal(err)
 		}
 	default:
@@ -3686,12 +3681,18 @@ func TestIDMappedMountPropagation(t *testing.T) {
 			}
 
 			// Default propagation must not preserve the source's host peer group.
+			hostMountpoint := filepath.Join(subDir, "backprop")
+			var before, after unix.Stat_t
+			if err := unix.Stat(hostMountpoint, &before); err != nil {
+				t.Fatal(err)
+			}
 			goferMountpoint := filepath.Join(fmt.Sprintf("/proc/%d/root", c.GoferPid.Load()), defaultPath, "sub", "backprop")
-			_, statErr := os.Stat(goferMountpoint)
-			t.Logf("gofer mount target before setns %q: %v", goferMountpoint, statErr)
 			runProtectedMountNamespaceHelper(t, c.GoferPid.Load(), "mount", goferMountpoint)
-			if _, err := os.Stat(filepath.Join(subDir, "backprop", "marker")); !errors.Is(err, os.ErrNotExist) {
-				t.Fatalf("mount below ID-mapped source propagated to host: stat error %v", err)
+			if err := unix.Stat(hostMountpoint, &after); err != nil {
+				t.Fatal(err)
+			}
+			if before.Dev != after.Dev {
+				t.Errorf("mount below ID-mapped source propagated to host: device changed from %d to %d", before.Dev, after.Dev)
 			}
 		})
 	}
