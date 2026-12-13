@@ -165,7 +165,17 @@ func testSynchronizedCallback(entries map[string]*oneGuardStruct, key string, si
 		entries[key].guardedField++ // +checklocksfail=invalid field access
 		return false
 	})
+	entries[key] = old
+	awaitReady(ready)
+	slices.ContainsFunc([]int{0}, func(int) bool {
+		entries[key].guardedField++ // +checklocksfail=invalid field access
+		return false
+	})
 	old.mu.Unlock()
+}
+
+func awaitReady(ready <-chan struct{}) {
+	<-ready
 }
 
 func lockThenCall(barrier *sync.Mutex, fn func()) {
