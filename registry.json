@@ -41428,9 +41428,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6f995f57e427b642ab3463f48b3c56b3d01e867f",
-        "observedAt": "2026-12-13T23:42:16.938Z",
-        "disposition": "The fork rebase keeps master’s GSO changes and adapts the existing reordering-window saturation fixture. TCP unit, NoGo and ACK-timing gates passed. TestRACKWithWindowFull passed three isolated runs, but failed twice in the full RACK suite on candidate sources; the full suite on master passed once. A diagnostic build with the same one-second assertion and packet logging passed its full suite, so the extra packet remains unclassified.",
-        "nextAction": "Keep the amendment unpublished. Reuse the diagnostic build if the full-suite failure recurs; inspect its actual packet and timer path before changing the algorithm or test.",
+        "observedAt": "2026-12-13T23:50:58.976Z",
+        "disposition": "The fork rebase keeps master’s GSO changes and adapts the existing reordering-window saturation fixture. TCP unit, NoGo and ACK-timing gates passed. TestRACKWithWindowFull passed three isolated runs, but failed twice in the full RACK suite on candidate sources; the full suite on master passed once. A diagnostic build with the same one-second assertion and packet logging passed its full suite, so the extra packet remains unclassified. Three additional full-suite runs with packet diagnostics passed. The failing runs are retained and the packet remains unclassified.",
+        "nextAction": "Wait for a changed input or a failure with packet evidence. Reuse the existing diagnostic source rather than repeating unchanged runs.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16381",
           "https://app.buildbuddy.io/invocation/8c0d10f2-a563-422c-895f-038ad5bbf29d",
@@ -41446,7 +41446,8 @@
           "https://app.buildbuddy.io/invocation/c820e524-f7b9-45f6-b203-135977a5ab66",
           "https://app.buildbuddy.io/invocation/6a635f8d-7a5e-4bd4-a019-a8442f76b307",
           "https://app.buildbuddy.io/invocation/9d4f3744-778f-4ea5-a05a-bb3fd471a224",
-          "https://app.buildbuddy.io/invocation/4e3a1594-895b-42b6-abe4-7c5b2e900d04"
+          "https://app.buildbuddy.io/invocation/4e3a1594-895b-42b6-abe4-7c5b2e900d04",
+          "https://app.buildbuddy.io/invocation/9d56d3da-45cb-4603-963c-ca1cd2073a49"
         ],
         "mergeable": "CONFLICTING",
         "recheckCondition": "A repeated failure with captured packet details, or a native head change.",
@@ -85368,10 +85369,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Exact e5fd21b40 passed all 899 NoGo targets. Independent review found that a caller’s named synchronization helper can leave a stale map-entry identity before borrowing a callback. The focused fixture confirmed the missed diagnostic on AMD64 and ARM64. Applying blanket invalidation to ordinary calls caused false positives in existing lock, defer and return fixtures.",
-        "nextAction": "Keep source review held. Refine invalidation at the caller boundary to discard affected mutable identities while retaining stable captured cells and ordinary lock identities. Verify the focused fixture and update the commit explanation before re-running the corpus.",
-        "sourceHead": "e5fd21b40aa5106440893504a50de21f9d2ebe4c",
-        "observedAt": "2026-12-13T23:42:16.938Z",
+        "disposition": "The revised checker discards cached map entries after opaque calls in ordinary callers and preserves indexed slice and array addresses. The focused fixture passed on source identical to the amended commit after the broader indexed rule failed existing fixtures.",
+        "nextAction": "Collect the existing affected-package NoGo preflight. If it passes, run the full corpus on the exact amendment and review the scope of the caller effect before seeking source approval.",
+        "sourceHead": "a8ea88f7eaebca4be4ce29eddabd4793b819a512",
+        "observedAt": "2026-12-13T23:50:58.976Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85396,10 +85397,13 @@
           "https://app.buildbuddy.io/invocation/c3790b3e-9d82-4fc9-94d2-fdf4d4584020",
           "https://github.com/tamird/gvisor/actions/runs/49173039677",
           "https://app.buildbuddy.io/invocation/3478f2c2-780d-4e12-ac1a-e0597ae4227c",
-          "https://app.buildbuddy.io/invocation/080e6ce1-a10b-4c8e-9043-b3c97e5e7de4"
+          "https://app.buildbuddy.io/invocation/080e6ce1-a10b-4c8e-9043-b3c97e5e7de4",
+          "https://github.com/tamird/gvisor/commit/a8ea88f7e",
+          "https://app.buildbuddy.io/invocation/b4ae2baa-3d50-40e0-9237-ca8cd9b1a8ae",
+          "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "A narrower caller-effect revision passes the checker fixture without the blanket invalidation regressions.",
+        "recheckCondition": "Terminal BuildBuddy invocation c908e42f-d9cb-4dbc-a501-350429331d00.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
