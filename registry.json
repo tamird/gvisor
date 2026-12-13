@@ -152310,14 +152310,33 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "KVM action exposed procfs policy conflict",
-      "updatedAt": "2026-12-09T13:26:05.162152Z",
-      "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified.",
+      "updatedAt": "2026-12-13T22:11:16.382Z",
+      "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified. Managed RBE built both CUDA smoke inputs, with their digests retained. The GPU host still needs a validated driver and CDI setup.",
       "followup": {
         "owner": "root",
         "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
         "nextAction": "Resolve runsc staging versus the AppArmor /proc write deny at its owning boundary. Verify whether the pinned OCI read-only /proc/fs mask permits a narrow safe exception; otherwise move gofer staging outside /proc with the same security invariants. Review the chosen design and affected runsc callers before another Spot smoke. Keep GPU admission separate.",
         "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
-        "observedAt": "2026-12-09T13:26:05.162152Z"
+        "observedAt": "2026-12-13T22:11:16.382Z",
+        "gpuPreflight": {
+          "owner": "root",
+          "observedAt": "2026-12-13T22:11:16.382Z",
+          "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
+          "qualification": "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691",
+          "state": "Managed BuildBuddy RBE built both vectorAdd and the CUDA test binary. GPU runtime, placement, and teardown remain to be verified. No GCE worker was provisioned.",
+          "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
+          "image": "Ubuntu 24.04 standard image ubuntu-2404-noble-amd64-v20261210 is available. No pilot GPU boot image with a verified compatible driver and CDI tools is present.",
+          "nextAction": "Reuse the managed build outputs. Pin the G2 Ubuntu boot image and a gVisor-supported NVIDIA driver, verify CDI tools, then admit one bounded Spot GPU worker and run the smoke.",
+          "recheckCondition": "Verified boot-image/driver/CDI inputs and bounded Spot admission.",
+          "references": [
+            "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
+            "https://docs.cloud.google.com/compute/docs/images/os-details"
+          ],
+          "artifactSHA256": {
+            "vectorAdd": "5439c077954215394f052399f31357ebb72d1136af366e166b5d3877c1f4d200",
+            "cudaVectorAddTest": "cca6db63b9f79012fdf0d744225e866695fdf99cba2cb45cd1072269aa476590"
+          }
+        }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
       "links": [
@@ -152332,6 +152351,10 @@
         {
           "label": "Diagnostic Bazel test",
           "url": "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495"
+        },
+        {
+          "label": "Managed CUDA build preflight",
+          "url": "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691"
         }
       ]
     },
