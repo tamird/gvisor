@@ -83697,13 +83697,13 @@
       "repo": "google/gvisor",
       "number": 16820,
       "ref": "proposal/tcp-idle-restart-data",
-      "head": "21ad3521887dabccb6a5d986c2138929ee94f0f8",
+      "head": "d62250d25d0955a137246e4d705ce3ac1059c525",
       "title": "TCP: restart the congestion window after a pause in sending data",
       "url": "https://github.com/google/gvisor/pull/16820",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-07T03:48:24.397Z",
-      "summary": "After a pause in forward data, ACKs sent for reverse traffic let stock gVisor burst 50 segments. Linux and the corrected sender sent 10. All three sent 10 when the peer was quiet. Rebasing on 3847ed738 preserved the approved two-file change and master’s TestTCPInfoOptions. All nine cases passed on Linux and on the revised gVisor source with fresh TestRunners and no skips.",
+      "updatedAt": "2026-12-13T22:01:45.729Z",
+      "summary": "Rebased and verified mergeable. The rebase preserves master's GSO initialization and the approved congestion-window behavior. TCP unit tests passed, the packetimpact binary compiled, and DCO passed.",
       "evidence": [
         {
           "label": "Public CI stopped fetching rules_m4 with HTTP 500; the archive now matches BCR’s checksum",
@@ -83743,12 +83743,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "21ad3521887dabccb6a5d986c2138929ee94f0f8",
+        "sourceHead": "d62250d25d0955a137246e4d705ce3ac1059c525",
         "owner": "root",
-        "nextAction": "Follow existing maintainer review and remaining exact-head checks.",
+        "nextAction": "Follow the current CI and existing review requests.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T03:48:24.397Z",
-        "recheckCondition": "Review, required check, or source change.",
+        "observedAt": "2026-12-13T22:01:45.729Z",
+        "recheckCondition": "Current-head CI or a review response.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16820",
           "https://github.com/tamird/gvisor/commit/0ae0847e45b90d952eed624131819e83e1b810d4",
@@ -83756,7 +83756,10 @@
           "https://buildkite.com/gvisor/first-pass/builds/1495",
           "https://buildkite.com/gvisor/first-pass/builds/1495#01a1ead5-a9c7-4db4-b8df-2c3642114e10",
           "https://buildkite.com/gvisor/first-pass/builds/4184",
-          "https://github.com/gvisor/gvisor/pull/16820#issuecomment-7470899073"
+          "https://github.com/gvisor/gvisor/pull/16820#issuecomment-7470899073",
+          "https://app.buildbuddy.io/invocation/a0bd397b-9c21-4c39-977a-6e59ee86383d",
+          "https://app.buildbuddy.io/invocation/6e17a47a-757c-41d0-ae3f-259077be3bdf",
+          "https://github.com/gvisor/gvisor/pull/16820#issuecomment-7681208795"
         ],
         "attentionDispositions": [
           {
@@ -83781,7 +83784,8 @@
             }
           }
         ],
-        "disposition": "Patch-equivalent rebase delivered. DCO and exact-head First Pass 4184 passed."
+        "disposition": "Rebased and verified mergeable. The rebase preserves master's GSO initialization and the approved congestion-window behavior. TCP unit tests passed, the packetimpact binary compiled, and DCO passed.",
+        "previousBehaviorEvidence": "After a pause in forward data, ACKs sent for reverse traffic let stock gVisor burst 50 segments. Linux and the corrected sender sent 10. All three sent 10 when the peer was quiet. Rebasing on 3847ed738 preserved the approved two-file change and master’s TestTCPInfoOptions. All nine cases passed on Linux and on the revised gVisor source with fresh TestRunners and no skips."
       },
       "dcoAmendment": {
         "oldHead": "0ae0847e45b90d952eed624131819e83e1b810d4",
@@ -151618,25 +151622,40 @@
       "title": "Accept output writers in Docker test helpers",
       "url": "https://github.com/google/gvisor/pull/18323",
       "group": "rbe",
-      "status": "open",
+      "status": "Rebased writer amendment ready for review",
       "head": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
       "ref": "delivery/runtime-output-writers",
-      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
-      "summary": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
+      "updatedAt": "2026-12-13T22:03:15.576Z",
+      "summary": "The rebased writer API preserves the partial output that master now returns from Exec and Logs on errors. Docker utility unit tests passed and the runtime runner library compiled. Independent review found no blocker.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
-        "disposition": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
+        "sourceHead": "ddd7b1654b3105c712138332581cceb518b5db57",
+        "disposition": "The rebased writer API preserves the partial output that master now returns from Exec and Logs on errors. Docker utility unit tests passed and the runtime runner library compiled. Independent review found no blocker.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "nextAction": "Follow exact-head checks and existing reviewer requests.",
-        "recheckCondition": "Native check, review, or landing changes.",
-        "observedAt": "2026-12-08T20:20:12.542004+00:00",
+        "nextAction": "After approval, update the PR with DCO and notify the existing reviewers.",
+        "recheckCondition": "Tamir's source approval or a current head change.",
+        "observedAt": "2026-12-13T22:03:15.576Z",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c"
-        ]
+          "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
+          "https://github.com/tamird/gvisor/commit/ddd7b1654",
+          "https://app.buildbuddy.io/invocation/59b52d58-9deb-4b83-b1dc-9e37fc2f61f5"
+        ],
+        "mergeable": "CONFLICTING"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "ddd7b1654b3105c712138332581cceb518b5db57",
+        "baseHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
+        "url": "https://github.com/tamird/gvisor/commit/ddd7b1654",
+        "requestedAt": "2026-12-13T22:03:15.576Z",
+        "title": "Review the #18323 partial-output rebase",
+        "summary": "Preserve the captured bytes that master now returns on Docker exec and log errors. The Docker utility tests passed and the runtime runner library compiled.",
+        "body": "The amended writer wrappers return their captured output with the error. ExecTo still stops on a sink failure as in the approved writer change. The earlier PHP smoke applies to the prior source; this revision was checked with the existing unit test and consumer build.",
+        "reviewCommand": "git range-diff 2dfca26db^! ddd7b1654^!"
       }
     },
     {
