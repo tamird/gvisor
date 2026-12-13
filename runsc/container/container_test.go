@@ -3015,7 +3015,9 @@ func TestIDMappedMount(t *testing.T) {
 				Spec:      spec,
 				BundleDir: bundleDir,
 			}
+			start := time.Now()
 			c, err := New(conf, args)
+			t.Logf("idmap_new_ns=%d", time.Since(start).Nanoseconds())
 			if err != nil {
 				t.Fatalf("error creating container: %v", err)
 			}
