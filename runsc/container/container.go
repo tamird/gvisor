@@ -1989,11 +1989,7 @@ func (c *Container) createGoferProcess(conf *config.Config, specFile *os.File, m
 				return
 			}
 			s := urpc.NewServer()
-			s.Register(&goferToHostRPC{
-				goferPID:   pid,
-				mounts:     c.Spec.Mounts,
-				mountConfs: c.GoferMountConfs,
-			})
+			s.Register(&goferToHostRPC{goferPID: pid})
 			s.Handle(rpcServ)
 		}()
 	}
@@ -2138,6 +2134,16 @@ func (c *Container) createGoferProcess(conf *config.Config, specFile *os.File, m
 	defer chrootSync.Close()
 	donations.DonateAndClose("sync-chroot-fd", os.NewFile(uintptr(fds[1]), "chroot sync gofer FD"))
 
+	protectedReqs, err := protectedMountRequests(c.Spec.Mounts, c.GoferMountConfs)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	if len(protectedReqs) != 0 {
+		cmd.Args = append(cmd.Args, "--protected-mount-root=/proc/fs")
+		for _, req := range protectedReqs {
+			cmd.Args = append(cmd.Args, fmt.Sprintf("--protected-mount-flags=%d", req.flags))
+		}
+	}
 	donations.Transfer(cmd, nextFD)
 
 	// Add container ID as the last argument.
@@ -2148,7 +2154,17 @@ func (c *Container) createGoferProcess(conf *config.Config, specFile *os.File, m
 	donation.LogDonations(cmd)
 
 	log.Debugf("Starting gofer: %s %v", cmd.Path, cmd.Args)
-	if err := specutils.StartInNS(cmd, nss); err != nil {
+	startGofer := func() error {
+		return specutils.StartInNS(cmd, nss)
+	}
+	if len(protectedReqs) != 0 {
+		startGofer = func() error {
+			return specutils.StartInNSWithMountSetup(cmd, nss, func() error {
+				return stageProtectedMounts("/proc/fs", protectedReqs)
+			})
+		}
+	}
+	if err := startGofer(); err != nil {
 		return nil, nil, nil, nil, fmt.Errorf("gofer: %v", err)
 	}
 	log.Infof("Gofer started, PID: %d", cmd.Process.Pid)

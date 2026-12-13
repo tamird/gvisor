@@ -62,6 +62,75 @@ import (
 
 const pollTimeout = 90 * time.Second
 
+const (
+	protectedMountHelperPID  = "GVISOR_PROTECTED_MOUNT_HELPER_PID"
+	protectedMountHelperOp   = "GVISOR_PROTECTED_MOUNT_HELPER_OP"
+	protectedMountHelperPath = "GVISOR_PROTECTED_MOUNT_HELPER_PATH"
+)
+
+func TestProtectedMountNamespaceHelper(t *testing.T) {
+	pid := os.Getenv(protectedMountHelperPID)
+	if pid == "" {
+		return
+	}
+	runtime.LockOSThread()
+	if err := unix.Unshare(unix.CLONE_FS); err != nil {
+		t.Fatal(err)
+	}
+	ns, err := os.Open(filepath.Join("/proc", pid, "ns/mnt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ns.Close()
+	if err := unix.Setns(int(ns.Fd()), unix.CLONE_NEWNS); err != nil {
+		t.Fatal(err)
+	}
+	path := os.Getenv(protectedMountHelperPath)
+	switch os.Getenv(protectedMountHelperOp) {
+	case "clear-readonly":
+		fd, err := unix.Open(path, unix.O_PATH|unix.O_CLOEXEC, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer unix.Close(fd)
+		err = unix.MountSetattr(fd, "", unix.AT_EMPTY_PATH, &unix.MountAttr{Attr_clr: unix.MOUNT_ATTR_RDONLY})
+		if !errors.Is(err, unix.EPERM) {
+			t.Fatalf("clearing inherited read-only lock returned %v, want EPERM", err)
+		}
+	case "mount":
+		if err := unix.Mount("tmpfs", path, "tmpfs", 0, ""); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(path, "marker"), nil, 0600); err != nil {
+			t.Fatal(err)
+		}
+	default:
+		t.Fatalf("unknown helper operation %q", os.Getenv(protectedMountHelperOp))
+	}
+}
+
+func runProtectedMountNamespaceHelper(t *testing.T, pid int, op, path string) {
+	t.Helper()
+	cmd := exec.Command(os.Args[0], "-test.run=^TestProtectedMountNamespaceHelper$")
+	cmd.Env = append(os.Environ(),
+		protectedMountHelperPID+"="+strconv.Itoa(pid),
+		protectedMountHelperOp+"="+op,
+		protectedMountHelperPath+"="+path,
+	)
+	if output, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("protected mount namespace helper failed: %v\n%s", err, output)
+	}
+}
+
+func TestOpenMountRejectsMissingMount(t *testing.T) {
+	rpc := goferToHostRPC{}
+	for _, req := range []*OpenMountArgs{nil, {}} {
+		if err := rpc.OpenMount(req, &OpenMountResult{}); err == nil {
+			t.Errorf("OpenMount(%v) succeeded, want error", req)
+		}
+	}
+}
+
 func TestMain(m *testing.M) {
 	config.RegisterFlags(flag.CommandLine)
 	log.SetLevel(log.Debug)
@@ -2980,65 +3049,6 @@ func TestIDMappedMount(t *testing.T) {
 	}
 }
 
-func TestIDMappedMountRequestMatchesContainerSpec(t *testing.T) {
-	mount := specs.Mount{
-		Source:      "/host/source",
-		Destination: "/container/destination",
-		Type:        "bind",
-		Options:     []string{"bind", "idmap", "noatime"},
-		UIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
-		GIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
-	}
-	flags := specutils.OptionsToFlags(mount.Options) | unix.MS_BIND
-	newRPC := func() *goferToHostRPC {
-		return &goferToHostRPC{
-			mounts: []specs.Mount{mount},
-			mountConfs: specutils.GoferMountConfFlags{
-				{Lower: specutils.Lisafs}, // Root filesystem.
-				{Lower: specutils.Lisafs},
-			},
-		}
-	}
-	rpc := newRPC()
-	trustedReq, ok := rpc.authorizeIDMappedMount(&OpenMountArgs{Mount: &mount, Flags: flags})
-	if !ok {
-		t.Fatal("request matching the container specification was rejected")
-	}
-	if trustedReq.Mount != &rpc.mounts[0] {
-		t.Fatal("authorized request did not use the parent-owned mount")
-	}
-	if _, ok := rpc.authorizeIDMappedMount(&OpenMountArgs{Mount: &mount, Flags: flags}); ok {
-		t.Fatal("replayed request matching the container specification was accepted")
-	}
-
-	for name, mutate := range map[string]func(*OpenMountArgs){
-		"source": func(req *OpenMountArgs) {
-			req.Mount.Source = "/host/other"
-		},
-		"mapping": func(req *OpenMountArgs) {
-			req.Mount.UIDMappings[0].HostID = 1
-		},
-		"options": func(req *OpenMountArgs) {
-			req.Mount.Options = append(req.Mount.Options, "rro")
-		},
-		"flags": func(req *OpenMountArgs) {
-			req.Flags |= unix.MS_RDONLY
-		},
-	} {
-		t.Run(name, func(t *testing.T) {
-			got := mount
-			got.Options = slices.Clone(mount.Options)
-			got.UIDMappings = slices.Clone(mount.UIDMappings)
-			got.GIDMappings = slices.Clone(mount.GIDMappings)
-			req := OpenMountArgs{Mount: &got, Flags: flags}
-			mutate(&req)
-			if err := newRPC().OpenMount(&req, &OpenMountResult{}); err == nil {
-				t.Errorf("OpenMount accepted request differing from the container specification: %+v", req)
-			}
-		})
-	}
-}
-
 func TestIDMappedMountSource(t *testing.T) {
 	kernelVersion, err := hostos.KernelVersion()
 	if err != nil {
@@ -3061,9 +3071,24 @@ func TestIDMappedMountSource(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	submount := filepath.Join(root, "source", "submount")
+	if err := os.Mkdir(submount, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(submount, "marker"), []byte("underlying"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := unix.Mount("tmpfs", submount, "tmpfs", 0, ""); err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Unmount(submount, unix.MNT_DETACH)
+	if err := os.WriteFile(filepath.Join(submount, "marker"), []byte("submount"), 0644); err != nil {
+		t.Fatal(err)
+	}
 	spec, conf := sleepSpecConf(t)
 	conf.Overlay2.Set("none")
 	conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
+	conf.IgnoreCgroups = true
 	spec.Root = &specs.Root{Path: root}
 	// Hooks prepare mounts at Root.Path, so the first mount hides the host
 	// source path in the gofer's namespace before the ID-mapped mount opens it.
@@ -3105,6 +3130,13 @@ func TestIDMappedMountSource(t *testing.T) {
 		if string(got) != want {
 			t.Errorf("%s contains %q, want %q", path, got, want)
 		}
+	}
+	got, err := os.ReadFile(fmt.Sprintf("/proc/%d/root/mapped/submount/marker", c.GoferPid.Load()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "underlying" {
+		t.Errorf("nonrecursive ID-mapped mount imported host submount marker %q", got)
 	}
 }
 
@@ -3246,6 +3278,7 @@ func TestIDMappedMountFlags(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			// Exercise the gofer user namespace that directfs uses in production.
 			conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
+			conf.IgnoreCgroups = true
 			kernelVersion, err := hostos.KernelVersion()
 			if err != nil {
 				t.Fatalf("Failed to check kernel version: %v", err)
@@ -3465,6 +3498,7 @@ func TestIDMappedMountFlags(t *testing.T) {
 			if st.Flags&want != want {
 				t.Errorf("inherited mount flags %#x, want ro, noexec, nosuid and nodev", st.Flags)
 			}
+			runProtectedMountNamespaceHelper(t, c.GoferPid.Load(), "clear-readonly", filepath.Join(goferRoot, inherited))
 			mnt2Want := []string{"rw", "relatime"}
 			if strings.Contains(name, "-overlay") {
 				mnt2Want = []string{"ro", "relatime"}
@@ -3495,6 +3529,8 @@ func TestIDMappedMountFlags(t *testing.T) {
 func TestIDMappedMountPropagation(t *testing.T) {
 	for name, conf := range configs(t, false /* noOverlay */) {
 		t.Run(name, func(t *testing.T) {
+			conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
+			conf.IgnoreCgroups = true
 			kernelVersion, err := hostos.KernelVersion()
 			if err != nil {
 				t.Fatalf("Failed to check kernel version: %v", err)
@@ -3523,9 +3559,13 @@ func TestIDMappedMountPropagation(t *testing.T) {
 			if err := os.MkdirAll(filepath.Join(subDir, "private-tmpfs"), 0777); err != nil {
 				t.Fatalf("mkdir failed: %v", err)
 			}
+			if err := os.MkdirAll(filepath.Join(subDir, "backprop"), 0777); err != nil {
+				t.Fatalf("mkdir failed: %v", err)
+			}
 
 			slavePath := filepath.Join(dir, "slave")
 			privatePath := filepath.Join(dir, "private")
+			defaultPath := filepath.Join(dir, "default")
 
 			spec, _ := sleepSpecConf(t)
 			spec.Mounts = append(spec.Mounts, specs.Mount{
@@ -3543,6 +3583,14 @@ func TestIDMappedMountPropagation(t *testing.T) {
 					HostID:      0,
 					Size:        1,
 				}},
+			})
+			spec.Mounts = append(spec.Mounts, specs.Mount{
+				Destination: defaultPath,
+				Source:      dir,
+				Type:        "bind",
+				Options:     []string{"rbind", "ridmap", "rw"},
+				UIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
+				GIDMappings: []specs.LinuxIDMapping{{ContainerID: 100000, HostID: 0, Size: 1}},
 			})
 			spec.Mounts = append(spec.Mounts, specs.Mount{
 				Destination: privatePath,
@@ -3618,6 +3666,13 @@ func TestIDMappedMountPropagation(t *testing.T) {
 			}
 			if status == 0 {
 				t.Fatalf("stat on rprivate mount got exit status %d, want != 0", status)
+			}
+
+			// Default propagation must not preserve the source's host peer group.
+			goferMountpoint := filepath.Join(fmt.Sprintf("/proc/%d/root", c.GoferPid.Load()), defaultPath, "sub", "backprop")
+			runProtectedMountNamespaceHelper(t, c.GoferPid.Load(), "mount", goferMountpoint)
+			if _, err := os.Stat(filepath.Join(subDir, "backprop", "marker")); !errors.Is(err, os.ErrNotExist) {
+				t.Fatalf("mount below ID-mapped source propagated to host: stat error %v", err)
 			}
 		})
 	}
