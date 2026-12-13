@@ -4410,19 +4410,20 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1392c8006cd3f1cf89c915deb03a338015b17b44",
-        "observedAt": "2026-12-13T23:19:42.351Z",
+        "observedAt": "2026-12-13T23:58:33.744Z",
         "disposition": "Rebased and verified mergeable. The lock declarations now follow the upstream sparse tar and block-accounting APIs. TMPFS and VFS unit tests and NoGo passed; Etienne’s review request remains active.",
-        "nextAction": "Follow Etienne’s outstanding review request and exact-head required checks.",
+        "nextAction": "First Pass passed on the current head. Follow Etienne’s outstanding review request and any import.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/7294eb58-a190-4235-9f23-9225c5631e11",
           "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7505408301",
           "https://github.com/tamird/gvisor/commit/091c4e5d4",
           "https://app.buildbuddy.io/invocation/1cdede39-2dba-45dc-8973-a0d62dba2266",
           "https://app.buildbuddy.io/invocation/93f788b3-c2be-4812-9e51-9f4369f8de80",
-          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7682452170"
+          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7682452170",
+          "https://buildkite.com/gvisor/first-pass/builds/5577"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New exact-head check, review feedback or import.",
+        "recheckCondition": "New review, source change or import.",
         "curatedAt": "2026-12-05T13:50:27.145932+00:00",
         "currentPublishedChecks": {
           "head": "3a3b58292ea539521982d081322112a431df334e",
@@ -84301,12 +84302,12 @@
       "repo": "google/gvisor",
       "number": 16829,
       "ref": "research/oci-tcp-buffer-settings",
-      "head": "39cb85beb766120e3183308e697681af1941a8e7",
+      "head": "4e5b2c8f55cd0d08f30fdcc99f1438c825f1058c",
       "title": "Honor OCI TCP buffer settings for private network stacks",
       "url": "https://github.com/google/gvisor/pull/16829",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-13T23:27:37.904Z",
+      "updatedAt": "2026-12-13T23:58:33.744Z",
       "summary": "A private sandbox configured with a 256 MiB TCP buffer ceiling still reported the 4 MiB netstack default. Apply tcp_rmem and tcp_wmem before the first process starts and keep the guest’s current values across restore. All 76 named runtime checks passed with zero skips, including preservation of a guest update.",
       "evidence": [
         {
@@ -84347,12 +84348,12 @@
         "evidence": "https://github.com/google/gvisor/runs/125468272525"
       },
       "followup": {
-        "sourceHead": "39cb85beb766120e3183308e697681af1941a8e7",
+        "sourceHead": "4e5b2c8f55cd0d08f30fdcc99f1438c825f1058c",
         "owner": "root",
-        "nextAction": "Follow exact-head required CI and both existing reviewer requests.",
+        "nextAction": "Follow exact-head First Pass and both existing reviewer requests.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-13T23:27:37.904Z",
-        "recheckCondition": "New exact-head check, source change, reviewer response, or import.",
+        "observedAt": "2026-12-13T23:58:33.744Z",
+        "recheckCondition": "New exact-head check, review, source change or import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16829",
           "https://github.com/tamird/gvisor/commit/022322e790d2d6789549699760edfb482befcf19",
@@ -84389,7 +84390,10 @@
           "https://github.com/tamird/gvisor/commit/39cb85beb",
           "https://app.buildbuddy.io/invocation/66215148-39ea-4c04-8327-33a71d12e838",
           "https://app.buildbuddy.io/invocation/ec17f157-084a-45bf-993f-f8bf6c6290ee",
-          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7682572549"
+          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7682572549",
+          "https://buildkite.com/gvisor/first-pass/builds/5578#01a271ca-d0ca-4d04-83af-da836488f082",
+          "https://app.buildbuddy.io/invocation/affacae3-ec1d-41e7-a7c8-129b7611dedf",
+          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7683030390"
         ],
         "attentionDispositions": [
           {
@@ -84441,7 +84445,7 @@
             }
           }
         ],
-        "disposition": "Published the import-only rebase and verified mergeability. Procfs NoGo passed on the exact head. Boot NoGo passed on the hermetic compiler overlay with identical affected code. The historical 76 runtime checks cover the earlier revision."
+        "disposition": "Published the unchanged TCP sysctl test in the file that defines its helpers. First Pass on the previous head failed because the checkpoint-compatibility target lacked the test helpers. Both affected container NoGo targets passed on the new source with the existing hermetic LLVM overlay. Boot and procfs code are unchanged from their passing rebase."
       },
       "dcoAmendment": {
         "oldHead": "022322e790d2d6789549699760edfb482befcf19",
@@ -85369,10 +85373,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The revised checker discards cached map entries after opaque calls in ordinary callers and preserves indexed slice and array addresses. The focused fixture passed on source identical to the amended commit after the broader indexed rule failed existing fixtures.",
-        "nextAction": "Collect the existing affected-package NoGo preflight. If it passes, run the full corpus on the exact amendment and review the scope of the caller effect before seeking source approval.",
+        "disposition": "The revised checker discards cached map entries after opaque calls in ordinary callers and preserves indexed slice and array addresses. The focused fixture passed on source identical to the amended commit after the broader indexed rule failed existing fixtures. The affected FUSE, gofer and shim NoGo preflight passed.",
+        "nextAction": "Collect full NoGo on the exact amendment before final source review.",
         "sourceHead": "a8ea88f7eaebca4be4ce29eddabd4793b819a512",
-        "observedAt": "2026-12-13T23:50:58.976Z",
+        "observedAt": "2026-12-13T23:58:33.744Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85400,10 +85404,11 @@
           "https://app.buildbuddy.io/invocation/080e6ce1-a10b-4c8e-9043-b3c97e5e7de4",
           "https://github.com/tamird/gvisor/commit/a8ea88f7e",
           "https://app.buildbuddy.io/invocation/b4ae2baa-3d50-40e0-9237-ca8cd9b1a8ae",
-          "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00"
+          "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00",
+          "https://github.com/tamird/gvisor/actions/runs/49181725250"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Terminal BuildBuddy invocation c908e42f-d9cb-4dbc-a501-350429331d00.",
+        "recheckCondition": "Terminal full NoGo run 49181725250.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
