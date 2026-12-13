@@ -33,34 +33,82 @@ def metadata(path):
     return read(f"{METADATA}/{path}", {"Metadata-Flavor": "Google"}).decode()
 
 
-def install_binary(path, repository, tag, asset, sha256):
-    if path.is_file():
-        with path.open("rb") as installed:
+def download_verified(url: str, destination: Path, sha256: str) -> None:
+    for attempt in range(1, 4):
+        digest = hashlib.sha256()
+        try:
+            with urlopen(url, timeout=30) as response, destination.open("wb") as output:
+                while chunk := response.read(1024 * 1024):
+                    digest.update(chunk)
+                    output.write(chunk)
+            break
+        except (TimeoutError, URLError) as err:
+            if attempt == 3 or (
+                isinstance(err, URLError) and not isinstance(err.reason, TimeoutError)
+            ):
+                raise
+            print(f"Download timed out for {destination.name}; retrying", flush=True)
+            time.sleep(3)
+    if digest.hexdigest() != sha256:
+        raise SystemExit(f"SHA-256 mismatch for {destination.name}")
+
+
+def install_crun() -> None:
+    sha256 = "8cacae171bb0e5f9e275adac2eeb2c6ec8c69fdedff7b008eadd8cdd25b0d349"
+    if CRUN.is_file():
+        with CRUN.open("rb") as installed:
             if hashlib.file_digest(installed, "sha256").hexdigest() == sha256:
-                path.chmod(0o755)
+                CRUN.chmod(0o755)
                 return
-    url = f"https://github.com/{repository}/releases/download/{tag}/{asset}"
-    with TemporaryDirectory(dir=path.parent) as directory:
-        binary = Path(directory) / path.name
-        for attempt in range(1, 4):
-            digest = hashlib.sha256()
-            try:
-                with urlopen(url, timeout=30) as response, binary.open("wb") as output:
-                    while chunk := response.read(1024 * 1024):
-                        digest.update(chunk)
-                        output.write(chunk)
-                break
-            except (TimeoutError, URLError) as err:
-                if attempt == 3 or (
-                    isinstance(err, URLError) and not isinstance(err.reason, TimeoutError)
-                ):
-                    raise
-                print(f"Download timed out for {asset}; retrying", flush=True)
-                time.sleep(3)
-        if digest.hexdigest() != sha256:
-            raise SystemExit(f"SHA-256 mismatch for {asset}")
+    with TemporaryDirectory(dir=CRUN.parent) as directory:
+        binary = Path(directory) / CRUN.name
+        download_verified(
+            "https://github.com/containers/crun/releases/download/1.31/crun-1.31-linux-amd64",
+            binary,
+            sha256,
+        )
         binary.chmod(0o755)
-        binary.replace(path)
+        binary.replace(CRUN)
+
+
+def install_gpu_driver() -> None:
+    # nvproxy selects an ABI by the complete NVIDIA driver version.
+    driver = "580.196.07"
+    ubuntu_version = f"{driver}-0ubuntu0.24.04.1"
+    kernel = os.uname().release
+    apt = ["/usr/bin/apt-get", "-o", "DPkg::Lock::Timeout=60"]
+    environment = {**os.environ, "DEBIAN_FRONTEND": "noninteractive"}
+    subprocess.run([*apt, "update"], env=environment, check=True, timeout=120)
+    with TemporaryDirectory(dir="/var/tmp") as directory:
+        # APT's unprivileged downloader needs to be able to read the package.
+        Path(directory).chmod(0o755)
+        package = Path(directory) / "nvidia-container-toolkit-base_1.20.2-1_amd64.deb"
+        download_verified(
+            f"https://nvidia.github.io/libnvidia-container/stable/deb/amd64/{package.name}",
+            package,
+            "a6bd7f3a94b0b53b9748872709e70e810473081de0e836a59405073012c49368",
+        )
+        subprocess.run(
+            [
+                *apt, "install", "--yes", "--no-install-recommends",
+                f"linux-modules-nvidia-580-server-{kernel}",
+                f"libnvidia-compute-580-server={ubuntu_version}",
+                f"nvidia-utils-580-server={ubuntu_version}",
+                str(package),
+            ],
+            env=environment,
+            check=True,
+            timeout=240,
+        )
+    subprocess.run(["/sbin/modprobe", "nvidia_uvm"], check=True, timeout=30)
+    gpu = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"],
+        text=True,
+        timeout=30,
+    ).strip()
+    if gpu != f"NVIDIA L4, {driver}":
+        raise SystemExit(f"Expected one NVIDIA L4 with driver {driver}, got {gpu!r}")
+    print(f"{kernel}: {gpu}", flush=True)
 
 
 pool = metadata("instance/attributes/gvisor-rbe-pool")
@@ -104,7 +152,7 @@ if pool == "gvisor-kvm":
         }],
     }
 elif pool == "gvisor-gpu":
-    subprocess.run(["nvidia-smi", "-L"], check=True, timeout=30)
+    install_gpu_driver()
     cdi = Path("/run/gvisor-rbe-cdi")
     cdi.mkdir(mode=0o700, exist_ok=True)
     subprocess.run(
@@ -142,10 +190,7 @@ with TemporaryDirectory(dir="/run") as mount, TemporaryDirectory(dir=EXECUTOR.pa
     executable.chmod(0o755)
     executable.replace(EXECUTOR)
 
-install_binary(
-    CRUN, "containers/crun", "1.31", "crun-1.31-linux-amd64",
-    "8cacae171bb0e5f9e275adac2eeb2c6ec8c69fdedff7b008eadd8cdd25b0d349",
-)
+install_crun()
 oci.update({
     "runtime": str(CRUN),
     "default_network_mode": "off",
