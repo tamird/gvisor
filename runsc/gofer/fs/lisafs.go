@@ -275,10 +275,19 @@ var _ lisafs.ControlFDImpl = (*controlFDLisa)(nil)
 // +checklocksread:parent.ControlFD.conn.server.renameMu
 // +checklocksexclude:parent.ControlFD.conn.fdsMu
 func newControlFDLisa(hostFD int, parent *controlFDLisa, name string, mode linux.FileMode) *controlFDLisa {
+	childFD, childNode := newChildNodeFD(parent.Node(), name)
+	childFD.hostFD = hostFD
+	childFD.writableHostFD = atomicbitops.FromInt32(-1)
+	// Conn returns parent.ControlFD.conn, whose server rename lock is required
+	// on entry. checklocks does not retain that identity across the accessor.
+	childFD.ControlFD.Init(parent.Conn(), childNode, mode, childFD) // +checklocksignore
+	return childFD
+}
+
+func newChildNodeFD(parentNode *lisafs.Node, name string) (*controlFDLisa, *lisafs.Node) {
 	var (
-		childFD    *controlFDLisa
-		childNode  *lisafs.Node
-		parentNode = parent.Node()
+		childFD   *controlFDLisa
+		childNode *lisafs.Node
 	)
 	parentNode.WithChildrenMu(func() {
 		childNode = parentNode.LookupChildLocked(name)
@@ -300,12 +309,7 @@ func newControlFDLisa(hostFD int, parent *controlFDLisa, name string, mode linux
 			childFD = &controlFDLisa{}
 		}
 	})
-	childFD.hostFD = hostFD
-	childFD.writableHostFD = atomicbitops.FromInt32(-1)
-	// Conn returns parent.ControlFD.conn, whose server rename lock is required
-	// on entry. checklocks does not retain that identity across the accessor.
-	childFD.ControlFD.Init(parent.Conn(), childNode, mode, childFD) // +checklocksignore
-	return childFD
+	return childFD, childNode
 }
 
 func (fd *controlFDLisa) getWritableFD() (int, error) {
