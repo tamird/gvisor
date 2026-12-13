@@ -84919,9 +84919,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "First Pass NoGo regression under investigation",
-      "updatedAt": "2026-12-13T19:56:06.885874+00:00",
-      "summary": "First Pass 5555 failed NoGo on both architectures at cf9e19ef2. The exact parent passed 899 NoGo tests from cache. The candidate reports QF1003 and lock identity mismatches in FUSE, shim cleanup, and gofer. The FUSE path takes and releases the same receiver lock around a select, which now invalidates stored identity facts.",
+      "status": "Gofer NoGo diagnostic remains after focused fixes",
+      "updatedAt": "2026-12-13T20:10:02.973683+00:00",
+      "summary": "Fork candidate e912f100da passes checker fixtures and shim cleanup. Both FUSE NoGo targets pass with the same checker and FUSE source on the existing hermetic RBE overlay. Gofer still reports a return-contract mismatch on both architectures after WithChildrenMu: the caller lock remains held but callback memory invalidation discards its guard path identity.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85102,6 +85102,14 @@
         {
           "label": "Parent NoGo passes",
           "url": "https://buildkite.com/gvisor/pipeline/builds/56558#01a24613-ae3a-4529-92db-bc0338616d85"
+        },
+        {
+          "label": "Checker and shim pass; gofer fails",
+          "url": "https://app.buildbuddy.io/invocation/edf9ad00-4bb2-4440-8bd8-db01564f1c23"
+        },
+        {
+          "label": "FUSE NoGo passes with hermetic RBE",
+          "url": "https://app.buildbuddy.io/invocation/8dc372de-7098-4f0c-aaa3-b48f082097d6"
         }
       ],
       "refinement": {
@@ -85251,10 +85259,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Approved checker revision published as one DCO commit; both outstanding review findings answered on the new head.",
-        "nextAction": "Trace identity invalidation across select and opaque calls. Preserve stable receiver identities without dropping invalidation for mutable captures, then run aggregate NoGo before presenting an amendment.",
-        "sourceHead": "cf9e19ef22156a765f49558196f91ba428776a09",
-        "observedAt": "2026-12-13T19:56:06.885874+00:00",
+        "disposition": "Fork candidate e912f100da passes checker fixtures and shim cleanup. Both FUSE NoGo targets pass with the same checker and FUSE source on the existing hermetic RBE overlay. Gofer still reports a return-contract mismatch on both architectures after WithChildrenMu: the caller lock remains held but callback memory invalidation discards its guard path identity.",
+        "nextAction": "Resolve the gofer guard identity without retaining stale aliases across mutable callbacks. Run full NoGo with the hermetic toolchain before presenting the amendment.",
+        "sourceHead": "e912f100dae69ef57e40adab22b06bb505f408fe",
+        "observedAt": "2026-12-13T20:10:02.973683+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85272,7 +85280,7 @@
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Revised analyzer and full NoGo result, or new reviewer feedback.",
+        "recheckCondition": "Changed checker source with gofer and aggregate NoGo results.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
