@@ -61818,13 +61818,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "revision/overlay-waiter-current",
-      "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+      "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
       "title": "Remove overlay waiters from the file that accepted them",
       "url": "https://github.com/tamird/gvisor/commit/d01969e4c",
       "group": "runtime",
       "status": "Published as google/gvisor#18627",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The approved d01969e4c overlay patch was rebased on master after #17295 merged. Only the new test target name changed to coexist with the upstream overlay_test target; source and test logic are unchanged. AMD64 and ARM64 affected tests passed at af12f0dfb3. Published as #18627 with DCO and native requests to Ayush and Lucas.",
+      "summary": "The approved d01969e4c overlay patch was rebased on master after #17295 merged. Its new test target was renamed to coexist with the upstream overlay_test target; source and test logic are unchanged. Both architecture affected tests passed at af12f0dfb3. Buildifier then required one blank line in BUILD, published as ccc4852583. #18627 has DCO and native requests to Ayush and Lucas.",
       "evidence": [
         {
           "label": "Revised backing-file ownership on the current overlay lock implementation",
@@ -62029,7 +62029,7 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+        "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
         "observedAt": "2026-11-10T11:21:05+00:00",
         "disposition": "Approved with the nested race results and the limits of the two task-based race cases documented.",
         "nextAction": "Follow #18627 exact-head CI and reviews; the canonical PR owns delivery.",
@@ -62042,7 +62042,7 @@
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "review/overlay-waiter-upstream-20261213",
-          "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+          "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
           "state": "present",
           "canonicalPRs": [
             "pr:18627"
@@ -152049,18 +152049,19 @@
       "url": "https://github.com/google/gvisor/pull/18627",
       "group": "runtime",
       "status": "open",
-      "head": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+      "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
       "updatedAt": "2026-12-13T14:36:12Z",
-      "summary": "Approved overlay waiter correction published after #17295 merged. Source and test logic match d01969e4c; the rebase renamed only its test target. Both architecture affected tests passed. DCO passed and Ayush and Lucas are requested; public CI is running.",
+      "summary": "Approved overlay waiter correction published after #17295 merged. The exact head ccc4852583 changes the tested af12f0dfb3 source only by a Buildifier blank line. AMD64 and ARM64 affected tests passed at af12f0dfb3; exact-head public CI is running. DCO passed; Ayush and Lucas are requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "af12f0dfb3f4d155e93e867aca1c9c6405654426",
+        "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
         "nextAction": "Follow required exact-head CI, review feedback and mergeability; respond to substantive findings and deliver revisions as needed.",
         "recheckCondition": "Required CI completes, reviewer replies, head changes, or mergeability changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
-          "https://github.com/tamird/gvisor/actions/runs/49121697263"
+          "https://github.com/tamird/gvisor/actions/runs/49121697263",
+          "https://github.com/gvisor/gvisor/pull/18627#issuecomment-7674249404"
         ]
       }
     }
