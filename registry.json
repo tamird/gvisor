@@ -85356,10 +85356,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The corrected analyzer invalidates mutable facts at caller-side synchronization and distinguishes value snapshots from mutable pointer referents. Its focused fixture passed, including the added caller-side synchronization case. First Pass-equivalent full NoGo is running on the complete amended commit.",
-        "nextAction": "Read the existing full NoGo result and disposition diagnostics before requesting source review.",
+        "disposition": "Full NoGo on 8e4daa71f finished with 875 passes and 24 failures. Checklocks reported changed mutex identities across channel operations in FUSE and the shim on both architectures. The focused callback fixture passed.",
+        "nextAction": "Keep the amendment off the review queue. Refine which memory facts survive synchronization, then qualify the affected FUSE and shim targets and the callback fixture before rerunning the full corpus.",
         "sourceHead": "8e4daa71f243537ced1c98ad7d6acaad63b8d66f",
-        "observedAt": "2026-12-13T21:20:27.678Z",
+        "observedAt": "2026-12-13T22:23:48.106Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85381,7 +85381,7 @@
           "https://github.com/tamird/gvisor/actions/runs/49165215802"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Terminal run 49165215802.",
+        "recheckCondition": "A changed checker revision that preserves the required callback invalidation and passes the targeted regressions.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
