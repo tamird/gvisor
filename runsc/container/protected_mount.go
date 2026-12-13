@@ -17,6 +17,7 @@ package container
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -106,19 +107,22 @@ func createIDMappedUserNS(uidMappings, gidMappings []specs.LinuxIDMapping) (*os.
 	return usernsFD, nil
 }
 
-func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
-	mountInfo, err := os.Open("/proc/thread-self/mountinfo")
-	if err != nil {
-		return nil, fmt.Errorf("opening mount information: %w", err)
-	}
-	defer mountInfo.Close()
+func openIDMappedMount(req protectedMountRequest, sources map[uint64]bool) (*os.File, error) {
 	source, err := unix.Open(req.mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
 	if err != nil {
 		return nil, fmt.Errorf("opening protected source %q: %w", req.mount.Source, err)
 	}
 	defer unix.Close(source)
-	if err := checkProtectedSource(mountInfo, source); err != nil {
-		return nil, fmt.Errorf("checking protected source %q: %w", req.mount.Source, err)
+	var sourceStat unix.Statx_t
+	if err := unix.Statx(source, "", unix.AT_EMPTY_PATH, unix.STATX_MNT_ID, &sourceStat); err != nil {
+		return nil, fmt.Errorf("identifying protected source %q: %w", req.mount.Source, err)
+	}
+	prunable, found := sources[sourceStat.Mnt_id]
+	if sourceStat.Mask&unix.STATX_MNT_ID == 0 || !found {
+		return nil, fmt.Errorf("protected source mount %q is absent from mount information", req.mount.Source)
+	}
+	if prunable {
+		return nil, fmt.Errorf("protected source %q is on a mount tree with an unbindable mount", req.mount.Source)
 	}
 	usernsFD, err := createIDMappedUserNS(req.mount.UIDMappings, req.mount.GIDMappings)
 	if err != nil {
@@ -132,16 +136,6 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 	fd, err := unix.OpenTree(source, "", openTreeFlags|unix.AT_EMPTY_PATH)
 	if err != nil {
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.mount.Source, err)
-	}
-	// The intermediate namespace can still receive propagation from the
-	// host. Mountinfo reports a change since open even if the mount was
-	// removed again before the capture completed.
-	if n, err := unix.Poll([]unix.PollFd{{Fd: int32(mountInfo.Fd()), Events: unix.POLLPRI}}, 0); err != nil || n != 0 {
-		unix.Close(fd)
-		if err != nil {
-			return nil, fmt.Errorf("checking protected source mount changes: %w", err)
-		}
-		return nil, fmt.Errorf("mount namespace changed while capturing %q", req.mount.Source)
 	}
 
 	setattrFlags := uint(unix.AT_EMPTY_PATH)
@@ -175,57 +169,59 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 	return os.NewFile(uintptr(fd), req.mount.Source), nil
 }
 
-// checkProtectedSource rejects mount trees that open_tree may prune. Compare
-// mount IDs instead of paths, since a source may be reached through a symlink
-// or renamed between lookup and capture.
-func checkProtectedSource(mountInfo *os.File, source int) error {
-	var st unix.Statx_t
-	if err := unix.Statx(source, "", unix.AT_EMPTY_PATH, unix.STATX_MNT_ID, &st); err != nil {
-		return err
-	}
-	if st.Mask&unix.STATX_MNT_ID == 0 {
-		return fmt.Errorf("missing source mount ID")
-	}
-	root := strconv.FormatUint(st.Mnt_id, 10)
-	parents := make(map[string]string)
-	var unbindable []string
+// protectedSourceMounts records each mount ID and whether a recursive clone
+// rooted there can omit an unbindable descendant. Use mount IDs so source
+// paths can be resolved without relying on their spelling or rename stability.
+func protectedSourceMounts(mountInfo io.Reader) (map[uint64]bool, error) {
+	parents := make(map[uint64]uint64)
+	prunable := make(map[uint64]bool)
 	scanner := bufio.NewScanner(mountInfo)
 	for scanner.Scan() {
-		fields := strings.Fields(scanner.Text())
-		if len(fields) < 10 {
-			return fmt.Errorf("malformed mount information")
+		// mountinfo uses ASCII spaces and escapes them in path fields.
+		fields := strings.Split(scanner.Text(), " ")
+		end := len(fields) - 4
+		if end < 6 || fields[end] != "-" {
+			return nil, fmt.Errorf("malformed mount information")
 		}
-		end := slices.Index(fields[6:], "-")
-		if end < 0 {
-			return fmt.Errorf("malformed mount information")
+		id, err := strconv.ParseUint(fields[0], 10, 64)
+		if err != nil || id == 0 {
+			return nil, fmt.Errorf("invalid mount ID %q", fields[0])
 		}
-		parents[fields[0]] = fields[1]
-		if slices.Contains(fields[6:6+end], "unbindable") {
-			unbindable = append(unbindable, fields[0])
+		parent, err := strconv.ParseUint(fields[1], 10, 64)
+		if err != nil || parent == 0 {
+			return nil, fmt.Errorf("invalid parent mount ID %q", fields[1])
 		}
+		parents[id] = parent
+		prunable[id] = slices.Contains(fields[6:end], "unbindable")
 	}
 	if err := scanner.Err(); err != nil {
-		return err
+		return nil, err
 	}
-	if _, ok := parents[root]; !ok {
-		return fmt.Errorf("source mount is absent from mount information")
-	}
-	for _, id := range unbindable {
-		for id != "" {
-			if id == root {
-				return fmt.Errorf("source is on a mount tree with an unbindable mount")
-			}
-			parent := parents[id]
-			if parent == id {
+	for id, blocked := range prunable {
+		if !blocked {
+			continue
+		}
+		for parent := parents[id]; parent != id; parent = parents[parent] {
+			if blocked, found := prunable[parent]; !found || blocked {
 				break
 			}
-			id = parent
+			prunable[parent] = true
 		}
 	}
-	return nil
+	return prunable, nil
 }
 
 func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) error {
+	mountInfo, err := os.Open("/proc/thread-self/mountinfo")
+	if err != nil {
+		return fmt.Errorf("opening mount information: %w", err)
+	}
+	defer mountInfo.Close()
+	sources, err := protectedSourceMounts(mountInfo)
+	if err != nil {
+		return fmt.Errorf("reading protected source mount information: %w", err)
+	}
+
 	// Capture all sources before staging changes the mount tree. A source
 	// can contain the staging path or resolve through it.
 	mounts := make([]*os.File, 0, len(reqs))
@@ -235,12 +231,20 @@ func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) erro
 		}
 	}()
 	for _, req := range reqs {
-		mount, err := openIDMappedMount(req)
+		mount, err := openIDMappedMount(req, sources)
 		if err != nil {
 			return err
 		}
 		mounts = append(mounts, mount)
 	}
+	// Mountinfo signals changes since open, including transient ones. Reject
+	// the capture if host propagation changed its source namespace.
+	if n, err := unix.Poll([]unix.PollFd{{Fd: int32(mountInfo.Fd()), Events: unix.POLLPRI}}, 0); err != nil {
+		return fmt.Errorf("checking protected source mount changes: %w", err)
+	} else if n != 0 {
+		return fmt.Errorf("mount namespace changed while capturing protected sources")
+	}
+
 	if err := unix.Mount("runsc-protected-mounts", stagingRoot, "tmpfs", unix.MS_NOSUID|unix.MS_NODEV|unix.MS_NOEXEC, ""); err != nil {
 		return fmt.Errorf("mounting protected mount staging filesystem: %w", err)
 	}
