@@ -151726,23 +151726,24 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork-only inherited-mount revision fails propagation; public PR held",
+      "status": "Fork-only security revision awaits production-mode test control; public PR held",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-13T16:51:20.081126+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. Fork-only revision aa1a0c47, integrated as 5a753bc3 with the hermetic toolchain, stages protected ID-mapped mounts outside TEST_TMPDIR and preclones them before gofer root setup. It builds, but exact TestIDMappedMountPropagation fails. The passing base bdce397b runs both systrap and overlay variants. The retained gofer log for this candidate shows an ordinary TEST_TMPDIR bind failing EINVAL before any protected mount is consumed, matching the direct-FD candidate failure. The cause is not yet isolated. No substantive amendment has been published to #18313; no private pilot VM is running.",
+      "updatedAt": "2026-12-13T17:04:46.175755+00:00",
+      "summary": "Public #18313 remains at 1b7653e9. Fork-only revision f73fdbe6, integrated as c94b257c with the hermetic toolchain, builds but TestIDMappedMountPropagation fails at an ordinary TEST_TMPDIR bind. Crucially, the unchanged integration base bdce397b also fails at the same bind when this test alone enables the production-style gofer namespace (228fb282). The prior passing base used the old test mode and did not establish a source regression. A control removing the test helper’s redundant writable TEST_TMPDIR bind is prepared at eac51c4069, but both remote attempts stopped during Go module TLS fetch before the test. The candidate’s detached-clone propagation change has not been behaviorally qualified. No substantive amendment has been published to #18313; no private pilot VM is running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "aa1a0c47dcbd562478ce3a0927f4f94804920062",
-        "nextAction": "Isolate why preparing protected mounts before gofer root setup breaks the ordinary TEST_TMPDIR bind. Design a parent-authorized handoff that retains inherited mount locks and one-way propagation, or fail conflicting atime requests explicitly. Recheck Source, Flags and Propagation without skips on an appropriate worker, obtain security review and Tamir source approval, then amend the same PR.",
-        "recheckCondition": "A changed-input isolation result, new safe candidate, or new reviewer feedback.",
+        "sourceHead": "f73fdbe6a882f49b30ef226c4eb5c39529df56df",
+        "nextAction": "Run the changed fixture control eac51c4069 when remote module fetch succeeds; if it reaches the test, compare the exact production-mode control with c94b257c using the same fixture. Then qualify Source, Flags and Propagation without skips, inspect inherited mount locks and propagation, obtain security review and Tamir source approval before amending the same PR.",
+        "recheckCondition": "Successful Go dependency admission for the changed fixture control, a changed test/source result, or new reviewer feedback.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/aa1a0c47dcbd562478ce3a0927f4f94804920062",
-          "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e",
-          "https://app.buildbuddy.io/invocation/aa54a357-4707-4b46-b54c-b4738536b818",
-          "https://app.buildbuddy.io/invocation/59af6322-ccf9-461e-8a2b-40d13d44a2b1"
+          "https://github.com/tamird/gvisor/commit/f73fdbe6a882f49b30ef226c4eb5c39529df56df",
+          "https://app.buildbuddy.io/invocation/3be1213e-a980-47f8-a132-3585e4487905",
+          "https://github.com/tamird/gvisor/commit/eac51c40691160cd933186143b7c45c1c5103f6f",
+          "https://app.buildbuddy.io/invocation/0bd9780d-df4a-48c3-9b38-90551ef7618a",
+          "https://app.buildbuddy.io/invocation/23823681-930d-4bc3-b197-8fea63966ca7"
         ],
-        "observedAt": "2026-12-13T16:51:20.081126+00:00",
-        "disposition": "The current fork candidate is held by a reproduced propagation regression. Public #18313 is unchanged and held for a secure replacement in the same PR.",
+        "observedAt": "2026-12-13T17:04:46.175755+00:00",
+        "disposition": "The prior candidate-regression claim is withdrawn: the unchanged source reproduces the same failure under the changed test mode. Public #18313 remains held for a qualified secure revision.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151799,23 +151800,23 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "A changed-input isolation result, new safe candidate, or new reviewer feedback.",
+      "recheckCondition": "Successful Go dependency admission for the changed fixture control, a changed test/source result, or new reviewer feedback.",
       "links": [
         {
-          "label": "Fork-only current candidate",
-          "url": "https://github.com/tamird/gvisor/commit/aa1a0c47dcbd562478ce3a0927f4f94804920062"
+          "label": "Fork-only candidate",
+          "url": "https://github.com/tamird/gvisor/commit/f73fdbe6a882f49b30ef226c4eb5c39529df56df"
         },
         {
-          "label": "Passing propagation base",
-          "url": "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e"
+          "label": "Unchanged-source production-mode failure",
+          "url": "https://app.buildbuddy.io/invocation/3be1213e-a980-47f8-a132-3585e4487905"
         },
         {
-          "label": "Failing current propagation",
-          "url": "https://app.buildbuddy.io/invocation/aa54a357-4707-4b46-b54c-b4738536b818"
+          "label": "Changed fixture control",
+          "url": "https://github.com/tamird/gvisor/commit/eac51c40691160cd933186143b7c45c1c5103f6f"
         },
         {
-          "label": "Current gofer failure log",
-          "url": "https://app.buildbuddy.io/invocation/59af6322-ccf9-461e-8a2b-40d13d44a2b1"
+          "label": "Control dependency fetch failure",
+          "url": "https://app.buildbuddy.io/invocation/0bd9780d-df4a-48c3-9b38-90551ef7618a"
         }
       ]
     },
