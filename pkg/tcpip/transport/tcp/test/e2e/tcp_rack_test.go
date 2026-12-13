@@ -1352,7 +1352,13 @@ func TestRACKWithWindowFull(t *testing.T) {
 	})
 
 	// No packet should be received as the receive window size is zero.
-	c.CheckNoPacket("unexpected packet received after userTimeout has expired")
+	if packet := c.GetPacketWithTimeout(time.Second); packet != nil {
+		defer packet.Release()
+		ip := header.IPv4(packet.AsSlice())
+		tcp := header.TCP(ip.Payload())
+		t.Fatalf("packet after zero-window ACK: seq=%d ack=%d flags=%v window=%d payload=%d",
+			tcp.SequenceNumber(), tcp.AckNumber(), tcp.Flags(), tcp.WindowSize(), len(tcp.Payload()))
+	}
 }
 
 func TestMain(m *testing.M) {
