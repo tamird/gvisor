@@ -15,11 +15,14 @@
 package container
 
 import (
+	"bufio"
 	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
+	"strings"
 	"syscall"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
@@ -104,6 +107,19 @@ func createIDMappedUserNS(uidMappings, gidMappings []specs.LinuxIDMapping) (*os.
 }
 
 func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
+	mountInfo, err := os.Open("/proc/thread-self/mountinfo")
+	if err != nil {
+		return nil, fmt.Errorf("opening mount information: %w", err)
+	}
+	defer mountInfo.Close()
+	source, err := unix.Open(req.mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
+	if err != nil {
+		return nil, fmt.Errorf("opening protected source %q: %w", req.mount.Source, err)
+	}
+	defer unix.Close(source)
+	if err := checkProtectedSource(mountInfo, source); err != nil {
+		return nil, fmt.Errorf("checking protected source %q: %w", req.mount.Source, err)
+	}
 	usernsFD, err := createIDMappedUserNS(req.mount.UIDMappings, req.mount.GIDMappings)
 	if err != nil {
 		return nil, err
@@ -113,9 +129,19 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 	// Keep covering mounts until the gofer inherits the tree. Its namespace
 	// can then enforce the inherited mount locks on a nonrecursive clone.
 	openTreeFlags := uint(unix.OPEN_TREE_CLONE | unix.OPEN_TREE_CLOEXEC | unix.AT_RECURSIVE)
-	fd, err := unix.OpenTree(unix.AT_FDCWD, req.mount.Source, openTreeFlags)
+	fd, err := unix.OpenTree(source, "", openTreeFlags|unix.AT_EMPTY_PATH)
 	if err != nil {
 		return nil, fmt.Errorf("open_tree(%q) failed: %w", req.mount.Source, err)
+	}
+	// The intermediate namespace can still receive propagation from the
+	// host. Mountinfo reports a change since open even if the mount was
+	// removed again before the capture completed.
+	if n, err := unix.Poll([]unix.PollFd{{Fd: int32(mountInfo.Fd()), Events: unix.POLLPRI}}, 0); err != nil || n != 0 {
+		unix.Close(fd)
+		if err != nil {
+			return nil, fmt.Errorf("checking protected source mount changes: %w", err)
+		}
+		return nil, fmt.Errorf("mount namespace changed while capturing %q", req.mount.Source)
 	}
 
 	setattrFlags := uint(unix.AT_EMPTY_PATH)
@@ -147,6 +173,56 @@ func openIDMappedMount(req protectedMountRequest) (*os.File, error) {
 		return nil, fmt.Errorf("making protected mount %q recursively slave: %w", req.mount.Source, err)
 	}
 	return os.NewFile(uintptr(fd), req.mount.Source), nil
+}
+
+// checkProtectedSource rejects mount trees that open_tree may prune. Compare
+// mount IDs instead of paths, since a source may be reached through a symlink
+// or renamed between lookup and capture.
+func checkProtectedSource(mountInfo *os.File, source int) error {
+	var st unix.Statx_t
+	if err := unix.Statx(source, "", unix.AT_EMPTY_PATH, unix.STATX_MNT_ID, &st); err != nil {
+		return err
+	}
+	if st.Mask&unix.STATX_MNT_ID == 0 {
+		return fmt.Errorf("missing source mount ID")
+	}
+	root := strconv.FormatUint(st.Mnt_id, 10)
+	parents := make(map[string]string)
+	var unbindable []string
+	scanner := bufio.NewScanner(mountInfo)
+	for scanner.Scan() {
+		fields := strings.Fields(scanner.Text())
+		if len(fields) < 10 {
+			return fmt.Errorf("malformed mount information")
+		}
+		end := slices.Index(fields[6:], "-")
+		if end < 0 {
+			return fmt.Errorf("malformed mount information")
+		}
+		parents[fields[0]] = fields[1]
+		if slices.Contains(fields[6:6+end], "unbindable") {
+			unbindable = append(unbindable, fields[0])
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return err
+	}
+	if _, ok := parents[root]; !ok {
+		return fmt.Errorf("source mount is absent from mount information")
+	}
+	for _, id := range unbindable {
+		for id != "" {
+			if id == root {
+				return fmt.Errorf("source is on a mount tree with an unbindable mount")
+			}
+			parent := parents[id]
+			if parent == id {
+				break
+			}
+			id = parent
+		}
+	}
+	return nil
 }
 
 func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) error {
