@@ -324,6 +324,33 @@ func (l *lockState) forgetContents(base string) {
 	l.unknownMemory = true
 }
 
+// mapEntryKey distinguishes map entries from slice and array addresses.
+func mapEntryKey(base, index string) string {
+	return fmt.Sprintf("map[%s][%s]", base, index)
+}
+
+func isMapEntry(key string) bool {
+	return strings.HasPrefix(key, "map[")
+}
+
+// hasMapEntries reports whether a later lookup could reuse a cached entry.
+func (l *lockState) hasMapEntries() bool {
+	for key := range l.stored {
+		if isMapEntry(key) {
+			return true
+		}
+	}
+	return false
+}
+
+func (l *lockState) invalidateMapEntries() {
+	l.modify()
+	maps.DeleteFunc(l.stored, func(key string, _ valueIdentity) bool {
+		return isMapEntry(key)
+	})
+	l.unknownMemory = true
+}
+
 // invalidateIndexedMemory drops cached map and indexed collection contents.
 // A map write may use an alias for any tracked map or key.
 func (l *lockState) invalidateIndexedMemory() {
@@ -534,7 +561,7 @@ func (l *lockState) load(inst *ssa.UnOp) {
 func (l *lockState) loadLookup(inst *ssa.Lookup) {
 	key, _ := l.valueAndObject(inst.X)
 	index, _ := l.valueAndObject(inst.Index)
-	slot := fmt.Sprintf("%s[%s]", key, index)
+	slot := mapEntryKey(key, index)
 	typ := inst.Type()
 	if inst.CommaOk {
 		typ = typ.(*types.Tuple).At(0).Type()
@@ -548,7 +575,7 @@ func (l *lockState) loadLookup(inst *ssa.Lookup) {
 func (l *lockState) storeMapUpdate(inst *ssa.MapUpdate) {
 	key, _ := l.valueAndObject(inst.Map)
 	index, _ := l.valueAndObject(inst.Key)
-	slot := fmt.Sprintf("%s[%s]", key, index)
+	slot := mapEntryKey(key, index)
 	valueKey, obj := l.valueAndObject(inst.Value)
 	l.invalidateIndexedMemory()
 	l.storeValue(slot, valueIdentity{key: valueKey, object: obj}, inst.Value.Type())

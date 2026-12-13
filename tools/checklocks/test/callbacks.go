@@ -114,7 +114,7 @@ func testCommaOkMapLookup(entries map[string]*oneGuardStruct, key string) {
 		return
 	}
 	old.mu.Lock()
-	entries[key].guardedField++
+	old.guardedField++
 	entries[key] = &oneGuardStruct{}
 	entries[key].guardedField = 1 // +checklocksfail=invalid field access
 	old.mu.Unlock()
