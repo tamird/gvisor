@@ -85356,10 +85356,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Full NoGo on 8e4daa71f finished with 875 passes and 24 failures. Checklocks reported changed mutex identities across channel operations in FUSE and the shim on both architectures. The focused callback fixture passed.",
-        "nextAction": "Keep the amendment off the review queue. Refine which memory facts survive synchronization, then qualify the affected FUSE and shim targets and the callback fixture before rerunning the full corpus.",
-        "sourceHead": "8e4daa71f243537ced1c98ad7d6acaad63b8d66f",
-        "observedAt": "2026-12-13T22:23:48.106Z",
+        "disposition": "The amendment binds the FUSE connection once and passes shim pointers by value into the goroutines. Four targeted AMD64 NoGo checks passed, including the callback fixture. BuildBuddy could not run the ARM64 test actions because no matching execution platform was registered.",
+        "nextAction": "Collect the First Pass-equivalent full NoGo result from the established Docker-backed runner, which previously emitted analyzer diagnostics for both architectures. Keep the amendment off the source review queue until qualification and independent review are complete.",
+        "sourceHead": "e5fd21b40aa5106440893504a50de21f9d2ebe4c",
+        "observedAt": "2026-12-13T22:32:35.190Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85378,10 +85378,14 @@
           "https://github.com/tamird/gvisor/actions/runs/49160302632",
           "https://github.com/tamird/gvisor/commit/8e4daa71f",
           "https://app.buildbuddy.io/invocation/833ef546-9f5e-412a-a62b-83d5703cc47f",
-          "https://github.com/tamird/gvisor/actions/runs/49165215802"
+          "https://github.com/tamird/gvisor/actions/runs/49165215802",
+          "https://github.com/tamird/gvisor/commit/e5fd21b40",
+          "https://app.buildbuddy.io/invocation/8173dacb-2dec-4149-8406-e4a396cec154",
+          "https://app.buildbuddy.io/invocation/c3790b3e-9d82-4fc9-94d2-fdf4d4584020",
+          "https://github.com/tamird/gvisor/actions/runs/49173039677"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "A changed checker revision that preserves the required callback invalidation and passes the targeted regressions.",
+        "recheckCondition": "Terminal full NoGo run 49173039677.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
