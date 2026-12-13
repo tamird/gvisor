@@ -324,6 +324,16 @@ func (l *lockState) forgetContents(base string) {
 	l.unknownMemory = true
 }
 
+// hasIndexedMemory reports whether a later read could reuse a cached entry.
+func (l *lockState) hasIndexedMemory() bool {
+	for key := range l.stored {
+		if strings.Contains(key, "[") {
+			return true
+		}
+	}
+	return false
+}
+
 // invalidateIndexedMemory drops cached map and indexed collection contents.
 // A map write may use an alias for any tracked map or key.
 func (l *lockState) invalidateIndexedMemory() {
