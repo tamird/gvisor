@@ -151726,23 +151726,23 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork-only security revision fails propagation; public PR held",
+      "status": "Fork-only inherited-mount revision fails propagation; public PR held",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-13T16:38:12.002802+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. A fork-only direct-FD revision a1a25e2e, integrated as 9eb16d02 with the hermetic toolchain, removes the gofer-controlled host-path request and the abandoned staging namespace. The exact TestIDMappedMountPropagation systrap test passes on integration base bdce397b but fails on 9eb16d02. The gofer log shows a regular TEST_TMPDIR bind failing EINVAL before any donated ID-mapped FD is used. Removing an extra detached-mount propagation call did not fix it. No substantive amendment has been published to #18313; the private KVM worker was previously torn down.",
+      "updatedAt": "2026-12-13T16:51:20.081126+00:00",
+      "summary": "Public #18313 remains at 1b7653e9. Fork-only revision aa1a0c47, integrated as 5a753bc3 with the hermetic toolchain, stages protected ID-mapped mounts outside TEST_TMPDIR and preclones them before gofer root setup. It builds, but exact TestIDMappedMountPropagation fails. The passing base bdce397b runs both systrap and overlay variants. The retained gofer log for this candidate shows an ordinary TEST_TMPDIR bind failing EINVAL before any protected mount is consumed, matching the direct-FD candidate failure. The cause is not yet isolated. No substantive amendment has been published to #18313; no private pilot VM is running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a1a25e2e5e",
-        "nextAction": "Replace the failing early clone with a late, source-bound mount handoff that does not accept arbitrary gofer-selected host paths. Recheck the exact propagation regression against the passing base, then qualify Source, Flags and Propagation without skips on an appropriate privileged worker. Obtain security review and Tamir's substantive source approval before amending #18313.",
-        "recheckCondition": "New candidate source, no-skip propagation result, or new reviewer feedback.",
+        "sourceHead": "aa1a0c47dcbd562478ce3a0927f4f94804920062",
+        "nextAction": "Isolate why preparing protected mounts before gofer root setup breaks the ordinary TEST_TMPDIR bind. Design a parent-authorized handoff that retains inherited mount locks and one-way propagation, or fail conflicting atime requests explicitly. Recheck Source, Flags and Propagation without skips on an appropriate worker, obtain security review and Tamir source approval, then amend the same PR.",
+        "recheckCondition": "A changed-input isolation result, new safe candidate, or new reviewer feedback.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/aa1a0c47dcbd562478ce3a0927f4f94804920062",
           "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e",
-          "https://app.buildbuddy.io/invocation/5f94ad87-aa7c-4c3a-8edd-f49f22effd94",
-          "https://app.buildbuddy.io/invocation/ba769d0a-1327-45f8-aaf2-37addd31c8fb",
-          "https://github.com/tamird/gvisor/commit/a1a25e2e5e"
+          "https://app.buildbuddy.io/invocation/aa54a357-4707-4b46-b54c-b4738536b818",
+          "https://app.buildbuddy.io/invocation/59af6322-ccf9-461e-8a2b-40d13d44a2b1"
         ],
-        "observedAt": "2026-12-13T16:38:12.002802+00:00",
-        "disposition": "The direct-FD candidate is held by a demonstrated regression. Public #18313 remains unchanged and held for a secure replacement in the same PR.",
+        "observedAt": "2026-12-13T16:51:20.081126+00:00",
+        "disposition": "The current fork candidate is held by a reproduced propagation regression. Public #18313 is unchanged and held for a secure replacement in the same PR.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151799,23 +151799,23 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "New candidate source, no-skip propagation result, or new reviewer feedback.",
+      "recheckCondition": "A changed-input isolation result, new safe candidate, or new reviewer feedback.",
       "links": [
         {
-          "label": "Fork-only direct-FD candidate",
-          "url": "https://github.com/tamird/gvisor/commit/a1a25e2e5e"
+          "label": "Fork-only current candidate",
+          "url": "https://github.com/tamird/gvisor/commit/aa1a0c47dcbd562478ce3a0927f4f94804920062"
         },
         {
           "label": "Passing propagation base",
           "url": "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e"
         },
         {
-          "label": "Failing direct-FD propagation",
-          "url": "https://app.buildbuddy.io/invocation/ba769d0a-1327-45f8-aaf2-37addd31c8fb"
+          "label": "Failing current propagation",
+          "url": "https://app.buildbuddy.io/invocation/aa54a357-4707-4b46-b54c-b4738536b818"
         },
         {
-          "label": "Gofer and sandbox failure logs",
-          "url": "https://app.buildbuddy.io/invocation/5f94ad87-aa7c-4c3a-8edd-f49f22effd94"
+          "label": "Current gofer failure log",
+          "url": "https://app.buildbuddy.io/invocation/59af6322-ccf9-461e-8a2b-40d13d44a2b1"
         }
       ]
     },
