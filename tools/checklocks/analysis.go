@@ -535,11 +535,9 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 			return
 		}
 	}
-	// A borrowed callback or its inlined helper may execute more than once.
-	// Lock and atomic operations can observe writes by another goroutine,
-	// although their own lock effects remain safe to model inline.
-	if (pc.borrowedCallback || len(pc.inlineHelpers) != 0) &&
-		(callPreservesGuardIdentity(call.Common().StaticCallee()) || !pc.callPreservesIndexedMemory(call)) {
+	// Calls can modify shared memory or synchronize with another goroutine.
+	// Apply the declared lock effects before discarding mutable identities.
+	if callPreservesGuardIdentity(call.Common().StaticCallee()) || !pc.callPreservesIndexedMemory(call) {
 		defer ls.invalidateMutableMemory()
 	}
 	// See: https://godoc.org/golang.org/x/tools/go/ssa#CallCommon
