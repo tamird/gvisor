@@ -963,13 +963,18 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		// state, but this is intentional.
 		ls.store(x.Addr, x.Val)
 	case *ssa.UnOp:
-		if x.Op == token.MUL {
+		switch x.Op {
+		case token.MUL:
 			ls.load(x)
-		} else if x.Op == token.ARROW {
-			ls.invalidateMutableMemory()
+		case token.ARROW:
+			if pc.borrowedCallback || len(pc.inlineHelpers) != 0 {
+				ls.invalidateMutableMemory()
+			}
 		}
 	case *ssa.Go, *ssa.Send, *ssa.Select:
-		ls.invalidateMutableMemory()
+		if pc.borrowedCallback || len(pc.inlineHelpers) != 0 {
+			ls.invalidateMutableMemory()
+		}
 	case *ssa.Lookup:
 		ls.loadLookup(x)
 	case *ssa.MapUpdate:
