@@ -151726,22 +151726,24 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork-only security revision passes targeted AMD64; cgo re-exec unverified",
+      "status": "Fork security amendment qualified; awaiting Tamir source review",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
       "updatedAt": "2026-12-13T17:42:03.246361+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. Fork-only 10ad84c5d2 stages protected ID-mapped mounts before gofer namespace setup. On source-equivalent hermetic integration, the production-style source, flags, and propagation tests pass after fixes to the test fixture. Independent correctness and simplification rechecks confirm the re-exec staging-path and pidfd failure fixes by inspection. A cgo-enabled qualification stopped before testing because the hermetic link could not find system libraries; this does not validate the re-exec path. No public amendment has been made.",
+      "summary": "Public #18313 remains at 1b7653e9. The one-commit fork revision stages protected ID-mapped mount sources before gofer namespace setup. AMD64 cgo and ARM64 pure BuildBuddy RBE runs executed all six ID-mapped test groups without skips. Independent security, hardening, correctness, simplification, performance and style reviews found no source blocker. A targeted NoGo invocation failed only on existing SA1019 warnings in unchanged files. Same-source create-time A/A means were 6.97 and 7.47 ms; baseline was 6.83 ms. The probe does not resolve small changes. No public amendment has been made.",
       "followup": {
         "owner": "root",
-        "sourceHead": "10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d",
-        "nextAction": "Qualify cgo/rootless gofer re-exec with a compatible hermetic toolchain, address the remaining kill-failure edge if material, finish source/lint/security and startup-performance review, then present the complete one-commit amendment to Tamir before updating #18313.",
-        "recheckCondition": "Compatible cgo qualification, new review finding, or changed source.",
+        "sourceHead": "f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+        "nextAction": "Tamir reviews the complete one-commit security amendment. On LGTM, add DCO, amend #18313 in place, reply to security reviewers, and verify exact-head CI.",
+        "recheckCondition": "Tamir review, new reviewer finding, or changed source.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d",
-          "https://app.buildbuddy.io/invocation/40d1fdcd-0835-4834-b1d4-29ed122c469b",
-          "https://app.buildbuddy.io/invocation/bce5d235-2053-4814-9c05-8a7b6540b950"
+          "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+          "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f",
+          "https://app.buildbuddy.io/invocation/72a1b792-cb26-46bf-b636-479cd7599018",
+          "https://app.buildbuddy.io/invocation/9346dddd-9206-47a3-af64-f01ae59f67bb",
+          "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         ],
-        "observedAt": "2026-12-13T17:42:03.246361+00:00",
-        "disposition": "Targeted production-style source/flags/propagation tests pass; re-exec remains untested because cgo linking failed before test execution.",
+        "observedAt": "2026-12-13T18:53:45Z",
+        "disposition": "Security revision qualified on both ISAs, including cgo gofer re-exec. Baseline and candidate create timings are similar within A/A variation; small performance effects remain unresolved.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151798,21 +151800,40 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "Compatible cgo qualification, new review finding, or changed source.",
+      "recheckCondition": "Tamir review, new reviewer finding, or changed source.",
       "links": [
         {
-          "label": "Fork-only current candidate",
-          "url": "https://github.com/tamird/gvisor/commit/10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d"
+          "label": "Fork-only review candidate",
+          "url": "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e"
         },
         {
-          "label": "Passing targeted production-style tests",
-          "url": "https://app.buildbuddy.io/invocation/40d1fdcd-0835-4834-b1d4-29ed122c469b"
+          "label": "AMD64 cgo full ID-map tests",
+          "url": "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f"
         },
         {
-          "label": "Cgo link failure before test",
-          "url": "https://app.buildbuddy.io/invocation/bce5d235-2053-4814-9c05-8a7b6540b950"
+          "label": "ARM64 full ID-map tests",
+          "url": "https://app.buildbuddy.io/invocation/72a1b792-cb26-46bf-b636-479cd7599018"
+        },
+        {
+          "label": "NoGo existing SA1019 failures",
+          "url": "https://app.buildbuddy.io/invocation/9346dddd-9206-47a3-af64-f01ae59f67bb"
+        },
+        {
+          "label": "Baseline create-time probe",
+          "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+        "baseHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+        "url": "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+        "title": "Review #18313 protected mount staging amendment",
+        "summary": "Review the complete one-commit replacement before updating public #18313. AMD64 cgo and ARM64 full ID-map tests pass. Independent security review found no blocker. NoGo has only pre-existing SA1019 warnings. Baseline and candidate create-time probes are close within the observed A/A variation.",
+        "body": "The current public RPC accepts a detached clone of an ID-mapped source. The revised commit derives sources from the parent-owned specification, stages clones in an intermediate mount namespace, and lets the gofer inherit them before namespace setup. This preserves mount locks and prevents shared-subtree propagation. It also closes the gofer re-exec and pidfd failure paths.\n\nAMD64 cgo and ARM64 runs passed all ID-mapped test groups without skips. Independent security and correctness reviews found no blocker. A targeted NoGo run failed only on existing SA1019 warnings in unchanged files. A 24-sample create-time baseline averaged 6.83 ms; candidate same-source batches averaged 6.97 and 7.47 ms, so small timing effects remain below this probe's resolution.\n\ngit range-diff --creation-factor=999 1b7653e9c4^! f77c16140b^!",
+        "requestedAt": "2026-12-13T18:53:45Z"
+      }
     },
     {
       "id": "pr:18342",
