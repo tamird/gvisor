@@ -151726,24 +151726,25 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork security amendment qualified; awaiting Tamir source review",
-      "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-13T17:42:03.246361+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. The one-commit fork revision stages protected ID-mapped mount sources before gofer namespace setup. AMD64 cgo and ARM64 pure BuildBuddy RBE runs executed all six ID-mapped test groups without skips. Independent security, hardening, correctness, simplification, performance and style reviews found no source blocker. A targeted NoGo invocation failed only on existing SA1019 warnings in unchanged files. Same-source create-time A/A means were 6.97 and 7.47 ms; baseline was 6.83 ms. The probe does not resolve small changes. No public amendment has been made.",
+      "status": "Published; DCO passed; awaiting CI and review",
+      "head": "81de4b4b0849a845ad322e981af1db3a6456475a",
+      "updatedAt": "2026-12-13T19:52:22.751359+00:00",
+      "summary": "Approved replacement published at 81de4b4b0. DCO passed. AMD64 cgo and ARM64 ID-mapped test groups passed before publication. Review requested from Ayush; Ryan and Andrei remain requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "f77c16140bf6e52d1e19fce86eb5e6917182a65e",
-        "nextAction": "Tamir reviews the complete one-commit security amendment. On LGTM, add DCO, amend #18313 in place, reply to security reviewers, and verify exact-head CI.",
-        "recheckCondition": "Tamir review, new reviewer finding, or changed source.",
+        "sourceHead": "81de4b4b0849a845ad322e981af1db3a6456475a",
+        "nextAction": "Monitor upstream CI and review and address new findings.",
+        "recheckCondition": "New CI or reviewer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
           "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f",
           "https://app.buildbuddy.io/invocation/72a1b792-cb26-46bf-b636-479cd7599018",
           "https://app.buildbuddy.io/invocation/9346dddd-9206-47a3-af64-f01ae59f67bb",
-          "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
+          "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef",
+          "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
         ],
-        "observedAt": "2026-12-13T18:53:45Z",
-        "disposition": "Security revision qualified on both ISAs, including cgo gofer re-exec. Baseline and candidate create timings are similar within A/A variation; small performance effects remain unresolved.",
+        "observedAt": "2026-12-13T19:52:22.751359+00:00",
+        "disposition": "Approved replacement published at 81de4b4b0. DCO passed. AMD64 cgo and ARM64 ID-mapped test groups passed before publication. Review requested from Ayush; Ryan and Andrei remain requested.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151782,6 +151783,10 @@
         {
           "label": "Linux shared-subtree propagation semantics",
           "url": "https://docs.kernel.org/filesystems/sharedsubtree.html"
+        },
+        {
+          "label": "Published amendment and reviewer notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
         }
       ],
       "settledReviews": [
@@ -151798,9 +151803,24 @@
           "outcome": "approved and published",
           "observedAt": "2026-12-09T00:59:08.330433+00:00",
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+          "baseHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
+          "url": "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
+          "title": "Review #18313 protected mount staging amendment",
+          "summary": "Review the complete one-commit replacement before updating public #18313. AMD64 cgo and ARM64 full ID-map tests pass. Independent security review found no blocker. NoGo has only pre-existing SA1019 warnings. Baseline and candidate create-time probes are close within the observed A/A variation.",
+          "body": "The current public RPC accepts a detached clone of an ID-mapped source. The revised commit derives sources from the parent-owned specification, stages clones in an intermediate mount namespace, and lets the gofer inherit them before namespace setup. This preserves mount locks and prevents shared-subtree propagation. It also closes the gofer re-exec and pidfd failure paths.\n\nAMD64 cgo and ARM64 runs passed all ID-mapped test groups without skips. Independent security and correctness reviews found no blocker. A targeted NoGo run failed only on existing SA1019 warnings in unchanged files. A 24-sample create-time baseline averaged 6.83 ms; candidate same-source batches averaged 6.97 and 7.47 ms, so small timing effects remain below this probe's resolution.\n\ngit range-diff --creation-factor=999 1b7653e9c4^! f77c16140b^!",
+          "requestedAt": "2026-12-13T18:53:45Z",
+          "outcome": "approved and published",
+          "publishedHead": "81de4b4b0849a845ad322e981af1db3a6456475a",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605",
+          "approvedAt": "2026-12-13T19:52:22.751359+00:00"
         }
       ],
-      "recheckCondition": "Tamir review, new reviewer finding, or changed source.",
+      "recheckCondition": "New CI or reviewer feedback.",
       "links": [
         {
           "label": "Fork-only review candidate",
@@ -151822,18 +151842,7 @@
           "label": "Baseline create-time probe",
           "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "f77c16140bf6e52d1e19fce86eb5e6917182a65e",
-        "baseHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "url": "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
-        "title": "Review #18313 protected mount staging amendment",
-        "summary": "Review the complete one-commit replacement before updating public #18313. AMD64 cgo and ARM64 full ID-map tests pass. Independent security review found no blocker. NoGo has only pre-existing SA1019 warnings. Baseline and candidate create-time probes are close within the observed A/A variation.",
-        "body": "The current public RPC accepts a detached clone of an ID-mapped source. The revised commit derives sources from the parent-owned specification, stages clones in an intermediate mount namespace, and lets the gofer inherit them before namespace setup. This preserves mount locks and prevents shared-subtree propagation. It also closes the gofer re-exec and pidfd failure paths.\n\nAMD64 cgo and ARM64 runs passed all ID-mapped test groups without skips. Independent security and correctness reviews found no blocker. A targeted NoGo run failed only on existing SA1019 warnings in unchanged files. A 24-sample create-time baseline averaged 6.83 ms; candidate same-source batches averaged 6.97 and 7.47 ms, so small timing effects remain below this probe's resolution.\n\ngit range-diff --creation-factor=999 1b7653e9c4^! f77c16140b^!",
-        "requestedAt": "2026-12-13T18:53:45Z"
-      }
+      ]
     },
     {
       "id": "pr:18342",
