@@ -151769,15 +151769,15 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Reviewer findings addressed on fork; qualification pending",
+      "status": "Approved source held for mount-preservation correction",
       "head": "81de4b4b0849a845ad322e981af1db3a6456475a",
-      "updatedAt": "2026-12-13T20:52:01.473029+00:00",
-      "summary": "Public CI passed at 81de4b4b0 before three new review findings. Fork follow-up uses a close-on-exec pidfd, captures sources before staging, and keeps covering mounts until the gofer clones the inherited tree. AMD64 and ARM64 ID-mapped mount qualification is pending.",
+      "updatedAt": "2026-12-13T20:55:21.225281+00:00",
+      "summary": "Tamir approved c31a9801c4. Both architecture mount suites passed. Final source inspection found that a recursive source copy can omit covering mounts, so this revision remains held. The public head is 81de4b4b0.",
       "followup": {
         "owner": "root",
         "sourceHead": "69e4de2a65e757cb3b6319a4099331a35118651c",
-        "nextAction": "Verify the ID-mapped mount suite on both architectures and review inherited-mount handling before proposing the one-commit amendment.",
-        "recheckCondition": "Terminal mount qualification or new review feedback.",
+        "nextAction": "Prepare a fail-closed source capture that preserves mount coverage and confirms the kernel contract. Requalify the changed source before seeking review.",
+        "recheckCondition": "Revised mount capture with a verified preservation or rejection contract.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
           "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f",
@@ -151786,8 +151786,8 @@
           "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef",
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
         ],
-        "observedAt": "2026-12-13T20:52:01.473029+00:00",
-        "disposition": "Public CI passed at 81de4b4b0 before three new review findings. Fork follow-up uses a close-on-exec pidfd, captures sources before staging, and keeps covering mounts until the gofer clones the inherited tree. AMD64 and ARM64 ID-mapped mount qualification is pending.",
+        "observedAt": "2026-12-13T20:55:21.225281+00:00",
+        "disposition": "Tamir approved c31a9801c4. Both architecture mount suites passed. Final source inspection found that a recursive source copy can omit covering mounts, so this revision remains held. The public head is 81de4b4b0.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151850,6 +151850,18 @@
         {
           "label": "Covering-mount review",
           "url": "https://github.com/gvisor/gvisor/pull/18313#discussion_r4906124047"
+        },
+        {
+          "label": "Approved revision held before upstream push",
+          "url": "https://github.com/tamird/gvisor/commit/c31a9801c4"
+        },
+        {
+          "label": "AMD64 mount suite",
+          "url": "https://app.buildbuddy.io/invocation/162d8cd6-812a-4ce7-9049-b431ebb8239c"
+        },
+        {
+          "label": "ARM64 mount suite",
+          "url": "https://app.buildbuddy.io/invocation/72a4e310-0007-42ae-ac66-5f4f1f871c94"
         }
       ],
       "settledReviews": [
