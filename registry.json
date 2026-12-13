@@ -84921,7 +84921,7 @@
       "group": "analysis",
       "status": "Focused regression checks pass; awaiting full NoGo",
       "updatedAt": "2026-12-13T20:22:43.091126+00:00",
-      "summary": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. Full NoGo on the exact PR tree has started after compiler setup.",
+      "summary": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. The ambient BuildBuddy run hit GCC 9 and disk limits. Full NoGo on the exact PR tree is now running in the same repository builder as First Pass.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85122,6 +85122,10 @@
         {
           "label": "Exact PR source aggregate NoGo",
           "url": "https://app.buildbuddy.io/invocation/96ddd0d3-b2fa-4cd9-9bf0-175658fe9da1"
+        },
+        {
+          "label": "Exact source in the First Pass builder",
+          "url": "https://github.com/tamird/gvisor/actions/runs/49160302632"
         }
       ],
       "refinement": {
@@ -85271,10 +85275,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. Full NoGo on the exact PR tree has started after compiler setup.",
+        "disposition": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. The ambient BuildBuddy run hit GCC 9 and disk limits. Full NoGo on the exact PR tree is now running in the same repository builder as First Pass.",
         "nextAction": "Collect exact-source NoGo, review the complete amendment, and request source approval once qualification is settled.",
         "sourceHead": "a90dbb21c9e66293b98970bdc510a308fbdbd6b3",
-        "observedAt": "2026-12-13T20:22:43.091126+00:00",
+        "observedAt": "2026-12-13T20:37:04.443978+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -151762,15 +151766,15 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Published; DCO passed; awaiting CI and review",
+      "status": "Public CI passed; maintainer review pending",
       "head": "81de4b4b0849a845ad322e981af1db3a6456475a",
-      "updatedAt": "2026-12-13T19:52:22.751359+00:00",
-      "summary": "Approved replacement published at 81de4b4b0. DCO passed. AMD64 cgo and ARM64 ID-mapped test groups passed before publication. Review requested from Ayush; Ryan and Andrei remain requested.",
+      "updatedAt": "2026-12-13T20:37:04.443978+00:00",
+      "summary": "First Pass, both architecture tests, lint, Generate and DCO passed on published head 81de4b4b0. Ayush, Ryan and Andrei are requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "81de4b4b0849a845ad322e981af1db3a6456475a",
-        "nextAction": "Monitor upstream CI and review and address new findings.",
-        "recheckCondition": "New CI or reviewer feedback.",
+        "nextAction": "Follow maintainer review and address new findings.",
+        "recheckCondition": "New maintainer review, head change, or CI change.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
           "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f",
@@ -151779,8 +151783,8 @@
           "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef",
           "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
         ],
-        "observedAt": "2026-12-13T19:52:22.751359+00:00",
-        "disposition": "Approved replacement published at 81de4b4b0. DCO passed. AMD64 cgo and ARM64 ID-mapped test groups passed before publication. Review requested from Ayush; Ryan and Andrei remain requested.",
+        "observedAt": "2026-12-13T20:37:04.443978+00:00",
+        "disposition": "First Pass, both architecture tests, lint, Generate and DCO passed on published head 81de4b4b0. Ayush, Ryan and Andrei are requested.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151823,6 +151827,10 @@
         {
           "label": "Published amendment and reviewer notice",
           "url": "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
+        },
+        {
+          "label": "Passing First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/5558"
         }
       ],
       "settledReviews": [
@@ -151856,7 +151864,7 @@
           "approvedAt": "2026-12-13T19:52:22.751359+00:00"
         }
       ],
-      "recheckCondition": "New CI or reviewer feedback.",
+      "recheckCondition": "New maintainer review, head change, or CI change.",
       "links": [
         {
           "label": "Fork-only review candidate",
