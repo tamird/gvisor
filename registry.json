@@ -186,6 +186,35 @@
   ],
   "nodes": [
     {
+      "id": "pr:18631",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18631,
+      "title": "Own plugin binary build configuration in Bazel",
+      "url": "https://github.com/google/gvisor/pull/18631",
+      "group": "rbe",
+      "status": "open",
+      "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
+      "updatedAt": "2026-12-13T21:28:53.541Z",
+      "summary": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
+        "observedAt": "2026-12-13T21:28:53.541Z",
+        "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
+        "nextAction": "Follow exact-head CI and review on #18631.",
+        "recheckCondition": "Current-head CI, review, or landing.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4"
+        ],
+        "mergeable": "MERGEABLE",
+        "nativeReviewRequests": [
+          "ayushr2",
+          "relkochta"
+        ]
+      }
+    },
+    {
       "id": "pr:18318",
       "type": "pr",
       "repo": "google/gvisor",
@@ -748,15 +777,15 @@
       "title": "Select TLDK with one Bazel build setting",
       "url": "https://github.com/google/gvisor/pull/18275",
       "group": "rbe",
-      "status": "open",
+      "status": "merged",
       "head": "3781dd979e956b69b7d191ea01cc81dfc61aa81e",
       "followup": {
         "owner": "root",
         "sourceHead": "3781dd979e956b69b7d191ea01cc81dfc61aa81e",
-        "observedAt": "2026-12-08T14:17:29.282766+00:00",
-        "disposition": "Conflict rebase published. Bazel analysis confirms TLDK is off by default and can be enabled through the shared setting. The musl build on the compatible driver fails with the same recursive errno.h include on master and the rebased candidate. Ryan and Etienne were re-requested after GitHub dismissed their approvals.",
-        "nextAction": "Follow exact-head CI and existing reviewer requests. Keep the independent DPDK build failure visible.",
-        "recheckCondition": "A current-head CI or review result arrives, or the DPDK build error changes.",
+        "observedAt": "2026-12-13T21:28:53.541Z",
+        "disposition": "Merged as c0b58268f. The plugin build-target follow-up is open as #18631.",
+        "nextAction": "Delivery complete. Follow #18631 for the dependent change.",
+        "recheckCondition": "Substantive regression or dependent landing.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18275#pullrequestreview-6239750636",
         "evidence": [
@@ -768,8 +797,8 @@
         ],
         "mergeable": "MERGEABLE"
       },
-      "updatedAt": "2026-12-08T14:17:29.282766+00:00",
-      "summary": "Exact head has Ryan’s approval. DCO, First Pass and the full pipeline pass. GitHub confirms Ayush, Shailend and Konstantin requested. Konstantin approved the preceding TLDK build-input change."
+      "updatedAt": "2026-12-13T21:28:53.541Z",
+      "summary": "Merged as c0b58268f. The plugin build-target follow-up is open as #18631."
     },
     {
       "id": "branch:lisafs-communicator-lifetime",
@@ -9634,29 +9663,35 @@
       "id": "branch:plugin-build-owner",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/plugin-build-owner",
+      "ref": "review/plugin-build-owner-current",
       "title": "Own plugin binary build configuration in Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/ee353045c",
+      "url": "https://github.com/tamird/gvisor/commit/3cc32ebf3",
       "group": "rbe",
-      "status": "Approved for upstream publication; waiting for #18275",
-      "summary": "The Buildkite plugin compile job still calls make runsc-plugin-stack, which now builds a Bazel target that owns the TLDK and optimized compiler settings. Licensing, Buildifier, the Make caller and a mixed ordinary/plugin build passed on BuildBuddy. Independent review found no blockers.",
-      "head": "ee353045c1b825a5d11a4a0a3a1012483d3e9ce1",
-      "updatedAt": "2026-12-07T19:09:36+00:00",
+      "status": "Published as #18631",
+      "summary": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
+      "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
+      "updatedAt": "2026-12-13T21:28:17.774Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "ee353045c1b825a5d11a4a0a3a1012483d3e9ce1",
-        "observedAt": "2026-12-07T19:09:36+00:00",
-        "disposition": "Tamir approved 4e91ea2c9 for the intended upstream PR. Prepared and pushed the identical source tree with DCO on the exact published setting prerequisite. Qualification remains bound to the approved tree.",
-        "nextAction": "When #18275 lands, transplant this single patch onto master, verify the setting is present, and open its approved upstream PR.",
-        "recheckCondition": "Landing of #18275 or a change to that PR’s source.",
+        "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
+        "observedAt": "2026-12-13T21:28:53.541Z",
+        "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
+        "nextAction": "Follow exact-head CI and review on #18631.",
+        "recheckCondition": "Current-head CI, review, or landing.",
         "qualification": "https://app.buildbuddy.io/invocation/7e10a7e1-7589-45ed-a1dd-9368214e09cc",
         "prerequisite": "https://github.com/gvisor/gvisor/pull/18275",
         "deliveryAfter": {
-          "head": "ee353045c1b825a5d11a4a0a3a1012483d3e9ce1",
+          "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
           "pullRequests": [
             "pr:18275"
           ]
-        }
+        },
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/3cc32ebf3",
+          "https://app.buildbuddy.io/invocation/dd40c421-5de6-419d-a6fc-b4eafa6f606c",
+          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4"
+        ],
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18631"
       }
     },
     {
@@ -88164,12 +88199,12 @@
       "repo": "google/gvisor",
       "ref": "proposal/image-check-dispatch",
       "group": "bazel",
-      "head": "df204b5dad9eb9f0769d230a03799a130c14a5fc",
+      "head": "4032b3131aee2a395a683970e6e99d123fd94b00",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
-      "summary": "Approved amendment published at df204b5dad with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
+      "updatedAt": "2026-12-13T21:28:17.774Z",
+      "summary": "Rebased onto master and verified mergeable. Master moved the Ollama client to an ordinary Bazel image context, which the rebase preserves. Ryan was re-requested and Konstantin's existing request remains.",
       "evidence": [
         {
           "label": "Cold-builder race finding",
@@ -88252,11 +88287,11 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "df204b5dad9eb9f0769d230a03799a130c14a5fc",
+        "sourceHead": "4032b3131aee2a395a683970e6e99d123fd94b00",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-09T11:09:08.005Z",
-        "disposition": "Ayush's source finding is valid. e4ac2a8b1c fixes parent startup while preserving Dockerfile-only shards. The Linux selection preflight passed; managed BuildBuddy has no Docker daemon, so actual cold startup remains unverified.",
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "observedAt": "2026-12-13T21:28:17.774Z",
+        "disposition": "Rebased onto master and verified mergeable. Master moved the Ollama client to an ordinary Bazel image context, which the rebase preserves. Ryan was re-requested and Konstantin's existing request remains.",
+        "nextAction": "Follow current-head CI and the native requests to Ryan and Konstantin.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -88293,9 +88328,10 @@
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-49e4-a055-9d413358e386",
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-840a-491d-8e36-6a988b4756c9",
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
-          "https://buildkite.com/gvisor/pipeline/builds/56203"
+          "https://buildkite.com/gvisor/pipeline/builds/56203",
+          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7680671094"
         ],
-        "recheckCondition": "New CI result, review, or mergeability change.",
+        "recheckCondition": "Current-head CI or a new review.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
