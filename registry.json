@@ -4405,22 +4405,25 @@
       "group": "analysis",
       "status": "open",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-08T04:01:43.830Z",
-      "summary": "The equivalent rebase is live and mergeable. It preserves the upstream tmpfs symlink handling. Both tmpfs and VFS unit and NoGo targets passed. Etienne’s changes-requested state and request remain.",
+      "updatedAt": "2026-12-13T23:19:42.351Z",
+      "summary": "Rebased and verified mergeable. The lock declarations now follow the upstream sparse tar and block-accounting APIs. TMPFS and VFS unit tests and NoGo passed; Etienne’s review request remains active.",
       "followup": {
         "owner": "root",
-        "sourceHead": "867ced6b08992f428e30f82e5c11b01bf4fb21f5",
-        "observedAt": "2026-12-08T04:01:43.830Z",
-        "disposition": "The equivalent rebase is live and mergeable. It preserves the upstream tmpfs symlink handling. Both tmpfs and VFS unit and NoGo targets passed. Etienne’s changes-requested state and request remain.",
-        "nextAction": "Follow current-head native CI and Etienne’s review.",
+        "sourceHead": "1392c8006cd3f1cf89c915deb03a338015b17b44",
+        "observedAt": "2026-12-13T23:19:42.351Z",
+        "disposition": "Rebased and verified mergeable. The lock declarations now follow the upstream sparse tar and block-accounting APIs. TMPFS and VFS unit tests and NoGo passed; Etienne’s review request remains active.",
+        "nextAction": "Follow Etienne’s outstanding review request and exact-head required checks.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/7294eb58-a190-4235-9f23-9225c5631e11",
-          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7505408301"
+          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7505408301",
+          "https://github.com/tamird/gvisor/commit/091c4e5d4",
+          "https://app.buildbuddy.io/invocation/1cdede39-2dba-45dc-8973-a0d62dba2266",
+          "https://app.buildbuddy.io/invocation/93f788b3-c2be-4812-9e51-9f4369f8de80",
+          "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7682452170"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New current-head CI or substantive review feedback.",
+        "recheckCondition": "New exact-head check, review feedback or import.",
         "curatedAt": "2026-12-05T13:50:27.145932+00:00",
-        "candidateHead": "4a706937209f838a423deb56ba312fbd92ad43e4",
         "currentPublishedChecks": {
           "head": "3a3b58292ea539521982d081322112a431df334e",
           "DCO": "SUCCESS",
@@ -4444,7 +4447,7 @@
           }
         }
       },
-      "head": "867ced6b08992f428e30f82e5c11b01bf4fb21f5",
+      "head": "1392c8006cd3f1cf89c915deb03a338015b17b44",
       "evidence": [
         {
           "label": "TMPFS guard and unguarded control on AMD64 and ARM64",
@@ -97740,9 +97743,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fe1c993c7cea55a97bfa33775f502453d7acd737",
-        "observedAt": "2026-12-13T22:53:36.630Z",
+        "observedAt": "2026-12-13T23:16:19.538Z",
         "disposition": "Rebased and verified mergeable. The affected AMD64 race and NoGo checks passed, and the existing reviewer requests remain active.",
-        "nextAction": "Follow exact-head First Pass and the three outstanding reviewer requests.",
+        "nextAction": "First Pass passed on the rebased head. Follow the three existing reviewer requests, subsequent source changes and any import.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17131",
           "https://github.com/tamird/gvisor/actions/runs/42855947112/artifacts/13784755003",
@@ -97757,10 +97760,11 @@
           "https://github.com/gvisor/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/commit/fe1c993c7",
           "https://app.buildbuddy.io/invocation/f3f54226-042c-4e69-8585-a510bed24592",
-          "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7682053684"
+          "https://github.com/gvisor/gvisor/pull/17131#issuecomment-7682053684",
+          "https://buildkite.com/gvisor/first-pass/builds/5576"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New exact-head check, reviewer response, or import.",
+        "recheckCondition": "New review, source change or import.",
         "curatedAt": "2026-12-07T22:44:29.440Z",
         "attentionDispositions": [
           {
