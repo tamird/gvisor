@@ -242,8 +242,8 @@
         "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
         "observedAt": "2026-12-13T21:28:53.541Z",
         "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
-        "nextAction": "Follow exact-head CI and review on #18631.",
-        "recheckCondition": "Current-head CI, review, or landing.",
+        "nextAction": "Follow CI and review. If #18342 lands first, move the new transition and load to the relocated TLDK package and rebuild both binaries.",
+        "recheckCondition": "Current-head CI, review, landing, or #18342 relocates the TLDK setting.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4"
         ],
@@ -152093,18 +152093,38 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
-      "summary": "Published. Exact-head Starlark format target passed in matched AMD64 qualification. Upstream review and CI pending.",
+      "status": "Released Buildifier amendment ready for review",
+      "updatedAt": "2026-12-13T21:56:55.806Z",
+      "summary": "The candidate replaces the fork-only Buildifier launcher patch with 10.3.0.1. It preserves the warning policy and updates the relocated TLDK setting references. The Starlark test passed, as did the license audit and plugin target analysis on equivalent inputs.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2630086f43a9ee509d48acf1ebf706494e95d796",
-        "nextAction": "Follow upstream CI/review; update supplier patch once #182 lands.",
-        "recheckCondition": "Terminal CI, reviewer feedback, or #182 merge.",
+        "sourceHead": "cffa640984f31196e7eb1b9ef6911530c5ee6e94",
+        "nextAction": "After source approval, update #18342 and verify reviewer requests. Reconcile plugin path references in whichever of #18342 and #18631 lands second.",
+        "recheckCondition": "Tamir's exact approval, or #18631 lands.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/48209173831",
-          "https://github.com/keith/buildifier-prebuilt/pull/182"
-        ]
+          "https://github.com/keith/buildifier-prebuilt/pull/182",
+          "https://github.com/tamird/gvisor/commit/cffa64098",
+          "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
+          "https://app.buildbuddy.io/invocation/d38922bb-8c9b-4728-8470-cd3f4a00be5d",
+          "https://app.buildbuddy.io/invocation/5265e94a-0b85-4f23-bd58-e13e89040bc4",
+          "https://app.buildbuddy.io/invocation/f5b8ad6c-74dc-45fa-9897-5b773ba2cba1"
+        ],
+        "observedAt": "2026-12-13T21:56:55.806Z",
+        "disposition": "The candidate replaces the fork-only Buildifier launcher patch with 10.3.0.1. It preserves the warning policy and updates the relocated TLDK setting references. The Starlark test passed, as did the license audit and plugin target analysis on equivalent inputs.",
+        "mergeable": "CONFLICTING"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "cffa640984f31196e7eb1b9ef6911530c5ee6e94",
+        "baseHead": "2630086f43a9ee509d48acf1ebf706494e95d796",
+        "url": "https://github.com/tamird/gvisor/commit/cffa64098",
+        "requestedAt": "2026-12-13T21:56:55.806Z",
+        "title": "Review the #18342 released Buildifier amendment",
+        "summary": "Use the released launcher fix and remove the local patch. Starlark lint passed; TLDK analysis and all 228 license entries passed on equivalent inputs.",
+        "body": "The update uses Buildifier 10.3.0.1, applies its formatting, and defers the new make-location warning to preserve the current lint policy. The fix command retains only filename patterns used here. The rebase updates the TLDK setting labels for the relocated package. The final shell-only filename cleanup passed a syntax check.",
+        "reviewCommand": "git range-diff 2630086f4^! cffa64098^!"
       }
     },
     {
