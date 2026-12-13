@@ -22,6 +22,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"math"
 	"math/rand"
 	"net"
@@ -3046,6 +3047,21 @@ func TestIDMappedMount(t *testing.T) {
 				t.Fatalf("file should have been owned by %s, instead owned by %v", expectedOwner, outStr)
 			}
 		})
+	}
+}
+
+func TestProtectedSourceMounts(t *testing.T) {
+	const mountInfo = "10 10 0:1 / / rw - tmpfs tmpfs rw\n" +
+		"11 10 0:2 / /a\u00a0-b rw - tmpfs tmpfs rw\n" +
+		"12 11 0:3 / /a\u00a0-b/child rw unbindable - tmpfs tmpfs rw\n" +
+		"13 10 0:4 / /sibling rw - tmpfs tmpfs rw\n"
+	got, err := protectedSourceMounts(strings.NewReader(mountInfo))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[uint64]bool{10: true, 11: true, 12: true, 13: false}
+	if !maps.Equal(got, want) {
+		t.Errorf("protectedSourceMounts = %v, want %v", got, want)
 	}
 }
 
