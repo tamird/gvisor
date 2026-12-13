@@ -51,6 +51,10 @@ go_library(
 go_test(
     name = "container_test",
     size = "large",
+    exec_properties = {
+        "test.recycle-runner": "true",
+        "test.runner-recycling-max-wait": "30s",
+    },
     srcs = [
         "console_test.go",
         "container_save_restore_test.go",
