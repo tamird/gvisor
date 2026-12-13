@@ -152323,14 +152323,14 @@
         "observedAt": "2026-12-13T22:11:16.382Z",
         "gpuPreflight": {
           "owner": "root",
-          "observedAt": "2026-12-13T22:37:15.036Z",
+          "observedAt": "2026-12-13T22:39:49.048Z",
           "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
           "qualification": "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691",
-          "state": "The fork worker startup verifies the L4 and generates CDI before registration. Shell syntax, embedded Python syntax and diff checks passed. The CUDA build outputs are retained. No VM was provisioned.",
+          "state": "Terraform accepted the one-worker plan with a private subnet, Spot scheduling, disk auto-delete and a two-hour VM TTL. GCE rejected the us-central1-a g2-standard-4 request for insufficient zonal capacity. The VM never started, so driver, CDI and CUDA runtime qualification remain open.",
           "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
           "image": "The pinned Ubuntu 24.04 GCE image v20261210 is READY. Noble Updates metadata lists NVIDIA userspace 580.196.07-0ubuntu0.24.04.1 and a matching GCE kernel module package for 7.0.0-1021-gcp. The exact driver ABI is supported by pilot source ebf59c2a98. The booted kernel of the pinned image remains unverified.",
-          "nextAction": "Prepare the existing private Spot worker deployment with the exact executor payload digest and GPU secret version. Boot one worker, verify the running kernel, driver and CDI before registration, run the real CUDA test, and verify teardown.",
-          "recheckCondition": "Completed bounded worker admission with exact running kernel, driver version and CDI generation, or a concrete package or capacity failure.",
+          "nextAction": "At the next separately bounded Spot attempt, try us-central1-b or us-central1-c with the same pinned source and inputs. Keep a single worker and no on-demand fallback. Verify boot, CDI and actual CUDA placement before broadening the matrix.",
+          "recheckCondition": "Next bounded Spot GPU admission in an alternate zone.",
           "references": [
             "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
             "https://docs.cloud.google.com/compute/docs/images/os-details",
@@ -152344,7 +152344,8 @@
             "cudaVectorAddTest": "cca6db63b9f79012fdf0d744225e866695fdf99cba2cb45cd1072269aa476590"
           },
           "cdi": "Downloaded NVIDIA container-toolkit-base 1.20.2-1 for AMD64 and verified SHA-256 a6bd7f3a94b0b53b9748872709e70e810473081de0e836a59405073012c49368 against NVIDIA’s package index. The existing worker startup generates its private CDI spec.",
-          "workerSource": "c006083a4f93d6e5381219ecd6bf9f852def10b5"
+          "workerSource": "c006083a4f93d6e5381219ecd6bf9f852def10b5",
+          "cleanup": "Terraform destroyed the three created resources. GCE list reads verified zero instances, disks, routers, templates or addresses in the pilot project."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
