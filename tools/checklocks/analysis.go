@@ -967,14 +967,10 @@ func (pc *passContext) checkInstruction(inst ssa.Instruction, lff *lockFunctionF
 		case token.MUL:
 			ls.load(x)
 		case token.ARROW:
-			if pc.borrowedCallback || len(pc.inlineHelpers) != 0 {
-				ls.invalidateMutableMemory()
-			}
-		}
-	case *ssa.Go, *ssa.Send, *ssa.Select:
-		if pc.borrowedCallback || len(pc.inlineHelpers) != 0 {
 			ls.invalidateMutableMemory()
 		}
+	case *ssa.Go, *ssa.Send, *ssa.Select:
+		ls.invalidateMutableMemory()
 	case *ssa.Lookup:
 		ls.loadLookup(x)
 	case *ssa.MapUpdate:

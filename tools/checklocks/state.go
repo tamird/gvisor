@@ -362,7 +362,7 @@ func (l *lockState) invalidateMutableMemory() {
 		for strings.HasPrefix(key, "&(") {
 			key = strings.TrimPrefix(key, "&(")
 		}
-		return !strings.HasPrefix(key, "{memory:")
+		return !strings.HasPrefix(key, "{snapshot:")
 	})
 	l.unknownMemory = true
 }
@@ -426,7 +426,7 @@ func (l *lockState) storeValue(dst string, value valueIdentity, typ types.Type) 
 func (l *lockState) snapshot(src string, obj types.Object, typ types.Type) valueIdentity {
 	switch st := typ.Underlying().(type) {
 	case *types.Struct:
-		value := valueIdentity{key: fmt.Sprintf("{memory:%d}", l.memoryIDs.Add(1)), object: obj}
+		value := valueIdentity{key: fmt.Sprintf("{snapshot:%d}", l.memoryIDs.Add(1)), object: obj}
 		for field := range st.Fields() {
 			contents := l.snapshot(fieldKey(src, field), field, field.Type())
 			l.modify()
