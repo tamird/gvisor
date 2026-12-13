@@ -151726,31 +151726,24 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Security revision and privileged qualification pending",
+      "status": "Fork-only security revision fails propagation; public PR held",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-12T03:33:11.973362+00:00",
-      "summary": "The preserved uncommitted replacement candidate now includes fixes for the earlier recursive clone, nil RPC request, and launcher-thread lifetime findings; its exact current source has not been qualified. A private Spot N2 worker registered and ran a real rootless KVM boot diagnostic without skips. That diagnostic failed at gofer staging with AppArmor denying mkdir /proc/fs/proc; it did not exercise the privileged ID-mapped mount behavior of this PR. The worker and associated resources were removed. Public PR head remains 1b7653e9.",
+      "updatedAt": "2026-12-13T16:38:12.002802+00:00",
+      "summary": "Public #18313 remains at 1b7653e9. A fork-only direct-FD revision a1a25e2e, integrated as 9eb16d02 with the hermetic toolchain, removes the gofer-controlled host-path request and the abandoned staging namespace. The exact TestIDMappedMountPropagation systrap test passes on integration base bdce397b but fails on 9eb16d02. The gofer log shows a regular TEST_TMPDIR bind failing EINVAL before any donated ID-mapped FD is used. Removing an extra detached-mount propagation call did not fix it. No substantive amendment has been published to #18313; the private KVM worker was previously torn down.",
       "followup": {
         "owner": "root",
-        "sourceHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-        "nextAction": "Resolve the AppArmor /proc staging conflict without weakening the host boundary, then establish a safe privileged user-namespace mount-test mechanism; run the no-skip TestIDMappedMount(Source|Flags|Propagation)$ gate on a registered KVM worker. Recheck current candidate source and focused checks, obtain security review, and present the substantive amendment for Tamir review before updating #18313.",
-        "recheckCondition": "Safe staging design, privileged test mechanism, current candidate qualification, or new reviewer feedback.",
+        "sourceHead": "a1a25e2e5e",
+        "nextAction": "Replace the failing early clone with a late, source-bound mount handoff that does not accept arbitrary gofer-selected host paths. Recheck the exact propagation regression against the passing base, then qualify Source, Flags and Propagation without skips on an appropriate privileged worker. Obtain security review and Tamir's substantive source approval before amending #18313.",
+        "recheckCondition": "New candidate source, no-skip propagation result, or new reviewer feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7536459542",
-          "https://github.com/tamird/gvisor/actions/runs/48196871922",
-          "https://github.com/tamird/gvisor/actions/runs/48197195577",
-          "https://app.buildbuddy.io/invocation/6bcafd69-a871-4932-8d18-8dca0282db3b",
-          "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495"
+          "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e",
+          "https://app.buildbuddy.io/invocation/5f94ad87-aa7c-4c3a-8edd-f49f22effd94",
+          "https://app.buildbuddy.io/invocation/ba769d0a-1327-45f8-aaf2-37addd31c8fb",
+          "https://github.com/tamird/gvisor/commit/a1a25e2e5e"
         ],
-        "observedAt": "2026-12-12T03:33:11.973362+00:00",
-        "disposition": "Tamir rejected closure and authorized a different security-qualified design in this same PR. The published host-clone patch remains held because inherited mount locks and propagation are not established safe.",
-        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
-        "candidateFingerprint": {
-          "trackedPatchSha256": "f1f0966dc3c976d8cff1ccebd1e9ca411424182abe602f32faa4873c8a52a7f2",
-          "protectedMountSha256": "d7416fa15becb8827defeb7a62bce4db8e0a3638cbda3883e454238fd229804b",
-          "publicBase": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-          "state": "uncommitted in main checkout"
-        }
+        "observedAt": "2026-12-13T16:38:12.002802+00:00",
+        "disposition": "The direct-FD candidate is held by a demonstrated regression. Public #18313 remains unchanged and held for a secure replacement in the same PR.",
+        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
         {
@@ -151806,15 +151799,23 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "Safe staging design, privileged test mechanism, current candidate qualification, or new reviewer feedback.",
+      "recheckCondition": "New candidate source, no-skip propagation result, or new reviewer feedback.",
       "links": [
         {
-          "label": "Candidate Linux compile",
-          "url": "https://app.buildbuddy.io/invocation/901ce82b-47b3-41b1-b458-c364df39a628"
+          "label": "Fork-only direct-FD candidate",
+          "url": "https://github.com/tamird/gvisor/commit/a1a25e2e5e"
         },
         {
-          "label": "Private-worker rootless KVM diagnostic (AppArmor staging failure)",
-          "url": "https://app.buildbuddy.io/invocation/6bcafd69-a871-4932-8d18-8dca0282db3b"
+          "label": "Passing propagation base",
+          "url": "https://app.buildbuddy.io/invocation/37e9f23f-c716-40b8-b481-cbbaf859285e"
+        },
+        {
+          "label": "Failing direct-FD propagation",
+          "url": "https://app.buildbuddy.io/invocation/ba769d0a-1327-45f8-aaf2-37addd31c8fb"
+        },
+        {
+          "label": "Gofer and sandbox failure logs",
+          "url": "https://app.buildbuddy.io/invocation/5f94ad87-aa7c-4c3a-8edd-f49f22effd94"
         }
       ]
     },
