@@ -84922,9 +84922,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Focused regression checks pass; awaiting full NoGo",
-      "updatedAt": "2026-12-13T20:22:43.091126+00:00",
-      "summary": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. The ambient BuildBuddy run hit GCC 9 and disk limits. Full NoGo on the exact PR tree is now running in the same repository builder as First Pass.",
+      "status": "Full NoGo passed; checker soundness fixes needed",
+      "updatedAt": "2026-12-13T21:13:33.049Z",
+      "summary": "The First Pass-equivalent NoGo build passed on a90dbb21c9. Independent review found caller-side synchronization can pass stale facts into a borrowed callback, and mutable pointees can be mistaken for immutable value snapshots.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85278,10 +85278,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fork candidate a90dbb21c9 clears the known checker, FUSE, shim and gofer diagnostics in focused runs. Gofer and LisaFS runtime tests pass. Aggregate hermetic NoGo found the test-double mismatch, now fixed, and overlay deprecations plus a module fetch timeout. The ambient BuildBuddy run hit GCC 9 and disk limits. Full NoGo on the exact PR tree is now running in the same repository builder as First Pass.",
-        "nextAction": "Collect exact-source NoGo, review the complete amendment, and request source approval once qualification is settled.",
+        "disposition": "The First Pass-equivalent NoGo build passed on a90dbb21c9. Independent review found caller-side synchronization can pass stale facts into a borrowed callback, and mutable pointees can be mistaken for immutable value snapshots.",
+        "nextAction": "Fix both facts invalidation boundaries, then verify the existing checker fixtures and affected consumers before seeking approval.",
         "sourceHead": "a90dbb21c9e66293b98970bdc510a308fbdbd6b3",
-        "observedAt": "2026-12-13T20:37:04.443978+00:00",
+        "observedAt": "2026-12-13T21:13:33.049Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85296,10 +85296,11 @@
           "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
           "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904743185",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109"
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109",
+          "https://github.com/tamird/gvisor/actions/runs/49160302632"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Terminal exact-source NoGo or new reviewer feedback.",
+        "recheckCondition": "Corrected source with the two cases checked.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -91687,13 +91688,13 @@
       "number": 17067,
       "repo": "google/gvisor",
       "ref": "review/systrap-native-stub-current",
-      "head": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
+      "head": "d03f5ed1f3fea8ae642123abd2fd871fdfba23dc",
       "title": "Build the systrap signal stub with the C toolchain",
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-09T10:16:58.079Z",
-      "summary": "Six signal tests passed across both architectures. First Pass 4505 fed systrap assembly to clang-tidy as C. #18330 filters assembly while retaining its compile commands and passed First Pass 4657; Ayush independently reproduced the failure and was directed to that fix. #17067 remains dependent on #18330 landing for lint CI.",
+      "status": "CFI amendment ready for review",
+      "updatedAt": "2026-12-13T21:13:33.049Z",
+      "summary": "#18330 merged and current public CI is green. Ayush found that Clang's CFI feature requires LTO, which the freestanding stub disables. The proposed amendment disables CFI for the stub, matching the vDSO.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91870,10 +91871,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
-        "observedAt": "2026-12-09T01:30:30.614454+00:00",
-        "disposition": "Source head 528aa17b5b is unchanged. Ayush reproduced the exact lint failure; open #18330 fixes it and passes First Pass 4657.",
-        "nextAction": "Follow #18330 reviews and landing. Then rerun #17067 First Pass at its current head; follow existing native reviewer requests and compiler import separately.",
+        "sourceHead": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
+        "observedAt": "2026-12-13T21:13:33.049Z",
+        "disposition": "#18330 merged and current public CI is green. Ayush found that Clang's CFI feature requires LTO, which the freestanding stub disables. The proposed amendment disables CFI for the stub, matching the vDSO.",
+        "nextAction": "After source approval, amend #17067, answer Ayush's thread and re-request review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91930,9 +91931,13 @@
           "https://github.com/gvisor/gvisor/pull/17067#issuecomment-7527506160",
           "https://app.buildbuddy.io/invocation/3f579ff1-8e3f-4ef0-8db6-7c1ac2adec72",
           "https://github.com/tamird/gvisor/commit/528aa17b5b15a8bbf7a85d9f54e2df38171a271f",
-          "https://github.com/gvisor/gvisor/pull/17067#discussion_r4846398341"
+          "https://github.com/gvisor/gvisor/pull/17067#discussion_r4846398341",
+          "https://github.com/gvisor/gvisor/pull/17067#discussion_r4869510719",
+          "https://github.com/tamird/gvisor/commit/54335a0ed",
+          "https://app.buildbuddy.io/invocation/05da6b1f-dfac-447d-8061-cd8c1f6fa3b0",
+          "https://app.buildbuddy.io/invocation/56892b42-c2fe-401a-b33a-e32754e2ac61"
         ],
-        "recheckCondition": "Reviewer feedback, #18330 landing, or #17067 source/check change.",
+        "recheckCondition": "Tamir's source decision or an upstream head change.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-09T01:30:30.614454+00:00",
@@ -92063,7 +92068,19 @@
         "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
         "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
       },
-      "reviewDecision": "REVIEW_REQUIRED"
+      "reviewDecision": "REVIEW_REQUIRED",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "d03f5ed1f3fea8ae642123abd2fd871fdfba23dc",
+        "head": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
+        "url": "https://github.com/tamird/gvisor/commit/54335a0ed",
+        "requestedAt": "2026-12-13T21:13:33.049Z",
+        "title": "Review the #17067 freestanding CFI fix",
+        "summary": "The signal stub built on AMD64 and ARM64 with CFI requested on the hermetic LLVM overlay. Independent review found no blocker.",
+        "body": "Exclude Clang CFI from the systrap stub because Clang requires LTO for that mode and the stub disables ThinLTO. The freestanding vDSO uses the same feature exclusion. The public LLVM overlay does not verify the private toolchain's flag ordering.",
+        "reviewCommand": "git range-diff d03f5ed1f^! 54335a0ed^!"
+      }
     },
     {
       "id": "pr:bazel-contrib/buildtools:1527",
