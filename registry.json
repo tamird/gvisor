@@ -151726,24 +151726,22 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Fork-only security candidate passes targeted AMD64; independent review pending",
+      "status": "Fork-only security revision passes targeted AMD64; cgo re-exec unverified",
       "head": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882",
-      "updatedAt": "2026-12-13T17:25:57.012760+00:00",
-      "summary": "Public #18313 remains at 1b7653e9. Fork-only revision 5386f36b stages ID-mapped sources before the gofer user namespace and fixes the propagation test fixture. The unchanged-source production-mode control passed after removing the redundant TEST_TMPDIR bind. On the source-equivalent hermetic integration, TestIDMappedMountSource and both TestIDMappedMountPropagation variants pass. The earlier inherited-lock failure used a source mount made read-only only after handoff; with the inherited source made read-only before handoff, both TestIDMappedMountFlags variants reject clearing it and pass. This establishes the tested read-only lock, not all possible MNT_LOCK_* flags or the complete security contract. No substantive amendment has been published to #18313; no private pilot VM is running.",
+      "updatedAt": "2026-12-13T17:42:03.246361+00:00",
+      "summary": "Public #18313 remains at 1b7653e9. Fork-only 10ad84c5d2 stages protected ID-mapped mounts before gofer namespace setup. On source-equivalent hermetic integration, the production-style source, flags, and propagation tests pass after fixes to the test fixture. Independent correctness and simplification rechecks confirm the re-exec staging-path and pidfd failure fixes by inspection. A cgo-enabled qualification stopped before testing because the hermetic link could not find system libraries; this does not validate the re-exec path. No public amendment has been made.",
       "followup": {
         "owner": "root",
-        "sourceHead": "5386f36b21b7baec5aa84f342c68fb78d7515763",
-        "nextAction": "Review the full fork candidate for mount-lock inheritance, host propagation, authorization, launcher lifecycle and simplification. Qualify source formatting, affected builds and relevant tests on the exact reviewed source; resolve findings, then present the complete single-commit range to Tamir for source approval before amending the same PR.",
-        "recheckCondition": "Independent review findings, changed source, or exact-source qualification result.",
+        "sourceHead": "10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d",
+        "nextAction": "Qualify cgo/rootless gofer re-exec with a compatible hermetic toolchain, address the remaining kill-failure edge if material, finish source/lint/security and startup-performance review, then present the complete one-commit amendment to Tamir before updating #18313.",
+        "recheckCondition": "Compatible cgo qualification, new review finding, or changed source.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/5386f36b21b7baec5aa84f342c68fb78d7515763",
-          "https://app.buildbuddy.io/invocation/0ad05ab7-801f-463f-9902-ee81cee979af",
-          "https://app.buildbuddy.io/invocation/b78dc7c7-1a11-42ca-971e-4d7f6b6b7207",
-          "https://app.buildbuddy.io/invocation/51a53225-b3d2-405c-8bd0-75e3b51aebcd",
-          "https://app.buildbuddy.io/invocation/ed4d3039-1d6c-41b3-b348-0ca5871c5799"
+          "https://github.com/tamird/gvisor/commit/10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d",
+          "https://app.buildbuddy.io/invocation/40d1fdcd-0835-4834-b1d4-29ed122c469b",
+          "https://app.buildbuddy.io/invocation/bce5d235-2053-4814-9c05-8a7b6540b950"
         ],
-        "observedAt": "2026-12-13T17:25:57.012760+00:00",
-        "disposition": "Corrected production-mode controls pass for source, propagation and inherited read-only lock; full security review and publication approval remain outstanding.",
+        "observedAt": "2026-12-13T17:42:03.246361+00:00",
+        "disposition": "Targeted production-style source/flags/propagation tests pass; re-exec remains untested because cgo linking failed before test execution.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151800,23 +151798,19 @@
           "publishedHead": "1b7653e9c4873f4c4a9647a001fe0f8d6f08c882"
         }
       ],
-      "recheckCondition": "Independent review findings, changed source, or exact-source qualification result.",
+      "recheckCondition": "Compatible cgo qualification, new review finding, or changed source.",
       "links": [
         {
           "label": "Fork-only current candidate",
-          "url": "https://github.com/tamird/gvisor/commit/5386f36b21b7baec5aa84f342c68fb78d7515763"
+          "url": "https://github.com/tamird/gvisor/commit/10ad84c5d2e25d3afbda80e68bdbfb96a32aef2d"
         },
         {
-          "label": "Passing unchanged-source fixture control",
-          "url": "https://app.buildbuddy.io/invocation/0ad05ab7-801f-463f-9902-ee81cee979af"
+          "label": "Passing targeted production-style tests",
+          "url": "https://app.buildbuddy.io/invocation/40d1fdcd-0835-4834-b1d4-29ed122c469b"
         },
         {
-          "label": "Passing candidate propagation",
-          "url": "https://app.buildbuddy.io/invocation/b78dc7c7-1a11-42ca-971e-4d7f6b6b7207"
-        },
-        {
-          "label": "Passing inherited source lock gate",
-          "url": "https://app.buildbuddy.io/invocation/ed4d3039-1d6c-41b3-b348-0ca5871c5799"
+          "label": "Cgo link failure before test",
+          "url": "https://app.buildbuddy.io/invocation/bce5d235-2053-4814-9c05-8a7b6540b950"
         }
       ]
     },
