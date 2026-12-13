@@ -84292,12 +84292,12 @@
       "repo": "google/gvisor",
       "number": 16829,
       "ref": "research/oci-tcp-buffer-settings",
-      "head": "232fe5d560fbc8daa12eed66ab184c1ddf42d5ad",
+      "head": "39cb85beb766120e3183308e697681af1941a8e7",
       "title": "Honor OCI TCP buffer settings for private network stacks",
       "url": "https://github.com/google/gvisor/pull/16829",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:48.755399+00:00",
+      "updatedAt": "2026-12-13T23:27:37.904Z",
       "summary": "A private sandbox configured with a 256 MiB TCP buffer ceiling still reported the 4 MiB netstack default. Apply tcp_rmem and tcp_wmem before the first process starts and keep the guest’s current values across restore. All 76 named runtime checks passed with zero skips, including preservation of a guest update.",
       "evidence": [
         {
@@ -84338,12 +84338,12 @@
         "evidence": "https://github.com/google/gvisor/runs/125468272525"
       },
       "followup": {
-        "sourceHead": "232fe5d560fbc8daa12eed66ab184c1ddf42d5ad",
+        "sourceHead": "39cb85beb766120e3183308e697681af1941a8e7",
         "owner": "root",
-        "nextAction": "Collect the retained procfs and boot analyzer results, then publish the patch-equivalent rebase with an exact lease and notify reviewers. The 76 historical runtime cases remain scoped to the original revision.",
-        "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-13T23:26:24.473Z",
-        "recheckCondition": "Terminal BuildBuddy invocations 66215148-39ea-4c04-8327-33a71d12e838 and ec17f157-084a-45bf-993f-f8bf6c6290ee, or a native head change.",
+        "nextAction": "Follow exact-head required CI and both existing reviewer requests.",
+        "mergeable": "MERGEABLE",
+        "observedAt": "2026-12-13T23:27:37.904Z",
+        "recheckCondition": "New exact-head check, source change, reviewer response, or import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16829",
           "https://github.com/tamird/gvisor/commit/022322e790d2d6789549699760edfb482befcf19",
@@ -84379,7 +84379,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1503#01a1ead6-9f7c-4e87-8745-69e0962c2fb7",
           "https://github.com/tamird/gvisor/commit/39cb85beb",
           "https://app.buildbuddy.io/invocation/66215148-39ea-4c04-8327-33a71d12e838",
-          "https://app.buildbuddy.io/invocation/ec17f157-084a-45bf-993f-f8bf6c6290ee"
+          "https://app.buildbuddy.io/invocation/ec17f157-084a-45bf-993f-f8bf6c6290ee",
+          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7682572549"
         ],
         "attentionDispositions": [
           {
@@ -84431,8 +84432,7 @@
             }
           }
         ],
-        "candidateHead": "39cb85beb766120e3183308e697681af1941a8e7",
-        "disposition": "The fork rebase resolves an import-only loader conflict. Range-diff shows the TCP settings code and its tests are unchanged. The first qualification hit the existing systrap genrule/toolchain failure. The boot analyzer is now qualifying with the established full hermetic LLVM overlay and identical affected source."
+        "disposition": "Published the import-only rebase and verified mergeability. Procfs NoGo passed on the exact head. Boot NoGo passed on the hermetic compiler overlay with identical affected code. The historical 76 runtime checks cover the earlier revision."
       },
       "dcoAmendment": {
         "oldHead": "022322e790d2d6789549699760edfb482befcf19",
