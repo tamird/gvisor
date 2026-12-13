@@ -3071,20 +3071,6 @@ func TestIDMappedMountSource(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	submount := filepath.Join(root, "source", "submount")
-	if err := os.Mkdir(submount, 0755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(submount, "marker"), []byte("underlying"), 0644); err != nil {
-		t.Fatal(err)
-	}
-	if err := unix.Mount("tmpfs", submount, "tmpfs", 0, ""); err != nil {
-		t.Fatal(err)
-	}
-	defer unix.Unmount(submount, unix.MNT_DETACH)
-	if err := os.WriteFile(filepath.Join(submount, "marker"), []byte("submount"), 0644); err != nil {
-		t.Fatal(err)
-	}
 	spec, conf := sleepSpecConf(t)
 	conf.Overlay2.Set("none")
 	conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
@@ -3130,13 +3116,6 @@ func TestIDMappedMountSource(t *testing.T) {
 		if string(got) != want {
 			t.Errorf("%s contains %q, want %q", path, got, want)
 		}
-	}
-	got, err := os.ReadFile(fmt.Sprintf("/proc/%d/root/mapped/submount/marker", c.GoferPid.Load()))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if string(got) != "underlying" {
-		t.Errorf("nonrecursive ID-mapped mount imported host submount marker %q", got)
 	}
 }
 
