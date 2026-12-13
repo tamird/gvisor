@@ -3497,6 +3497,18 @@ func TestIDMappedMountPropagation(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			conf.TestOnlyAllowRunAsCurrentUserWithoutChroot = false
 			conf.IgnoreCgroups = true
+			t.Cleanup(func() {
+				if !t.Failed() {
+					return
+				}
+				logs, _ := filepath.Glob(filepath.Join(filepath.Dir(conf.DebugLog), "*.txt"))
+				for _, name := range logs {
+					contents, err := os.ReadFile(name)
+					if err == nil {
+						t.Logf("gofer log %s:\n%s", name, contents)
+					}
+				}
+			})
 			kernelVersion, err := hostos.KernelVersion()
 			if err != nil {
 				t.Fatalf("Failed to check kernel version: %v", err)
