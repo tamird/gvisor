@@ -98,7 +98,10 @@ func TestProtectedMountNamespaceHelper(t *testing.T) {
 			t.Fatalf("clearing inherited read-only lock returned %v, want EPERM", err)
 		}
 	case "mount":
-		if err := unix.Mount("tmpfs", fmt.Sprintf("/proc/self/fd/%d", fd), "tmpfs", 0, ""); err != nil {
+		if err := unix.Fchdir(fd); err != nil {
+			t.Fatal(err)
+		}
+		if err := unix.Mount("tmpfs", ".", "tmpfs", 0, ""); err != nil {
 			t.Fatal(err)
 		}
 	default:
