@@ -129039,16 +129039,16 @@
       "title": "Correct HTTP benchmark timing and reporting",
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-13T21:41:01.111Z",
-      "summary": "Rebased and verified mergeable. Master now pins Hey v0.1.5 through its Bazel image, and the five benchmark Go files are unchanged. The parser tests and DCO passed. The image-context and caller builds run with declared LLVM after the hosted GCC failed on Abseil.",
+      "status": "Docker output compatibility amendment ready",
+      "updatedAt": "2026-12-13T21:43:34.408Z",
+      "summary": "The rebase is mergeable. A full caller build exposed that master's OutputStreams returns strings. The replacement adapts the two uses after StopTimer. The Hey image context and all four HTTP benchmark callers built with declared LLVM. Earlier parser tests still apply.",
       "followup": {
         "owner": "root",
-        "sourceHead": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
-        "observedAt": "2026-12-13T21:41:01.111Z",
-        "disposition": "Rebased and verified mergeable. Master now pins Hey v0.1.5 through its Bazel image, and the five benchmark Go files are unchanged. The parser tests and DCO passed. The image-context and caller builds run with declared LLVM after the hosted GCC failed on Abseil.",
-        "nextAction": "Read the exact LLVM build result and native CI, and follow the existing review requests.",
-        "recheckCondition": "Terminal build or review response.",
+        "sourceHead": "3cb2bf6324f9d84bb6c1fd576484523482d729fa",
+        "observedAt": "2026-12-13T21:43:34.408Z",
+        "disposition": "The rebase is mergeable. A full caller build exposed that master's OutputStreams returns strings. The replacement adapts the two uses after StopTimer. The Hey image context and all four HTTP benchmark callers built with declared LLVM. Earlier parser tests still apply.",
+        "nextAction": "After approval, amend #17780 with DCO and notify the existing reviewers.",
+        "recheckCondition": "Tamir's source decision or a current head change.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/44231839538",
           "https://github.com/tamird/gvisor/actions/runs/44231202091",
@@ -129087,7 +129087,9 @@
           "https://github.com/tamird/gvisor/commit/e845a7bfddfaa63aeccbf611b04ae21964093651",
           "https://app.buildbuddy.io/invocation/46ce03a2-bd1f-4fda-9c3d-3c9506e048f3",
           "https://app.buildbuddy.io/invocation/7046713c-8771-40f2-b662-11a95959fd73",
-          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7680894241"
+          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7680894241",
+          "https://github.com/tamird/gvisor/commit/3cb2bf632",
+          "https://app.buildbuddy.io/invocation/7fd4d32b-5bd5-4030-a187-bd647394ff8f"
         ],
         "qualificationHistory": [
           {
@@ -130214,7 +130216,19 @@
         }
       ],
       "number": 17780,
-      "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change."
+      "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "3cb2bf6324f9d84bb6c1fd576484523482d729fa",
+        "baseHead": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
+        "url": "https://github.com/tamird/gvisor/commit/3cb2bf632",
+        "requestedAt": "2026-12-13T21:43:34.408Z",
+        "title": "Review the #17780 Docker output compatibility fix",
+        "summary": "The complete amendment adapts two uses to master's string-returning OutputStreams. All four HTTP benchmark callers and the Hey image context build with declared LLVM.",
+        "body": "Check stderr as a string and convert stdout to bytes for the JSON parser. Both operations happen after StopTimer. This keeps the finite log read on wait failures. Independent review found no blocker.",
+        "reviewCommand": "git range-diff 09f756c7d^! 3cb2bf632^!"
+      }
     },
     {
       "id": "branch:tracker-proposal-ranges",
