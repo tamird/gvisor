@@ -151769,25 +151769,23 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Approved source held for mount-preservation correction",
+      "status": "Amendment ready for review",
       "head": "81de4b4b0849a845ad322e981af1db3a6456475a",
-      "updatedAt": "2026-12-13T20:55:21.225281+00:00",
-      "summary": "Tamir approved c31a9801c4. Both architecture mount suites passed. Final source inspection found that a recursive source copy can omit covering mounts, so this revision remains held. The public head is 81de4b4b0.",
+      "updatedAt": "2026-12-13T21:08:33.345Z",
+      "summary": "The complete replacement 793270a4a addresses all three new review threads. The six systrap ID-mapped mount groups and the mount-table parser test passed on AMD64, ARM64, and AMD64 cgo. The upstream head remains 81de4b4b0.",
       "followup": {
         "owner": "root",
-        "sourceHead": "69e4de2a65e757cb3b6319a4099331a35118651c",
-        "nextAction": "Prepare a fail-closed source capture that preserves mount coverage and confirms the kernel contract. Requalify the changed source before seeking review.",
-        "recheckCondition": "Revised mount capture with a verified preservation or rejection contract.",
+        "sourceHead": "793270a4a35f180e3dde52f331810ec7e946ba2d",
+        "nextAction": "After Tamir approves the replacement, update #18313, reply to the three reviewer threads, and re-request review.",
+        "recheckCondition": "Tamir's source decision on 793270a4a.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/f77c16140bf6e52d1e19fce86eb5e6917182a65e",
-          "https://app.buildbuddy.io/invocation/27cd73bb-a216-4fa0-a162-ff080642af0f",
-          "https://app.buildbuddy.io/invocation/72a1b792-cb26-46bf-b636-479cd7599018",
-          "https://app.buildbuddy.io/invocation/9346dddd-9206-47a3-af64-f01ae59f67bb",
-          "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef",
-          "https://github.com/gvisor/gvisor/pull/18313#issuecomment-7679226605"
+          "https://github.com/tamird/gvisor/commit/793270a4a3",
+          "https://app.buildbuddy.io/invocation/1be668c2-b0e7-4860-8312-4bf78810f475",
+          "https://app.buildbuddy.io/invocation/2a447473-93aa-4231-b90d-a5cc0f829721",
+          "https://app.buildbuddy.io/invocation/c8cdbabd-2a5a-4436-89dc-c6bae1d46e2e"
         ],
-        "observedAt": "2026-12-13T20:55:21.225281+00:00",
-        "disposition": "Tamir approved c31a9801c4. Both architecture mount suites passed. Final source inspection found that a recursive source copy can omit covering mounts, so this revision remains held. The public head is 81de4b4b0.",
+        "observedAt": "2026-12-13T21:08:33.345Z",
+        "disposition": "The complete replacement 793270a4a addresses all three new review threads. The six systrap ID-mapped mount groups and the mount-table parser test passed on AMD64, ARM64, and AMD64 cgo. The upstream head remains 81de4b4b0.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
       },
       "evidence": [
@@ -151862,6 +151860,22 @@
         {
           "label": "ARM64 mount suite",
           "url": "https://app.buildbuddy.io/invocation/72a4e310-0007-42ae-ac66-5f4f1f871c94"
+        },
+        {
+          "label": "Complete proposed amendment",
+          "url": "https://github.com/tamird/gvisor/commit/793270a4a3"
+        },
+        {
+          "label": "AMD64 mount and parser tests",
+          "url": "https://app.buildbuddy.io/invocation/1be668c2-b0e7-4860-8312-4bf78810f475"
+        },
+        {
+          "label": "ARM64 mount and parser tests",
+          "url": "https://app.buildbuddy.io/invocation/2a447473-93aa-4231-b90d-a5cc0f829721"
+        },
+        {
+          "label": "AMD64 cgo re-exec qualification",
+          "url": "https://app.buildbuddy.io/invocation/c8cdbabd-2a5a-4436-89dc-c6bae1d46e2e"
         }
       ],
       "settledReviews": [
@@ -151917,7 +151931,19 @@
           "label": "Baseline create-time probe",
           "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "793270a4a35f180e3dde52f331810ec7e946ba2d",
+        "baseHead": "81de4b4b0849a845ad322e981af1db3a6456475a",
+        "url": "https://github.com/tamird/gvisor/commit/793270a4a",
+        "title": "Review the complete #18313 amendment",
+        "summary": "Review the exact replacement for #18313. AMD64, ARM64, and AMD64 cgo systrap checks passed.",
+        "body": "The amendment duplicates the polling descriptor with close-on-exec, captures all source trees before staging, and retains covering mounts through the gofer's final clone. A mount-table snapshot rejects sources when coverage may be incomplete. This conservative check can also reject a source directory when an unrelated unbindable mount shares its containing mount.",
+        "reviewCommand": "git range-diff 81de4b4b08^! 793270a4a3^!",
+        "requestedAt": "2026-12-13T21:08:33.345Z"
+      }
     },
     {
       "id": "pr:18342",
