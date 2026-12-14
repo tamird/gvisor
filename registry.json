@@ -74702,7 +74702,7 @@
       "group": "runtime",
       "status": "Source approved; performance gate pending",
       "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "The approved RACK source is signed and published on the fork. BuildBuddy Linux AMD64 launched the Bazel-built systrap runsc under Docker and verified cleanup. Docker checkpointing requires experimental mode, which the managed daemon did not activate on reload. No performance samples collected.",
+      "summary": "The signed RACK amendment is on the fork. BuildBuddy ran all four empty and Nginx checkpoint and restore rows with an isolated experimental daemon and verified cleanup. Ten same-source A/A pairs per row had paired median shifts of 1.5–3.4%, but all exact sign-test intervals exceeded ±5%. No candidate timing was collected.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74738,12 +74738,13 @@
         "sourceHead": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "disposition": "The approved RACK restore source was republished with a nine-digit introducing-commit citation and DCO; source tree is unchanged. Focused correctness and NoGo evidence remains valid. The broad checkpoint/restore benchmark needs a Docker-capable runsc worker.",
-        "nextAction": "Use an isolated worker with Docker started in experimental mode. Verify checkpoint and restore, establish same-source A/A stability, then run the candidate comparison.",
+        "nextAction": "Identify a material source of timing variance before another A/A or a candidate comparison.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
           "https://app.buildbuddy.io/invocation/f704735d-17a6-47e1-829a-0172803bed3e",
           "https://app.buildbuddy.io/invocation/8f892f22-3bdc-4391-ac14-e92a2d097fc0",
-          "https://app.buildbuddy.io/invocation/bf50f3ae-274a-482c-a74a-7e1b59a36af3"
+          "https://app.buildbuddy.io/invocation/bf50f3ae-274a-482c-a74a-7e1b59a36af3",
+          "https://app.buildbuddy.io/invocation/5daae52c-67de-49d0-9445-f9324f9e449e"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74757,7 +74758,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "An eligible worker or supported daemon startup configuration is available."
+        "recheckCondition": "A quieter worker or a verified change that controls timing variance is available."
       },
       "refinement": {
         "before": {
