@@ -6,22 +6,31 @@ actions:
     steps:
       - run: |
           set -euo pipefail
+          kvm=//test/rbe:kvm_boot_test
+          gpu=//test/rbe:cuda_vector_add_test
+          case "${PILOT_DEVICE:-all}" in
+            all) targets=("$kvm" "$gpu") ;;
+            kvm) targets=("$kvm") ;;
+            gpu) targets=("$gpu") ;;
+            *) echo "Invalid PILOT_DEVICE: $PILOT_DEVICE" >&2; exit 2 ;;
+          esac
           events=$(mktemp)
           trap 'rm -f "$events"' EXIT
           bazel test --config=buildbuddy --config=x86_64 --keep_going \
             --strategy=TestRunner=remote --nocache_test_results --test_output=all \
             --test_env=GO_TEST_WRAP_TESTV=1 --build_event_json_file="$events" \
-            //test/rbe:kvm_boot_test //test/rbe:cuda_vector_add_test
-          python3 - "$events" <<'PYTHON'
+            "${targets[@]}"
+          python3 - "$events" "${targets[@]}" <<'PYTHON'
           import json
           import sys
           from pathlib import Path
           from xml.etree import ElementTree
 
-          expected = {
+          cases_by_target = {
               "//test/rbe:kvm_boot_test": "TestKVMBoot",
               "//test/rbe:cuda_vector_add_test": "TestCUDAVectorAdd",
           }
+          expected = {target: cases_by_target[target] for target in sys.argv[2:]}
           with open(sys.argv[1]) as stream:
               for line in stream:
                   event = json.loads(line)
