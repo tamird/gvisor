@@ -153139,6 +153139,36 @@
           "url": "https://app.buildbuddy.io/invocation/17da6ffa-e42d-4195-8f9e-ca827280acf2"
         }
       ]
+    },
+    {
+      "id": "branch:native-governance-suite",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/native-governance-suite",
+      "title": "Run governance and source header checks as one Bazel suite",
+      "url": "https://github.com/tamird/gvisor/commit/32156eb05",
+      "group": "bazel",
+      "status": "Qualified follow-up awaiting the source-header PR",
+      "summary": "The existing Bazel governance suite now includes the source-header check. GitHub CI and the maintainer instructions call Bazel directly, replacing both Make wrappers. All three tests passed and regeneration matched both checked-in files.",
+      "updatedAt": "2026-12-14T23:05:40.770406+00:00",
+      "head": "32156eb0521fd74e989a1554054011cbd9a72aad",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "32156eb0521fd74e989a1554054011cbd9a72aad",
+        "observedAt": "2026-12-14T23:05:40.770406+00:00",
+        "disposition": "The existing Bazel governance suite now includes the source-header check. GitHub CI and the maintainer instructions call Bazel directly, replacing both Make wrappers. All three tests passed and regeneration matched both checked-in files.",
+        "nextAction": "Rebase the follow-up once #18220 lands. Preserve #18050’s cache setup if it has landed, then present the resulting change for review.",
+        "recheckCondition": "#18220 or #18050 changes integration state.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137"
+        ]
+      },
+      "evidence": [
+        {
+          "label": "Three tests and native regeneration",
+          "url": "https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137"
+        }
+      ]
     }
   ],
   "edges": [
@@ -157493,6 +157523,12 @@
       "to": "branch:bazel-runsc-do-smoke",
       "type": "depends_on",
       "reason": "The Bazel smoke test uses the declared CAP_SYS_ADMIN worker requirement from #17861."
+    },
+    {
+      "from": "pr:18220",
+      "to": "branch:native-governance-suite",
+      "type": "depends_on",
+      "reason": "The native governance suite includes the source-header test declared in #18220."
     }
   ],
   "investigations": [
