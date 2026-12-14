@@ -85373,10 +85373,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "All 899 exact-source NoGo targets passed. Independent review confirmed opaque named calls now invalidate scalar map entries, and flagged stale field identities for struct-valued entries because the storage key wraps the map root.",
-        "nextAction": "Confirm the struct-valued map case in the existing fixture, then classify storage by the map root while preserving evaluated snapshots.",
-        "sourceHead": "a8ea88f7eaebca4be4ce29eddabd4793b819a512",
-        "observedAt": "2026-12-14T00:47:04.379399+00:00",
+        "disposition": "The new struct-valued-map fixture reproduced the missing expected diagnostic on AMD64 and ARM64. The narrow storage-root fix passes the same fixture, including the evaluated-copy control. Prior 899-target NoGo success belongs to a8ea88f7ea.",
+        "nextAction": "Collect the exact replacement First Pass NoGo results, then independently review the delta and stage the source decision.",
+        "sourceHead": "9cf1c07b97ca8c954734c854124fcea222b0f6d7",
+        "observedAt": "2026-12-14T00:53:29.935494+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85406,10 +85406,14 @@
           "https://app.buildbuddy.io/invocation/b4ae2baa-3d50-40e0-9237-ca8cd9b1a8ae",
           "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00",
           "https://github.com/tamird/gvisor/actions/runs/49181725250",
-          "https://github.com/tamird/gvisor/actions/runs/49181725250"
+          "https://github.com/tamird/gvisor/actions/runs/49181725250",
+          "https://github.com/tamird/gvisor/commit/9cf1c07b9",
+          "https://app.buildbuddy.io/invocation/96e5805f-acec-43d4-bb50-25f677e81db9",
+          "https://app.buildbuddy.io/invocation/8bf2d87a-1fef-4553-8aeb-0299dfbd1300",
+          "https://github.com/tamird/gvisor/actions/runs/49187967259"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "A fixture that rejects the stale field identity and a qualified replacement.",
+        "recheckCondition": "Terminal run 49187967259 or a new PR review.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
