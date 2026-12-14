@@ -6068,15 +6068,15 @@
       "title": "Run clang-tidy through Bazel compile actions",
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
-      "status": "Public CI failures under investigation",
+      "status": "Blocked on prerequisites",
       "summary": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
       "updatedAt": "2026-12-14T19:49:02.001824+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "5ebc12afa552d8a43d3c1895ecc8c6a1da0a92b7",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded.",
-        "nextAction": "The normal clang-tidy command passed on 383 sources with #18314 stacked. Follow #18314 landing and qualify the two timed-out First Pass jobs before presenting the combined LLVM amendment.",
+        "disposition": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
+        "nextAction": "When #18648 lands, verify the landed compiler tree matches the qualified tree and publish the approved lint change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -6087,13 +6087,7 @@
           "https://app.buildbuddy.io/invocation/65a0825c-34d6-4e58-8bd8-a3eaee9d289e",
           "https://github.com/tamird/gvisor/actions/runs/47466912384",
           "https://github.com/tamird/gvisor/actions/runs/47469855489",
-          "https://github.com/tamird/gvisor/actions/runs/47470569977",
-          "https://buildkite.com/gvisor/first-pass/builds/5734",
-          "https://github.com/gvisor/gvisor/actions/runs/49369202542/job/151937113581",
-          "https://github.com/tamird/gvisor/commit/4233b35a4",
-          "https://app.buildbuddy.io/invocation/bc0b5685-9b7a-4437-b1be-9d1b15255518",
-          "https://app.buildbuddy.io/invocation/d5cddb15-5ea0-4d87-82c2-fc065a0fd88a",
-          "https://app.buildbuddy.io/invocation/a14aa489-3ed2-47cd-b3d0-7ae8a3a9a474"
+          "https://github.com/tamird/gvisor/actions/runs/47470569977"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -6107,7 +6101,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "#18314 lands, NoGo or cgroup-v2 timeout recovery completes, or the public head changes.",
+        "recheckCondition": "#18648 lands or changes source.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -152708,17 +152702,23 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Open; awaiting CI and review",
+      "status": "Public CI failures under investigation",
       "updatedAt": "2026-12-14T19:15:33.293323+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Published with DCO. GitHub review requests verified for Ryan and Lucas.",
-        "nextAction": "Act on new CI and review evidence.",
-        "recheckCondition": "Exact public head, CI or reviewer feedback changes.",
+        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded.",
+        "nextAction": "The normal clang-tidy command passed on 383 sources with #18314 stacked. Follow #18314 landing and qualify the two timed-out First Pass jobs before presenting the combined LLVM amendment.",
+        "recheckCondition": "#18314 lands, NoGo or cgroup-v2 timeout recovery completes, or the public head changes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd"
+          "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
+          "https://buildkite.com/gvisor/first-pass/builds/5734",
+          "https://github.com/gvisor/gvisor/actions/runs/49369202542/job/151937113581",
+          "https://github.com/tamird/gvisor/commit/4233b35a4",
+          "https://app.buildbuddy.io/invocation/bc0b5685-9b7a-4437-b1be-9d1b15255518",
+          "https://app.buildbuddy.io/invocation/d5cddb15-5ea0-4d87-82c2-fc065a0fd88a",
+          "https://app.buildbuddy.io/invocation/a14aa489-3ed2-47cd-b3d0-7ae8a3a9a474"
         ]
       }
     },
