@@ -27509,33 +27509,22 @@
       "url": "https://github.com/google/gvisor/pull/18297",
       "status": "open",
       "group": "tests",
-      "head": "8508c390883def90bdf3a6eba45e305adde84e74",
+      "head": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
-      "summary": "Ryan asked that MustParse4 and MustParse6 reject the wrong address family while preserving the parsed netip value. A one-commit fork amendment is prepared and the affected Bazel test passed.",
+      "updatedAt": "2026-12-14T19:05:25.301598+00:00",
+      "summary": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8508c390883def90bdf3a6eba45e305adde84e74",
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
-        "disposition": "Ryan asked that MustParse4 and MustParse6 reject the wrong address family while preserving the parsed netip value. A one-commit fork amendment is prepared and the affected Bazel test passed.",
-        "nextAction": "Tamir reviews the exact amendment; on approval, amend existing PR with DCO, reply to Ryan and re-request review.",
-        "recheckCondition": "Tamir decision, upstream head or review changes.",
+        "sourceHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
+        "observedAt": "2026-12-14T19:05:25.301598+00:00",
+        "disposition": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
+        "nextAction": "Follow exact-head CI and Ryan’s re-review.",
+        "recheckCondition": "CI, review, or published head changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
-          "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31"
+          "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31",
+          "https://github.com/gvisor/gvisor/pull/18297#discussion_r4918615216"
         ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "8508c390883def90bdf3a6eba45e305adde84e74",
-        "head": "0fa64bf8fb378a951dc8e521e498a270d0a072f3",
-        "url": "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
-        "requestedAt": "2026-12-14T18:00:46.077145+00:00",
-        "title": "Review the #18297 address-family fix",
-        "summary": "Address Ryan’s review: MustParse4 and MustParse6 reject a parsed address of the wrong family, keep the parsed value, and retain zone rejection. The affected Bazel test passed; focused independent review found no blocker.",
-        "reviewCommand": "git range-diff 8508c39088^! 0fa64bf8fb^!",
-        "body": "Ryan requested strict address-family checks. The revised helpers use Is4 and Is6 on the parsed address, reject zones, and return the parsed value unchanged. The existing test covers mapped IPv6 and bare IPv4; the affected Bazel target passed. Review the one-commit amendment before I update #18297."
       }
     },
     {
