@@ -16,10 +16,12 @@
 #include <fcntl.h>
 #include <linux/capability.h>
 #include <linux/limits.h>
+#include <poll.h>
 #include <sched.h>
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/epoll.h>
 #include <sys/file.h>
 #include <sys/inotify.h>
 #include <sys/mman.h>
@@ -1584,6 +1586,29 @@ TEST_F(OverlayCopyUpTest, Truncate) {
   EXPECT_THAT(Exists(UpperPath("file")), IsPosixErrorOkAndHolds(true));
   auto st = ASSERT_NO_ERRNO_AND_VALUE(Stat(overlay_file));
   EXPECT_EQ(0, st.st_size);
+}
+
+TEST_F(OverlayCopyUpTest, RegularFileReadiness) {
+  ASSERT_NO_ERRNO(CreateWithContents(LowerPath("file"), ""));
+  ASSERT_NO_ERRNO(MountOverlay());
+
+  const std::string path = MergedPath("file");
+  auto fd = ASSERT_NO_ERRNO_AND_VALUE(Open(path, O_RDONLY));
+  FileDescriptor epoll_fd(epoll_create1(EPOLL_CLOEXEC));
+  ASSERT_GE(epoll_fd.get(), 0);
+  auto check_readiness = [&] {
+    pollfd pfd = {.fd = fd.get(), .events = POLLIN | POLLOUT};
+    EXPECT_THAT(poll(&pfd, 1, 0), SyscallSucceedsWithValue(1));
+    EXPECT_EQ(POLLIN | POLLOUT, pfd.revents);
+
+    epoll_event event = {.events = EPOLLIN};
+    EXPECT_THAT(epoll_ctl(epoll_fd.get(), EPOLL_CTL_ADD, fd.get(), &event),
+                SyscallFailsWithErrno(EPERM));
+  };
+  check_readiness();
+  ASSERT_THAT(chmod(path.c_str(), 0600), SyscallSucceeds());
+  ASSERT_THAT(Exists(UpperPath("file")), IsPosixErrorOkAndHolds(true));
+  check_readiness();
 }
 
 // Changing the permissions of a file causes it to be copied up.
