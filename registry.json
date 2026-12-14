@@ -84956,7 +84956,7 @@
       "group": "analysis",
       "status": "Open; CI and reviews pending",
       "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
+      "summary": "First Pass NoGo failed on 2c8f52366. Clean lisafs NoGo passed on its exact parent and failed on the PR head. An experiment that skips invalidation after recognized lock calls clears lisafs; it needs a sound rule for concurrent writes before publication.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85311,15 +85311,18 @@
       "followup": {
         "owner": "root",
         "disposition": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
-        "nextAction": "Follow exact-head CI and Ayush/Nybidari reviews.",
+        "nextAction": "Preserve caller-local captured cell identities across calls that cannot mutate them, while retaining invalidation for escaping cells. Qualify existing callback fixtures and lisafs NoGo.",
         "sourceHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4912230916"
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4912230916",
+          "https://buildkite.com/gvisor/first-pass/builds/5657",
+          "https://app.buildbuddy.io/invocation/24d4a65a-8982-484a-a82d-a815209f6004",
+          "https://app.buildbuddy.io/invocation/b7b6ca76-6a0f-4730-bb2f-1fe607c2c799"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Checks finish or review arrives.",
+        "recheckCondition": "A candidate passes the callback fixtures and affected NoGo suite.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
