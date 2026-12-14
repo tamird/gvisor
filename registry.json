@@ -82227,8 +82227,8 @@
       "url": "https://github.com/bazel-contrib/rules_distroless/pull/294",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
-      "summary": "A Debian image installed 16 packages but reported only three to dpkg. The default and both custom templates now carry the control records for the files they install.",
+      "updatedAt": "2026-12-14T22:52:57.576208+00:00",
+      "summary": "The amendment addresses both December 10 review comments. It reads one archive per dependency through Bazel’s ordered file list and collects root labels in the existing package loop. All 44 APT tests and the three real-package inventory fixtures passed. The PR still shows af1089c91.",
       "evidence": [
         {
           "label": "Upstream package status regression",
@@ -82237,6 +82237,18 @@
         {
           "label": "Linux Bazel checks, including the default, custom and repacked sets on AMD64 and ARM64",
           "url": "https://github.com/tamird/rules_distroless/actions/runs/41481142358/artifacts/13159617340"
+        },
+        {
+          "label": "Archive selection review",
+          "url": "https://github.com/bazel-contrib/rules_distroless/pull/294#discussion_r4867657244"
+        },
+        {
+          "label": "Repository traversal review",
+          "url": "https://github.com/bazel-contrib/rules_distroless/pull/294#discussion_r4867664307"
+        },
+        {
+          "label": "APT and package-inventory tests",
+          "url": "https://app.buildbuddy.io/invocation/ef614ce2-addb-4baa-93f5-f7cf588190c1"
         }
       ],
       "followup": {
@@ -82245,10 +82257,10 @@
         "providerHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
         "mergeable": "MERGEABLE",
         "sourceHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
-        "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "Root owns lifecycle reconciliation of this existing tracked item. Current provider head/state/mergeability are verified in the collector; retained summary evidence remains scoped to its historical revisions.",
-        "nextAction": "Follow current supplier CI and review of all installed-package control records; verify dependent image adoption against the actual landed supplier revision.",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "observedAt": "2026-12-14T22:52:57.576208+00:00",
+        "disposition": "The amendment addresses both December 10 review comments. It reads one archive per dependency through Bazel’s ordered file list and collects root labels in the existing package loop. All 44 APT tests and the three real-package inventory fixtures passed. The PR still shows af1089c91.",
+        "nextAction": "Tamir reviews de96229a7. Root verifies the public head, amends the PR and replies in both threads.",
+        "recheckCondition": "Exact approval, new upstream feedback, or public head change.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294"
         ],
@@ -82264,6 +82276,17 @@
           "releaseGate": "BCR latest0.9.4; wait for actual merge and containing release",
           "nextAction": "Existing supplier review/merge then release; no duplicate outreach, patch or qualification."
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
+        "head": "de96229a741569cc12ee6ecf06598dc5c80176c8",
+        "url": "https://github.com/tamird/rules_distroless/commit/de96229a7",
+        "requestedAt": "2026-12-14T22:52:57.576208+00:00",
+        "title": "Address the dpkg inventory review on rules_distroless #294",
+        "summary": "Approve the amendment that simplifies archive selection and root collection?",
+        "body": "The data targets each emit one archive, so the rule uses Bazel’s ordered file list directly. Root labels are collected in the existing package loop. All 44 APT tests and the three package-inventory cases passed. Independent review found no blockers.\n\n```sh\ncd ~/code/rules_distroless\ngit range-diff af1089c91^! de96229a7^!\n```\n\nhttps://app.buildbuddy.io/invocation/ef614ce2-addb-4baa-93f5-f7cf588190c1"
       }
     },
     {
