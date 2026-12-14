@@ -152598,12 +152598,13 @@
         "owner": "root",
         "sourceHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
         "observedAt": "2026-12-14T19:00:48.597843+00:00",
-        "disposition": "First Pass workers timed out connecting to GitHub during checkout. The ready-to-test label was reapplied on the same commit, and the latest snapshot still shows the original build.",
-        "nextAction": "Track a same-head retry by a First Pass operator or a verified replacement build.",
-        "recheckCondition": "Buildkite publishes a retry or new build on this head, or the PR head changes.",
+        "disposition": "First Pass workers timed out connecting to GitHub during checkout. The ready-to-test label was reapplied on the same commit, and the latest snapshot still shows the original build. Ayush found that the helper accepts callers with a write lock even though it can call RUnlock.",
+        "nextAction": "Add the write exclusion and verify reader acceptance and writer rejection on the owning NoGo target.",
+        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18642",
-          "https://buildkite.com/gvisor/first-pass/builds/5712"
+          "https://buildkite.com/gvisor/first-pass/builds/5712",
+          "https://github.com/gvisor/gvisor/pull/18642#discussion_r4918353518"
         ]
       }
     },
@@ -152648,13 +152649,24 @@
         "owner": "root",
         "sourceHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
         "observedAt": "2026-12-14T19:00:48.597843+00:00",
-        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active.",
-        "nextAction": "Act on new maintainer feedback.",
-        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active. Ayush found a stale description of what Checklocks can track across package boundaries.",
+        "nextAction": "Await Tamir’s approval of the comment-only amendment.",
+        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18644",
-          "https://buildkite.com/gvisor/first-pass/builds/5714"
+          "https://buildkite.com/gvisor/first-pass/builds/5714",
+          "https://github.com/gvisor/gvisor/pull/18644#discussion_r4918357191"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
+        "head": "b7618263e403077131c0177afb4f7842e0a6684f",
+        "url": "https://github.com/tamird/gvisor/commit/b7618263e",
+        "title": "Amend #18644 to correct the fdnotifier lock comment",
+        "summary": "Remove the obsolete private-global limitations and retain the callback reentry warning.",
+        "body": "The amendment only changes the comment. Independent review identified the second stale claim, which the existing private-global Checklocks fixture contradicts. The earlier production checks cover the identical code.\n\n```sh\ngit range-diff 6647dd775^! b7618263e^!\n```"
       }
     },
     {
@@ -152695,11 +152707,12 @@
         "owner": "root",
         "sourceHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Published with DCO. GitHub review requests verified for Ayush and Etienne.",
-        "nextAction": "Act on new CI and review evidence.",
-        "recheckCondition": "Exact public head, CI or reviewer feedback changes.",
+        "disposition": "Published with DCO. GitHub review requests verified for Ayush and Etienne. Ayush measured excessive allocations when tracking a Boolean whose sole use is the branch.",
+        "nextAction": "Skip tracking single-use conditions. Verify the repeated-load fixture and quantify analyzer allocations on the reported package.",
+        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22"
+          "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22",
+          "https://github.com/gvisor/gvisor/pull/18649#discussion_r4919705574"
         ]
       }
     }
