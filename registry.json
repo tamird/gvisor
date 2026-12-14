@@ -142853,12 +142853,12 @@
       "type": "pr",
       "number": 18172,
       "title": "Share loader argument defaults across boot tests",
-      "head": "ee12617126363b393ea824f1d76a505c0785e312",
+      "head": "e06179206152bf15411b505a7dba5998a58c58d2",
       "ref": "fix/shared-loader-test-args",
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "updatedAt": "2026-12-14T14:51:37.749030+00:00",
       "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
       "evidence": [
         {
@@ -142900,18 +142900,18 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "sourceHead": "ee12617126363b393ea824f1d76a505c0785e312",
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
+        "sourceHead": "e06179206152bf15411b505a7dba5998a58c58d2",
+        "observedAt": "2026-12-14T14:51:37.749030+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "The current test helper preserves the new RootfsUpperTarFD default; exact-head checks passed. Follow outstanding maintainer reviews.",
-        "recheckCondition": "A reviewer responds or the PR head changes.",
-        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
+        "nextAction": "Follow native CI for e061792061 and the existing fvoznika and kerumeto review requests.",
+        "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes.",
+        "disposition": "Rebased the shared test defaults around the upstream loader-argument callback. GitHub confirms the new head is mergeable.",
         "mergeable": "MERGEABLE",
         "evidence": [
-          "https://github.com/google/gvisor/pull/18172#issuecomment-7527945343"
+          "https://github.com/gvisor/gvisor/pull/18172#issuecomment-7703047560"
         ]
       },
-      "recheckCondition": "A reviewer responds or the PR head changes."
+      "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes."
     },
     {
       "id": "branch:state-map-fixture-inventory",
