@@ -138264,14 +138264,14 @@
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "The separate matched-LLVM precursor passed both strict lint configurations when qualified with existing #18237. First Pass on the current public strict-driver head remains red.",
+      "summary": "#18237 merged and the matched LLVM precursor is open as #18314. On the current #17963 head, First Pass 3280 rejects a GCC-only flag in clang-tidy. Main CI and DCO pass.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "The separate matched-LLVM precursor passed both strict lint configurations when qualified with existing #18237. First Pass on the current public strict-driver head remains red.",
-        "nextAction": "Deliver the approved compiler database precursor after #18237 lands, then integrate it into #17963.",
-        "recheckCondition": "Precursor approval and #18237 landing, followed by the exact current First Pass result.",
-        "observedAt": "2026-12-08T05:17:19.348Z",
+        "disposition": "#18237 merged and the matched LLVM precursor is open as #18314. On the current #17963 head, First Pass 3280 rejects a GCC-only flag in clang-tidy. Main CI and DCO pass.",
+        "nextAction": "Follow the review and landing of #18314, then integrate and verify strict clang-tidy on #17963.",
+        "recheckCondition": "#18314 source or review changes, landing, or new exact-head CI on #17963.",
+        "observedAt": "2026-12-14T01:46:33.275278+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/17963",
           "https://buildkite.com/gvisor/first-pass/builds/2807",
@@ -138283,34 +138283,16 @@
           "https://app.buildbuddy.io/invocation/6feff638-6724-4922-bb96-ac2418ddd6f5",
           "https://github.com/tamird/gvisor/commit/a907cbd94",
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
-          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9"
+          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
+          "https://github.com/gvisor/gvisor/pull/18237",
+          "https://github.com/gvisor/gvisor/pull/18314",
+          "https://buildkite.com/gvisor/first-pass/builds/3280",
+          "https://buildkite.com/gvisor/pipeline/builds/56133"
         ],
         "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "mergeable": "MERGEABLE",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "FirstPass 2807: source-bound rolling 30-day quota before agent start",
-            "nextAction": "Root follows actual admission recovery or a new source/check event through the existing CI owner. No unchanged retry, quota outreach or source-failure inference.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/2807#01a212b0-2808-440f-b9f4-99f1dddefc18"
-            ],
-            "binding": {
-              "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAAN8Ho6rg",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/2807",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ],
+        "attentionDispositions": [],
         "nativeReviewAudit": {
           "at": "2026-12-01T01:18:30.132594+00:00",
           "head": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
