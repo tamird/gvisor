@@ -74760,7 +74760,7 @@
       "group": "runtime",
       "status": "Source review requested",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
+      "summary": "The RACK regression and affected NoGo targets pass. The existing Nginx checkpoint benchmark target exists, but the BuildBuddy managed runner has no Docker socket; performance measurement needs a Docker-capable worker.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74794,9 +74794,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
-        "observedAt": "2026-12-14T11:11:35.881056+00:00",
+        "observedAt": "2026-12-14T11:13:30.938695+00:00",
         "disposition": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
-        "nextAction": "Tamir reviews the replacement while root checks the save/restore performance impact.",
+        "nextAction": "Qualify checkpoint performance on a Docker-capable worker, starting with same-source A/A stability for the existing Nginx checkpoint benchmark.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a2ded528a",
           "https://github.com/tamird/gvisor/commit/12bdd02c2",
@@ -74806,7 +74806,8 @@
           "https://app.buildbuddy.io/invocation/dc20554c-dc23-4945-a3b8-d50583f455fc",
           "https://app.buildbuddy.io/invocation/c71a55e8-c33a-44b8-98b8-2425ef23c3bb",
           "https://github.com/tamird/gvisor/commit/9fff59bb8",
-          "https://app.buildbuddy.io/invocation/3b8056d9-a965-4834-ad30-7afd61d916c7"
+          "https://app.buildbuddy.io/invocation/3b8056d9-a965-4834-ad30-7afd61d916c7",
+          "https://app.buildbuddy.io/invocation/f704735d-17a6-47e1-829a-0172803bed3e"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74820,7 +74821,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Source decision or controlled performance result."
+        "recheckCondition": "Docker-capable benchmark worker admission or source decision."
       },
       "contributorReview": {
         "kind": "proposal",
