@@ -152807,15 +152807,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Public CI failures under investigation",
-      "updatedAt": "2026-12-14T22:08:25.246435+00:00",
+      "status": "Public checks failing; amendment ready for review",
+      "updatedAt": "2026-12-14T22:42:14.540028+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
         "disposition": "The amendment b8b3ad728 fixes six Buildifier reports and builds all three affected syscall targets. Clang-tidy passed with #18314. Full LLVM RBE NoGo passed all 904 targets. The initial unit run passed 371 targets. All seven failures passed in focused reruns with the applicable prerequisites, including the /0 route fix and the 570.211.01 driver pin. Both race binaries linked with the explicit AMD64 platform. The full unit suite has yet to run on the combined tree.",
-        "nextAction": "Follow #18314 for clang-tidy and maintain the qualified fork amendment. Track the driver pin through the #18332 review decision.",
-        "recheckCondition": "A prerequisite lands, the #18332 decision is answered, or the public head changes.",
+        "nextAction": "Tamir reviews the standalone amendment. Root publishes the approved source and verifies fresh checks. Clang-tidy still needs #18314.",
+        "recheckCondition": "Amendment approval, a prerequisite lands, or public checks/head change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152842,6 +152842,17 @@
           "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2",
           "https://github.com/tamird/gvisor/commit/46b649287"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
+        "head": "b8b3ad7289baa3db26b3d274bdff5c52d64f6a8f",
+        "url": "https://github.com/tamird/gvisor/commit/b8b3ad728",
+        "requestedAt": "2026-12-14T22:42:14.540028+00:00",
+        "title": "Amend #18648 to fix LLVM CI failures",
+        "summary": "Approve the standalone correction for the red LLVM PR?",
+        "body": "The amendment folds in the Buildifier and syscall compilation fixes. All 904 NoGo targets passed. Both race binaries linked with the explicit AMD64 platform. Clang-tidy passed with #18314 and all seven initial unit failures passed in focused reruns with their applicable prerequisites. Standalone CI may still fail until those prerequisite changes land.\n\n```sh\ngit range-diff cefe09cb9e^! b8b3ad7289^!\n```\n\nhttps://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2\nhttps://github.com/gvisor/gvisor/pull/18314"
       }
     },
     {
@@ -153068,7 +153079,7 @@
         "sourceHead": "83ec7ff25b1f84fee67befc85344d76dcaa213af",
         "observedAt": "2026-12-14T22:37:19.011252+00:00",
         "disposition": "One Bazel test ran all three runsc do smoke cases on AMD64 and ARM64 remote workers. On the Linux coordinator, the direct Bazel command and the Make path with an explicit staged runtime passed.",
-        "nextAction": "Carry the single migration commit forward once #17861 supplies the shared worker requirement. Verify it on the resulting integration base and exercise the GitHub-hosted workflow before publication.",
+        "nextAction": "Handle SUDO_UID=0 for an already-root local caller before delivery. Carry the migration forward once #17861 supplies the shared worker requirement and verify the GitHub-hosted workflow.",
         "recheckCondition": "The worker-requirements PR or suitable integration base changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af",
