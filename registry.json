@@ -59524,9 +59524,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T15:58:59.399471+00:00",
-        "disposition": "TCP unit and end-to-end suites passed on AMD64 and ARM64 at candidate 3666c699af. ARM64 used c86404d2b1, which only carries the existing RBE configuration. Review corrected the oldest-segment timer during partial retransmission and kept restore under the manual test clock.",
-        "nextAction": "Consume the pinned same-source control of the existing netstack throughput benchmark with only its link mode changed to software GSO. The Firecracker admission smoke ran all four rows on CPUs 2–3 without external benchmark packages.",
+        "observedAt": "2026-12-14T16:04:36.847414+00:00",
+        "disposition": "AMD64 and ARM64 TCP units and end-to-end tests passed at 3666c699af. On AMD64, 24 matched pairs for the stable unbatched software-GSO variants showed no significant difference with RACK on or off. Same-source batched differences reached 11.4%; no batched A/B was run.",
+        "nextAction": "Keep the validated fork candidate and reuse the unbatched result. Admit a changed batched measurement setup before another comparison, and keep full network performance and exact source review open.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59536,7 +59536,10 @@
           "https://app.buildbuddy.io/invocation/862395ce-3762-45b6-bd2e-daf332f03318",
           "https://app.buildbuddy.io/invocation/962cfb5f-b164-47ef-a7f3-bd3f8ab5d1d5",
           "https://app.buildbuddy.io/invocation/9a249c54-a3b4-49a9-9e5c-7d7bbc2fa829",
-          "https://app.buildbuddy.io/invocation/832c1d19-a21e-4fc9-b128-82d15569e980"
+          "https://app.buildbuddy.io/invocation/832c1d19-a21e-4fc9-b128-82d15569e980",
+          "https://app.buildbuddy.io/invocation/141bb7b6-d554-4d9c-a084-c75e7a78d88a",
+          "https://app.buildbuddy.io/invocation/e3bb3a33-44c7-4e84-bc89-c98f22cfb27e",
+          "https://app.buildbuddy.io/invocation/04cde501-fd2b-44fc-8b26-f743555fa4d6"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59549,7 +59552,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "The current software-GSO A/A run completes or the benchmark source changes."
+        "recheckCondition": "A concrete change addresses batched timing variance or the production candidate changes."
       }
     },
     {
@@ -135780,7 +135783,7 @@
       "repo": "google/gvisor",
       "number": 17861,
       "group": "analysis",
-      "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
+      "head": "4890f04451242192df203a4e5cdceb4d4f568b1a",
       "title": "Declare unit test capability requirements",
       "url": "https://github.com/google/gvisor/pull/17861",
       "status": "open",
@@ -135790,8 +135793,8 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "4890f04451242192df203a4e5cdceb4d4f568b1a",
         "mergeable": "MERGEABLE",
-        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
-        "nextAction": "Root owns capability prerequisite source/review. Follow Milan’s existing #17832 policy agreement and retained Trantoji request; patch-equivalent rebase resolves conflict only, no duplicate branch/rebase/outreach or merge.",
+        "disposition": "GitHub confirms 4890f0445 is mergeable. The rebase retained the capability helper and upstream freestanding executable export. Milan’s #17832 policy objection remains active, with Milan and Trantoji requested.",
+        "nextAction": "Follow the #17832 policy discussion and review responses on the current head.",
         "recheckCondition": "Substantive maintainer policy/source feedback or actual native CI/review change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17861",
@@ -135804,7 +135807,8 @@
           "https://github.com/tamird/gvisor/actions/runs/45744623939",
           "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7181347352",
           "https://buildkite.com/gvisor/first-pass/builds/2984#01a215cd-8c5f-4dbc-8386-2ac8d1b8e9d7",
-          "https://github.com/google/gvisor/pull/17861#issuecomment-7527921931"
+          "https://github.com/google/gvisor/pull/17861#issuecomment-7527921931",
+          "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7527921931"
         ],
         "attentionDispositions": [
           {
@@ -135829,7 +135833,7 @@
             }
           }
         ],
-        "observedAt": "2026-12-08T19:05:59.814959+00:00",
+        "observedAt": "2026-12-14T16:04:36.847414+00:00",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
