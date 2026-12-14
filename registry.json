@@ -152345,19 +152345,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
-        "nextAction": "Resolve runsc staging versus the AppArmor /proc write deny at its owning boundary. Verify whether the pinned OCI read-only /proc/fs mask permits a narrow safe exception; otherwise move gofer staging outside /proc with the same security invariants. Review the chosen design and affected runsc callers before another Spot smoke. Keep GPU admission separate.",
+        "nextAction": "Investigate the shared gofer staging failure in runsc/cmd/sandboxsetup/gofer_mount.go with the existing worker confinement. Both device tests now have a concrete failing operation.",
         "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
         "observedAt": "2026-12-13T22:11:16.382Z",
         "gpuPreflight": {
           "owner": "root",
-          "observedAt": "2026-12-14T00:21:40.658785+00:00",
+          "observedAt": "2026-12-14T00:29:22.514727+00:00",
           "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
           "qualification": "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691",
-          "state": "The us-west1-a L4 Spot worker registered under the revised 256-port NAT configuration. The standalone input probe timed out without a worker task in the serial log. One fresh native BuildBuddy CUDA test did stage its inputs and ran remotely, passed all three device-node checks, then failed during runsc sandbox startup before vectorAdd ran. Console output includes VFS: Mount too revealing at test time; the sandbox log was not retained.",
+          "state": "With 256 NAT ports, a second native run reached CUDA test execution. The retained log shows the gofer fails creating /proc/fs/proc with permission denied. The sandbox then reads an empty mounts document and exits before vectorAdd. This is the same gofer staging step reached by the KVM diagnostic.",
           "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
           "image": "The pinned Ubuntu 24.04 GCE image v20261210 is READY. Noble Updates metadata lists NVIDIA userspace 580.196.07-0ubuntu0.24.04.1 and a matching GCE kernel module package for 7.0.0-1021-gcp. The exact driver ABI is supported by pilot source ebf59c2a98. The booted kernel of the pinned image remains unverified.",
-          "nextAction": "Retain bounded runsc sandbox logs on CUDA smoke failure and establish the startup error before changing the worker profile.",
-          "recheckCondition": "A diagnostic that identifies the sandbox startup failure; require a fresh remote CUDA vectorAdd pass before the full matrix.",
+          "nextAction": "Share the gofer staging investigation with the KVM pilot. Review a staging design that keeps the worker confinement and mounts private, then qualify both device tests.",
+          "recheckCondition": "A reviewed staging fix or new evidence that separates the device failures.",
           "references": [
             "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
             "https://docs.cloud.google.com/compute/docs/images/os-details",
@@ -152376,7 +152376,10 @@
           "natFix": "https://github.com/tamird/gvisor/commit/63a7216c9",
           "workflow": "https://app.buildbuddy.io/invocation/6f7533a6-5c33-431e-ac7b-f6dc4781cad3",
           "bazelInvocation": "https://app.buildbuddy.io/invocation/f45dc39f-5d9b-46c1-a498-0ab9084a66f3",
-          "previousBazelInvocation": "https://app.buildbuddy.io/invocation/63d19b6a-85dd-46b1-995a-ccdc15883473"
+          "previousBazelInvocation": "https://app.buildbuddy.io/invocation/63d19b6a-85dd-46b1-995a-ccdc15883473",
+          "diagnosticSource": "https://github.com/tamird/gvisor/commit/c01164c39a",
+          "diagnosticWorkflow": "https://app.buildbuddy.io/invocation/4a3987f2-6a31-4eaa-9b0b-01fa8f515988",
+          "diagnosticBazelInvocation": "https://app.buildbuddy.io/invocation/5c8d9485-0d6c-4a80-ae9c-7c1fc054064d"
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
@@ -152414,8 +152417,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "Follow Ayush and Lucas's requested reviews; address substantive feedback if either responds.",
-        "recheckCondition": "Either reviewer responds, required checks change, or the exact head changes.",
+        "nextAction": "Verify Ayush's suggested default regular-file readiness against Linux overlay poll and epoll behavior across copy-up. Use the existing syscall fixture where possible, then prepare the smaller amendment if it preserves the contract.",
+        "recheckCondition": "Linux and gVisor overlay poll/epoll comparison, or a changed PR head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
@@ -152424,7 +152427,8 @@
           "https://github.com/gvisor/gvisor/actions/runs/49122708115",
           "https://github.com/gvisor/gvisor/actions/runs/49122708166",
           "https://buildkite.com/gvisor/first-pass/builds/5552",
-          "https://app.buildbuddy.io/invocation/4bf7814b-481c-464e-b767-bc67926f950e"
+          "https://app.buildbuddy.io/invocation/4bf7814b-481c-464e-b767-bc67926f950e",
+          "https://github.com/gvisor/gvisor/pull/18627#discussion_r4904795351"
         ]
       }
     }
