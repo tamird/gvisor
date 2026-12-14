@@ -153068,22 +153068,23 @@
       "repo": "tamird/gvisor",
       "ref": "qualification/bazel-runsc-do-smoke",
       "title": "Run the runsc do smoke tests through Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/83ec7ff25b",
+      "url": "https://github.com/tamird/gvisor/commit/990aed0df",
       "group": "bazel",
       "status": "Qualified on the LLVM and RBE integration stack",
-      "summary": "One Bazel test ran all three runsc do smoke cases on AMD64 and ARM64 remote workers. On the Linux coordinator, the direct Bazel command and the Make path with an explicit staged runtime passed.",
-      "updatedAt": "2026-12-14T22:37:19.011252+00:00",
-      "head": "83ec7ff25b1f84fee67befc85344d76dcaa213af",
+      "summary": "AMD64 and ARM64 RBE, the direct Bazel caller, and the staged-runtime Make caller passed at 83ec7ff25. The only subsequent change treats SUDO_UID=0 as a root caller and uses the existing unprivileged fallback. All three cases passed with that path at 990aed0df.",
+      "updatedAt": "2026-12-14T22:45:04.187780+00:00",
+      "head": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
       "followup": {
         "owner": "root",
-        "sourceHead": "83ec7ff25b1f84fee67befc85344d76dcaa213af",
-        "observedAt": "2026-12-14T22:37:19.011252+00:00",
-        "disposition": "One Bazel test ran all three runsc do smoke cases on AMD64 and ARM64 remote workers. On the Linux coordinator, the direct Bazel command and the Make path with an explicit staged runtime passed.",
-        "nextAction": "Handle SUDO_UID=0 for an already-root local caller before delivery. Carry the migration forward once #17861 supplies the shared worker requirement and verify the GitHub-hosted workflow.",
+        "sourceHead": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
+        "observedAt": "2026-12-14T22:45:04.187780+00:00",
+        "disposition": "AMD64 and ARM64 RBE, the direct Bazel caller, and the staged-runtime Make caller passed at 83ec7ff25. The only subsequent change treats SUDO_UID=0 as a root caller and uses the existing unprivileged fallback. All three cases passed with that path at 990aed0df.",
+        "nextAction": "Carry the migration forward once #17861 supplies the shared worker requirement. Revalidate on that integration base and exercise the GitHub-hosted workflow before publication.",
         "recheckCondition": "The worker-requirements PR or suitable integration base changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af",
-          "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f"
+          "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f",
+          "https://app.buildbuddy.io/invocation/17da6ffa-e42d-4195-8f9e-ca827280acf2"
         ]
       },
       "evidence": [
@@ -153094,6 +153095,10 @@
         {
           "label": "ARM64 remote test",
           "url": "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f"
+        },
+        {
+          "label": "Exact revision with an already-root caller",
+          "url": "https://app.buildbuddy.io/invocation/17da6ffa-e42d-4195-8f9e-ca827280acf2"
         }
       ]
     }
