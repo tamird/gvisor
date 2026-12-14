@@ -402,7 +402,7 @@ func localAddress(addr ssa.Value, seen map[ssa.Value]struct{}) bool {
 	return true
 }
 
-// booleanValue resolves only constants and snapshots of known private locals.
+// booleanValue resolves constants and known values of evaluated loads.
 // Unknown conditions still require analysis of both successors.
 func (l *lockState) booleanValue(v ssa.Value) (bool, bool) {
 	switch x := l.bound(v).(type) {
@@ -419,6 +419,28 @@ func (l *lockState) booleanValue(v ssa.Value) (bool, bool) {
 		return value.boolean, value.knownBoolean
 	}
 	return false, false
+}
+
+// withBooleanLoad records the result of a branch for the load it tested.
+func (l *lockState) withBooleanLoad(v ssa.Value, result bool) *lockState {
+	load, ok := l.bound(v).(*ssa.UnOp)
+	for ok && load.Op == token.NOT {
+		result = !result
+		load, ok = l.bound(load.X).(*ssa.UnOp)
+	}
+	if !ok || load.Op != token.MUL {
+		return l
+	}
+	value, ok := l.loaded[load]
+	if !ok {
+		return l
+	}
+	next := l.fork()
+	next.modify()
+	value.boolean = result
+	value.knownBoolean = true
+	next.loaded[load] = value
+	return next
 }
 
 // loadKeyAndObject resolves loads from both SSA addresses and guard paths.
