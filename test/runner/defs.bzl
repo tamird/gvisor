@@ -1,5 +1,6 @@
 """Defines a rule for syscall test targets."""
 
+load("@with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms", "syscall_test_exec_properties")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
@@ -74,6 +75,8 @@ _runner_test = rule(
     implementation = _runner_test_impl,
 )
 
+_lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(Label("//tools:enable_lockdep"), True).build()
+
 def _syscall_test(
         test,
         platform,
@@ -101,6 +104,7 @@ def _syscall_test(
         in_sandbox_cgroup = "v1",
         requires_atime = False,
         add_host_random = False,
+        lockdep = False,
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -127,6 +131,9 @@ def _syscall_test(
         name += "_save_resume"
     if nftables:
         name += "_nftables"
+
+    if lockdep:
+        name += "_lockdep"
 
     # Apply all tags.
     if tags == None:
@@ -216,14 +223,28 @@ def _syscall_test(
     kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform))
 
     # Call the rule above.
-    _runner_test(
+    runner_test = _lockdep_runner_test if lockdep else _runner_test
+    runner_test(
         name = name,
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
         tags = tags,
-        **kwargs
+        **kwargs,
+    )
+
+def lockdep_syscall_test(test):
+    """Run the lockdep preflight with the default shared-filesystem runner."""
+    _syscall_test(
+        test = test,
+        platform = default_platform,
+        use_tmpfs = False,
+        tags = ["manual"],
+        debug = True,
+        file_access = "shared",
+        leak_check = True,
+        lockdep = True,
     )
 
 def all_platforms():
@@ -316,7 +337,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     if add_overlay:
@@ -342,7 +363,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     # Connected host sockets do not survive restore, so the save tests are
@@ -370,7 +391,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
     if not use_tmpfs:
         # Also test shared gofer access.
@@ -396,7 +417,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
     if add_fusefs:
         _syscall_test(
@@ -420,7 +441,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
 def syscall_test(
@@ -508,7 +529,7 @@ def syscall_test(
             one_sandbox = one_sandbox,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     syscall_test_variants(
@@ -536,7 +557,7 @@ def syscall_test(
         nftables = nftables,
         kvm_use_cpu_nums = kvm_use_cpu_nums,
         in_sandbox_cgroup = in_sandbox_cgroup,
-        **kwargs
+        **kwargs,
     )
 
     # Add save and save_resume variants to all other variants generated above.
@@ -572,7 +593,7 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
         # Add save resume variant to all other variants generated above.
@@ -601,5 +622,5 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
