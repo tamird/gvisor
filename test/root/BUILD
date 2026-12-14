@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools:defs.bzl", "go_library", "go_test", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -97,6 +97,20 @@ go_test(
         "@com_github_moby_sys_capability//:go_default_library",
         "@org_golang_x_sys//unix:go_default_library",
     ],
+)
+
+go_test(
+    name = "runsc_do_test",
+    srcs = ["runsc_do_test.go"],
+    data = ["//:release"],
+    exec_properties = requires_cap_sys_admin(),
+    pure = True,
+    # This test needs a privileged worker or an explicit sudo invocation.
+    tags = [
+        "manual",
+        "no-sandbox",
+    ],
+    deps = ["//pkg/test/testutil"],
 )
 
 go_test(
