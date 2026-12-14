@@ -152026,18 +152026,21 @@
       "followup": {
         "owner": "root",
         "sourceHead": "7146cb3d40763b013a4790ca78a57093177b4663",
-        "nextAction": "Run the regular-file case on an admitted Linux 6.3+ worker with mount namespace capability, then finish independent review and place the exact amendment decision on the tracker.",
-        "recheckCondition": "An eligible worker is available or the source or review changes.",
+        "nextAction": "Publish this exact amendment and reply to Ayush after approval.",
+        "recheckCondition": "Tamir approves the amendment or the PR head or review changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18313",
           "https://github.com/gvisor/gvisor/pull/18313#discussion_r4912169171",
           "https://github.com/gvisor/gvisor/pull/18313#discussion_r4912793226",
           "https://github.com/tamird/gvisor/commit/b80bd7b19d",
           "https://app.buildbuddy.io/invocation/23fa544c-da07-4c5a-9b63-51296d52fcfd",
-          "https://app.buildbuddy.io/invocation/c838f2ee-0c86-4977-83f4-f56e2daa5958"
+          "https://app.buildbuddy.io/invocation/c838f2ee-0c86-4977-83f4-f56e2daa5958",
+          "https://github.com/tamird/gvisor/commit/ea32c417d9868d2740386cf622e64b67c3aff46f",
+          "https://github.com/tamird/gvisor/actions/runs/49346946293",
+          "https://app.buildbuddy.io/invocation/fbc457c9-38dd-40fb-9911-6223d70e914e"
         ],
-        "observedAt": "2026-12-14T17:10:11.283891+00:00",
-        "disposition": "Ayush reported that an unrelated unbindable mount rejects a regular-file source. Fork candidate b80bd7b19 distinguishes the source mount from descendants and extends the existing file case. The owning mountinfo parser case passed. The managed driver runs kernel 5.15 and denies mount namespace creation, so the functional case remains unverified.",
+        "observedAt": "2026-12-14T17:30:09.152717+00:00",
+        "disposition": "The amended tree accepts a regular-file source beside an unrelated unbindable mount. The existing file test ran and passed on systrap and systrap-overlay on Linux 7.0; the mountinfo parser and container NoGo passed. Independent defensive and correctness review found no blockers.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
         "mergeable": "MERGEABLE"
       },
@@ -152184,7 +152187,19 @@
           "label": "Baseline create-time probe",
           "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "7146cb3d40763b013a4790ca78a57093177b4663",
+        "head": "ea32c417d9868d2740386cf622e64b67c3aff46f",
+        "url": "https://github.com/tamird/gvisor/commit/ea32c417d9868d2740386cf622e64b67c3aff46f",
+        "requestedAt": "2026-12-14T17:30:09.152717+00:00",
+        "title": "Amend #18313 for regular-file mount sources",
+        "summary": "The mount check now distinguishes the source mount from its descendants. Both systrap file variants, the mountinfo parser and container NoGo passed.",
+        "body": "An unrelated unbindable mount no longer prevents a regular-file source from being staged. The source mount’s own unbindable status is still checked. Reply to Ayush after publishing.",
+        "reviewCommand": "git range-diff 7146cb3d40^! ea32c417d9^!"
+      }
     },
     {
       "id": "pr:18342",
