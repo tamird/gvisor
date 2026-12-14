@@ -59513,13 +59513,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T15:00:22.069300+00:00",
-        "disposition": "The current-master port resolves three conflicts and reuses the current TCP restore fixture. AMD64 TCP unit and full end-to-end targets passed at 6f814b35ed; the unit result was cached.",
-        "nextAction": "Review the port’s partial-send accounting with upstream delayed ACK, retransmit metrics and timer changes. Qualify the remaining architecture and measure the normal send hot path before upstream review.",
+        "observedAt": "2026-12-14T15:08:25.675767+00:00",
+        "disposition": "TCP unit and end-to-end suites passed on AMD64 and ARM64 at candidate 3666c699af. ARM64 used c86404d2b1, which only carries the existing RBE configuration. Review corrected the oldest-segment timer during partial retransmission and kept restore under the manual test clock.",
+        "nextAction": "Find a quieter controlled benchmark setup for the normal TCP send path. The six same-source pairs varied by up to 11.6% with batching; the host-GSO benchmark also cannot measure software segmentation directly. Keep the port on the fork pending stable performance evidence and exact source review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
-          "https://app.buildbuddy.io/invocation/c7af3611-4199-472c-a094-0dc50b8c6d45"
+          "https://app.buildbuddy.io/invocation/c7af3611-4199-472c-a094-0dc50b8c6d45",
+          "https://github.com/tamird/gvisor/commit/3666c699af",
+          "https://app.buildbuddy.io/invocation/b8f7619b-df9f-4ebe-ac9e-5265deae2396",
+          "https://app.buildbuddy.io/invocation/862395ce-3762-45b6-bd2e-daf332f03318",
+          "https://app.buildbuddy.io/invocation/962cfb5f-b164-47ef-a7f3-bd3f8ab5d1d5"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59532,7 +59536,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Independent review or remaining qualification produces a result."
+        "recheckCondition": "A changed benchmark setup addresses the batching variability or new review changes the candidate."
       }
     },
     {
