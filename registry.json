@@ -153141,8 +153141,8 @@
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image.",
-        "nextAction": "Root checks build-only coverage for the fork lane replacement.",
+        "disposition": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image. The wildcard also selected six build-only C++ binaries outside the suite. Fork 9ed481755 adds the five roots explicitly; sigaltstack_check is a dependency of sigaltstack_test. The actual Make command analyzed 1,207 targets with --nobuild.",
+        "nextAction": "Root verifies the separate standalone RBE build and retains representative runtime results. Full lane execution is a separate gate.",
         "recheckCondition": "#18664 review or build-only coverage result.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
@@ -153152,7 +153152,10 @@
           "https://app.buildbuddy.io/invocation/f3ecb223-2ceb-44a7-b63f-49bef4da10b4",
           "https://app.buildbuddy.io/invocation/76d48b41-aa0d-427a-ad7c-e3f89bfdddbc",
           "https://app.buildbuddy.io/invocation/e054fc92-c554-460f-a299-caf8f61a9725",
-          "https://github.com/tamird/gvisor/commit/8f273905a"
+          "https://github.com/tamird/gvisor/commit/8f273905a",
+          "https://app.buildbuddy.io/invocation/dd47ed96-d1a2-4b81-be4f-3cd9909220d8",
+          "https://github.com/tamird/gvisor/commit/9ed481755",
+          "https://app.buildbuddy.io/invocation/5a640dd8-0a44-4cae-983c-2340d7ec351a"
         ]
       },
       "evidence": [
