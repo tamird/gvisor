@@ -34505,14 +34505,14 @@
       "url": "https://github.com/tamird/gvisor/commit/fa1b424ff",
       "group": "bazel",
       "status": "Agent work",
-      "updatedAt": "2026-12-05T06:41:26.423037+00:00",
+      "updatedAt": "2026-12-14T22:57:48.621168+00:00",
       "summary": "Bazel assembles the image, including the nine C helpers, accounts and networking tools. With the proposed rules_distroless fix and the Ubuntu signing key, the image listed all 64 installed packages on each architecture. The account and tool checks passed on native AMD64 and emulated ARM64. The runtime result covers 25 AMD64 cases. The separate 350-entry license audit covers the module configuration with rules_distroless 0.9.4.",
       "followup": {
         "owner": "root",
         "sourceHead": "fa1b424ffda1cecb818adffcaf46cfd3e0fb0028",
-        "observedAt": "2026-12-08T09:15:37.012Z",
+        "observedAt": "2026-12-14T22:57:48.621168+00:00",
         "disposition": "Full signed image contexts built via BuildBuddy RBE with hermetic LLVM/musl on both architectures. Both package and filesystem layers match the qualified references byte for byte; all nine recompiled helpers differ on both architectures. AMD64 6cc4972e0 context SHA256 2218e3b7da6677740679b7dca5fa1768b3adb487fda3fbdb8ed158c16279c2ab. ARM64 ff46d0ad5 context SHA256 a18b8323b5ee0d6bdbca8c71be5d8ca690c2d67d07371682ad170a88c787a3b7. The pinned supplier musl fallback recovered ARM64 from a primary-host timeout. Runtime checks reused the output archives by digest. Hosted BuildBuddy could start and stop its existing Docker daemon. Image tool and rewind-directory smoke passed on AMD64 runc and ARM64 QEMU user mode under runc; the AMD64 systrap HostSocketConnect and filtered integration targets passed. The filtered target log has no case-level checkpoint detail.",
-        "nextAction": "Root waits for the rules_distroless release containing #294. Reuse the exact image archives and runtime evidence on unchanged inputs; rerun relevant checks if the release changes package or build outputs.",
+        "nextAction": "Use the retained fork overlay 767a160fb for downstream work while #294 is in review. Its only change is the reviewed supplier pin. Both RBE package layers contain 64 dpkg entries. Compare the tar digests with the retained runtime-tested archives before reusing that evidence, and reconcile the supplier release or carried patch for upstream delivery.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294",
           "https://github.com/tamird/gvisor/actions/runs/41540964289/artifacts/13186473194",
@@ -34531,7 +34531,10 @@
           "https://app.buildbuddy.io/invocation/67b4cb40-cff4-403e-aca7-edd3cbbe5fea",
           "https://app.buildbuddy.io/invocation/9b3abcf7-a464-4e9d-8997-810c51e788e4",
           "https://app.buildbuddy.io/invocation/5d07b0fa-0c67-4573-bbca-4ebbf575c5d4",
-          "https://app.buildbuddy.io/invocation/5fa30e49-9119-4d93-a7af-02419c04d562"
+          "https://app.buildbuddy.io/invocation/5fa30e49-9119-4d93-a7af-02419c04d562",
+          "https://github.com/tamird/gvisor/commit/767a160fb",
+          "https://app.buildbuddy.io/invocation/f10fd4b2-b0d7-4ccf-ad76-534a6b2acc51",
+          "https://app.buildbuddy.io/invocation/eda385f4-b941-4182-b23d-dc2ff04eadfe"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -34545,7 +34548,7 @@
           "owner": "root"
         },
         "technicalOwner": "Image workstream owner",
-        "recheckCondition": "Containing supplier release, substantive reviewer feedback, or changed image inputs.",
+        "recheckCondition": "The supplier review changes, a containing release lands, or layer correspondence is verified.",
         "supplierReleaseGate": {
           "owner": "root",
           "headPrefix": "af1089c91c",
@@ -34555,7 +34558,7 @@
           "nativeReviewers": "None listed",
           "existingOutreach": "SandyChapman requested loosebazooka/thesayyn on Dec1",
           "releaseGate": "BCR latest0.9.4; wait for actual merge and containing release",
-          "nextAction": "Existing supplier review/merge then release; no duplicate outreach, patch or qualification."
+          "nextAction": "Follow the pending #294 amendment review. Downstream package-layer qualification can proceed on the fork pin."
         }
       },
       "evidence": [
@@ -34730,6 +34733,18 @@
         {
           "label": "Source verification requires the Ubuntu archive key",
           "url": "https://github.com/tamird/gvisor/actions/runs/41527211267/artifacts/13180720807"
+        },
+        {
+          "label": "Reviewed supplier pin in the existing qualification overlay",
+          "url": "https://github.com/tamird/gvisor/commit/767a160fb"
+        },
+        {
+          "label": "AMD64 package layer from 767a160fb, 64 dpkg entries",
+          "url": "https://app.buildbuddy.io/invocation/f10fd4b2-b0d7-4ccf-ad76-534a6b2acc51"
+        },
+        {
+          "label": "ARM64 package layer from 767a160fb, 64 dpkg entries",
+          "url": "https://app.buildbuddy.io/invocation/eda385f4-b941-4182-b23d-dc2ff04eadfe"
         }
       ],
       "refinement": {
