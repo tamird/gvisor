@@ -346,24 +346,21 @@ func (vfs *VirtualFilesystem) MountDisconnected(ctx context.Context, creds *auth
 
 // attachTreeLocked attaches the mount tree at mnt to mp and propagates the mount to mp.mount's
 // peers and followers. This method consumes the reference on mp. It is analogous to
-// fs/namespace.c:attach_recursive_mnt() in Linux. The mount point mp must have its dentry locked
-// before calling attachTreeLocked.
+// fs/namespace.c:attach_recursive_mnt() in Linux.
 //
 // If tryMove is set to true, mnt is detached from its parent mount before performing the attach
 // operation.
 //
-// The dentry lock is consumed on both success and failure. checklocks cannot
-// express lockMountpoint's success-only acquisition or preserve the lock's
-// identity through all VirtualDentry copies and cleanup callbacks.
-//
 // +checklocks:vfs.mountMu
+// +checklocksrelease:mp.dentry.mu
 func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, mp VirtualDentry, tryMove bool) error {
-	cleanup := cleanup.Make(func() {
-		vfs.cleanupGroupIDs(mnt.submountsLocked()) // +checklocksforce
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
-	})
-	defer cleanup.Clean()
+	abort := true
+	defer func() {
+		if abort {
+			vfs.cleanupGroupIDs(mnt.submountsLocked())
+			vfs.unlockMountpoint(mp)
+		}
+	}()
 	// This is equivalent to checking for SB_NOUSER in Linux, which is set on all
 	// anon mounts and sentry-internal filesystems like pipefs.
 	if mp.mount.neverConnected() {
@@ -393,7 +390,7 @@ func (vfs *VirtualFilesystem) attachTreeLocked(ctx context.Context, mnt *Mount, 
 			return err
 		}
 	}
-	cleanup.Release()
+	abort = false
 
 	if mp.mount.isShared {
 		for _, m := range mnt.submountsLocked() {
@@ -502,16 +499,15 @@ func (vfs *VirtualFilesystem) ConnectMountAt(ctx context.Context, creds *auth.Cr
 	defer vfs.unlockMounts(ctx)
 	mp, err := vfs.lockMountpoint(vd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
 	if mp.mount.neverConnected() || mp.mount.umounted {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
+		vfs.unlockMountpoint(mp)
 		return linuxerr.EINVAL
 	}
 	if mp.dentry == mnt.root {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp)
+		vfs.unlockMountpoint(mp)
 		return linuxerr.EBUSY
 	}
 	return vfs.attachTreeLocked(ctx, mnt, mp, false)
@@ -588,13 +584,15 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 	targetCleanup.Release()
 	mp, err := vfs.lockMountpoint(targetVd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
-	mpCleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
-	})
-	defer mpCleanup.Clean()
+	releaseMountpoint := true
+	defer func() {
+		if releaseMountpoint {
+			vfs.unlockMountpoint(mp)
+		}
+	}()
 
 	// Is the source mount in our mount namespace?
 	if vfs.validInMountNS(ctx, sourceMnt) {
@@ -636,27 +634,23 @@ func (vfs *VirtualFilesystem) MoveMountAt(ctx context.Context, creds *auth.Crede
 		}
 	}
 
-	mpCleanup.Release()
+	releaseMountpoint = false
 	return vfs.attachTreeLocked(ctx, sourceVd.mount, mp, true /* tryMove */)
 }
 
-// lockMountpoint returns VirtualDentry with a locked Dentry. If vd is a
+// lockMountpoint returns a VirtualDentry with a locked Dentry. If vd is a
 // mountpoint, the method returns a VirtualDentry with a locked Dentry that is
 // the top most mount stacked on that Dentry. This method consumes a reference
-// on vd and returns a VirtualDentry with an extra reference. It is analogous to
-// fs/namespace.c:do_lock_mount() in Linux.
-//
-// On failure no dentry lock is held. checklocks cannot express this
-// success-only returned-lock effect or track the changing dentry through vd.
+// on vd and returns a VirtualDentry with an extra reference, including on
+// error. It is analogous to fs/namespace.c:do_lock_mount() in Linux.
 //
 // +checklocks:vfs.mountMu
-func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (VirtualDentry, error) {
+// +checklocksacquire:mp.dentry.mu
+func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (mp VirtualDentry, err error) {
 	vd.dentry.mu.Lock()
 	for {
 		if vd.mount.umounted || vd.dentry.dead {
-			vd.dentry.mu.Unlock()
-			vfs.delayDecRef(vd)
-			return VirtualDentry{}, linuxerr.ENOENT
+			return vd, linuxerr.ENOENT
 		}
 		// vd might have been mounted over between vfs.GetDentryAt() and
 		// vfs.mountMu.Lock().
@@ -685,6 +679,15 @@ func (vfs *VirtualFilesystem) lockMountpoint(vd VirtualDentry) (VirtualDentry, e
 		vd.dentry.mu.Lock()
 	}
 	return vd, nil
+}
+
+// unlockMountpoint releases the dentry lock and schedules the reference drop.
+//
+// +checklocks:vfs.mountMu
+// +checklocksrelease:mp.dentry.mu
+func (vfs *VirtualFilesystem) unlockMountpoint(mp VirtualDentry) {
+	mp.dentry.mu.Unlock()
+	vfs.delayDecRef(mp)
 }
 
 // CloneMountAt returns a new mount with the same fs, specified root and
@@ -883,13 +886,15 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	targetVd.IncRef() // consumed by lockMountpoint
 	mp, err := vfs.lockMountpoint(targetVd)
 	if err != nil {
+		vfs.unlockMountpoint(mp)
 		return err
 	}
-	cleanup := cleanup.Make(func() {
-		mp.dentry.mu.Unlock()
-		vfs.delayDecRef(mp) // +checklocksforce
-	})
-	defer cleanup.Clean()
+	releaseMountpoint := true
+	defer func() {
+		if releaseMountpoint {
+			vfs.unlockMountpoint(mp)
+		}
+	}()
 	// sourceVd.mount must not be umounted, regardless of the filesystem type
 	if sourceVd.mount.umounted {
 		return linuxerr.EINVAL
@@ -917,7 +922,7 @@ func (vfs *VirtualFilesystem) BindAt(ctx context.Context, creds *auth.Credential
 	if err != nil {
 		return err
 	}
-	cleanup.Release()
+	releaseMountpoint = false
 
 	vfs.delayDecRef(clone)
 	clone.locked = false
@@ -1751,12 +1756,17 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	defer vfs.unlockMounts(ctx)
 	putOld, err := vfs.lockMountpoint(putOldVd)
 	if err != nil {
+		vfs.unlockMountpoint(putOld)
 		return
 	}
 	vfs.delayDecRef(putOld)
 
-	cleanup := cleanup.Make(func() { putOld.dentry.mu.Unlock() })
-	defer cleanup.Clean()
+	unlockPutOld := true
+	defer func() {
+		if unlockPutOld {
+			putOld.dentry.mu.Unlock()
+		}
+	}()
 	// Neither new_root nor put_old can be on the same mount as the current
 	// root mount.
 	if newRoot.mount == oldRoot.mount || putOld.mount == oldRoot.mount {
@@ -1800,7 +1810,7 @@ func (vfs *VirtualFilesystem) PivotRoot(ctx context.Context, creds *auth.Credent
 	if putOld.mount.root == putOld.dentry && putOld.mount.isShared {
 		return newRoot, oldRoot, linuxerr.EINVAL
 	}
-	cleanup.Release()
+	unlockPutOld = false
 
 	vfs.mounts.seq.BeginWrite()
 	mp := vfs.disconnectLocked(newRoot.mount)
