@@ -20752,11 +20752,19 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
-      "summary": "Public #15634 still conflicts. Fork revision 7a2259894 is the previously measured, API-preserving patch rebased unchanged. Both architectures also passed the focused alternative repair; that variant is superseded. The measured patch remains held on lossy throughput (-2.99% by benchstat; paired interval -5.025% to +1.042%).",
+      "updatedAt": "2026-12-14T19:24:02.469518+00:00",
+      "summary": "Public head f11f74a174 conflicts. Fork probe 10df21ecd1 preserves upstream's lazy SACK tree and uses the current GSO predicate; all four focused AMD64 TCP/SACK/RACK targets passed. The probe changes the scoreboard API relative to the previously measured API-preserving 7a2259894, which remains held on lossy throughput (−2.99% by benchstat; paired interval −5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
+        {
+          "label": "Current-base fork probe 10df21ecd1",
+          "url": "https://github.com/tamird/gvisor/commit/10df21ecd1"
+        },
+        {
+          "label": "AMD64 current-base conflict probe: four TCP/SACK/RACK targets passed",
+          "url": "https://app.buildbuddy.io/invocation/c1390db1-b629-4c64-9254-82b91974672d"
+        },
         {
           "label": "Published amendment diff from 7d7f55233 to f96afe457",
           "url": "https://github.com/tamird/gvisor/compare/7d7f55233...f96afe457"
@@ -21325,7 +21333,7 @@
         "priorOwner": "netstack owner",
         "historicalOutreachClockHead": "679d14eed77a4ce6029065d88248c8ce0902c270"
       },
-      "recheckCondition": "A concrete loss-recovery change or measurement-control defect, a public source change, or a changed PacketImpact worker prerequisite."
+      "recheckCondition": "Netstack owner: carry the measured API-preserving variant forward only when a concrete loss-recovery change or a better measurement control can resolve the throughput hold. Use the focused fork run as integration evidence."
     },
     {
       "id": "pr:15618",
