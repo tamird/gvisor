@@ -122338,7 +122338,7 @@
       "repo": "google/gvisor",
       "number": 17457,
       "ref": "proposal/docs-native-linux-install",
-      "head": "09939ef4109b8188efaa18d77638ef39699b3d45",
+      "head": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
       "title": "Lead the Linux installation guide with the Bazel archive",
       "url": "https://github.com/google/gvisor/pull/17457",
       "group": "bazel",
@@ -122389,10 +122389,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "09939ef4109b8188efaa18d77638ef39699b3d45",
-        "observedAt": "2026-12-07T14:39:45+00:00",
-        "disposition": "First Pass 4242, DCO and all applicable GitHub checks passed after the patch-equivalent refresh. Milan’s review on recommending native Bazel remains open.",
-        "nextAction": "Follow Milan’s response to the existing review discussion. The builder image cleanup also depends on the default LLVM compiler transition.",
+        "sourceHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
+        "observedAt": "2026-12-14T14:52:53.360503+00:00",
+        "disposition": "GitHub confirms the rebased head is mergeable. The README retains the Linux 5.9 minimum from #18612. Milan’s three documentation findings remain open.",
+        "nextAction": "Verify native-build prerequisites for Debian and Ubuntu, then prepare the documentation revision for source review. Follow native CI on d383856d9c.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17457#issuecomment-6797781489",
           "https://github.com/google/gvisor/pull/17457#pullrequestreview-5854594654",
@@ -122404,7 +122404,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1581#01a1eae4-3cbd-4069-917e-fa4c3c346942"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Milan responds, another maintainer reviews, or the PR state changes.",
+        "recheckCondition": "Targeted prerequisite verification finishes, native CI completes, or a reviewer responds.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -122429,12 +122429,10 @@
             }
           }
         ],
-        "stage": "Required CI passed; maintainer review pending",
+        "stage": "Conflict cleared; documentation feedback and refreshed CI pending",
         "latestRefresh": {
-          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/4242",
-          "notice": "https://github.com/gvisor/gvisor/pull/17457#issuecomment-7485010922",
-          "rangeDiff": "git range-diff be26d2b54^! 09939ef41^!",
-          "firstPassState": "SUCCESS"
+          "notice": "https://github.com/gvisor/gvisor/pull/17457#issuecomment-7703079909",
+          "rangeDiff": "git range-diff 09939ef410^! d383856d9c^!"
         }
       },
       "settledReviews": [
