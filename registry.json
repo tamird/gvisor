@@ -140803,9 +140803,9 @@
         "owner": "root",
         "sourceHead": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
         "observedAt": "2026-12-14T18:09:31.185973+00:00",
-        "disposition": "File-only removal was declined. Preserve cleanup.Make while investigating analyzer support or a codebase-wide removal.",
-        "nextAction": "Assess sound modeling of Clean, Release, Add and callback escape. Report feasibility before revising the mount source.",
-        "recheckCondition": "Analyzer design or feasibility evidence changes.",
+        "disposition": "Mount-only removal was declined. There are 103 cleanup.Make calls across 65 Go files. Checklocks executes deferred calls at SSA RunDefers, but #16868 models callbacks invoked at the wrapper call, not callbacks stored and later cancelled or invoked. Cleanup pointers also cross function boundaries in existing kernel and benchmark code.",
+        "nextAction": "Implement callback-list tracking for local cleanup objects through Make, Add, Clean and Release, including alias and escape handling. Reuse deferred-call analysis and test invocation order, cancellation and conservative escape handling before changing mount callers.",
+        "recheckCondition": "Local cleanup model passes fixtures and verifies the original mount cleanup paths.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
           "https://app.buildbuddy.io/invocation/f057a912-cc9f-4110-ad0d-2e2b60b938c3",
