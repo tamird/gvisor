@@ -84956,7 +84956,7 @@
       "group": "analysis",
       "status": "Open; CI and reviews pending",
       "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "First Pass NoGo failed on 2c8f52366. Clean lisafs NoGo passed on its exact parent and failed on the PR head. An experiment that skips invalidation after recognized lock calls clears lisafs; it needs a sound rule for concurrent writes before publication.",
+      "summary": "First Pass exposed lisafs false positives on the public head. The fork amendment uses the same local node pointer to lock and operate, preserving reference ownership and lock order. LisaFS NoGo and three unit targets passed; independent review found no blocker.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85311,7 +85311,7 @@
       "followup": {
         "owner": "root",
         "disposition": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
-        "nextAction": "Preserve caller-local captured cell identities across calls that cannot mutate them, while retaining invalidation for escaping cells. Qualify existing callback fixtures and lisafs NoGo.",
+        "nextAction": "Publish after Tamir approves the exact amendment.",
         "sourceHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "evidence": [
@@ -85319,10 +85319,12 @@
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4912230916",
           "https://buildkite.com/gvisor/first-pass/builds/5657",
           "https://app.buildbuddy.io/invocation/24d4a65a-8982-484a-a82d-a815209f6004",
-          "https://app.buildbuddy.io/invocation/b7b6ca76-6a0f-4730-bb2f-1fe607c2c799"
+          "https://app.buildbuddy.io/invocation/b7b6ca76-6a0f-4730-bb2f-1fe607c2c799",
+          "https://app.buildbuddy.io/invocation/39d48fd2-93dc-46f5-b5d5-97ddb2537ad3",
+          "https://app.buildbuddy.io/invocation/8b720acf-c42e-4836-875e-282debda23de"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A candidate passes the callback fixtures and affected NoGo suite.",
+        "recheckCondition": "Tamir approves the candidate or the upstream head changes.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
@@ -85633,7 +85635,19 @@
           "dco": "Signed-off-by trailer added to the published same-tree amendment"
         }
       },
-      "recheckCondition": "Checks finish or review arrives."
+      "recheckCondition": "Checks finish or review arrives.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
+        "head": "54371939ec93df1e2a22a7980bdb7c51b2dda06a",
+        "url": "https://github.com/tamird/gvisor/commit/54371939ec93df1e2a22a7980bdb7c51b2dda06a",
+        "requestedAt": "2026-12-14T13:52:53.674623+00:00",
+        "title": "Review the #16868 LisaFS follow-up",
+        "summary": "Use the same local node pointer for locking and protected operations in mount, unlink and rename.",
+        "body": "LisaFS NoGo and the connection, FD and node tests passed. Independent review found no change to lock order or reference ownership.",
+        "reviewCommand": "git range-diff 2c8f52366^! 54371939ec^!"
+      }
     },
     {
       "id": "branch:go-helper-images",
