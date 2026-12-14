@@ -84118,12 +84118,12 @@
       "repo": "google/gvisor",
       "number": 16828,
       "ref": "proposal/network-pcap-setup",
-      "head": "a85528dd1a58ea2212e68a9ea651b63e266009b8",
+      "head": "f3610635c821eb19eb9fea76452edbc0f974bc57",
       "title": "Share packet capture across runsc network interfaces",
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:48.755399+00:00",
+      "updatedAt": "2026-12-14T01:09:34.205603+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -84230,10 +84230,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "a85528dd1a58ea2212e68a9ea651b63e266009b8",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The contributor approved the amendment and it is published at 6be2cebcb.",
-        "nextAction": "Await maintainer review of the revised source. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source a85528dd1a58ea2212e68a9ea651b63e266009b8; observed 2026-11-17T19:29:29.454062+00:00): build 1500 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
+        "observedAt": "2026-12-14T01:09:34.205603+00:00",
+        "disposition": "Verified patch-equivalent rebase published with DCO. It preserves master’s netip conversions and proxy RecvMMsg fix. Independent comparisons and both affected package test targets passed. The prior First Pass quota failure belonged to the superseded head.",
+        "nextAction": "Follow First Pass for the exact published head and the existing carzh and fvoznika review requests.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42853172872/artifacts/13780519983",
           "https://github.com/tamird/gvisor/actions/runs/42849969524/artifacts/13781021188",
@@ -84245,33 +84245,15 @@
           "https://github.com/tamird/gvisor/commit/6be2cebcbfba1bb1275ae5b798ac2ee1b27136dc",
           "https://github.com/tamird/gvisor/commit/a85528dd1a58ea2212e68a9ea651b63e266009b8",
           "https://buildkite.com/gvisor/first-pass/builds/1500",
-          "https://buildkite.com/gvisor/first-pass/builds/1500#01a1ead5-77df-4e5b-b5ef-ac726e31ac2c"
+          "https://buildkite.com/gvisor/first-pass/builds/1500#01a1ead5-77df-4e5b-b5ef-ac726e31ac2c",
+          "https://github.com/tamird/gvisor/commit/f3610635c8",
+          "https://app.buildbuddy.io/invocation/71b89aff-4d27-44d0-8bb3-b05755a1d503",
+          "https://app.buildbuddy.io/invocation/bc822223-ea1f-4e4f-9f87-b6cda157354d",
+          "https://github.com/gvisor/gvisor/pull/16828#issuecomment-7684261173"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1500: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1500#01a1ead5-77df-4e5b-b5ef-ac726e31ac2c"
-            ],
-            "binding": {
-              "sourceHead": "a85528dd1a58ea2212e68a9ea651b63e266009b8",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxyPRcQ",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1500",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ]
+        "recheckCondition": "An exact-head First Pass or review result, or a new conflict.",
+        "attentionDispositions": []
       },
       "dcoAmendment": {
         "oldHead": "6be2cebcbfba1bb1275ae5b798ac2ee1b27136dc",
