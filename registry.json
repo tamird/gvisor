@@ -20780,11 +20780,15 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-14T20:00:12.251610+00:00",
+      "updatedAt": "2026-12-14T20:10:15.954074+00:00",
       "summary": "Public head f11f74a174 conflicts. Fork probe 10df21ecd1 preserves upstream's lazy SACK tree and uses the current GSO predicate; all four focused AMD64 TCP/SACK/RACK targets passed. The probe changes the scoreboard API relative to the previously measured API-preserving 7a2259894, which remains held on lossy throughput (−2.99% by benchstat; paired interval −5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
+        {
+          "label": "Split fork tip with unchanged combined production files",
+          "url": "https://github.com/tamird/gvisor/commit/af5c83ffa"
+        },
         {
           "label": "Fernando asks for a reviewable split",
           "url": "https://github.com/gvisor/gvisor/pull/15634#issuecomment-7567083475"
@@ -20954,10 +20958,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fernando requests a smaller review unit. Packet credit and RACK delivery observations are the two behaviors mixed by the current SACK walk. The throughput hold remains.",
+        "disposition": "Fernando requested a split. The independent PSH correction is extracted and qualified on the fork. The stacked tip has identical production files to the prior current-base probe. The packet-credit and RACK delivery changes still share the SACK walk, and the lossy-throughput hold remains.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
-        "observedAt": "2026-12-14T20:00:12.251610+00:00",
-        "nextAction": "Check whether independent packet credit and RACK delivery changes can each preserve their invariants and existing test coverage before replying with a concrete split.",
+        "observedAt": "2026-12-14T20:10:15.954074+00:00",
+        "nextAction": "Review the standalone PSH correction separately. Find a buildable split of the remaining packet-credit and RACK delivery changes without weakening the throughput gate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -21003,7 +21007,7 @@
           "https://github.com/tamird/gvisor/commit/7a2259894"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A runnable split is ready, or a concrete measurement-control change can resolve the throughput hold.",
+        "recheckCondition": "A buildable split, improved timing placement, or reviewer direction.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -21366,6 +21370,48 @@
         "historicalOutreachClockHead": "679d14eed77a4ce6029065d88248c8ce0902c270"
       },
       "recheckCondition": "Netstack owner: carry the measured API-preserving variant forward only when a concrete loss-recovery change or a better measurement control can resolve the throughput hold. Use the focused fork run as integration evidence."
+    },
+    {
+      "id": "branch:tcp-mss-split-psh",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "runtime",
+      "ref": "tcp-mss-split-psh",
+      "head": "b5ed3af1432f405568062cc5aee5204bc7de2234",
+      "title": "Clear PSH on the leading part of an MSS split",
+      "url": "https://github.com/tamird/gvisor/commit/b5ed3af14",
+      "status": "Ready for contributor review",
+      "updatedAt": "2026-12-14T20:10:15.954074+00:00",
+      "summary": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
+      "evidence": [
+        {
+          "label": "Existing PMTU test fails before and passes after",
+          "url": "https://app.buildbuddy.io/invocation/51df84c7-30c5-46fc-ae09-6fbe167f30ec"
+        },
+        {
+          "label": "TCP unit and end-to-end suites",
+          "url": "https://app.buildbuddy.io/invocation/3132e37c-57b5-4479-b4f8-0402b290cb7a"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b5ed3af1432f405568062cc5aee5204bc7de2234",
+        "observedAt": "2026-12-14T20:10:15.954074+00:00",
+        "disposition": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
+        "nextAction": "Review the standalone PSH correction.",
+        "recheckCondition": "Contributor decision or fork head changes."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b5ed3af1432f405568062cc5aee5204bc7de2234",
+        "baseHead": "9698fe0286ec47829ea2e8b9065e6b8d10fb64ee",
+        "url": "https://github.com/tamird/gvisor/commit/b5ed3af14",
+        "requestedAt": "2026-12-14T20:10:15.954074+00:00",
+        "title": "Open the standalone MSS-split PSH fix?",
+        "summary": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
+        "body": "The trailing piece inherits the original PSH bit. Clear it on the leading piece when splitting an oversized segment. The toggle from f76636609 could set it instead.\n\nThe existing path-MTU fixture reported PSH+ACK where only ACK was expected before the fix. It passed afterward. [Before and after](https://app.buildbuddy.io/invocation/51df84c7-30c5-46fc-ae09-6fbe167f30ec)"
+      }
     },
     {
       "id": "pr:15618",
