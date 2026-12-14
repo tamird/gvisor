@@ -365,15 +365,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3c59fb2013d5e85781444954979a6e421839cb0b",
-        "nextAction": "Check the next hermetic-llvm release for the merged mirror and qualify the gVisor version bump.",
+        "nextAction": "When a newer Bazel module release includes c2688aeec, qualify the gVisor version bump.",
         "recheckCondition": "A hermetic-llvm release contains c2688aeec.",
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/actions/runs/48049664533",
           "https://github.com/hermeticbuild/hermetic-llvm/pull/1036#discussion_r4840039068",
           "https://github.com/tamird/hermetic-llvm/commit/3c59fb2013d5e85781444954979a6e421839cb0b"
         ],
-        "observedAt": "2026-12-08T18:20:01.862655+00:00",
-        "disposition": "The Bazel musl archive mirror merged. gVisor still pins v0.8.27, which predates the change."
+        "observedAt": "2026-12-14T16:47:11.845157+00:00",
+        "disposition": "The musl fallback merged at c2688aeec. The latest module release is still v0.8.27, which gVisor already pins. Newer LLVM binary releases do not update that Bazel module."
       }
     },
     {
@@ -6292,7 +6292,7 @@
       "title": "Add a fallback URL for the musl source archive",
       "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
       "group": "release",
-      "status": "Published as hermeticbuild/hermetic-llvm#1036",
+      "status": "Merged as hermeticbuild/hermetic-llvm#1036",
       "updatedAt": "2026-12-08T11:41:52.131Z",
       "summary": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
       "evidence": [
@@ -6308,9 +6308,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
-        "observedAt": "2026-12-08T05:29:44.592Z",
+        "observedAt": "2026-12-14T16:47:11.845157+00:00",
         "disposition": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
-        "nextAction": "Opened supplier #1036. The hermetic LLVM musl backend still consumes the source archive. Follow native CI and the supplier release.",
+        "nextAction": "Branch delivery complete. Follow the module release on the canonical #1036 item.",
         "recheckCondition": "Exact-head CI or reviewer feedback changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80",
@@ -151705,9 +151705,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
-        "observedAt": "2026-12-14T11:29:51.034295Z",
-        "disposition": "Approved clang-tidy amendment published with DCO. Milan's three findings answered and his review requested. Required checks are running.",
-        "nextAction": "Follow exact-head CI and Milan's review.",
+        "observedAt": "2026-12-14T16:47:11.845157+00:00",
+        "disposition": "The amended clang-tidy patch passes GitHub source checks, DCO and First Pass. Milan has replies on all three threads and an outstanding review request.",
+        "nextAction": "Follow Milan’s review of the exact head and verify any subsequent required checks.",
         "recheckCondition": "Checks finish or review arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18314",
