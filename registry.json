@@ -114202,7 +114202,7 @@
       "title": "Resume TCP keepalive at its saved deadline",
       "url": "https://github.com/tamird/gvisor/commit/38b1dd1da",
       "group": "runtime",
-      "status": "Approved; waiting for TCP send deadlines",
+      "status": "Approved; waiting for shared timer restore",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
       "summary": "A restored TCP socket could have SO_KEEPALIVE enabled and never send its next probe. On the send-deadline prerequisite, the idle and between-probe tests both failed. The proposed change passed both packet tests and kept a disabled timer quiet. The failed-route test passed on the proposal and failed when terminal timer cleanup was removed.\n\nThe first Linux run also exposed a separate reset-socket fixture error. After the fixture deregistered the closed endpoint, changing TCP_KEEPIDLE queued one timer on the previous draft and zero on the proposal. The corrected run exercised only that terminal case.",
       "evidence": [
@@ -114222,11 +114222,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "38b1dd1dac75b1fcbbe718d33db05237ce849182",
-        "observedAt": "2026-11-09T23:38:02+00:00",
-        "disposition": "The exact revision is approved.",
-        "nextAction": "Open the keepalive PR after the send-deadline change lands. That change is waiting for #16666.",
+        "observedAt": "2026-12-14T16:11:09.514283+00:00",
+        "disposition": "The exact keepalive revision is approved. #18325 landed basic send-timer recovery; master still lacks timer.restore. The current RACK checkpoint candidate contains the same timer.restore implementation used by the approved keepalive patch.",
+        "nextAction": "Recheck and port keepalive when the shared timer restore support lands. Use the existing idle, between-probe, disabled and terminal cleanup cases for the port.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/38b1dd1da",
+          "https://github.com/gvisor/gvisor/pull/18325",
+          "https://github.com/tamird/gvisor/commit/a056067839",
           "https://github.com/tamird/gvisor/actions/runs/42525477772/artifacts/13635765481",
           "https://github.com/tamird/gvisor/actions/runs/42526430689/artifacts/13636125398"
         ],
@@ -114242,7 +114244,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "RACK checkpoint recovery or a standalone shared timer restore change lands."
       },
       "settledReviews": [
         {
@@ -156253,12 +156255,12 @@
     },
     {
       "type": "depends_on",
-      "from": "branch:tcp-restore-send-deadlines",
+      "from": "branch:rack-checkpoint-recovery",
       "to": "branch:tcp-restore-keepalive-deadline",
-      "reason": "Keepalive restore reuses the send-timer deadline and callback binding supplied by the approved prerequisite.",
+      "reason": "Keepalive restore uses the shared timer.restore implementation supplied by the RACK checkpoint candidate.",
       "evidence": [
         "https://github.com/tamird/gvisor/commit/38b1dd1da",
-        "https://github.com/tamird/gvisor/commit/12bdd02c2"
+        "https://github.com/tamird/gvisor/commit/a056067839"
       ]
     },
     {
