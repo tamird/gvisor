@@ -152350,14 +152350,14 @@
         "observedAt": "2026-12-13T22:11:16.382Z",
         "gpuPreflight": {
           "owner": "root",
-          "observedAt": "2026-12-14T00:08:05.897258+00:00",
+          "observedAt": "2026-12-14T00:21:40.658785+00:00",
           "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
           "qualification": "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691",
-          "state": "The us-west1-a L4 Spot worker booted and registered. BuildBuddy assigned the CUDA test action to it. Remote input downloads timed out before the test started. Bazel reported NO STATUS for the test.",
+          "state": "The us-west1-a L4 Spot worker registered under the revised 256-port NAT configuration. The standalone input probe timed out without a worker task in the serial log. One fresh native BuildBuddy CUDA test did stage its inputs and ran remotely, passed all three device-node checks, then failed during runsc sandbox startup before vectorAdd ran. Console output includes VFS: Mount too revealing at test time; the sandbox log was not retained.",
           "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
           "image": "The pinned Ubuntu 24.04 GCE image v20261210 is READY. Noble Updates metadata lists NVIDIA userspace 580.196.07-0ubuntu0.24.04.1 and a matching GCE kernel module package for 7.0.0-1021-gcp. The exact driver ABI is supported by pilot source ebf59c2a98. The booted kernel of the pinned image remains unverified.",
-          "nextAction": "Cloud Monitoring recorded 64 of 64 TCP ports in use and 400 TCP packets dropped for OUT_OF_RESOURCES across the 00:07Z and 00:08Z samples. Fork commit 63a7216c9 raises the minimum to 256 and enables error-only NAT logging. Apply the revised plan on one bounded Spot worker and verify a representative input transfer before the CUDA smoke.",
-          "recheckCondition": "A temporary NAT configuration with port headroom and a successful private-worker input transfer.",
+          "nextAction": "Retain bounded runsc sandbox logs on CUDA smoke failure and establish the startup error before changing the worker profile.",
+          "recheckCondition": "A diagnostic that identifies the sandbox startup failure; require a fresh remote CUDA vectorAdd pass before the full matrix.",
           "references": [
             "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
             "https://docs.cloud.google.com/compute/docs/images/os-details",
@@ -152374,8 +152374,9 @@
           "workerSource": "c006083a4f93d6e5381219ecd6bf9f852def10b5",
           "cleanup": "After the west pilot, Terraform destroyed the VM, template, NAT and router. Cloud inventory confirmed zero instances, disks, routers, templates or addresses. The temporary west subnet was removed and the existing central subnet retained.",
           "natFix": "https://github.com/tamird/gvisor/commit/63a7216c9",
-          "workflow": "https://app.buildbuddy.io/invocation/38525d4d-6555-4cf1-990a-4f52b30833ac",
-          "bazelInvocation": "https://app.buildbuddy.io/invocation/63d19b6a-85dd-46b1-995a-ccdc15883473"
+          "workflow": "https://app.buildbuddy.io/invocation/6f7533a6-5c33-431e-ac7b-f6dc4781cad3",
+          "bazelInvocation": "https://app.buildbuddy.io/invocation/f45dc39f-5d9b-46c1-a498-0ab9084a66f3",
+          "previousBazelInvocation": "https://app.buildbuddy.io/invocation/63d19b6a-85dd-46b1-995a-ccdc15883473"
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
