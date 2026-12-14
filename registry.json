@@ -6262,9 +6262,9 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "fix/clang-tidy-hermetic-inputs",
-      "head": "580b1313a7f517a051c6f1e05fac1f87f387b622",
+      "head": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
       "title": "Use a matched LLVM toolchain for clang-tidy",
-      "url": "https://github.com/tamird/gvisor/commit/580b1313a7f517a051c6f1e05fac1f87f387b622",
+      "url": "https://github.com/tamird/gvisor/commit/cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
       "group": "release",
       "status": "Published as google/gvisor#18314",
       "updatedAt": "2026-12-08T18:21:53.938694+00:00",
@@ -6285,11 +6285,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "580b1313a7f517a051c6f1e05fac1f87f387b622",
+        "sourceHead": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
         "observedAt": "2026-12-14T15:28:09.730874+00:00",
-        "disposition": "Ayush approved 54335a0ed. DCO, GitHub checks, First Pass and main Buildkite passed. The maintainer approval check remains pending.",
-        "nextAction": "Follow the existing review requests and maintainer approval check. Move the compiler-only change forward after #17067 lands.",
-        "recheckCondition": "Maintainer approval, native review feedback, or #17067 merge.",
+        "disposition": "#17067 landed as c503a9f53. Current #18314 head cbdb6eafa addresses all three findings from Milan, and all three threads have replies. Milan is requested again; GitHub still shows his earlier changes-requested review.",
+        "nextAction": "Follow Milan’s re-review of #18314. The approved compile-action clang-tidy candidate separately waits for hermetic LLVM #18648.",
+        "recheckCondition": "New review on #18314 or landing of #18648.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
@@ -6304,10 +6304,9 @@
           "publishedHead": "580b1313a7f517a051c6f1e05fac1f87f387b622"
         },
         "nativeReviewRequests": [
-          "manninglucas",
-          "rexren-gif",
           "EtiennePerot",
-          "relkochta"
+          "relkochta",
+          "milantracy"
         ]
       }
     },
@@ -151870,14 +151869,14 @@
       "head": "fe45f5b5901e43606af4beb93097087331a6c20f",
       "ref": "review/clang-tidy-skip-assembly",
       "updatedAt": "2026-12-09T04:51:35.881920+00:00",
-      "status": "open",
-      "summary": "Patch-identical rebase fe45f5b590 passes First Pass 4657 and exact-head GitHub/DCO checks. Ryan, Etienne and Ayush are natively requested; Ayush independently reproduced the #17067 clang-tidy failure. #17067 needs this filter to land for its lint CI.",
+      "status": "merged",
+      "summary": "Merged as f5e768a61. The dependent #17067 also merged as c503a9f53.",
       "followup": {
         "owner": "root",
         "sourceHead": "fe45f5b5901e43606af4beb93097087331a6c20f",
-        "nextAction": "Follow Ryan, Etienne and Ayush native review requests. After #18330 lands, rerun #17067 First Pass at its then-current head.",
-        "recheckCondition": "Reviewer feedback, #18330 landing, or source/check change.",
-        "stage": "Exact-head First Pass 4657 and GitHub/DCO checks passed; awaiting reviewer response and landing.",
+        "nextAction": "Delivery complete. Both the assembly filter and the dependent Go toolchain change landed.",
+        "recheckCondition": "Reopen only if a regression is reported.",
+        "stage": "Merged.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
         "observedAt": "2026-12-09T04:51:35.881920+00:00"
       },
@@ -151899,7 +151898,7 @@
           "url": "https://github.com/gvisor/gvisor/pull/18330#issuecomment-7539953761"
         }
       ],
-      "recheckCondition": "Reviewer feedback, #18330 landing, or source/check change."
+      "recheckCondition": "Reopen only if a regression is reported."
     },
     {
       "id": "pr:18332",
