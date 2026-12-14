@@ -152356,7 +152356,7 @@
           "state": "The us-west1-a L4 Spot worker booted and registered. BuildBuddy assigned the CUDA test action to it. Remote input downloads timed out before the test started. Bazel reported NO STATUS for the test.",
           "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
           "image": "The pinned Ubuntu 24.04 GCE image v20261210 is READY. Noble Updates metadata lists NVIDIA userspace 580.196.07-0ubuntu0.24.04.1 and a matching GCE kernel module package for 7.0.0-1021-gcp. The exact driver ABI is supported by pilot source ebf59c2a98. The booted kernel of the pinned image remains unverified.",
-          "nextAction": "Cloud Monitoring recorded peak TCP port usage of 64 against 64 allocated ports at 00:07Z and 00:08Z, overlapping the input-fetch failures. TCP drop counts were unavailable. For the next bounded Spot preflight, raise the temporary NAT port allocation, capture NAT allocation errors, and verify a representative input transfer before the CUDA smoke.",
+          "nextAction": "Cloud Monitoring recorded 64 of 64 TCP ports in use and 400 TCP packets dropped for OUT_OF_RESOURCES across the 00:07Z and 00:08Z samples. Fork commit 63a7216c9 raises the minimum to 256 and enables error-only NAT logging. Apply the revised plan on one bounded Spot worker and verify a representative input transfer before the CUDA smoke.",
           "recheckCondition": "A temporary NAT configuration with port headroom and a successful private-worker input transfer.",
           "references": [
             "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
@@ -152373,6 +152373,7 @@
           "cdi": "Downloaded NVIDIA container-toolkit-base 1.20.2-1 for AMD64 and verified SHA-256 a6bd7f3a94b0b53b9748872709e70e810473081de0e836a59405073012c49368 against NVIDIA’s package index. The existing worker startup generates its private CDI spec.",
           "workerSource": "c006083a4f93d6e5381219ecd6bf9f852def10b5",
           "cleanup": "After the west pilot, Terraform destroyed the VM, template, NAT and router. Cloud inventory confirmed zero instances, disks, routers, templates or addresses. The temporary west subnet was removed and the existing central subnet retained.",
+          "natFix": "https://github.com/tamird/gvisor/commit/63a7216c9",
           "workflow": "https://app.buildbuddy.io/invocation/38525d4d-6555-4cf1-990a-4f52b30833ac",
           "bazelInvocation": "https://app.buildbuddy.io/invocation/63d19b6a-85dd-46b1-995a-ccdc15883473"
         }
