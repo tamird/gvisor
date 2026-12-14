@@ -104,6 +104,7 @@ def _syscall_test(
         in_sandbox_cgroup = "v1",
         requires_atime = False,
         add_host_random = False,
+        network_tools = False,
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -216,7 +217,7 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform))
+    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform, network_tools = network_tools))
 
     attrs = dict(
         test = test,

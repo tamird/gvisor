@@ -1,10 +1,15 @@
 """Platforms and remote syscall test requirements."""
 
-def syscall_test_exec_properties(platform):
+# Supplies iproute2 and OpenBSD netcat to the rtnetlink test actions.
+# https://github.com/istio/istio/blob/1d6649895/docker/Dockerfile.base
+_RBE_NETWORK_TOOLS_IMAGE = "docker://docker.io/istio/base@sha256:cab6852ff5ae39349136f41af6ee892a228c8fb9634ec25e7550bd9b517a7a93"
+
+def syscall_test_exec_properties(platform, network_tools = False):
     """Returns defaults for remote syscall test execution.
 
     Args:
       platform: Native or runsc platform used by the test runner.
+      network_tools: Whether the test requires iproute2 and OpenBSD netcat.
 
     Returns:
       Test-runner properties; compilation keeps the execution platform's defaults.
@@ -19,6 +24,8 @@ def syscall_test_exec_properties(platform):
             "test.network-enable-ipv6": "true",
             "test.workload-isolation-type": "firecracker",
         }
+    if network_tools:
+        properties["test.container-image"] = _RBE_NETWORK_TOOLS_IMAGE
     return select({
         Label("//tools/bazeldefs:rbe"): properties,
         "//conditions:default": {},
