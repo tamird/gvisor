@@ -152723,7 +152723,7 @@
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform.",
+        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform. The prepared amendment b8b3ad728 folds the fixes into the original commit. Its tree matches the previously qualified correction 4233b35a4.",
         "nextAction": "Collect the seven-target retry with the existing #17861 worker requirements, #17122 readelf declaration and #18332 driver inputs. Follow #18314 for the matched clang-tidy dependency.",
         "recheckCondition": "The seven-target BuildBuddy retry finishes, a stacked prerequisite lands, or the public head changes.",
         "evidence": [
@@ -152742,7 +152742,9 @@
           "https://app.buildbuddy.io/invocation/ded00777-547f-4b7b-95a9-26e8d645ad4e",
           "https://github.com/gvisor/gvisor/pull/17861",
           "https://github.com/gvisor/gvisor/pull/17122",
-          "https://github.com/gvisor/gvisor/pull/18332"
+          "https://github.com/gvisor/gvisor/pull/18332",
+          "https://github.com/tamird/gvisor/commit/b8b3ad728",
+          "https://app.buildbuddy.io/invocation/103c9110-6193-42c6-9caa-e527996feb24"
         ]
       }
     },
