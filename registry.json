@@ -6069,14 +6069,14 @@
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
       "status": "Blocked on prerequisites",
-      "summary": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full AMD64 and ARM64-target checks are in progress.",
+      "summary": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
       "updatedAt": "2026-12-14T19:49:02.001824+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "5ebc12afa552d8a43d3c1895ecc8c6a1da0a92b7",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full AMD64 and ARM64-target checks are in progress.",
-        "nextAction": "Collect the two full lint outcomes and then reconcile with the landed LLVM toolchain before publication.",
+        "disposition": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
+        "nextAction": "When #18648 lands, verify the landed compiler tree matches the qualified tree and publish the approved lint change.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -6101,7 +6101,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Full lint reaches a terminal result or #18648 lands.",
+        "recheckCondition": "#18648 lands or changes source.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
