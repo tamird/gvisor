@@ -3059,7 +3059,12 @@ func TestProtectedSourceMounts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[uint64]bool{10: true, 11: true, 12: true, 13: false}
+	want := map[uint64]protectedSourceMount{
+		10: {parent: 10, prunableDescendants: true},
+		11: {parent: 10, prunableDescendants: true},
+		12: {parent: 11, unbindable: true},
+		13: {parent: 10},
+	}
 	if !maps.Equal(got, want) {
 		t.Errorf("protectedSourceMounts = %v, want %v", got, want)
 	}
@@ -3709,6 +3714,18 @@ func TestIDMappedMountFile(t *testing.T) {
 				t.Fatalf("mount tmpfs failed: %v", err)
 			}
 			defer unix.Unmount(dir, unix.MNT_DETACH)
+
+			sibling := filepath.Join(dir, "sibling")
+			if err := os.Mkdir(sibling, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := unix.Mount("tmpfs", sibling, "tmpfs", 0, ""); err != nil {
+				t.Fatal(err)
+			}
+			defer unix.Unmount(sibling, unix.MNT_DETACH)
+			if err := unix.Mount("", sibling, "", unix.MS_UNBINDABLE, ""); err != nil {
+				t.Fatal(err)
+			}
 
 			// Create a file owned by 0:0
 			hostFilePath := filepath.Join(dir, "host-file")

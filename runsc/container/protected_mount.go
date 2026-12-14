@@ -107,21 +107,27 @@ func createIDMappedUserNS(uidMappings, gidMappings []specs.LinuxIDMapping) (*os.
 	return usernsFD, nil
 }
 
-func openIDMappedMount(req protectedMountRequest, sources map[uint64]bool) (*os.File, error) {
+func openIDMappedMount(req protectedMountRequest, sources map[uint64]protectedSourceMount) (*os.File, error) {
 	source, err := unix.Open(req.mount.Source, unix.O_PATH|unix.O_CLOEXEC, 0)
 	if err != nil {
 		return nil, fmt.Errorf("opening protected source %q: %w", req.mount.Source, err)
 	}
 	defer unix.Close(source)
 	var sourceStat unix.Statx_t
-	if err := unix.Statx(source, "", unix.AT_EMPTY_PATH, unix.STATX_MNT_ID, &sourceStat); err != nil {
+	const required = unix.STATX_MNT_ID | unix.STATX_TYPE
+	if err := unix.Statx(source, "", unix.AT_EMPTY_PATH, required, &sourceStat); err != nil {
 		return nil, fmt.Errorf("identifying protected source %q: %w", req.mount.Source, err)
 	}
-	prunable, found := sources[sourceStat.Mnt_id]
-	if sourceStat.Mask&unix.STATX_MNT_ID == 0 || !found {
+	if sourceStat.Mask&required != required {
+		return nil, fmt.Errorf("missing file type or mount ID for protected source %q", req.mount.Source)
+	}
+	mount, found := sources[sourceStat.Mnt_id]
+	if !found {
 		return nil, fmt.Errorf("protected source mount %q is absent from mount information", req.mount.Source)
 	}
-	if prunable {
+	// A regular file cannot contain a descendant mount. The containing
+	// mount itself must still be bindable.
+	if mount.unbindable || (mount.prunableDescendants && sourceStat.Mode&unix.S_IFMT != unix.S_IFREG) {
 		return nil, fmt.Errorf("protected source %q is on a mount tree with an unbindable mount", req.mount.Source)
 	}
 	usernsFD, err := createIDMappedUserNS(req.mount.UIDMappings, req.mount.GIDMappings)
@@ -169,12 +175,15 @@ func openIDMappedMount(req protectedMountRequest, sources map[uint64]bool) (*os.
 	return os.NewFile(uintptr(fd), req.mount.Source), nil
 }
 
-// protectedSourceMounts records each mount ID and whether a recursive clone
-// rooted there can omit an unbindable descendant. Use mount IDs so source
-// paths can be resolved without relying on their spelling or rename stability.
-func protectedSourceMounts(mountInfo io.Reader) (map[uint64]bool, error) {
-	parents := make(map[uint64]uint64)
-	prunable := make(map[uint64]bool)
+type protectedSourceMount struct {
+	parent              uint64
+	unbindable          bool
+	prunableDescendants bool
+}
+
+// protectedSourceMounts records unbindable mounts and their ancestors by ID.
+func protectedSourceMounts(mountInfo io.Reader) (map[uint64]protectedSourceMount, error) {
+	mounts := make(map[uint64]protectedSourceMount)
 	scanner := bufio.NewScanner(mountInfo)
 	for scanner.Scan() {
 		// mountinfo uses ASCII spaces and escapes them in path fields.
@@ -191,24 +200,29 @@ func protectedSourceMounts(mountInfo io.Reader) (map[uint64]bool, error) {
 		if err != nil || parent == 0 {
 			return nil, fmt.Errorf("invalid parent mount ID %q", fields[1])
 		}
-		parents[id] = parent
-		prunable[id] = slices.Contains(fields[6:end], "unbindable")
+		mounts[id] = protectedSourceMount{
+			parent:     parent,
+			unbindable: slices.Contains(fields[6:end], "unbindable"),
+		}
 	}
 	if err := scanner.Err(); err != nil {
 		return nil, err
 	}
-	for id, blocked := range prunable {
-		if !blocked {
+	for id, mount := range mounts {
+		if !mount.unbindable {
 			continue
 		}
-		for parent := parents[id]; parent != id; parent = parents[parent] {
-			if blocked, found := prunable[parent]; !found || blocked {
+		for parent := mount.parent; parent != id; {
+			ancestor, found := mounts[parent]
+			if !found || ancestor.unbindable || ancestor.prunableDescendants {
 				break
 			}
-			prunable[parent] = true
+			ancestor.prunableDescendants = true
+			mounts[parent] = ancestor
+			parent = ancestor.parent
 		}
 	}
-	return prunable, nil
+	return mounts, nil
 }
 
 func stageProtectedMounts(stagingRoot string, reqs []protectedMountRequest) error {
