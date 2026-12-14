@@ -142980,14 +142980,15 @@
       "followup": {
         "owner": "fd_review",
         "sourceHead": "e06179206152bf15411b505a7dba5998a58c58d2",
-        "observedAt": "2026-12-14T14:51:37.749030+00:00",
+        "observedAt": "2026-12-14T15:31:41.389416+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "Follow native CI for e061792061 and the existing fvoznika and kerumeto review requests.",
-        "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes.",
-        "disposition": "Rebased the shared test defaults around the upstream loader-argument callback. GitHub confirms the new head is mergeable.",
+        "nextAction": "Follow native requests to fvoznika, trantoji and kerumeto.",
+        "recheckCondition": "A reviewer responds or the exact head changes.",
+        "disposition": "The rebased e061792061 is mergeable and native CI passed. Replied to the PinRingFD note with the removal in #18612, then re-requested trantoji.",
         "mergeable": "MERGEABLE",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18172#issuecomment-7703047560"
+          "https://github.com/gvisor/gvisor/pull/18172#issuecomment-7703047560",
+          "https://github.com/gvisor/gvisor/pull/18172#discussion_r4915486583"
         ]
       },
       "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes."
@@ -143589,9 +143590,9 @@
         "sourceHead": "a7b3a3b5fc6d660fc288d8ee02bedbe338bb3ce8",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "stage": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
-        "disposition": "Rebased on master. The HTTPS normalization covers the five fdparking files added by #18612 and drops edits to deleted pinring files. The full Bazel license header check passed. GitHub reports mergeable and auto-merge enabled.",
-        "nextAction": "Follow the new head’s GitHub checks and review.",
-        "recheckCondition": "CI or review changes on a7b3a3b5fc.",
+        "disposition": "The HTTPS normalization covers the five fdparking files added by #18612. The full Bazel header check, refreshed GitHub CI and First Pass passed. GitHub confirms mergeable.",
+        "nextAction": "Follow the refreshed head’s maintainer reviews.",
+        "recheckCondition": "A reviewer responds or native PR state changes.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -143837,7 +143838,7 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
+        "observedAt": "2026-12-14T15:31:41.389416+00:00",
         "latestContributorDecision": {
           "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
           "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
