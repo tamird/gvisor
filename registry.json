@@ -4398,9 +4398,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1392c8006cd3f1cf89c915deb03a338015b17b44",
-        "observedAt": "2026-12-13T23:58:33.744Z",
-        "disposition": "Rebased and verified mergeable. The lock declarations now follow the upstream sparse tar and block-accounting APIs. TMPFS and VFS unit tests and NoGo passed; Etienne’s review request remains active.",
-        "nextAction": "First Pass passed on the current head. Follow Etienne’s outstanding review request and any import.",
+        "observedAt": "2026-12-14T15:47:43.343208+00:00",
+        "disposition": "First Pass passed and GitHub reports 1392c8006c mergeable. All existing inline threads are resolved. Ayush’s prior approval was dismissed on an older head, so his review was re-requested alongside Etienne’s.",
+        "nextAction": "Follow Ayush and Etienne on #14343. Carry this exact VFS source when qualifying the follow-up mount ownership changes, which touch the same attachTreeLocked helper.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/7294eb58-a190-4235-9f23-9225c5631e11",
           "https://github.com/gvisor/gvisor/pull/14343#issuecomment-7505408301",
@@ -140746,6 +140746,47 @@
         "title": "Check the parent directory lock in kernfs creation",
         "summary": "Open this annotation-only patch? Kernfs unit tests and NoGo passed. Independent review verified the mutex is held at each call and reacquired after lookup.",
         "body": "The two creation helpers temporarily drop the directory mutex while revalidating a child. State the existing caller contract so Checklocks can verify the release and reacquisition. The reviewed revision moves explanatory prose; its lock annotations match the tested source."
+      }
+    },
+    {
+      "id": "branch:checklocks-gofer-handle-locks",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/checklocks-gofer-handle-locks",
+      "head": "7d214816e68133c6036ca4fafba05a2947e81d84",
+      "url": "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
+      "updatedAt": "2026-12-14T15:48:55.960814+00:00",
+      "title": "Make gofer handle lock ownership explicit",
+      "status": "Ready for contributor review",
+      "summary": "Use the acquiring inode for the deferred unlock and declare the checkpoint reader’s existing shared-lock precondition.",
+      "evidence": [
+        {
+          "label": "Gofer unit tests and NoGo with existing analyzer",
+          "url": "https://app.buildbuddy.io/invocation/fa38a4bf-5ff8-4129-a265-fa0a332ff2b3"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "7d214816e68133c6036ca4fafba05a2947e81d84",
+        "observedAt": "2026-12-14T15:48:55.960814+00:00",
+        "disposition": "Two independent reviews verified the receiver identity and shared lock contract. Gofer NoGo and unit tests passed with the existing analyzer and declared LLVM.",
+        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
+          "https://app.buildbuddy.io/invocation/fa38a4bf-5ff8-4129-a265-fa0a332ff2b3"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "7d214816e68133c6036ca4fafba05a2947e81d84",
+        "url": "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
+        "requestedAt": "2026-12-14T15:48:55.960814+00:00",
+        "title": "Make gofer handle lock ownership explicit",
+        "summary": "Open this two-line patch? Existing gofer tests and NoGo passed with declared LLVM. Two reviews confirmed the mutex identity at all seven callers and the checkpoint reader’s shared precondition.",
+        "body": "Release the control FD mutex through the inode that acquired it. Declare the shared lock already held by the checkpoint caller so Checklocks can verify its temporary release."
       }
     },
     {
