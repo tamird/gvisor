@@ -74758,9 +74758,9 @@
       "title": "Preserve RACK loss detection across TCP restore",
       "url": "https://github.com/tamird/gvisor/commit/a2ded528a",
       "group": "runtime",
-      "status": "Approved design; reconcile with landed TCP restore",
+      "status": "Candidate qualified in focused test",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "#18325 restores ordinary retransmissions and zero-window probes. Check the remaining RACK deadline and SACK state handling on the landed implementation.",
+      "summary": "On master, the RACK restore fixture fails because no repair is sent at the saved reorder deadline. The one-commit replacement restores the timer and SACK ranges. The focused TCP migration test passes with the change.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74793,15 +74793,18 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a2ded528ade0f76a5c9754ed12555cab08bd2973",
-        "observedAt": "2026-12-14T02:01:20.384977+00:00",
-        "disposition": "#18325 restores ordinary retransmissions and zero-window probes. Check the remaining RACK deadline and SACK state handling on the landed implementation.",
-        "nextAction": "Compare the approved RACK patch against #18325 and identify any distinct failing restore case before refreshing it.",
+        "sourceHead": "cb91e9b69e4793a684251ea5af61b891b22b6cc1",
+        "observedAt": "2026-12-14T11:09:10.328165+00:00",
+        "disposition": "On master, the RACK restore fixture fails because no repair is sent at the saved reorder deadline. The one-commit replacement restores the timer and SACK ranges. The focused TCP migration test passes with the change.",
+        "nextAction": "Complete source review and affected NoGo checks, then present the one-commit replacement for publication review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a2ded528a",
           "https://github.com/tamird/gvisor/commit/12bdd02c2",
           "https://github.com/google/gvisor/pull/16666",
-          "https://github.com/gvisor/gvisor/commit/aaf92ecf2"
+          "https://github.com/gvisor/gvisor/commit/aaf92ecf2",
+          "https://github.com/tamird/gvisor/commit/cb91e9b69",
+          "https://app.buildbuddy.io/invocation/dc20554c-dc23-4945-a3b8-d50583f455fc",
+          "https://app.buildbuddy.io/invocation/c71a55e8-c33a-44b8-98b8-2425ef23c3bb"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74815,7 +74818,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Verified remaining RACK restore behavior against current master."
+        "recheckCondition": "Source review and NoGo result, or a new master change."
       }
     },
     {
