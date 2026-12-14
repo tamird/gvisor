@@ -6069,14 +6069,14 @@
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
       "status": "Blocked on prerequisites",
-      "summary": "Exact 89a85fa8f0 approved. #16522, #17067 and #17444 are merged. The hermetic compiler #18648 is open, and the previously observed ssize_t include-cleaner finding still needs resolution on the final integrated source.",
-      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
+      "summary": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full AMD64 and ARM64-target checks are in progress.",
+      "updatedAt": "2026-12-14T19:49:02.001824+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
-        "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "disposition": "Exact 89a85fa8f0 approved. #16522, #17067 and #17444 are merged. The hermetic compiler #18648 is open, and the previously observed ssize_t include-cleaner finding still needs resolution on the final integrated source.",
-        "nextAction": "Reconcile the exact lint patch and ssize_t finding against #18648 upon compiler landing, then publish the approved patch if qualification passes.",
+        "sourceHead": "5ebc12afa552d8a43d3c1895ecc8c6a1da0a92b7",
+        "observedAt": "2026-12-14T19:49:02.001824+00:00",
+        "disposition": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full AMD64 and ARM64-target checks are in progress.",
+        "nextAction": "Collect the two full lint outcomes and then reconcile with the landed LLVM toolchain before publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -6101,7 +6101,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "#18648 lands or an exact-source lint fix resolves the remaining diagnostic.",
+        "recheckCondition": "Full lint reaches a terminal result or #18648 lands.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -6118,20 +6118,26 @@
           {
             "id": "pr:16522",
             "head": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
-            "state": "OPEN per root native verification",
-            "scope": "Independent source/export/adapter/review conditions retained"
+            "state": "MERGED; satisfied",
+            "scope": "Integrated before the exact LLVM-based replay"
           },
           {
             "id": "pr:17067",
-            "head": "a3ca22afef84e3fb9f693c2bfb98d1218bb8c59a",
-            "state": "OPEN per root native verification",
-            "scope": "Independent source/export/adapter/review conditions retained"
+            "head": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
+            "state": "MERGED; satisfied",
+            "scope": "Integrated before the exact LLVM-based replay"
           },
           {
             "id": "pr:17444",
             "head": "52864525c3cc051f63c0ff316e2329bbe069c7d7",
-            "state": "OPEN per root native verification",
-            "scope": "Independent source/export/adapter/review conditions retained"
+            "state": "MERGED; satisfied",
+            "scope": "Integrated before the exact LLVM-based replay"
+          },
+          {
+            "id": "pr:18648",
+            "head": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
+            "state": "OPEN; mergeable",
+            "scope": "Declared LLVM base"
           }
         ],
         "historicalUAPIDependencies": [
@@ -6200,6 +6206,26 @@
         {
           "label": "Exact focused checks on the independent systrap C correction",
           "url": "https://github.com/tamird/gvisor/actions/runs/42923279810/artifacts/13812582816"
+        },
+        {
+          "label": "Exact integrated clang-tidy source",
+          "url": "https://github.com/tamird/gvisor/commit/5ebc12afa"
+        },
+        {
+          "label": "Upstream fixed the FUSE diagnostic",
+          "url": "https://github.com/gvisor/gvisor/commit/a7f5caae3"
+        },
+        {
+          "label": "Ten fresh clang-tidy actions on BuildBuddy RBE",
+          "url": "https://app.buildbuddy.io/invocation/942979c0-ae62-4ef8-a308-5e38489a21bd"
+        },
+        {
+          "label": "Full AMD64 lint",
+          "url": "https://app.buildbuddy.io/invocation/1e6dbb01-ee3d-4153-85c1-472be17b4e04"
+        },
+        {
+          "label": "Full ARM64-target lint",
+          "url": "https://app.buildbuddy.io/invocation/b9d21d1d-b415-408f-8500-eda5379241b9"
         }
       ],
       "settledReviews": [
