@@ -148839,7 +148839,7 @@
       "group": "analysis",
       "status": "open",
       "updatedAt": "2026-12-05T13:50:27.145932+00:00",
-      "summary": "Approved source delivered as buildbuddy-io/buildbuddy#14429 at exact 78d95a63e0. Native head/title/author/base/readiness verified; exact approved head retained, opening-only approval fulfilled. Follow native CI/review; prior qualification limits remain source-bound. Three Darwin contexts report ERROR: Check requires approving review (not executed failures); other contexts pending in refreshed snapshot. Master production Darwin prior success and development Darwin actual failure remain distinct.",
+      "summary": "The file cache fix remains open. GitHub denied Tamir’s native request to assign bduffany with RequestReviewsByLogin. No assignment was created.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -148863,8 +148863,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Root follows required approving review and subsequent native CI on exact published source. Darwin approval-required errors are unexecuted gates; no retry, source change or duplicate outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Await maintainer review or a repository-side assignment.",
+        "recheckCondition": "Native review, reviewer assignment, or permissions change.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "nativeSnapshotMilestone": {
           "head": "78d95a63e075dba8832e6963ee5764758cfbe017",
@@ -148877,7 +148877,8 @@
           "otherContexts": "Pending at snapshot",
           "distinction": "Master production Darwin previously succeeded; development Darwin actual failure is separate",
           "source": "Refreshed provider2026-12-05T13:46:40.231284Z, root handoff"
-        }
+        },
+        "disposition": "The file cache fix remains open. GitHub denied Tamir’s native request to assign bduffany with RequestReviewsByLogin. No assignment was created."
       }
     },
     {
@@ -150190,14 +150191,14 @@
       "type": "pr",
       "repo": "buildbuddy-io/buildbuddy",
       "number": 14431,
-      "head": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+      "head": "d4a0559dd0cc96400bf5c67743f973633cb55ca0",
       "ref": "review/oci-enforcing-apparmor-20261205",
       "title": "Select an enforcing OCI AppArmor profile",
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
       "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "Open and mergeable at 1c60760e5. GitHub rejected the native review request for OCI maintainer bduffany with HTTP 404. Three Darwin checks require maintainer approval. The host-profile evidence still shows bind and propagation denials with enforcement active; CUDA and KVM smoke have yet to run.",
+      "summary": "Rebased on BuildBuddy master after the OCI file access tracker changed the constructor. GitHub confirms mergeability. The local BuildBuddy CLI required login, so validation awaits native CI. The private hardware smoke remains separate.",
       "evidence": [
         {
           "label": "Verified exact supplier publication",
@@ -150214,7 +150215,7 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1c60760e5e536fc3cef39f076c20e4e0f6bd4b3d",
+        "sourceHead": "d4a0559dd0cc96400bf5c67743f973633cb55ca0",
         "curatedAt": "2026-12-07T22:46:05.881Z",
         "publication": {
           "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
@@ -150348,12 +150349,15 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow maintainer review, CI admission, and the enforcing host-profile proof.",
-        "recheckCondition": "Maintainer review, CI admission, or new enforcing-profile evidence.",
+        "nextAction": "Follow native CI and maintainer review on the rebased head.",
+        "recheckCondition": "Native CI or maintainer feedback changes.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
-        "disposition": "Awaiting BuildBuddy maintainer review. GitHub returned HTTP 404 for native requests to bduffany and dan-stowell. Device smoke requires a reviewed enforcing profile.",
+        "disposition": "Rebased on BuildBuddy master after the OCI file access tracker changed the constructor. GitHub confirms mergeability. The local BuildBuddy CLI required login, so validation awaits native CI. The private hardware smoke remains separate.",
         "observedAt": "2026-12-08T12:50:33.572Z",
-        "evidence": []
+        "evidence": [
+          "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7702874667"
+        ],
+        "mergeable": "MERGEABLE"
       }
     },
     {
