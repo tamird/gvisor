@@ -68931,9 +68931,9 @@
       "title": "Build source exports without a Git version stamp",
       "url": "https://github.com/tamird/gvisor/commit/8b4856bbd",
       "group": "rbe",
-      "status": "Contributor review requested",
-      "summary": "The release publisher sets one Bazel --embed_label for the standard runsc installation, its checkpoints and its Debian package. The revised change declares the version once in the Go library and removes ten executable-level stamp declarations. Unnamed builds report (devel) and store the linked Sentry build ID in checkpoints. Builders that supplied STABLE_VERSION can pass the same value with --stamp --embed_label.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Design revision requested",
+      "summary": "Rework version stamping for the Bazel-owned release build. The previous proposal adds Make orchestration and normalizes legacy stamp placeholders in runtime code.",
+      "updatedAt": "2026-12-14T23:56:24.487525+00:00",
       "evidence": [
         {
           "label": "Signed source with distinct version imports",
@@ -69058,8 +69058,8 @@
         "owner": "approved_rebase_queue / root",
         "sourceHead": "8b4856bbd7f5e8daf209246b2fe211a4df36327f",
         "observedAt": "2026-11-11T19:23:26+00:00",
-        "disposition": "Standard producer qualification is complete for equivalent refresh981be6635cb0fd3e0c06977379ab182a12544320 on8b8f23f9 (CIc9bad2ab). Native named CLI on both architectures reports release-20261121.0; unnamed CLI reports (devel). Package producers yield exactly 20261121.0 and 0~devel plus newline, with matching BEP digests and two TestVersion cases without failure/skip. All five canonical source checks and guards pass; no producer correction is required. Coverage archives are excluded scope; the old checkpoint pass/XML-wrapper limitation stays historical. Original public proposal8b4856bb and its genuine pending approval remain unchanged.",
-        "nextAction": "Root awaits the existing original-source publication decision and preserves the verified equivalent refresh. No new question, source-ref update, upstream PR or running qualification watch remains; do not infer approval.",
+        "disposition": "Tamir requested redesign. The empty label is a real development-build case. The 0.0.0 and VERSION_MISSING branches accommodate explicitly supplied legacy placeholder strings in a new binary.",
+        "nextAction": "Root will audit release artifact callers and design a single declared Bazel release identity shared by binaries and packages. Keep checkpoint identity requirements explicit and separate from the release entry point.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
@@ -69100,19 +69100,8 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Actual contributor publication reply or changed source/equivalence boundary.",
+        "recheckCondition": "Current-base native package graph and checkpoint identity contract verified.",
         "curatedAt": "2026-11-21T11:39:23.196920+00:00"
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "8b4856bbd7f5e8daf209246b2fe211a4df36327f",
-        "baseHead": "0e702d775d4f14ade5136a00f3ba349dfc7ccbed",
-        "url": "https://github.com/tamird/gvisor/commit/8b4856bbd",
-        "title": "Build source exports without a Git version stamp",
-        "body": "Every development build runs git describe. In a source export it yields\n0.0.0, so two different Sentries can appear to be the same version\nwhen one tries to restore a checkpoint written by the other.\n\nHave the release publisher pass its tag to Bazel with --embed_label.\nUse that label for the standard runsc installation, its checkpoints\nand its Debian package. Builders that supplied their own STABLE_VERSION\ncan pass the same label with --stamp --embed_label.\n\nAn unnamed build reports (devel). Save its linked Sentry build ID in\nthe checkpoint so that the same executable can restore it and a\ndifferent one is rejected before loading the kernel.\n\nPrepared by Codex on behalf of @tamird.",
-        "summary": "Review the revised single-commit release and checkpoint version change for submission after its recorded prerequisites.",
-        "requestedAt": "2026-11-11T19:23:26+00:00"
       }
     },
     {
