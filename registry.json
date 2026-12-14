@@ -151964,17 +151964,18 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "3386374c941a10399f7ede61f5bd734b50632cf3",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-09T11:33:16Z",
+      "updatedAt": "2026-12-14T22:08:25.246435+00:00",
       "status": "open",
-      "summary": "Approved offline parity amendment published with DCO and corrected description. All three Ayush threads answered; review re-requested. Prior ABI source passed with identical inputs; fresh combined run failed in LLVM compilation before tests.",
+      "summary": "The prepared amendment adds the source archive and license catalog entry for 570.211.01, introduced on master by #18329. Exact-candidate license verification and LLVM RBE ABI parity passed. Independent review found no blockers.",
       "followup": {
         "owner": "root",
         "sourceHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
-        "nextAction": "Collect the focused parity retry on the regenerated 570.211.01 pin. The candidate passed the license catalog verifier.",
-        "recheckCondition": "Focused RBE parity completes, public CI changes, or a new review arrives.",
-        "stage": "Independent review cleared. Final licensecheck test/verify and full ABI test passed.",
-        "curatedAt": "2026-12-09T06:13:52.748699+00:00",
-        "observedAt": "2026-12-09T11:33:16Z"
+        "nextAction": "Tamir reviews 8d8b0adc4. Root verifies the public head and publishes the approved amendment.",
+        "recheckCondition": "Exact amendment approval, new review feedback, or public head change.",
+        "stage": "Ready for amendment review",
+        "curatedAt": "2026-12-14T22:08:25.246435+00:00",
+        "observedAt": "2026-12-09T11:33:16Z",
+        "disposition": "The prepared amendment adds the source archive and license catalog entry for 570.211.01, introduced on master by #18329. Exact-candidate license verification and LLVM RBE ABI parity passed. Independent review found no blockers."
       },
       "evidence": [
         {
@@ -152034,15 +152035,15 @@
           "url": "https://app.buildbuddy.io/invocation/3e85e44d-2252-4d17-b56e-b0aa044691ab"
         },
         {
-          "label": "Candidate license catalog verification",
-          "url": "https://app.buildbuddy.io/invocation/8afadbd9-8343-4792-a02c-dcbb6ce503c5"
-        },
-        {
           "label": "Focused parity on hermetic LLVM RBE",
           "url": "https://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c"
+        },
+        {
+          "label": "Exact-candidate license catalog verification",
+          "url": "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2"
         }
       ],
-      "recheckCondition": "Public CI completion, new review feedback, or head change.",
+      "recheckCondition": "Exact amendment approval, new review feedback, or public head change.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -152055,7 +152056,18 @@
           "at": "2026-12-09T11:33:16Z",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18332#discussion_r4855790801"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
+        "head": "8d8b0adc4b8cb114667533a0e7b550d054b582d4",
+        "url": "https://github.com/tamird/gvisor/commit/8d8b0adc4",
+        "requestedAt": "2026-12-14T22:08:25.246435+00:00",
+        "title": "Add the NVIDIA 570.211.01 source pin to #18332",
+        "summary": "Approve amending #18332 with the newly required driver pin?",
+        "body": "The candidate adds the archive, checksum and license entries for 570.211.01. License verification and the driver ABI parity test passed. Independent review found no blockers.\n\n```sh\ngit range-diff 3386374c9^! 8d8b0adc4^!\n```\n\nhttps://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2\nhttps://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c"
+      }
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -152785,14 +152797,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Public CI failures under investigation",
-      "updatedAt": "2026-12-14T19:15:33.293323+00:00",
+      "updatedAt": "2026-12-14T22:08:25.246435+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform. The prepared amendment b8b3ad728 folds the fixes into the original commit. Its tree matches the previously qualified correction 4233b35a4. The seven-target retry with existing prerequisite PRs passed five targets, including the vDSO test and four capability-dependent tests. Sandbox routing still misclassified explicit /0 destinations, and NVIDIA ABI parity lacked the 570.211.01 source pin. The sandbox target passed with the retained explicit /0 route fix.",
-        "nextAction": "The sandbox retry passed with the existing explicit /0 route fix. Collect the canonical NVIDIA pin updater and qualify the new pin with the parity target. Follow #18314 for the matched clang-tidy dependency.",
-        "recheckCondition": "The pin updater or parity test finishes, a stacked prerequisite lands, or the public head changes.",
+        "disposition": "The amendment b8b3ad728 fixes six Buildifier reports and builds all three affected syscall targets. Clang-tidy passed with #18314. Full LLVM RBE NoGo passed all 904 targets. The initial unit run passed 371 targets. All seven failures passed in focused reruns with the applicable prerequisites, including the /0 route fix and the 570.211.01 driver pin. Both race binaries linked with the explicit AMD64 platform. The full unit suite has yet to run on the combined tree.",
+        "nextAction": "Follow #18314 for clang-tidy and maintain the qualified fork amendment. Track the driver pin through the #18332 review decision.",
+        "recheckCondition": "A prerequisite lands, the #18332 decision is answered, or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152814,7 +152826,10 @@
           "https://app.buildbuddy.io/invocation/103c9110-6193-42c6-9caa-e527996feb24",
           "https://github.com/tamird/gvisor/commit/b2d08dde2",
           "https://app.buildbuddy.io/invocation/1f1f7b6a-cd9e-4da3-8df8-101a5b37df70",
-          "https://app.buildbuddy.io/invocation/59ef63e0-e495-4f7b-8317-879f9719a7f8"
+          "https://app.buildbuddy.io/invocation/59ef63e0-e495-4f7b-8317-879f9719a7f8",
+          "https://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c",
+          "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2",
+          "https://github.com/tamird/gvisor/commit/46b649287"
         ]
       }
     },
