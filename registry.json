@@ -152723,9 +152723,9 @@
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform.",
-        "nextAction": "Verify both race links with the explicit AMD64 Bazel config. Route only the affected test actions to workers with cgroups and network namespaces, and use declared driver inputs for NVIDIA parity. Collect the full NoGo result and follow #18314.",
-        "recheckCondition": "The full NoGo run or focused race builds finish, a worker-capability fix is validated, #18314 lands, or the public head changes.",
+        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform.",
+        "nextAction": "Collect the seven-target retry with the existing #17861 worker requirements, #17122 readelf declaration and #18332 driver inputs. Follow #18314 for the matched clang-tidy dependency.",
+        "recheckCondition": "The seven-target BuildBuddy retry finishes, a stacked prerequisite lands, or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152737,7 +152737,12 @@
           "https://app.buildbuddy.io/invocation/f0940a81-55f8-4dbe-a418-b4704e3ae5ef",
           "https://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2",
           "https://app.buildbuddy.io/invocation/83078d27-2b3f-42a0-81f9-793e1e2eda34",
-          "https://app.buildbuddy.io/invocation/6ab434a1-4af2-4258-9aa1-05d2a9dca0c4"
+          "https://app.buildbuddy.io/invocation/6ab434a1-4af2-4258-9aa1-05d2a9dca0c4",
+          "https://app.buildbuddy.io/invocation/0e6263b9-6af4-4119-a75e-9010b6ea071a",
+          "https://app.buildbuddy.io/invocation/ded00777-547f-4b7b-95a9-26e8d645ad4e",
+          "https://github.com/gvisor/gvisor/pull/17861",
+          "https://github.com/gvisor/gvisor/pull/17122",
+          "https://github.com/gvisor/gvisor/pull/18332"
         ]
       }
     },
