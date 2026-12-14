@@ -60,10 +60,8 @@ func newTopology(t testing.TB, rack bool, batch time.Duration) *topology {
 	for i, addr := range []netip.Addr{clientAddr, serverAddr} {
 		link := channel.New(4096, 1280, "")
 		n.links[i] = link
-		// Inject GSO packets intact to model coalesced reception as frequently
-		// happens on loopback or with tight UDP/GRO. Partial checksums require
-		// RX checksum offload.
-		link.SupportedGSOKind = stack.HostGSOSupported
+		// Exercise TCP software segmentation before packets enter the channel.
+		link.SupportedGSOKind = stack.GVisorGSOSupported
 		link.LinkEPCapabilities = stack.CapabilityRXChecksumOffload
 		s := stack.New(stack.Options{
 			NetworkProtocols:   []stack.NetworkProtocolFactory{ipv4.NewProtocol},
