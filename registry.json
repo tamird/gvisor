@@ -6068,15 +6068,15 @@
       "title": "Run clang-tidy through Bazel compile actions",
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
-      "status": "Contributor review requested",
-      "summary": "UAPI #16236 exactb842 is merged and satisfied; #16522/#17067/#17444 remain open with independent compiler/export/adapter holds. Shared all_files5b579aab native caller materialized377 maintained sources in13m14s and emitted the sole ssize_t warning. LLVM22 trace and strict23 agree on physical typedef attribution; no missing include or version fix established. Default GNU remains separate.",
-      "updatedAt": "2026-12-05T03:09:31.694699+00:00",
+      "status": "Blocked on prerequisites",
+      "summary": "Exact 89a85fa8f0 approved. #16522, #17067 and #17444 are merged. The hermetic compiler #18648 is open, and the previously observed ssize_t include-cleaner finding still needs resolution on the final integrated source.",
+      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
-        "observedAt": "2026-11-24T20:55:31.712040+00:00",
-        "disposition": "UAPI #16236 exactb842 is merged and satisfied; #16522/#17067/#17444 remain open with independent compiler/export/adapter holds. Shared all_files5b579aab native caller materialized377 maintained sources in13m14s and emitted the sole ssize_t warning. LLVM22 trace and strict23 agree on physical typedef attribution; no missing include or version fix established. Default GNU remains separate.",
-        "nextAction": "Root follows the still-open compiler/export/adapter prerequisites and investigates the source-bound physical typedef diagnostic through the existing owner. Preserve the existing exact source review/publication conditions and separate default GNU issue; no speculative include/version source change, rerun or outreach.",
+        "observedAt": "2026-12-14T19:31:24.433873+00:00",
+        "disposition": "Exact 89a85fa8f0 approved. #16522, #17067 and #17444 are merged. The hermetic compiler #18648 is open, and the previously observed ssize_t include-cleaner finding still needs resolution on the final integrated source.",
+        "nextAction": "Reconcile the exact lint patch and ssize_t finding against #18648 upon compiler landing, then publish the approved patch if qualification passes.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -6101,7 +6101,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Actual prerequisite landing, source-bound warning diagnosis/correction or independent default GNU/source-review change.",
+        "recheckCondition": "#18648 lands or an exact-source lint fix resolves the remaining diagnostic.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -6215,19 +6215,21 @@
           "outcome": "needs-work",
           "at": "2026-11-10T23:00:22+00:00",
           "note": "Withdrawn after the full integrated selection failed on eight systrap inputs per architecture."
+        },
+        {
+          "kind": "proposal",
+          "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
+          "baseHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
+          "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
+          "requestedAt": "2026-11-11T00:17:51+00:00",
+          "title": "Run clang-tidy through Bazel compile actions",
+          "body": "A source file can compile with different flags and headers in different\ntargets. Running clang-tidy once per source in a local execution root\nmisses those differences and keeps Bazel from scheduling lint remotely.\n\nRun the LLVM toolchain's clang-tidy for each configured compilation of\nrepository sources. Pass the compile action's arguments, declared\ninputs and clang-tidy's matching builtin headers. Share header\ndiscovery with the editor's compilation database and include transitive\ngenerated sources in that database. Keep generated and third-party\nsources outside the lint selection.\n\nDeclare a serialized Clang frontend diagnostics file for each action.\nClang writes it even on a clean run, so Bazel can invoke clang-tidy\ndirectly without a shell. Read clang-tidy findings in the Bazel action\nlog. With warnings treated as errors, clang-tidy's exit status replaces\nthe Python diagnostic parser and thread pool.",
+          "summary": "Open this clang-tidy change after the compiler migration lands? The C correction in #17446 has landed. Both architecture selections passed. Across each full and focused invocation, the verified diagnostics cover all 380 AMD64 and 379 ARM64 C/C++ units. The aggregate reporter expected four cached stub actions to repeat.\n\ngit -C ~/code/gvisor range-diff 49c4a3a92^! 89a85fa8f^!",
+          "outcome": "approved",
+          "at": "2026-12-14T19:31:24.433873+00:00",
+          "note": "Tamir approved exact 89a85fa8f0. Publication remains gated on the compiler migration and full configured lint."
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
-        "baseHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
-        "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
-        "requestedAt": "2026-11-11T00:17:51+00:00",
-        "title": "Run clang-tidy through Bazel compile actions",
-        "body": "A source file can compile with different flags and headers in different\ntargets. Running clang-tidy once per source in a local execution root\nmisses those differences and keeps Bazel from scheduling lint remotely.\n\nRun the LLVM toolchain's clang-tidy for each configured compilation of\nrepository sources. Pass the compile action's arguments, declared\ninputs and clang-tidy's matching builtin headers. Share header\ndiscovery with the editor's compilation database and include transitive\ngenerated sources in that database. Keep generated and third-party\nsources outside the lint selection.\n\nDeclare a serialized Clang frontend diagnostics file for each action.\nClang writes it even on a clean run, so Bazel can invoke clang-tidy\ndirectly without a shell. Read clang-tidy findings in the Bazel action\nlog. With warnings treated as errors, clang-tidy's exit status replaces\nthe Python diagnostic parser and thread pool.",
-        "summary": "Open this clang-tidy change after the compiler migration lands? The C correction in #17446 has landed. Both architecture selections passed. Across each full and focused invocation, the verified diagnostics cover all 380 AMD64 and 379 ARM64 C/C++ units. The aggregate reporter expected four cached stub actions to repeat.\n\ngit -C ~/code/gvisor range-diff 49c4a3a92^! 89a85fa8f^!"
-      }
+      ]
     },
     {
       "id": "branch:clang-tidy-matched-llvm-inputs",
@@ -27510,20 +27512,31 @@
       "group": "tests",
       "head": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-14T19:05:25.301598+00:00",
+      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
       "summary": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
-        "observedAt": "2026-12-14T19:05:25.301598+00:00",
+        "observedAt": "2026-12-14T19:31:24.433873+00:00",
         "disposition": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
-        "nextAction": "Follow exact-head CI and Ryan’s re-review.",
-        "recheckCondition": "CI, review, or published head changes.",
+        "nextAction": "Review the complete one-commit replacement before updating #18297.",
+        "recheckCondition": "Contributor review or native head changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
           "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31",
           "https://github.com/gvisor/gvisor/pull/18297#discussion_r4918615216"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4cdfcb7cd6a7a55c565fc9f4e5d54be7c691169c",
+        "baseHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
+        "url": "https://github.com/tamird/gvisor/commit/4cdfcb7cd",
+        "requestedAt": "2026-12-14T19:31:24.433873+00:00",
+        "title": "Replace #18297 with direct netip calls",
+        "summary": "Remove both testutil parsers and use netip directly at their callers. The address values match, including mapped IPv6. All 81 AMD64 Bazel checks passed and the TUN echo sample builds. Independent review cleared the conversion and BUILD deps.",
+        "body": "Use four octets for IPv4 literals and keep readable IPv6 literals. Remove the wrappers and their own tests. [Netstack checks](https://app.buildbuddy.io/invocation/564a7a24-ebad-47f2-b3c8-b5a5b6ca3289) and [TUN echo build](https://app.buildbuddy.io/invocation/191e1866-f116-47cc-a2db-211ff1bd9150).\n\n```sh\ngit range-diff 78ec2fca6^! 4cdfcb7cd6^!\n```"
       }
     },
     {
@@ -122681,7 +122694,7 @@
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
       "status": "Qualified source amendment awaiting review",
-      "updatedAt": "2026-12-14T19:12:57.527763+00:00",
+      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122704,13 +122717,14 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Review the exact amendment before updating #17471.",
+        "nextAction": "Run matched current-parent and candidate benchmarks after a same-source stability check; report raw benchstat and scope.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-14T19:12:57.527763+00:00",
-        "recheckCondition": "Tamir response, upstream head or review changes.",
+        "observedAt": "2026-12-14T19:31:24.433873+00:00",
+        "recheckCondition": "Current comparison completes or representative worker/fixture admission changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
-          "https://app.buildbuddy.io/invocation/64e55c94-a30a-42d1-833a-af54c004fdda"
+          "https://app.buildbuddy.io/invocation/64e55c94-a30a-42d1-833a-af54c004fdda",
+          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591"
         ],
         "attentionDispositions": [
           {
@@ -122735,7 +122749,7 @@
             }
           }
         ],
-        "disposition": "The revised array codec preserves same-width signaling NaN bits and builds on current master."
+        "disposition": "Correctness passed at 79d1bb0a8c, but performance review is held. Historical Nginx data covers an earlier pair of source arms."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122759,18 +122773,22 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "79d1bb0a8c57f897d4161b9012aa48367805b0ae",
-        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
-        "url": "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
-        "requestedAt": "2026-12-14T19:12:57.527763+00:00",
-        "title": "Review the #17471 signaling NaN fix and rebase",
-        "summary": "The revised array codec preserves same-width signaling NaN bits and builds on current master.",
-        "body": "The existing state suite caught quieted Float32 and Complex64 NaNs in typed array capture. The amendment removes widening from same-width capture and restore, fixes the complex generic constraint, and adapts the upstream zero-encoding tests. The full AMD64 state suite passed. Independent review found no blocker.",
-        "reviewCommand": "git range-diff 2dd1673c1^! 79d1bb0a8^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "79d1bb0a8c57f897d4161b9012aa48367805b0ae",
+          "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
+          "url": "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
+          "requestedAt": "2026-12-14T19:12:57.527763+00:00",
+          "title": "Review the #17471 signaling NaN fix and rebase",
+          "summary": "The revised array codec preserves same-width signaling NaN bits and builds on current master.",
+          "body": "The existing state suite caught quieted Float32 and Complex64 NaNs in typed array capture. The amendment removes widening from same-width capture and restore, fixes the complex generic constraint, and adapts the upstream zero-encoding tests. The full AMD64 state suite passed. Independent review found no blocker.",
+          "reviewCommand": "git range-diff 2dd1673c1^! 79d1bb0a8^!",
+          "outcome": "needs-work",
+          "at": "2026-12-14T19:31:24.433873+00:00",
+          "note": "Tamir requested benchstat evidence for the cost of this implementation before review."
+        }
+      ]
     },
     {
       "id": "pr:17472",
@@ -151109,12 +151127,12 @@
       "group": "rbe",
       "repo": "google/gvisor",
       "ref": "review/sentry-deps-bazel-config",
-      "head": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+      "head": "fbbb8463965957e02554b1b98d268006be50ef98",
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
-      "summary": "Tamir approved 9afb749e1. The upstream PR remains at a2fc6664e and is conflicted; the approved replacement shares settings with prerequisite #18631, which is still open. Prior AMD64 dependency and configured-graph checks passed.",
+      "summary": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
       "status": "Canonical TLDK flag amendment awaiting review",
-      "updatedAt": "2026-12-14T19:18:53.904355+00:00",
+      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -151143,18 +151161,19 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "nextAction": "Review the exact conflict resolution before publication.",
-        "recheckCondition": "Contributor response or public source changes.",
+        "sourceHead": "fbbb8463965957e02554b1b98d268006be50ef98",
+        "nextAction": "Follow native CI and reviewer feedback.",
+        "recheckCondition": "Changed checks, review feedback or landing.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
-        "observedAt": "2026-12-14T19:18:53.904355+00:00",
-        "disposition": "Use the TLDK build setting landed in #18275 to resolve the conflict and drop duplicate flag setup.",
+        "observedAt": "2026-12-14T19:31:24.433873+00:00",
+        "disposition": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
-          "https://app.buildbuddy.io/invocation/f29942a9-a698-4e81-9472-3ec4766671d3"
+          "https://app.buildbuddy.io/invocation/f29942a9-a698-4e81-9472-3ec4766671d3",
+          "https://github.com/gvisor/gvisor/pull/18261#issuecomment-7711234382"
         ],
-        "mergeable": "CONFLICTING"
+        "mergeable": "MERGEABLE"
       },
       "number": 18261,
       "evidence": [
@@ -151163,18 +151182,22 @@
           "url": "https://github.com/tamird/gvisor/commit/9f1a069e3"
         }
       ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "fbbb8463965957e02554b1b98d268006be50ef98",
-        "baseHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "url": "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
-        "requestedAt": "2026-12-14T19:18:53.904355+00:00",
-        "title": "Review #18261 on the canonical TLDK build setting",
-        "summary": "Use the TLDK build setting landed in #18275 to resolve the conflict and drop duplicate flag setup.",
-        "body": "The Sentry dependency tests share the same allowlist. The TLDK test sets the existing TLDK flag and enables cgo in its own configuration. The ordinary and TLDK tests both passed in one Bazel invocation. Independent review found no blocker.",
-        "reviewCommand": "git range-diff a2fc6664e^! fbbb84639^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "fbbb8463965957e02554b1b98d268006be50ef98",
+          "baseHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+          "url": "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
+          "requestedAt": "2026-12-14T19:18:53.904355+00:00",
+          "title": "Review #18261 on the canonical TLDK build setting",
+          "summary": "Use the TLDK build setting landed in #18275 to resolve the conflict and drop duplicate flag setup.",
+          "body": "The Sentry dependency tests share the same allowlist. The TLDK test sets the existing TLDK flag and enables cgo in its own configuration. The ordinary and TLDK tests both passed in one Bazel invocation. Independent review found no blocker.",
+          "reviewCommand": "git range-diff a2fc6664e^! fbbb84639^!",
+          "outcome": "approved",
+          "at": "2026-12-14T19:31:24.433873+00:00",
+          "note": "Delivered on native #18261 at the exact approved and signed head."
+        }
+      ]
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
