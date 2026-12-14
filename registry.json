@@ -11074,12 +11074,12 @@
       "repo": "tamird/gvisor",
       "ref": "research/hermetic-compiler-static-cgo-mode",
       "title": "Build C and C++ with the declared LLVM toolchains",
-      "url": "https://github.com/tamird/gvisor/commit/8178e3fe5",
+      "url": "https://github.com/tamird/gvisor/commit/6296aef3b762a6c1134d148f999edebaa487f87a",
       "group": "bazel",
-      "status": "Approved compiler change; validating systrap prerequisite",
+      "status": "Current-base compiler builds and systrap test passed",
       "summary": "Use the existing declared LLVM toolchain for qualification. The approved compiler branch built zlib and linewriter with shared caching and selected Clang from a declared archive. The current NoGo projection carries the three open prerequisites and passed eight AMD64 tests and the ARM64 sidecar and sysmsg builds.\n\nAMD64 workers using hermetic-llvm 0.8.27 cross-built the nine ARM64 release binaries for both 4 KiB and 64 KiB pages. Each Linux guest booted its packaged Sentry and ran a workload that reported the matching page size. Bazel selected the new llvm-23.1.2-3 compiler archive and compiled all four signal-handler sources with the matching page-size definition.\n\nOn LLVM 0.8.26, the nvproxy parity test failed to start Git on both AMD64 and ARM64. With #17112 and the proposed Bazel driver archives, both workers reached the ABI test and reported that the source index lacked 580.196.07, which #17540 added. Adding its public archive to the index gave each worker 26 passing ABI comparisons and nine skips for unpublished source tags. Each also passed all 35 installer checksum cases with the declared CA bundle.\n\nWith #16507 applied to the LLVM 0.8.26 integration, AMD64 workers built all eight previously failing coverage binaries: runsc and gvisor_sentry for AMD64 and ARM64, each with and without race instrumentation. All eight started, and both Sentry variants on each architecture listed kernel source positions (9,192 on AMD64 and 9,179 on ARM64), with none from excluded packages. Native ARM64 ran the exact two race binaries that QEMU could not start.\n\nLLVM 0.8.26 on native AMD64 and ARM64 ran the full runsc sandbox package. With Eren Akbulut’s #15866 applied to 48f457b4e, AMD64 passed all 126 test records. ARM64 passed 125 and skipped TestOpenReadOnlyTree. All three previously failing route-collection cases, the six new selector tests and master’s netgofer loopback test passed on both. The compiler-only control failed the same three collection cases on each architecture. The pinned netlink decoder puts the IPv4 default in the interface’s route list.\n\nThe other three sandbox targets ran without a filter on 48f457b4e. On each architecture docprocessor passed all nine tests, Go sandboxexec passed 49 of 50 and Python sandboxexec passed 41 of 42, with one skip in each sandboxexec target.\n\nThe LLVM 0.8.26 integration (a81045f73) cross-built two releases on Linux AMD64. Each ran its AArch64 workload as PID 1 under systrap in an emulated guest. With the default 4 KiB release, Linux 7.3.0-rc3 reported 4,096 bytes through both AT_PAGESZ and sysconf. With --//tools/bazeldefs:page_size=64k, Linux 6.8.0-138-generic-64k reported 65,536 through both. Both uncached guest tests exited zero. The earlier 64 KiB guest run used the default 4 KiB release and exited before the workload. The separate Python sandbox test could not write cgroup.subtree_control on either architecture.\n\nOn native AMD64 and ARM64 workers, all 66 tests that previously failed to build reached execution with LLVM 0.8.26. Of those, 61 passed on AMD64 and 60 passed on ARM64. Across the full selection, AMD64 built 3,257 of 3,261 targets and passed 369 of 376 test shards. ARM64 built 3,255 of 3,259 targets and passed 368 of 376 shards, with two other selectors skipped for the platform.\n\nThe four build failures on each architecture were runsc and gvisor_sentry with coverage, each with and without race instrumentation. Both architectures reported failures in the GitHub workflow check, docprocessor, nvproxy driver parity, runsc sandbox, the Python sandbox test, the Go sandbox test and the vDSO test. ARM64 also reported a trace test failure. The workflow check includes the fork’s qualification workflow. On the exact product tree the workflow and ARM64 trace tests passed. All four coverage builds stopped at build_cover.sh:47 because curl was absent. The NVIDIA test could not run git and the vDSO test could not run readelf. Docprocessor and the Go sandbox test could not write cgroup.subtree_control. The runsc sandbox test received EPERM creating a network namespace.\n\nAn AMD64 Linux worker cross-built the ARM64 release with LLVM 0.8.26 at 48f457b4e and linked all three AMD64 sidecars with the caller’s allocator. The nine ARM64 ELF files matched the release manifest. An uncached QEMU test booted a 4 KiB ARM64 guest, started the archived Sentry (SHA-256 prefix 566231c75) under systrap, and ran a static musl program as PID 1. Both AT_PAGESZ and sysconf returned 4,096. The program exited successfully.\n\nThe declared LLVM toolchains replace the Coral GCC installation and supply the sysroot for each target. On a default Linux target, static Go binaries that explicitly require cgo or enable race use the musl sysroot. Ordinary builds and explicitly selected toolchains keep their own libc. With rules_go 0.65.0 on master 79c4fcfce, the integrated change built the nine-file AMD64 release archive. The packaged launcher ran and identified OCI spec 1.2.1. The successful downstream ARM64 build changed both module files. gVisor moved its Linux 6.18 header selection and ten Go override tags to root-only extension usages. The consuming root adopted those settings and gVisor’s three Bazel module overrides, then cross-built all nine release files. With gVisor unchanged, both master and the compiler integration rejected the default consumer at Gazelle evaluation. A follow-up on the same supplier module cross-built the simple seqnum Go archive without consumer overrides. The bare release failed compiling cgroup2 for the shim with undefined stats.Metrics. Adopting only its Gazelle directive restored metrics.pb.go and compiled cgroup2. The release then failed in Nogo importing metric_go_proto. Removing the benchmark override and its patch from the previously successful consuming root preserved all nine ARM64 release file hashes.\n\nWith the supplier extension split already in place, a consuming root using stock rules_go and only the cgroups Gazelle directive built all nine AArch64 release ELFs when gVisor also included #16098. In the matched Nogo check, stock rules_go supplied metric_go_proto.a and failed. The export-only rules_go patch supplied .x and passed. #16098 produced and consumed its own .export file and passed with stock rules_go. The proc-umounter, sentry-prewarmer and fd-parking files matched the fully adopting root byte for byte. The other six ELF files differed, including runsc and its Sentry. This run did not execute those binaries or establish the cause of the differences.\n\nAn uncached ARM64 4 KiB guest then used those exact nine downstream hashes. The launcher ee3551b03 started Sentry 45b67547f under systrap and ran the original static musl probe as PID 1. AT_PAGESZ and sysconf both returned 4,096 and the probe exited 0. This product did not include #17089. The test covered launcher and Sentry startup on the 4 KiB guest.\n\nA three-line downstream MODULE then built all nine Linux ARM64 release files with the same gVisor supplier separation, #16098, stock rules_go and unreleased Gazelle #2513. The consumer declared gVisor and its local source without any go_deps overrides. The same consumer on Gazelle 0.51.3 or on #2513’s immediate parent generated a cgroup2 stats Go library containing only doc.go and failed to compile stats.Metrics. With #2513 the Go library includes the shipped metrics.pb.go and the proto targets are still available. Six release file hashes differ from the prior one-tag integration.\n\nThe same three-line consumer, using unreleased Gazelle #2513 (45c5eebc1), gVisor’s supplier policy changes and #16098, then exercised its own release in a 4 KiB AArch64 guest. The cache-only Bazel build recovered all nine original file hashes with 3,432 remote cache hits and 1,555 internal actions. An uncached QEMU test verified that runsc 245eba16a selected Sentry 2417d9dfc under systrap. The workload ran as PID 1, read 4,096 through both AT_PAGESZ and sysconf, and exited successfully.\n\nThe same three-line external MODULE, with compiler integration a066005a6, built a separate ARM64 release using --@gvisor//tools/bazeldefs:page_size=64k. The cache-only invocation missed. Rebuild f4ab221b-7490-4538-8c1f-42a4cfbf81a8 produced all nine ARM64 ELF files, six with different digests from the 4 KiB release. Uncached remote Bazel test 453b258d-06bc-4b6f-9abb-9e9072894d54 took 13.422 seconds. It booted an emulated AArch64 Ubuntu 6.8.0-138-generic-64k guest; runsc selected Sentry 2f8cca6b6, and guest PID 1 read 65,536 bytes from both AT_PAGESZ and sysconf and exited zero. On 48f457b4e the multicast-disabled and multicast-enabled sandbox tests passed on AMD64 and ARM64. On each architecture 535 Go compilations and 13 links ran uncached in OCI. Firecracker ran the two cases uncached. Earlier OCI test runs stopped at network namespace creation.",
-      "updatedAt": "2026-12-08T19:50:44.907814+00:00",
-      "head": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
+      "updatedAt": "2026-12-14T18:05:41.322483+00:00",
+      "head": "6296aef3b762a6c1134d148f999edebaa487f87a",
       "evidence": [
         {
           "label": "Hermetic LLVM AMD64 zlib and linewriter build with 929 remotely executed actions",
@@ -12019,40 +12019,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "8178e3fe5fa3684427a9c78a66c0a268668de86c",
-        "disposition": "The fork compiler-only stack preserves the qualified compiler diff on current master. The XDP BPF and fd-parking build passed with master’s root Linux-header declaration.",
-        "observedAt": "2026-12-14T15:30:24.839912+00:00",
-        "nextAction": "Follow #17067 review and landing. Then apply the compiler-only commit to the landed prerequisite and verify any changed production inputs.",
+        "sourceHead": "6296aef3b762a6c1134d148f999edebaa487f87a",
+        "disposition": "Required #17067 prerequisite landed. The current-base candidate removes the duplicate sysmsg target composition. AMD64 and ARM64 runsc/signal-stub builds passed; AMD64 systrap test passed.",
+        "observedAt": "2026-12-14T18:05:41.322483+00:00",
+        "nextAction": "Finish source checks and focused review of the new sysmsg integration, then present the exact amended commit for contributor review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/43458859424/artifacts/14056222096",
-          "https://github.com/tamird/gvisor/actions/runs/43454981075/artifacts/14054775395",
-          "https://github.com/tamird/gvisor/actions/runs/43453274387/artifacts/14054296009",
-          "https://github.com/tamird/gvisor/actions/runs/43447121128/artifacts/14049741824",
-          "https://github.com/tamird/gvisor/actions/runs/43450158539/artifacts/14050591838",
-          "https://github.com/tamird/gvisor/actions/runs/43349504730/artifacts/14003417348",
-          "https://github.com/tamird/gvisor/actions/runs/43352267502/artifacts/14005146401",
-          "https://github.com/tamird/gvisor/actions/runs/43352267502/artifacts/14004646890",
-          "https://github.com/tamird/gvisor/actions/runs/43350759188/artifacts/14003857609",
-          "https://github.com/tamird/gvisor/actions/runs/43350759188",
-          "https://github.com/tamird/gvisor/actions/runs/43321444901/artifacts/13998832638",
-          "https://github.com/tamird/gvisor/actions/runs/43349504730",
-          "https://github.com/google/gvisor/commit/e4b80af9e",
-          "https://github.com/tamird/gvisor/actions/runs/43307051916/artifacts/13983274680",
-          "https://github.com/tamird/gvisor/actions/runs/43307051916/artifacts/13983654886",
-          "https://github.com/tamird/gvisor/commit/48f457b4e",
-          "https://github.com/google/gvisor/pull/17444",
-          "https://github.com/tamird/gvisor/commit/8178e3fe5",
-          "https://github.com/tamird/gvisor/actions/runs/42898754604/artifacts/13805865588",
-          "https://github.com/tamird/gvisor/actions/runs/42903509344/artifacts/13804725740",
-          "https://github.com/tamird/gvisor/commit/244ef8019",
-          "https://github.com/tamird/gvisor/commit/bcb5de5b2",
-          "https://app.buildbuddy.io/invocation/9a9f222c-945f-4fab-bc89-da1f87736fa6",
-          "https://app.buildbuddy.io/invocation/7f9adeac-89ce-480f-ac5e-da7959a3a2dd",
-          "https://github.com/tamird/gvisor/commit/fac571a55",
-          "https://app.buildbuddy.io/invocation/ad8c1c4e-1ad7-48a4-b7dd-63ba0af2205c",
-          "https://app.buildbuddy.io/invocation/c18b2eee-2cbb-4548-a5bc-3f1d769bc39c",
-          "https://app.buildbuddy.io/invocation/4678b203-b555-4234-9457-8b23ff8ad753",
-          "https://app.buildbuddy.io/invocation/7a8ed381-b708-4e07-ab78-3beb6ff7e2c0"
+          "https://app.buildbuddy.io/invocation/87417946-1fca-4f07-a4e3-f3a0569c0058",
+          "https://app.buildbuddy.io/invocation/5d74d48b-0935-4de5-a2bb-776ff56a8e8b",
+          "https://app.buildbuddy.io/invocation/f99edcce-8b37-40c8-af00-2f6d773f8db1",
+          "https://app.buildbuddy.io/invocation/42a65c37-73da-439b-8bc9-b6a191d9bf34"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -12066,7 +12041,7 @@
           "owner": "root"
         },
         "technicalOwner": "Compiler migration",
-        "recheckCondition": "#17067 landing, import, or a compiler prerequisite changes.",
+        "recheckCondition": "Dual-ISA build result or source changes.",
         "curatedAt": "2026-12-08T19:50:44.907814+00:00",
         "allocatorDeclarations": {
           "master": "1354d365857961dfdc73509beb06164d1f264e42",
@@ -27514,20 +27489,31 @@
       "group": "tests",
       "head": "8508c390883def90bdf3a6eba45e305adde84e74",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "summary": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Ryan asked that MustParse4 and MustParse6 reject the wrong address family while preserving the parsed netip value. A one-commit fork amendment is prepared and the affected Bazel test passed.",
       "followup": {
         "owner": "root",
         "sourceHead": "8508c390883def90bdf3a6eba45e305adde84e74",
-        "observedAt": "2026-12-08T02:01:34.313Z",
-        "disposition": "The approved patch is published with DCO. Native review requests for Ayush and nybidari are verified.",
-        "nextAction": "Etienne approved exact 8508c3908. Ayush and nybidari are already requested; First Pass is green. Follow the second approval and pending required main CI.",
-        "recheckCondition": "Native review, required CI or actual merge changes for the exact observed head.",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "disposition": "Ryan asked that MustParse4 and MustParse6 reject the wrong address family while preserving the parsed netip value. A one-commit fork amendment is prepared and the affected Bazel test passed.",
+        "nextAction": "Tamir reviews the exact amendment; on approval, amend existing PR with DCO, reply to Ryan and re-request review.",
+        "recheckCondition": "Tamir decision, upstream head or review changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18297",
-          "https://github.com/tamird/gvisor/commit/1bf0d4257"
-        ],
-        "latestNativeApproval": "https://github.com/gvisor/gvisor/pull/18297#pullrequestreview-6239745575"
+          "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
+          "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31"
+        ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "8508c390883def90bdf3a6eba45e305adde84e74",
+        "head": "0fa64bf8fb378a951dc8e521e498a270d0a072f3",
+        "url": "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
+        "requestedAt": "2026-12-14T18:00:46.077145+00:00",
+        "title": "Review the #18297 address-family fix",
+        "summary": "Address Ryan’s review: MustParse4 and MustParse6 reject a parsed address of the wrong family, keep the parsed value, and retain zone rejection. The affected Bazel test passed; focused independent review found no blocker.",
+        "reviewCommand": "git range-diff 8508c39088^! 0fa64bf8fb^!",
+        "body": "Ryan requested strict address-family checks. The revised helpers use Is4 and Is6 on the parsed address, reject zones, and return the parsed value unchanged. The existing test covers mapped IPv6 and bare IPv4; the affected Bazel target passed. Review the one-commit amendment before I update #18297."
       }
     },
     {
@@ -59523,14 +59509,14 @@
           "url": "https://github.com/tamird/gvisor/compare/073cc1427aa2125c7f0bd98e3255197e2a16c42e...ecae1badc0b76b54f83b691f59f913ff77041e04"
         }
       ],
-      "updatedAt": "2026-12-14T17:37:09+00:00",
-      "status": "Ready for source review; batched performance pending",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "status": "Source approved; batched performance pending",
       "followup": {
         "owner": "root",
         "sourceHead": "3666c699af6ae1698adc3d47756765d1ab2c8624",
         "observedAt": "2026-12-14T17:33:01+00:00",
         "disposition": "The test-only current-master control distinguishes the fix, AMD64 and ARM64 suites passed, and benchstat found no significant difference in the unbatched variants. On the exact candidate binary, six same-source batched A/A pairs on one CPU-pinned BuildBuddy worker spread 2.9% (RACK on) and 4.9% (off) with its 50 µs timer slack. Changing only timer slack to 1 ns made the benchmark 22–25% faster but increased spread to 13.5% and 7.5%. This implicates timer scheduling in the measured workload but does not establish the cause of the earlier run's 11.4% spread or a candidate effect. Batched A/B remains open.",
-        "nextAction": "Obtain source review. Before batched A/B on another worker, record timer slack and run a same-source control on that worker; stop if unstable. Keep the benchmark's normal timer setting and hold upstream publication until this performance gate is met.",
+        "nextAction": "Complete same-source stability control on a normal-timer worker, then matched batched A/B only if stable. Keep upstream publication held until the performance gate is met.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59559,18 +59545,6 @@
           "owner": "root"
         },
         "recheckCondition": "Source review arrives or a same-worker normal-timer control and matched batched comparison finish."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "3666c699af6ae1698adc3d47756765d1ab2c8624",
-        "baseHead": "6af78b975060f4c9eb7371faab92cab81a1fbd2e",
-        "url": "https://github.com/tamird/gvisor/commit/3666c699af6ae1698adc3d47756765d1ab2c8624",
-        "requestedAt": "2026-12-14T16:09:04.839908+00:00",
-        "title": "Review the TCP partial software-GSO port",
-        "reviewCommand": "git range-diff ecae1badc^! 3666c699af^!",
-        "summary": "Review the port onto current gVisor after the overlapping TCP segmentation change #17960 landed.",
-        "body": "AMD64 and ARM64 TCP suites passed. The test-only baseline failed the partial-write cases as expected. Benchstat found no significant difference in two stable unbatched variants. A six-pair same-source batched control on one pinned remote worker spread 2.9–4.9% with normal timer slack. Tightening timer slack changed the measured workload and worsened its spread, so it is not the comparison setting. Batched A/B remains open and gates upstream publication."
       }
     },
     {
@@ -84947,13 +84921,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
+      "head": "f777a7651aa5555da92d0261c5e05756e73d5c3f",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "Open; CI and reviews pending",
-      "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "First Pass exposed lisafs false positives on the public head. The fork amendment uses the same local node pointer to lock and operate, preserving reference ownership and lock order. LisaFS NoGo and three unit targets passed; independent review found no blocker.",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Approved amendment published with DCO at the verified public head; existing native reviewer requests remain active.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85307,21 +85281,15 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
-        "nextAction": "Publish after Tamir approves the exact amendment.",
-        "sourceHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
-        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved amendment published with DCO at the verified public head; existing native reviewer requests remain active.",
+        "nextAction": "Act on current-head CI or substantive reviewer feedback.",
+        "sourceHead": "f777a7651aa5555da92d0261c5e05756e73d5c3f",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16868",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4912230916",
-          "https://buildkite.com/gvisor/first-pass/builds/5657",
-          "https://app.buildbuddy.io/invocation/24d4a65a-8982-484a-a82d-a815209f6004",
-          "https://app.buildbuddy.io/invocation/b7b6ca76-6a0f-4730-bb2f-1fe607c2c799",
-          "https://app.buildbuddy.io/invocation/39d48fd2-93dc-46f5-b5d5-97ddb2537ad3",
-          "https://app.buildbuddy.io/invocation/8b720acf-c42e-4836-875e-282debda23de"
+          "https://github.com/gvisor/gvisor/pull/16868"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir approves the candidate or the upstream head changes.",
+        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
@@ -85632,19 +85600,7 @@
           "dco": "Signed-off-by trailer added to the published same-tree amendment"
         }
       },
-      "recheckCondition": "Checks finish or review arrives.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
-        "head": "54371939ec93df1e2a22a7980bdb7c51b2dda06a",
-        "url": "https://github.com/tamird/gvisor/commit/54371939ec93df1e2a22a7980bdb7c51b2dda06a",
-        "requestedAt": "2026-12-14T13:52:53.674623+00:00",
-        "title": "Review the #16868 LisaFS follow-up",
-        "summary": "Use the same local node pointer for locking and protected operations in mount, unlink and rename.",
-        "body": "LisaFS NoGo and the connection, FD and node tests passed. Independent review found no change to lock order or reference ownership.",
-        "reviewCommand": "git range-diff 2c8f52366^! 54371939ec^!"
-      }
+      "recheckCondition": "Checks finish or review arrives."
     },
     {
       "id": "branch:go-helper-images",
@@ -140696,9 +140652,9 @@
       "ref": "review/checklocks-lock-handoffs",
       "head": "d146f5f0888d65f6be274393f111fbaf7657ba17",
       "url": "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
-      "updatedAt": "2026-12-14T15:22:25.257471+00:00",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
       "title": "Declare existing Checklocks lock handoffs",
-      "status": "Ready for contributor review",
+      "status": "Published as gVisor #18644",
       "summary": "Declare fdnotifier and nftables acquire/release pairs and the pgalloc releaseLocked precondition.",
       "evidence": [
         {
@@ -140711,24 +140667,14 @@
         "sourceHead": "d146f5f0888d65f6be274393f111fbaf7657ba17",
         "observedAt": "2026-12-14T15:22:25.257471+00:00",
         "disposition": "Independent review clear; fdnotifier, pgalloc, IP and nftables NoGo passed on master.",
-        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "nextAction": "Follow gVisor #18644; the approved source was delivered with DCO.",
         "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
           "https://app.buildbuddy.io/invocation/726dc41d-cc9b-4208-a4ce-a9ec23144693"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "d146f5f0888d65f6be274393f111fbaf7657ba17",
-        "baseHead": "6af78b975060f4c9eb7371faab92cab81a1fbd2e",
-        "url": "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
-        "requestedAt": "2026-12-14T15:22:25.257471+00:00",
-        "title": "Declare existing Checklocks lock handoffs",
-        "summary": "Open this annotation-only precursor to #18042? Four NoGo targets passed. Independent review confirmed the callers pair each acquisition with release and pgalloc holds f.mu.",
-        "body": "Describe the existing fdnotifier and nftables lock handoffs so Checklocks can verify calls through their wrappers. Declare the existing f.mu precondition when pgalloc releases a memory range."
-      }
+      "inactive": true
     },
     {
       "id": "branch:checklocks-evaluated-boolean-loads",
@@ -140789,9 +140735,9 @@
       "ref": "review/checklocks-kernfs-create",
       "head": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
       "url": "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
-      "updatedAt": "2026-12-14T15:43:43.868892+00:00",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
       "title": "Check the parent directory lock in kernfs creation",
-      "status": "Ready for contributor review",
+      "status": "Published as gVisor #18643",
       "summary": "Declare the existing parent directory mutex precondition on both kernfs creation helpers.",
       "evidence": [
         {
@@ -140808,7 +140754,7 @@
         "sourceHead": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
         "observedAt": "2026-12-14T15:43:43.868892+00:00",
         "disposition": "Independent review verified both callers’ contracts. Kernfs NoGo passed with the existing analyzer and declared LLVM. The unit suite passed with the caller-check integration; its NoGo retained only pgalloc/VFS diagnostics.",
-        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "nextAction": "Follow gVisor #18643; the approved source was delivered with DCO.",
         "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
@@ -140816,16 +140762,7 @@
           "https://app.buildbuddy.io/invocation/61c7ab40-cf1c-4e80-8bc8-cdf01b3c6cbc"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
-        "url": "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
-        "requestedAt": "2026-12-14T15:43:43.868892+00:00",
-        "title": "Check the parent directory lock in kernfs creation",
-        "summary": "Open this annotation-only patch? Kernfs unit tests and NoGo passed. Independent review verified the mutex is held at each call and reacquired after lookup.",
-        "body": "The two creation helpers temporarily drop the directory mutex while revalidating a child. State the existing caller contract so Checklocks can verify the release and reacquisition. The reviewed revision moves explanatory prose; its lock annotations match the tested source."
-      }
+      "inactive": true
     },
     {
       "id": "branch:checklocks-gofer-handle-locks",
@@ -140835,9 +140772,9 @@
       "ref": "review/checklocks-gofer-handle-locks",
       "head": "7d214816e68133c6036ca4fafba05a2947e81d84",
       "url": "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
-      "updatedAt": "2026-12-14T15:48:55.960814+00:00",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
       "title": "Make gofer handle lock ownership explicit",
-      "status": "Ready for contributor review",
+      "status": "Published as gVisor #18642",
       "summary": "Use the acquiring inode for the deferred unlock and declare the checkpoint reader’s existing shared-lock precondition.",
       "evidence": [
         {
@@ -140850,23 +140787,14 @@
         "sourceHead": "7d214816e68133c6036ca4fafba05a2947e81d84",
         "observedAt": "2026-12-14T15:48:55.960814+00:00",
         "disposition": "Two independent reviews verified the receiver identity and shared lock contract. Gofer NoGo and unit tests passed with the existing analyzer and declared LLVM.",
-        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "nextAction": "Follow gVisor #18642; the approved source was delivered with DCO.",
         "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
           "https://app.buildbuddy.io/invocation/fa38a4bf-5ff8-4129-a265-fa0a332ff2b3"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "7d214816e68133c6036ca4fafba05a2947e81d84",
-        "url": "https://github.com/tamird/gvisor/commit/7d214816e68133c6036ca4fafba05a2947e81d84",
-        "requestedAt": "2026-12-14T15:48:55.960814+00:00",
-        "title": "Make gofer handle lock ownership explicit",
-        "summary": "Open this two-line patch? Existing gofer tests and NoGo passed with declared LLVM. Two reviews confirmed the mutex identity at all seven callers and the checkpoint reader’s shared precondition.",
-        "body": "Release the control FD mutex through the inode that acquired it. Declare the shared lock already held by the checkpoint caller so Checklocks can verify its temporary release."
-      }
+      "inactive": true
     },
     {
       "id": "branch:checklocks-vfs-mount-ownership",
@@ -140874,11 +140802,11 @@
       "repo": "tamird/gvisor",
       "group": "analysis",
       "ref": "review/checklocks-vfs-mount-ownership",
-      "head": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
-      "url": "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
-      "updatedAt": "2026-12-14T15:58:59.399471+00:00",
+      "head": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
+      "url": "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
+      "updatedAt": "2026-12-14T18:05:41.322483+00:00",
       "title": "Declare mountpoint lock ownership",
-      "status": "Ready for contributor review; stacked on #14343",
+      "status": "Revised candidate; validation running",
       "summary": "Return the locked dentry even on lookup failure and make each caller's cleanup explicit.",
       "evidence": [
         {
@@ -140892,26 +140820,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
-        "observedAt": "2026-12-14T15:58:59.399471+00:00",
-        "disposition": "Independent review verified exactly-once error cleanup and retained success ownership. VFS unit and NoGo checks and three systrap/directfs syscall targets passed.",
-        "nextAction": "After Tamir approves the child and #14343 lands, refresh and publish the mount ownership patch.",
-        "recheckCondition": "Contributor decision, #14343 merge, or changed source.",
+        "sourceHead": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
+        "observedAt": "2026-12-14T18:05:41.322483+00:00",
+        "disposition": "The revised patch removes the final cleanup.Make use from mount.go, leaving a consistent lexical cleanup pattern. The fork branch is pushed; current-head VFS validation is running.",
+        "nextAction": "Consume the exact-head VFS test and NoGo outcome, review cleanup ownership, then present the revised one-commit diff to Tamir.",
+        "recheckCondition": "Validation result or source review finding.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
           "https://app.buildbuddy.io/invocation/bd89024e-623c-426a-87dd-cd9ce0f1cddc"
         ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
-        "baseHead": "9bc667eafd1b328dc6eba5f8ea9a8bc2873aaeeb",
-        "url": "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
-        "requestedAt": "2026-12-14T15:58:59.399471+00:00",
-        "title": "Declare mountpoint lock ownership",
-        "summary": "Review the VFS child of #14343. VFS units and NoGo passed, plus mount, mount-FD and pivot-root under systrap/directfs.",
-        "body": "Make the dentry lock and reference ownership uniform on success and failure. The child is queued for upstream publication after #14343 lands."
       }
     },
     {
@@ -145236,9 +145153,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000036895,
+              "a": 3.6895e-06,
               "aCI": "1%",
-              "b": 0.0000037015,
+              "b": 3.7015e-06,
               "bCI": "1%",
               "changePercent": 0.32524732348557794,
               "comparison": "~",
@@ -145248,9 +145165,9 @@
               "phase": "aa",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010075,
+              "a": 1.0075e-06,
               "aCI": "2%",
-              "b": 0.0000010035000000000002,
+              "b": 1.0035000000000002e-06,
               "bCI": "3%",
               "changePercent": -0.3970223325061917,
               "comparison": "~",
@@ -145260,9 +145177,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.0000010910000000000002,
+              "a": 1.0910000000000002e-06,
               "aCI": "2%",
-              "b": 0.0000010960000000000002,
+              "b": 1.0960000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.45829514207149646,
               "comparison": "~",
@@ -145272,9 +145189,9 @@
               "phase": "aa",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001031,
+              "a": 1.031e-06,
               "aCI": "3%",
-              "b": 0.0000010395,
+              "b": 1.0395e-06,
               "bCI": "3%",
               "changePercent": 0.8244422890397729,
               "comparison": "~",
@@ -145320,9 +145237,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpid",
               "contrast": "A-B",
-              "a": 0.0000037095000000000002,
+              "a": 3.7095000000000002e-06,
               "aCI": "1%",
-              "b": 0.0000037075000000000005,
+              "b": 3.7075000000000005e-06,
               "bCI": "1%",
               "changePercent": -0.05391562205148137,
               "comparison": "~",
@@ -145332,9 +145249,9 @@
               "phase": "ab",
               "case": "Syscallbench/syscall.getpidopt",
               "contrast": "A-B",
-              "a": 0.0000010265,
+              "a": 1.0265e-06,
               "aCI": "2%",
-              "b": 0.0000010215,
+              "b": 1.0215e-06,
               "bCI": "1%",
               "changePercent": -0.4870920603994078,
               "comparison": "~",
@@ -145344,9 +145261,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.false",
               "contrast": "A-B",
-              "a": 0.000001088,
+              "a": 1.088e-06,
               "aCI": "1%",
-              "b": 0.0000010935000000000002,
+              "b": 1.0935000000000002e-06,
               "bCI": "2%",
               "changePercent": 0.5055147058823817,
               "comparison": "~",
@@ -145356,9 +145273,9 @@
               "phase": "ab",
               "case": "SyscallUnderSeccomp/cacheable.true",
               "contrast": "A-B",
-              "a": 0.000001029,
+              "a": 1.029e-06,
               "aCI": "2%",
-              "b": 0.0000010435,
+              "b": 1.0435e-06,
               "bCI": "3%",
               "changePercent": 1.4091350826044735,
               "comparison": "~",
@@ -152021,27 +151938,19 @@
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
       "status": "Open; CI and reviews pending",
-      "head": "7146cb3d40763b013a4790ca78a57093177b4663",
-      "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "Approved protected-mount replacement published with DCO. Three new review findings answered; Ayush requested. Required checks are running.",
+      "head": "7f76dec21869af433c499b337e78e51a18175142",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Approved amendment published with DCO at the verified public head; reviewer reply and native requests delivered.",
       "followup": {
         "owner": "root",
-        "sourceHead": "7146cb3d40763b013a4790ca78a57093177b4663",
-        "nextAction": "Publish this exact amendment and reply to Ayush after approval.",
-        "recheckCondition": "Tamir approves the amendment or the PR head or review changes.",
+        "sourceHead": "7f76dec21869af433c499b337e78e51a18175142",
+        "nextAction": "Act on current-head CI or substantive reviewer feedback.",
+        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18313",
-          "https://github.com/gvisor/gvisor/pull/18313#discussion_r4912169171",
-          "https://github.com/gvisor/gvisor/pull/18313#discussion_r4912793226",
-          "https://github.com/tamird/gvisor/commit/b80bd7b19d",
-          "https://app.buildbuddy.io/invocation/23fa544c-da07-4c5a-9b63-51296d52fcfd",
-          "https://app.buildbuddy.io/invocation/c838f2ee-0c86-4977-83f4-f56e2daa5958",
-          "https://github.com/tamird/gvisor/commit/ea32c417d9868d2740386cf622e64b67c3aff46f",
-          "https://github.com/tamird/gvisor/actions/runs/49346946293",
-          "https://app.buildbuddy.io/invocation/fbc457c9-38dd-40fb-9911-6223d70e914e"
+          "https://github.com/gvisor/gvisor/pull/18313"
         ],
-        "observedAt": "2026-12-14T17:30:09.152717+00:00",
-        "disposition": "The amended tree accepts a regular-file source beside an unrelated unbindable mount. The existing file test ran and passed on systrap and systrap-overlay on Linux 7.0; the mountinfo parser and container NoGo passed. Independent defensive and correctness review found no blockers.",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "disposition": "Approved amendment published with DCO at the verified public head; reviewer reply and native requests delivered.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
         "mergeable": "MERGEABLE"
       },
@@ -152188,19 +152097,7 @@
           "label": "Baseline create-time probe",
           "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "7146cb3d40763b013a4790ca78a57093177b4663",
-        "head": "ea32c417d9868d2740386cf622e64b67c3aff46f",
-        "url": "https://github.com/tamird/gvisor/commit/ea32c417d9868d2740386cf622e64b67c3aff46f",
-        "requestedAt": "2026-12-14T17:30:09.152717+00:00",
-        "title": "Amend #18313 for regular-file mount sources",
-        "summary": "The mount check now distinguishes the source mount from its descendants. Both systrap file variants, the mountinfo parser and container NoGo passed.",
-        "body": "An unrelated unbindable mount no longer prevents a regular-file source from being staged. The source mount’s own unbindable status is still checked. Reply to Ayush after publishing.",
-        "reviewCommand": "git range-diff 7146cb3d40^! ea32c417d9^!"
-      }
+      ]
     },
     {
       "id": "pr:18342",
@@ -152491,6 +152388,78 @@
           "https://app.buildbuddy.io/invocation/88670abb-0bf5-4f18-9578-36ab8a310010"
         ],
         "mergeable": "MERGEABLE"
+      }
+    },
+    {
+      "id": "pr:18642",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18642,
+      "title": "Make gofer handle lock ownership explicit",
+      "url": "https://github.com/google/gvisor/pull/18642",
+      "status": "Open; CI and reviews pending",
+      "group": "analysis",
+      "head": "69db74b0afdaeaee114cd48fa9973b008b417952",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Approved source published with DCO. Native review requests for EtiennePerot and ayushr2 were verified.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "disposition": "Approved source published with DCO at exact head 69db74b0a; native requests verified.",
+        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
+        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18642"
+        ]
+      }
+    },
+    {
+      "id": "pr:18643",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18643,
+      "title": "Check parent dir lock in kernfs creation",
+      "url": "https://github.com/google/gvisor/pull/18643",
+      "status": "Open; CI and reviews pending",
+      "group": "analysis",
+      "head": "ff0e809695f9ae6a536f7be28643e23055a7336c",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Approved source published with DCO. Native review requests for rexren-gif and relkochta were verified.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "ff0e809695f9ae6a536f7be28643e23055a7336c",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "disposition": "Approved source published with DCO at exact head ff0e80969; native requests verified.",
+        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
+        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18643"
+        ]
+      }
+    },
+    {
+      "id": "pr:18644",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18644,
+      "title": "Declare existing Checklocks lock handoffs",
+      "url": "https://github.com/google/gvisor/pull/18644",
+      "status": "Open; CI and reviews pending",
+      "group": "analysis",
+      "head": "6647dd775d2bae26fc4bad24f982321ff2284a43",
+      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "summary": "Approved source published with DCO. Native review requests for ayushr2 and relkochta were verified.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
+        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "disposition": "Approved source published with DCO at exact head 6647dd775; native requests verified.",
+        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
+        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18644"
+        ]
       }
     }
   ],
@@ -198092,5 +198061,5 @@
       "findings": []
     }
   ],
-  "updatedAt": "2026-12-09T12:29:22Z"
+  "updatedAt": "2026-12-14T18:02:13.400320+00:00"
 }
