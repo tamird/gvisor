@@ -122694,7 +122694,7 @@
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
       "status": "Qualified source amendment awaiting review",
-      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
+      "updatedAt": "2026-12-14T19:41:03.058487+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122717,14 +122717,16 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Run matched current-parent and candidate benchmarks after a same-source stability check; report raw benchstat and scope.",
+        "nextAction": "Keep the amendment held. Reconsider the implementation only with a concrete wire-engine workload that warrants the extra code and a worker suitable for stable timing.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "recheckCondition": "Current comparison completes or representative worker/fixture admission changes.",
+        "observedAt": "2026-12-14T19:41:03.058487+00:00",
+        "recheckCondition": "A representative wire-engine workload or changed measurement placement is available.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
           "https://app.buildbuddy.io/invocation/64e55c94-a30a-42d1-833a-af54c004fdda",
-          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591"
+          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591",
+          "https://app.buildbuddy.io/invocation/ec085760-7143-4f53-82a5-374c1071dee4",
+          "https://app.buildbuddy.io/invocation/0a98bec1-a18b-4990-9f28-f94afddb5495"
         ],
         "attentionDispositions": [
           {
@@ -122749,7 +122751,7 @@
             }
           }
         ],
-        "disposition": "Correctness passed at 79d1bb0a8c, but performance review is held. Historical Nginx data covers an earlier pair of source arms."
+        "disposition": "Current-parent and candidate benchmark binaries built. The broad same-source control and the separate legacy-wire control both exceeded the ±5% stability interval, so neither recorded A/B timings. The October Nginx pair measured −6.19% decode and −6.30% encode on earlier wire-engine sources. Graph is now the default and the patch only changes wire array storage."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
