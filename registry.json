@@ -151389,7 +151389,7 @@
       "url": "https://github.com/tamird/gvisor/commit/877f4485c",
       "summary": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
       "status": "Merged as gVisor #18260",
-      "updatedAt": "2026-12-06T23:32:55.254Z",
+      "updatedAt": "2026-12-14T21:30:17.496734+00:00",
       "links": [
         {
           "label": "gVisor #18260",
@@ -151403,8 +151403,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "bfd54d4bd5626f8bd71150688548d1e3e741a14e",
-        "nextAction": "Reuse the refreshed hermetic RBE base on the next affected qualification.",
-        "recheckCondition": "Head or required check changes, maintainer feedback, or merge.",
+        "nextAction": "Delivered and archived. The exact fork branch and local topic ref have been removed.",
+        "recheckCondition": "A sandboxsetup regression is reported.",
         "curatedAt": "2026-12-06T22:41:14.568Z",
         "stage": "Published",
         "observedAt": "2026-12-06T23:32:55.254Z",
@@ -151413,7 +151413,8 @@
           "https://github.com/gvisor/gvisor/pull/18260",
           "https://buildkite.com/gvisor/first-pass/builds/4174"
         ]
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:bazel-contrib/rules_go:4826",
@@ -151886,7 +151887,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fe45f5b5901e43606af4beb93097087331a6c20f",
-        "nextAction": "Delivery complete. Both the assembly filter and the dependent Go toolchain change landed.",
+        "nextAction": "Delivered. The patch-equivalent local topic was removed and the fork ref is absent.",
         "recheckCondition": "Reopen only if a regression is reported.",
         "stage": "Merged.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
@@ -152709,8 +152710,8 @@
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
         "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded.",
-        "nextAction": "The normal clang-tidy command passed on 383 sources with #18314 stacked. Follow #18314 landing and qualify the two timed-out First Pass jobs before presenting the combined LLVM amendment.",
-        "recheckCondition": "#18314 lands, NoGo or cgroup-v2 timeout recovery completes, or the public head changes.",
+        "nextAction": "Matched clang-tidy passed on 383 sources with #18314 stacked. The focused NoGo RBE preflight passed. Collect the same stack’s full NoGo run before qualifying the remaining unit lane.",
+        "recheckCondition": "The full RBE NoGo run finishes, #18314 lands, or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152718,7 +152719,9 @@
           "https://github.com/tamird/gvisor/commit/4233b35a4",
           "https://app.buildbuddy.io/invocation/bc0b5685-9b7a-4437-b1be-9d1b15255518",
           "https://app.buildbuddy.io/invocation/d5cddb15-5ea0-4d87-82c2-fc065a0fd88a",
-          "https://app.buildbuddy.io/invocation/a14aa489-3ed2-47cd-b3d0-7ae8a3a9a474"
+          "https://app.buildbuddy.io/invocation/a14aa489-3ed2-47cd-b3d0-7ae8a3a9a474",
+          "https://app.buildbuddy.io/invocation/f0940a81-55f8-4dbe-a418-b4704e3ae5ef",
+          "https://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2"
         ]
       }
     },
