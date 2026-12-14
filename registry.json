@@ -153005,14 +153005,14 @@
       "head": "e1da5c07098d526fd4456a47df72ccafbff440ac",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "updatedAt": "2026-12-14T22:37:19.011252+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "e1da5c07098d526fd4456a47df72ccafbff440ac",
-        "observedAt": "2026-12-14T22:04:31.932974+00:00",
-        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
-        "nextAction": "Follow public CI and maintainer review.",
-        "recheckCondition": "Public head, review or required check changes.",
+        "observedAt": "2026-12-14T22:37:19.011252+00:00",
+        "disposition": "Exact-head First Pass, DCO and GitHub checks passed. Lucas and Ryan remain requested.",
+        "nextAction": "Follow the requested maintainer reviews.",
+        "recheckCondition": "A review arrives or the public head changes.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
@@ -153050,6 +153050,41 @@
           "https://github.com/tamird/gvisor/commit/5dd113b44"
         ]
       }
+    },
+    {
+      "id": "branch:bazel-runsc-do-smoke",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/bazel-runsc-do-smoke",
+      "title": "Run the runsc do smoke tests through Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/83ec7ff25b",
+      "group": "bazel",
+      "status": "Qualified on the LLVM and RBE integration stack",
+      "summary": "One Bazel test ran all three runsc do smoke cases on AMD64 and ARM64 remote workers. On the Linux coordinator, the direct Bazel command and the Make path with an explicit staged runtime passed.",
+      "updatedAt": "2026-12-14T22:37:19.011252+00:00",
+      "head": "83ec7ff25b1f84fee67befc85344d76dcaa213af",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "83ec7ff25b1f84fee67befc85344d76dcaa213af",
+        "observedAt": "2026-12-14T22:37:19.011252+00:00",
+        "disposition": "One Bazel test ran all three runsc do smoke cases on AMD64 and ARM64 remote workers. On the Linux coordinator, the direct Bazel command and the Make path with an explicit staged runtime passed.",
+        "nextAction": "Carry the single migration commit forward once #17861 supplies the shared worker requirement. Verify it on the resulting integration base and exercise the GitHub-hosted workflow before publication.",
+        "recheckCondition": "The worker-requirements PR or suitable integration base changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af",
+          "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f"
+        ]
+      },
+      "evidence": [
+        {
+          "label": "AMD64 RBE and both callers",
+          "url": "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af"
+        },
+        {
+          "label": "ARM64 remote test",
+          "url": "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f"
+        }
+      ]
     }
   ],
   "edges": [
@@ -157408,6 +157443,12 @@
       "evidence": [
         "https://github.com/tamird/gvisor/commit/5b006a34c7c97deb9600f2941a8ad32a5e6cbfdf"
       ]
+    },
+    {
+      "from": "pr:17861",
+      "to": "branch:bazel-runsc-do-smoke",
+      "type": "depends_on",
+      "reason": "The Bazel smoke test uses the declared CAP_SYS_ADMIN worker requirement from #17861."
     }
   ],
   "investigations": [
