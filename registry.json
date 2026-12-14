@@ -151105,8 +151105,8 @@
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Tamir approved 9afb749e1. The upstream PR remains at a2fc6664e and is conflicted; the approved replacement shares settings with prerequisite #18631, which is still open. Prior AMD64 dependency and configured-graph checks passed.",
-      "status": "open",
-      "updatedAt": "2026-12-14T11:34:00Z",
+      "status": "Canonical TLDK flag amendment awaiting review",
+      "updatedAt": "2026-12-14T19:18:53.904355+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -151136,18 +151136,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "nextAction": "When #18631 merges, verify its ancestry and rebase the approved patch onto current master, then update this PR and notify reviewers.",
-        "recheckCondition": "#18631 merges or changes, or this PR receives new feedback.",
+        "nextAction": "Review the exact conflict resolution before publication.",
+        "recheckCondition": "Contributor response or public source changes.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
-        "observedAt": "2026-12-14T01:33:48.830514+00:00",
-        "disposition": "The replacement shares TLDK and cgo settings with #18631. Both AMD64 dependency tests passed fresh, and configured queries found libpluginstack only in the plugin test. Buildifier and two independent reviews passed; the final commit tree is unchanged.",
+        "observedAt": "2026-12-14T19:18:53.904355+00:00",
+        "disposition": "Use the TLDK build setting landed in #18275 to resolve the conflict and drop duplicate flag setup.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/9afb749e1",
-          "https://github.com/gvisor/gvisor/pull/18631",
-          "https://app.buildbuddy.io/invocation/4632cac8-d688-4685-b016-72098ae21263",
-          "https://app.buildbuddy.io/invocation/e1b60358-14fd-4d10-97a3-d6100fc9fb63",
-          "https://app.buildbuddy.io/invocation/2d2ebcea-2082-4eed-bfd1-dc098b632f51"
+          "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
+          "https://app.buildbuddy.io/invocation/f29942a9-a698-4e81-9472-3ec4766671d3"
         ],
         "mergeable": "CONFLICTING"
       },
@@ -151157,7 +151154,19 @@
           "label": "Published fork source",
           "url": "https://github.com/tamird/gvisor/commit/9f1a069e3"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "fbbb8463965957e02554b1b98d268006be50ef98",
+        "baseHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+        "url": "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
+        "requestedAt": "2026-12-14T19:18:53.904355+00:00",
+        "title": "Review #18261 on the canonical TLDK build setting",
+        "summary": "Use the TLDK build setting landed in #18275 to resolve the conflict and drop duplicate flag setup.",
+        "body": "The Sentry dependency tests share the same allowlist. The TLDK test sets the existing TLDK flag and enables cgo in its own configuration. The ordinary and TLDK tests both passed in one Bazel invocation. Independent review found no blocker.",
+        "reviewCommand": "git range-diff a2fc6664e^! fbbb84639^!"
+      }
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
