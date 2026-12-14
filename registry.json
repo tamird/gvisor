@@ -59296,7 +59296,7 @@
       "title": "Restore TCP segmentation settings for the new route",
       "url": "https://github.com/google/gvisor/pull/16666",
       "group": "runtime",
-      "summary": "The approved current-base rebase 718e0616e8fb5295b88691f7d2a9171bd4a2c9df is published by exact lease; native source is OPEN/MERGEABLE and DCO passes. Rebase notice7054651074 is posted. First Pass2187 is independently diagnosed as pre-agent admission rejection: exit80, stack_errored=true, agent_id=null and author1535036 rolling30-day360,000-compute-minute quota. No target ran. Lint, Gazelle and file-header checks pass; Go generation44847099663 is successful. Existing source/runtime/performance limits remain separate.",
+      "summary": "Closed on GitHub at Tamir’s direction.",
       "evidence": [
         {
           "label": "Stock: the first post-restore send divides by zero",
@@ -59323,20 +59323,8 @@
           "url": "https://github.com/google/gvisor/pull/16666"
         }
       ],
-      "status": "open",
-      "updatedAt": "2026-12-07T04:08:20.587Z",
-      "followup": {
-        "owner": "root",
-        "sourceHead": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
-        "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-13T22:43:17.521Z",
-        "nextAction": "After Tamir approves closure, close the exact open head with the prepared note. The fix and migration coverage are already on master via #17960.",
-        "recheckCondition": "Tamir’s closure decision or a native head/state change.",
-        "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17960",
-          "https://github.com/gvisor/gvisor/commit/025370c725"
-        ]
-      },
+      "status": "closed",
+      "updatedAt": "2026-12-14T13:35:19Z",
       "dcoAmendment": {
         "oldHead": "5edf5d13c7a6749df466add29d8811260edb4cda",
         "newHead": "5292190ed8d36179f1df5f590a43f78164e0aecf",
@@ -59357,17 +59345,6 @@
           "https://github.com/tamird/gvisor/commit/5292190ed8d36179f1df5f590a43f78164e0aecf"
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
-      },
-      "recheckCondition": "Review, remaining required check, import, or source event.",
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "fd3bdaddb30614426f4b67f12ea1d50b1677bff1",
-        "url": "https://github.com/google/gvisor/pull/16666",
-        "requestedAt": "2026-12-13T22:43:17.521Z",
-        "title": "Close superseded TCP segmentation PR #16666",
-        "summary": "Merged #17960 covers the same TCP restore fix and adds broader route-change and smaller-MTU SACK tests.",
-        "body": "#17960 landed the TCP segmentation restore fix and covers the route-change cases in its migration tests. Closing this duplicate.\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
