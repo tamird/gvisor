@@ -91694,7 +91694,7 @@
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-14T11:34:00Z",
-      "summary": "Approved freestanding CFI fix is published at 54335a0ed. DCO passes and the PR is mergeable. Ayush received the reply and native review request; current GitHub checks and First Pass #5665 are running.",
+      "summary": "Ayush approved the current CFI amendment at 54335a0ed. DCO, GitHub checks and First Pass #5665 passed. Main Buildkite and maintainer approval remain pending.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91873,8 +91873,8 @@
         "owner": "root",
         "sourceHead": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
         "observedAt": "2026-12-13T21:13:33.049Z",
-        "disposition": "#18330 merged and current public CI is green. Ayush found that Clang's CFI feature requires LTO, which the freestanding stub disables. The proposed amendment disables CFI for the stub, matching the vDSO.",
-        "nextAction": "Follow exact-head CI and reviewer feedback; address failures or new findings.",
+        "disposition": "Ayush approved the current CFI amendment at 54335a0ed. DCO, GitHub checks and First Pass #5665 passed. Main Buildkite and maintainer approval remain pending.",
+        "nextAction": "Follow the remaining main pipeline and maintainer approval checks.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91935,9 +91935,11 @@
           "https://github.com/gvisor/gvisor/pull/17067#discussion_r4869510719",
           "https://github.com/tamird/gvisor/commit/54335a0ed",
           "https://app.buildbuddy.io/invocation/05da6b1f-dfac-447d-8061-cd8c1f6fa3b0",
-          "https://app.buildbuddy.io/invocation/56892b42-c2fe-401a-b33a-e32754e2ac61"
+          "https://app.buildbuddy.io/invocation/56892b42-c2fe-401a-b33a-e32754e2ac61",
+          "https://github.com/gvisor/gvisor/pull/17067#pullrequestreview-6331888397",
+          "https://buildkite.com/gvisor/first-pass/builds/5665"
         ],
-        "recheckCondition": "CI completion or reviewer feedback on 54335a0ed.",
+        "recheckCondition": "Main pipeline/maintainer approval finishes, or native feedback changes.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-09T01:30:30.614454+00:00",
@@ -92068,7 +92070,7 @@
         "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
         "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
       },
-      "reviewDecision": "REVIEW_REQUIRED"
+      "reviewDecision": "APPROVED"
     },
     {
       "id": "pr:bazel-contrib/buildtools:1527",
