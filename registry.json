@@ -152719,17 +152719,29 @@
         "owner": "root",
         "sourceHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Initial hermetic NoGo passed. Independent review identified a loop backedge where one static branch may reuse an earlier load. The revised candidate optimizes only a load and branch in the same block.",
-        "nextAction": "Collect the revised hermetic NoGo run and compare allocation profiles on the isolated p9.AttrMask.String workload.",
-        "recheckCondition": "The hermetic NoGo and analyzer profiling runs complete or the public head changes.",
+        "disposition": "The revised analyzer passed the Checklocks fixture and gofer NoGo on the hermetic LLVM stack. Independent review confirmed that a branch can skip tracking only when it is the sole use and every revisit reexecutes the load. One same-worker alloc_space profile per revision for the isolated p9.AttrMask.String workload measured 830.94 MB at base, 865.15 MB at the published head and 831.08 MB at the candidate. These totals include package loading.",
+        "nextAction": "Await Tamir’s approval of the amendment.",
+        "recheckCondition": "Contributor decision or public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22",
           "https://github.com/gvisor/gvisor/pull/18649#discussion_r4919705574",
           "https://github.com/tamird/gvisor/commit/2735da4fd",
           "https://app.buildbuddy.io/invocation/91689bcb-e9a8-4966-b420-f1bf98a93cc2",
           "https://github.com/tamird/gvisor/commit/d653416c5",
-          "https://app.buildbuddy.io/invocation/4b30d463-8939-4667-b00f-a7868f6dcd08"
+          "https://app.buildbuddy.io/invocation/4b30d463-8939-4667-b00f-a7868f6dcd08",
+          "https://app.buildbuddy.io/invocation/3a0c136a-e8fa-4056-9092-6b31f6842247",
+          "https://app.buildbuddy.io/invocation/a1055cbc-f7fe-4dc0-971c-ca819fe4d982"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
+        "head": "d653416c53e03c44720779b38e7b2b18732d312c",
+        "url": "https://github.com/tamird/gvisor/commit/d653416c5",
+        "title": "Amend #18649 to skip tracking single-use loads",
+        "summary": "Skip recording branch outcomes when the branch is the load’s only use and every visit reexecutes the load.",
+        "body": "Checklocks and gofer NoGo passed on hermetic LLVM. Independent review verified the same-block guard protects loop backedges. The isolated AttrMask profile measured 830.94 MB at base, 865.15 MB at the current PR head and 831.08 MB at the candidate. Each is one allocation profile including package loading.\n\n```sh\ngit range-diff fcb76b3a2^! d653416c5^!\n```"
       }
     }
   ],
