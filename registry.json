@@ -59523,14 +59523,14 @@
           "url": "https://github.com/tamird/gvisor/compare/073cc1427aa2125c7f0bd98e3255197e2a16c42e...ecae1badc0b76b54f83b691f59f913ff77041e04"
         }
       ],
-      "updatedAt": "2026-12-14T16:09:04.839908+00:00",
+      "updatedAt": "2026-12-14T17:37:09+00:00",
       "status": "Ready for source review; batched performance pending",
       "followup": {
         "owner": "root",
         "sourceHead": "3666c699af6ae1698adc3d47756765d1ab2c8624",
-        "observedAt": "2026-12-14T16:09:04.839908+00:00",
-        "disposition": "The test-only control on current master distinguishes the fix: the partial-write cases report two initial route errors instead of one. The candidate’s AMD64 and ARM64 suites passed, and benchstat found no significant difference across the two stable unbatched software-GSO variants. Batched A/B remains open.",
-        "nextAction": "Review the port while batched performance remains open. Hold upstream publication until the performance gate is met.",
+        "observedAt": "2026-12-14T17:33:01+00:00",
+        "disposition": "The test-only current-master control distinguishes the fix, AMD64 and ARM64 suites passed, and benchstat found no significant difference in the unbatched variants. On the exact candidate binary, six same-source batched A/A pairs on one CPU-pinned BuildBuddy worker spread 2.9% (RACK on) and 4.9% (off) with its 50 µs timer slack. Changing only timer slack to 1 ns made the benchmark 22–25% faster but increased spread to 13.5% and 7.5%. This implicates timer scheduling in the measured workload but does not establish the cause of the earlier run's 11.4% spread or a candidate effect. Batched A/B remains open.",
+        "nextAction": "Obtain source review. Before batched A/B on another worker, record timer slack and run a same-source control on that worker; stop if unstable. Keep the benchmark's normal timer setting and hold upstream publication until this performance gate is met.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59544,7 +59544,8 @@
           "https://app.buildbuddy.io/invocation/141bb7b6-d554-4d9c-a084-c75e7a78d88a",
           "https://app.buildbuddy.io/invocation/e3bb3a33-44c7-4e84-bc89-c98f22cfb27e",
           "https://app.buildbuddy.io/invocation/04cde501-fd2b-44fc-8b26-f743555fa4d6",
-          "https://app.buildbuddy.io/invocation/50e6302a-c229-4717-8bb2-e23e9ea64da0"
+          "https://app.buildbuddy.io/invocation/50e6302a-c229-4717-8bb2-e23e9ea64da0",
+          "https://app.buildbuddy.io/invocation/766b691f-39c4-4da2-bceb-fd1bfbd6bc86"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59557,7 +59558,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Source review arrives or a changed measurement setup passes the batched stability control."
+        "recheckCondition": "Source review arrives or a same-worker normal-timer control and matched batched comparison finish."
       },
       "contributorReview": {
         "kind": "proposal",
@@ -59569,7 +59570,7 @@
         "title": "Review the TCP partial software-GSO port",
         "reviewCommand": "git range-diff ecae1badc^! 3666c699af^!",
         "summary": "Review the port onto current gVisor after the overlapping TCP segmentation change #17960 landed.",
-        "body": "AMD64 and ARM64 TCP suites passed. The test-only baseline failed the partial-write cases as expected. Benchstat found no significant difference in two stable unbatched variants. Batched measurements remain open and gate upstream publication."
+        "body": "AMD64 and ARM64 TCP suites passed. The test-only baseline failed the partial-write cases as expected. Benchstat found no significant difference in two stable unbatched variants. A six-pair same-source batched control on one pinned remote worker spread 2.9–4.9% with normal timer slack. Tightening timer slack changed the measured workload and worsened its spread, so it is not the comparison setting. Batched A/B remains open and gates upstream publication."
       }
     },
     {
