@@ -21769,12 +21769,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "time-reference-clock",
-      "head": "591a2ce80a39012cfa4d1e987ede22109048c580",
+      "head": "85da7d413dededae42ff9bbda5ea64f4be7c9c1e",
       "title": "Add an explicit host-reference clock source",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/15647",
       "status": "open",
-      "updatedAt": "2026-12-08T19:21:14.714042+00:00",
+      "updatedAt": "2026-12-14T01:17:45.826176+00:00",
       "summary": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
       "number": 15647,
       "reviewDecision": "REVIEW_REQUIRED",
@@ -21822,10 +21822,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Rebased the clock-source PR and re-requested Ayush after GitHub dismissed the prior approval. Default-regression and broad-workload performance qualification remain open.",
-        "sourceHead": "591a2ce80a39012cfa4d1e987ede22109048c580",
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
-        "nextAction": "Follow exact-head CI and existing reviewer requests. Resume the independent performance gate when a changed input addresses control instability.",
+        "disposition": "Patch-equivalent conflict repair. ClockSource moved past the deleted Checkpointable declaration. AMD64 and ARM64 time, config, and boot tests passed; two independent reviews verified the unchanged topic patch. Existing performance evidence and its limits still apply.",
+        "sourceHead": "85da7d413dededae42ff9bbda5ea64f4be7c9c1e",
+        "observedAt": "2026-12-14T01:17:45.826176+00:00",
+        "nextAction": "Follow current-head First Pass and the existing reviewer requests. Resume performance qualification only when a changed measurement input addresses the failed control.",
         "evidence": [
           {
             "label": "All four clock and restore results",
@@ -21866,10 +21866,14 @@
           "https://github.com/tamird/gvisor/actions/runs/46563812683",
           "https://github.com/tamird/gvisor/actions/runs/46565769665",
           "https://github.com/tamird/gvisor/commit/591a2ce80a39012cfa4d1e987ede22109048c580",
-          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7528042605"
+          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7528042605",
+          "https://github.com/tamird/gvisor/commit/85da7d413",
+          "https://app.buildbuddy.io/invocation/a6cbfe4f-7e3d-44c8-a5ef-8acb3e91025a",
+          "https://app.buildbuddy.io/invocation/c9a9cda3-448b-4c78-ab2c-c493e3c876eb",
+          "https://github.com/gvisor/gvisor/pull/15647#issuecomment-7684400767"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head check or review changes, or the independent blocker changes.",
+        "recheckCondition": "Current-head review, First Pass or changed performance measurement input.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "candidate": {
           "head": "e1e2d03562b5215e8815237efb607627fe2c6033",
@@ -152151,7 +152155,7 @@
       "summary": "The candidate replaces the fork-only Buildifier launcher patch with 10.3.0.1. It preserves the warning policy and updates the relocated TLDK setting references. The Starlark test passed, as did the license audit and plugin target analysis on equivalent inputs.",
       "followup": {
         "owner": "root",
-        "sourceHead": "cffa640984f31196e7eb1b9ef6911530c5ee6e94",
+        "sourceHead": "48d02b9790977db023c5862db07522c4797c899a",
         "nextAction": "After source approval, update #18342 and verify reviewer requests. Reconcile plugin path references in whichever of #18342 and #18631 lands second.",
         "recheckCondition": "Tamir's exact approval, or #18631 lands.",
         "evidence": [
@@ -152161,23 +152165,24 @@
           "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
           "https://app.buildbuddy.io/invocation/d38922bb-8c9b-4728-8470-cd3f4a00be5d",
           "https://app.buildbuddy.io/invocation/5265e94a-0b85-4f23-bd58-e13e89040bc4",
-          "https://app.buildbuddy.io/invocation/f5b8ad6c-74dc-45fa-9897-5b773ba2cba1"
+          "https://app.buildbuddy.io/invocation/f5b8ad6c-74dc-45fa-9897-5b773ba2cba1",
+          "https://github.com/tamird/gvisor/commit/48d02b979"
         ],
-        "observedAt": "2026-12-13T21:56:55.806Z",
-        "disposition": "The candidate replaces the fork-only Buildifier launcher patch with 10.3.0.1. It preserves the warning policy and updates the relocated TLDK setting references. The Starlark test passed, as did the license audit and plugin target analysis on equivalent inputs.",
+        "observedAt": "2026-12-14T01:17:45.826176+00:00",
+        "disposition": "Existing amendment refreshed on master 8d99577a6. The patch and its Starlark qualification inputs are identical.",
         "mergeable": "CONFLICTING"
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "cffa640984f31196e7eb1b9ef6911530c5ee6e94",
+        "head": "48d02b9790977db023c5862db07522c4797c899a",
         "baseHead": "2630086f43a9ee509d48acf1ebf706494e95d796",
-        "url": "https://github.com/tamird/gvisor/commit/cffa64098",
+        "url": "https://github.com/tamird/gvisor/commit/48d02b979",
         "requestedAt": "2026-12-13T21:56:55.806Z",
         "title": "Review the #18342 released Buildifier amendment",
         "summary": "Use the released launcher fix and remove the local patch. Starlark lint passed; TLDK analysis and all 228 license entries passed on equivalent inputs.",
         "body": "The update uses Buildifier 10.3.0.1, applies its formatting, and defers the new make-location warning to preserve the current lint policy. The fix command retains only filename patterns used here. The rebase updates the TLDK setting labels for the relocated package. The final shell-only filename cleanup passed a syntax check.",
-        "reviewCommand": "git range-diff 2630086f4^! cffa64098^!"
+        "reviewCommand": "git range-diff 2630086f4^! 48d02b979^!"
       }
     },
     {
