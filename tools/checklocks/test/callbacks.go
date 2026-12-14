@@ -174,6 +174,23 @@ func testSynchronizedCallback(entries map[string]*oneGuardStruct, key string, si
 	old.mu.Unlock()
 }
 
+type structMapEntry struct {
+	guarded *oneGuardStruct
+}
+
+func testSynchronizedStructMapCallback(entries map[string]structMapEntry, key string, ready <-chan struct{}) {
+	old := entries[key]
+	old.guarded.mu.Lock()
+	entries[key] = old
+	awaitReady(ready)
+	slices.ContainsFunc([]int{0}, func(int) bool {
+		entries[key].guarded.guardedField++ // +checklocksfail=invalid field access
+		old.guarded.guardedField++
+		return false
+	})
+	old.guarded.mu.Unlock()
+}
+
 func awaitReady(ready <-chan struct{}) {
 	<-ready
 }
