@@ -140650,6 +140650,48 @@
       "inactive": true
     },
     {
+      "id": "branch:checklocks-lock-handoffs",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/checklocks-lock-handoffs",
+      "head": "d146f5f0888d65f6be274393f111fbaf7657ba17",
+      "url": "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
+      "updatedAt": "2026-12-14T15:22:25.257471+00:00",
+      "title": "Declare existing Checklocks lock handoffs",
+      "status": "Ready for contributor review",
+      "summary": "Declare fdnotifier and nftables acquire/release pairs and the pgalloc releaseLocked precondition.",
+      "evidence": [
+        {
+          "label": "Four NoGo targets",
+          "url": "https://app.buildbuddy.io/invocation/726dc41d-cc9b-4208-a4ce-a9ec23144693"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "d146f5f0888d65f6be274393f111fbaf7657ba17",
+        "observedAt": "2026-12-14T15:22:25.257471+00:00",
+        "disposition": "Independent review clear; fdnotifier, pgalloc, IP and nftables NoGo passed on master.",
+        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
+          "https://app.buildbuddy.io/invocation/726dc41d-cc9b-4208-a4ce-a9ec23144693"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d146f5f0888d65f6be274393f111fbaf7657ba17",
+        "baseHead": "6af78b975060f4c9eb7371faab92cab81a1fbd2e",
+        "url": "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
+        "requestedAt": "2026-12-14T15:22:25.257471+00:00",
+        "title": "Declare existing Checklocks lock handoffs",
+        "summary": "Open this annotation-only precursor to #18042? Four NoGo targets passed. Independent review confirmed the callers pair each acquisition with release and pgalloc holds f.mu.",
+        "body": "Describe the existing fdnotifier and nftables lock handoffs so Checklocks can verify calls through their wrappers. Declare the existing f.mu precondition when pgalloc releases a memory range."
+      }
+    },
+    {
       "id": "pr:18042",
       "type": "pr",
       "repo": "google/gvisor",
@@ -140664,9 +140706,9 @@
       "updatedAt": "2026-12-13T21:20:27.678Z",
       "followup": {
         "owner": "root",
-        "disposition": "The caller-diagnostic precursor now carries explicit fdnotifier and nftables lock handoffs and the pgalloc release precondition. fdnotifier and IP NoGo pass; pgalloc now has one save callback diagnostic on both architectures.",
-        "nextAction": "Consume the existing #16868 integration qualification for pgalloc and VFS before changing their callback callers. Keep gofer qualification gated on the declared compiler and #18042 scoped to unused directives.",
-        "recheckCondition": "BuildBuddy run c93e038c finishes, the declared gofer compiler is available, or a relevant PR changes.",
+        "disposition": "The #16868 integration passed the Checklocks fixture but retained the pgalloc save callback and VFS mount diagnostics. The independent lock-handoff annotations passed four NoGo targets on master.",
+        "nextAction": "Deliver the standalone lock-handoff proposal after source approval. For the caller-diagnostic precursor, use the existing VFS work and address the remaining callback gap; gofer still requires the declared compiler.",
+        "recheckCondition": "Lock-handoff approval, a new callback or VFS result, or upstream review feedback.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140839,7 +140881,7 @@
           "owner": "root",
           "whitespaceCorrection": "Only formatter-requested inter-token whitespace; git diff -w exits0"
         },
-        "stage": "Caller contracts validated; callback integration qualifying",
+        "stage": "Standalone lock handoffs ready for review; remaining caller findings open",
         "historicalNativeMilestones": [
           {
             "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -141127,7 +141169,7 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-14T15:19:39.179847+00:00",
+        "observedAt": "2026-12-14T15:22:25.257471+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
@@ -141142,7 +141184,10 @@
           "https://app.buildbuddy.io/invocation/dd91ae7e-c745-4803-a357-603a260ac125",
           "https://github.com/tamird/gvisor/commit/33c43a0eb1",
           "https://app.buildbuddy.io/invocation/5461258e-dd03-4a94-8802-5aa54ab944d3",
-          "https://app.buildbuddy.io/invocation/c93e038c-2822-4420-8dc5-de4976a12e13"
+          "https://app.buildbuddy.io/invocation/c93e038c-2822-4420-8dc5-de4976a12e13",
+          "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
+          "https://app.buildbuddy.io/invocation/726dc41d-cc9b-4208-a4ce-a9ec23144693",
+          "https://app.buildbuddy.io/invocation/3272dc74-a3cf-46a8-86a9-945d49e39eeb"
         ]
       },
       "settledReviews": [
