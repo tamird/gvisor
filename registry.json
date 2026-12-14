@@ -152599,12 +152599,14 @@
         "sourceHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
         "observedAt": "2026-12-14T19:00:48.597843+00:00",
         "disposition": "First Pass workers timed out connecting to GitHub during checkout. The ready-to-test label was reapplied on the same commit, and the latest snapshot still shows the original build. Ayush found that the helper accepts callers with a write lock even though it can call RUnlock.",
-        "nextAction": "Add the write exclusion and verify reader acceptance and writer rejection on the owning NoGo target.",
-        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
+        "nextAction": "Use the terminal hermetic LLVM NoGo result for the analyzer fixture and the gofer package, then finish independent review.",
+        "recheckCondition": "BuildBuddy invocation 91689bcb completes or the public head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18642",
           "https://buildkite.com/gvisor/first-pass/builds/5712",
-          "https://github.com/gvisor/gvisor/pull/18642#discussion_r4918353518"
+          "https://github.com/gvisor/gvisor/pull/18642#discussion_r4918353518",
+          "https://github.com/tamird/gvisor/commit/e3e813cae",
+          "https://app.buildbuddy.io/invocation/91689bcb-e9a8-4966-b420-f1bf98a93cc2"
         ]
       }
     },
@@ -152708,11 +152710,13 @@
         "sourceHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
         "disposition": "Published with DCO. GitHub review requests verified for Ayush and Etienne. Ayush measured excessive allocations when tracking a Boolean whose sole use is the branch.",
-        "nextAction": "Skip tracking single-use conditions. Verify the repeated-load fixture and quantify analyzer allocations on the reported package.",
-        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
+        "nextAction": "Use the terminal hermetic LLVM NoGo result for the analyzer fixture and the gofer package, then finish independent review. Compare allocations on the reported workload before claiming a measured improvement.",
+        "recheckCondition": "BuildBuddy invocation 91689bcb completes or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22",
-          "https://github.com/gvisor/gvisor/pull/18649#discussion_r4919705574"
+          "https://github.com/gvisor/gvisor/pull/18649#discussion_r4919705574",
+          "https://github.com/tamird/gvisor/commit/2735da4fd",
+          "https://app.buildbuddy.io/invocation/91689bcb-e9a8-4966-b420-f1bf98a93cc2"
         ]
       }
     }
