@@ -621,20 +621,108 @@ func exclusiveStr(exclusive bool) string {
 
 // immediateBranchCall returns the call whose result directly controls branch.
 // Intervening instructions can change the state of any acquired locks.
-func immediateBranchCall(branch *ssa.If) (*ssa.Call, bool) {
+func immediateBranchCall(branch *ssa.If) (call *ssa.Call, index int, negated bool) {
 	instrs := branch.Block().Instrs
 	prev := len(instrs) - 2
+	if prev < 0 {
+		return nil, 0, false
+	}
 	cond := branch.Cond
-	negated := false
-	if not, ok := cond.(*ssa.UnOp); ok && not.Op == token.NOT && prev >= 0 && instrs[prev] == not {
+	if not, ok := cond.(*ssa.UnOp); ok && not.Op == token.NOT && instrs[prev] == not {
 		cond = not.X
 		prev--
 		negated = true
 	}
-	if call, ok := cond.(*ssa.Call); ok && prev >= 0 && instrs[prev] == call {
-		return call, negated
+	if comparison, ok := cond.(*ssa.BinOp); ok && prev >= 0 && instrs[prev] == comparison && (comparison.Op == token.EQL || comparison.Op == token.NEQ) {
+		switch {
+		case isNilConstant(comparison.Y):
+			cond = comparison.X
+		case isNilConstant(comparison.X):
+			cond = comparison.Y
+		default:
+			return nil, 0, false
+		}
+		prev--
+		negated = negated != (comparison.Op == token.NEQ)
+		if load, ok := cond.(*ssa.UnOp); ok && load.Op == token.MUL && prev > 0 && instrs[prev] == load {
+			store, ok := instrs[prev-1].(*ssa.Store)
+			if ok && store.Addr == load.X && localAddress(load.X, make(map[ssa.Value]struct{})) {
+				cond = store.Val
+				prev--
+			}
+		}
+		if extract, ok := cond.(*ssa.Extract); ok {
+			cond, index = extract.Tuple, extract.Index
+			// Captured results can be stored in a local before the branch.
+			// Permit only materialization of the call's own results.
+			for prev >= 0 && materializesResult(instrs[prev], cond) {
+				prev--
+			}
+		}
 	}
-	return nil, false
+	if call, ok := cond.(*ssa.Call); ok && prev >= 0 && instrs[prev] == call {
+		return call, index, negated
+	}
+	return nil, 0, false
+}
+
+func materializesResult(inst ssa.Instruction, tuple ssa.Value) bool {
+	switch x := inst.(type) {
+	case *ssa.Extract:
+		return x.Tuple == tuple
+	case *ssa.Alloc, *ssa.DebugRef:
+		return true
+	case *ssa.Store:
+		result, ok := x.Val.(*ssa.Extract)
+		if !ok || result.Tuple != tuple {
+			return false
+		}
+		local, ok := x.Addr.(*ssa.Alloc)
+		if !ok {
+			return false
+		}
+		if localAddress(local, make(map[ssa.Value]struct{})) {
+			return true
+		}
+		if local.Block() != x.Block() {
+			return false
+		}
+		// An initially unused slot cannot alias a lock affected by the call.
+		for _, earlier := range x.Block().Instrs {
+			if earlier == x {
+				return true
+			}
+			if _, debug := earlier.(*ssa.DebugRef); debug {
+				continue
+			}
+			for _, operand := range earlier.Operands(nil) {
+				if operand != nil && *operand == local {
+					return false
+				}
+			}
+		}
+	}
+	return false
+}
+
+func isNilConstant(value ssa.Value) bool {
+	c, ok := value.(*ssa.Const)
+	return ok && c.IsNil()
+}
+
+// nilErrorValue recognizes error returns whose interface nilness is known.
+func nilErrorValue(value ssa.Value) (isNil, known bool) {
+	switch v := value.(type) {
+	case *ssa.Const:
+		return v.IsNil(), true
+	case *ssa.MakeInterface:
+		// A typed nil stored in an interface is a non-nil error.
+		return false, true
+	case *ssa.ChangeInterface:
+		return nilErrorValue(v.X)
+	default:
+		return false, false
+	}
 }
 
 // directFunction resolves a call whose SSA operands match its declaration.
@@ -681,8 +769,8 @@ func (pc *passContext) checkFunctionCall(call callCommon, fn *types.Func, lff *l
 		if c, ok := call.(*ssa.Call); ok && directFunction(c) == fn {
 			instrs := c.Block().Instrs
 			if branch, ok := instrs[len(instrs)-1].(*ssa.If); ok {
-				branchCall, _ := immediateBranchCall(branch)
-				handled = branchCall == c
+				branchCall, resultIndex, _ := immediateBranchCall(branch)
+				handled = branchCall == c && resultIndex == lff.TryResult.Index
 			}
 		}
 		if !handled {
@@ -1061,13 +1149,22 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 				}
 			}
 			if len(lff.TryAcquires) > 0 {
-				result, known := ls.booleanValue(rv.Results[0])
 				for name, acquire := range lff.TryAcquires {
+					value := rv.Results[lff.TryResult.Index]
+					var result, known bool
+					if lff.TryResult.MatchNil {
+						result, known = nilErrorValue(ls.bound(value))
+					} else {
+						result, known = ls.booleanValue(value)
+					}
 					if !known {
-						if !forced || acquire.Retained != nil {
+						if !forced || lff.TryResult.MatchNil || acquire.Retained != nil {
 							pc.maybeFail(rvPos, "cannot verify a try-acquire lock without a known result")
 							failed = true
 						}
+						continue
+					}
+					if result != acquire.Success {
 						continue
 					}
 					guard := acquire.Guard
@@ -1076,14 +1173,15 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 						pc.maybeFail(rvPos, "lock %s cannot be resolved", name)
 						continue
 					}
-					if result != acquire.Success {
-						continue
-					}
 					// Match unconditional return states after accounting for
 					// locks transferred by the conditional contract.
 					if key, ok := rls.unlockField(lock, guard.Exclusive); !ok {
 						if !forced {
-							pc.maybeFail(rvPos, "return %t without holding lock %s (%s) %s", result, name, key, exclusiveStr(guard.Exclusive))
+							if lff.TryResult.MatchNil {
+								pc.maybeFail(rvPos, "return nil error without holding lock %s (%s) %s", name, key, exclusiveStr(guard.Exclusive))
+							} else {
+								pc.maybeFail(rvPos, "return %t without holding lock %s (%s) %s", result, name, key, exclusiveStr(guard.Exclusive))
+							}
 							failed = true
 						}
 					}
@@ -1137,9 +1235,10 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 	var value, known, negated bool
 	var tryCall *ssa.Call
 	var tryNegated bool
+	var tryResultIndex int
 	var conditional lockFunctionFacts
 	if branch, ok := block.Instrs[len(block.Instrs)-1].(*ssa.If); ok {
-		tryCall, tryNegated = immediateBranchCall(branch)
+		tryCall, tryResultIndex, tryNegated = immediateBranchCall(branch)
 		if tryCall != nil {
 			if fn := directFunction(tryCall); fn != nil {
 				pc.importLockFunctionFacts(fn, &conditional)
@@ -1159,7 +1258,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		case *ssa.Parameter, *ssa.BinOp:
 			condition = cond
 		}
-		if len(conditional.TryAcquires) != 0 {
+		if len(conditional.TryAcquires) != 0 && !conditional.TryResult.MatchNil {
 			condition, negated = tryCall, tryNegated
 		}
 	}
@@ -1177,7 +1276,7 @@ func (pc *passContext) checkBasicBlock(fn *ssa.Function, block *ssa.BasicBlock, 
 		}
 		result := branchValue != tryNegated
 		for name, acquire := range conditional.TryAcquires {
-			if result != acquire.Success {
+			if tryResultIndex != conditional.TryResult.Index || result != acquire.Success {
 				continue
 			}
 			guard := acquire.Guard

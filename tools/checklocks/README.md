@@ -217,6 +217,11 @@ Additional variants of the `+checklocks` annotation are supported for functions:
     checks that `internal` is held exclusively on success, and exposes only
     `lock` to callers. This form cannot be combined with other acquire,
     release, or required-lock contracts.
+    Use `+checklockstryacquire:nil:err:result.mu` when a named `error`
+    result controls acquisition. The lock may be on an argument, the
+    receiver, or a named result. The caller must immediately compare the
+    error with `== nil` or `!= nil`. Checklocks verifies the error's
+    nilness and the lock state on each return.
 *   `+checklockstryacquireread`: A read variant of `+checklockstryacquire`.
 
 For examples of these cases see the tests.

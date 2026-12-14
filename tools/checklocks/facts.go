@@ -343,6 +343,11 @@ type functionGuardInfo struct {
 	Exclusive bool
 }
 
+type tryAcquireResult struct {
+	Index    int
+	MatchNil bool
+}
+
 type tryAcquireGuard struct {
 	Guard   functionGuardInfo
 	Success bool
@@ -382,6 +387,7 @@ type lockFunctionFacts struct {
 
 	// TryAcquires records locks held only on the declared return value.
 	TryAcquires map[string]tryAcquireGuard
+	TryResult   tryAcquireResult
 
 	// ExcludedOnEntry tracks locks that must not be held on entry.
 	//
@@ -494,17 +500,51 @@ func (lff *lockFunctionFacts) addAcquires(pc *passContext, d *ast.FuncDecl, guar
 
 func (lff *lockFunctionFacts) addTryAcquire(pc *passContext, d *ast.FuncDecl, guardSpec string, exclusive bool) {
 	value, guards, ok := strings.Cut(guardSpec, ":")
-	guardName, retainedName, hasRetained := strings.Cut(guards, ":")
-	if !ok || guardName == "" || value != "true" && value != "false" {
-		pc.maybeFail(d.Pos(), "try-acquire requires a success value (true or false) followed by :lock")
-		return
-	}
 	results := pc.pass.TypesInfo.Defs[d.Name].Type().(*types.Signature).Results()
-	if results.Len() != 1 || !types.Identical(results.At(0).Type().Underlying(), types.Typ[types.Bool]) {
-		pc.maybeFail(d.Pos(), "try-acquire requires a single Boolean result")
+	var guardName, retainedName string
+	var hasRetained bool
+	resultIndex := 0
+	matchNil := value == "nil"
+	switch value {
+	case "true", "false":
+		guardName, retainedName, hasRetained = strings.Cut(guards, ":")
+		if !ok || guardName == "" {
+			pc.maybeFail(d.Pos(), "try-acquire requires a success value (true or false) followed by :lock")
+			return
+		}
+		if results.Len() != 1 || !types.Identical(results.At(0).Type().Underlying(), types.Typ[types.Bool]) {
+			pc.maybeFail(d.Pos(), "try-acquire requires a single Boolean result")
+			return
+		}
+	case "nil":
+		var resultName string
+		resultName, guardName, ok = strings.Cut(guards, ":")
+		if !ok || resultName == "" || resultName == "_" || guardName == "" {
+			pc.maybeFail(d.Pos(), "nil try-acquire requires nil:error-result:lock")
+			return
+		}
+		resultIndex = -1
+		for i := 0; i < results.Len(); i++ {
+			result := results.At(i)
+			if result.Name() == resultName && types.Identical(result.Type(), types.Universe.Lookup("error").Type()) {
+				resultIndex = i
+				break
+			}
+		}
+		if resultIndex == -1 {
+			pc.maybeFail(d.Pos(), "try-acquire result %s must name an error result", resultName)
+			return
+		}
+	default:
+		pc.maybeFail(d.Pos(), "try-acquire requires a success value of true, false or nil")
 		return
 	}
-	fg, ok := lff.resolveNewGuard(pc, d, guardName, exclusive, false /* allowReturn */)
+	selector := tryAcquireResult{Index: resultIndex, MatchNil: matchNil}
+	if len(lff.TryAcquires) != 0 && lff.TryResult != selector {
+		pc.maybeFail(d.Pos(), "conditional locks must use the same result")
+		return
+	}
+	fg, ok := lff.resolveNewGuard(pc, d, guardName, exclusive, matchNil /* allowReturn */)
 	if !ok {
 		return
 	}
@@ -522,7 +562,8 @@ func (lff *lockFunctionFacts) addTryAcquire(pc *passContext, d *ast.FuncDecl, gu
 	if lff.TryAcquires == nil {
 		lff.TryAcquires = make(map[string]tryAcquireGuard)
 	}
-	lff.TryAcquires[guardName] = tryAcquireGuard{Guard: fg, Success: value == "true", Retained: retained}
+	lff.TryResult = selector
+	lff.TryAcquires[guardName] = tryAcquireGuard{Guard: fg, Success: value != "false", Retained: retained}
 }
 
 // addReleases adds a field to HeldOnEntry.

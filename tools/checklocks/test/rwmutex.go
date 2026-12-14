@@ -16,9 +16,35 @@ package test
 
 import (
 	"sync"
+	"syscall"
 
 	"gvisor.dev/gvisor/tools/checklocks/test/crosspkg"
 )
+
+// +checklockstryacquire:nil:err:locked.mu
+func tryLockResult(tc *oneReadGuardStruct, reject bool) (locked *oneReadGuardStruct, err error) {
+	if reject {
+		return tc, syscall.EINVAL
+	}
+	tc.mu.Lock()
+	return tc, nil
+}
+
+func testTryLockResult(tc *oneReadGuardStruct, reject bool) (err error) {
+	locked, err := tryLockResult(tc, reject)
+	if err != nil {
+		locked.guardedField = 1 // +checklocksfail=invalid field access
+		return
+	}
+	locked.guardedField = 1
+	defer func() { locked.mu.Unlock() }()
+	return nil
+}
+
+// +checklockstryacquire:nil:err:locked.mu
+func tryLockResultMissingLock(tc *oneReadGuardStruct) (locked *oneReadGuardStruct, err error) {
+	return tc, nil // +checklocksfail=return nil error without holding lock
+}
 
 // oneReadGuardStruct has one read-guarded field.
 type oneReadGuardStruct struct {
