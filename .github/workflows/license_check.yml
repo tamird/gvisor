@@ -25,4 +25,5 @@ jobs:
       with:
         persist-credentials: false
 
-    - run: make license-check
+    # The hosted runner provides Bazelisk, which reads .bazelversion.
+    - run: bazel run //tools/licensecheck/main:licensecheck -- --mode=verify

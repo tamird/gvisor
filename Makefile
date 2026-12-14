@@ -212,13 +212,6 @@ gazelle-fix: ## Rewrites the BUILD files of the packages in tools/gazelle.bzl to
 	@$(call wrapper,$(BAZEL) run $(BASE_OPTIONS) $(BAZEL_OPTIONS) //:gazelle_fix)
 .PHONY: gazelle-fix
 
-license-check: ARGS = --mode=verify
-license-check: ## Checks the license catalog; use ARGS=--mode=fetch to update it.
-	@$(call wrapper,$(BAZEL) run $(BASE_OPTIONS) $(BAZEL_OPTIONS) //tools/licensecheck/main:licensecheck \
-	  -- $(ARGS) \
-	  -- $(BAZEL) mod $(BASE_OPTIONS) $(BAZEL_OPTIONS))
-.PHONY: license-check
-
 ##
 ## Canonical build and test targets.
 ##
