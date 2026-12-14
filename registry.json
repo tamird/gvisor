@@ -52464,8 +52464,8 @@
       "number": 16587,
       "group": "release",
       "ref": "review/debian-changelog-release-date",
-      "head": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
-      "title": "Date the Debian changelog from the release version",
+      "head": "ca8e349131aff8f5de7d4707c49aba51450482bc",
+      "title": "Use a fixed date in the Debian changelog",
       "url": "https://github.com/google/gvisor/pull/16587",
       "evidence": [
         {
@@ -52521,9 +52521,9 @@
           "url": "https://github.com/tamird/gvisor/commit/0b5c76cc56d222a30a61b6d73845c4a397a8c613"
         }
       ],
-      "updatedAt": "2026-12-03T11:58:20.309Z",
-      "status": "open",
-      "summary": "Ryan requested a fixed epoch. The replacement keeps the existing genrule, removes wall-clock and stamp dependencies, and gives the rule a distinct name while the package still consumes :changelog. Bazel produced byte-identical output in UTC and Pacific/Honolulu.",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "status": "Amended and awaiting review",
+      "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "refinement": {
         "before": {
           "head": "dbb2424c475adc4c2b2915f4f26f07f251f13eb6"
@@ -52535,10 +52535,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
-        "observedAt": "2026-12-03T15:49:37.252732+00:00",
-        "disposition": "Ryan requested a fixed epoch. The replacement keeps the existing genrule, removes wall-clock and stamp dependencies, and gives the rule a distinct name while the package still consumes :changelog. Bazel produced byte-identical output in UTC and Pacific/Honolulu.",
-        "nextAction": "Await Tamir’s approval of the replacement, then amend #16587 and reply to Ryan.",
+        "sourceHead": "ca8e349131aff8f5de7d4707c49aba51450482bc",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42209485090/artifacts/13498582036",
           "https://github.com/google/gvisor/pull/16587",
@@ -52558,10 +52558,12 @@
           "https://github.com/gvisor/gvisor/pull/16587#discussion_r4862829349",
           "https://github.com/tamird/gvisor/commit/9475df980",
           "https://app.buildbuddy.io/invocation/43a063d0-1cb4-48a9-b0a7-98f3564a68cb",
-          "https://app.buildbuddy.io/invocation/4b624892-7401-407f-96f8-e761459a7050"
+          "https://app.buildbuddy.io/invocation/4b624892-7401-407f-96f8-e761459a7050",
+          "https://github.com/gvisor/gvisor/pull/16587",
+          "https://github.com/gvisor/gvisor/pull/16587#discussion_r4920919254"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Contributor decision or public head changes.",
+        "recheckCondition": "Public head, review or required check changes.",
         "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "priorImportNextAction": "Follow the checks, maintainer review and import for the published revision. DCO import coordination: Root coordinates #17678 at 8569dbe2475f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
@@ -52771,7 +52773,11 @@
             }
           }
         ],
-        "stage": "Awaiting maintainer review"
+        "stage": "Awaiting maintainer review",
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "relkochta"
+        ]
       },
       "dcoCoordination": {
         "owner": "root",
@@ -52806,19 +52812,23 @@
           "outcome": "approved",
           "at": "2026-11-19T10:50:33.757997+00:00",
           "note": "User approved14ee4cb6 test inclusion and requested a single squashed commit; owner is executing authorized amendment."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
+          "head": "9475df980da0521807b552e5fbc739c9014547cc",
+          "url": "https://github.com/tamird/gvisor/commit/9475df980",
+          "title": "Amend #16587 to use a fixed Debian changelog date",
+          "summary": "Use the Unix epoch as Ryan requested. The amendment replaces the Go generator and test with a change to the existing genrule.",
+          "body": "Both time zones produced the same changelog bytes, and the Debian package still references the same output label.\n\n```sh\ngit range-diff 0b5c76cc5^! 9475df980^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "ca8e349131aff8f5de7d4707c49aba51450482bc",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/16587"
         }
       ],
-      "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
-        "head": "9475df980da0521807b552e5fbc739c9014547cc",
-        "url": "https://github.com/tamird/gvisor/commit/9475df980",
-        "title": "Amend #16587 to use a fixed Debian changelog date",
-        "summary": "Use the Unix epoch as Ryan requested. The amendment replaces the Go generator and test with a change to the existing genrule.",
-        "body": "Both time zones produced the same changelog bytes, and the Debian package still references the same output label.\n\n```sh\ngit range-diff 0b5c76cc5^! 9475df980^!\n```"
-      }
+      "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait."
     },
     {
       "id": "pr:16595",
@@ -112026,13 +112036,13 @@
       "repo": "google/gvisor",
       "number": 17239,
       "ref": "research/posix-timer-checkpoint-lock",
-      "head": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
+      "head": "ca569e38ba94771c9de20d8fd7b8666c6215d452",
       "title": "Guard POSIX timer teardown and checkpoint walks",
       "url": "https://github.com/google/gvisor/pull/17239",
-      "status": "open",
+      "status": "Amended and awaiting review",
       "group": "runtime",
-      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
-      "summary": "The timer syscalls, exec and final exit use timerMu for the interval timer table. Checkpoint takes the same lock when pausing and resuming the timers. The analyzer passed on AMD64 and ARM64. Removing the checkpoint pause lock reported the same unguarded read twice per architecture. The fork job recorded a failure because its result reader expected one diagnostic. Its original Linux and lockdep systrap tests passed, including save/restore with two pending timer IDs, their invalidation after exec, and exit with a newly armed timer. The syscall fixture is fork-only.",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "evidence": [
         {
           "label": "Signed timer-lock proposal",
@@ -112060,14 +112070,28 @@
           "at": "2026-11-08T17:13:51Z",
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17239"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
+          "head": "01b782cd411a03926be437414f8f88ff2e20f5cb",
+          "url": "https://github.com/tamird/gvisor/commit/01b782cd4",
+          "title": "Amend #17239 to explain the TaskSet lock order",
+          "summary": "The exec comment and commit message now explain why timerMu must be acquired outside the TaskSet mutex.",
+          "body": "Independent review verified the documented lock order and the listener’s actual locking. Only a comment and the commit message changed, so the earlier runtime checks still apply.\n\n```sh\ngit range-diff 2e6ad002d^! 01b782cd4^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "ca569e38ba94771c9de20d8fd7b8666c6215d452",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/17239"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "Ryan found that the exec comment and commit message gave the wrong reason for releasing the TaskSet mutex. The amendment distinguishes the documented timerMu → TaskSet order from the POSIX timer listener’s signal mutex. Independent review checked both.",
-        "nextAction": "Await Tamir’s approval of the comment-only amendment, then reply to Ryan and re-request review.",
+        "sourceHead": "ca569e38ba94771c9de20d8fd7b8666c6215d452",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17239",
           "https://github.com/tamird/gvisor/commit/5b9d447ba",
@@ -112077,10 +112101,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1562",
           "https://buildkite.com/gvisor/first-pass/builds/1562#01a1eadd-e0ab-44dd-b3a1-07f4b2065e10",
           "https://github.com/gvisor/gvisor/pull/17239#discussion_r4917755044",
-          "https://github.com/tamird/gvisor/commit/01b782cd4"
+          "https://github.com/tamird/gvisor/commit/01b782cd4",
+          "https://github.com/gvisor/gvisor/pull/17239",
+          "https://github.com/gvisor/gvisor/pull/17239#discussion_r4920919272"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Contributor decision, public head changes, or new review feedback.",
+        "recheckCondition": "Public head, review or required check changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -112103,6 +112129,11 @@
               ]
             }
           }
+        ],
+        "nativeReviewRequests": [
+          "fvoznika",
+          "manninglucas",
+          "relkochta"
         ]
       },
       "dcoAmendment": {
@@ -112126,16 +112157,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
-        "head": "01b782cd411a03926be437414f8f88ff2e20f5cb",
-        "url": "https://github.com/tamird/gvisor/commit/01b782cd4",
-        "title": "Amend #17239 to explain the TaskSet lock order",
-        "summary": "The exec comment and commit message now explain why timerMu must be acquired outside the TaskSet mutex.",
-        "body": "Independent review verified the documented lock order and the listener’s actual locking. Only a comment and the commit message changed, so the earlier runtime checks still apply.\n\n```sh\ngit range-diff 2e6ad002d^! 01b782cd4^!\n```"
       }
     },
     {
@@ -122565,8 +122586,8 @@
         "owner": "root",
         "sourceHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
         "observedAt": "2026-12-14T14:52:53.360503+00:00",
-        "disposition": "GitHub confirms the rebased head is mergeable. The README retains the Linux 5.9 minimum from #18612. Milan’s three documentation findings remain open.",
-        "nextAction": "Publish the documentation amendment after Tamir approves it, then reply to Milan’s three inline comments.",
+        "disposition": "The c2293b3 documentation amendment is deferred at Tamir’s direction.",
+        "nextAction": "Revisit once release and recurring build paths have a demonstrated replacement for the builder image.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17457#issuecomment-6797781489",
           "https://github.com/google/gvisor/pull/17457#pullrequestreview-5854594654",
@@ -122578,7 +122599,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1581#01a1eae4-3cbd-4069-917e-fa4c3c346942"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir approves the amendment or the public head changes.",
+        "recheckCondition": "Builder image removed or its replacement demonstrated for recurring build and release paths.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -122616,6 +122637,21 @@
           "outcome": "superseded",
           "at": "2026-11-11T15:20:14+00:00",
           "url": "https://github.com/google/gvisor/pull/17457#pullrequestreview-5854594654"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
+          "head": "c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
+          "url": "https://github.com/tamird/gvisor/commit/c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
+          "requestedAt": "2026-12-14T14:54:27.049410+00:00",
+          "title": "Review the #17457 Linux install guide amendment",
+          "summary": "Scope native instructions to Debian and Ubuntu, document Gold and bzip2, and keep the Linux 5.9 minimum.",
+          "body": "Independent review checked the current release target and archive path. Debian and Ubuntu package indexes confirm the Gold split. The installation commands are unchanged and were not rerun.",
+          "reviewCommand": "git range-diff d383856d9c^! c2293b372d^!",
+          "outcome": "deferred",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "note": "Tamir deferred the documentation amendment until the builder image is more convincingly sidelined or removed."
         }
       ],
       "dcoAmendment": {
@@ -122639,18 +122675,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
-        "head": "c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
-        "url": "https://github.com/tamird/gvisor/commit/c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
-        "requestedAt": "2026-12-14T14:54:27.049410+00:00",
-        "title": "Review the #17457 Linux install guide amendment",
-        "summary": "Scope native instructions to Debian and Ubuntu, document Gold and bzip2, and keep the Linux 5.9 minimum.",
-        "body": "Independent review checked the current release target and archive path. Debian and Ubuntu package indexes confirm the Gold split. The installation commands are unchanged and were not rerun.",
-        "reviewCommand": "git range-diff d383856d9c^! c2293b372d^!"
       }
     },
     {
@@ -151946,8 +151970,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
-        "nextAction": "Follow exact-head public CI and Ayush review.",
-        "recheckCondition": "Public CI completion, new review feedback, or head change.",
+        "nextAction": "Collect the focused parity retry on the regenerated 570.211.01 pin. The candidate passed the license catalog verifier.",
+        "recheckCondition": "Focused RBE parity completes, public CI changes, or a new review arrives.",
         "stage": "Independent review cleared. Final licensecheck test/verify and full ABI test passed.",
         "curatedAt": "2026-12-09T06:13:52.748699+00:00",
         "observedAt": "2026-12-09T11:33:16Z"
@@ -152000,6 +152024,22 @@
         {
           "label": "Fresh combined ABI run stopped in LLVM build",
           "url": "https://app.buildbuddy.io/invocation/c8f4b007-0f52-467b-910c-fa24d4a8b814"
+        },
+        {
+          "label": "570.211.01 amendment candidate",
+          "url": "https://github.com/tamird/gvisor/commit/8d8b0adc4"
+        },
+        {
+          "label": "Generated pin for NVIDIA 570.211.01",
+          "url": "https://app.buildbuddy.io/invocation/3e85e44d-2252-4d17-b56e-b0aa044691ab"
+        },
+        {
+          "label": "Candidate license catalog verification",
+          "url": "https://app.buildbuddy.io/invocation/8afadbd9-8343-4792-a02c-dcbb6ce503c5"
+        },
+        {
+          "label": "Focused parity on hermetic LLVM RBE",
+          "url": "https://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c"
         }
       ],
       "recheckCondition": "Public CI completion, new review feedback, or head change.",
@@ -152619,36 +152659,48 @@
       "number": 18642,
       "title": "Make gofer handle lock ownership explicit",
       "url": "https://github.com/google/gvisor/pull/18642",
-      "status": "First Pass checkout timed out",
+      "status": "Amended and awaiting review",
       "group": "analysis",
-      "head": "69db74b0afdaeaee114cd48fa9973b008b417952",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
-      "summary": "Approved source published with DCO. Native review requests for EtiennePerot and ayushr2 were verified.",
+      "head": "c8bff8a2a1d1da584c7b90e5f26b13cff4bd19f2",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "followup": {
         "owner": "root",
-        "sourceHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
-        "observedAt": "2026-12-14T19:00:48.597843+00:00",
-        "disposition": "The read-mode annotation passed gofer NoGo on the hermetic LLVM stack. The existing RWMutex fixture covers reader acceptance and writer rejection; independent review verified the sole caller holds a read lock.",
-        "nextAction": "Await Tamir’s approval of the annotation amendment.",
-        "recheckCondition": "Contributor decision or public head changes.",
+        "sourceHead": "c8bff8a2a1d1da584c7b90e5f26b13cff4bd19f2",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18642",
           "https://buildkite.com/gvisor/first-pass/builds/5712",
           "https://github.com/gvisor/gvisor/pull/18642#discussion_r4918353518",
           "https://github.com/tamird/gvisor/commit/e3e813cae",
-          "https://app.buildbuddy.io/invocation/91689bcb-e9a8-4966-b420-f1bf98a93cc2"
+          "https://app.buildbuddy.io/invocation/91689bcb-e9a8-4966-b420-f1bf98a93cc2",
+          "https://github.com/gvisor/gvisor/pull/18642",
+          "https://github.com/gvisor/gvisor/pull/18642#discussion_r4920919269"
+        ],
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "ayushr2"
         ]
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
-        "head": "e3e813caef7320572f5104767adad6050b374462",
-        "url": "https://github.com/tamird/gvisor/commit/e3e813cae",
-        "title": "Amend #18642 to require read-mode ownership",
-        "summary": "Add the write exclusion requested by Ayush. The helper can temporarily release the read lock with RUnlock.",
-        "body": "Gofer NoGo and the Checklocks fixture passed on the hermetic LLVM stack. Independent review verified the only caller takes the read lock.\n\n```sh\ngit range-diff 69db74b0a^! e3e813cae^!\n```"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
+          "head": "e3e813caef7320572f5104767adad6050b374462",
+          "url": "https://github.com/tamird/gvisor/commit/e3e813cae",
+          "title": "Amend #18642 to require read-mode ownership",
+          "summary": "Add the write exclusion requested by Ayush. The helper can temporarily release the read lock with RUnlock.",
+          "body": "Gofer NoGo and the Checklocks fixture passed on the hermetic LLVM stack. Independent review verified the only caller takes the read lock.\n\n```sh\ngit range-diff 69db74b0a^! e3e813cae^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "c8bff8a2a1d1da584c7b90e5f26b13cff4bd19f2",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18642"
+        }
+      ]
     },
     {
       "id": "pr:18643",
@@ -152682,34 +152734,46 @@
       "number": 18644,
       "title": "Declare existing Checklocks lock handoffs",
       "url": "https://github.com/google/gvisor/pull/18644",
-      "status": "Open; public checks passed, review pending",
+      "status": "Amended and awaiting review",
       "group": "analysis",
-      "head": "6647dd775d2bae26fc4bad24f982321ff2284a43",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
-      "summary": "Approved source published with DCO. Native review requests for ayushr2 and relkochta were verified.",
+      "head": "8038593f10e3c25c75ebefb2b002aa19e4c94562",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "followup": {
         "owner": "root",
-        "sourceHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
-        "observedAt": "2026-12-14T19:00:48.597843+00:00",
-        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active. Ayush found a stale description of what Checklocks can track across package boundaries.",
-        "nextAction": "Await Tamir’s approval of the comment-only amendment.",
-        "recheckCondition": "Qualification result, contributor decision, or public head changes.",
+        "sourceHead": "8038593f10e3c25c75ebefb2b002aa19e4c94562",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18644",
           "https://buildkite.com/gvisor/first-pass/builds/5714",
-          "https://github.com/gvisor/gvisor/pull/18644#discussion_r4918357191"
+          "https://github.com/gvisor/gvisor/pull/18644#discussion_r4918357191",
+          "https://github.com/gvisor/gvisor/pull/18644",
+          "https://github.com/gvisor/gvisor/pull/18644#discussion_r4920919288"
+        ],
+        "nativeReviewRequests": [
+          "relkochta",
+          "ayushr2"
         ]
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
-        "head": "b7618263e403077131c0177afb4f7842e0a6684f",
-        "url": "https://github.com/tamird/gvisor/commit/b7618263e",
-        "title": "Amend #18644 to correct the fdnotifier lock comment",
-        "summary": "Remove the obsolete private-global limitations and retain the callback reentry warning.",
-        "body": "The amendment only changes the comment. Independent review identified the second stale claim, which the existing private-global Checklocks fixture contradicts. The earlier production checks cover the identical code.\n\n```sh\ngit range-diff 6647dd775^! b7618263e^!\n```"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
+          "head": "b7618263e403077131c0177afb4f7842e0a6684f",
+          "url": "https://github.com/tamird/gvisor/commit/b7618263e",
+          "title": "Amend #18644 to correct the fdnotifier lock comment",
+          "summary": "Remove the obsolete private-global limitations and retain the callback reentry warning.",
+          "body": "The amendment only changes the comment. Independent review identified the second stale claim, which the existing private-global Checklocks fixture contradicts. The earlier production checks cover the identical code.\n\n```sh\ngit range-diff 6647dd775^! b7618263e^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "8038593f10e3c25c75ebefb2b002aa19e4c94562",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18644"
+        }
+      ]
     },
     {
       "id": "pr:18648",
@@ -152759,19 +152823,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18649,
-      "head": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
+      "head": "1b3f4ed4e7ec333de993e8de8ebb4a57f9ed08e1",
       "title": "Track repeated branches on an evaluated Boolean load",
       "group": "analysis",
       "url": "https://github.com/google/gvisor/pull/18649",
-      "status": "Open; awaiting CI and review",
-      "updatedAt": "2026-12-14T19:15:33.293323+00:00",
+      "status": "Amended and awaiting review",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
-        "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "The revised analyzer passed the Checklocks fixture and gofer NoGo on the hermetic LLVM stack. Independent review confirmed that a branch can skip tracking only when it is the sole use and every revisit reexecutes the load. One same-worker alloc_space profile per revision for the isolated p9.AttrMask.String workload measured 830.94 MB at base, 865.15 MB at the published head and 831.08 MB at the candidate. These totals include package loading.",
-        "nextAction": "Await Tamir’s approval of the amendment.",
-        "recheckCondition": "Contributor decision or public head changes.",
+        "sourceHead": "1b3f4ed4e7ec333de993e8de8ebb4a57f9ed08e1",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22",
           "https://github.com/gvisor/gvisor/pull/18649#discussion_r4919705574",
@@ -152780,19 +152844,32 @@
           "https://github.com/tamird/gvisor/commit/d653416c5",
           "https://app.buildbuddy.io/invocation/4b30d463-8939-4667-b00f-a7868f6dcd08",
           "https://app.buildbuddy.io/invocation/3a0c136a-e8fa-4056-9092-6b31f6842247",
-          "https://app.buildbuddy.io/invocation/a1055cbc-f7fe-4dc0-971c-ca819fe4d982"
+          "https://app.buildbuddy.io/invocation/a1055cbc-f7fe-4dc0-971c-ca819fe4d982",
+          "https://github.com/gvisor/gvisor/pull/18649",
+          "https://github.com/gvisor/gvisor/pull/18649#discussion_r4920919297"
+        ],
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "ayushr2"
         ]
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
-        "head": "d653416c53e03c44720779b38e7b2b18732d312c",
-        "url": "https://github.com/tamird/gvisor/commit/d653416c5",
-        "title": "Amend #18649 to skip tracking single-use loads",
-        "summary": "Skip recording branch outcomes when the branch is the load’s only use and every visit reexecutes the load.",
-        "body": "Checklocks and gofer NoGo passed on hermetic LLVM. Independent review verified the same-block guard protects loop backedges. The isolated AttrMask profile measured 830.94 MB at base, 865.15 MB at the current PR head and 831.08 MB at the candidate. Each is one allocation profile including package loading.\n\n```sh\ngit range-diff fcb76b3a2^! d653416c5^!\n```"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
+          "head": "d653416c53e03c44720779b38e7b2b18732d312c",
+          "url": "https://github.com/tamird/gvisor/commit/d653416c5",
+          "title": "Amend #18649 to skip tracking single-use loads",
+          "summary": "Skip recording branch outcomes when the branch is the load’s only use and every visit reexecutes the load.",
+          "body": "Checklocks and gofer NoGo passed on hermetic LLVM. Independent review verified the same-block guard protects loop backedges. The isolated AttrMask profile measured 830.94 MB at base, 865.15 MB at the current PR head and 831.08 MB at the candidate. Each is one allocation profile including package loading.\n\n```sh\ngit range-diff fcb76b3a2^! d653416c5^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "1b3f4ed4e7ec333de993e8de8ebb4a57f9ed08e1",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18649"
+        }
+      ],
+      "summary": "Published the approved source. DCO passed and native GitHub review requests were verified."
     },
     {
       "id": "branch:remove-unused-cgroup-test-env",
@@ -152803,32 +152880,45 @@
       "title": "Stop passing unused cgroup mode to Bazel tests",
       "group": "bazel",
       "url": "https://github.com/tamird/gvisor/commit/5dd113b44",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-14T21:24:15.625285+00:00",
+      "status": "Published as #18659",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
       "summary": "Remove the Makefile’s host cgroup probe and unused test environment overrides. Unit and container target selections stay the same.",
       "followup": {
         "owner": "root",
         "sourceHead": "5dd113b44c988c45d7a2ac923e03d799d484595c",
-        "observedAt": "2026-12-14T21:24:15.625285+00:00",
-        "disposition": "Independent review found no consumer of the variable outside the removed Makefile lines. The dry-run commands retain their existing Bazel targets and filters. No unit or container suite rerun for this Makefile-only cleanup.",
-        "nextAction": "Await Tamir’s approval and publish the standalone PR.",
-        "recheckCondition": "Contributor decision or upstream Makefile changes.",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Delivery complete. Follow #18659 for CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/25c651710",
-          "https://github.com/tamird/gvisor/commit/5dd113b44"
-        ]
+          "https://github.com/tamird/gvisor/commit/5dd113b44",
+          "https://github.com/gvisor/gvisor/pull/18659"
+        ],
+        "nativeReviewRequests": [
+          "fvoznika",
+          "relkochta"
+        ],
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18659"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "5dd113b44c988c45d7a2ac923e03d799d484595c",
-        "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
-        "url": "https://github.com/tamird/gvisor/commit/5dd113b44",
-        "title": "Stop passing unused cgroup mode to Bazel tests",
-        "summary": "Remove the Makefile’s host cgroup probe and unused test environment overrides. Unit and container target selections stay the same.",
-        "body": "CGROUPV2 became obsolete when the minimum containerd version stopped depending on host cgroup mode. It still reached two Bazel test invocations even though no test reads it. Removing it avoids a host probe and a cache key split. Independent review and diff checks passed.",
-        "requestedAt": "2026-12-14T21:24:15.625285+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "5dd113b44c988c45d7a2ac923e03d799d484595c",
+          "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
+          "url": "https://github.com/tamird/gvisor/commit/5dd113b44",
+          "title": "Stop passing unused cgroup mode to Bazel tests",
+          "summary": "Remove the Makefile’s host cgroup probe and unused test environment overrides. Unit and container target selections stay the same.",
+          "body": "CGROUPV2 became obsolete when the minimum containerd version stopped depending on host cgroup mode. It still reached two Bazel test invocations even though no test reads it. Removing it avoids a host probe and a cache key split. Independent review and diff checks passed.",
+          "requestedAt": "2026-12-14T21:24:15.625285+00:00",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "b79fa51968f10669a864f053930e212b507e54f4",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18659"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:remove-builder-buildifier",
@@ -152839,31 +152929,100 @@
       "title": "Remove the builder image’s duplicate Buildifier",
       "group": "bazel",
       "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-14T21:27:45.503678+00:00",
+      "status": "Published as #18658",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
       "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
       "followup": {
         "owner": "root",
         "sourceHead": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
-        "observedAt": "2026-12-14T21:27:45.503678+00:00",
-        "disposition": "The full ordinary Buildifier check passed with no buildifier on PATH. Independent review confirmed the devcontainer setup has no dependency on an ambient executable.",
-        "nextAction": "Await approval and publish the standalone PR.",
-        "recheckCondition": "Contributor decision or a change to the builder image or Buildifier caller.",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Delivery complete. Follow #18658 for CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/bfc3293e7",
-          "https://app.buildbuddy.io/invocation/94043e32-2e59-432f-97f7-3c820ffe82bf"
-        ]
+          "https://app.buildbuddy.io/invocation/94043e32-2e59-432f-97f7-3c820ffe82bf",
+          "https://github.com/gvisor/gvisor/pull/18658"
+        ],
+        "nativeReviewRequests": [
+          "manninglucas",
+          "relkochta"
+        ],
+        "publishedPR": "https://github.com/gvisor/gvisor/pull/18658"
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
-        "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
-        "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
-        "title": "Remove the builder image’s duplicate Buildifier",
-        "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
-        "body": "Source lint builds and runs the pinned Buildifier from Bazel. The ordinary check passed on BuildBuddy without Buildifier on PATH. This removes five lines from the builder image.",
-        "requestedAt": "2026-12-14T21:27:45.503678+00:00"
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
+          "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
+          "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
+          "title": "Remove the builder image’s duplicate Buildifier",
+          "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
+          "body": "Source lint builds and runs the pinned Buildifier from Bazel. The ordinary check passed on BuildBuddy without Buildifier on PATH. This removes five lines from the builder image.",
+          "requestedAt": "2026-12-14T21:27:45.503678+00:00",
+          "outcome": "approved",
+          "at": "2026-12-14T22:04:31.932974+00:00",
+          "publishedHead": "e1da5c07098d526fd4456a47df72ccafbff440ac",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18658"
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "pr:18658",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18658,
+      "title": "Remove the builder image’s duplicate Buildifier",
+      "url": "https://github.com/google/gvisor/pull/18658",
+      "head": "e1da5c07098d526fd4456a47df72ccafbff440ac",
+      "group": "bazel",
+      "status": "open",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "e1da5c07098d526fd4456a47df72ccafbff440ac",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
+        "nativeReviewRequests": [
+          "manninglucas",
+          "relkochta"
+        ],
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18658",
+          "https://github.com/tamird/gvisor/commit/bfc3293e7"
+        ]
+      }
+    },
+    {
+      "id": "pr:18659",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18659,
+      "title": "Stop passing unused cgroup mode to Bazel tests",
+      "url": "https://github.com/google/gvisor/pull/18659",
+      "head": "b79fa51968f10669a864f053930e212b507e54f4",
+      "group": "bazel",
+      "status": "open",
+      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b79fa51968f10669a864f053930e212b507e54f4",
+        "observedAt": "2026-12-14T22:04:31.932974+00:00",
+        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
+        "nextAction": "Follow public CI and maintainer review.",
+        "recheckCondition": "Public head, review or required check changes.",
+        "nativeReviewRequests": [
+          "fvoznika",
+          "relkochta"
+        ],
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18659",
+          "https://github.com/tamird/gvisor/commit/5dd113b44"
+        ]
       }
     }
   ],
