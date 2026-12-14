@@ -152417,7 +152417,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "Fork candidate 4e624d54a removes the four waiter overrides and their dependency. A separate qualification commit d4c9763b2 exercises poll and epoll before and after copy-up in the existing overlay suite. Verify that the named Linux case runs and passes, then run the same case in systrap and qualify the release patch.",
+        "nextAction": "Fork candidate 4e624d54a removes the four waiter overrides and their dependency. The same poll/epoll case ran and passed across copy-up on native Linux and systrap directfs using the equivalent hermetic overlay a560b039d. Overlay unit tests passed. Complete source checks and independent review before asking Tamir to review the amendment.",
         "recheckCondition": "Linux and gVisor overlay poll/epoll comparison, or a changed PR head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
@@ -152430,7 +152430,8 @@
           "https://app.buildbuddy.io/invocation/4bf7814b-481c-464e-b767-bc67926f950e",
           "https://github.com/gvisor/gvisor/pull/18627#discussion_r4904795351",
           "https://github.com/tamird/gvisor/commit/4e624d54a",
-          "https://app.buildbuddy.io/invocation/cfdc3992-ba7e-4d8e-8b7b-51bdc0c2437b"
+          "https://app.buildbuddy.io/invocation/d8aea4f7-2999-4dd7-adb7-adea13a585a2",
+          "https://app.buildbuddy.io/invocation/e503845c-71e5-45d8-8117-2fd7acb8d70d"
         ]
       }
     }
