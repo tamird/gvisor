@@ -84948,7 +84948,7 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Open; CI and reviews pending",
+      "status": "Open; public checks passed, review pending",
       "updatedAt": "2026-12-14T18:02:13.400320+00:00",
       "summary": "Approved amendment published with DCO at the verified public head; existing native reviewer requests remain active.",
       "evidence": [
@@ -85304,12 +85304,13 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Approved amendment published with DCO at the verified public head; existing native reviewer requests remain active.",
-        "nextAction": "Act on current-head CI or substantive reviewer feedback.",
+        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active.",
+        "nextAction": "Act on new maintainer feedback.",
         "sourceHead": "f777a7651aa5555da92d0261c5e05756e73d5c3f",
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
+        "observedAt": "2026-12-14T19:00:48.597843+00:00",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16868"
+          "https://github.com/gvisor/gvisor/pull/16868",
+          "https://buildkite.com/gvisor/first-pass/builds/5715"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
@@ -151973,20 +151974,21 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Open; CI and reviews pending",
+      "status": "Open; public checks passed, review pending",
       "head": "7f76dec21869af433c499b337e78e51a18175142",
       "updatedAt": "2026-12-14T18:02:13.400320+00:00",
       "summary": "Approved amendment published with DCO at the verified public head; reviewer reply and native requests delivered.",
       "followup": {
         "owner": "root",
         "sourceHead": "7f76dec21869af433c499b337e78e51a18175142",
-        "nextAction": "Act on current-head CI or substantive reviewer feedback.",
+        "nextAction": "Act on new maintainer feedback.",
         "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18313"
+          "https://github.com/gvisor/gvisor/pull/18313",
+          "https://buildkite.com/gvisor/first-pass/builds/5711"
         ],
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
-        "disposition": "Approved amendment published with DCO at the verified public head; reviewer reply and native requests delivered.",
+        "observedAt": "2026-12-14T19:00:48.597843+00:00",
+        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active.",
         "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
         "mergeable": "MERGEABLE"
       },
@@ -152433,7 +152435,7 @@
       "number": 18642,
       "title": "Make gofer handle lock ownership explicit",
       "url": "https://github.com/google/gvisor/pull/18642",
-      "status": "Open; CI and reviews pending",
+      "status": "First Pass checkout timed out",
       "group": "analysis",
       "head": "69db74b0afdaeaee114cd48fa9973b008b417952",
       "updatedAt": "2026-12-14T18:02:13.400320+00:00",
@@ -152441,12 +152443,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "69db74b0afdaeaee114cd48fa9973b008b417952",
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
-        "disposition": "Approved source published with DCO at exact head 69db74b0a; native requests verified.",
-        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
-        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "observedAt": "2026-12-14T19:00:48.597843+00:00",
+        "disposition": "First Pass workers timed out connecting to GitHub during checkout. The ready-to-test label was reapplied on the same commit, and the latest snapshot still shows the original build.",
+        "nextAction": "Track a same-head retry by a First Pass operator or a verified replacement build.",
+        "recheckCondition": "Buildkite publishes a retry or new build on this head, or the PR head changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18642"
+          "https://github.com/gvisor/gvisor/pull/18642",
+          "https://buildkite.com/gvisor/first-pass/builds/5712"
         ]
       }
     },
@@ -152457,7 +152460,7 @@
       "number": 18643,
       "title": "Check parent dir lock in kernfs creation",
       "url": "https://github.com/google/gvisor/pull/18643",
-      "status": "Open; CI and reviews pending",
+      "status": "First Pass checkout timed out",
       "group": "analysis",
       "head": "ff0e809695f9ae6a536f7be28643e23055a7336c",
       "updatedAt": "2026-12-14T18:02:13.400320+00:00",
@@ -152465,12 +152468,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ff0e809695f9ae6a536f7be28643e23055a7336c",
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
-        "disposition": "Approved source published with DCO at exact head ff0e80969; native requests verified.",
-        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
-        "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
+        "observedAt": "2026-12-14T19:00:48.597843+00:00",
+        "disposition": "First Pass workers timed out connecting to GitHub during checkout. The ready-to-test label was reapplied on the same commit, and the latest snapshot still shows the original build.",
+        "nextAction": "Track a same-head retry by a First Pass operator or a verified replacement build.",
+        "recheckCondition": "Buildkite publishes a retry or new build on this head, or the PR head changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18643"
+          "https://github.com/gvisor/gvisor/pull/18643",
+          "https://buildkite.com/gvisor/first-pass/builds/5713"
         ]
       }
     },
@@ -152481,7 +152485,7 @@
       "number": 18644,
       "title": "Declare existing Checklocks lock handoffs",
       "url": "https://github.com/google/gvisor/pull/18644",
-      "status": "Open; CI and reviews pending",
+      "status": "Open; public checks passed, review pending",
       "group": "analysis",
       "head": "6647dd775d2bae26fc4bad24f982321ff2284a43",
       "updatedAt": "2026-12-14T18:02:13.400320+00:00",
@@ -152489,12 +152493,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6647dd775d2bae26fc4bad24f982321ff2284a43",
-        "observedAt": "2026-12-14T18:00:46.077145+00:00",
-        "disposition": "Approved source published with DCO at exact head 6647dd775; native requests verified.",
-        "nextAction": "Act on new CI or substantive reviewer feedback; follow the two-reviewer rule.",
+        "observedAt": "2026-12-14T19:00:48.597843+00:00",
+        "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active.",
+        "nextAction": "Act on new maintainer feedback.",
         "recheckCondition": "Exact-head CI, review, mergeability or source changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18644"
+          "https://github.com/gvisor/gvisor/pull/18644",
+          "https://buildkite.com/gvisor/first-pass/builds/5714"
         ]
       }
     }
