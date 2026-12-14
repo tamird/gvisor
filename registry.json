@@ -140703,6 +140703,52 @@
       }
     },
     {
+      "id": "branch:checklocks-kernfs-create",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/checklocks-kernfs-create",
+      "head": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+      "url": "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+      "updatedAt": "2026-12-14T15:43:43.868892+00:00",
+      "title": "Check the parent directory lock in kernfs creation",
+      "status": "Ready for contributor review",
+      "summary": "Declare the existing parent directory mutex precondition on both kernfs creation helpers.",
+      "evidence": [
+        {
+          "label": "Kernfs NoGo with current analyzer",
+          "url": "https://app.buildbuddy.io/invocation/33ef96b1-3295-41aa-9754-aee1de422487"
+        },
+        {
+          "label": "Kernfs unit tests",
+          "url": "https://app.buildbuddy.io/invocation/61c7ab40-cf1c-4e80-8bc8-cdf01b3c6cbc"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+        "observedAt": "2026-12-14T15:43:43.868892+00:00",
+        "disposition": "Independent review verified both callers’ contracts. Kernfs NoGo passed with the existing analyzer and declared LLVM. The unit suite passed with the caller-check integration; its NoGo retained only pgalloc/VFS diagnostics.",
+        "nextAction": "Open a standalone upstream PR after Tamir approves this source.",
+        "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+          "https://app.buildbuddy.io/invocation/33ef96b1-3295-41aa-9754-aee1de422487",
+          "https://app.buildbuddy.io/invocation/61c7ab40-cf1c-4e80-8bc8-cdf01b3c6cbc"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+        "url": "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
+        "requestedAt": "2026-12-14T15:43:43.868892+00:00",
+        "title": "Check the parent directory lock in kernfs creation",
+        "summary": "Open this annotation-only patch? Kernfs unit tests and NoGo passed. Independent review verified the mutex is held at each call and reacquired after lookup.",
+        "body": "The two creation helpers temporarily drop the directory mutex while revalidating a child. State the existing caller contract so Checklocks can verify the release and reacquisition. The reviewed revision moves explanatory prose; its lock annotations match the tested source."
+      }
+    },
+    {
       "id": "pr:18042",
       "type": "pr",
       "repo": "google/gvisor",
