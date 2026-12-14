@@ -59513,11 +59513,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T14:55:39.985029+00:00",
-        "disposition": "#17960 landed as 025370c72 and superseded the closed #16666. The approved partial-write patch has no existing PR and conflicts with current master in connect.go, snd.go and testing/context/context.go.",
-        "nextAction": "Port the partial-write accounting and its existing coverage to the current TCP send and test paths. Validate the affected TCP targets before seeking approval for substantive differences.",
+        "observedAt": "2026-12-14T15:00:22.069300+00:00",
+        "disposition": "The current-master port resolves three conflicts and reuses the current TCP restore fixture. AMD64 TCP unit and full end-to-end targets passed at 6f814b35ed; the unit result was cached.",
+        "nextAction": "Review the port’s partial-send accounting with upstream delayed ACK, retransmit metrics and timer changes. Qualify the remaining architecture and measure the normal send hot path before upstream review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04"
+          "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
+          "https://github.com/tamird/gvisor/commit/6f814b35ed",
+          "https://app.buildbuddy.io/invocation/c7af3611-4199-472c-a094-0dc50b8c6d45"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59530,7 +59532,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "The port reconciles the three conflicts or upstream lands equivalent partial-write accounting."
+        "recheckCondition": "Independent review or remaining qualification produces a result."
       }
     },
     {
