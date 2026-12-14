@@ -136698,15 +136698,15 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-13T21:31:39.256Z",
-      "summary": "Rebased and verified mergeable. The TLS fallback backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Previous dual-ISA results apply to the old head.",
+      "summary": "Carzh approved exact edc602ef3 and First Pass 5766 passed. Zach remains requested. Main Buildkite 57210 and the maintainer approval check were pending at readback.",
       "followup": {
-        "owner": "analysis_pass_inventory",
+        "owner": "root",
         "sourceHead": "edc602ef341a5e08ef3e1dca82db13c30ec5f148",
         "providerHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
         "observedAt": "2026-12-13T21:31:39.256Z",
-        "disposition": "Rebased and verified mergeable. The TLS fallback backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Previous dual-ISA results apply to the old head.",
-        "nextAction": "Follow exact-head CI and the native review requests. Retain the independent Node image recovery work.",
-        "recheckCondition": "Terminal required checks, reviewer response, or a compatible Node image.",
+        "disposition": "Carzh approved exact edc602ef3 and First Pass 5766 passed. Zach remains requested. Main Buildkite 57210 and the maintainer approval check were pending at readback.",
+        "nextAction": "Follow Zach’s existing review request and main Buildkite 57210.",
+        "recheckCondition": "Main Buildkite or review changes, or a new source head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17885",
           "https://buildkite.com/gvisor/first-pass/builds/2468",
@@ -136718,7 +136718,10 @@
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a215b7-64b2-429c-9851-b459d26fe16d",
           "https://buildkite.com/gvisor/pipeline/builds/55964#01a214b6-9c62-4297-8edd-1426545fee1a",
           "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7428339536",
-          "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7680750276"
+          "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7680750276",
+          "https://github.com/gvisor/gvisor/pull/17885#pullrequestreview-6340212704",
+          "https://buildkite.com/gvisor/first-pass/builds/5766",
+          "https://buildkite.com/gvisor/pipeline/builds/57210"
         ],
         "curatedAt": "2026-12-04T15:16:16.025935+00:00",
         "mainTerminal": {
@@ -152723,9 +152726,9 @@
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform. The prepared amendment b8b3ad728 folds the fixes into the original commit. Its tree matches the previously qualified correction 4233b35a4. The seven-target retry with existing prerequisite PRs passed five targets, including the vDSO test and four capability-dependent tests. Sandbox routing still misclassified explicit /0 destinations, and NVIDIA ABI parity lacked the 570.211.01 source pin.",
-        "nextAction": "Collect the existing default-route repair test and canonical NVIDIA pin updater. Qualify the new pin with the parity target and retain #18314 as the matched clang-tidy dependency.",
-        "recheckCondition": "The routing test or pin updater finishes, a stacked prerequisite lands, or the public head changes.",
+        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform. Full RBE NoGo passed all 904 targets, with 901 executed and three cached. Both race binaries built with the explicit AMD64 target platform. The prepared amendment b8b3ad728 folds the fixes into the original commit. Its tree matches the previously qualified correction 4233b35a4. The seven-target retry with existing prerequisite PRs passed five targets, including the vDSO test and four capability-dependent tests. Sandbox routing still misclassified explicit /0 destinations, and NVIDIA ABI parity lacked the 570.211.01 source pin. The sandbox target passed with the retained explicit /0 route fix.",
+        "nextAction": "The sandbox retry passed with the existing explicit /0 route fix. Collect the canonical NVIDIA pin updater and qualify the new pin with the parity target. Follow #18314 for the matched clang-tidy dependency.",
+        "recheckCondition": "The pin updater or parity test finishes, a stacked prerequisite lands, or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152745,7 +152748,9 @@
           "https://github.com/gvisor/gvisor/pull/18332",
           "https://github.com/tamird/gvisor/commit/b8b3ad728",
           "https://app.buildbuddy.io/invocation/103c9110-6193-42c6-9caa-e527996feb24",
-          "https://github.com/tamird/gvisor/commit/b2d08dde2"
+          "https://github.com/tamird/gvisor/commit/b2d08dde2",
+          "https://app.buildbuddy.io/invocation/1f1f7b6a-cd9e-4da3-8df8-101a5b37df70",
+          "https://app.buildbuddy.io/invocation/59ef63e0-e495-4f7b-8317-879f9719a7f8"
         ]
       }
     },
