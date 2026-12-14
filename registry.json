@@ -6076,7 +6076,7 @@
         "sourceHead": "5ebc12afa552d8a43d3c1895ecc8c6a1da0a92b7",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
         "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded.",
-        "nextAction": "Collect the canonical clang-tidy invocation with existing #18314 stacked. Then resolve any remaining lint findings and scope recovery for the two timed-out First Pass jobs before presenting the upstream amendment.",
+        "nextAction": "The normal clang-tidy command passed on 383 sources with #18314 stacked. Follow #18314 landing and qualify the two timed-out First Pass jobs before presenting the combined LLVM amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17446",
           "https://github.com/tamird/gvisor/commit/89a85fa8f",
@@ -6107,7 +6107,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "The focused compile and lint runs finish, #18314 lands, or the public head changes.",
+        "recheckCondition": "#18314 lands, NoGo or cgroup-v2 timeout recovery completes, or the public head changes.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
