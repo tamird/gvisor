@@ -122392,7 +122392,7 @@
         "sourceHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
         "observedAt": "2026-12-14T14:52:53.360503+00:00",
         "disposition": "GitHub confirms the rebased head is mergeable. The README retains the Linux 5.9 minimum from #18612. Milan’s three documentation findings remain open.",
-        "nextAction": "Verify native-build prerequisites for Debian and Ubuntu, then prepare the documentation revision for source review. Follow native CI on d383856d9c.",
+        "nextAction": "Publish the documentation amendment after Tamir approves it, then reply to Milan’s three inline comments.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17457#issuecomment-6797781489",
           "https://github.com/google/gvisor/pull/17457#pullrequestreview-5854594654",
@@ -122404,7 +122404,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1581#01a1eae4-3cbd-4069-917e-fa4c3c346942"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Targeted prerequisite verification finishes, native CI completes, or a reviewer responds.",
+        "recheckCondition": "Tamir approves the amendment or the public head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -122465,6 +122465,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "d383856d9cc28f7b0dc6b0df84e2fef1f75b2b87",
+        "head": "c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
+        "url": "https://github.com/tamird/gvisor/commit/c2293b372d92ca2fe0b07c9c013f4bcc787789e1",
+        "requestedAt": "2026-12-14T14:54:27.049410+00:00",
+        "title": "Review the #17457 Linux install guide amendment",
+        "summary": "Scope native instructions to Debian and Ubuntu, document Gold and bzip2, and keep the Linux 5.9 minimum.",
+        "body": "Independent review checked the current release target and archive path. Debian and Ubuntu package indexes confirm the Gold split. The installation commands are unchanged and were not rerun.",
+        "reviewCommand": "git range-diff d383856d9c^! c2293b372d^!"
       }
     },
     {
