@@ -138095,10 +138095,10 @@
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "#18237 merged and the matched LLVM precursor is open as #18314. On the current #17963 head, First Pass 3280 rejects a GCC-only flag in clang-tidy. Main CI and DCO pass.",
-        "nextAction": "Follow the review and landing of #18314, then integrate and verify strict clang-tidy on #17963.",
-        "recheckCondition": "#18314 source or review changes, landing, or new exact-head CI on #17963.",
-        "observedAt": "2026-12-14T01:46:33.275278+00:00",
+        "disposition": "First Pass 3280 fails on the public head because its compilation database contains a GCC-only option. The cgroup-v2 unit retry passed. The approved strict driver applies cleanly atop the current #18314 patch and passes clang-tidy on 381 sources and Bazel lint_test on the fork.",
+        "nextAction": "After #18314 lands, refresh the public branch with the approved strict-driver patch, verify the applied delta, and follow exact-head First Pass.",
+        "recheckCondition": "#18314 lands or changes source, or #17963 gets new feedback or exact-head CI.",
+        "observedAt": "2026-12-14T16:58:19.405274+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/17963",
           "https://buildkite.com/gvisor/first-pass/builds/2807",
@@ -138114,7 +138114,9 @@
           "https://github.com/gvisor/gvisor/pull/18237",
           "https://github.com/gvisor/gvisor/pull/18314",
           "https://buildkite.com/gvisor/first-pass/builds/3280",
-          "https://buildkite.com/gvisor/pipeline/builds/56133"
+          "https://buildkite.com/gvisor/pipeline/builds/56133",
+          "https://github.com/tamird/gvisor/commit/148a9bbe65",
+          "https://app.buildbuddy.io/invocation/02f963de-0385-4268-a7c5-6efa89bdcd57"
         ],
         "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
@@ -138164,8 +138166,8 @@
             "mechanism": "Compiler database flag incompatibility surfaced by the strict wrapper"
           },
           "cgroupv2": {
-            "state": "Failed separately",
-            "publicDiagnostic": "None available"
+            "state": "Passed on the third attempt",
+            "publicDiagnostic": "The first two attempts reported netgofer_test."
           },
           "main": {
             "build": 56133,
@@ -152473,6 +152475,16 @@
     }
   ],
   "edges": [
+    {
+      "type": "depends_on",
+      "from": "pr:18314",
+      "to": "pr:17963",
+      "reason": "The strict driver needs the matched LLVM compilation database to avoid GCC-only options. The current fork integration passes.",
+      "evidence": [
+        "https://github.com/tamird/gvisor/commit/148a9bbe65",
+        "https://app.buildbuddy.io/invocation/02f963de-0385-4268-a7c5-6efa89bdcd57"
+      ]
+    },
     {
       "from": "pr:14502",
       "to": "pr:15035",
