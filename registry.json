@@ -70415,7 +70415,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-11-05T11:11:29Z",
-      "summary": "All 108 restores of the uncompressed graph checkpoint preserved the guest contents. On cold files, WILLNEED reduced the median restore command from 86.72 to 60.04 ms. Async buffering slowed the warm command by 9.33%. The earlier Nginx and pipe results used the legacy decoder.",
+      "summary": "The current head is conflicted. Etienne requested cold and warm restore measurements and an alternative if warm-cache restore regresses.",
       "evidence": [
         {
           "label": "108 verified default-graph restores, literal benchstat and all paired samples",
@@ -70471,15 +70471,15 @@
         }
       ],
       "followup": {
-        "owner": "root",
+        "owner": "milantracy",
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "63d3761ddffe329a13d142d91dd61cceeec76fcd",
         "mergeable": "MERGEABLE",
         "sourceHead": "63d3761ddffe329a13d142d91dd61cceeec76fcd",
         "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "Root owns lifecycle reconciliation of this existing tracked item. Current provider head/state/mergeability are verified in the collector; retained summary evidence remains scoped to its historical revisions.",
-        "nextAction": "Reconcile the current readahead source and review against the retained cold-restore improvement and warm asynchronous-buffering regression; keep legacy-decoder results separate.",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "disposition": "The current head is conflicted. Etienne requested cold and warm restore measurements and an alternative if warm-cache restore regresses.",
+        "nextAction": "Milan resolves the source conflict and addresses Etienne’s warm-cache performance review.",
+        "recheckCondition": "The author updates the PR head or responds with comparable warm and cold restore results.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16472"
         ],
@@ -143546,17 +143546,17 @@
       "url": "https://github.com/google/gvisor/pull/18220",
       "group": "rbe",
       "status": "open",
-      "head": "c14c75662fafd189df3804bcdb3cada94f7a0a87",
+      "head": "a7b3a3b5fc6d660fc288d8ee02bedbe338bb3ce8",
       "updatedAt": "2026-12-14T01:25:15.105498+00:00",
-      "summary": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
+      "summary": "Rebased on master. The HTTPS normalization covers the five fdparking files added by #18612 and drops edits to deleted pinring files. The full Bazel license header check passed. GitHub reports mergeable and auto-merge enabled.",
       "followup": {
         "owner": "root",
-        "sourceHead": "c14c75662fafd189df3804bcdb3cada94f7a0a87",
+        "sourceHead": "a7b3a3b5fc6d660fc288d8ee02bedbe338bb3ce8",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "stage": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
-        "disposition": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
-        "nextAction": "Etienne approved the exact current head. Follow the outstanding native requests to Lucas and Ryan for a second approval.",
-        "recheckCondition": "Current-head CI or a review response.",
+        "disposition": "Rebased on master. The HTTPS normalization covers the five fdparking files added by #18612 and drops edits to deleted pinring files. The full Bazel license header check passed. GitHub reports mergeable and auto-merge enabled.",
+        "nextAction": "Follow the new head’s GitHub checks and review.",
+        "recheckCondition": "CI or review changes on a7b3a3b5fc.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
           "commits": 7,
@@ -143661,7 +143661,9 @@
           "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7528007396",
           "https://app.buildbuddy.io/invocation/b0e1fa98-2c7e-4612-9e0c-c431cfee1633",
           "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7680841273",
-          "https://github.com/gvisor/gvisor/pull/18220#pullrequestreview-6323273950"
+          "https://github.com/gvisor/gvisor/pull/18220#pullrequestreview-6323273950",
+          "https://app.buildbuddy.io/invocation/e14a8510-8be2-4378-a80f-649f0090848a",
+          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7702656495"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
