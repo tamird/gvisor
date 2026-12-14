@@ -140675,9 +140675,9 @@
       "ref": "review/checklocks-evaluated-boolean-loads",
       "head": "489ede9dba02ad406f413b8be3fe21ceb8cf0555",
       "url": "https://github.com/tamird/gvisor/commit/489ede9dba02ad406f413b8be3fe21ceb8cf0555",
-      "updatedAt": "2026-12-14T19:11:15.714846+00:00",
+      "updatedAt": "2026-12-14T19:15:33.293323+00:00",
       "title": "Track repeated branches on an evaluated Boolean load",
-      "status": "LisaFS consumer folded in; qualification running",
+      "status": "Published as gVisor #18649",
       "summary": "Keep the identity of an evaluated Boolean at a join so a later branch can establish its value again and correlate a lock with its guarded use.",
       "evidence": [
         {
@@ -140697,15 +140697,16 @@
         "owner": "root",
         "sourceHead": "489ede9dba02ad406f413b8be3fe21ceb8cf0555",
         "observedAt": "2026-12-14T19:11:15.714846+00:00",
-        "disposition": "Tamir approved the analyzer and requested the LisaFS consumer in the same commit. The combined source removes its Checklocks force annotation.",
-        "nextAction": "Collect Gofer and fixture NoGo and verify the combined source before publication.",
-        "recheckCondition": "Combined qualification terminal result.",
+        "disposition": "Published with LisaFS consumer in the same signed commit.",
+        "nextAction": "Follow #18649 for CI and maintainer review.",
+        "recheckCondition": "Public CI or review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/d4dc0344-c232-4114-8b86-ae26da57fcec",
           "https://app.buildbuddy.io/invocation/29a26ef1-a206-45cc-a634-09be64fd5ef0",
           "https://app.buildbuddy.io/invocation/c7de3429-f4a4-484a-a8b9-ff726ccaf481"
         ]
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:checklocks-kernfs-create",
@@ -152444,6 +152445,52 @@
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18644",
           "https://buildkite.com/gvisor/first-pass/builds/5714"
+        ]
+      }
+    },
+    {
+      "id": "pr:18648",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18648,
+      "head": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
+      "title": "Build C and C++ with the declared LLVM toolchains",
+      "group": "bazel",
+      "url": "https://github.com/google/gvisor/pull/18648",
+      "status": "Open; awaiting CI and review",
+      "updatedAt": "2026-12-14T19:15:33.293323+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
+        "observedAt": "2026-12-14T19:15:33.293323+00:00",
+        "disposition": "Published with DCO. GitHub review requests verified for Ryan and Lucas.",
+        "nextAction": "Act on new CI and review evidence.",
+        "recheckCondition": "Exact public head, CI or reviewer feedback changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd"
+        ]
+      }
+    },
+    {
+      "id": "pr:18649",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18649,
+      "head": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
+      "title": "Track repeated branches on an evaluated Boolean load",
+      "group": "analysis",
+      "url": "https://github.com/google/gvisor/pull/18649",
+      "status": "Open; awaiting CI and review",
+      "updatedAt": "2026-12-14T19:15:33.293323+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "fcb76b3a2046015bddf5661af9ec92e53fea4835",
+        "observedAt": "2026-12-14T19:15:33.293323+00:00",
+        "disposition": "Published with DCO. GitHub review requests verified for Ayush and Etienne.",
+        "nextAction": "Act on new CI and review evidence.",
+        "recheckCondition": "Exact public head, CI or reviewer feedback changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/943245dd-8509-45e8-a061-fd185e2dba22"
         ]
       }
     }
