@@ -54759,13 +54759,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/secfuzz-bounded-coverage-generator",
-      "head": "859a702577d2580cdf8a3bf231a6d366c0f5af17",
+      "head": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
       "updatedAt": "2026-12-09T11:09:08.005Z",
-      "summary": "Approved amendment published at 859a702577 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
+      "summary": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -54810,14 +54810,18 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "859a702577d2580cdf8a3bf231a6d366c0f5af17",
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
-        "recheckCondition": "New CI result, review, or mergeability change.",
+        "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
+        "nextAction": "Follow CI and review on the new head.",
+        "recheckCondition": "CI completes or reviewers respond.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/8f561b44-00ca-4e3a-9417-298ac3cc2fb2",
-          "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b"
+          "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b",
+          "https://github.com/gvisor/gvisor/pull/16604#issuecomment-7702730382",
+          "https://app.buildbuddy.io/invocation/8a58b86b-40c6-40dc-aa76-71b192c13070"
         ],
-        "observedAt": "2026-12-09T11:09:08.005Z"
+        "observedAt": "2026-12-09T11:09:08.005Z",
+        "mergeable": "MERGEABLE",
+        "disposition": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active."
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -84240,13 +84244,13 @@
       "repo": "google/gvisor",
       "number": 16829,
       "ref": "research/oci-tcp-buffer-settings",
-      "head": "4e5b2c8f55cd0d08f30fdcc99f1438c825f1058c",
+      "head": "b2a3e51ffd840cdccae426043dd7cb8e3f1119cf",
       "title": "Honor OCI TCP buffer settings for private network stacks",
       "url": "https://github.com/google/gvisor/pull/16829",
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-13T23:58:33.744Z",
-      "summary": "A private sandbox configured with a 256 MiB TCP buffer ceiling still reported the 4 MiB netstack default. Apply tcp_rmem and tcp_wmem before the first process starts and keep the guest’s current values across restore. All 76 named runtime checks passed with zero skips, including preservation of a guest update.",
+      "summary": "Rebased after master removed pinring. TCP buffer settings apply at the same startup point. The PR is mergeable and Francisco and Lucas remain requested.",
       "evidence": [
         {
           "label": "All 76 named runtime checks, including restore",
@@ -84286,12 +84290,12 @@
         "evidence": "https://github.com/google/gvisor/runs/125468272525"
       },
       "followup": {
-        "sourceHead": "4e5b2c8f55cd0d08f30fdcc99f1438c825f1058c",
+        "sourceHead": "b2a3e51ffd840cdccae426043dd7cb8e3f1119cf",
         "owner": "root",
-        "nextAction": "Follow exact-head First Pass and both existing reviewer requests.",
+        "nextAction": "Follow CI and review on the new head.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-13T23:58:33.744Z",
-        "recheckCondition": "New exact-head check, review, source change or import.",
+        "recheckCondition": "CI completes or reviewers respond.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16829",
           "https://github.com/tamird/gvisor/commit/022322e790d2d6789549699760edfb482befcf19",
@@ -84331,7 +84335,8 @@
           "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7682572549",
           "https://buildkite.com/gvisor/first-pass/builds/5578#01a271ca-d0ca-4d04-83af-da836488f082",
           "https://app.buildbuddy.io/invocation/affacae3-ec1d-41e7-a7c8-129b7611dedf",
-          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7683030390"
+          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7683030390",
+          "https://github.com/gvisor/gvisor/pull/16829#issuecomment-7702690208"
         ],
         "attentionDispositions": [
           {
@@ -84383,7 +84388,7 @@
             }
           }
         ],
-        "disposition": "Published the unchanged TCP sysctl test in the file that defines its helpers. First Pass on the previous head failed because the checkpoint-compatibility target lacked the test helpers. Both affected container NoGo targets passed on the new source with the existing hermetic LLVM overlay. Boot and procfs code are unchanged from their passing rebase."
+        "disposition": "Rebased after master removed pinring. TCP buffer settings apply at the same startup point. The PR is mergeable and Francisco and Lucas remain requested."
       },
       "dcoAmendment": {
         "oldHead": "022322e790d2d6789549699760edfb482befcf19",
