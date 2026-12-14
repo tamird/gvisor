@@ -85373,10 +85373,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The revised checker discards cached map entries after opaque calls in ordinary callers and preserves indexed slice and array addresses. The focused fixture passed on source identical to the amended commit after the broader indexed rule failed existing fixtures. The affected FUSE, gofer and shim NoGo preflight passed.",
-        "nextAction": "Collect full NoGo on the exact amendment before final source review.",
+        "disposition": "All 899 exact-source NoGo targets passed. Independent review confirmed opaque named calls now invalidate scalar map entries, and flagged stale field identities for struct-valued entries because the storage key wraps the map root.",
+        "nextAction": "Confirm the struct-valued map case in the existing fixture, then classify storage by the map root while preserving evaluated snapshots.",
         "sourceHead": "a8ea88f7eaebca4be4ce29eddabd4793b819a512",
-        "observedAt": "2026-12-13T23:58:33.744Z",
+        "observedAt": "2026-12-14T00:47:04.379399+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85405,10 +85405,11 @@
           "https://github.com/tamird/gvisor/commit/a8ea88f7e",
           "https://app.buildbuddy.io/invocation/b4ae2baa-3d50-40e0-9237-ca8cd9b1a8ae",
           "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00",
+          "https://github.com/tamird/gvisor/actions/runs/49181725250",
           "https://github.com/tamird/gvisor/actions/runs/49181725250"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Terminal full NoGo run 49181725250.",
+        "recheckCondition": "A fixture that rejects the stale field identity and a qualified replacement.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -152417,8 +152418,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "Fork candidate 4e624d54a removes the four waiter overrides and their dependency. The same poll/epoll case ran and passed across copy-up on native Linux and systrap directfs using the equivalent hermetic overlay a560b039d. Overlay unit tests passed. Complete source checks and independent review before asking Tamir to review the amendment.",
-        "recheckCondition": "Linux and gVisor overlay poll/epoll comparison, or a changed PR head.",
+        "nextAction": "After source approval, reconcile the existing clang-tidy compilation database prerequisite before delivering the amendment and responding to Ayush.",
+        "recheckCondition": "Tamir’s exact source decision or verified clang-tidy tooling recovery.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
@@ -152431,8 +152432,23 @@
           "https://github.com/gvisor/gvisor/pull/18627#discussion_r4904795351",
           "https://github.com/tamird/gvisor/commit/4e624d54a",
           "https://app.buildbuddy.io/invocation/d8aea4f7-2999-4dd7-adb7-adea13a585a2",
-          "https://app.buildbuddy.io/invocation/e503845c-71e5-45d8-8117-2fd7acb8d70d"
+          "https://app.buildbuddy.io/invocation/e503845c-71e5-45d8-8117-2fd7acb8d70d",
+          "https://github.com/tamird/gvisor/commit/9e5e4e73c",
+          "https://app.buildbuddy.io/invocation/5dd9656e-3bad-4f54-ad01-93af934c2f4e",
+          "https://app.buildbuddy.io/invocation/28efc1e0-6ef3-4e34-a634-1333a4d50131"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
+        "head": "9e5e4e73c84c953ec525adb13d80a1b07a5fab93",
+        "title": "Review the default-readiness amendment for #18627",
+        "url": "https://github.com/tamird/gvisor/commit/9e5e4e73c",
+        "summary": "Remove the overlay regular-file waiter overrides and inherit VFS defaults.",
+        "body": "The poll/epoll copy-up probe passed on native Linux and systrap, and the overlay unit test and all five standard linters passed. Three independent reviews found no source blocker. Full clang-tidy on the hermetic qualification stack failed in the existing compilation database setup, outside this Go change.",
+        "reviewCommand": "git range-diff --creation-factor=999 ccc4852583^! 9e5e4e73c8^!",
+        "requestedAt": "2026-12-14T00:47:04.379399+00:00"
       }
     }
   ],
