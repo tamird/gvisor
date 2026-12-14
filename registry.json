@@ -152156,24 +152156,26 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "81d8d9ec16c6a626641d950ce5b4485fd33caecb",
+      "head": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
       "status": "Open; CI and reviews pending",
-      "updatedAt": "2026-12-14T11:30:46.450060Z",
-      "summary": "Approved Buildifier 10.3.0.1 amendment rebased over master’s pkg/pinring removal. The dead declaration was dropped; focused Starlark format passed. PR is mergeable with DCO, and exact-head CI is running.",
+      "updatedAt": "2026-12-14T19:54:12.498159+00:00",
+      "summary": "Rebased over the systrap BUILD refactor and preserved its new rules. The format test passed from cache. GitHub reports mergeable and DCO passed on the new head.",
       "followup": {
         "owner": "root",
-        "sourceHead": "81d8d9ec16c6a626641d950ce5b4485fd33caecb",
-        "nextAction": "Follow First Pass #5662 and existing Etienne/Fvoznika/Ryan review requests; reconcile plugin paths if #18631 lands.",
+        "sourceHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
+        "nextAction": "Follow exact-head checks and the existing Etienne, Frederic and Ryan review requests.",
         "recheckCondition": "Checks finish, review arrives, or #18631 lands.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18342",
-          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586"
+          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586",
+          "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
+          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
         ],
-        "observedAt": "2026-12-14T11:30:46.450060Z",
-        "disposition": "Approved Buildifier 10.3.0.1 amendment rebased over master’s pkg/pinring removal. The dead declaration was dropped; focused Starlark format passed. PR is mergeable with DCO, and exact-head CI is running.",
+        "observedAt": "2026-12-14T19:54:12.498159+00:00",
+        "disposition": "Rebased over the systrap BUILD refactor and preserved its new rules. The format test passed from cache. GitHub reports mergeable and DCO passed on the new head.",
         "mergeable": "MERGEABLE"
       }
     },
