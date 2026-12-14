@@ -140904,10 +140904,10 @@
       "ref": "review/checklocks-vfs-mount-ownership",
       "head": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
       "url": "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
-      "updatedAt": "2026-12-14T20:14:41.479706+00:00",
+      "updatedAt": "2026-12-14T20:25:25.822933+00:00",
       "title": "Declare mountpoint lock ownership",
       "status": "Held for Checklocks cleanup support",
-      "summary": "The mount-only rewrite was declined. The existing cleanup API stays in use. Removing the mount suppressions requires tracking deferred cleanup effects and the separate success-only lock returned by lockMountpoint.",
+      "summary": "The analyzer prototype verifies a lock returned on a nil error and accepts the corresponding caller branch. The focused Checklocks NoGo fixture passed, including the failure branch and a false callee promise. Deferred cleanup tracking remains open.",
       "evidence": [
         {
           "label": "VFS NoGo and unit tests",
@@ -140928,15 +140928,23 @@
         {
           "label": "Current conditional acquisition accepts one Boolean and no returned lock",
           "url": "https://github.com/tamird/gvisor/commit/6905313cf"
+        },
+        {
+          "label": "Analyzer-only nil-error experiment",
+          "url": "https://github.com/tamird/gvisor/commit/0b2a0c4d2"
+        },
+        {
+          "label": "AMD64 Checklocks fixture",
+          "url": "https://app.buildbuddy.io/invocation/08bfa2d3-22f6-4202-b891-b8364052f891"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
-        "observedAt": "2026-12-14T20:14:41.479706+00:00",
-        "disposition": "The mount-only rewrite was declined. The existing cleanup API stays in use. Removing the mount suppressions requires tracking deferred cleanup effects and the separate success-only lock returned by lockMountpoint.",
-        "nextAction": "Use the callback execution machinery from #16868 for owned cleanup values, with LIFO execution, cancellation and sound handling of released functions and escaping aliases. Extend the checked conditional-acquisition contract to an error result and reuse the existing returned-field resolver. Validate both on the #14343 mount source before editing the callers.",
-        "recheckCondition": "A local cleanup model or a checked success-only return contract is ready for focused analyzer validation.",
+        "observedAt": "2026-12-14T20:25:25.822933+00:00",
+        "disposition": "The analyzer prototype verifies a lock returned on a nil error and accepts the corresponding caller branch. The focused Checklocks NoGo fixture passed, including the failure branch and a false callee promise. Deferred cleanup tracking remains open.",
+        "nextAction": "Carry the analyzer-only change onto the accepted try-acquire stack. Check it against the unchanged lockMountpoint body from #14343. Model owned cleanup callbacks separately before removing mount suppressions.",
+        "recheckCondition": "Try-acquire prerequisite changes, mount contract is verified against the accepted source, or deferred cleanup tracking is ready.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
           "https://app.buildbuddy.io/invocation/f057a912-cc9f-4110-ad0d-2e2b60b938c3",
