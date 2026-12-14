@@ -236,17 +236,18 @@
       "group": "rbe",
       "status": "open",
       "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-      "updatedAt": "2026-12-13T21:28:53.541Z",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
       "followup": {
         "owner": "root",
         "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-        "observedAt": "2026-12-13T21:28:53.541Z",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
-        "nextAction": "Follow CI and review. If #18342 lands first, move the new transition and load to the relocated TLDK package and rebuild both binaries.",
+        "nextAction": "Etienne approved the exact current head. Follow the outstanding native requests to Ayush and Ryan; reconcile the TLDK package move if #18342 lands first.",
         "recheckCondition": "Current-head CI, review, landing, or #18342 relocates the TLDK setting.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4"
+          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4",
+          "https://github.com/gvisor/gvisor/pull/18631#pullrequestreview-6323244533"
         ],
         "mergeable": "MERGEABLE",
         "nativeReviewRequests": [
@@ -323,12 +324,13 @@
       "summary": "Reviewed dd46ab967 after the author’s three replies. Logical v2 ownership, hostless restore and guest-side migration now address the reported cases by inspection. Four inline follow-ups cover ticker performance, host-backed v2 coverage, a nondeterministic lock test and separating gofer-monitor changes.",
       "followup": {
         "owner": "root",
-        "sourceHead": "dd46ab9670093dcdb82c794d93ff9cc8d25d6772",
-        "nextAction": "Follow author response and exact-head First Pass. Re-review the changed findings and current-head steady-state performance evidence.",
+        "sourceHead": "b6a1c7717cbe70c4f2716b4cd2762c136326dc02",
+        "nextAction": "The author owns the current merge conflict. Re-review when the author resolves it or responds substantively.",
         "recheckCondition": "Author replies or revises source, or required First Pass completes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17098#pullrequestreview-6239856102"
-        ]
+        ],
+        "observedAt": "2026-12-14T01:25:15.105498+00:00"
       }
     },
     {
@@ -341,12 +343,12 @@
       "group": "runtime",
       "status": "open",
       "summary": "Amendment published and verified at c0ac8651d.",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
-      "head": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "head": "c0ac8651dab6431759d69b1c0128692938455816",
       "followup": {
         "owner": "root",
-        "sourceHead": "a60e848e79920fad0ed0fe3444970488be1fd3b3",
-        "nextAction": "Check required CI and review feedback on the published amendment.",
+        "sourceHead": "c0ac8651dab6431759d69b1c0128692938455816",
+        "nextAction": "The current source includes the reviewer-requested mapped-prefix handling. Follow exact-head required checks and existing reviewer requests.",
         "recheckCondition": "New CI or review feedback on the published head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/c8155182-a4a1-40f2-84d2-045a22bb3626",
@@ -354,7 +356,7 @@
           "https://github.com/gvisor/gvisor/pull/18311#discussion_r4840656949",
           "https://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5"
         ],
-        "observedAt": "2026-12-08T12:30:44.818Z",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "Amendment published and verified at c0ac8651d."
       },
       "evidence": [
@@ -23415,13 +23417,13 @@
       "summary": "Approved amendment published at bca3f29767 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "url": "https://github.com/google/gvisor/pull/15668",
       "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "bca3f29767d23dd914040d763f610bc5da8f53ee",
-        "observedAt": "2026-12-09T11:09:08.005Z",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "Patch-equivalent rebase published to restore First Pass. Both ioctl monitor tests passed with the existing hermetic compiler on identical source. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "nextAction": "Current ioctl reporting source includes the worker-thread and process-exit lifetime update. Investigate the exact-head First Pass failure before any retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15668#discussion_r4526788902",
           "https://github.com/google/gvisor/pull/15668",
@@ -70608,12 +70610,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "research/gsutil-direct",
-      "head": "16b2a7431d7009ab45f4d281a7616492c2a53595",
+      "head": "1e77e62f812693e898cc9098ac9e7634b81d6481",
       "title": "Run the gsutil benchmark with Google's released CLI image",
       "url": "https://github.com/google/gvisor/pull/16780",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:48.755399+00:00",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "Both shipped ARM64 benchmark commands failed because gsutil 5.31 rejects the installed Python 3.12. Google’s pinned image completed the single and sliced RootFS commands on native ARM64 and AMD64 under both runc and released runsc. Each transfer synced 50 MiB from the benchmark bucket and matched its CRC32C. The AMD64 runsc slice created four component trackers. The 10 GiB Kubernetes benchmark and restricted clusters were outside this check. Removing the Dockerfile retires the local Make image context and its mirror publication.",
       "refinement": {
         "before": {
@@ -70628,9 +70630,9 @@
       "followup": {
         "owner": "root",
         "disposition": "Delivered as #16780",
-        "observedAt": "2026-11-17T19:04:48.755399+00:00",
-        "sourceHead": "16b2a7431d7009ab45f4d281a7616492c2a53595",
-        "nextAction": "Follow maintainer review on #16780. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
+        "sourceHead": "1e77e62f812693e898cc9098ac9e7634b81d6481",
+        "nextAction": "The current patch matches the previously tracked gsutil change. Follow exact-head CI and reviewer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16780",
           "https://github.com/gvisor/gvisor/pull/16780",
@@ -88349,11 +88351,11 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "4032b3131aee2a395a683970e6e99d123fd94b00",
+        "sourceHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
         "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-13T21:28:17.774Z",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "Rebased onto master and verified mergeable. Master moved the Ollama client to an ordinary Bazel image context, which the rebase preserves. Ryan was re-requested and Konstantin's existing request remains.",
-        "nextAction": "Follow current-head CI and the native requests to Ryan and Konstantin.",
+        "nextAction": "After exact-source approval, amend #16951 and reply to both Ryan threads. Keep the native review requests current.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
@@ -88391,9 +88393,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-840a-491d-8e36-6a988b4756c9",
           "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
           "https://buildkite.com/gvisor/pipeline/builds/56203",
-          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7680671094"
+          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7680671094",
+          "https://github.com/tamird/gvisor/commit/c8ce8a03f",
+          "https://app.buildbuddy.io/invocation/270cc201-36e9-4bdc-853c-3e65c0b0c456",
+          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4861965553",
+          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4861965566"
         ],
-        "recheckCondition": "Current-head CI or a new review.",
+        "recheckCondition": "Tamir’s source decision or new review feedback.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88490,6 +88496,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "4032b3131aee2a395a683970e6e99d123fd94b00",
+        "head": "c8ce8a03f8b9718609894924f7f90268751144e2",
+        "url": "https://github.com/tamird/gvisor/commit/c8ce8a03f",
+        "title": "Review the image-goal organization for #16951",
+        "summary": "Move image-goal selection beside the image targets and retain the shared goal list.",
+        "body": "The same selection expressions now live in tools/images.mk. Keeping the condition in tools/bazel.mk keeps Docker off when help or testlogs is combined with a list goal. Four Linux Make parse observations matched after whitespace normalization. The probe job exited on an extra space in Make’s output. Two independent reviews found no blocker.",
+        "reviewCommand": "git range-diff 4032b3131^! c8ce8a03f^!",
+        "requestedAt": "2026-12-14T01:25:15.105498+00:00"
       }
     },
     {
@@ -112021,12 +112039,12 @@
       "repo": "google/gvisor",
       "number": 17239,
       "ref": "research/posix-timer-checkpoint-lock",
-      "head": "76d534aa035bc55dd9570a084fde009ef0c77a09",
+      "head": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
       "title": "Guard POSIX timer teardown and checkpoint walks",
       "url": "https://github.com/google/gvisor/pull/17239",
       "status": "open",
       "group": "runtime",
-      "updatedAt": "2026-11-17T19:04:55.832924+00:00",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "The timer syscalls, exec and final exit use timerMu for the interval timer table. Checkpoint takes the same lock when pausing and resuming the timers. The analyzer passed on AMD64 and ARM64. Removing the checkpoint pause lock reported the same unguarded read twice per architecture. The fork job recorded a failure because its result reader expected one diagnostic. Its original Linux and lockdep systrap tests passed, including save/restore with two pending timer IDs, their invalidation after exec, and exit with a newly armed timer. The syscall fixture is fork-only.",
       "evidence": [
         {
@@ -112059,10 +112077,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "76d534aa035bc55dd9570a084fde009ef0c77a09",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
+        "sourceHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "The approved change was published as #17239.",
-        "nextAction": "Follow upstream review on #17239. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 76d534aa035bc55dd9570a084fde009ef0c77a09; observed 2026-11-17T19:29:29.454062+00:00): build 1562 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "The current patch matches the previously tracked POSIX timer change. Follow exact-head CI and reviewer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17239",
           "https://github.com/tamird/gvisor/commit/5b9d447ba",
@@ -115274,12 +115292,12 @@
       "repo": "google/gvisor",
       "number": 17265,
       "ref": "botir/gro-checksum-upstream",
-      "head": "54f7c322412c6ad53293765151a6e47692e30a6e",
+      "head": "f94af87aa02a4deb9878ed11bdfce0bc18bb0a25",
       "title": "Preserve software-validated receive checksums",
       "url": "https://github.com/google/gvisor/pull/17265",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T21:51:41.042656+00:00",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "Botir owns the source. GitHub shows approvals from Zach, Ayush and Nirbhay. Exact-head First Pass failed its race NoGo test; checkescape logged objdump text file busy. Existing independent review hold remains.",
       "evidence": [
         {
@@ -115296,10 +115314,10 @@
         "currentStateObservedAt": "2026-11-22T21:44:27.177935+00:00",
         "providerHead": "6bbb910969fb2d87e1333c1df4e937f8545563a1",
         "mergeable": "MERGEABLE",
-        "sourceHead": "54f7c322412c6ad53293765151a6e47692e30a6e",
-        "observedAt": "2026-11-24T17:06:51.520893+00:00",
+        "sourceHead": "f94af87aa02a4deb9878ed11bdfce0bc18bb0a25",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "disposition": "Foreign author source is now 6bbb91096, natively MERGEABLE/REVIEW_REQUIRED. Prior source reviews, functional results and external performance claims do not qualify this changed head. Root current-source reviewer follow-through remains unfinished under the confirmed sensitive-feature hold; the foreign author retains implementation ownership. The existing external review record now refers to this head; this is not our approval or release of the hold.",
-        "nextAction": "Follow a same-head First Pass retry by the author or CI maintainer and retain the independent review hold.",
+        "nextAction": "Follow the author’s exact-head CI. Retain the independent review hold pending a relevant author response.",
         "recheckCondition": "Required CI reruns or the author updates the head.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17265",
@@ -121648,15 +121666,15 @@
       "title": "Preserve Docker exec output on deadline errors",
       "url": "https://github.com/google/gvisor/pull/17445",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-09T04:13:40Z",
-      "summary": "The narrowed one-file Docker exec fix is mergeable, DCO signed, and all exact-head public checks including First Pass 4654 pass. The focused dockerutil Bazel test passed on the existing hermetic LLVM/RBE overlay with the modified file and patch identical to the PR. aaltinaydev and three other reviewers are requested; no current approval.",
+      "status": "merged",
+      "updatedAt": "2026-12-13T12:17:17Z",
+      "summary": "Merged as fd71ae9235. The landed deadline-error output contract is carried in the pending #18323 amendment.",
       "followup": {
         "owner": "root",
         "sourceHead": "e5c76567ebe0270266b115e9852d0678db731b63",
         "observedAt": "2026-12-09T04:13:40Z",
-        "disposition": "The narrowed one-file Docker exec fix is mergeable, DCO signed, and all exact-head public checks including First Pass 4654 pass. The focused dockerutil Bazel test passed on the existing hermetic LLVM/RBE overlay with the modified file and patch identical to the PR. aaltinaydev and three other reviewers are requested; no current approval.",
-        "nextAction": "Follow native reviewer requests and any integration feedback; recheck only on review, source movement, or a new check result.",
+        "disposition": "Verified the native GitHub merge at fd71ae9235.",
+        "nextAction": "Follow the existing #18323 amendment decision.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17445",
           "https://github.com/google/gvisor/pull/17445#pullrequestreview-5881337735",
@@ -121669,9 +121687,10 @@
           "https://github.com/gvisor/gvisor/pull/17445#issuecomment-7539789689",
           "https://app.buildbuddy.io/invocation/83b28325-7bd2-494c-a49e-88f4785b0331",
           "https://buildkite.com/gvisor/first-pass/builds/4654",
-          "https://app.buildbuddy.io/invocation/fc833630-8350-40f8-8430-5f5f67e2f2e6"
+          "https://app.buildbuddy.io/invocation/fc833630-8350-40f8-8430-5f5f67e2f2e6",
+          "https://github.com/gvisor/gvisor/commit/fd71ae923"
         ],
-        "recheckCondition": "Reviewer response, source/head change, or maintainer import event.",
+        "recheckCondition": "A source decision on #18323.",
         "dcoCoordinationHistory": [
           {
             "sourceHead": "4cd80a062199ce7ddab3e8e73e6e05900a09f530",
@@ -142852,16 +142871,16 @@
       "url": "https://github.com/google/gvisor/pull/17930",
       "group": "runtime",
       "status": "open",
-      "head": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-      "updatedAt": "2026-12-05T04:47:58.721531+00:00",
+      "head": "157fd980561910864642e1ea95df3ca903f3ae60",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
       "followup": {
         "owner": "root",
-        "sourceHead": "4ee0c3653a56b75f9daa526c97ef0928cb9f1c55",
-        "observedAt": "2026-12-03T20:43:22.191734+00:00",
+        "sourceHead": "157fd980561910864642e1ea95df3ca903f3ae60",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "curatedAt": "2026-12-05T04:47:58.721531+00:00",
         "disposition": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
-        "nextAction": "Wait for kerumeto to address safe test cleanup and the stack-move test request in a new head or substantive reply. No pending Tamir approval, duplicate review/comment, new CI or merge action.",
+        "nextAction": "The author’s new head is a patch-equivalent rebase. The existing safe test cleanup and stack-move test request remain with the author.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
@@ -143076,12 +143095,12 @@
       "type": "pr",
       "number": 18172,
       "title": "Share loader argument defaults across boot tests",
-      "head": "96752498764a0413d09d0c526560ba3a5c5860d0",
+      "head": "ee12617126363b393ea824f1d76a505c0785e312",
       "ref": "fix/shared-loader-test-args",
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-03T22:23:55.756006+00:00",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
       "evidence": [
         {
@@ -143124,9 +143143,9 @@
       "followup": {
         "owner": "fd_review",
         "sourceHead": "ee12617126363b393ea824f1d76a505c0785e312",
-        "observedAt": "2026-12-08T19:05:59.814959+00:00",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "Follow the outstanding maintainer reviews.",
+        "nextAction": "The current test helper preserves the new RootfsUpperTarFD default; exact-head checks passed. Follow outstanding maintainer reviews.",
         "recheckCondition": "A reviewer responds or the PR head changes.",
         "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
         "mergeable": "MERGEABLE",
@@ -143726,7 +143745,7 @@
       "group": "rbe",
       "status": "open",
       "head": "c14c75662fafd189df3804bcdb3cada94f7a0a87",
-      "updatedAt": "2026-12-13T21:38:37.752Z",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
       "summary": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
       "followup": {
         "owner": "root",
@@ -143734,7 +143753,7 @@
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "stage": "Rebased the seven-commit license series and posted the reviewer notice. The rebase drops the license URL edit in the TLDK file removed on master.",
         "disposition": "The seven-commit license series is mergeable. The HTTPS commit drops edits to five removed files and normalizes 13 new headers. The full Bazel header test and DCO passed; existing review requests remain.",
-        "nextAction": "Follow current-head CI and the existing review requests.",
+        "nextAction": "Etienne approved the exact current head. Follow the outstanding native requests to Lucas and Ryan for a second approval.",
         "recheckCondition": "Current-head CI or a review response.",
         "publication": {
           "head": "51cfb8e93786fda0a1758ef7e4f70d14f03c8b97",
@@ -143839,7 +143858,8 @@
           "https://github.com/tamird/gvisor/commit/a6784ff2318b45e7dd924b33f6a5af6651b57495",
           "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7528007396",
           "https://app.buildbuddy.io/invocation/b0e1fa98-2c7e-4612-9e0c-c431cfee1633",
-          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7680841273"
+          "https://github.com/gvisor/gvisor/pull/18220#issuecomment-7680841273",
+          "https://github.com/gvisor/gvisor/pull/18220#pullrequestreview-6323273950"
         ],
         "nativeLintFailure": {
           "head": "e19f1e46df4ffa2600e9c9ad6aef3816c40db013",
@@ -143978,7 +143998,7 @@
           "validated": "https://app.buildbuddy.io/invocation/4880b750-630a-413b-94ff-984f24b1dfb2",
           "delta": "Four HTTP-to-HTTPS header lines. Upstream statefile test deletion preserved. Two independent reviews found no blockers."
         },
-        "observedAt": "2026-12-13T21:38:37.752Z",
+        "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "latestContributorDecision": {
           "approvedHead": "aea5c0a1cb76bdf18df76b0622ae8b67387ba2d7",
           "publishedHead": "30561a785aaa4eee5a775a8a034132048bc4d75f",
@@ -177992,9 +178012,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-13T07:49:26.354458+00:00",
-      "lastReviewedAt": "2026-12-13T07:49:26.354458+00:00",
-      "summary": "Triaged seven changed leads in the 07:49 UTC provider snapshot. Verified #16952 exact-head source and both author replies against the restore and QPC-frequency findings; the objections are addressed, with maintainer review still pending. Retired merged #17051 and kept its separate namespace correction on #18267. Other changed heads remain on their owning PR queues.",
+      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "lastReviewedAt": "2026-12-14T01:21:41.990616+00:00",
+      "summary": "Reconciled the Dec 14 01:21 UTC feedback snapshot. Recorded the #17445 merge, refreshed stale public source and owner records, and verified Etienne’s exact-head approvals on #18220 and #18631. The #16951 optional suggestions have a qualified review candidate; #18313 and #18627 retain their existing exact decisions. #18230 and #17930 remain with their existing owners and gates.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
