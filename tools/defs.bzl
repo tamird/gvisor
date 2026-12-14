@@ -115,7 +115,7 @@ def freestanding_cc_binary(name, out, features = [], libc_headers = False, visib
         linkstatic = True,
         stamp = 0,
         visibility = visibility,
-        **kwargs,
+        **kwargs
     )
 
 def go_binary(name, nogo = True, pure = None, static = False, x_defs = None, **kwargs):
@@ -135,7 +135,7 @@ def go_binary(name, nogo = True, pure = None, static = False, x_defs = None, **k
         name = name,
         static = static,
         x_defs = x_defs,
-        **kwargs,
+        **kwargs
     )
     if nogo:
         nogo_test(
@@ -341,7 +341,7 @@ def go_library(name, srcs, deps = [], imports = [], stateify = True, force_add_s
         name = name,
         srcs = all_srcs,
         deps = all_deps,
-        **kwargs,
+        **kwargs
     )
     if nogo:
         nogo_test(
@@ -376,7 +376,7 @@ def go_library(name, srcs, deps = [], imports = [], stateify = True, force_add_s
                 ],
                 library = ":" + name,
                 deps = marshal_test_deps,
-                **kwargs,
+                **kwargs
             )
 
 def go_test(name, nogo = True, **kwargs):
@@ -389,7 +389,7 @@ def go_test(name, nogo = True, **kwargs):
     """
     _go_test(
         name = name,
-        **kwargs,
+        **kwargs
     )
     if nogo:
         nogo_test(
@@ -423,29 +423,29 @@ def proto_library(name, srcs, deps = None, has_services = 0, **kwargs):
         srcs = srcs,
         deps = deps,
         has_services = has_services,
-        **kwargs,
+        **kwargs
     )
     if has_services:
         _go_grpc_and_proto_libraries(
             name = name,
             deps = deps,
-            **kwargs,
+            **kwargs
         )
     else:
         _go_proto_library(
             name = name,
             deps = deps,
-            **kwargs,
+            **kwargs
         )
     _cc_proto_library(
         name = name + "_cc_proto",
         deps = [":" + name + "_proto"],
-        **kwargs,
+        **kwargs
     )
     if has_services:
         _cc_grpc_library(
             name = name + "_cc_grpc_proto",
             srcs = [":" + name + "_proto"],
             deps = [":" + name + "_cc_proto"],
-            **kwargs,
+            **kwargs
         )

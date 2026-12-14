@@ -40,6 +40,7 @@ def _using_llvm_impl(ctx):
     selected = ctx.toolchains[_CC_TOOLCHAIN_TYPE].cc
 
     # hermetic-llvm uses the canonical cc_toolchain label as its ID.
+    # buildifier: disable=canonical-repository
     return [config_common.FeatureFlagInfo(value = str(selected.toolchain_id.startswith("@@" + _LLVM_REPO + "//")))]
 
 using_llvm = rule(
@@ -90,7 +91,7 @@ def cc_binary(name, static = False, tcmalloc = False, **kwargs):
 
     _cc_binary(
         name = name,
-        **kwargs,
+        **kwargs
     )
 
 def _sidecar_options(settings, _attr):
@@ -150,7 +151,7 @@ def freestanding_executable(name, out, libc_headers = False, visibility = None, 
         name = "_linked/" + out,
         tags = ["manual"],
         visibility = ["//visibility:private"],
-        **kwargs,
+        **kwargs
     )
     _freestanding_executable(
         name = name,
