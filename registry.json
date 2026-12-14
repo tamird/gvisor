@@ -85007,9 +85007,9 @@
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Corrected callback analysis in full NoGo qualification",
+      "status": "Amendment ready for review",
       "updatedAt": "2026-12-13T21:20:27.678Z",
-      "summary": "The corrected analyzer invalidates mutable facts at caller-side synchronization and distinguishes value snapshots from mutable pointer referents. Its focused fixture passed, including the added caller-side synchronization case. First Pass-equivalent full NoGo is running on the complete amended commit.",
+      "summary": "All 899 NoGo targets passed on the replacement. Focused AMD64 and ARM64 controls verify fresh map reads lose stale identities and evaluated copies retain theirs.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85363,10 +85363,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The new struct-valued-map fixture reproduced the missing expected diagnostic on AMD64 and ARM64. The narrow storage-root fix passes the same fixture, including the evaluated-copy control. Prior 899-target NoGo success belongs to a8ea88f7ea.",
-        "nextAction": "Collect the exact replacement First Pass NoGo results, then independently review the delta and stage the source decision.",
+        "disposition": "All 899 NoGo targets passed on the replacement. Focused AMD64 and ARM64 controls verify fresh map reads lose stale identities and evaluated copies retain theirs.",
+        "nextAction": "After Tamir approves the exact amendment, update #16868, reply to the review threads, and re-request review.",
         "sourceHead": "9cf1c07b97ca8c954734c854124fcea222b0f6d7",
-        "observedAt": "2026-12-14T00:53:29.935494+00:00",
+        "observedAt": "2026-12-14T01:54:48.392178+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
           "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
@@ -85403,7 +85403,7 @@
           "https://github.com/tamird/gvisor/actions/runs/49187967259"
         ],
         "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Terminal run 49187967259 or a new PR review.",
+        "recheckCondition": "Exact source approval or a public head/review change.",
         "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
@@ -85716,7 +85716,19 @@
         }
       },
       "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes."
+      "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9cf1c07b97ca8c954734c854124fcea222b0f6d7",
+        "baseHead": "cf9e19ef22156a765f49558196f91ba428776a09",
+        "url": "https://github.com/tamird/gvisor/commit/9cf1c07b9",
+        "title": "Review the #16868 Checklocks callback amendment",
+        "summary": "All 899 NoGo targets passed. Focused AMD64 and ARM64 controls passed.",
+        "body": "Invalidate mutable map identities across synchronization and keep evaluated copies. The amendment also binds the mutex identity before synchronization in affected callers. Two focused reviews cleared the final map-root change.",
+        "reviewCommand": "git range-diff cf9e19ef2^! 9cf1c07b9^!",
+        "requestedAt": "2026-12-14T01:54:48.392178+00:00"
+      }
     },
     {
       "id": "branch:go-helper-images",
@@ -128283,9 +128295,9 @@
       "title": "Build the standard library from declared sources",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4774",
       "group": "rbe",
-      "status": "open",
+      "status": "merged",
       "updatedAt": "2026-12-13T20:29:18.327380+00:00",
-      "summary": "Rebased on master with only context changes around upstream FIPS handling. GitHub confirms mergeable and the rebase notice is posted.",
+      "summary": "Merged as 4185ebc45. Standard-library builders now copy declared SDK sources.",
       "evidence": [
         {
           "label": "Published issue: Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
@@ -128352,14 +128364,15 @@
         "providerHead": "346925e825b7992d2d5839765e8afd9c2c94d30d",
         "mergeable": "MERGEABLE",
         "sourceHead": "44984751914d396d73bf74615f94a2c89c98e16a",
-        "observedAt": "2026-12-13T20:29:18.327380+00:00",
-        "disposition": "Buildkite 9402 passed. No review request is outstanding. Fabian was tagged on Dec 3 after the update for the landed FIPS snapshot changes.",
-        "nextAction": "Follow CI and maintainer review.",
-        "recheckCondition": "New review, CI result, or mergeability change.",
+        "observedAt": "2026-12-14T01:54:48.392178+00:00",
+        "disposition": "Merged as 4185ebc45. Standard-library builders now copy declared SDK sources.",
+        "nextAction": "Complete. Continue the dependent #4824 refresh.",
+        "recheckCondition": "A regression in the landed declared-SDK behavior.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/bazel-contrib/rules_go/blob/10f9a0f0d126d5fae773c18275bdaa8bc0ec3ae3/go/tools/builders/stdliblist_test.go",
-          "https://buildkite.com/bazel/rules-go-golang/builds/9402"
+          "https://buildkite.com/bazel/rules-go-golang/builds/9402",
+          "https://github.com/bazel-contrib/rules_go/commit/4185ebc45"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-12-06T20:03:21.158Z",
@@ -151001,16 +151014,23 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "30352ec8aba61b463f64a6a33095af32dff1eb66",
-        "observedAt": "2026-12-13T20:29:18.327380+00:00",
+        "sourceHead": "dbf7389e40cdd1ded47afa5ccc6fa1205bdcc2db",
+        "observedAt": "2026-12-14T01:54:48.392178+00:00",
         "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "Follow CI and maintainer review.",
-        "recheckCondition": "New review, CI result, or mergeability change.",
-        "stage": "Awaiting CI and review"
+        "nextAction": "Collect the FIPS integration result, then prepare the amendment for source review.",
+        "recheckCondition": "Terminal FIPS integration run or a change to the public head.",
+        "stage": "Awaiting CI and review",
+        "disposition": "The public head conflicts with landed #4774. The replacement keeps declared SDK projection and passes the captured FIPS mode to both callers. Eleven builder tests passed, including fresh stdliblist and FIPS tests.",
+        "evidence": [
+          "https://github.com/tamird/rules_go/commit/dbf7389e4",
+          "https://github.com/bazel-contrib/rules_go/pull/4774",
+          "https://app.buildbuddy.io/invocation/d4bfc539-3323-4d84-931b-18b98de6d759",
+          "https://app.buildbuddy.io/invocation/3b4cc468-b8ee-4f8d-874f-d39e42a78d0a"
+        ]
       },
       "head": "30352ec8aba61b463f64a6a33095af32dff1eb66",
       "updatedAt": "2026-12-13T20:29:18.327380+00:00",
-      "summary": "Rebased on master, preserving upstream FIPS linker handling. All 11 builder tests passed and the rebase notice is posted."
+      "summary": "The public head conflicts with landed #4774. The replacement keeps declared SDK projection and passes the captured FIPS mode to both callers. Eleven builder tests passed, including fresh stdliblist and FIPS tests."
     },
     {
       "id": "branch:rules-go-unused-nolint",
