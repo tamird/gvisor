@@ -60891,9 +60891,9 @@
       "title": "Restore TCP retransmission and probe deadlines",
       "url": "https://github.com/tamird/gvisor/commit/12bdd02c2",
       "group": "runtime",
-      "status": "Approved; waiting for #16666",
+      "status": "Superseded",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Approved for submission after #16666. After checkpoint restore, a sender could wait indefinitely for another peer packet. Restart an active send timer on its original deadline once the new route is ready.",
+      "summary": "#18325 landed the retransmission and zero-window probe recovery. The old patch also restored exact deadlines and scheduled RACK tail probes; those remain distinct work.",
       "evidence": [
         {
           "label": "Four packet cases on the review head: all passed",
@@ -60947,12 +60947,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "12bdd02c2061dea8d6a252db59bd5d4b11e99e5f",
-        "observedAt": "2026-11-06T16:22:54.525Z",
-        "disposition": "Tamir approved submission after #16666 lands.",
-        "nextAction": "Open the approved PR when #16666 lands.",
+        "observedAt": "2026-12-14T02:01:20.384977+00:00",
+        "disposition": "#18325 landed the retransmission and zero-window probe recovery. The old patch also restored exact deadlines and scheduled RACK tail probes; those remain distinct work.",
+        "nextAction": "Evaluate the residual deadline and tail-probe behavior with the existing RACK follow-up against landed #18325.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/12bdd02c2",
-          "https://github.com/google/gvisor/pull/16666"
+          "https://github.com/google/gvisor/pull/16666",
+          "https://github.com/gvisor/gvisor/pull/17960",
+          "https://github.com/gvisor/gvisor/commit/aaf92ecf2"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -60966,13 +60968,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "deliveryAfter": {
-          "head": "12bdd02c2061dea8d6a252db59bd5d4b11e99e5f",
-          "pullRequests": [
-            "pr:16666"
-          ]
-        }
+        "recheckCondition": "A distinct restore workload shows that preserving the deadline or pending RACK timer matters."
       }
     },
     {
@@ -74762,9 +74758,9 @@
       "title": "Preserve RACK loss detection across TCP restore",
       "url": "https://github.com/tamird/gvisor/commit/a2ded528a",
       "group": "runtime",
-      "status": "Approved; waiting for TCP send timers",
+      "status": "Approved design; reconcile with landed TCP restore",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Approved for submission after the ordinary TCP send timers. Their PR follows #16666. A peer that acknowledged B and C still needs A. Restore the original RACK deadline and the SACK ranges so the sender repairs only A without another ACK.",
+      "summary": "#18325 restores ordinary retransmissions and zero-window probes. Check the remaining RACK deadline and SACK state handling on the landed implementation.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74798,13 +74794,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a2ded528ade0f76a5c9754ed12555cab08bd2973",
-        "observedAt": "2026-11-06T16:25:12.771Z",
-        "disposition": "Tamir approved submission after the ordinary send timers land.",
-        "nextAction": "Open the approved RACK PR after the ordinary TCP send timers land.",
+        "observedAt": "2026-12-14T02:01:20.384977+00:00",
+        "disposition": "#18325 restores ordinary retransmissions and zero-window probes. Check the remaining RACK deadline and SACK state handling on the landed implementation.",
+        "nextAction": "Compare the approved RACK patch against #18325 and identify any distinct failing restore case before refreshing it.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a2ded528a",
           "https://github.com/tamird/gvisor/commit/12bdd02c2",
-          "https://github.com/google/gvisor/pull/16666"
+          "https://github.com/google/gvisor/pull/16666",
+          "https://github.com/gvisor/gvisor/commit/aaf92ecf2"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74818,7 +74815,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Verified remaining RACK restore behavior against current master."
       }
     },
     {
@@ -151015,22 +151012,35 @@
       "followup": {
         "owner": "root",
         "sourceHead": "dbf7389e40cdd1ded47afa5ccc6fa1205bdcc2db",
-        "observedAt": "2026-12-14T01:54:48.392178+00:00",
+        "observedAt": "2026-12-14T02:01:20.384977+00:00",
         "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "Collect the FIPS integration result, then prepare the amendment for source review.",
-        "recheckCondition": "Terminal FIPS integration run or a change to the public head.",
+        "nextAction": "After source approval, amend #4824 and notify reviewers.",
+        "recheckCondition": "Exact source approval or a native head change.",
         "stage": "Awaiting CI and review",
-        "disposition": "The public head conflicts with landed #4774. The replacement keeps declared SDK projection and passes the captured FIPS mode to both callers. Eleven builder tests passed, including fresh stdliblist and FIPS tests.",
+        "disposition": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
         "evidence": [
           "https://github.com/tamird/rules_go/commit/dbf7389e4",
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://app.buildbuddy.io/invocation/d4bfc539-3323-4d84-931b-18b98de6d759",
-          "https://app.buildbuddy.io/invocation/3b4cc468-b8ee-4f8d-874f-d39e42a78d0a"
+          "https://app.buildbuddy.io/invocation/3b4cc468-b8ee-4f8d-874f-d39e42a78d0a",
+          "https://app.buildbuddy.io/invocation/87aebc3e-aa44-48b7-9701-79ef2f044600"
         ]
       },
       "head": "30352ec8aba61b463f64a6a33095af32dff1eb66",
       "updatedAt": "2026-12-13T20:29:18.327380+00:00",
-      "summary": "The public head conflicts with landed #4774. The replacement keeps declared SDK projection and passes the captured FIPS mode to both callers. Eleven builder tests passed, including fresh stdliblist and FIPS tests."
+      "summary": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "dbf7389e40cdd1ded47afa5ccc6fa1205bdcc2db",
+        "baseHead": "30352ec8aba61b463f64a6a33095af32dff1eb66",
+        "url": "https://github.com/tamird/rules_go/commit/dbf7389e4",
+        "title": "Review the rules_go #4824 rebase after #4774",
+        "summary": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
+        "body": "Both standard-library builders pass snapshot selection from their captured action environment to the declared SDK copier. The FIPS integration test passed. Focused source review found no blockers.",
+        "reviewCommand": "git range-diff 30352ec8a^! dbf7389e4^!",
+        "requestedAt": "2026-12-14T02:01:20.384977+00:00"
+      }
     },
     {
       "id": "branch:rules-go-unused-nolint",
