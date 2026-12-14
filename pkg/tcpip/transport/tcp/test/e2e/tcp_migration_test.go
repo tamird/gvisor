@@ -1181,3 +1181,85 @@ func TestTCPMigrationSmallerMTUSACKRecovery(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestRestoreRACKReorderWindow(t *testing.T) {
+	const rtt = 100 * time.Millisecond
+	clock := faketime.NewManualClock()
+	c := testcontext.NewWithOpts(t, testcontext.Options{EnableV4: true, MTU: 1500, Clock: clock})
+	defer c.Cleanup()
+	c.Stack().SetAllowLiveTCPMigration(true)
+	c.Stack().SetRemoveConf(true)
+	e2e.SetStackSACKPermitted(t, c, true)
+	e2e.SetStackTCPRecovery(t, c, int(tcpip.TCPRACKLossDetection))
+	c.CreateConnectedWithRawOptions(testcontext.TestInitialSequenceNumber, 30000, -1, []byte{header.TCPOptionSACKPermitted, 2, header.TCPOptionNOP, header.TCPOptionNOP})
+	c.EP.SocketOptions().SetDelayOption(false)
+	base := c.IRS.Add(1)
+	seq := seqnum.Value(testcontext.TestInitialSequenceNumber + 1)
+	data := []byte("WABC")
+	send := func(i int) {
+		t.Helper()
+		if n, err := c.EP.Write(bytes.NewReader(data[i:i+1]), tcpip.WriteOptions{}); n != 1 || err != nil {
+			t.Fatalf("Write(%c) = %d, %v", data[i], n, err)
+		}
+		c.ReceiveAndCheckPacket(data, i, 1)
+	}
+
+	// Establish the RTT, then report that B and C arrived without A.
+	send(0)
+	clock.Advance(rtt)
+	c.SendAck(seq, 1)
+	c.Stack().Pause() // Drain the ACK before advancing the manual clock.
+	c.Stack().Resume()
+	for i := 1; i < len(data); i++ {
+		send(i)
+	}
+	clock.Advance(rtt)
+	c.SendAckWithSACK(seq, 1, []header.SACKBlock{{Start: base.Add(2), End: base.Add(4)}})
+	c.Stack().Pause()
+	c.Stack().Resume()
+
+	// Checkpoint halfway through RACK's initial minRTT/4 reordering
+	// window. The silent peer should get only A at the original deadline.
+	const remaining = rtt / 8
+	clock.Advance(remaining)
+	var buf bytes.Buffer
+	if _, err := state.Save(t.Context(), &buf, c.Stack()); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	restoredStack := stack.New(stack.Options{AllowLiveTCPMigration: true})
+	defer restoredStack.Destroy()
+	if _, err := state.Load(t.Context(), &buf, restoredStack); err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	ep := channel.New(10, e2e.DefaultMTU, "")
+	if err := restoredStack.CreateNIC(1, ep); err != nil {
+		t.Fatalf("CreateNIC failed: %v", err)
+	}
+	if err := restoredStack.AddProtocolAddress(1, tcpip.ProtocolAddress{
+		Protocol:          header.IPv4ProtocolNumber,
+		AddressWithPrefix: testcontext.StackAddrWithPrefix,
+	}, stack.AddressProperties{}); err != nil {
+		t.Fatalf("AddProtocolAddress failed: %v", err)
+	}
+	restoredStack.SetRouteTable([]tcpip.Route{{Destination: header.IPv4EmptySubnet, NIC: 1}})
+	restoredStack.Restore()
+	restored := restoredStack.Clock().(*faketime.ManualClock)
+	restored.Advance(remaining - time.Nanosecond)
+	if p := ep.Read(); p != nil {
+		p.DecRef()
+		t.Fatal("retransmitted before the reordering window expired")
+	}
+	restored.Advance(time.Nanosecond)
+	p := ep.Read()
+	if p == nil {
+		t.Fatal("no retransmission when the reordering window expired")
+	}
+	defer p.DecRef()
+	if got := p.Data().AsRange().ToSlice(); !bytes.Equal(got, []byte{'A'}) {
+		t.Fatalf("retransmitted %q, want A", got)
+	}
+	if p := ep.Read(); p != nil {
+		defer p.DecRef()
+		t.Fatalf("also retransmitted %q, already selectively acknowledged", p.Data().AsRange().ToSlice())
+	}
+}
