@@ -199,30 +199,31 @@
       "summary": "The released rules_go v0.66.0 contains both fixes named by the temporary override. It replaces the conflicting archive pin. The AMD64 NoGo and Checklocks tests plus the 227-dependency license audit passed.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8b2784f7eb44e9ab53c57f1dd5e3ed00de1936a5",
-        "observedAt": "2026-12-13T21:49:50.178Z",
-        "disposition": "The released rules_go v0.66.0 contains both fixes named by the temporary override. It replaces the conflicting archive pin. The AMD64 NoGo and Checklocks tests plus the 227-dependency license audit passed.",
+        "sourceHead": "abe078cabd1fa466079700f04dd940df6e6279c7",
+        "observedAt": "2026-12-14T01:11:17.607576+00:00",
+        "disposition": "Patch-equivalent refresh of the pending amendment on master 8d99577a6. The existing qualification evidence applies to unchanged affected inputs.",
         "nextAction": "Amend #18258 with DCO after Tamir approves the release update, then notify the reviewer.",
         "recheckCondition": "Tamir's source approval or an upstream head change.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b2784f7e",
           "https://github.com/bazel-contrib/rules_go/releases/tag/v0.66.0",
           "https://app.buildbuddy.io/invocation/e2d648c1-cfc7-436d-a7a6-a41d9accfc1f",
-          "https://app.buildbuddy.io/invocation/1989f791-c917-44b9-8e76-1115e85183cd"
+          "https://app.buildbuddy.io/invocation/1989f791-c917-44b9-8e76-1115e85183cd",
+          "https://github.com/tamird/gvisor/commit/abe078cab"
         ],
         "mergeable": "CONFLICTING"
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "8b2784f7eb44e9ab53c57f1dd5e3ed00de1936a5",
+        "head": "abe078cabd1fa466079700f04dd940df6e6279c7",
         "baseHead": "166ec7d383659df4d2d6435fd7ec33c1adafd90a",
-        "url": "https://github.com/tamird/gvisor/commit/8b2784f7e",
+        "url": "https://github.com/tamird/gvisor/commit/abe078cab",
         "requestedAt": "2026-12-13T21:49:50.178Z",
         "title": "Review the rules_go 0.66.0 release amendment",
         "summary": "Use the BCR release instead of the temporary archive pin. Both AMD64 NoGo targets and the license audit passed.",
-        "body": "The release contains non-Go input support and the x/tools v0.53.0 fact compatibility fix. Master already has the companion Go dependency updates. The two-file amendment preserves the existing rules_go patches and keeps the license record aligned with the release.",
-        "reviewCommand": "git range-diff --creation-factor=100 166ec7d38^! 8b2784f7e^!"
+        "body": "The release contains non-Go input support and the x/tools v0.53.0 fact compatibility fix. Master already has the companion Go dependency updates. The two-file amendment preserves the existing rules_go patches and keeps the license record aligned with the release. The proposed patch is identical on current master, and its affected qualification inputs are unchanged.",
+        "reviewCommand": "git range-diff --creation-factor=100 166ec7d38^! abe078cab^!"
       }
     },
     {
@@ -151661,33 +151662,34 @@
       "summary": "The rebased writer API preserves the partial output that master now returns from Exec and Logs on errors. Docker utility unit tests passed and the runtime runner library compiled. Independent review found no blocker.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ddd7b1654b3105c712138332581cceb518b5db57",
-        "disposition": "The rebased writer API preserves the partial output that master now returns from Exec and Logs on errors. Docker utility unit tests passed and the runtime runner library compiled. Independent review found no blocker.",
+        "sourceHead": "1feb3f3887a779dbe28d914b2eeb71f237910483",
+        "disposition": "Patch-equivalent refresh of the pending amendment on master 8d99577a6. The existing qualification evidence applies to unchanged affected inputs.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
         "nextAction": "After approval, update the PR with DCO and notify the existing reviewers.",
         "recheckCondition": "Tamir's source approval or a current head change.",
-        "observedAt": "2026-12-13T22:03:15.576Z",
+        "observedAt": "2026-12-14T01:11:17.629934+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
           "https://github.com/tamird/gvisor/commit/ddd7b1654",
-          "https://app.buildbuddy.io/invocation/59b52d58-9deb-4b83-b1dc-9e37fc2f61f5"
+          "https://app.buildbuddy.io/invocation/59b52d58-9deb-4b83-b1dc-9e37fc2f61f5",
+          "https://github.com/tamird/gvisor/commit/1feb3f388"
         ],
         "mergeable": "CONFLICTING"
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "ddd7b1654b3105c712138332581cceb518b5db57",
+        "head": "1feb3f3887a779dbe28d914b2eeb71f237910483",
         "baseHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
-        "url": "https://github.com/tamird/gvisor/commit/ddd7b1654",
+        "url": "https://github.com/tamird/gvisor/commit/1feb3f388",
         "requestedAt": "2026-12-13T22:03:15.576Z",
         "title": "Review the #18323 partial-output rebase",
         "summary": "Preserve the captured bytes that master now returns on Docker exec and log errors. The Docker utility tests passed and the runtime runner library compiled.",
-        "body": "The amended writer wrappers return their captured output with the error. ExecTo still stops on a sink failure as in the approved writer change. The earlier PHP smoke applies to the prior source; this revision was checked with the existing unit test and consumer build.",
-        "reviewCommand": "git range-diff 2dfca26db^! ddd7b1654^!"
+        "body": "The amended writer wrappers return their captured output with the error. ExecTo still stops on a sink failure as in the approved writer change. The earlier PHP smoke applies to the prior source; this revision was checked with the existing unit test and consumer build. The proposed patch is identical on current master, and its affected qualification inputs are unchanged.",
+        "reviewCommand": "git range-diff 2dfca26db^! 1feb3f388^!"
       }
     },
     {
