@@ -53473,7 +53473,7 @@
           "url": "https://github.com/tamird/gvisor/commit/fb7bb85ae"
         }
       ],
-      "updatedAt": "2026-12-14T22:10:52.779179+00:00",
+      "updatedAt": "2026-12-14T22:15:04.708547+00:00",
       "status": "open",
       "summary": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
       "refinement": {
@@ -53489,7 +53489,7 @@
         "sourceHead": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
         "observedAt": "2026-12-14T22:10:52.779179+00:00",
         "disposition": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
-        "nextAction": "Follow maintainer review. Use the single-environment Bazel path in #16589 for the dependency-license workflow migration. #18332 also changes the module query path, so reconcile it with #16589 before dropping the Make entry point.",
+        "nextAction": "Follow maintainer review. The native dependency-license follow-up df45bb6b29 removes the Make target and its caller. The exact Linux BuildBuddy command verified all 226 catalog entries and independent review cleared it. Once #16589 lands, reconcile the overlapping #18332 module-query path, rebase the follow-up, and verify the hosted workflow.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8cf81d364",
           "https://github.com/tamird/gvisor/actions/runs/42009758023/artifacts/13405339592",
@@ -53526,10 +53526,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1471#01a1ead4-9e0f-4393-82ce-c0aa9d57a6b9",
           "https://app.buildbuddy.io/invocation/5d6f9b27-7f6e-4619-8537-0326a06576b7",
           "https://buildkite.com/gvisor/first-pass/builds/4431",
-          "https://github.com/gvisor/gvisor/pull/16589#issuecomment-7510423934"
+          "https://github.com/gvisor/gvisor/pull/16589#issuecomment-7510423934",
+          "https://github.com/tamird/gvisor/commit/df45bb6b29",
+          "https://app.buildbuddy.io/invocation/16dcc7c0-70d2-4394-8045-4f2917b9482f"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A maintainer reviews, either PR changes head, or either dependency lands.",
+        "recheckCondition": "A maintainer reviews, #16589 or #18332 lands, or either public patch changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
