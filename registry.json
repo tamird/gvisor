@@ -140664,9 +140664,9 @@
       "updatedAt": "2026-12-13T21:20:27.678Z",
       "followup": {
         "owner": "root",
-        "disposition": "Rebased onto master and verified mergeable. The landed cgroup refactor already removed two directives. The range comparison shows no other patch changes. DCO passed, CI is running, and Lucas and Ayush remain requested.",
-        "nextAction": "Follow First Pass and existing review requests on 3a74dd587.",
-        "recheckCondition": "Current-head CI or a review event.",
+        "disposition": "Review found body ignores suppressing caller diagnostics. A standalone fork precursor at 193a511d74 passed the fixture, lisafs and sync NoGo. EROFS, pgalloc and IP NoGo failed; gofer was blocked by the ambient vDSO compiler.",
+        "nextAction": "Read the three failed NoGo diagnostics and account for newly visible lock requirements in the standalone precursor. Use the declared LLVM toolchain for gofer. Keep #18042 focused on unused directives.",
+        "recheckCondition": "Failed-target diagnostics arrive, hermetic gofer qualification runs, or the upstream head changes.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -140839,7 +140839,7 @@
           "owner": "root",
           "whitespaceCorrection": "Only formatter-requested inter-token whitespace; git diff -w exits0"
         },
-        "stage": "Required CI passed; upstream review pending",
+        "stage": "Caller diagnostics precursor under qualification",
         "historicalNativeMilestones": [
           {
             "head": "a3016dd0dbc930ff1e46e36808dcf2f3749c7061",
@@ -141127,7 +141127,7 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-13T21:20:27.678Z",
+        "observedAt": "2026-12-14T15:15:09.561816+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
@@ -141137,7 +141137,9 @@
           "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4",
           "https://app.buildbuddy.io/invocation/91a6fb77-10c9-4f6f-adf3-bd59f6ec51c5",
           "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7519259514",
-          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7680576267"
+          "https://github.com/gvisor/gvisor/pull/18042#issuecomment-7680576267",
+          "https://github.com/tamird/gvisor/commit/193a511d74",
+          "https://app.buildbuddy.io/invocation/dd91ae7e-c745-4803-a357-603a260ac125"
         ]
       },
       "settledReviews": [
