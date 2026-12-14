@@ -91691,13 +91691,13 @@
       "number": 17067,
       "repo": "google/gvisor",
       "ref": "review/systrap-native-stub-current",
-      "head": "d03f5ed1f3fea8ae642123abd2fd871fdfba23dc",
+      "head": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
       "title": "Build the systrap signal stub with the C toolchain",
       "url": "https://github.com/google/gvisor/pull/17067",
       "group": "bazel",
-      "status": "CFI amendment ready for review",
-      "updatedAt": "2026-12-13T21:13:33.049Z",
-      "summary": "#18330 merged and current public CI is green. Ayush found that Clang's CFI feature requires LTO, which the freestanding stub disables. The proposed amendment disables CFI for the stub, matching the vDSO.",
+      "status": "open",
+      "updatedAt": "2026-12-14T11:34:00Z",
+      "summary": "Approved freestanding CFI fix is published at 54335a0ed. DCO passes and the PR is mergeable. Ayush received the reply and native review request; current GitHub checks and First Pass #5665 are running.",
       "evidence": [
         {
           "label": "Revised #17089 source with explicit ARM64 layouts for 4 KiB and 64 KiB pages",
@@ -91877,7 +91877,7 @@
         "sourceHead": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
         "observedAt": "2026-12-13T21:13:33.049Z",
         "disposition": "#18330 merged and current public CI is green. Ayush found that Clang's CFI feature requires LTO, which the freestanding stub disables. The proposed amendment disables CFI for the stub, matching the vDSO.",
-        "nextAction": "After source approval, amend #17067, answer Ayush's thread and re-request review.",
+        "nextAction": "Follow exact-head CI and reviewer feedback; address failures or new findings.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17067#discussion_r4486895273",
           "https://github.com/tamird/gvisor/commit/7f6ecfff61b465c2ae00d20ee4ebaad09d430519",
@@ -91940,7 +91940,7 @@
           "https://app.buildbuddy.io/invocation/05da6b1f-dfac-447d-8061-cd8c1f6fa3b0",
           "https://app.buildbuddy.io/invocation/56892b42-c2fe-401a-b33a-e32754e2ac61"
         ],
-        "recheckCondition": "Tamir's source decision or an upstream head change.",
+        "recheckCondition": "CI completion or reviewer feedback on 54335a0ed.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-09T01:30:30.614454+00:00",
@@ -92071,19 +92071,7 @@
         "preparedHead": "5026ce51627344ab6518fca565e1ea00ff295ac4",
         "recheckCondition": "#16522 or its export advances, or the public source or conflict changes."
       },
-      "reviewDecision": "REVIEW_REQUIRED",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "d03f5ed1f3fea8ae642123abd2fd871fdfba23dc",
-        "head": "54335a0edd541ab0c4aa26229de08fcfb973aa9e",
-        "url": "https://github.com/tamird/gvisor/commit/54335a0ed",
-        "requestedAt": "2026-12-13T21:13:33.049Z",
-        "title": "Review the #17067 freestanding CFI fix",
-        "summary": "The signal stub built on AMD64 and ARM64 with CFI requested on the hermetic LLVM overlay. Independent review found no blocker.",
-        "body": "Exclude Clang CFI from the systrap stub because Clang requires LTO for that mode and the stub disables ThinLTO. The freestanding vDSO uses the same feature exclusion. The public LLVM overlay does not verify the private toolchain's flag ordering.",
-        "reviewCommand": "git range-diff d03f5ed1f^! 54335a0ed^!"
-      }
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "pr:bazel-contrib/buildtools:1527",
@@ -150956,9 +150944,9 @@
       "head": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
-      "summary": "TLDK needs cgo and supports Linux AMD64. Configure those requirements on a separate dependency test that shares the standard Sentry allowlist. Both tests can run in the same Bazel invocation without a caller enabling TLDK globally.",
+      "summary": "Tamir approved 9afb749e1. The upstream PR remains at a2fc6664e and is conflicted; the approved replacement shares settings with prerequisite #18631, which is still open. Prior AMD64 dependency and configured-graph checks passed.",
       "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "updatedAt": "2026-12-14T11:34:00Z",
       "links": [
         {
           "label": "gVisor #18261",
@@ -150987,9 +150975,9 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9afb749e148a133d9b88d22ff7cc3cf070ca9a2f",
-        "nextAction": "Review the amendment. After approval and #18631 landing, verify the base and update the PR.",
-        "recheckCondition": "Source approval, #18631 merge, or a change to the public head.",
+        "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+        "nextAction": "When #18631 merges, verify its ancestry and rebase the approved patch onto current master, then update this PR and notify reviewers.",
+        "recheckCondition": "#18631 merges or changes, or this PR receives new feedback.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
         "observedAt": "2026-12-14T01:33:48.830514+00:00",
@@ -151009,19 +150997,7 @@
           "label": "Published fork source",
           "url": "https://github.com/tamird/gvisor/commit/9f1a069e3"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9afb749e148a133d9b88d22ff7cc3cf070ca9a2f",
-        "baseHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "url": "https://github.com/tamird/gvisor/commit/9afb749e1",
-        "title": "Review the #18261 TLDK dependency-test amendment",
-        "summary": "Both AMD64 dependency tests passed fresh. The configured graph contains libpluginstack only for the plugin test.",
-        "body": "The replacement uses the TLDK and cgo settings from #18631 and shares one allowlist across both tests. Buildifier and independent review passed. Publication waits for #18631.",
-        "reviewCommand": "git range-diff --creation-factor=999 a2fc6664e^! 9afb749e1^!",
-        "requestedAt": "2026-12-14T01:33:48.830514+00:00"
-      }
+      ]
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
@@ -152208,14 +152184,14 @@
       "url": "https://github.com/google/gvisor/pull/18627",
       "group": "runtime",
       "status": "open",
-      "head": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-      "updatedAt": "2026-12-13T14:36:12Z",
-      "summary": "At ccc4852583, all GitHub checks and First Pass #5552 passed. The affected tests also passed on AMD64 and ARM64 at source-equivalent af12f0dfb3. A fork-only integration with the approved hermetic toolchain branch preserved this patch and passed overlay_waiter_test on a native BuildBuddy remote runner; this is integration evidence, not an exact-head PR check. Ayush and Lucas have native review requests.",
+      "head": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
+      "updatedAt": "2026-12-14T11:34:00Z",
+      "summary": "Approved default-readiness amendment is published at 1a77a516b. DCO passes and the PR is mergeable. Ayush received the substantive reply and a native review request; Lucas remains requested. Fresh GitHub checks and First Pass #5664 are running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "nextAction": "After source approval, deliver the amendment and respond to Ayush. The existing clang-tidy changes were carried only in qualification.",
-        "recheckCondition": "Tamir’s exact source decision on 9e5e4e73c or a changed public head.",
+        "sourceHead": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
+        "nextAction": "Follow exact-head CI and reviewer feedback; address failures or new findings.",
+        "recheckCondition": "CI completion or reviewer feedback on 1a77a516b.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
@@ -152233,19 +152209,8 @@
           "https://app.buildbuddy.io/invocation/5dd9656e-3bad-4f54-ad01-93af934c2f4e",
           "https://app.buildbuddy.io/invocation/28efc1e0-6ef3-4e34-a634-1333a4d50131",
           "https://app.buildbuddy.io/invocation/88670abb-0bf5-4f18-9578-36ab8a310010"
-        ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "ccc4852583f64b788f20e5c9c444318237d0d19f",
-        "head": "9e5e4e73c84c953ec525adb13d80a1b07a5fab93",
-        "title": "Review the default-readiness amendment for #18627",
-        "url": "https://github.com/tamird/gvisor/commit/9e5e4e73c",
-        "summary": "Remove the overlay regular-file waiter overrides and inherit VFS defaults.",
-        "body": "The poll/epoll copy-up probe passed on native Linux and systrap, and the overlay unit test and all five standard linters passed. Three independent reviews found no source blocker. Clang-tidy analyzed 383 sources and passed on the equivalent hermetic qualification stack after applying the existing matched-toolchain, assembly and FUSE fixes.",
-        "reviewCommand": "git range-diff --creation-factor=999 ccc4852583^! 9e5e4e73c8^!",
-        "requestedAt": "2026-12-14T00:47:04.379399+00:00"
+        ],
+        "mergeable": "MERGEABLE"
       }
     }
   ],
