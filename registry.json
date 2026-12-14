@@ -6258,10 +6258,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "580b1313a7f517a051c6f1e05fac1f87f387b622",
-        "observedAt": "2026-12-08T18:21:53.938694+00:00",
-        "disposition": "Published after the FUSE prerequisite merged. GitHub confirmed mergeable and Ryan’s review request.",
-        "nextAction": "Check #18314 CI and review feedback.",
-        "recheckCondition": "New CI or review feedback on #18314.",
+        "observedAt": "2026-12-14T15:28:09.730874+00:00",
+        "disposition": "Ayush approved 54335a0ed. DCO, GitHub checks, First Pass and main Buildkite passed. The maintainer approval check remains pending.",
+        "nextAction": "Follow the existing review requests and maintainer approval check. Move the compiler-only change forward after #17067 lands.",
+        "recheckCondition": "Maintainer approval, native review feedback, or #17067 merge.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
@@ -6274,7 +6274,13 @@
           "at": "2026-12-08T11:41:52.131Z",
           "note": "Approved. Publish the matched LLVM clang-tidy precursor after #18237 merges.",
           "publishedHead": "580b1313a7f517a051c6f1e05fac1f87f387b622"
-        }
+        },
+        "nativeReviewRequests": [
+          "manninglucas",
+          "rexren-gif",
+          "EtiennePerot",
+          "relkochta"
+        ]
       }
     },
     {
@@ -140707,8 +140713,8 @@
       "followup": {
         "owner": "root",
         "disposition": "The #16868 integration passed the Checklocks fixture but retained the pgalloc save callback and VFS mount diagnostics. The independent lock-handoff annotations passed four NoGo targets on master.",
-        "nextAction": "Deliver the standalone lock-handoff proposal after source approval. For the caller-diagnostic precursor, use the existing VFS work and address the remaining callback gap; gofer still requires the declared compiler.",
-        "recheckCondition": "Lock-handoff approval, a new callback or VFS result, or upstream review feedback.",
+        "nextAction": "Consume the existing hermetic gofer NoGo result. Deliver the standalone lock-handoff proposal after approval and handle the remaining callback and VFS findings separately.",
+        "recheckCondition": "Gofer NoGo finishes, lock-handoff approval arrives, or callback or VFS evidence changes.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -141169,7 +141175,7 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-14T15:22:25.257471+00:00",
+        "observedAt": "2026-12-14T15:28:09.730874+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
@@ -141187,7 +141193,9 @@
           "https://app.buildbuddy.io/invocation/c93e038c-2822-4420-8dc5-de4976a12e13",
           "https://github.com/tamird/gvisor/commit/d146f5f0888d65f6be274393f111fbaf7657ba17",
           "https://app.buildbuddy.io/invocation/726dc41d-cc9b-4208-a4ce-a9ec23144693",
-          "https://app.buildbuddy.io/invocation/3272dc74-a3cf-46a8-86a9-945d49e39eeb"
+          "https://app.buildbuddy.io/invocation/3272dc74-a3cf-46a8-86a9-945d49e39eeb",
+          "https://github.com/tamird/gvisor/commit/e7d3fb9edf",
+          "https://app.buildbuddy.io/invocation/57de2ac8-d0e4-42d7-8846-c12cc5830d4a"
         ]
       },
       "settledReviews": [
