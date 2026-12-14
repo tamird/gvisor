@@ -140951,10 +140951,10 @@
       "ref": "review/checklocks-vfs-mount-ownership",
       "head": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
       "url": "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
-      "updatedAt": "2026-12-14T20:25:25.822933+00:00",
+      "updatedAt": "2026-12-14T20:40:26.226649+00:00",
       "title": "Declare mountpoint lock ownership",
       "status": "Held for Checklocks cleanup support",
-      "summary": "The analyzer prototype verifies a lock returned on a nil error and accepts the corresponding caller branch. The focused Checklocks NoGo fixture passed, including the failure branch and a false callee promise. Deferred cleanup tracking remains open.",
+      "summary": "The returned-lock prototype now recognizes all four lockMountpoint error branches in #14343, including captured result spills and PivotRoot’s named error result. The Checklocks fixture passes. VFS NoGo still reports unresolved deferred cleanup and mount lock handoffs.",
       "evidence": [
         {
           "label": "VFS NoGo and unit tests",
@@ -140983,15 +140983,23 @@
         {
           "label": "AMD64 Checklocks fixture",
           "url": "https://app.buildbuddy.io/invocation/08bfa2d3-22f6-4202-b891-b8364052f891"
+        },
+        {
+          "label": "Analyzer prototype with local result spills",
+          "url": "https://github.com/tamird/gvisor/commit/cae757890"
+        },
+        {
+          "label": "Real VFS on both target architectures; Checklocks fixture passes",
+          "url": "https://app.buildbuddy.io/invocation/6d74327a-edb8-4572-b114-d67794534e4d"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "93fa8d34169e0b7ecad083d2ca576846f25c3b14",
-        "observedAt": "2026-12-14T20:25:25.822933+00:00",
-        "disposition": "The analyzer prototype verifies a lock returned on a nil error and accepts the corresponding caller branch. The focused Checklocks NoGo fixture passed, including the failure branch and a false callee promise. Deferred cleanup tracking remains open.",
-        "nextAction": "Carry the analyzer-only change onto the accepted try-acquire stack. Check it against the unchanged lockMountpoint body from #14343. Model owned cleanup callbacks separately before removing mount suppressions.",
-        "recheckCondition": "Try-acquire prerequisite changes, mount contract is verified against the accepted source, or deferred cleanup tracking is ready.",
+        "observedAt": "2026-12-14T20:40:26.226649+00:00",
+        "disposition": "The returned-lock prototype now recognizes all four lockMountpoint error branches in #14343, including captured result spills and PivotRoot’s named error result. The Checklocks fixture passes. VFS NoGo still reports unresolved deferred cleanup and mount lock handoffs.",
+        "nextAction": "Model owned cleanup callbacks and check the remaining mount handoff diagnostics on the same VFS source. Carry the conditional analyzer diff onto the accepted try-acquire stack before proposing publication.",
+        "recheckCondition": "Deferred cleanup analysis is ready for the VFS probe or the accepted analyzer base changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/93fa8d34169e0b7ecad083d2ca576846f25c3b14",
           "https://app.buildbuddy.io/invocation/f057a912-cc9f-4110-ad0d-2e2b60b938c3",
