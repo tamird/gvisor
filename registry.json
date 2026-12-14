@@ -152761,6 +152761,42 @@
         "summary": "Skip recording branch outcomes when the branch is the load’s only use and every visit reexecutes the load.",
         "body": "Checklocks and gofer NoGo passed on hermetic LLVM. Independent review verified the same-block guard protects loop backedges. The isolated AttrMask profile measured 830.94 MB at base, 865.15 MB at the current PR head and 831.08 MB at the candidate. Each is one allocation profile including package loading.\n\n```sh\ngit range-diff fcb76b3a2^! d653416c5^!\n```"
       }
+    },
+    {
+      "id": "branch:remove-unused-cgroup-test-env",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/remove-unused-cgroup-test-env",
+      "head": "5dd113b44c988c45d7a2ac923e03d799d484595c",
+      "title": "Stop passing unused cgroup mode to Bazel tests",
+      "group": "bazel",
+      "url": "https://github.com/tamird/gvisor/commit/5dd113b44",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-14T21:24:15.625285+00:00",
+      "summary": "Remove the Makefile’s host cgroup probe and unused test environment overrides. Unit and container target selections stay the same.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "5dd113b44c988c45d7a2ac923e03d799d484595c",
+        "observedAt": "2026-12-14T21:24:15.625285+00:00",
+        "disposition": "Independent review found no consumer of the variable outside the removed Makefile lines. The dry-run commands retain their existing Bazel targets and filters. No unit or container suite rerun for this Makefile-only cleanup.",
+        "nextAction": "Await Tamir’s approval and publish the standalone PR.",
+        "recheckCondition": "Contributor decision or upstream Makefile changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/25c651710",
+          "https://github.com/tamird/gvisor/commit/5dd113b44"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "5dd113b44c988c45d7a2ac923e03d799d484595c",
+        "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
+        "url": "https://github.com/tamird/gvisor/commit/5dd113b44",
+        "title": "Stop passing unused cgroup mode to Bazel tests",
+        "summary": "Remove the Makefile’s host cgroup probe and unused test environment overrides. Unit and container target selections stay the same.",
+        "body": "CGROUPV2 became obsolete when the minimum containerd version stopped depending on host cgroup mode. It still reached two Bazel test invocations even though no test reads it. Removing it avoids a host probe and a cache key split. Independent review and diff checks passed.",
+        "requestedAt": "2026-12-14T21:24:15.625285+00:00"
+      }
     }
   ],
   "edges": [
