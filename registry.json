@@ -122672,8 +122672,8 @@
       "title": "Capture primitive state arrays in typed storage",
       "url": "https://github.com/google/gvisor/pull/17471",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-08T14:15:10.027991+00:00",
+      "status": "Qualified source amendment awaiting review",
+      "updatedAt": "2026-12-14T19:12:57.527763+00:00",
       "summary": "The single published commit stores primitive state arrays in typed storage. The state and wire test suites on the published tree recorded 12,624 passes and 85 skips.",
       "evidence": [
         {
@@ -122696,38 +122696,13 @@
       "followup": {
         "sourceHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
         "owner": "root",
-        "nextAction": "Hold timing claims. Identify a changed measurement input that lowers noise before further comparison.",
+        "nextAction": "Review the exact amendment before updating #17471.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T18:50:55.590347+00:00",
-        "recheckCondition": "A concrete worker placement or measurement change addresses the same-source uncertainty.",
+        "observedAt": "2026-12-14T19:12:57.527763+00:00",
+        "recheckCondition": "Tamir response, upstream head or review changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17471",
-          "https://github.com/tamird/gvisor/commit/13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
-          "https://github.com/tamird/gvisor/commit/2f7b3ff295774ee3c72f8cfba8c195fcc89f7fa2",
-          "https://buildkite.com/gvisor/first-pass/builds/1591",
-          "https://buildkite.com/gvisor/first-pass/builds/1591#01a1eae1-b57d-49ec-8028-ca829d20abb7",
-          "https://buildkite.com/gvisor/first-pass/builds/4424",
-          "https://github.com/gvisor/gvisor/pull/17471#issuecomment-7509472211",
-          "https://buildkite.com/gvisor/first-pass/builds/4424#01a2548d-1eaa-40f9-b61f-6446eb47a05b",
-          "https://github.com/gvisor/gvisor/commit/da3010935",
-          "https://github.com/tamird/gvisor/commit/5dbaad09d",
-          "https://app.buildbuddy.io/invocation/78fba550-6df6-4ae2-8682-81f8a352541a",
-          "https://app.buildbuddy.io/invocation/dfbe6421-8a87-43df-8445-bb759bd64ee0",
-          "https://github.com/tamird/gvisor/actions/runs/40975839764/artifacts/12943782591",
-          "https://app.buildbuddy.io/invocation/56ae9176-f466-4ab0-810d-a5f0ce352c46",
-          "https://app.buildbuddy.io/invocation/1594c58e-1fd4-46a8-9f16-96bafe1617b0",
-          "https://app.buildbuddy.io/invocation/be37dccc-e160-4356-ab71-ecd45c27f276",
-          "https://github.com/tamird/gvisor/commit/13c230755",
-          "https://app.buildbuddy.io/invocation/e8ba3935-ab17-4153-a664-971748f923b6",
-          "https://github.com/tamird/gvisor/commit/4fcd40124",
-          "https://github.com/tamird/gvisor/actions/runs/48077957950",
-          "https://github.com/tamird/gvisor/commit/4fcd40124ce3801e997c2acff9240ae0cdbef8fc",
-          "https://github.com/tamird/gvisor/actions/runs/48078374730",
-          "https://github.com/google/gvisor/pull/17471#discussion_r4837790693",
-          "https://github.com/google/gvisor/pull/17471#discussion_r4837790697",
-          "https://app.buildbuddy.io/invocation/e2434b79-050b-47b9-9783-2d6d709ff224",
-          "https://app.buildbuddy.io/invocation/b2fd5bf2-d773-457d-85bd-554f9483336c",
-          "https://app.buildbuddy.io/invocation/42e02b0b-ad98-4d8f-984a-92f05021ce49"
+          "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
+          "https://app.buildbuddy.io/invocation/64e55c94-a30a-42d1-833a-af54c004fdda"
         ],
         "attentionDispositions": [
           {
@@ -122752,7 +122727,7 @@
             }
           }
         ],
-        "disposition": "Wire-mode Nginx checkpoint and restore ran and cleanup passed. Twelve same-binary pairs gave paired bootstrap 95% intervals of -2.78% to +3.49% for checkpoint and -1.14% to +6.62% for restore."
+        "disposition": "The revised array codec preserves same-width signaling NaN bits and builds on current master."
       },
       "dcoAmendment": {
         "oldHead": "13c1a3a8640dbb8e8f8ae6d8c5b0a75438662d4d",
@@ -122775,6 +122750,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "79d1bb0a8c57f897d4161b9012aa48367805b0ae",
+        "baseHead": "2dd1673c15aadcf8d82ff326d982fd70b94e1637",
+        "url": "https://github.com/tamird/gvisor/commit/79d1bb0a8c57f897d4161b9012aa48367805b0ae",
+        "requestedAt": "2026-12-14T19:12:57.527763+00:00",
+        "title": "Review the #17471 signaling NaN fix and rebase",
+        "summary": "The revised array codec preserves same-width signaling NaN bits and builds on current master.",
+        "body": "The existing state suite caught quieted Float32 and Complex64 NaNs in typed array capture. The amendment removes widening from same-width capture and restore, fixes the complex generic constraint, and adapts the upstream zero-encoding tests. The full AMD64 state suite passed. Independent review found no blocker.",
+        "reviewCommand": "git range-diff 2dd1673c1^! 79d1bb0a8^!"
       }
     },
     {
