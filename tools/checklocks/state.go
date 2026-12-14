@@ -431,10 +431,10 @@ func (l *lockState) withBooleanLoad(branch *ssa.If, result bool) *lockState {
 	if !ok || load.Op != token.MUL {
 		return l
 	}
-	// If this branch is the load's only use, neither successor can use
-	// the fact. Check the resolved load so a captured value stays tracked
-	// when it is also used outside the closure.
-	if refs := load.Referrers(); refs != nil && len(*refs) == 1 && (*refs)[0] == branch {
+	// The load must execute again on every visit to the branch. A load
+	// from another block can survive a loop backedge to its only use.
+	if refs := load.Referrers(); load.Block() == branch.Block() &&
+		refs != nil && len(*refs) == 1 && (*refs)[0] == branch {
 		return l
 	}
 	value, ok := l.loaded[load]
