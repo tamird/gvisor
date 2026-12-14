@@ -1,4 +1,4 @@
-load("//test/runner:defs.bzl", "syscall_test")
+load("//test/runner:defs.bzl", "syscall_lockdep_suite", "syscall_test")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -40,3 +40,5 @@ syscall_test(
     test = "//test/rtnetlink/linux:route_test",
     use_tmpfs = True,
 )
+
+syscall_lockdep_suite(name = "lockdep")

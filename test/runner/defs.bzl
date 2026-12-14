@@ -104,7 +104,6 @@ def _syscall_test(
         in_sandbox_cgroup = "v1",
         requires_atime = False,
         add_host_random = False,
-        lockdep = False,
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -131,9 +130,6 @@ def _syscall_test(
         name += "_save_resume"
     if nftables:
         name += "_nftables"
-
-    if lockdep:
-        name += "_lockdep"
 
     # Apply all tags.
     if tags == None:
@@ -222,29 +218,32 @@ def _syscall_test(
 
     kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform))
 
-    # Call the rule above.
-    runner_test = _lockdep_runner_test if lockdep else _runner_test
-    runner_test(
-        name = name,
+    attrs = dict(
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
-        tags = tags,
         **kwargs,
     )
+    _runner_test(name = name, tags = tags, **attrs)
 
-def lockdep_syscall_test(test):
-    """Run the lockdep preflight with the default shared-filesystem runner."""
-    _syscall_test(
-        test = test,
-        platform = default_platform,
-        use_tmpfs = False,
+    if not any([tag in tags for tag in ["allsave", "manual", "nogotsan", "runsc_slimvm"]]):
+        _lockdep_runner_test(
+            name = name + "_lockdep",
+            tags = tags + ["manual"],
+            **attrs,
+        )
+
+def syscall_lockdep_suite(name):
+    """Collect the lockdep variants declared earlier in this package."""
+    native.test_suite(
+        name = name,
         tags = ["manual"],
-        debug = True,
-        file_access = "shared",
-        leak_check = True,
-        lockdep = True,
+        tests = [
+            ":" + label
+            for label in native.existing_rules()
+            if label.endswith("_lockdep")
+        ],
     )
 
 def all_platforms():
