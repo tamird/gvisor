@@ -88,6 +88,14 @@ resource "google_compute_router_nat" "pilot" {
   nat_ip_allocate_option             = "AUTO_ONLY"
   source_subnetwork_ip_ranges_to_nat = "LIST_OF_SUBNETWORKS"
 
+  # The CUDA smoke exhausted the default 64 ports while staging remote inputs.
+  min_ports_per_vm = 256
+
+  log_config {
+    enable = true
+    filter = "ERRORS_ONLY"
+  }
+
   subnetwork {
     name                    = data.google_compute_subnetwork.pilot[0].self_link
     source_ip_ranges_to_nat = ["PRIMARY_IP_RANGE"]
