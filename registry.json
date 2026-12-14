@@ -193,37 +193,22 @@
       "title": "Update rules_go for native NoGo",
       "url": "https://github.com/google/gvisor/pull/18258",
       "group": "rbe",
-      "status": "Release amendment ready for review",
-      "head": "166ec7d383659df4d2d6435fd7ec33c1adafd90a",
-      "updatedAt": "2026-12-13T21:49:50.178Z",
-      "summary": "The released rules_go v0.66.0 contains both fixes named by the temporary override. It replaces the conflicting archive pin. The AMD64 NoGo and Checklocks tests plus the 227-dependency license audit passed.",
+      "status": "Open; CI and reviews pending",
+      "head": "16549867ed77588e862acfadc0acb1892f8b8492",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "abe078cabd1fa466079700f04dd940df6e6279c7",
-        "observedAt": "2026-12-14T01:11:17.607576+00:00",
-        "disposition": "Patch-equivalent refresh of the pending amendment on master 8d99577a6. The existing qualification evidence applies to unchanged affected inputs.",
-        "nextAction": "Amend #18258 with DCO after Tamir approves the release update, then notify the reviewer.",
-        "recheckCondition": "Tamir's source approval or an upstream head change.",
+        "sourceHead": "16549867ed77588e862acfadc0acb1892f8b8492",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
+        "nextAction": "Follow exact-head First Pass and reviewer response.",
+        "recheckCondition": "Checks finish or review arrives.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/8b2784f7e",
-          "https://github.com/bazel-contrib/rules_go/releases/tag/v0.66.0",
-          "https://app.buildbuddy.io/invocation/e2d648c1-cfc7-436d-a7a6-a41d9accfc1f",
-          "https://app.buildbuddy.io/invocation/1989f791-c917-44b9-8e76-1115e85183cd",
-          "https://github.com/tamird/gvisor/commit/abe078cab"
+          "https://github.com/gvisor/gvisor/pull/18258",
+          "https://github.com/gvisor/gvisor/pull/18258#issuecomment-7697157729"
         ],
-        "mergeable": "CONFLICTING"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "abe078cabd1fa466079700f04dd940df6e6279c7",
-        "baseHead": "166ec7d383659df4d2d6435fd7ec33c1adafd90a",
-        "url": "https://github.com/tamird/gvisor/commit/abe078cab",
-        "requestedAt": "2026-12-13T21:49:50.178Z",
-        "title": "Review the rules_go 0.66.0 release amendment",
-        "summary": "Use the BCR release instead of the temporary archive pin. Both AMD64 NoGo targets and the license audit passed.",
-        "body": "The release contains non-Go input support and the x/tools v0.53.0 fact compatibility fix. Master already has the companion Go dependency updates. The two-file amendment preserves the existing rules_go patches and keeps the license record aligned with the release. The proposed patch is identical on current master, and its affected qualification inputs are unchanged.",
-        "reviewCommand": "git range-diff --creation-factor=100 166ec7d38^! abe078cab^!"
+        "mergeable": "MERGEABLE"
       }
     },
     {
@@ -65658,12 +65643,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/tun-packet-info-standalone",
-      "head": "541f3ffcd0c32636d2b9845770fd968ba0205ee9",
+      "head": "4611aaccd71e4f75f6d7acfff842e72f02b58b84",
       "title": "Honor packet information on truncated TUN reads",
       "url": "https://github.com/google/gvisor/pull/16764",
-      "status": "open",
-      "summary": "Linux and the standalone correction pass all four shared read boundaries; stock returned three bytes instead of EINVAL for a short header, omitted TUN_PKT_STRIP, returned one byte instead of EFAULT for an inaccessible header, and consumed a packet on a zero-byte read. The full corrected TUN suite passed 24 cases with the existing down-device skip. This is independent of #15449.",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "status": "Open; CI and reviews pending",
+      "summary": "Approved TUN packet-info amendment published with DCO. Rebase notice posted; Lucas added to native requests. Required checks are running.",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
       "evidence": [
         {
           "label": "Linux UAPI declares native-order flags and network-order protocol",
@@ -65713,24 +65698,16 @@
       },
       "followup": {
         "owner": "root",
-        "disposition": "The amendment preserves master’s header coalescing and segmented copy, and checks the copy count for complete packet info. AMD64 Go and NoGo passed. Systrap ran 27 passing cases including ReadPacketInfoHeader, with the existing down-device skip. The historical Linux oracle passed the same case with only formatting differences. The current managed native worker lacked /dev/net/tun.",
-        "nextAction": "Update the exact public head and notify reviewers after Tamir approves the substantive amendment.",
-        "sourceHead": "541f3ffcd0c32636d2b9845770fd968ba0205ee9",
-        "observedAt": "2026-12-13T23:09:47.228Z",
+        "disposition": "Approved TUN packet-info amendment published with DCO. Rebase notice posted; Lucas added to native requests. Required checks are running.",
+        "nextAction": "Follow exact-head CI and native reviewer responses; retain the physical /dev/net/tun qualification limit.",
+        "sourceHead": "4611aaccd71e4f75f6d7acfff842e72f02b58b84",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16764#pullrequestreview-5866953232",
           "https://github.com/gvisor/gvisor/pull/16764",
-          "https://github.com/tamird/gvisor/commit/12141aeb30fa79076391cbb6b111cf3c8378e68e",
-          "https://github.com/tamird/gvisor/commit/541f3ffcd0c32636d2b9845770fd968ba0205ee9",
-          "https://github.com/tamird/gvisor/commit/59bced63d",
-          "https://app.buildbuddy.io/invocation/69404140-0914-40d0-80f8-730bfe2f7b3e",
-          "https://app.buildbuddy.io/invocation/756d1563-65c4-4f3f-abb5-f17d76ca42ef",
-          "https://app.buildbuddy.io/invocation/ada311cc-363d-4a7c-be9b-94d6df22904e",
-          "https://app.buildbuddy.io/invocation/36a72cc1-9556-42ee-bf0f-82ae0553bb37",
-          "https://github.com/tamird/gvisor/actions/runs/41085306145/artifacts/12994698250"
+          "https://github.com/gvisor/gvisor/pull/16764#issuecomment-7697205403"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "Tamir’s amendment decision or native source change.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "Checks finish, review arrives, or a suitable device worker becomes available.",
         "candidateHead": "4611aaccd71e4f75f6d7acfff842e72f02b58b84"
       },
       "dcoAmendment": {
@@ -65754,18 +65731,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "541f3ffcd0c32636d2b9845770fd968ba0205ee9",
-        "head": "4611aaccd71e4f75f6d7acfff842e72f02b58b84",
-        "url": "https://github.com/tamird/gvisor/commit/4611aaccd",
-        "requestedAt": "2026-12-13T23:09:47.228Z",
-        "title": "Review the TUN packet-info rebase",
-        "summary": "Preserves master’s coalesced, segmented copy while enforcing the packet-info header and truncation semantics.",
-        "body": "AMD64 Go, NoGo, and 27 systrap cases passed, including ReadPacketInfoHeader. The older native Linux run passed the same test with only formatting differences. The current managed worker lacked /dev/net/tun. Independent source review found no blockers.\n\n[Systrap and Go results](https://app.buildbuddy.io/invocation/36a72cc1-9556-42ee-bf0f-82ae0553bb37) · [Native Linux receipt](https://github.com/tamird/gvisor/actions/runs/41085306145/artifacts/12994698250)",
-        "reviewCommand": "git range-diff --creation-factor=100 541f3ffcd^! 4611aaccd^!"
       }
     },
     {
@@ -74753,14 +74718,14 @@
       "id": "branch:rack-checkpoint-recovery",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/rack-checkpoint-recovery",
-      "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
+      "ref": "review/rack-restore-after-18325",
+      "head": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
       "title": "Preserve RACK loss detection across TCP restore",
       "url": "https://github.com/tamird/gvisor/commit/9fff59bb8",
       "group": "runtime",
-      "status": "Source review requested",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The RACK regression and affected NoGo targets pass. The existing Nginx checkpoint benchmark target exists, but the BuildBuddy managed runner has no Docker socket; performance measurement needs a Docker-capable worker.",
+      "status": "Source approved; performance gate pending",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "The approved RACK restore source was republished with a nine-digit introducing-commit citation and DCO; source tree is unchanged. Focused correctness and NoGo evidence remains valid. The broad checkpoint/restore benchmark needs a Docker-capable runsc worker.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74793,53 +74758,34 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
-        "observedAt": "2026-12-14T11:13:30.938695+00:00",
-        "disposition": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
-        "nextAction": "Qualify checkpoint performance on a Docker-capable worker, starting with same-source A/A stability for the existing Nginx checkpoint benchmark.",
+        "sourceHead": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "The approved RACK restore source was republished with a nine-digit introducing-commit citation and DCO; source tree is unchanged. Focused correctness and NoGo evidence remains valid. The broad checkpoint/restore benchmark needs a Docker-capable runsc worker.",
+        "nextAction": "Preflight an existing Docker-capable benchmark worker, establish same-source A/A stability, then measure the approved candidate and open the upstream PR if the required performance gate passes.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/a2ded528a",
-          "https://github.com/tamird/gvisor/commit/12bdd02c2",
-          "https://github.com/google/gvisor/pull/16666",
-          "https://github.com/gvisor/gvisor/commit/aaf92ecf2",
-          "https://github.com/tamird/gvisor/commit/cb91e9b69",
-          "https://app.buildbuddy.io/invocation/dc20554c-dc23-4945-a3b8-d50583f455fc",
-          "https://app.buildbuddy.io/invocation/c71a55e8-c33a-44b8-98b8-2425ef23c3bb",
-          "https://github.com/tamird/gvisor/commit/9fff59bb8",
-          "https://app.buildbuddy.io/invocation/3b8056d9-a965-4834-ad30-7afd61d916c7",
+          "https://github.com/tamird/gvisor/commit/a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
           "https://app.buildbuddy.io/invocation/f704735d-17a6-47e1-829a-0172803bed3e"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "proposal/rack-checkpoint-recovery",
-          "head": "a2ded528ade0f76a5c9754ed12555cab08bd2973",
-          "observedAt": "2026-11-17T19:58:27.788168+00:00",
+          "ref": "review/rack-restore-after-18325",
+          "head": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
+          "observedAt": "2026-12-14T11:30:32.108451Z",
           "state": "present",
           "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
+          "nextAction": "Preflight an existing Docker-capable benchmark worker, establish same-source A/A stability, then measure the approved candidate and open the upstream PR if the required performance gate passes.",
+          "recheckCondition": "Docker/runsc benchmark worker admission or a change to source, toolchain, or benchmark setup.",
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Docker-capable benchmark worker admission or source decision."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
-        "url": "https://github.com/tamird/gvisor/commit/9fff59bb8",
-        "title": "Review RACK restore after the landed TCP fix",
-        "summary": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
-        "body": "The candidate preserves the saved RACK reordering deadline and SACK ranges after #18325. The new test checks packet timing and prevents replay of selectively acknowledged data. Checkpoint performance qualification remains open.",
-        "reviewCommand": "git show --stat 9fff59bb8",
-        "requestedAt": "2026-12-14T11:11:35.881056+00:00"
+        "recheckCondition": "Docker/runsc benchmark worker admission or a change to source, toolchain, or benchmark setup."
       },
       "refinement": {
         "before": {
           "head": "a2ded528ade0f76a5c9754ed12555cab08bd2973"
         },
         "after": {
-          "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0"
+          "head": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea"
         }
       }
     },
@@ -85025,13 +84971,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "proposal/checklocks-callback-facts",
-      "head": "cf9e19ef22156a765f49558196f91ba428776a09",
+      "head": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
       "title": "checklocks: infer when callbacks can use the caller’s locks",
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
-      "status": "Amendment ready for review",
-      "updatedAt": "2026-12-13T21:20:27.678Z",
-      "summary": "All 899 NoGo targets passed on the replacement. Focused AMD64 and ARM64 controls verify fresh map reads lose stale identities and evaluated copies retain theirs.",
+      "status": "Open; CI and reviews pending",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
       "evidence": [
         {
           "label": "First 30 Nogo targets on Linux AMD64 and ARM64",
@@ -85385,48 +85331,16 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "All 899 NoGo targets passed on the replacement. Focused AMD64 and ARM64 controls verify fresh map reads lose stale identities and evaluated copies retain theirs.",
-        "nextAction": "After Tamir approves the exact amendment, update #16868, reply to the review threads, and re-request review.",
-        "sourceHead": "9cf1c07b97ca8c954734c854124fcea222b0f6d7",
-        "observedAt": "2026-12-14T01:54:48.392178+00:00",
+        "disposition": "Approved Checklocks callback amendment published with DCO. A patch equivalent current-master rebase cleared the conflict; Ayush thread answered. Required checks are running.",
+        "nextAction": "Follow exact-head CI and Ayush/Nybidari reviews.",
+        "sourceHead": "2c8f52366cf252202fbe6eb0f1442daebeb63856",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6233095549",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937598",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937618",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4834937626",
-          "https://app.buildbuddy.io/invocation/a5e04d8a-c736-42ce-941e-5f36eadb5324",
-          "https://app.buildbuddy.io/invocation/b48a08a3-5fde-47a1-aa96-c9304b5f7905",
-          "https://app.buildbuddy.io/invocation/d7f688d4-9557-4d08-8b1a-5d23bc0f4a28",
-          "https://app.buildbuddy.io/invocation/eb164cff-107b-415e-b9cd-704703e4de24",
-          "https://github.com/tamird/gvisor/commit/abddb105c32e9ca5fc53aafa3f73ffcd411643e6",
-          "https://github.com/gvisor/gvisor/pull/16868#pullrequestreview-6247708730",
-          "https://github.com/tamird/gvisor/commit/633840044c828d35c5f602d4d27cb377bff07af4",
-          "https://app.buildbuddy.io/invocation/d3567962-3d84-42d7-b94c-f451f38f4812",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904743185",
-          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4904744109",
-          "https://github.com/tamird/gvisor/actions/runs/49160302632",
-          "https://github.com/tamird/gvisor/commit/8e4daa71f",
-          "https://app.buildbuddy.io/invocation/833ef546-9f5e-412a-a62b-83d5703cc47f",
-          "https://github.com/tamird/gvisor/actions/runs/49165215802",
-          "https://github.com/tamird/gvisor/commit/e5fd21b40",
-          "https://app.buildbuddy.io/invocation/8173dacb-2dec-4149-8406-e4a396cec154",
-          "https://app.buildbuddy.io/invocation/c3790b3e-9d82-4fc9-94d2-fdf4d4584020",
-          "https://github.com/tamird/gvisor/actions/runs/49173039677",
-          "https://app.buildbuddy.io/invocation/3478f2c2-780d-4e12-ac1a-e0597ae4227c",
-          "https://app.buildbuddy.io/invocation/080e6ce1-a10b-4c8e-9043-b3c97e5e7de4",
-          "https://github.com/tamird/gvisor/commit/a8ea88f7e",
-          "https://app.buildbuddy.io/invocation/b4ae2baa-3d50-40e0-9237-ca8cd9b1a8ae",
-          "https://app.buildbuddy.io/invocation/c908e42f-d9cb-4dbc-a501-350429331d00",
-          "https://github.com/tamird/gvisor/actions/runs/49181725250",
-          "https://github.com/tamird/gvisor/actions/runs/49181725250",
-          "https://github.com/tamird/gvisor/commit/9cf1c07b9",
-          "https://app.buildbuddy.io/invocation/96e5805f-acec-43d4-bb50-25f677e81db9",
-          "https://app.buildbuddy.io/invocation/8bf2d87a-1fef-4553-8aeb-0299dfbd1300",
-          "https://github.com/tamird/gvisor/actions/runs/49187967259"
+          "https://github.com/gvisor/gvisor/pull/16868",
+          "https://github.com/gvisor/gvisor/pull/16868#discussion_r4912230916"
         ],
-        "mergeable": "MERGEABLE at delivered-head native read",
-        "recheckCondition": "Exact source approval or a public head/review change.",
-        "stage": "Replied to the review and re-requested Ayush. The First Pass root retry passed, but three downstream jobs exited 80 without a recorded cause.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "Checks finish or review arrives.",
         "curatedAt": "2026-12-08T19:21:14.714042+00:00",
         "reviewFinding": {
           "head": "82de9eccb0",
@@ -85737,20 +85651,7 @@
           "dco": "Signed-off-by trailer added to the published same-tree amendment"
         }
       },
-      "reviewDecision": "REVIEW_REQUIRED",
-      "recheckCondition": "Exact-head CI completes, either requested reviewer responds, or source changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9cf1c07b97ca8c954734c854124fcea222b0f6d7",
-        "baseHead": "cf9e19ef22156a765f49558196f91ba428776a09",
-        "url": "https://github.com/tamird/gvisor/commit/9cf1c07b9",
-        "title": "Review the #16868 Checklocks callback amendment",
-        "summary": "All 899 NoGo targets passed. Focused AMD64 and ARM64 controls passed.",
-        "body": "Invalidate mutable map identities across synchronization and keep evaluated copies. The amendment also binds the mutex identity before synchronization in affected callers. Two focused reviews cleared the final map-root change.",
-        "reviewCommand": "git range-diff cf9e19ef2^! 9cf1c07b9^!",
-        "requestedAt": "2026-12-14T01:54:48.392178+00:00"
-      }
+      "recheckCondition": "Checks finish or review arrives."
     },
     {
       "id": "branch:go-helper-images",
@@ -88298,12 +88199,12 @@
       "repo": "google/gvisor",
       "ref": "proposal/image-check-dispatch",
       "group": "bazel",
-      "head": "4032b3131aee2a395a683970e6e99d123fd94b00",
+      "head": "c8ce8a03f8b9718609894924f7f90268751144e2",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
-      "status": "open",
-      "updatedAt": "2026-12-13T21:28:17.774Z",
-      "summary": "Rebased onto master and verified mergeable. Master moved the Ollama client to an ordinary Bazel image context, which the rebase preserves. Ryan was re-requested and Konstantin's existing request remains.",
+      "status": "Open; CI and reviews pending",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved image-builder amendment published with DCO. Ryan's two threads answered; Ryan and Konstantin remain requested. Required checks are running.",
       "evidence": [
         {
           "label": "Cold-builder race finding",
@@ -88387,54 +88288,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "providerHead": "d39380bf0f3fc90b2d3931783d8f8a5e4be08f52",
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "Rebased onto master and verified mergeable. Master moved the Ollama client to an ordinary Bazel image context, which the rebase preserves. Ryan was re-requested and Konstantin's existing request remains.",
-        "nextAction": "After exact-source approval, amend #16951 and reply to both Ryan threads. Keep the native review requests current.",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved image-builder amendment published with DCO. Ryan's two threads answered; Ryan and Konstantin remain requested. Required checks are running.",
+        "nextAction": "Follow exact-head CI and requested reviews.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16951",
-          "https://github.com/gvisor/gvisor/actions/runs/41818293174/job/126534635148",
           "https://github.com/gvisor/gvisor/pull/16951",
-          "https://github.com/tamird/gvisor/commit/b79cad51119968aff3e0027237e3d646d00b6a4c",
-          "https://github.com/tamird/gvisor/commit/1ce76f5ffc1f32e82846bd90cce2eac141bf6c55",
-          "https://buildkite.com/gvisor/first-pass/builds/1519",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8402-42b0-81e1-7d0d8f728971",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8402-4988-8830-a14054181ee4",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8403-414d-917e-4f7f4fe2b4cd",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8403-4e51-bfe6-59c4b01557e9",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8404-4bec-a048-929888ffba49",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8405-4b3a-8bc3-a35b5ae7307b",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8405-484a-a23d-c08b27d5de39",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8405-43ec-a82d-f492fd5c6e7c",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8406-4805-9d98-2e4f3085a7d0",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8407-47c3-b3e4-a4c0d8fb008e",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8407-42b1-a190-6d4de1c99191",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8407-4425-a360-2fe3cbf6d6f2",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8407-4bcc-abbb-2b1079550a02",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8407-4320-a0b4-237393f218a8",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4125-9f1b-09a8bbd54a61",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4a01-9d86-0e46da095291",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4831-8a7e-77826ecbaa36",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4ca0-8973-a249cef96827",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4b6e-9952-10292c5b7d84",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-40f9-89e9-f2a1da9617f7",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-4b34-be9c-90dfd22e73c9",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8408-469b-b655-a712ab04bb6f",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-4c93-a163-fa133e3ca1e0",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-474e-9e2b-3581ea30184b",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-4b08-8856-6e2685fe34eb",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-4efa-be52-d3cee9a44e52",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-8409-49e4-a055-9d413358e386",
-          "https://buildkite.com/gvisor/first-pass/builds/1519#01a1ead6-840a-491d-8e36-6a988b4756c9",
-          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7383566142",
-          "https://buildkite.com/gvisor/pipeline/builds/56203",
-          "https://github.com/gvisor/gvisor/pull/16951#issuecomment-7680671094",
-          "https://github.com/tamird/gvisor/commit/c8ce8a03f",
-          "https://app.buildbuddy.io/invocation/270cc201-36e9-4bdc-853c-3e65c0b0c456",
-          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4861965553",
-          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4861965566"
+          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4912214802"
         ],
-        "recheckCondition": "Tamir’s source decision or new review feedback.",
+        "recheckCondition": "Checks finish or review arrives.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88531,18 +88392,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "4032b3131aee2a395a683970e6e99d123fd94b00",
-        "head": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "url": "https://github.com/tamird/gvisor/commit/c8ce8a03f",
-        "title": "Review the image-goal organization for #16951",
-        "summary": "Move image-goal selection beside the image targets and retain the shared goal list.",
-        "body": "The same selection expressions now live in tools/images.mk. Keeping the condition in tools/bazel.mk keeps Docker off when help or testlogs is combined with a list goal. Four Linux Make parse observations matched after whitespace normalization. The probe job exited on an extra space in Make’s output. Two independent reviews found no blocker.",
-        "reviewCommand": "git range-diff 4032b3131^! c8ce8a03f^!",
-        "requestedAt": "2026-12-14T01:25:15.105498+00:00"
       }
     },
     {
@@ -129156,61 +129005,22 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/hey-json-preflight-20261118",
-      "head": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
+      "head": "25ea3e13d1db30578e77603452cd6d8a61d76159",
       "title": "Correct HTTP benchmark timing and reporting",
       "url": "https://github.com/google/gvisor/pull/17780",
       "group": "bazel",
-      "status": "Docker output compatibility amendment ready",
-      "updatedAt": "2026-12-13T21:43:34.408Z",
-      "summary": "The rebase is mergeable. A full caller build exposed that master's OutputStreams returns strings. The replacement adapts the two uses after StopTimer. The Hey image context and all four HTTP benchmark callers built with declared LLVM. Earlier parser tests still apply.",
+      "status": "Open; CI and reviews pending",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved Docker-output compatibility amendment published with DCO. GitHub reports mergeable; Kerumeto and Parth remain requested. Required checks are running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "3cb2bf6324f9d84bb6c1fd576484523482d729fa",
-        "observedAt": "2026-12-13T21:43:34.408Z",
-        "disposition": "The rebase is mergeable. A full caller build exposed that master's OutputStreams returns strings. The replacement adapts the two uses after StopTimer. The Hey image context and all four HTTP benchmark callers built with declared LLVM. Earlier parser tests still apply.",
-        "nextAction": "After approval, amend #17780 with DCO and notify the existing reviewers.",
-        "recheckCondition": "Tamir's source decision or a current head change.",
+        "sourceHead": "25ea3e13d1db30578e77603452cd6d8a61d76159",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved Docker-output compatibility amendment published with DCO. GitHub reports mergeable; Kerumeto and Parth remain requested. Required checks are running.",
+        "nextAction": "Follow exact-head CI and requested reviews.",
+        "recheckCondition": "Checks finish or review arrives.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/44231839538",
-          "https://github.com/tamird/gvisor/actions/runs/44231202091",
-          "https://github.com/tamird/gvisor/compare/1f33fe300...46ec4ba08",
-          "https://github.com/tamird/gvisor/actions/runs/44254674522",
-          "https://github.com/tamird/gvisor/actions/runs/44258637313",
-          "https://github.com/tamird/gvisor/compare/b29c8320a...d9908cfeb",
-          "https://github.com/tamird/gvisor/actions/runs/44342260353",
-          "https://github.com/tamird/gvisor/actions/runs/44333507177",
-          "https://github.com/tamird/gvisor/actions/runs/44337126320",
-          "https://github.com/google/gvisor/pull/17780",
-          "https://github.com/tamird/gvisor/actions/runs/44379968874",
-          "https://github.com/tamird/gvisor/actions/runs/44933566292",
-          "https://github.com/tamird/gvisor/actions/runs/44932779374",
-          "https://github.com/tamird/gvisor/actions/runs/44934752057",
-          "https://github.com/tamird/gvisor/actions/runs/44936022233",
-          "https://github.com/tamird/gvisor/actions/runs/44936709265",
-          "https://github.com/tamird/gvisor/actions/runs/44941850928",
-          "https://github.com/tamird/gvisor/actions/runs/44947661419",
-          "https://github.com/google/gvisor/pull/17780#pullrequestreview-6026769248",
-          "https://github.com/google/gvisor/pull/17780#discussion_r4669822693",
-          "https://buildkite.com/gvisor/first-pass/builds/2488#01a209f4-77ed-4de2-86c1-928e12509774",
-          "https://github.com/gvisor/gvisor/pull/17780#discussion_r4671115442",
-          "https://github.com/gvisor/gvisor/pull/17780",
-          "https://github.com/tamird/gvisor/commit/ebc2451733c1317e3cd1d2e57e0a815073f0e813",
-          "https://github.com/tamird/gvisor/actions/runs/45519547309",
-          "https://github.com/tamird/gvisor/actions/runs/45519550603",
-          "https://github.com/tamird/gvisor/actions/runs/45519553655",
-          "https://github.com/tamird/gvisor/actions/runs/45519556332",
-          "https://github.com/tamird/gvisor/actions/runs/45518521409",
-          "https://buildkite.com/gvisor/first-pass/builds/2818#01a212d1-144b-4673-811c-4c4a67fc0dd2",
-          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7163355493",
-          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7429185237",
-          "https://github.com/gvisor/gvisor/actions/runs/47460676422",
-          "https://buildkite.com/gvisor/first-pass/builds/4020",
-          "https://github.com/tamird/gvisor/commit/e845a7bfddfaa63aeccbf611b04ae21964093651",
-          "https://app.buildbuddy.io/invocation/46ce03a2-bd1f-4fda-9c3d-3c9506e048f3",
-          "https://app.buildbuddy.io/invocation/7046713c-8771-40f2-b662-11a95959fd73",
-          "https://github.com/gvisor/gvisor/pull/17780#issuecomment-7680894241",
-          "https://github.com/tamird/gvisor/commit/3cb2bf632",
-          "https://app.buildbuddy.io/invocation/7fd4d32b-5bd5-4030-a187-bd647394ff8f"
+          "https://github.com/gvisor/gvisor/pull/17780"
         ],
         "qualificationHistory": [
           {
@@ -130106,7 +129916,6 @@
             }
           }
         ],
-        "providerHead": "4ef1c7dd6c58f85305c19070c3f666d903559bb7",
         "supersededExecutionBlocker": {
           "disposition": "Public ebc245173 remains conflicting. The approved three-commit rebase 4ef1c7dd6 is qualified on both architectures and accepted by root; only publication is blocked after bounded SSH and HTTPS workflow-determination timeouts. Readiness and cleanup standalone intents remain retired as duplicates of this open PR.",
           "nextAction": "Root publishes the qualified rebase with its exact ebc245173 lease when normal transport recovers, then follows current-head CI and the existing reviewer requests. The existing SSH-unlock question covers capability recovery; no new source decision or proven token-scope deficiency. Hey producer limitations constrain qualification claims, not this approved source delivery.",
@@ -130337,19 +130146,7 @@
         }
       ],
       "number": 17780,
-      "recheckCondition": "Actual exact-head check completion, substantive reviewer feedback or Hey prerequisite change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "3cb2bf6324f9d84bb6c1fd576484523482d729fa",
-        "baseHead": "09f756c7d9d7207b73312371bf2b8ab49e4d41cf",
-        "url": "https://github.com/tamird/gvisor/commit/3cb2bf632",
-        "requestedAt": "2026-12-13T21:43:34.408Z",
-        "title": "Review the #17780 Docker output compatibility fix",
-        "summary": "The complete amendment adapts two uses to master's string-returning OutputStreams. All four HTTP benchmark callers and the Hey image context build with declared LLVM.",
-        "body": "Check stderr as a string and convert stdout to bytes for the JSON parser. Both operations happen after StopTimer. This keeps the finite log read on wait failures. Independent review found no blocker.",
-        "reviewCommand": "git range-diff 09f756c7d^! 3cb2bf632^!"
-      }
+      "recheckCondition": "Checks finish or review arrives."
     },
     {
       "id": "branch:tracker-proposal-ranges",
@@ -150999,7 +150796,7 @@
       "title": "Scope builder environment settings to child commands",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
       "group": "rbe",
-      "status": "open",
+      "status": "Open; CI pending; reviewer request denied",
       "evidence": [
         {
           "label": "Review finding",
@@ -151036,36 +150833,21 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "dbf7389e40cdd1ded47afa5ccc6fa1205bdcc2db",
-        "observedAt": "2026-12-14T02:01:20.384977+00:00",
+        "sourceHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
         "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "After source approval, amend #4824 and notify reviewers.",
-        "recheckCondition": "Exact source approval or a native head change.",
+        "nextAction": "Follow Buildkite #9474 and existing review; keep the native request denial explicit without rerouting it.",
+        "recheckCondition": "Buildkite finishes, reviewer responds, or repository permissions change.",
         "stage": "Awaiting CI and review",
-        "disposition": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
+        "disposition": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 is running. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission.",
         "evidence": [
-          "https://github.com/tamird/rules_go/commit/dbf7389e4",
-          "https://github.com/bazel-contrib/rules_go/pull/4774",
-          "https://app.buildbuddy.io/invocation/d4bfc539-3323-4d84-931b-18b98de6d759",
-          "https://app.buildbuddy.io/invocation/3b4cc468-b8ee-4f8d-874f-d39e42a78d0a",
-          "https://app.buildbuddy.io/invocation/87aebc3e-aa44-48b7-9701-79ef2f044600"
+          "https://github.com/bazel-contrib/rules_go/pull/4824",
+          "https://buildkite.com/bazel/rules-go-golang/builds/9474"
         ]
       },
-      "head": "30352ec8aba61b463f64a6a33095af32dff1eb66",
-      "updatedAt": "2026-12-13T20:29:18.327380+00:00",
-      "summary": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "dbf7389e40cdd1ded47afa5ccc6fa1205bdcc2db",
-        "baseHead": "30352ec8aba61b463f64a6a33095af32dff1eb66",
-        "url": "https://github.com/tamird/rules_go/commit/dbf7389e4",
-        "title": "Review the rules_go #4824 rebase after #4774",
-        "summary": "The replacement preserves declared SDK sources from #4774. All 11 builder tests and the FIPS SDK integration test passed on Linux.",
-        "body": "Both standard-library builders pass snapshot selection from their captured action environment to the declared SDK copier. The FIPS integration test passed. Focused source review found no blockers.",
-        "reviewCommand": "git range-diff 30352ec8a^! dbf7389e4^!",
-        "requestedAt": "2026-12-14T02:01:20.384977+00:00"
-      }
+      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 is running. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission."
     },
     {
       "id": "branch:rules-go-unused-nolint",
@@ -151683,40 +151465,24 @@
       "title": "Use a matched LLVM toolchain for clang-tidy",
       "url": "https://github.com/google/gvisor/pull/18314",
       "group": "release",
-      "status": "open",
-      "summary": "All applicable checks passed. Ryan and Etienne are requested.",
-      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
+      "status": "Open; CI and reviews pending",
+      "summary": "Approved clang-tidy amendment published with DCO. Milan's three findings answered and his review requested. Required checks are running.",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
       "followup": {
         "owner": "root",
         "sourceHead": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
-        "observedAt": "2026-12-14T00:59:57.396495+00:00",
-        "disposition": "Milan requested changes on the unchanged public head. The complete amended fork commit addresses all three threads.",
-        "nextAction": "After exact-source approval, amend #18314, reply to Milan and re-request review.",
-        "recheckCondition": "Tamir’s source decision on cbdb6eafa or a changed public head.",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved clang-tidy amendment published with DCO. Milan's three findings answered and his review requested. Required checks are running.",
+        "nextAction": "Follow exact-head CI and Milan's review.",
+        "recheckCondition": "Checks finish or review arrives.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
-          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
-          "https://github.com/gvisor/gvisor/pull/18237",
           "https://github.com/gvisor/gvisor/pull/18314",
-          "https://github.com/gvisor/gvisor/pull/18314#pullrequestreview-6309125343",
-          "https://app.buildbuddy.io/invocation/7d511587-528b-4476-a348-bc7c8ad37bc3",
-          "https://github.com/tamird/gvisor/commit/cbdb6eafa"
+          "https://github.com/gvisor/gvisor/pull/18314#discussion_r4912200839"
         ],
-        "curatedAt": "2026-12-08T19:26:56.024310+00:00"
+        "curatedAt": "2026-12-08T19:26:56.024310+00:00",
+        "mergeable": "MERGEABLE"
       },
-      "head": "6b7c09e2dc78511152578e206ab6fa3b16436cb6",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
-        "baseHead": "6b7c09e2dc78511152578e206ab6fa3b16436cb6",
-        "url": "https://github.com/tamird/gvisor/commit/cbdb6eafa",
-        "title": "Review the #18314 clang-tidy amendment",
-        "summary": "Address Milan’s three comments on fail-fast tool resolution, temporary database placement, and the toolchain inputs comment.",
-        "body": "Linux Bash 5 confirmed the old script continued to info, cquery and database generation after a failed tool build; the amendment stops at the failed build. Bash syntax, diff checks and two independent reviews passed. The failure-path probe exits before allocating a temporary database.",
-        "reviewCommand": "git range-diff 6b7c09e2d^! cbdb6eafa^!",
-        "requestedAt": "2026-12-14T00:59:57.396495+00:00"
-      }
+      "head": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc"
     },
     {
       "id": "pr:18323",
@@ -151726,41 +151492,27 @@
       "title": "Accept output writers in Docker test helpers",
       "url": "https://github.com/google/gvisor/pull/18323",
       "group": "rbe",
-      "status": "Rebased writer amendment ready for review",
-      "head": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
+      "status": "Open; CI and reviews pending",
+      "head": "1feb3f3887a779dbe28d914b2eeb71f237910483",
       "ref": "delivery/runtime-output-writers",
-      "updatedAt": "2026-12-13T22:03:15.576Z",
-      "summary": "The rebased writer API preserves the partial output that master now returns from Exec and Logs on errors. Docker utility unit tests passed and the runtime runner library compiled. Independent review found no blocker.",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved Docker writer amendment published with DCO. Rebase notice posted; existing reviewer requests remain. Required checks are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "1feb3f3887a779dbe28d914b2eeb71f237910483",
-        "disposition": "Patch-equivalent refresh of the pending amendment on master 8d99577a6. The existing qualification evidence applies to unchanged affected inputs.",
+        "disposition": "Approved Docker writer amendment published with DCO. Rebase notice posted; existing reviewer requests remain. Required checks are running.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "nextAction": "After approval, update the PR with DCO and notify the existing reviewers.",
-        "recheckCondition": "Tamir's source approval or a current head change.",
-        "observedAt": "2026-12-14T01:11:17.629934+00:00",
+        "nextAction": "Follow exact-head CI and requested reviews.",
+        "recheckCondition": "Checks finish or review arrives.",
+        "observedAt": "2026-12-14T11:29:51.034295Z",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/e256d8aa-e171-4eea-b038-ea93d2242a6c",
-          "https://github.com/tamird/gvisor/commit/ddd7b1654",
-          "https://app.buildbuddy.io/invocation/59b52d58-9deb-4b83-b1dc-9e37fc2f61f5",
-          "https://github.com/tamird/gvisor/commit/1feb3f388"
+          "https://github.com/gvisor/gvisor/pull/18323",
+          "https://github.com/gvisor/gvisor/pull/18323#issuecomment-7697187199"
         ],
-        "mergeable": "CONFLICTING"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "1feb3f3887a779dbe28d914b2eeb71f237910483",
-        "baseHead": "2dfca26db3e30b441bb5a45134f0f0765d50de94",
-        "url": "https://github.com/tamird/gvisor/commit/1feb3f388",
-        "requestedAt": "2026-12-13T22:03:15.576Z",
-        "title": "Review the #18323 partial-output rebase",
-        "summary": "Preserve the captured bytes that master now returns on Docker exec and log errors. The Docker utility tests passed and the runtime runner library compiled.",
-        "body": "The amended writer wrappers return their captured output with the error. ExecTo still stops on a sink failure as in the approved writer change. The earlier PHP smoke applies to the prior source; this revision was checked with the existing unit test and consumer build. The proposed patch is identical on current master, and its affected qualification inputs are unchanged.",
-        "reviewCommand": "git range-diff 2dfca26db^! 1feb3f388^!"
+        "mergeable": "MERGEABLE"
       }
     },
     {
@@ -152031,24 +151783,23 @@
       "title": "Clone ID-mapped mount sources in the host namespace",
       "url": "https://github.com/google/gvisor/pull/18313",
       "group": "runtime",
-      "status": "Amendment ready for review",
-      "head": "81de4b4b0849a845ad322e981af1db3a6456475a",
-      "updatedAt": "2026-12-13T21:08:33.345Z",
-      "summary": "The complete replacement 793270a4a addresses all three new review threads. The six systrap ID-mapped mount groups and the mount-table parser test passed on AMD64, ARM64, and AMD64 cgo. The upstream head remains 81de4b4b0.",
+      "status": "Open; CI and reviews pending",
+      "head": "7146cb3d40763b013a4790ca78a57093177b4663",
+      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "summary": "Approved protected-mount replacement published with DCO. Three new review findings answered; Ayush requested. Required checks are running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "793270a4a35f180e3dde52f331810ec7e946ba2d",
-        "nextAction": "After Tamir approves the replacement, update #18313, reply to the three reviewer threads, and re-request review.",
-        "recheckCondition": "Tamir's source decision on 793270a4a. Approval of c31a9801c4 applies to the earlier revision.",
+        "sourceHead": "7146cb3d40763b013a4790ca78a57093177b4663",
+        "nextAction": "Follow the exact-head checks and Ayush's response; address any new finding.",
+        "recheckCondition": "Checks finish, review arrives, or mergeability changes.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/793270a4a3",
-          "https://app.buildbuddy.io/invocation/1be668c2-b0e7-4860-8312-4bf78810f475",
-          "https://app.buildbuddy.io/invocation/2a447473-93aa-4231-b90d-a5cc0f829721",
-          "https://app.buildbuddy.io/invocation/c8cdbabd-2a5a-4436-89dc-c6bae1d46e2e"
+          "https://github.com/gvisor/gvisor/pull/18313",
+          "https://github.com/gvisor/gvisor/pull/18313#discussion_r4912169171"
         ],
-        "observedAt": "2026-12-13T21:08:33.345Z",
-        "disposition": "The complete replacement 793270a4a addresses all three new review threads. The six systrap ID-mapped mount groups and the mount-table parser test passed on AMD64, ARM64, and AMD64 cgo. The upstream head remains 81de4b4b0.",
-        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR."
+        "observedAt": "2026-12-14T11:29:51.034295Z",
+        "disposition": "Approved protected-mount replacement published with DCO. Three new review findings answered; Ayush requested. Required checks are running.",
+        "userDirection": "Reuse #18313 for the safer replacement; do not close it or open a duplicate PR.",
+        "mergeable": "MERGEABLE"
       },
       "evidence": [
         {
@@ -152171,7 +151922,7 @@
           "approvedAt": "2026-12-13T19:52:22.751359+00:00"
         }
       ],
-      "recheckCondition": "Terminal mount qualification or new review feedback.",
+      "recheckCondition": "Checks finish, review arrives, or mergeability changes.",
       "links": [
         {
           "label": "Fork-only review candidate",
@@ -152193,19 +151944,7 @@
           "label": "Baseline create-time probe",
           "url": "https://app.buildbuddy.io/invocation/e0732c72-cebb-49e8-b212-df87d30dd3ef"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "793270a4a35f180e3dde52f331810ec7e946ba2d",
-        "baseHead": "81de4b4b0849a845ad322e981af1db3a6456475a",
-        "url": "https://github.com/tamird/gvisor/commit/793270a4a",
-        "title": "Review the complete #18313 amendment",
-        "summary": "Review the exact replacement for #18313. AMD64, ARM64, and AMD64 cgo systrap checks passed.",
-        "body": "The amendment duplicates the polling descriptor with close-on-exec, captures all source trees before staging, and retains covering mounts through the gofer's final clone. A mount-table snapshot rejects sources when coverage may be incomplete. This conservative check can also reject a source directory when an unrelated unbindable mount shares its containing mount.",
-        "reviewCommand": "git range-diff 81de4b4b08^! 793270a4a3^!",
-        "requestedAt": "2026-12-13T21:08:33.345Z"
-      }
+      ]
     },
     {
       "id": "pr:18342",
@@ -152213,43 +151952,25 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "2630086f43a9ee509d48acf1ebf706494e95d796",
+      "head": "81d8d9ec16c6a626641d950ce5b4485fd33caecb",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Released Buildifier amendment ready for review",
-      "updatedAt": "2026-12-13T21:56:55.806Z",
-      "summary": "The candidate replaces the fork-only Buildifier launcher patch with 10.3.0.1. It preserves the warning policy and updates the relocated TLDK setting references. The Starlark test passed, as did the license audit and plugin target analysis on equivalent inputs.",
+      "status": "Open; CI and reviews pending",
+      "updatedAt": "2026-12-14T11:30:46.450060Z",
+      "summary": "Approved Buildifier 10.3.0.1 amendment rebased over master’s pkg/pinring removal. The dead declaration was dropped; focused Starlark format passed. PR is mergeable with DCO, and exact-head CI is running.",
       "followup": {
         "owner": "root",
-        "sourceHead": "48d02b9790977db023c5862db07522c4797c899a",
-        "nextAction": "After source approval, update #18342 and verify reviewer requests. Reconcile plugin path references in whichever of #18342 and #18631 lands second.",
-        "recheckCondition": "Tamir's exact approval, or #18631 lands.",
+        "sourceHead": "81d8d9ec16c6a626641d950ce5b4485fd33caecb",
+        "nextAction": "Follow First Pass #5662 and existing Etienne/Fvoznika/Ryan review requests; reconcile plugin paths if #18631 lands.",
+        "recheckCondition": "Checks finish, review arrives, or #18631 lands.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/48209173831",
-          "https://github.com/keith/buildifier-prebuilt/pull/182",
-          "https://github.com/tamird/gvisor/commit/cffa64098",
-          "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
-          "https://app.buildbuddy.io/invocation/d38922bb-8c9b-4728-8470-cd3f4a00be5d",
-          "https://app.buildbuddy.io/invocation/5265e94a-0b85-4f23-bd58-e13e89040bc4",
-          "https://app.buildbuddy.io/invocation/f5b8ad6c-74dc-45fa-9897-5b773ba2cba1",
-          "https://github.com/tamird/gvisor/commit/48d02b979"
+          "https://github.com/gvisor/gvisor/pull/18342",
+          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586"
         ],
-        "observedAt": "2026-12-14T01:17:45.826176+00:00",
-        "disposition": "Existing amendment refreshed on master 8d99577a6. The patch and its Starlark qualification inputs are identical.",
-        "mergeable": "CONFLICTING"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "48d02b9790977db023c5862db07522c4797c899a",
-        "baseHead": "2630086f43a9ee509d48acf1ebf706494e95d796",
-        "url": "https://github.com/tamird/gvisor/commit/48d02b979",
-        "requestedAt": "2026-12-13T21:56:55.806Z",
-        "title": "Review the #18342 released Buildifier amendment",
-        "summary": "Use the released launcher fix and remove the local patch. Starlark lint passed; TLDK analysis and all 228 license entries passed on equivalent inputs.",
-        "body": "The update uses Buildifier 10.3.0.1, applies its formatting, and defers the new make-location warning to preserve the current lint policy. The fix command retains only filename patterns used here. The rebase updates the TLDK setting labels for the relocated package. The final shell-only filename cleanup passed a syntax check.",
-        "reviewCommand": "git range-diff 2630086f4^! 48d02b979^!"
+        "observedAt": "2026-12-14T11:30:46.450060Z",
+        "disposition": "Approved Buildifier 10.3.0.1 amendment rebased over master’s pkg/pinring removal. The dead declaration was dropped; focused Starlark format passed. PR is mergeable with DCO, and exact-head CI is running.",
+        "mergeable": "MERGEABLE"
       }
     },
     {
