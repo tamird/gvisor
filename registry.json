@@ -23300,7 +23300,7 @@
         "owner": "external_sweeps",
         "sourceHead": "1c68399f13aa2e1e4c07a4ca474a31cb88e7b4f6",
         "reviewedAt": "2026-10-12T09:30:07.698385+00:00",
-        "nextAction": "Preserve original approved 1c683 and its evidence; follow the delivered cleanup refinement in #15926.",
+        "nextAction": "Complete. #15926 merged as 7ee7168d2; retain the original benchmark evidence with its source.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1c68399f13aa2e1e4c07a4ca474a31cb88e7b4f6",
           "https://github.com/google/gvisor/pull/15635",
@@ -23309,7 +23309,8 @@
           "https://github.com/tamird/gvisor/commit/9fdf194869755893419cbfb75dda597d7cc0f9b0",
           "https://app.buildbuddy.io/invocation/f6fb4e81-b218-47b3-914f-2b4450d4c534"
         ],
-        "observedAt": "2026-10-17T11:22:54.391522+00:00"
+        "observedAt": "2026-12-14T16:06:50.195716+00:00",
+        "recheckCondition": "Only a new independent TCP send regression."
       },
       "inactive": true
     },
@@ -26142,14 +26143,15 @@
       "followup": {
         "owner": "work_map_current",
         "sourceHead": "befdfe4a63044b5f58dd937b0cec296093826266",
-        "observedAt": "2026-10-20T04:02:18.367649+00:00",
+        "observedAt": "2026-12-14T16:06:50.195716+00:00",
         "disposition": "Approved formatter amendment delivered; proposal retained as lineage",
-        "nextAction": "Follow current-head #15868 checks/imports in the existing sweep. No repeated amendment, contributor question or formatter validation.",
+        "nextAction": "Complete. #15868 merged as 727417a0c; retain this branch as historical lineage.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15868",
           "https://github.com/tamird/gvisor/commit/56ea17b50b277dedf98974be0228306313633446",
           "https://github.com/google/gvisor/actions/runs/39365307402/job/118440688314"
-        ]
+        ],
+        "recheckCondition": "Only a new Go import-check regression."
       },
       "evidence": [
         {
@@ -35426,13 +35428,14 @@
       "followup": {
         "owner": "work_map_current",
         "sourceHead": "f3afdd452329cd0ffe5b09f35aa7a9073aae34b8",
-        "observedAt": "2026-10-22T10:14:21.290429+00:00",
+        "observedAt": "2026-12-14T16:06:50.195716+00:00",
         "disposition": "Approved amendment delivered",
-        "nextAction": "Follow #15337; no repeated proposal question or publication.",
+        "nextAction": "Complete. #15337 closed after the BCR libbpf header replacement landed in #16194.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f3afdd452329cd0ffe5b09f35aa7a9073aae34b8",
           "https://github.com/google/gvisor/pull/15337"
-        ]
+        ],
+        "recheckCondition": "Only a new BPF header regression."
       },
       "inactive": true
     },
@@ -35599,13 +35602,14 @@
       "followup": {
         "owner": "work_map_current",
         "sourceHead": "c6748cd7287f0cb674d0781ecf914ebf340940cd",
-        "observedAt": "2026-10-22T10:14:21.290429+00:00",
+        "observedAt": "2026-12-14T16:06:50.195716+00:00",
         "disposition": "Approved amendment delivered",
-        "nextAction": "Follow #15868; no repeated proposal question or publication.",
+        "nextAction": "Complete. #15868 merged as 727417a0c; retain this branch as historical lineage.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c6748cd7287f0cb674d0781ecf914ebf340940cd",
           "https://github.com/google/gvisor/pull/15868"
-        ]
+        ],
+        "recheckCondition": "Only a new Go import-check regression."
       },
       "inactive": true
     },
@@ -59524,8 +59528,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T16:04:36.847414+00:00",
-        "disposition": "AMD64 and ARM64 TCP units and end-to-end tests passed at 3666c699af. On AMD64, 24 matched pairs for the stable unbatched software-GSO variants showed no significant difference with RACK on or off. Same-source batched differences reached 11.4%; no batched A/B was run.",
+        "observedAt": "2026-12-14T16:06:50.195716+00:00",
+        "disposition": "The test-only control on current master distinguishes the fix: the partial-write cases report two initial route errors instead of one. The candidate’s AMD64 and ARM64 suites passed, and benchstat found no significant difference across the two stable unbatched software-GSO variants. Batched A/B remains open.",
         "nextAction": "Keep the validated fork candidate and reuse the unbatched result. Admit a changed batched measurement setup before another comparison, and keep full network performance and exact source review open.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
@@ -59539,7 +59543,8 @@
           "https://app.buildbuddy.io/invocation/832c1d19-a21e-4fc9-b128-82d15569e980",
           "https://app.buildbuddy.io/invocation/141bb7b6-d554-4d9c-a084-c75e7a78d88a",
           "https://app.buildbuddy.io/invocation/e3bb3a33-44c7-4e84-bc89-c98f22cfb27e",
-          "https://app.buildbuddy.io/invocation/04cde501-fd2b-44fc-8b26-f743555fa4d6"
+          "https://app.buildbuddy.io/invocation/04cde501-fd2b-44fc-8b26-f743555fa4d6",
+          "https://app.buildbuddy.io/invocation/50e6302a-c229-4717-8bb2-e23e9ea64da0"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
