@@ -59488,17 +59488,17 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "group": "runtime",
-      "ref": "review/tcp-partial-gso-assertions",
-      "head": "ecae1badc0b76b54f83b691f59f913ff77041e04",
+      "ref": "qualification/tcp-partial-gso-current-master",
+      "head": "3666c699af6ae1698adc3d47756765d1ab2c8624",
       "title": "Account for the bytes a TCP software GSO send actually emitted",
       "summary": "When a link accepts only the first wire packet of an aggregate, TCP accounts for all three as sent. The correction advances send state only over accepted bytes and keeps the remaining packets available for retry.",
-      "url": "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
+      "url": "https://github.com/tamird/gvisor/commit/3666c699af6ae1698adc3d47756765d1ab2c8624",
       "refinement": {
         "before": {
-          "head": "2315c94dd5b268f5329d89c763123c5df8219cc3"
+          "head": "ecae1badc0b76b54f83b691f59f913ff77041e04"
         },
         "after": {
-          "head": "ecae1badc0b76b54f83b691f59f913ff77041e04"
+          "head": "3666c699af6ae1698adc3d47756765d1ab2c8624"
         }
       },
       "evidence": [
@@ -59523,14 +59523,14 @@
           "url": "https://github.com/tamird/gvisor/compare/073cc1427aa2125c7f0bd98e3255197e2a16c42e...ecae1badc0b76b54f83b691f59f913ff77041e04"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "status": "Contributor approval retained; waiting for prerequisites",
+      "updatedAt": "2026-12-14T16:09:04.839908+00:00",
+      "status": "Ready for source review; batched performance pending",
       "followup": {
         "owner": "root",
-        "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T16:06:50.195716+00:00",
+        "sourceHead": "3666c699af6ae1698adc3d47756765d1ab2c8624",
+        "observedAt": "2026-12-14T16:09:04.839908+00:00",
         "disposition": "The test-only control on current master distinguishes the fix: the partial-write cases report two initial route errors instead of one. The candidate’s AMD64 and ARM64 suites passed, and benchstat found no significant difference across the two stable unbatched software-GSO variants. Batched A/B remains open.",
-        "nextAction": "Keep the validated fork candidate and reuse the unbatched result. Admit a changed batched measurement setup before another comparison, and keep full network performance and exact source review open.",
+        "nextAction": "Review the port while batched performance remains open. Hold upstream publication until the performance gate is met.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59548,16 +59548,28 @@
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "review/tcp-partial-gso-assertions",
-          "head": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-          "observedAt": "2026-11-17T19:58:26.701914+00:00",
+          "ref": "qualification/tcp-partial-gso-current-master",
+          "head": "3666c699af6ae1698adc3d47756765d1ab2c8624",
+          "observedAt": "2026-12-14T16:09:04.839908+00:00",
           "state": "present",
           "canonicalPRs": [],
           "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "A concrete change addresses batched timing variance or the production candidate changes."
+        "recheckCondition": "Source review arrives or a changed measurement setup passes the batched stability control."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "3666c699af6ae1698adc3d47756765d1ab2c8624",
+        "baseHead": "6af78b975060f4c9eb7371faab92cab81a1fbd2e",
+        "url": "https://github.com/tamird/gvisor/commit/3666c699af6ae1698adc3d47756765d1ab2c8624",
+        "requestedAt": "2026-12-14T16:09:04.839908+00:00",
+        "title": "Review the TCP partial software-GSO port",
+        "reviewCommand": "git range-diff ecae1badc^! 3666c699af^!",
+        "summary": "Review the port onto current gVisor after the overlapping TCP segmentation change #17960 landed.",
+        "body": "AMD64 and ARM64 TCP suites passed. The test-only baseline failed the partial-write cases as expected. Benchstat found no significant difference in two stable unbatched variants. Batched measurements remain open and gate upstream publication."
       }
     },
     {
