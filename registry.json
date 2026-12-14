@@ -140728,6 +140728,57 @@
       }
     },
     {
+      "id": "branch:checklocks-evaluated-boolean-loads",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/checklocks-evaluated-boolean-loads",
+      "head": "c5458975a406bd4751a2c571cf88ecdd83f2cfc5",
+      "url": "https://github.com/tamird/gvisor/commit/c5458975a406bd4751a2c571cf88ecdd83f2cfc5",
+      "updatedAt": "2026-12-14T16:44:43.115854+00:00",
+      "title": "Track repeated branches on an evaluated Boolean load",
+      "status": "Ready for contributor review",
+      "summary": "Keep the identity of an evaluated Boolean at a join so a later branch can establish its value again and correlate a lock with its guarded use.",
+      "evidence": [
+        {
+          "label": "Exact fixture passes on both target architectures",
+          "url": "https://app.buildbuddy.io/invocation/d4dc0344-c232-4114-8b86-ae26da57fcec"
+        },
+        {
+          "label": "Same fixture fails with the existing checker",
+          "url": "https://app.buildbuddy.io/invocation/29a26ef1-a206-45cc-a634-09be64fd5ef0"
+        },
+        {
+          "label": "Gofer integration clears the starting dentry diagnostic",
+          "url": "https://app.buildbuddy.io/invocation/c7de3429-f4a4-484a-a8b9-ff726ccaf481"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "c5458975a406bd4751a2c571cf88ecdd83f2cfc5",
+        "observedAt": "2026-12-14T16:44:43.115854+00:00",
+        "disposition": "The fixture distinguishes the current checker from the fix on AMD64 and ARM64. Independent review found no blocking issues. Broader Gofer caller enforcement still reports indexed metadata lock releases.",
+        "nextAction": "Open a standalone PR after approval. Continue the indexed-release analysis separately.",
+        "recheckCondition": "Tamir approves the patch or the source changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/d4dc0344-c232-4114-8b86-ae26da57fcec",
+          "https://app.buildbuddy.io/invocation/29a26ef1-a206-45cc-a634-09be64fd5ef0",
+          "https://app.buildbuddy.io/invocation/c7de3429-f4a4-484a-a8b9-ff726ccaf481"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "c5458975a406bd4751a2c571cf88ecdd83f2cfc5",
+        "baseHead": "6af78b975060f4c9eb7371faab92cab81a1fbd2e",
+        "url": "https://github.com/tamird/gvisor/commit/c5458975a406bd4751a2c571cf88ecdd83f2cfc5",
+        "requestedAt": "2026-12-14T16:44:43.115854+00:00",
+        "title": "Track repeated branches on an evaluated Boolean load",
+        "summary": "Open a standalone Checklocks PR? The regression fixture fails with the existing checker and passes on AMD64 and ARM64 with the fix.",
+        "body": "Keep the identity of an evaluated Boolean at a join so a later branch can establish its value again and correlate a lock with its guarded use."
+      }
+    },
+    {
       "id": "branch:checklocks-kernfs-create",
       "type": "branch",
       "repo": "tamird/gvisor",
