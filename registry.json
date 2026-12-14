@@ -53404,7 +53404,7 @@
       "number": 16589,
       "group": "release",
       "ref": "review/licensecheck-builder-bazel",
-      "head": "f4791f772f73f7d02332d20aaef2f40aa9177c97",
+      "head": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
       "title": "Run license queries in the selected Bazel environment",
       "url": "https://github.com/google/gvisor/pull/16589",
       "evidence": [
@@ -53473,9 +53473,9 @@
           "url": "https://github.com/tamird/gvisor/commit/fb7bb85ae"
         }
       ],
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-14T22:10:52.779179+00:00",
       "status": "open",
-      "summary": "Published the change to run all three module queries through the selected Bazel command.",
+      "summary": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
       "refinement": {
         "before": {
           "head": "fb7bb85aefa9f128224ff9f536f95b856f99f621"
@@ -53487,9 +53487,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
-        "observedAt": "2026-12-08T09:24:56.641Z",
-        "disposition": "First Pass 4431 passed on the published rebase. DCO is green and the rebase notice is posted.",
-        "nextAction": "Root follows existing maintainer review and import.",
+        "observedAt": "2026-12-14T22:10:52.779179+00:00",
+        "disposition": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
+        "nextAction": "Follow maintainer review. Use the single-environment Bazel path in #16589 for the dependency-license workflow migration. #18332 also changes the module query path, so reconcile it with #16589 before dropping the Make entry point.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8cf81d364",
           "https://github.com/tamird/gvisor/actions/runs/42009758023/artifacts/13405339592",
@@ -53529,7 +53529,7 @@
           "https://github.com/gvisor/gvisor/pull/16589#issuecomment-7510423934"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive feedback, changed head, or import.",
+        "recheckCondition": "A maintainer reviews, either PR changes head, or either dependency lands.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -151962,20 +151962,20 @@
       "title": "Compare NVIDIA driver ABIs using declared source archives",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/18332",
-      "head": "3386374c941a10399f7ede61f5bd734b50632cf3",
+      "head": "323a56c31ce792445b33856594799f5ab1058a21",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-14T22:08:25.246435+00:00",
+      "updatedAt": "2026-12-14T22:10:52.779179+00:00",
       "status": "open",
-      "summary": "The prepared amendment adds the source archive and license catalog entry for 570.211.01, introduced on master by #18329. Exact-candidate license verification and LLVM RBE ABI parity passed. Independent review found no blockers.",
+      "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
-        "nextAction": "Tamir reviews 8d8b0adc4. Root verifies the public head and publishes the approved amendment.",
-        "recheckCondition": "Exact amendment approval, new review feedback, or public head change.",
-        "stage": "Ready for amendment review",
-        "curatedAt": "2026-12-14T22:08:25.246435+00:00",
+        "sourceHead": "323a56c31ce792445b33856594799f5ab1058a21",
+        "nextAction": "Follow public CI and outstanding maintainer reviews.",
+        "recheckCondition": "Exact-head public CI completes, a reviewer responds, or the head changes.",
+        "stage": "Amendment delivered",
+        "curatedAt": "2026-12-14T22:10:52.779179+00:00",
         "observedAt": "2026-12-09T11:33:16Z",
-        "disposition": "The prepared amendment adds the source archive and license catalog entry for 570.211.01, introduced on master by #18329. Exact-candidate license verification and LLVM RBE ABI parity passed. Independent review found no blockers."
+        "disposition": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested."
       },
       "evidence": [
         {
@@ -152041,9 +152041,13 @@
         {
           "label": "Exact-candidate license catalog verification",
           "url": "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2"
+        },
+        {
+          "label": "Amendment notice",
+          "url": "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7715575816"
         }
       ],
-      "recheckCondition": "Exact amendment approval, new review feedback, or public head change.",
+      "recheckCondition": "Exact-head public CI completes, a reviewer responds, or the head changes.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -152055,19 +152059,24 @@
           "outcome": "delivered",
           "at": "2026-12-09T11:33:16Z",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18332#discussion_r4855790801"
+        },
+        {
+          "kind": "amendment",
+          "status": "delivered",
+          "baseHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
+          "head": "8d8b0adc4b8cb114667533a0e7b550d054b582d4",
+          "url": "https://github.com/tamird/gvisor/commit/8d8b0adc4",
+          "requestedAt": "2026-12-14T22:08:25.246435+00:00",
+          "title": "Add the NVIDIA 570.211.01 source pin to #18332",
+          "summary": "Approve amending #18332 with the newly required driver pin?",
+          "body": "The candidate adds the archive, checksum and license entries for 570.211.01. License verification and the driver ABI parity test passed. Independent review found no blockers.\n\n```sh\ngit range-diff 3386374c9^! 8d8b0adc4^!\n```\n\nhttps://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2\nhttps://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c",
+          "publishedHead": "323a56c31ce792445b33856594799f5ab1058a21",
+          "approvalOutcome": "approved",
+          "outcome": "delivered",
+          "at": "2026-12-14T22:10:52.779179+00:00",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7715575816"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "3386374c941a10399f7ede61f5bd734b50632cf3",
-        "head": "8d8b0adc4b8cb114667533a0e7b550d054b582d4",
-        "url": "https://github.com/tamird/gvisor/commit/8d8b0adc4",
-        "requestedAt": "2026-12-14T22:08:25.246435+00:00",
-        "title": "Add the NVIDIA 570.211.01 source pin to #18332",
-        "summary": "Approve amending #18332 with the newly required driver pin?",
-        "body": "The candidate adds the archive, checksum and license entries for 570.211.01. License verification and the driver ABI parity test passed. Independent review found no blockers.\n\n```sh\ngit range-diff 3386374c9^! 8d8b0adc4^!\n```\n\nhttps://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2\nhttps://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c"
-      }
+      ]
     },
     {
       "id": "branch:packet-ring-standard-atomics",
