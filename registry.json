@@ -74754,13 +74754,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/rack-checkpoint-recovery",
-      "head": "a2ded528ade0f76a5c9754ed12555cab08bd2973",
+      "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
       "title": "Preserve RACK loss detection across TCP restore",
-      "url": "https://github.com/tamird/gvisor/commit/a2ded528a",
+      "url": "https://github.com/tamird/gvisor/commit/9fff59bb8",
       "group": "runtime",
-      "status": "Candidate qualified in focused test",
+      "status": "Source review requested",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "On master, the RACK restore fixture fails because no repair is sent at the saved reorder deadline. The one-commit replacement restores the timer and SACK ranges. The focused TCP migration test passes with the change.",
+      "summary": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74793,10 +74793,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "cb91e9b69e4793a684251ea5af61b891b22b6cc1",
-        "observedAt": "2026-12-14T11:09:10.328165+00:00",
-        "disposition": "On master, the RACK restore fixture fails because no repair is sent at the saved reorder deadline. The one-commit replacement restores the timer and SACK ranges. The focused TCP migration test passes with the change.",
-        "nextAction": "Complete source review and affected NoGo checks, then present the one-commit replacement for publication review.",
+        "sourceHead": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
+        "observedAt": "2026-12-14T11:11:35.881056+00:00",
+        "disposition": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
+        "nextAction": "Tamir reviews the replacement while root checks the save/restore performance impact.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a2ded528a",
           "https://github.com/tamird/gvisor/commit/12bdd02c2",
@@ -74804,7 +74804,9 @@
           "https://github.com/gvisor/gvisor/commit/aaf92ecf2",
           "https://github.com/tamird/gvisor/commit/cb91e9b69",
           "https://app.buildbuddy.io/invocation/dc20554c-dc23-4945-a3b8-d50583f455fc",
-          "https://app.buildbuddy.io/invocation/c71a55e8-c33a-44b8-98b8-2425ef23c3bb"
+          "https://app.buildbuddy.io/invocation/c71a55e8-c33a-44b8-98b8-2425ef23c3bb",
+          "https://github.com/tamird/gvisor/commit/9fff59bb8",
+          "https://app.buildbuddy.io/invocation/3b8056d9-a965-4834-ad30-7afd61d916c7"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74818,7 +74820,26 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Source review and NoGo result, or a new master change."
+        "recheckCondition": "Source decision or controlled performance result."
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0",
+        "url": "https://github.com/tamird/gvisor/commit/9fff59bb8",
+        "title": "Review RACK restore after the landed TCP fix",
+        "summary": "The new RACK migration test fails on landed master and passes with the one-commit fix. Both affected NoGo targets pass. Independent source review found no blocker.",
+        "body": "The candidate preserves the saved RACK reordering deadline and SACK ranges after #18325. The new test checks packet timing and prevents replay of selectively acknowledged data. Checkpoint performance qualification remains open.",
+        "reviewCommand": "git show --stat 9fff59bb8",
+        "requestedAt": "2026-12-14T11:11:35.881056+00:00"
+      },
+      "refinement": {
+        "before": {
+          "head": "a2ded528ade0f76a5c9754ed12555cab08bd2973"
+        },
+        "after": {
+          "head": "9fff59bb86a5c5e59f1cf6ff1eb84441c0e729d0"
+        }
       }
     },
     {
