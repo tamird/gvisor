@@ -152356,8 +152356,8 @@
           "state": "The us-west1-a L4 Spot worker booted and registered. BuildBuddy assigned the CUDA test action to it. Remote input downloads timed out before the test started. Bazel reported NO STATUS for the test.",
           "quota": "G2 standard-4 is offered in us-central1-a/b/c and us-west1-a/b/c. Both regions reported one available Spot L4 quota. No instances or persistent disks were present.",
           "image": "The pinned Ubuntu 24.04 GCE image v20261210 is READY. Noble Updates metadata lists NVIDIA userspace 580.196.07-0ubuntu0.24.04.1 and a matching GCE kernel module package for 7.0.0-1021-gcp. The exact driver ABI is supported by pilot source ebf59c2a98. The booted kernel of the pinned image remains unverified.",
-          "nextAction": "Diagnose private-worker connectivity to the BuildBuddy content store, then verify a small input transfer before another CUDA smoke.",
-          "recheckCondition": "A verified change or new evidence addressing the content-store connection timeouts.",
+          "nextAction": "Cloud Monitoring recorded peak TCP port usage of 64 against 64 allocated ports at 00:07Z and 00:08Z, overlapping the input-fetch failures. TCP drop counts were unavailable. For the next bounded Spot preflight, raise the temporary NAT port allocation, capture NAT allocation errors, and verify a representative input transfer before the CUDA smoke.",
+          "recheckCondition": "A temporary NAT configuration with port headroom and a successful private-worker input transfer.",
           "references": [
             "https://docs.cloud.google.com/compute/docs/gpus/create-vm-with-gpus",
             "https://docs.cloud.google.com/compute/docs/images/os-details",
