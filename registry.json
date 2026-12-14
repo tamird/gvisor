@@ -59524,9 +59524,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-12-14T15:55:38.151365+00:00",
+        "observedAt": "2026-12-14T15:58:59.399471+00:00",
         "disposition": "TCP unit and end-to-end suites passed on AMD64 and ARM64 at candidate 3666c699af. ARM64 used c86404d2b1, which only carries the existing RBE configuration. Review corrected the oldest-segment timer during partial retransmission and kept restore under the manual test clock.",
-        "nextAction": "Reuse //test/benchmarks/tcp:tcp_benchmark with its software-GSO option. First supply iperf3, ip, tc and bc through a declared or existing worker image. Managed Firecracker admitted an unprivileged network namespace and exposed CPUs 0–5, but lacks those commands.",
+        "nextAction": "Consume the pinned same-source control of the existing netstack throughput benchmark with only its link mode changed to software GSO. The Firecracker admission smoke ran all four rows on CPUs 2–3 without external benchmark packages.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59535,7 +59535,8 @@
           "https://app.buildbuddy.io/invocation/b8f7619b-df9f-4ebe-ac9e-5265deae2396",
           "https://app.buildbuddy.io/invocation/862395ce-3762-45b6-bd2e-daf332f03318",
           "https://app.buildbuddy.io/invocation/962cfb5f-b164-47ef-a7f3-bd3f8ab5d1d5",
-          "https://app.buildbuddy.io/invocation/9a249c54-a3b4-49a9-9e5c-7d7bbc2fa829"
+          "https://app.buildbuddy.io/invocation/9a249c54-a3b4-49a9-9e5c-7d7bbc2fa829",
+          "https://app.buildbuddy.io/invocation/832c1d19-a21e-4fc9-b128-82d15569e980"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59548,7 +59549,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "A pinned image or Bazel setup supplies the four benchmark tools and admits the software-GSO workload."
+        "recheckCondition": "The current software-GSO A/A run completes or the benchmark source changes."
       }
     },
     {
@@ -140791,6 +140792,52 @@
       }
     },
     {
+      "id": "branch:checklocks-vfs-mount-ownership",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "group": "analysis",
+      "ref": "review/checklocks-vfs-mount-ownership",
+      "head": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+      "url": "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+      "updatedAt": "2026-12-14T15:58:59.399471+00:00",
+      "title": "Declare mountpoint lock ownership",
+      "status": "Ready for contributor review; stacked on #14343",
+      "summary": "Return the locked dentry even on lookup failure and make each caller's cleanup explicit.",
+      "evidence": [
+        {
+          "label": "VFS NoGo and unit tests",
+          "url": "https://app.buildbuddy.io/invocation/6525a558-967b-420e-b5ff-c3a30829d9b7"
+        },
+        {
+          "label": "Mount, mount-FD and pivot-root syscall tests",
+          "url": "https://app.buildbuddy.io/invocation/bd89024e-623c-426a-87dd-cd9ce0f1cddc"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+        "observedAt": "2026-12-14T15:58:59.399471+00:00",
+        "disposition": "Independent review verified exactly-once error cleanup and retained success ownership. VFS unit and NoGo checks and three systrap/directfs syscall targets passed.",
+        "nextAction": "After Tamir approves the child and #14343 lands, refresh and publish the mount ownership patch.",
+        "recheckCondition": "Contributor decision, #14343 merge, or changed source.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+          "https://app.buildbuddy.io/invocation/bd89024e-623c-426a-87dd-cd9ce0f1cddc"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+        "baseHead": "9bc667eafd1b328dc6eba5f8ea9a8bc2873aaeeb",
+        "url": "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+        "requestedAt": "2026-12-14T15:58:59.399471+00:00",
+        "title": "Declare mountpoint lock ownership",
+        "summary": "Review the VFS child of #14343. VFS units and NoGo passed, plus mount, mount-FD and pivot-root under systrap/directfs.",
+        "body": "Make the dentry lock and reference ownership uniform on success and failure. The child is queued for upstream publication after #14343 lands."
+      }
+    },
+    {
       "id": "pr:18042",
       "type": "pr",
       "repo": "google/gvisor",
@@ -140806,8 +140853,8 @@
       "followup": {
         "owner": "root",
         "disposition": "The declared LLVM stack built gofer NoGo, which then reported 44 distinct AMD64 source lines across gofer and its dependencies. The callback stack alone also retains the pgalloc and VFS findings.",
-        "nextAction": "Consume the mount, mount-FD and pivot-root qualification on the repaired LLVM overlay 9af76c26d0. The mount ownership changes build on #14343 and passed VFS NoGo and unit tests. Keep the already queued annotation patches separate.",
-        "recheckCondition": "Mount syscall run completes, a queued contract is approved, or #14343 changes.",
+        "nextAction": "Follow the standalone lock-contract and mount-ownership decisions. The VFS child passed unit, NoGo and three syscall targets and depends on #14343 for publication.",
+        "recheckCondition": "A precursor is approved or lands, #14343 changes, or new Checklocks evidence arrives.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
         "sourceHead": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
         "approvedSource": "e3e8c97d2dea9a243aea66bce3b2e88ffbd1a910",
@@ -141268,7 +141315,7 @@
           "provenance": "Exact delivery readback plus root exact lint terminal"
         },
         "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18042#discussion_r4833310058",
-        "observedAt": "2026-12-14T15:55:38.151365+00:00",
+        "observedAt": "2026-12-14T15:58:59.399471+00:00",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3934c228-7398-4cb7-92c1-7dca342f9289",
           "https://github.com/tamird/gvisor/commit/44b44758a",
@@ -141291,7 +141338,9 @@
           "https://app.buildbuddy.io/invocation/57de2ac8-d0e4-42d7-8846-c12cc5830d4a",
           "https://github.com/tamird/gvisor/commit/b326e5bd26",
           "https://app.buildbuddy.io/invocation/cc109ebf-b54c-4b5c-a9e2-ad4ae96b406b",
-          "https://app.buildbuddy.io/invocation/10e48fbf-0a79-465c-9c45-be868734f20c"
+          "https://app.buildbuddy.io/invocation/10e48fbf-0a79-465c-9c45-be868734f20c",
+          "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
+          "https://app.buildbuddy.io/invocation/bd89024e-623c-426a-87dd-cd9ce0f1cddc"
         ]
       },
       "settledReviews": [
