@@ -12903,59 +12903,10 @@
       "title": "Use netip for netfilter peer addresses",
       "url": "https://github.com/google/gvisor/pull/15321",
       "group": "tests",
-      "status": "open",
-      "summary": "Konstantin’s approval and the import are bound to the exact source. The sole prior request was to Nayana, who is on hiatus. Lucas is now requested.",
+      "status": "merged",
+      "summary": "Merged as 70b22cad3. The netfilter follow-up is open as #18343.",
       "updatedAt": "2026-12-08T20:47:05.610069+00:00",
       "number": 15321,
-      "followup": {
-        "owner": "root",
-        "disposition": "Konstantin approved the current head. The code checks are green and maintainer approval is pending. Parth, who added IPv6 iptables test coverage, was added as a native reviewer. Nayana and Lucas stay requested.",
-        "sourceHead": "649cb488563f25f2915fdf58cd7cfc079e521604",
-        "observedAt": "2026-12-08T20:47:05.610069+00:00",
-        "nextAction": "Root follows maintainer review. Open the approved netfilter follow-up after #15321 lands.",
-        "evidence": [
-          "https://github.com/google/gvisor/pull/15321#issuecomment-6286956687",
-          "https://github.com/google/gvisor/pull/15598#issuecomment-6306857960",
-          "https://github.com/google/gvisor/commit/a9e9db418362cc12913dd3e75fa26285653d1d16",
-          "https://github.com/tamird/gvisor/commit/f2a8ca99073d65942e559209b87c9be8606e5849",
-          "https://github.com/gvisor/gvisor/pull/17414",
-          "https://github.com/gvisor/gvisor/pull/15321",
-          "https://github.com/gvisor/gvisor/pull/15321",
-          "https://github.com/gvisor/gvisor/commit/5b986d1c4",
-          "https://github.com/tamird/gvisor/commit/649cb488563f25f2915fdf58cd7cfc079e521604"
-        ],
-        "recheckCondition": "New qualifying review, changed source/checks, or native merge.",
-        "currentDCOAudit": {
-          "number": 15321,
-          "head": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
-          "reviewDecision": "APPROVED",
-          "mergeable": "MERGEABLE",
-          "commitCount": 1,
-          "signedOff": false,
-          "dcoRuns": 0,
-          "dcoSuites": 0,
-          "activeImports": [
-            {
-              "number": 17414,
-              "head": "1b609d35c982abf69f4dd7a5c5b644f6d3041629",
-              "status": "open",
-              "body": null,
-              "sourceHead": "75bfe160127ff01c8c7394bb4984527077ed8bf2",
-              "sourceRevision": null
-            }
-          ],
-          "nextAction": "Preserve current imported revision; importing-owner coordination before any same-tree DCO rewrite. Missing app event alone would not supply the absent trailer.",
-          "observedAt": "2026-11-26T07:22:31.393956+00:00",
-          "requiredApp": 974774
-        },
-        "curatedAt": "2026-12-08T20:47:05.610069+00:00",
-        "historicalCuratedSource": "f2a8ca99073d65942e559209b87c9be8606e5849",
-        "dcoOnlyUpdate": {
-          "previousHead": "ffce4f68b8df1d3daaed2df410f0dc4951473dec",
-          "head": "649cb488563f25f2915fdf58cd7cfc079e521604",
-          "check": "SUCCESS"
-        }
-      },
       "reviewDecision": "APPROVED",
       "head": "649cb488563f25f2915fdf58cd7cfc079e521604",
       "evidence": [
