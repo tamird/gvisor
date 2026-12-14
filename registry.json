@@ -20780,11 +20780,15 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-14T19:24:02.469518+00:00",
+      "updatedAt": "2026-12-14T20:00:12.251610+00:00",
       "summary": "Public head f11f74a174 conflicts. Fork probe 10df21ecd1 preserves upstream's lazy SACK tree and uses the current GSO predicate; all four focused AMD64 TCP/SACK/RACK targets passed. The probe changes the scoreboard API relative to the previously measured API-preserving 7a2259894, which remains held on lossy throughput (−2.99% by benchstat; paired interval −5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
+        {
+          "label": "Fernando asks for a reviewable split",
+          "url": "https://github.com/gvisor/gvisor/pull/15634#issuecomment-7567083475"
+        },
         {
           "label": "Current-base fork probe 10df21ecd1",
           "url": "https://github.com/tamird/gvisor/commit/10df21ecd1"
@@ -20950,10 +20954,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Public #15634 still conflicts. Fork revision 7a2259894 is the previously measured, API-preserving patch rebased unchanged. Both architectures also passed the focused alternative repair; that variant is superseded. The measured patch remains held on lossy throughput (-2.99% by benchstat; paired interval -5.025% to +1.042%).",
+        "disposition": "Fernando requests a smaller review unit. Packet credit and RACK delivery observations are the two behaviors mixed by the current SACK walk. The throughput hold remains.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
-        "observedAt": "2026-12-07T05:57:19.152Z",
-        "nextAction": "Use 7a2259894 as the source reference. Resolve the observed loss-recovery throughput signal with a concrete changed implementation or measurement input before another timing study. Keep the standalone PacketImpact worker policy gate separate.",
+        "observedAt": "2026-12-14T20:00:12.251610+00:00",
+        "nextAction": "Check whether independent packet credit and RACK delivery changes can each preserve their invariants and existing test coverage before replying with a concrete split.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -20999,7 +21003,7 @@
           "https://github.com/tamird/gvisor/commit/7a2259894"
         ],
         "mergeable": "CONFLICTING",
-        "recheckCondition": "A concrete loss-recovery change or measurement-control defect, a public source change, or a changed PacketImpact worker prerequisite.",
+        "recheckCondition": "A runnable split is ready, or a concrete measurement-control change can resolve the throughput hold.",
         "implementationOwner": "approved_rebase_queue",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
@@ -41413,19 +41417,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/tcp-rack-min-rtt-compact",
-      "head": "6f995f57e427b642ab3463f48b3c56b3d01e867f",
+      "head": "9af6613c7721d85d6a18db9df69bbe4f193e6498",
       "title": "Age RACK measurements with compact metadata",
       "group": "runtime",
       "url": "https://github.com/google/gvisor/pull/16381",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:43.853615+00:00",
-      "summary": "The contributor-approved compact RACK minimum-RTT change is delivered as open, non-draft #16381 at 61e3e07fe20a314e214e5e31615315e3b72f6fb1 on current public 7bffefa. The prior ca492 approval carries the reviewed mechanical fixture correction; the former #15819 prerequisite has landed, and no contributor decision or source prerequisite remains.\n\nThe exact 5bf179 qualification carrier runs three full AMD64 TCP suites and three owning Nogo wrappers remotely and uncached. All nine required roots, including TestRACKInitialDSACKWindow, pass: 90 positive XML records and the one existing TestRACKDetectReorder skip, which explicitly states that reorder detection does not consider DSACK. Each analyzer log passes AMD64 and ARM64 checks. Four native phases exit zero; authenticated collection completes 5.896552 seconds after the last native phase. ARM64 coverage is analyzer-only; this run adds no race or performance result. The original failed qualification remains preserved.\n\nHistorical source-specific compact proposal and measurements:\n\nThe compact amendment preserves the reviewed path-minimum correction while replacing stored original payload size with a trim flag and reducing sender padding. Selected unit, packet and analyzer checks pass; matched layouts restore the baseline segment and sender heap classes. The new fixed comparison is independently verified, and neither aggregate confidence interval excludes zero. This does not establish equivalence or recovery benefit on lossy or changing paths. The earlier approved proposal remains unchanged. Compare the single commits with git range-diff 7e371d8acc^! ca492fef9^!. The contributor approved this exact compact amendment after reviewing its range-diff. The former #15819 landing gate is now satisfied.",
+      "updatedAt": "2026-12-14T20:00:12.251610+00:00",
+      "summary": "Rebased on master and migrated the upstream DSACK saturation test fixture to the sender RTT window. The public head is mergeable. TCP and RACK end-to-end suites and production NoGo passed before the fixture-only correction; the focused rerun passed the TCP unit suite and test NoGo.",
       "followup": {
         "owner": "root",
-        "sourceHead": "6f995f57e427b642ab3463f48b3c56b3d01e867f",
-        "observedAt": "2026-12-13T23:50:58.976Z",
-        "disposition": "The fork rebase keeps master’s GSO changes and adapts the existing reordering-window saturation fixture. TCP unit, NoGo and ACK-timing gates passed. TestRACKWithWindowFull passed three isolated runs, but failed twice in the full RACK suite on candidate sources; the full suite on master passed once. A diagnostic build with the same one-second assertion and packet logging passed its full suite, so the extra packet remains unclassified. Three additional full-suite runs with packet diagnostics passed. The failing runs are retained and the packet remains unclassified.",
-        "nextAction": "Wait for a changed input or a failure with packet evidence. Reuse the existing diagnostic source rather than repeating unchanged runs.",
+        "sourceHead": "9af6613c7721d85d6a18db9df69bbe4f193e6498",
+        "observedAt": "2026-12-14T20:00:12.251610+00:00",
+        "disposition": "Rebased on master and migrated the upstream DSACK saturation test fixture to the sender RTT window. The public head is mergeable. TCP and RACK end-to-end suites and production NoGo passed before the fixture-only correction; the focused rerun passed the TCP unit suite and test NoGo.",
+        "nextAction": "Follow new-head CI and the existing Etienne and nybidari review requests.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16381",
           "https://app.buildbuddy.io/invocation/8c0d10f2-a563-422c-895f-038ad5bbf29d",
@@ -41442,10 +41446,13 @@
           "https://app.buildbuddy.io/invocation/6a635f8d-7a5e-4bd4-a019-a8442f76b307",
           "https://app.buildbuddy.io/invocation/9d4f3744-778f-4ea5-a05a-bb3fd471a224",
           "https://app.buildbuddy.io/invocation/4e3a1594-895b-42b6-abe4-7c5b2e900d04",
-          "https://app.buildbuddy.io/invocation/9d56d3da-45cb-4603-963c-ca1cd2073a49"
+          "https://app.buildbuddy.io/invocation/9d56d3da-45cb-4603-963c-ca1cd2073a49",
+          "https://app.buildbuddy.io/invocation/140067db-3760-4a8d-b26d-e24642fa49a2",
+          "https://app.buildbuddy.io/invocation/4d4c084b-91e3-4b93-9087-8e1957b64ffd",
+          "https://github.com/gvisor/gvisor/pull/16381#issuecomment-7712087225"
         ],
-        "mergeable": "CONFLICTING",
-        "recheckCondition": "A repeated failure with captured packet details, or a native head change.",
+        "mergeable": "MERGEABLE",
+        "recheckCondition": "CI finishes, reviewer feedback changes, or the native head changes.",
         "candidateHead": "de3d1afad594238ff1a1ede192748648bbacc61a"
       },
       "evidence": [
