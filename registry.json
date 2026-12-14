@@ -49863,7 +49863,7 @@
         "sourceHead": "0487b60f71ac65b47f3b1a1e3ffa313e1766c242",
         "mergeable": "MERGEABLE",
         "disposition": "Merged as 9741b7007. The public freestanding rule is available.",
-        "nextAction": "Follow #17067 validation and any private import result.",
+        "nextAction": "The dependent systrap stub change #17067 landed as c503a9f53. Recheck if maintainers report a private toolchain integration issue.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16522",
           "https://github.com/tamird/gvisor/commit/4e034130e",
@@ -50970,7 +50970,7 @@
         "sourceHead": "005743727b3d80d373085133b5da9cd906cc9d7c",
         "observedAt": "2026-11-05T21:05:26.208344Z",
         "disposition": "Approved patch delivered as #17067.",
-        "nextAction": "Follow #17067 for upstream review. The existing GNU offset generator already works with this native producer.",
+        "nextAction": "Delivery complete. #17067 landed as c503a9f53.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/dfd4d477424bd6172344728a125ae8737fb68992",
           "https://github.com/tamird/gvisor/commit/7c9ca1cc770df6e5af0a5f0ee86c05475554c0fb",
@@ -151376,7 +151376,7 @@
       "title": "Give the mount options test a tmpfs backing filesystem",
       "url": "https://github.com/tamird/gvisor/commit/877f4485c",
       "summary": "A remote worker can put the temporary directory on overlayfs. That makes the plain-directory assertion wrong and prevents the test overlay from using that directory as its upper layer. Mount tmpfs before checking both paths.",
-      "status": "Published as gVisor #18260",
+      "status": "Merged as gVisor #18260",
       "updatedAt": "2026-12-06T23:32:55.254Z",
       "links": [
         {
@@ -151391,12 +151391,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "bfd54d4bd5626f8bd71150688548d1e3e741a14e",
-        "nextAction": "Follow substantive maintainer feedback on #18260; incorporate the fix into the maintained RBE matrix after it lands.",
+        "nextAction": "Reuse the refreshed hermetic RBE base on the next affected qualification.",
         "recheckCondition": "Head or required check changes, maintainer feedback, or merge.",
         "curatedAt": "2026-12-06T22:41:14.568Z",
         "stage": "Published",
         "observedAt": "2026-12-06T23:32:55.254Z",
-        "disposition": "#18260 is mergeable and First Pass passed on this head. Maintainer review is pending.",
+        "disposition": "#18260 merged as a65504f91. The published hermetic RBE base carries the patch unchanged at https://github.com/tamird/gvisor/commit/bb8097a18. The affected file matches upstream.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18260",
           "https://buildkite.com/gvisor/first-pass/builds/4174"
