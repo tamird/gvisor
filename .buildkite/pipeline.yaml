@@ -391,7 +391,7 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":lock: System call tests (lockdep, AMD64)"
-    command: make TARGETS=//test:lockdep_syscalls syscall-tests
+    command: make TARGETS='//test:lockdep_syscalls //test:lockdep_syscall_binaries' syscall-tests
     parallelism: 20
     agents:
       arch: "amd64"
