@@ -153169,6 +153169,52 @@
           "url": "https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137"
         }
       ]
+    },
+    {
+      "id": "branch:lockdep-bazel-flag",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/lockdep-bazel-flag",
+      "title": "Declare lockdep as a Bazel build flag",
+      "url": "https://github.com/tamird/gvisor/commit/451aa4c6f",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "summary": "Lockdep uses a boolean Bazel build setting so a transition can select it. The existing --config=lockdep entry point still selects the runtime checker. The default and lockdep test modes passed independently on BuildBuddy.",
+      "updatedAt": "2026-12-14T23:22:14.265482+00:00",
+      "head": "451aa4c6fd71676f78e09024931eb19331b11430",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
+        "observedAt": "2026-12-14T23:22:14.265482+00:00",
+        "disposition": "Lockdep uses a boolean Bazel build setting so a transition can select it. The existing --config=lockdep entry point still selects the runtime checker. The default and lockdep test modes passed independently on BuildBuddy.",
+        "nextAction": "Tamir reviews 451aa4c6f. Root publishes the approved standalone migration. The separate fork prototype 0095553f9 ran both modes in one Bazel invocation; keep it as the candidate shape for moving CI variants into the graph.",
+        "recheckCondition": "Exact approval or integration source changes.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
+          "https://github.com/tamird/gvisor/commit/0095553f9",
+          "https://app.buildbuddy.io/invocation/c4cb0e3c-7879-4e63-be47-8fd8729b12df"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "451aa4c6fd71676f78e09024931eb19331b11430",
+        "url": "https://github.com/tamird/gvisor/commit/451aa4c6f",
+        "requestedAt": "2026-12-14T23:22:14.265482+00:00",
+        "title": "Declare lockdep as a Bazel build flag",
+        "summary": "Open the standalone typed lockdep flag change?",
+        "body": "Bazel transitions cannot set --define. This change preserves --config=lockdep and gives the build graph a typed flag. Default and lockdep tests passed, and independent review cleared the change.\n\nhttps://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4"
+      },
+      "evidence": [
+        {
+          "label": "Existing locking tests in both CLI modes",
+          "url": "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4"
+        },
+        {
+          "label": "One invocation ran the default fixture and the lockdep-specific cases",
+          "url": "https://app.buildbuddy.io/invocation/c4cb0e3c-7879-4e63-be47-8fd8729b12df"
+        }
+      ]
     }
   ],
   "edges": [
