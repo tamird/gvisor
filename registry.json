@@ -756,10 +756,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-08T09:37:54.461Z",
-        "disposition": "Published #18280 is green. On the fork, its two overlapping directive removals subsume the #18042 hunk. The combined cgroup tests passed, and hermetic NoGo passed on the same analyzer and cgroup inputs.",
-        "nextAction": "Root follows #18280 review and merge. On merge, apply the verified cgroup-only range delta to the #18042 amendment as appropriate.",
-        "recheckCondition": "Native #18280 merge, new substantive feedback, or changed exact source.",
+        "observedAt": "2026-12-14T14:55:39.985029+00:00",
+        "disposition": "#18280 merged as 9ed56e44a. The published #18042 already descends from its source tree and its remaining cgroup changes affect different directives.",
+        "nextAction": "Follow native CI and review on #18042. No additional cgroup delta from #18280 is needed.",
+        "recheckCondition": "New #18042 feedback, a changed head, or required CI results.",
         "runtime": "https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8",
         "nogo": "https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442",
         "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538",
@@ -9662,8 +9662,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "7cd922ceae95d466200afb7e5d8578de9e2f7081",
-        "observedAt": "2026-12-08T23:16:09.753493+00:00",
-        "nextAction": "Publish the approved staging patch after #18275 and the plugin build owner land. The #18261 replacement reuses the same TLDK transition and passed the dependency checks.",
+        "observedAt": "2026-12-14T14:55:39.985029+00:00",
+        "nextAction": "Follow #18631 and #18261. Recheck the approved staging patch against the canonical TLDK build after both land.",
         "recheckCondition": "Canonical TLDK setting or plugin build owner changes or lands.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
@@ -9673,7 +9673,7 @@
           "https://app.buildbuddy.io/invocation/f733dd81-1037-4676-820e-e9956c407266",
           "https://app.buildbuddy.io/invocation/e895f116-4d8b-412b-bad7-5badc6145b9b"
         ],
-        "disposition": "Live #18275 remains approved. Both configured queries succeeded: plugin_release reaches libpluginstack and release returns an empty path. The runner wrapper failed afterward because it searched for 'Empty results' instead of Bazel's 'Empty query results'."
+        "disposition": "#18275 has merged. The plugin build dependency #18261 still waits for #18631, which remains open."
       },
       "settledReviews": [
         {
@@ -59513,9 +59513,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "ecae1badc0b76b54f83b691f59f913ff77041e04",
-        "observedAt": "2026-10-29T13:32:41.794929+00:00",
-        "disposition": "Contributor approval retained; waiting for prerequisites",
-        "nextAction": "Open after #16666 lands. Keep the verified partial write counts and retry behavior while rebasing.",
+        "observedAt": "2026-12-14T14:55:39.985029+00:00",
+        "disposition": "#17960 landed as 025370c72 and superseded the closed #16666. The approved partial-write patch has no existing PR and conflicts with current master in connect.go, snd.go and testing/context/context.go.",
+        "nextAction": "Port the partial-write accounting and its existing coverage to the current TCP send and test paths. Validate the affected TCP targets before seeking approval for substantive differences.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04"
         ],
@@ -59530,7 +59530,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "The port reconciles the three conflicts or upstream lands equivalent partial-write accounting."
       }
     },
     {
