@@ -20780,11 +20780,15 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-14T20:10:15.954074+00:00",
+      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
       "summary": "Public head f11f74a174 conflicts. Fork probe 10df21ecd1 preserves upstream's lazy SACK tree and uses the current GSO predicate; all four focused AMD64 TCP/SACK/RACK targets passed. The probe changes the scoreboard API relative to the previously measured API-preserving 7a2259894, which remains held on lossy throughput (−2.99% by benchstat; paired interval −5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
       "evidence": [
+        {
+          "label": "PSH fix extracted to #18652 and Fernando notified",
+          "url": "https://github.com/gvisor/gvisor/pull/15634#issuecomment-7712956942"
+        },
         {
           "label": "Split fork tip with unchanged combined production files",
           "url": "https://github.com/tamird/gvisor/commit/af5c83ffa"
@@ -20958,10 +20962,10 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Fernando requested a split. The independent PSH correction is extracted and qualified on the fork. The stacked tip has identical production files to the prior current-base probe. The packet-credit and RACK delivery changes still share the SACK walk, and the lossy-throughput hold remains.",
+        "disposition": "The independent PSH fix is public as #18652. Fernando has a native review request and was told about the extraction. The remaining packet credit and RACK bookkeeping share the SACK walk. The lossy-throughput hold remains.",
         "sourceHead": "f11f74a174170eedf4b158ef111937c4533d4abe",
-        "observedAt": "2026-12-14T20:10:15.954074+00:00",
-        "nextAction": "Review the standalone PSH correction separately. Find a buildable split of the remaining packet-credit and RACK delivery changes without weakening the throughput gate.",
+        "observedAt": "2026-12-14T20:32:59.627344+00:00",
+        "nextAction": "Find a buildable split for the remaining SACK and RACK changes without weakening the throughput gate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15634",
           "https://github.com/tamird/gvisor/actions/runs/41091511027/artifacts/12994247763",
@@ -21380,9 +21384,9 @@
       "head": "b5ed3af1432f405568062cc5aee5204bc7de2234",
       "title": "Clear PSH on the leading part of an MSS split",
       "url": "https://github.com/tamird/gvisor/commit/b5ed3af14",
-      "status": "Ready for contributor review",
-      "updatedAt": "2026-12-14T20:10:15.954074+00:00",
-      "summary": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
+      "status": "inactive",
+      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
+      "summary": "Published as #18652. Follow the native pull request.",
       "evidence": [
         {
           "label": "Existing PMTU test fails before and passes after",
@@ -21395,22 +21399,58 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "b5ed3af1432f405568062cc5aee5204bc7de2234",
-        "observedAt": "2026-12-14T20:10:15.954074+00:00",
-        "disposition": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
-        "nextAction": "Review the standalone PSH correction.",
-        "recheckCondition": "Contributor decision or fork head changes."
+        "sourceHead": "c6cbc9af350111d705f9107c87e9d365efa70f99",
+        "observedAt": "2026-12-14T20:32:59.627344+00:00",
+        "disposition": "Published as #18652. Follow the native pull request.",
+        "nextAction": "Follow the native PR.",
+        "recheckCondition": "Native review or CI changes."
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "b5ed3af1432f405568062cc5aee5204bc7de2234",
-        "baseHead": "9698fe0286ec47829ea2e8b9065e6b8d10fb64ee",
-        "url": "https://github.com/tamird/gvisor/commit/b5ed3af14",
-        "requestedAt": "2026-12-14T20:10:15.954074+00:00",
-        "title": "Open the standalone MSS-split PSH fix?",
-        "summary": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
-        "body": "The trailing piece inherits the original PSH bit. Clear it on the leading piece when splitting an oversized segment. The toggle from f76636609 could set it instead.\n\nThe existing path-MTU fixture reported PSH+ACK where only ACK was expected before the fix. It passed afterward. [Before and after](https://app.buildbuddy.io/invocation/51df84c7-30c5-46fc-ae09-6fbe167f30ec)"
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "b5ed3af1432f405568062cc5aee5204bc7de2234",
+          "baseHead": "9698fe0286ec47829ea2e8b9065e6b8d10fb64ee",
+          "url": "https://github.com/tamird/gvisor/commit/b5ed3af14",
+          "requestedAt": "2026-12-14T20:10:15.954074+00:00",
+          "title": "Open the standalone MSS-split PSH fix?",
+          "summary": "Extract the PSH correction from #15634. The existing path-MTU test now catches PSH being set spuriously on the first retransmission before the fix and passes afterward. AMD64 TCP unit and end-to-end suites passed on the identical production change.",
+          "body": "The trailing piece inherits the original PSH bit. Clear it on the leading piece when splitting an oversized segment. The toggle from f76636609 could set it instead.\n\nThe existing path-MTU fixture reported PSH+ACK where only ACK was expected before the fix. It passed afterward. [Before and after](https://app.buildbuddy.io/invocation/51df84c7-30c5-46fc-ae09-6fbe167f30ec)",
+          "outcome": "approved",
+          "at": "2026-12-14T20:32:59.627344+00:00",
+          "note": "Approved b5ed3af14 was opened as #18652 with the identical signed-off tree."
+        }
+      ]
+    },
+    {
+      "id": "pr:18652",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "group": "runtime",
+      "number": 18652,
+      "ref": "tcp-mss-split-psh",
+      "head": "c6cbc9af350111d705f9107c87e9d365efa70f99",
+      "title": "Clear PSH on the leading part of an MSS split",
+      "url": "https://github.com/google/gvisor/pull/18652",
+      "status": "open",
+      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
+      "summary": "The standalone PSH fix is mergeable. The existing path-MTU test failed before and passed after. Fernando is requested.",
+      "evidence": [
+        {
+          "label": "Existing PMTU test fails before and passes after",
+          "url": "https://app.buildbuddy.io/invocation/51df84c7-30c5-46fc-ae09-6fbe167f30ec"
+        },
+        {
+          "label": "TCP unit and end-to-end suites",
+          "url": "https://app.buildbuddy.io/invocation/3132e37c-57b5-4479-b4f8-0402b290cb7a"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "c6cbc9af350111d705f9107c87e9d365efa70f99",
+        "observedAt": "2026-12-14T20:32:59.627344+00:00",
+        "disposition": "Approved source published and review requested.",
+        "nextAction": "Follow CI and Fernando’s review.",
+        "recheckCondition": "Exact-head CI or reviewer feedback changes."
       }
     },
     {
@@ -27582,38 +27622,45 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18297,
-      "title": "Keep parsed netstack addresses as netip values",
+      "title": "Use netip directly for netstack test addresses",
       "url": "https://github.com/google/gvisor/pull/18297",
       "status": "open",
       "group": "tests",
-      "head": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
+      "head": "2fa36bf163291658970da24854668d05c4a93528",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
-      "summary": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
+      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
+      "summary": "The approved in-place replacement drops both testutil wrappers. GitHub reports the new head mergeable. The same tree passed all 81 affected AMD64 checks and built the TUN echo sample.",
       "followup": {
         "owner": "root",
-        "sourceHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
-        "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "disposition": "Approved strict address-family checks published with DCO. Ryan was notified and re-requested.",
-        "nextAction": "Review the complete one-commit replacement before updating #18297.",
-        "recheckCondition": "Contributor review or native head changes.",
+        "sourceHead": "2fa36bf163291658970da24854668d05c4a93528",
+        "observedAt": "2026-12-14T20:32:59.627344+00:00",
+        "disposition": "The approved in-place replacement drops both testutil wrappers. GitHub reports the new head mergeable. The same tree passed all 81 affected AMD64 checks and built the TUN echo sample.",
+        "nextAction": "Follow new-head CI and the existing Ayush and Ryan review requests.",
+        "recheckCondition": "New-head checks finish or reviewer feedback arrives.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
           "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31",
-          "https://github.com/gvisor/gvisor/pull/18297#discussion_r4918615216"
+          "https://github.com/gvisor/gvisor/pull/18297#discussion_r4918615216",
+          "https://app.buildbuddy.io/invocation/564a7a24-ebad-47f2-b3c8-b5a5b6ca3289",
+          "https://app.buildbuddy.io/invocation/191e1866-f116-47cc-a2db-211ff1bd9150",
+          "https://github.com/gvisor/gvisor/pull/18297#issuecomment-7712939136"
         ]
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "4cdfcb7cd6a7a55c565fc9f4e5d54be7c691169c",
-        "baseHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
-        "url": "https://github.com/tamird/gvisor/commit/4cdfcb7cd",
-        "requestedAt": "2026-12-14T19:31:24.433873+00:00",
-        "title": "Replace #18297 with direct netip calls",
-        "summary": "Remove both testutil parsers and use netip directly at their callers. The address values match, including mapped IPv6. All 81 AMD64 Bazel checks passed and the TUN echo sample builds. Independent review cleared the conversion and BUILD deps.",
-        "body": "Use four octets for IPv4 literals and keep readable IPv6 literals. Remove the wrappers and their own tests. [Netstack checks](https://app.buildbuddy.io/invocation/564a7a24-ebad-47f2-b3c8-b5a5b6ca3289) and [TUN echo build](https://app.buildbuddy.io/invocation/191e1866-f116-47cc-a2db-211ff1bd9150).\n\n```sh\ngit range-diff 78ec2fca6^! 4cdfcb7cd6^!\n```"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "4cdfcb7cd6a7a55c565fc9f4e5d54be7c691169c",
+          "baseHead": "78ec2fca64f66eee59b0b9be61ba1c3db53e26fa",
+          "url": "https://github.com/tamird/gvisor/commit/4cdfcb7cd",
+          "requestedAt": "2026-12-14T19:31:24.433873+00:00",
+          "title": "Replace #18297 with direct netip calls",
+          "summary": "Remove both testutil parsers and use netip directly at their callers. The address values match, including mapped IPv6. All 81 AMD64 Bazel checks passed and the TUN echo sample builds. Independent review cleared the conversion and BUILD deps.",
+          "body": "Use four octets for IPv4 literals and keep readable IPv6 literals. Remove the wrappers and their own tests. [Netstack checks](https://app.buildbuddy.io/invocation/564a7a24-ebad-47f2-b3c8-b5a5b6ca3289) and [TUN echo build](https://app.buildbuddy.io/invocation/191e1866-f116-47cc-a2db-211ff1bd9150).\n\n```sh\ngit range-diff 78ec2fca6^! 4cdfcb7cd6^!\n```",
+          "outcome": "approved",
+          "at": "2026-12-14T20:32:59.627344+00:00",
+          "note": "Approved 4cdfcb7cd was delivered on #18297 with the identical signed-off tree."
+        }
+      ]
     },
     {
       "id": "pr:15937",
