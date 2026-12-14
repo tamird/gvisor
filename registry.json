@@ -74725,7 +74725,7 @@
       "group": "runtime",
       "status": "Source approved; performance gate pending",
       "updatedAt": "2026-12-14T11:29:51.034295Z",
-      "summary": "The approved RACK restore source was republished with a nine-digit introducing-commit citation and DCO; source tree is unchanged. Focused correctness and NoGo evidence remains valid. The broad checkpoint/restore benchmark needs a Docker-capable runsc worker.",
+      "summary": "The approved RACK source is signed and published on the fork. BuildBuddy Linux AMD64 launched the Bazel-built systrap runsc under Docker and verified cleanup. Docker checkpointing requires experimental mode, which the managed daemon did not activate on reload. No performance samples collected.",
       "evidence": [
         {
           "label": "Stock stayed silent for two seconds",
@@ -74761,10 +74761,12 @@
         "sourceHead": "a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "disposition": "The approved RACK restore source was republished with a nine-digit introducing-commit citation and DCO; source tree is unchanged. Focused correctness and NoGo evidence remains valid. The broad checkpoint/restore benchmark needs a Docker-capable runsc worker.",
-        "nextAction": "Preflight an existing Docker-capable benchmark worker, establish same-source A/A stability, then measure the approved candidate and open the upstream PR if the required performance gate passes.",
+        "nextAction": "Use an isolated worker with Docker started in experimental mode. Verify checkpoint and restore, establish same-source A/A stability, then run the candidate comparison.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a056067839fa4ff1ba8620f4715bc7489a2cc9ea",
-          "https://app.buildbuddy.io/invocation/f704735d-17a6-47e1-829a-0172803bed3e"
+          "https://app.buildbuddy.io/invocation/f704735d-17a6-47e1-829a-0172803bed3e",
+          "https://app.buildbuddy.io/invocation/8f892f22-3bdc-4391-ac14-e92a2d097fc0",
+          "https://app.buildbuddy.io/invocation/bf50f3ae-274a-482c-a74a-7e1b59a36af3"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -74778,7 +74780,7 @@
           "owner": "root"
         },
         "technicalOwner": "Agent",
-        "recheckCondition": "Docker/runsc benchmark worker admission or a change to source, toolchain, or benchmark setup."
+        "recheckCondition": "An eligible worker or supported daemon startup configuration is available."
       },
       "refinement": {
         "before": {
