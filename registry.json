@@ -52523,7 +52523,7 @@
       ],
       "updatedAt": "2026-12-03T11:58:20.309Z",
       "status": "open",
-      "summary": "Mergeable at 0b5c76cc5. First Pass 3777 passed and all reported checks passed or skipped. Relkochta is requested and Etienne was re-requested.",
+      "summary": "Ryan requested a fixed epoch. The replacement keeps the existing genrule, removes wall-clock and stamp dependencies, and gives the rule a distinct name while the package still consumes :changelog. Bazel produced byte-identical output in UTC and Pacific/Honolulu.",
       "refinement": {
         "before": {
           "head": "dbb2424c475adc4c2b2915f4f26f07f251f13eb6"
@@ -52537,8 +52537,8 @@
         "owner": "root",
         "sourceHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
         "observedAt": "2026-12-03T15:49:37.252732+00:00",
-        "disposition": "Mergeable at 0b5c76cc5. First Pass 3777 passed and all reported checks passed or skipped. Relkochta is requested and Etienne was re-requested.",
-        "nextAction": "Await maintainer review and respond to feedback.",
+        "disposition": "Ryan requested a fixed epoch. The replacement keeps the existing genrule, removes wall-clock and stamp dependencies, and gives the rule a distinct name while the package still consumes :changelog. Bazel produced byte-identical output in UTC and Pacific/Honolulu.",
+        "nextAction": "Await Tamir’s approval of the replacement, then amend #16587 and reply to Ryan.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42209485090/artifacts/13498582036",
           "https://github.com/google/gvisor/pull/16587",
@@ -52554,10 +52554,14 @@
           "https://buildkite.com/gvisor/first-pass/builds/2817#01a212d1-12b7-4578-99c7-2823544af1eb",
           "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7163355915",
           "https://github.com/tamird/gvisor/actions/runs/47137053307",
-          "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7383017661"
+          "https://github.com/gvisor/gvisor/pull/16587#issuecomment-7383017661",
+          "https://github.com/gvisor/gvisor/pull/16587#discussion_r4862829349",
+          "https://github.com/tamird/gvisor/commit/9475df980",
+          "https://app.buildbuddy.io/invocation/43a063d0-1cb4-48a9-b0a7-98f3564a68cb",
+          "https://app.buildbuddy.io/invocation/4b624892-7401-407f-96f8-e761459a7050"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Reviewer feedback or a change to the PR head.",
+        "recheckCondition": "Contributor decision or public head changes.",
         "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "priorImportNextAction": "Follow the checks, maintainer review and import for the published revision. DCO import coordination: Root coordinates #17678 at 8569dbe2475f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
@@ -52804,7 +52808,17 @@
           "note": "User approved14ee4cb6 test inclusion and requested a single squashed commit; owner is executing authorized amendment."
         }
       ],
-      "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait."
+      "recheckCondition": "Actual source/review/check/admission event; no dedicated watcher or SSH-unlock wait.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "0b5c76cc56d222a30a61b6d73845c4a397a8c613",
+        "head": "9475df980da0521807b552e5fbc739c9014547cc",
+        "url": "https://github.com/tamird/gvisor/commit/9475df980",
+        "title": "Amend #16587 to use a fixed Debian changelog date",
+        "summary": "Use the Unix epoch as Ryan requested. The amendment replaces the Go generator and test with a change to the existing genrule.",
+        "body": "Both time zones produced the same changelog bytes, and the Debian package still references the same output label.\n\n```sh\ngit range-diff 0b5c76cc5^! 9475df980^!\n```"
+      }
     },
     {
       "id": "pr:16595",
@@ -152709,9 +152723,9 @@
         "owner": "root",
         "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
         "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded.",
-        "nextAction": "Matched clang-tidy passed on 383 sources with #18314 stacked. The focused NoGo RBE preflight passed. Collect the same stack’s full NoGo run before qualifying the remaining unit lane.",
-        "recheckCondition": "The full RBE NoGo run finishes, #18314 lands, or the public head changes.",
+        "disposition": "Exact-head First Pass 5734 found four Clang diagnostics in three syscall test files, libc++ header failures in clang-tidy, and two timeouts. GitHub lint found six Buildifier formatting reports and a canonical-repository warning. The fork correction passes the pinned Buildifier check. Bazel built all three affected native syscall targets; the client separately failed to download an optional output blob after Bazel succeeded. The full RBE unit invocation reported 371 passing and seven failed targets. Both race binaries also failed to link against the GNU sysroot when the command omitted the explicit target platform.",
+        "nextAction": "Verify both race links with the explicit AMD64 Bazel config. Route only the affected test actions to workers with cgroups and network namespaces, and use declared driver inputs for NVIDIA parity. Collect the full NoGo result and follow #18314.",
+        "recheckCondition": "The full NoGo run or focused race builds finish, a worker-capability fix is validated, #18314 lands, or the public head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152721,7 +152735,9 @@
           "https://app.buildbuddy.io/invocation/d5cddb15-5ea0-4d87-82c2-fc065a0fd88a",
           "https://app.buildbuddy.io/invocation/a14aa489-3ed2-47cd-b3d0-7ae8a3a9a474",
           "https://app.buildbuddy.io/invocation/f0940a81-55f8-4dbe-a418-b4704e3ae5ef",
-          "https://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2"
+          "https://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2",
+          "https://app.buildbuddy.io/invocation/83078d27-2b3f-42a0-81f9-793e1e2eda34",
+          "https://app.buildbuddy.io/invocation/6ab434a1-4af2-4258-9aa1-05d2a9dca0c4"
         ]
       }
     },
