@@ -66845,16 +66845,16 @@
       "head": "dcba6299493f61c86d04b413abdda955d425e44f",
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
-      "status": "Contributor review",
+      "status": "Approved; current-base validation",
       "url": "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
-      "updatedAt": "2026-11-27T16:01:57.617996+00:00",
-      "summary": "Corrected renderer dcba62994 is qualified and both review owners confirmed it. Its tree matches 5f04427522; only message wrapping changed. Declared-date/cache/reproduction and final 46027875407 inspection/render contracts passed. The opening question is pending, conditional on the separate HTML fix 1be6 landing. #18012 fallback roots remain independent; later packaging integration is separate.",
+      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
+      "summary": "Tamir approved dcba629949. #18044 merged; the renderer was replayed as 66ac794acf while preserving the later removal of the baked Google root certificate.",
       "followup": {
         "owner": "root",
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
-        "observedAt": "2026-11-08T22:36:47+00:00",
-        "disposition": "Corrected renderer dcba62994 is qualified and both review owners confirmed it. Its tree matches 5f04427522; only message wrapping changed. Declared-date/cache/reproduction and final 46027875407 inspection/render contracts passed. The opening question is pending, conditional on the separate HTML fix 1be6 landing. #18012 fallback roots remain independent; later packaging integration is separate.",
-        "nextAction": "Await the renderer opening decision and #18044 landing. When the renderer and #18012 fallback-root change meet, verify the combined :files archive omits the old Google certificate.",
+        "observedAt": "2026-12-14T23:54:15.280408+00:00",
+        "disposition": "Tamir approved dcba629949. #18044 merged; the renderer was replayed as 66ac794acf while preserving the later removal of the baked Google root certificate.",
+        "nextAction": "Root validates the current-base site and serving archive before publication.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -66889,7 +66889,7 @@
           "owner": "root"
         },
         "technicalOwner": "actions_bazel_cache",
-        "recheckCondition": "Answer to the actual renderer question, HTML prerequisite landing, or the counterpart fallback-root integration event.",
+        "recheckCondition": "BuildBuddy reports the site and files build.",
         "curatedAt": "2026-11-27T16:01:57.617996+00:00",
         "compilerAssessment": {
           "websiteSource": "a5265547f8c17b32b19021c4d8f9100c1012c2aa",
@@ -67187,19 +67187,7 @@
           "note": "Tamir approved including checker/parser migration in the existing workstream; no upstream source publication grant.",
           "recordedAt": "2026-11-27T12:43:45.159584+00:00"
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "dcba6299493f61c86d04b413abdda955d425e44f",
-        "baseHead": "1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
-        "url": "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
-        "title": "Declare the website renderer toolchain",
-        "summary": "Open the renderer PR once the approved HTML fix in #18044 lands?",
-        "body": "Replace the website renderer’s locally built Jekyll image with declared Ruby and Node tools from maintained Bazel integrations. Keep the current content producers and the existing serving-image archive and Make build, preview, push, and deploy callers.\n\nUse the HTMLProofer 3.19.3/Nokogiri 1.19.7 checker without Nokogumbo. The Ruby 3.4 runtime also needs the compatible Jekyll and Liquid patch releases and explicit bundled-library dependencies; the other plugin versions remain pinned. The Go server already serves SVG files, so remove the unused WEBrick hook.\n\nSidebar links retain category, subcategory, selection, expansion, and weight ordering. Equal-weight links can reorder: Contributing precedes Releases, CNI precedes the GKE and gVisor Docker tutorials, and Linux/amd64 precedes Linux/arm64. Content, links, anchors, CSS, and static assets remain the same.\n\nMake supplies the publication timestamp; direct Bazel rendering uses `--repo_env=WEBSITE_PUBLICATION_TIME=<ISO8601 timestamp>`. Fetches and queries need no timestamp. Normalize archive metadata and gzip headers for reproducible output.\n\nThe [fork cache qualification](https://github.com/tamird/gvisor/actions/runs/46026356866) shows a same-time rebuild executing no spawns and a changed timestamp rerunning only `:site` and `:files`.\n\nPosted by Codex on behalf of @tamird.\n",
-        "reviewCommand": "git diff 1be6fd5097fe1b433d5b5db0df2891fb291d6d26 dcba6299493f61c86d04b413abdda955d425e44f",
-        "sourceSha256": "9c8ecab3d168056bbd3c4625b041a7317b8939a70bc4c66e204c558a62599123"
-      }
+      ]
     },
     {
       "id": "branch:tun-setiff-copyout",
@@ -82242,13 +82230,13 @@
       "repo": "bazel-contrib/rules_distroless",
       "number": 294,
       "ref": "fix/dpkg-transitive-status",
-      "head": "af1089c91c36bfc78719b2836c73d374a66ef092",
+      "head": "de96229a741569cc12ee6ecf06598dc5c80176c8",
       "title": "List installed dependency packages in dpkg status",
       "url": "https://github.com/bazel-contrib/rules_distroless/pull/294",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-14T22:52:57.576208+00:00",
-      "summary": "The amendment addresses both December 10 review comments. It reads one archive per dependency through Bazel’s ordered file list and collects root labels in the existing package loop. All 44 APT tests and the three real-package inventory fixtures passed. The PR still shows af1089c91.",
+      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
+      "summary": "Verified the approved amendment on GitHub, replied to both findings, and re-requested thesayyn. All 44 APT tests and three package-inventory cases passed on the fork.",
       "evidence": [
         {
           "label": "Upstream package status regression",
@@ -82276,11 +82264,11 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
         "mergeable": "MERGEABLE",
-        "sourceHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
-        "observedAt": "2026-12-14T22:52:57.576208+00:00",
-        "disposition": "The amendment addresses both December 10 review comments. It reads one archive per dependency through Bazel’s ordered file list and collects root labels in the existing package loop. All 44 APT tests and the three real-package inventory fixtures passed. The PR still shows af1089c91.",
-        "nextAction": "Tamir reviews de96229a7. Root verifies the public head, amends the PR and replies in both threads.",
-        "recheckCondition": "Exact approval, new upstream feedback, or public head change.",
+        "sourceHead": "de96229a741569cc12ee6ecf06598dc5c80176c8",
+        "observedAt": "2026-12-14T23:54:15.280408+00:00",
+        "disposition": "Verified the approved amendment on GitHub, replied to both findings, and re-requested thesayyn. All 44 APT tests and three package-inventory cases passed on the fork.",
+        "nextAction": "Root follows review and CI; downstream waits on a compatible supplier revision.",
+        "recheckCondition": "Review, exact-head checks, or supplier merge.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_distroless/pull/294"
         ],
@@ -82296,17 +82284,6 @@
           "releaseGate": "BCR latest0.9.4; wait for actual merge and containing release",
           "nextAction": "Existing supplier review/merge then release; no duplicate outreach, patch or qualification."
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "af1089c91c36bfc78719b2836c73d374a66ef092",
-        "head": "de96229a741569cc12ee6ecf06598dc5c80176c8",
-        "url": "https://github.com/tamird/rules_distroless/commit/de96229a7",
-        "requestedAt": "2026-12-14T22:52:57.576208+00:00",
-        "title": "Address the dpkg inventory review on rules_distroless #294",
-        "summary": "Approve the amendment that simplifies archive selection and root collection?",
-        "body": "The data targets each emit one archive, so the rule uses Bazel’s ordered file list directly. Root labels are collected in the existing package loop. All 44 APT tests and the three package-inventory cases passed. Independent review found no blockers.\n\n```sh\ncd ~/code/rules_distroless\ngit range-diff af1089c91^! de96229a7^!\n```\n\nhttps://app.buildbuddy.io/invocation/ef614ce2-addb-4baa-93f5-f7cf588190c1"
       }
     },
     {
@@ -152841,19 +152818,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
+      "head": "e7d3f0a907346fc9781e2a6c23201dece73cda3d",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Public checks failing; amendment ready for review",
-      "updatedAt": "2026-12-14T22:42:14.540028+00:00",
+      "status": "Amendment published; public CI pending",
+      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
-        "observedAt": "2026-12-14T19:15:33.293323+00:00",
-        "disposition": "The amendment b8b3ad728 fixes six Buildifier reports and builds all three affected syscall targets. Clang-tidy passed with #18314. Full LLVM RBE NoGo passed all 904 targets. The initial unit run passed 371 targets. All seven failures passed in focused reruns with the applicable prerequisites, including the /0 route fix and the 570.211.01 driver pin. Both race binaries linked with the explicit AMD64 platform. The full unit suite has yet to run on the combined tree.",
-        "nextAction": "Tamir reviews the standalone amendment. Root publishes the approved source and verifies fresh checks. Clang-tidy still needs #18314.",
-        "recheckCondition": "Amendment approval, a prerequisite lands, or public checks/head change.",
+        "sourceHead": "e7d3f0a907346fc9781e2a6c23201dece73cda3d",
+        "observedAt": "2026-12-14T23:54:15.280408+00:00",
+        "disposition": "Published the approved Buildifier and syscall fixes with DCO. The fork qualification covered all 904 NoGo targets and focused reruns for seven unit failures. Clang-tidy depends on #18314.",
+        "nextAction": "Root reads checks on the published head; Lucas and Ryan are already requested.",
+        "recheckCondition": "Required jobs finish or #18314 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -152880,17 +152857,6 @@
           "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2",
           "https://github.com/tamird/gvisor/commit/46b649287"
         ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "cefe09cb9edcb3265a3a7a4a3b54a630e0fa6896",
-        "head": "b8b3ad7289baa3db26b3d274bdff5c52d64f6a8f",
-        "url": "https://github.com/tamird/gvisor/commit/b8b3ad728",
-        "requestedAt": "2026-12-14T22:42:14.540028+00:00",
-        "title": "Amend #18648 to fix LLVM CI failures",
-        "summary": "Approve the standalone correction for the red LLVM PR?",
-        "body": "The amendment folds in the Buildifier and syscall compilation fixes. All 904 NoGo targets passed. Both race binaries linked with the explicit AMD64 platform. Clang-tidy passed with #18314 and all seven initial unit failures passed in focused reruns with their applicable prerequisites. Standalone CI may still fail until those prerequisite changes land.\n\n```sh\ngit range-diff cefe09cb9e^! b8b3ad7289^!\n```\n\nhttps://app.buildbuddy.io/invocation/7e4ea610-8e6b-40f5-bb79-4f42fcb695a2\nhttps://github.com/gvisor/gvisor/pull/18314"
       }
     },
     {
@@ -153178,17 +153144,17 @@
       "title": "Declare lockdep as a Bazel build flag",
       "url": "https://github.com/tamird/gvisor/commit/451aa4c6f",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "summary": "Lockdep uses a boolean Bazel build setting so a transition can select it. The existing --config=lockdep entry point still selects the runtime checker. The default and lockdep test modes passed independently on BuildBuddy.",
-      "updatedAt": "2026-12-14T23:32:14.137611+00:00",
+      "status": "Published in #18664",
+      "summary": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image.",
+      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
       "head": "451aa4c6fd71676f78e09024931eb19331b11430",
       "followup": {
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
-        "observedAt": "2026-12-14T23:32:14.137611+00:00",
-        "disposition": "Lockdep uses a boolean Bazel build setting so a transition can select it. The existing --config=lockdep entry point still selects the runtime checker. The default and lockdep test modes passed independently on BuildBuddy. The fork suite selects the same 1,206 test labels as the legacy lockdep lane after normalizing transitioned labels. The lockdep route test passed on RBE once the TestRunner image supplied iproute2. The fork pipeline selects the suite directly.",
-        "nextAction": "Tamir reviews 451aa4c6f. Root compares legacy build-only roots with the named suite before proposing the pipeline migration. The standalone flag is independently deliverable.",
-        "recheckCondition": "Exact approval, configured build-only coverage comparison, or integration source changes.",
+        "observedAt": "2026-12-14T23:54:15.280408+00:00",
+        "disposition": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image.",
+        "nextAction": "Root checks build-only coverage for the fork lane replacement.",
+        "recheckCondition": "#18664 review or build-only coverage result.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
           "https://github.com/tamird/gvisor/commit/0095553f9",
@@ -153199,16 +153165,6 @@
           "https://app.buildbuddy.io/invocation/e054fc92-c554-460f-a299-caf8f61a9725",
           "https://github.com/tamird/gvisor/commit/8f273905a"
         ]
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "451aa4c6fd71676f78e09024931eb19331b11430",
-        "url": "https://github.com/tamird/gvisor/commit/451aa4c6f",
-        "requestedAt": "2026-12-14T23:22:14.265482+00:00",
-        "title": "Declare lockdep as a Bazel build flag",
-        "summary": "Open the standalone typed lockdep flag change?",
-        "body": "Bazel transitions cannot set --define. This change preserves --config=lockdep and gives the build graph a typed flag. Default and lockdep tests passed, and independent review cleared the change.\n\nhttps://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4"
       },
       "evidence": [
         {
