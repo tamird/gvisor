@@ -391,7 +391,7 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":lock: System call tests (lockdep, AMD64)"
-    command: make BAZEL_OPTIONS=--config=lockdep OPTIONS=--config=syscalls-amd64-lockdep syscall-tests
+    command: make TARGETS=//test:lockdep_syscalls syscall-tests
     parallelism: 20
     agents:
       arch: "amd64"
