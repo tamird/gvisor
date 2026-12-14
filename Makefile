@@ -313,8 +313,9 @@ HOST_KERNEL ?= $(shell uname -r)
 #   make sudo TARGETS=//test/syscalls/linux:chown_test ARGS='--gtest_filter=*Root*'
 # The runner finds the matching runsc and Sentry in its Bazel runfiles.
 # Stage a runtime when the caller selects other binaries or an install path.
-ifneq (,$(strip $(STAGED_BINARIES) $(EXTRA_SIDECAR_TARGETS) $(filter-out //runsc,$(RUNSC_TARGET)) \
-                $(filter-out file,$(origin RUNTIME_BIN) $(origin RUNTIME_DIR))))
+staged_test_runtime := $(strip $(STAGED_BINARIES) $(EXTRA_SIDECAR_TARGETS) $(filter-out //runsc,$(RUNSC_TARGET)) \
+                              $(filter-out file,$(origin RUNTIME_BIN) $(origin RUNTIME_DIR)))
+ifneq (,$(staged_test_runtime))
 syscall-tests: $(RUNTIME_BIN)
 syscall-tests: syscall_runtime_flags = --test_env=RUNTIME=$(RUNTIME_BIN) --test_env=GVISOR_SIDECAR_BINARIES_DIR=$(RUNTIME_DIR)/gvisor-bin
 endif
@@ -356,10 +357,12 @@ endif
 	$(call test_runtime_cached,$(RUNTIME),--test_timeout=360 --test_env=RUNTIME_TESTS_FILTER=$(RUNTIME_TESTS_FILTER) --test_env=IMAGE_TAG=$${IMAGE_TAG} -- //test/moby:moby)
 .PHONY: moby-tests
 
+ifneq (,$(staged_test_runtime))
 do-tests: $(RUNTIME_BIN)
-	@$(RUNTIME_BIN) --rootless do true
-	@$(RUNTIME_BIN) --rootless -network=none do true
-	@sudo $(RUNTIME_BIN) do true
+do-tests: do_runtime_flags = -runtime-bin="$(RUNTIME_BIN)"
+endif
+do-tests:
+	@$(call sudo,//test/root:runsc_do_test,-test.v $(do_runtime_flags))
 .PHONY: do-tests
 
 arm-qemu-smoke-test: BAZEL_OPTIONS=--config=aarch64

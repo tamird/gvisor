@@ -43,4 +43,5 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
         fi
 
-    - run: make do-tests
+    # Bazelisk selects the pinned Bazel version. Only the test needs root.
+    - run: bazel run --run_under='sudo -n -E' //test/root:runsc_do_test -- -test.v
