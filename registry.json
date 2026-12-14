@@ -152797,6 +152797,42 @@
         "body": "CGROUPV2 became obsolete when the minimum containerd version stopped depending on host cgroup mode. It still reached two Bazel test invocations even though no test reads it. Removing it avoids a host probe and a cache key split. Independent review and diff checks passed.",
         "requestedAt": "2026-12-14T21:24:15.625285+00:00"
       }
+    },
+    {
+      "id": "branch:remove-builder-buildifier",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/remove-builder-buildifier",
+      "head": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
+      "title": "Remove the builder image’s duplicate Buildifier",
+      "group": "bazel",
+      "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-14T21:27:45.503678+00:00",
+      "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
+        "observedAt": "2026-12-14T21:27:45.503678+00:00",
+        "disposition": "The full ordinary Buildifier check passed with no buildifier on PATH. Independent review confirmed the devcontainer setup has no dependency on an ambient executable.",
+        "nextAction": "Await approval and publish the standalone PR.",
+        "recheckCondition": "Contributor decision or a change to the builder image or Buildifier caller.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/bfc3293e7",
+          "https://app.buildbuddy.io/invocation/94043e32-2e59-432f-97f7-3c820ffe82bf"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
+        "baseHead": "f1cf95c55505de6f1f4b4d6601f49f00c580a153",
+        "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
+        "title": "Remove the builder image’s duplicate Buildifier",
+        "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
+        "body": "Source lint builds and runs the pinned Buildifier from Bazel. The ordinary check passed on BuildBuddy without Buildifier on PATH. This removes five lines from the builder image.",
+        "requestedAt": "2026-12-14T21:27:45.503678+00:00"
+      }
     }
   ],
   "edges": [
