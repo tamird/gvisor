@@ -23421,9 +23421,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "bca3f29767d23dd914040d763f610bc5da8f53ee",
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "Patch-equivalent rebase published to restore First Pass. Both ioctl monitor tests passed with the existing hermetic compiler on identical source. Native head and green DCO verified; existing reviewer requests remain and the rebase notice is posted.",
-        "nextAction": "Current ioctl reporting source includes the worker-thread and process-exit lifetime update. Investigate the exact-head First Pass failure before any retry.",
+        "observedAt": "2026-12-14T01:33:48.830514+00:00",
+        "disposition": "Exact-head First Pass 4701 reported 12 failures with exit code 80 and empty logs. Other checks passed. The two ioctl monitor tests passed on identical source.",
+        "nextAction": "Check for a provider diagnosis or an authorized same-head retry.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15668#discussion_r4526788902",
           "https://github.com/google/gvisor/pull/15668",
@@ -23434,10 +23434,11 @@
           "https://buildkite.com/gvisor/first-pass/builds/1457#01a1ead4-6855-4b0f-b39d-0bcf4cbb9297",
           "https://app.buildbuddy.io/invocation/05e6face-35c4-49a0-8160-895b2ff83f25",
           "https://buildkite.com/gvisor/first-pass/builds/4432",
-          "https://github.com/gvisor/gvisor/pull/15668#issuecomment-7510423876"
+          "https://github.com/gvisor/gvisor/pull/15668#issuecomment-7510423876",
+          "https://buildkite.com/gvisor/first-pass/builds/4701"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI result, review, or mergeability change."
+        "recheckCondition": "First Pass provides a failure reason or retry, or the head changes."
       },
       "number": 15668,
       "evidence": [
@@ -151167,24 +151168,21 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
-        "nextAction": "Follow #18275 and the shared plugin transition; then verify and review the replacement patch before updating this PR.",
-        "recheckCondition": "#18275 or shared plugin transition lands, reviewer feedback, or CI/source change.",
+        "sourceHead": "9afb749e148a133d9b88d22ff7cc3cf070ca9a2f",
+        "nextAction": "Review the amendment. After approval and #18631 landing, verify the base and update the PR.",
+        "recheckCondition": "Source approval, #18631 merge, or a change to the public head.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
-        "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "The replacement fork patch reuses the release’s existing TLDK+cgo transition instead of defining a second transition. It shares one allowlist across both tests. Both targets passed using shared cached results after new analysis. The public PR and posted reply remain in place.",
+        "observedAt": "2026-12-14T01:33:48.830514+00:00",
+        "disposition": "The replacement shares TLDK and cgo settings with #18631. Both AMD64 dependency tests passed fresh, and configured queries found libpluginstack only in the plugin test. Buildifier and two independent reviews passed; the final commit tree is unchanged.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18261",
-          "https://buildkite.com/gvisor/first-pass/builds/4176",
-          "https://github.com/gvisor/gvisor/pull/18275",
-          "https://github.com/gvisor/gvisor/pull/18261#issuecomment-7513831582",
-          "https://github.com/tamird/gvisor/compare/6a5d519a1...fbcdddb13",
-          "https://app.buildbuddy.io/invocation/ee39f8f2-cdb8-4898-86ec-0fa22e7553d0",
-          "https://github.com/tamird/gvisor/commit/b52070174",
-          "https://app.buildbuddy.io/invocation/60f27c51-3ca6-4fd8-92b7-e9b337e41fb2"
+          "https://github.com/tamird/gvisor/commit/9afb749e1",
+          "https://github.com/gvisor/gvisor/pull/18631",
+          "https://app.buildbuddy.io/invocation/4632cac8-d688-4685-b016-72098ae21263",
+          "https://app.buildbuddy.io/invocation/e1b60358-14fd-4d10-97a3-d6100fc9fb63",
+          "https://app.buildbuddy.io/invocation/2d2ebcea-2082-4eed-bfd1-dc098b632f51"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "CONFLICTING"
       },
       "number": 18261,
       "evidence": [
@@ -151192,7 +151190,19 @@
           "label": "Published fork source",
           "url": "https://github.com/tamird/gvisor/commit/9f1a069e3"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9afb749e148a133d9b88d22ff7cc3cf070ca9a2f",
+        "baseHead": "a2fc6664ebeac609f8f5f49367f389fc486ebf77",
+        "url": "https://github.com/tamird/gvisor/commit/9afb749e1",
+        "title": "Review the #18261 TLDK dependency-test amendment",
+        "summary": "Both AMD64 dependency tests passed fresh. The configured graph contains libpluginstack only for the plugin test.",
+        "body": "The replacement uses the TLDK and cgo settings from #18631 and shares one allowlist across both tests. Buildifier and independent review passed. Publication waits for #18631.",
+        "reviewCommand": "git range-diff --creation-factor=999 a2fc6664e^! 9afb749e1^!",
+        "requestedAt": "2026-12-14T01:33:48.830514+00:00"
+      }
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
