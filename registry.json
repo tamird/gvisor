@@ -112052,8 +112052,8 @@
         "owner": "root",
         "sourceHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
         "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "The approved change was published as #17239.",
-        "nextAction": "The current patch matches the previously tracked POSIX timer change. Follow exact-head CI and reviewer feedback.",
+        "disposition": "Ryan found that the exec comment and commit message gave the wrong reason for releasing the TaskSet mutex. The amendment distinguishes the documented timerMu → TaskSet order from the POSIX timer listener’s signal mutex. Independent review checked both.",
+        "nextAction": "Await Tamir’s approval of the comment-only amendment, then reply to Ryan and re-request review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17239",
           "https://github.com/tamird/gvisor/commit/5b9d447ba",
@@ -112061,10 +112061,12 @@
           "https://github.com/tamird/gvisor/commit/5b9d447ba1bbfd67e6db860d585239167d1bc9f9",
           "https://github.com/tamird/gvisor/commit/76d534aa035bc55dd9570a084fde009ef0c77a09",
           "https://buildkite.com/gvisor/first-pass/builds/1562",
-          "https://buildkite.com/gvisor/first-pass/builds/1562#01a1eadd-e0ab-44dd-b3a1-07f4b2065e10"
+          "https://buildkite.com/gvisor/first-pass/builds/1562#01a1eadd-e0ab-44dd-b3a1-07f4b2065e10",
+          "https://github.com/gvisor/gvisor/pull/17239#discussion_r4917755044",
+          "https://github.com/tamird/gvisor/commit/01b782cd4"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "Contributor decision, public head changes, or new review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -112110,6 +112112,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "2e6ad002def9900a0bccb256369dd7baf22de9b1",
+        "head": "01b782cd411a03926be437414f8f88ff2e20f5cb",
+        "url": "https://github.com/tamird/gvisor/commit/01b782cd4",
+        "title": "Amend #17239 to explain the TaskSet lock order",
+        "summary": "The exec comment and commit message now explain why timerMu must be acquired outside the TaskSet mutex.",
+        "body": "Independent review verified the documented lock order and the listener’s actual locking. Only a comment and the commit message changed, so the earlier runtime checks still apply.\n\n```sh\ngit range-diff 2e6ad002d^! 01b782cd4^!\n```"
       }
     },
     {
