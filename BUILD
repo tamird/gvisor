@@ -40,7 +40,10 @@ write_source_files(
 
 test_suite(
     name = "governance-check",
-    tests = [":governance-regen_tests"],
+    tests = [
+        ":governance-regen_tests",
+        "//tools/licensecheck/headers:headers_test",
+    ],
 )
 
 release_files(

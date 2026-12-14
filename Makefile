@@ -201,14 +201,6 @@ dev: $(RUNTIME_BIN) ## Installs a set of local runtimes. Requires sudo.
 	@$(call wait_for_runtime,$(RUNTIME))
 .PHONY: dev
 
-governance-regen: ## Regenerates the files derived from governance/maintainers.yaml and governance/areas.yaml.
-	@$(call wrapper,$(BAZEL) run $(BASE_OPTIONS) $(BAZEL_OPTIONS) //:governance-regen)
-.PHONY: governance-regen
-
-governance-check: ## Checks generated governance files and source license headers.
-	@$(call test,//:governance-check //tools/licensecheck/headers:headers_test)
-.PHONY: governance-check
-
 gazelle-check: ## Checks that the BUILD files of the packages in tools/gazelle.bzl match gazelle output.
 	@$(call wrapper,$(BAZEL) run $(BASE_OPTIONS) $(BAZEL_OPTIONS) //:gazelle_check)
 .PHONY: gazelle-check

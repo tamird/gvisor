@@ -15,6 +15,7 @@ go_test(
         "@license_header_sources//:manifest",
     ],
     tags = ["manual"],
+    visibility = ["//:__pkg__"],
     deps = [
         "@com_github_google_go_cmp//cmp:go_default_library",
         "@io_bazel_rules_go//go/runfiles",

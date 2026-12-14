@@ -24,4 +24,5 @@ jobs:
       with:
         persist-credentials: false
 
-    - run: make DOCKER_BUILD=false governance-check
+    # Bazelisk selects the version pinned in .bazelversion.
+    - run: bazel test --keep_going //:governance-check
