@@ -529,7 +529,7 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 	if fn := call.Common().Method; fn != nil {
 		var nlff lockFunctionFacts
 		pc.importLockFunctionFacts(fn, &nlff)
-		nlff.Ignore = nlff.Ignore || lff.Ignore // Inherit ignore.
+		nlff.Ignore = lff.Ignore // Call diagnostics belong to the caller.
 		pc.checkFunctionCall(call, fn, &nlff, ls)
 		return
 	}
@@ -559,7 +559,7 @@ func (pc *passContext) checkCall(call callCommon, lff *lockFunctionFacts, ls *lo
 		if obj := fn.Object(); obj != nil {
 			tf := obj.(*types.Func)
 			pc.importLockFunctionFacts(tf, &nlff)
-			nlff.Ignore = nlff.Ignore || lff.Ignore // See above.
+			nlff.Ignore = lff.Ignore
 			pc.checkFunctionCall(call, tf, &nlff, ls)
 		} else {
 			// Anonymous functions have no facts, and cannot be

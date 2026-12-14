@@ -36,6 +36,7 @@ func (t *testMethods) methodInvalid() {
 }
 
 // +checklocks:t.mu
+// +checklocksignore
 func (t *testMethods) MethodLocked(a, b, c int) {
 	t.guardedField = 3
 }
