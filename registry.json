@@ -59531,14 +59531,14 @@
           "url": "https://github.com/tamird/gvisor/compare/073cc1427aa2125c7f0bd98e3255197e2a16c42e...ecae1badc0b76b54f83b691f59f913ff77041e04"
         }
       ],
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
-      "status": "Source approved; batched performance pending",
+      "updatedAt": "2026-12-14T18:55:32.701328+00:00",
+      "status": "Source approved; batched performance control failed",
       "followup": {
         "owner": "root",
         "sourceHead": "3666c699af6ae1698adc3d47756765d1ab2c8624",
-        "observedAt": "2026-12-14T17:33:01+00:00",
-        "disposition": "The test-only current-master control distinguishes the fix, AMD64 and ARM64 suites passed, and benchstat found no significant difference in the unbatched variants. On the exact candidate binary, six same-source batched A/A pairs on one CPU-pinned BuildBuddy worker spread 2.9% (RACK on) and 4.9% (off) with its 50 µs timer slack. Changing only timer slack to 1 ns made the benchmark 22–25% faster but increased spread to 13.5% and 7.5%. This implicates timer scheduling in the measured workload but does not establish the cause of the earlier run's 11.4% spread or a candidate effect. Batched A/B remains open.",
-        "nextAction": "Complete same-source stability control on a normal-timer worker, then matched batched A/B only if stable. Keep upstream publication held until the performance gate is met.",
+        "observedAt": "2026-12-14T18:55:32.701328+00:00",
+        "disposition": "On the candidate software-GSO benchmark, the normal 50 µs timer slack, CPU-pinned BuildBuddy control spread 24.0% with RACK on and 37.5% off across 12 samples per mode. Both exceeded the 5% gate; the run collected no A/B data. Existing successful correctness and unbatched results still apply.",
+        "nextAction": "Keep publication held. Reattempt the batched comparison only when a dedicated benchmark worker or demonstrated placement change can address the observed A/A spread.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ecae1badc0b76b54f83b691f59f913ff77041e04",
           "https://github.com/tamird/gvisor/commit/6f814b35ed",
@@ -59553,7 +59553,8 @@
           "https://app.buildbuddy.io/invocation/e3bb3a33-44c7-4e84-bc89-c98f22cfb27e",
           "https://app.buildbuddy.io/invocation/04cde501-fd2b-44fc-8b26-f743555fa4d6",
           "https://app.buildbuddy.io/invocation/50e6302a-c229-4717-8bb2-e23e9ea64da0",
-          "https://app.buildbuddy.io/invocation/766b691f-39c4-4da2-bceb-fd1bfbd6bc86"
+          "https://app.buildbuddy.io/invocation/766b691f-39c4-4da2-bceb-fd1bfbd6bc86",
+          "https://app.buildbuddy.io/invocation/1e2b092c-dc5e-4656-b018-685b2a93065d"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -59566,7 +59567,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Source review arrives or a same-worker normal-timer control and matched batched comparison finish."
+        "recheckCondition": "A benchmark worker with verified isolated placement becomes available, or scope changes."
       }
     },
     {
