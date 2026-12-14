@@ -40,7 +40,7 @@ type valueIdentity struct {
 	key    string
 	object types.Object
 
-	// Boolean facts are retained only for values loaded from private locals.
+	// Boolean facts describe the evaluated value, independently of its source.
 	boolean      bool
 	knownBoolean bool
 }
@@ -490,7 +490,18 @@ func (l *lockState) intersect(other *lockState) {
 	// initial contents. Cached reads that agree remain valid across the join.
 	l.unknownMemory = l.unknownMemory || other.unknownMemory || !maps.Equal(l.stored, other.stored)
 	maps.DeleteFunc(l.stored, func(key string, value valueIdentity) bool { return other.stored[key] != value })
-	maps.DeleteFunc(l.loaded, func(key *ssa.UnOp, value valueIdentity) bool { return other.loaded[key] != value })
+	for key, value := range l.loaded {
+		otherValue, ok := other.loaded[key]
+		if !ok || value.key != otherValue.key || value.object != otherValue.object {
+			delete(l.loaded, key)
+			continue
+		}
+		if value.boolean != otherValue.boolean || value.knownBoolean != otherValue.knownBoolean {
+			value.boolean = false
+			value.knownBoolean = false
+			l.loaded[key] = value
+		}
+	}
 }
 
 // equivalent includes the facts and pending work that can affect analysis of

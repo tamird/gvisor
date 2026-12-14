@@ -494,9 +494,9 @@ func testRepeatedBooleanLoad(tc *oneGuardStruct, flag *bool) {
 	if locked {
 		tc.guardedField = 1
 		tc.mu.Unlock()
-	}
-	if *flag {
-		tc.guardedField = 2 // +checklocksfail=invalid field access
+		if !*flag {
+			tc.guardedField = 2 // +checklocksfail=invalid field access
+		}
 	}
 }
 
