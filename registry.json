@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:08:30.115518+00:00",
+    "updatedAt": "2026-12-15T17:11:36.969174+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153210,14 +153210,14 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Standalone net.IP removal ready for review",
-      "updatedAt": "2026-12-15T17:06:56.963879+00:00",
+      "status": "Address fixture revision in qualification",
+      "updatedAt": "2026-12-15T17:11:36.969174+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Tamir: review the exact standalone amendment. If #18686 merges before delivery, remove the duplicated production delta and verify the resulting source.",
-        "recheckCondition": "Exact amendment decision or passt fix merged to master.",
+        "nextAction": "Review and qualify a72f3751a40170290259713582334e070cf532fe, then restore the exact amendment review card. The revised patch constructs IPv4 fixtures from octets, keeps addresses typed across test helpers, and formats only at interface boundaries.",
+        "recheckCondition": "The BuildBuddy completion receipt for 9cd2f2bcc182d0fbb5669d36724ef18a477b5508, or a passt fix merges to master.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa79240f3",
           "https://github.com/gvisor/gvisor/commit/935a0da82",
@@ -153257,19 +153257,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "fa79240f3f7f87e6706614b5e6fa5796c0c195e2",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/fa79240f3",
-        "title": "Complete the net.IP migration in #18343",
-        "summary": "Review the one-commit amendment, including the passt repair on master.",
-        "body": "Passt still used the old address types after 935a0da82 and 9dcd3b057 landed together. This amendment includes the production fix from #18686 directly, converts the passt tests, and removes the remaining explicit net.IP uses. GetInterfaceAddrs now enforces its documented address family. Affected builds, ten compatibility target builds, focused networking tests and Goimports passed on the declared LLVM overlay. Docker integration was not run. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/b7c90a1e-86cf-4c99-822f-3a331e345611",
-        "requestedAt": "2026-12-15T17:04:00.809Z",
-        "reviewCommand": "git range-diff 51791a067^! fa79240f3^!"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
