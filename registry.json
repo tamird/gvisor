@@ -190,16 +190,16 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/bazel-rbe-diagnostics",
-      "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+      "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
       "title": "Add opt-in profiles for remote Bazel builds",
-      "url": "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+      "url": "https://github.com/tamird/gvisor/commit/2f7eff82e",
       "group": "bazel",
       "status": "Ready for contributor review",
-      "updatedAt": "2026-12-15T11:32:14.410Z",
-      "summary": "Capture gRPC and execution logs on demand. A separate profile enables chunked large-blob transfers on compatible remote caches.",
+      "updatedAt": "2026-12-15T11:50:57.303Z",
+      "summary": "Explain the independent choices for diagnostics and cache chunking.",
       "followup": {
         "owner": "root",
-        "sourceHead": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "sourceHead": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
         "observedAt": "2026-12-15T11:32:14.410Z",
         "disposition": "BuildBuddy preflight passed and the private local capture files were removed.",
         "nextAction": "Publish the proposal after contributor approval.",
@@ -212,13 +212,35 @@
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
         "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "url": "https://github.com/tamird/gvisor/commit/2f7eff82e",
         "title": "Add opt-in profiles for remote Bazel builds",
-        "summary": "Capture gRPC and execution logs on demand. A separate profile enables chunked large-blob transfers on compatible remote caches.",
-        "body": "Use --config=rbe-diagnostics to collect the gRPC log, compact execution log and detailed trace. Use --config=rbe-chunking to test chunked transfers independently. BuildBuddy preflight verified the expected files, and independent source review found no blockers. https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19",
-        "requestedAt": "2026-12-15T11:32:14.410Z"
+        "summary": "Explain the independent choices for diagnostics and cache chunking.",
+        "body": "Capture is opt-in because it writes per-action and gRPC logs and a larger profile. Chunking changes large-blob transfers and requires server support. Keeping them independent lets one capture a failure with the existing cache behavior or measure transfers without the capture overhead. Source and validation are unchanged.",
+        "requestedAt": "2026-12-15T11:50:57.303Z"
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+          "title": "Add opt-in profiles for remote Bazel builds",
+          "summary": "Capture gRPC and execution logs on demand. A separate profile enables chunked large-blob transfers on compatible remote caches.",
+          "body": "Use --config=rbe-diagnostics to collect the gRPC log, compact execution log and detailed trace. Use --config=rbe-chunking to test chunked transfers independently. BuildBuddy preflight verified the expected files, and independent source review found no blockers. https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19",
+          "outcome": "superseded",
+          "at": "2026-12-15T11:50:57.303Z",
+          "note": "Revised to explain the design."
+        }
+      ],
+      "refinement": {
+        "before": {
+          "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1"
+        },
+        "after": {
+          "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94"
+        }
       }
     },
     {
@@ -153361,7 +153383,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
       "status": "open",
-      "updatedAt": "2026-12-15T11:03:23.010Z",
+      "updatedAt": "2026-12-15T11:50:57.303Z",
       "followup": {
         "owner": "root",
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
@@ -153380,14 +153402,14 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "5b046ca8ad25372ff472b77434d3cba677cbedf2",
+        "head": "57d9e0644ae1488426ea9fff3821ec15131d587e",
         "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "url": "https://github.com/tamird/gvisor/commit/5b046ca8a",
+        "url": "https://github.com/tamird/gvisor/commit/57d9e0644",
         "title": "Amend #18665 to declare the website renderer and archive inputs",
-        "summary": "Replace all five website genrules using the existing Bazel tool and tar rules. Use the pinned Go SDK timezone data for deterministic Chicago dates.",
-        "body": "The final archive built and HTMLProofer checked 85 files. The packaged server returned the exact declared Last-Modified value and HTTP 304. A January 1 UTC publication rendered as December 31 in Chicago. The existing rules_ruby checksum bug is tracked at https://github.com/bazel-contrib/rules_ruby/issues/63.",
-        "reviewCommand": "git range-diff 4b7be8ecf^! 5b046ca8a^!",
-        "requestedAt": "2026-12-15T11:03:23.010Z"
+        "summary": "Explain the declared BSD tar dependency and the direct argument-vector invocation.",
+        "body": "BSD tar extracts the source tarballs and Go SDK timezone ZIP and writes the serving archive with fixed ownership and no gzip timestamp. Bazel supplies the executable. This revision changes the BUILD comment and commit message, so the prior serving and HTML verification applies.",
+        "reviewCommand": "git range-diff 4b7be8ecf^! 57d9e0644^!",
+        "requestedAt": "2026-12-15T11:50:57.303Z"
       },
       "settledReviews": [
         {
@@ -153402,6 +153424,19 @@
           "outcome": "superseded",
           "at": "2026-12-15T11:03:23.010Z",
           "note": "Revised to avoid the website genrules and declare the timezone input."
+        },
+        {
+          "kind": "amendment",
+          "head": "5b046ca8ad25372ff472b77434d3cba677cbedf2",
+          "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+          "url": "https://github.com/tamird/gvisor/commit/5b046ca8a",
+          "title": "Amend #18665 to declare the website renderer and archive inputs",
+          "summary": "Replace all five website genrules using the existing Bazel tool and tar rules. Use the pinned Go SDK timezone data for deterministic Chicago dates.",
+          "body": "The final archive built and HTMLProofer checked 85 files. The packaged server returned the exact declared Last-Modified value and HTTP 304. A January 1 UTC publication rendered as December 31 in Chicago. The existing rules_ruby checksum bug is tracked at https://github.com/bazel-contrib/rules_ruby/issues/63.",
+          "reviewCommand": "git range-diff 4b7be8ecf^! 5b046ca8a^!",
+          "outcome": "superseded",
+          "at": "2026-12-15T11:50:57.303Z",
+          "note": "Revised to explain the design."
         }
       ]
     },
