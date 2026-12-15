@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:48:15.964614+00:00",
+    "updatedAt": "2026-12-15T23:49:40.164377+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6705,20 +6705,20 @@
       "title": "Run clang-tidy through Bazel compile actions",
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
-      "status": "Current LLVM port covers all selected sources; runtime qualification running",
-      "summary": "Existing approved clang-tidy approach is ported to the current declared LLVM stack. The new port has its own qualification.",
-      "updatedAt": "2026-12-15T23:46:29.573921+00:00",
+      "status": "Full clang-tidy passed on both architectures; source review underway",
+      "summary": "Bazel now runs clang-tidy directly on configured compile actions. The current LLVM port passes the full lint entry point for AMD64 and ARM64.",
+      "updatedAt": "2026-12-15T23:49:40.164377+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "bded164fff6abc4014ad155799a534846d9f0eaa",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "The current port replaced the database and Python runner with Bazel compile-input actions. AMD64 graph comparison matched 385 compile actions across 383 repository sources, including the generated signal-handler inputs. A focused smoke produced four diagnostic artifacts remotely.",
-        "nextAction": "Verify the full AMD64 and ARM64 lint invocations, then compare the port to the approved patch before publication after #18648.",
+        "disposition": "Current LLVM port bded164ff passed full AMD64 and ARM64 lint through tools/lint.sh. The AMD64 graph matched all 385 compile actions across 383 sources. Independent review is checking the delta against the original approved revision.",
+        "nextAction": "Finish review of the port, then queue any required new source decision. Publication depends on #18648.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/bded164ff",
-          "https://app.buildbuddy.io/invocation/a811b814-1d21-4cfb-85e4-15334baf282a",
           "https://app.buildbuddy.io/invocation/aa52841e-8b5d-4766-b5dd-15f0c97bd299",
-          "https://github.com/gvisor/gvisor/pull/18648"
+          "https://app.buildbuddy.io/invocation/636696cd-649b-405d-ba11-ecb984628fa1",
+          "https://app.buildbuddy.io/invocation/db6ae041-36a0-46bd-bb06-692908ae88c7"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -6732,7 +6732,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Terminal lint result or LLVM prerequisite lands.",
+        "recheckCondition": "Independent review or #18648 lands.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -154927,6 +154927,32 @@
         ]
       },
       "updatedAt": "2026-12-15T23:45:38.542536+00:00"
+    },
+    {
+      "id": "branch:build-everything-without-builder-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/build-everything-without-builder-image",
+      "head": "d1d2fd76f258ab7831c5cdf54652403537b485a7",
+      "url": "https://github.com/tamird/gvisor/commit/d1d2fd76f",
+      "group": "bazel",
+      "title": "Run the continuous full build without the builder image",
+      "status": "AMD64 target set passed; CI caller under review",
+      "summary": "Fold the manual AMD64 coverage targets into the continuous full build with one native Bazel invocation.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "d1d2fd76f258ab7831c5cdf54652403537b485a7",
+        "observedAt": "2026-12-15T23:49:39.605Z",
+        "disposition": "BuildBuddy completed all 7,416 targets on the same compiler and coverage inputs. YAML validation confirmed explicit manual targets and standalone AMD64 presubmit coverage. Native Buildkite execution is unverified.",
+        "nextAction": "Review the caller and advance once #18648 and #16507 land.",
+        "recheckCondition": "Caller review, prerequisite landing, or ARM64 build result.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/23bf537e-0d8d-448e-a7af-0a418d7b4524",
+          "https://github.com/gvisor/gvisor/pull/18648",
+          "https://github.com/gvisor/gvisor/pull/16507"
+        ]
+      },
+      "updatedAt": "2026-12-15T23:49:40.164377+00:00"
     }
   ],
   "edges": [
