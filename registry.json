@@ -3104,14 +3104,14 @@
       "title": "Honor PACKET_COPY_THRESH for mmap packets",
       "url": "https://github.com/google/gvisor/pull/15064",
       "group": "runtime",
-      "status": "Include amendment ready for review",
+      "status": "Amendment published; CI pending",
       "reviewDecision": "",
-      "updatedAt": "2026-12-15T00:26:46.237452+00:00",
-      "summary": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
+      "updatedAt": "2026-12-15T00:52:20.570602+00:00",
+      "summary": "Published the approved sys/types.h amendment and replied to the include-cleaner finding.",
       "followup": {
-        "disposition": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
+        "disposition": "Published the approved sys/types.h amendment and replied to the include-cleaner finding.",
         "owner": "root",
-        "nextAction": "Tamir reviews the include amendment. Root publishes the approved head and answers the reviewer in the existing thread.",
+        "nextAction": "Root follows exact-head CI and the existing reviews.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3146,12 +3146,13 @@
           "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8",
           "https://github.com/gvisor/gvisor/pull/15064#discussion_r4894354159",
           "https://github.com/tamird/gvisor/commit/47fa33b7c",
-          "https://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca"
+          "https://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca",
+          "https://github.com/gvisor/gvisor/pull/15064#discussion_r4922585077"
         ],
-        "sourceHead": "9be017762292c2a8658986d55e291222f2048121",
+        "sourceHead": "47fa33b7c4de0e0d9dbf0588d1ecf3946f7a00b9",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-15T00:26:46.237452+00:00",
-        "recheckCondition": "Amendment approval, exact head change or new review.",
+        "observedAt": "2026-12-15T00:52:20.570602+00:00",
+        "recheckCondition": "New public check or review result.",
         "curatedAt": "2026-12-08T23:00:01.191691+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -3268,7 +3269,7 @@
           "observed": "Native Linux IPv4 returned ENOPROTOOPT; native driver lacked IPv6. Old gVisor returned success for both families. Fixed fork passed the native IPv4 syscall case and all 18 systrap/directfs cases."
         }
       },
-      "head": "9be017762292c2a8658986d55e291222f2048121",
+      "head": "47fa33b7c4de0e0d9dbf0588d1ecf3946f7a00b9",
       "evidence": [
         {
           "label": "Published post-16046 rebase",
@@ -3375,19 +3376,21 @@
           "outcome": "approved",
           "at": "2026-12-08T23:00:01.191691+00:00",
           "note": "Approved tree published as 9be017762; native DCO passed."
+        },
+        {
+          "kind": "amendment",
+          "baseHead": "9be017762292c2a8658986d55e291222f2048121",
+          "head": "47fa33b7c4de0e0d9dbf0588d1ecf3946f7a00b9",
+          "url": "https://github.com/tamird/gvisor/commit/47fa33b7c",
+          "requestedAt": "2026-12-15T00:26:46.237452+00:00",
+          "title": "Amend #15064 to include sys/types.h",
+          "summary": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
+          "body": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.\n\n```sh\ncd ~/code/gvisor\ngit range-diff 9be0177622^! 47fa33b7c^!\n```\n\nhttps://github.com/gvisor/gvisor/pull/15064#discussion_r4894354159\nhttps://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca",
+          "outcome": "posted",
+          "postedURL": "https://github.com/google/gvisor/pull/15064",
+          "at": "2026-12-15T00:52:20.570602+00:00"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "9be017762292c2a8658986d55e291222f2048121",
-        "head": "47fa33b7c4de0e0d9dbf0588d1ecf3946f7a00b9",
-        "url": "https://github.com/tamird/gvisor/commit/47fa33b7c",
-        "requestedAt": "2026-12-15T00:26:46.237452+00:00",
-        "title": "Amend #15064 to include sys/types.h",
-        "summary": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
-        "body": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.\n\n```sh\ncd ~/code/gvisor\ngit range-diff 9be0177622^! 47fa33b7c^!\n```\n\nhttps://github.com/gvisor/gvisor/pull/15064#discussion_r4894354159\nhttps://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca"
-      }
+      ]
     },
     {
       "id": "pr:15062",
@@ -157846,7 +157849,7 @@
       "status": "active",
       "group": "runtime",
       "owner": "root",
-      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "updatedAt": "2026-12-15T00:52:20.570602+00:00",
       "summary": "The parser conversion merged in #18297. Start the final netip change once #18311 merges. Include the remaining test/netutils code and identify the standard-library and third-party adapters that still require net.IP.",
       "findings": [],
       "evidence": [
@@ -157859,8 +157862,8 @@
           "url": "https://github.com/gvisor/gvisor/pull/18311"
         }
       ],
-      "nextAction": "Root checks master after #18311 merges and prepares the final net.IP removal. Use netip in owned APIs and verify the necessary external conversions.",
-      "recheckCondition": "#18311 merges on upstream master."
+      "recheckCondition": "#18311 merges on upstream master.",
+      "nextStep": "Root checks master after #18311 merges and prepares the final net.IP removal. Use netip in owned APIs and verify the necessary external conversions."
     },
     {
       "id": "investigation:go-runtime-testdir-selection",
@@ -157868,7 +157871,7 @@
       "status": "active",
       "group": "ci-flakes",
       "owner": "root",
-      "updatedAt": "2026-11-11T18:28:00+00:00",
+      "updatedAt": "2026-12-15T00:52:20.570602+00:00",
       "summary": "The proctor passes shell apostrophes directly to Go’s test-name matcher. Go 1.22.11 registers 2,525 on-disk cases. The runtime suite separately excludes the distribution test that would run them all.",
       "findings": [
         {
@@ -157920,7 +157923,7 @@
           ]
         }
       ],
-      "nextStep": "Follow #17490 through review and landing. Once it lands, check the actual selected case counts in the Go runtime shards.",
+      "nextStep": "Root verifies selected on-disk case counts in a post-merge Go runtime shard. #17490 landed at fc10d7598; the current observation is a source landing, not a shard count.",
       "evidence": [
         {
           "label": "Published fix for Go testdir selection, #17490",
@@ -157957,6 +157960,10 @@
         {
           "label": "Native Linux controls and complete systrap testdir run",
           "url": "https://github.com/tamird/gvisor/actions/runs/43070682429"
+        },
+        {
+          "label": "Selection fix merged in #17490",
+          "url": "https://github.com/gvisor/gvisor/commit/fc10d7598"
         }
       ],
       "settledReviews": [
