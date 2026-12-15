@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:54:49.384919+00:00",
+    "updatedAt": "2026-12-15T17:00:27.983833+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153210,21 +153210,24 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Expanded net.IP removal in qualification",
-      "updatedAt": "2026-12-15T16:53:25.950640+00:00",
+      "status": "Standalone net.IP removal in qualification",
+      "updatedAt": "2026-12-15T17:00:27.983833+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Finish compile and functional qualification; rebase the candidate after #18686 lands, then request review of the amendment.",
-        "recheckCondition": "#18686 merge or terminal qualification receipt.",
+        "nextAction": "Finish qualification, then request review of the exact #18343 amendment. If #18686 lands first, drop its production delta, preserve the passt test conversions, and verify the new head.",
+        "recheckCondition": "Terminal qualification receipt or a passt fix on master. Rebase the approved auto-merge cohort once master includes the fix.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/fa79240f3",
+          "https://github.com/gvisor/gvisor/commit/935a0da82",
+          "https://github.com/gvisor/gvisor/commit/9dcd3b057",
           "https://github.com/gvisor/gvisor/pull/18686",
           "https://github.com/tamird/gvisor/commit/b610a4d20",
           "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
         ],
-        "observedAt": "2026-12-15T16:53:25.717585+00:00",
-        "disposition": "The fork stack retains the netfilter migration and removes the remaining net.IP uses, including the passt test conversions."
+        "observedAt": "2026-12-15T17:00:27.765914+00:00",
+        "disposition": "The one-commit fork amendment includes the passt production and test changes directly on master. Its tree matches the previous stack exactly, so the declared LLVM overlay evidence still applies."
       },
       "evidence": [
         {
