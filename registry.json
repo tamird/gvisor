@@ -153584,15 +153584,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Lint passed; First Pass unit and NoGo pending",
-      "updatedAt": "2026-12-15T11:49:43.297Z",
+      "status": "First Pass timed out in unit and NoGo",
+      "updatedAt": "2026-12-15T13:02:10.856813+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
-        "observedAt": "2026-12-15T11:49:43.297Z",
-        "disposition": "Qualified Buildifier amendment published. GitHub reports mergeable and DCO success.",
-        "nextAction": "Follow public lint and First Pass, and continue following #18676 for musl mirrors.",
-        "recheckCondition": "New public CI outcome or reviewer feedback.",
+        "observedAt": "2026-12-15T13:02:10.856813+00:00",
+        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the exact LLVM head and parent on the same BuildBuddy worker (8.1s and 8.0s).",
+        "nextAction": "Collect the exact-head BuildBuddy NoGo result. A direct First Pass retry needs a Buildkite write credential or an authorized maintainer; none is available in this session.",
+        "recheckCondition": "BuildBuddy NoGo completion, a new First Pass result, or new reviewer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
           "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
@@ -153626,10 +153626,12 @@
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
-          "disposition": "On amended head, public GitHub lint and First Pass C++ lint and smoke race passed. Unit and NoGo were still running at the last scoped observation.",
+          "disposition": "NoGo was compiling protobuf when the job timed out. The cgroupv2 unit job timed out, including a one-minute state test timeout in TestTruncatedStreams/wire. C++ lint and smoke race passed.",
           "evidence": [
             "https://github.com/gvisor/gvisor/actions/runs/49533079765/job/152502198009",
-            "https://buildkite.com/gvisor/first-pass/builds/5894"
+            "https://buildkite.com/gvisor/first-pass/builds/5894",
+            "https://app.buildbuddy.io/invocation/9b57d592-14d2-4eac-8a38-7fd58987fd6c",
+            "https://app.buildbuddy.io/invocation/1f4f2d16-73ee-413f-882f-3be91f293118"
           ]
         }
       },
