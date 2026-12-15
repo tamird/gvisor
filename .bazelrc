@@ -64,6 +64,17 @@ test:unit-tests --test_tag_filters=-nogo,-requires-kvm --build_tag_filters=-nogo
 test:unit-tests //:all //pkg/... //tools/... //runsc/...
 test:unit-tests //vdso/... //sandboxexec/... //examples/... //test/runner/... //test/trace/...
 
+# Run the analysis test targets across the repository.
+test:nogo-tests --test_tag_filters=nogo --build_tests_only //...
+
+# Settings shared by test jobs running directly on Buildkite workers.
+test:buildkite-test --color=no --curses=no --strip=never
+test:buildkite-test --sandbox_add_mount_pair=/tmp --keep_going --verbose_failures
+test:buildkite-test --build_event_json_file=.build_events.json
+
+test:buildkite-unit --config=buildkite-test --config=unit-tests
+test:buildkite-unit --test_env=CGROUPV2
+
 # Select the ordinary syscall tests used by public CI.
 test:syscalls-amd64 --test_tag_filters=-allsave,-runsc_slimvm
 # Select the AMD64 syscall tests run under lockdep (gVisor platforms only,

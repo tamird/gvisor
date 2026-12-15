@@ -209,6 +209,13 @@ install_bazelisk() {
 }
 
 if [[ "${DOCKER_BUILD:-}" == false ]]; then
+  # The host cgroup mode must be part of the shared unit-test cache key.
+  CGROUPV2=false
+  if [[ "$(stat -f -c '%T' /sys/fs/cgroup)" == cgroup2fs ]]; then
+    CGROUPV2=true
+  fi
+  export CGROUPV2
+
   BUILDKITE_BAZEL_DIRECTORY="$(mktemp -d)"
   if ! install_bazelisk "$BUILDKITE_BAZEL_DIRECTORY"; then
     rm -f -- "$BUILDKITE_BAZEL_DIRECTORY"/{bazel,bazelisk}

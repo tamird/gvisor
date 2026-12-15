@@ -257,7 +257,7 @@ smoke-race-tests: $(RUNTIME_BIN) ## Runs a smoke test after build building runsc
 .PHONY: smoke-race-tests
 
 nogo-tests:
-	@$(call test,--test_tag_filters=nogo --build_tests_only //...)
+	@$(call test,--config=nogo-tests)
 .PHONY: nogo-tests
 
 unit-tests: ## Run the package unit tests.
