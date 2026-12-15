@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:23:11.562626+00:00",
+    "updatedAt": "2026-12-15T21:25:40.031812+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81803,12 +81803,12 @@
       "repo": "google/gvisor",
       "number": 16803,
       "ref": "proposals/make-race-target-mode",
-      "head": "908d21fa88b07543576319932c213edd4cc33910",
-      "title": "Exercise the race-instrumented Sentry in the smoke test",
+      "head": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
+      "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Bazel startup smokes ready for amendment review",
-      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
+      "status": "Approved Bazel smoke amendment published",
+      "updatedAt": "2026-12-15T21:25:40.031812+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81902,6 +81902,21 @@
           "outcome": "approved",
           "at": "2026-11-03T17:09:22.900538+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16803#discussion_r4457969052"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "0c8c5d490a7436c1af07620f3d2958bee4cbef09",
+          "baseHead": "908d21fa88b07543576319932c213edd4cc33910",
+          "url": "https://github.com/tamird/gvisor/commit/0c8c5d490",
+          "title": "Amend #16803 to run the startup smokes in the Bazel unit suite",
+          "summary": "Remove the dedicated Make smoke recipes and global race config. Test matching ordinary and race Bazel releases.",
+          "body": "Both smokes executed successfully on AMD64 and ARM64. They retain rootless startup with networking disabled and verify the guest marker. The race test uses a 4 GB BuildBuddy worker request. Independent review verified unit target selection and that the separate rootful and default-network coverage remains in GitHub Actions. The actual Buildkite builder-container path remains for public CI.",
+          "requestedAt": "2026-12-15T21:12:24.126Z",
+          "reviewCommand": "git range-diff 908d21fa8^! 0c8c5d490^!",
+          "outcome": "posted",
+          "at": "2026-12-15T21:25:40.031812+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16803#issuecomment-7750338464"
         }
       ],
       "refinement": {
@@ -81916,18 +81931,17 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
+        "sourceHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "Both Bazel smoke targets passed remote qualification on AMD64 and ARM64. The race release stages a matching instrumented launcher and Sentry.",
-        "nextAction": "Tamir reviews the exact amendment, then public CI checks existing Buildkite callers.",
+        "disposition": "The race-only execution property is now in the table. Both target definitions retain the qualified settings. Published with DCO, an updated PR description, and the reviewer notice.",
+        "nextAction": "Follow native CI and reviewer feedback on the published head.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/0c8c5d490",
-          "https://app.buildbuddy.io/invocation/ef5d94db-7b66-4ccb-ad5a-b6e10b3c3338",
-          "https://app.buildbuddy.io/invocation/724ce202-3f17-47ef-a04a-742ad491238e",
-          "https://app.buildbuddy.io/invocation/684334d6-6a63-46f1-b032-521cdf140018"
+          "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7750338464",
+          "https://app.buildbuddy.io/invocation/684334d6-6a63-46f1-b032-521cdf140018",
+          "https://app.buildbuddy.io/invocation/724ce202-3f17-47ef-a04a-742ad491238e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir’s decision on 0c8c5d490.",
+        "recheckCondition": "Exact-head CI or review feedback.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82220,18 +82234,6 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "0c8c5d490a7436c1af07620f3d2958bee4cbef09",
-        "baseHead": "908d21fa88b07543576319932c213edd4cc33910",
-        "url": "https://github.com/tamird/gvisor/commit/0c8c5d490",
-        "title": "Amend #16803 to run the startup smokes in the Bazel unit suite",
-        "summary": "Remove the dedicated Make smoke recipes and global race config. Test matching ordinary and race Bazel releases.",
-        "body": "Both smokes executed successfully on AMD64 and ARM64. They retain rootless startup with networking disabled and verify the guest marker. The race test uses a 4 GB BuildBuddy worker request. Independent review verified unit target selection and that the separate rootful and default-network coverage remains in GitHub Actions. The actual Buildkite builder-container path remains for public CI.",
-        "requestedAt": "2026-12-15T21:12:24.126Z",
-        "reviewCommand": "git range-diff 908d21fa8^! 0c8c5d490^!"
       }
     },
     {
@@ -85823,8 +85825,8 @@
       "title": "Use Bazel to clear Gazelle repository environments",
       "url": "https://github.com/google/gvisor/pull/16834",
       "group": "bazel",
-      "status": "Environment patch stacked on Gazelle 0.55.0 for qualification",
-      "updatedAt": "2026-12-15T21:22:01.794906+00:00",
+      "status": "Gazelle 0.55 environment patch ready for review; waits for #18689",
+      "updatedAt": "2026-12-15T21:25:40.031812+00:00",
       "summary": "First Pass and main passed. Trantoji approved. Milan now has a native review request alongside Etienne, Ayush and Ryan.",
       "evidence": [
         {
@@ -85873,16 +85875,16 @@
       "followup": {
         "sourceHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
         "owner": "root",
-        "nextAction": "Verify the combined cgroups module graph, then review the #16834 amendment. Keep #18689 independent and land it first.",
+        "nextAction": "Tamir reviews b99feef8b. Deliver the reviewed amendment after #18689 lands.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T01:51:34.600248+00:00",
-        "recheckCondition": "Terminal stacked Gazelle qualification or #18689 landing.",
+        "recheckCondition": "Contributor decision or #18689 landing.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/94faa75dc...b88eb481e",
-          "https://github.com/gvisor/gvisor/pull/16834#discussion_r4936538691",
+          "https://github.com/tamird/gvisor/commit/b99feef8b",
+          "https://app.buildbuddy.io/invocation/b3ff74af-f681-4aba-869d-34870bfd1db0",
           "https://github.com/gvisor/gvisor/pull/18689"
         ],
-        "disposition": "Ryan identified the second host command in Gazelle 0.51.3. #18689 upgrades past its removal. The fork stack regenerates the environment patch with context against that release and cites its upstream removal condition.",
+        "disposition": "The fork stack passes cgroups resolution and compilation with the exact environment patch semantics. #18689 is independent and can land first.",
         "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "attentionDispositions": [
           {
@@ -85932,7 +85934,19 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head check/review/import change or independently evidenced provider recovery."
+      "recheckCondition": "Exact-head check/review/import change or independently evidenced provider recovery.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "b99feef8b82c196b1d12a4fed00cf0779033ef1a",
+        "baseHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
+        "url": "https://github.com/tamird/gvisor/commit/b99feef8b",
+        "title": "Amend #16834 after the Gazelle 0.55.0 upgrade",
+        "summary": "Stack the environment cleanup on #18689, regenerate its patch against the release, and cite the upstream removal condition.",
+        "body": "The release removes the host test command. This amendment removes the remaining env invocation. Both patch tools accept the new context, independent review verified unchanged environment behavior, and the two cgroups proto targets resolved and Go libraries built. First Pass is green on the separate upgrade PR.",
+        "requestedAt": "2026-12-15T21:25:39.565Z",
+        "reviewCommand": "git range-diff 9a381a96e^! b99feef8b^!"
+      }
     },
     {
       "id": "pr:16868",
