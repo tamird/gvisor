@@ -5,7 +5,11 @@ import vm from 'node:vm';
 
 const root = process.argv[2];
 if (!root) throw new Error('Provide the directory containing app.js and the paired metadata.');
-const bytes = Object.fromEntries(['app.js', 'registry.json', 'github-status.json'].map(name => [name, readFileSync(name === 'github-status.json' && process.argv[3] ? resolve(process.argv[3]) : resolve(root, name))]));
+const bytes = {
+  'app.js': readFileSync(resolve(root, 'app.js')),
+  'registry.json': readFileSync(process.argv[4] ? resolve(process.argv[4]) : resolve(root, 'registry.json')),
+  'github-status.json': readFileSync(process.argv[3] ? resolve(process.argv[3]) : resolve(root, 'github-status.json')),
+};
 const source = bytes['app.js'].toString();
 if (!source.endsWith('start();\n')) throw new Error('Unexpected application entry point; review the validator binding.');
 const context = vm.createContext({ URL });

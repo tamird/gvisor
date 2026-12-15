@@ -1,0 +1,131 @@
+"""Apply a batch of deliveries to the work registry."""
+
+from collections.abc import Iterator
+import json
+import re
+from textwrap import indent
+
+from github_identity import repository_identity, repository_url
+from work_states import pr_identity
+
+
+def _records(source: str) -> Iterator[tuple[dict, int, int]]:
+    """Locate nodes without re-encoding unchanged records."""
+    start = re.search(r'^  "nodes": \[', source, re.MULTILINE)
+    if start is None:
+        raise ValueError("Missing top-level nodes array")
+    decoder = json.JSONDecoder()
+    offset = start.end()
+    space = re.compile(r"\s*")
+    while source[offset := space.match(source, offset).end()] != "]":
+        value, end = decoder.raw_decode(source, offset)
+        yield value, offset, end
+        offset = space.match(source, end).end()
+        if source[offset] != ",":
+            break
+        offset += 1
+
+
+def _record(value: dict) -> str:
+    return indent(json.dumps(value, indent=2, ensure_ascii=False), "    ").lstrip()
+
+
+def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
+    """Return the candidate registry and the affected node IDs."""
+    if not isinstance(batch, dict) or batch.keys() - {"updates", "pullRequests"}:
+        raise ValueError("Expected updates and/or pullRequests")
+    updates = batch.get("updates", {})
+    pulls = batch.get("pullRequests", [])
+    if not isinstance(updates, dict) or not isinstance(pulls, list) or not (updates or pulls):
+        raise ValueError("Expected a nonempty batch of updates or pull requests")
+
+    records = {node["id"]: (node, start, end) for node, start, end in _records(source)}
+    meta = re.search(r'^  "meta": \{\n(?:(?!^  \}).*\n)*?^    "updatedAt": ("[^"]*")',
+                     source, re.MULTILINE)
+    primary = json.loads(source)["meta"]["repo"]
+    if meta is None:
+        raise ValueError("Missing registry revision timestamp")
+    replacements = [(meta.start(1), meta.end(1), json.dumps(now))]
+    added = {}
+    deliveries: dict[str, set[str]] = {}
+    for pull in pulls:
+        match pull:
+            case {"from": str(branch), "repo": str(repo), "number": int(number), **fields}:
+                if isinstance(number, bool) or number <= 0 or branch not in records:
+                    raise ValueError(f"Invalid PR number or source branch: {pull}")
+            case _:
+                raise ValueError(f"Expected from, repo and number: {pull}")
+        if fields.keys() & {"id", "type", "url", "group", "updatedAt"}:
+            raise ValueError(f"PR identity and timestamp are generated: {pull}")
+        origin = records[branch][0]
+        if origin["type"] != "branch":
+            raise ValueError(f"Expected a source branch: {branch}")
+        repo = repository_identity(repo)
+        identity = pr_identity({"repo": repo, "number": number}, primary)
+        if identity in records or identity in added:
+            raise ValueError(f"PR already registered: {identity}")
+        if not (isinstance(fields.get("title"), str) and fields["title"].strip()
+                and isinstance(fields.get("head"), str) and re.fullmatch(r"[a-f0-9]{40}", fields["head"])):
+            raise ValueError(f"Expected title and exact head: {identity}")
+        added[identity] = {
+            "id": identity, "type": "pr", "repo": repo, "number": number,
+            "url": f"https://github.com/{repo}/pull/{number}",
+            "group": origin["group"], "status": "open", **fields, "updatedAt": now,
+        }
+        deliveries.setdefault(branch, set()).add(added[identity]["url"])
+
+    for key, update in updates.items():
+        if key not in records:
+            raise ValueError(f"Unknown node {key}")
+        node, start, end = records[key]
+        match update:
+            case {"expectHead": head, "set": dict(fields)} if not (
+                update.keys() - {"expectHead", "set", "settleReview"}
+            ):
+                if node.get("head") != head:
+                    raise ValueError(f"{key} is at {node.get('head')}, expected {head}")
+            case _:
+                raise ValueError(f"Expected expectHead and set for {key}")
+        identity_fields = {"id", "repo", "number", "type"}
+        if node["type"] == "pr":
+            identity_fields.add("url")
+        if fields.keys() & identity_fields:
+            raise ValueError(f"Cannot change {key}'s identity")
+        fields = fields.copy()
+        if "followup" in fields:
+            if not isinstance(fields["followup"], dict):
+                raise ValueError(f"Expected followup fields for {key}")
+            fields["followup"] = (node.get("followup") or {}) | fields["followup"]
+        result = node | fields | {"updatedAt": now}
+        if "settleReview" in update:
+            if fields.keys() & {"contributorReview", "settledReviews"}:
+                raise ValueError(f"Cannot change and settle the same review for {key}")
+            decision = node.get("contributorReview")
+            match update["settleReview"], decision:
+                case {"head": str(review_head), **receipt_fields}, {"head": decision_head, "status": "pending"}:
+                    destinations = {node["url"]} if node["type"] == "pr" else deliveries.get(key, set())
+                    posted_url = receipt_fields.get("postedURL")
+                    if posted_url is None and len(destinations) == 1:
+                        posted_url, = destinations
+                    if receipt_fields.keys() - {"postedURL"} or not isinstance(posted_url, str):
+                        raise ValueError(f"Expected one publication destination for {key}")
+                    posted_url = repository_url(posted_url)
+                    pr_url = posted_url.split("#", 1)[0]
+                    if review_head != decision_head or pr_url not in destinations:
+                        raise ValueError(f"Review or delivery URL does not match {key}")
+                    receipt = decision | {
+                        "status": "settled", "outcome": "posted", "at": now,
+                        "postedURL": posted_url if node["type"] == "pr" else pr_url,
+                    }
+                    result.pop("contributorReview")
+                    result["settledReviews"] = result.get("settledReviews", []) + [receipt]
+                case _:
+                    raise ValueError(f"Expected an exact pending decision and delivery URL for {key}")
+        replacements.append((start, end, _record(result)))
+
+    if added:
+        end = max(end for _, _, end in records.values())
+        replacements.append((end, end, "".join(",\n    " + _record(node) for node in added.values())))
+    for start, end, contents in sorted(replacements, reverse=True):
+        source = source[:start] + contents + source[end:]
+    return source, [*updates, *added]

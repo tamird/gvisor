@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -20,6 +21,7 @@ from ci_actions import collect as collect_ci_actions
 from ci_flakes import collect as collect_ci_flakes
 from github_identity import equivalent_repository_urls, normalize_api_response, repository_identity
 from incoming_reviews import discover as incoming_reviews
+from registry_batch import apply_batch
 from reapproval import import_author_block, maintainer_logins, reminder_plan
 from outreach import outreach_states, plan as outreach_plan, reviewer_history
 from outreach_delivery import allows_post, live_posting_mode, load_registry, posting_mode, registry_is_published
@@ -1657,18 +1659,24 @@ def snapshot_posting_mode() -> str:
 def write_snapshot(snapshot: dict[str, object]) -> None:
     temporary = ROOT / ".github-status.json.tmp"
     temporary.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
+    try:
+        validate_metadata(temporary)
+        temporary.replace(ROOT / "github-status.json")
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def validate_metadata(snapshot: Path, registry: Path | None = None) -> None:
     # Run the same validator used by the browser before publishing any bytes.
-    validation = subprocess.run(["node", str(ROOT / "metadata-preflight.mjs"), str(ROOT), str(temporary)],
-                                check=False, capture_output=True, text=True, timeout=30)
+    command = ["node", str(ROOT / "metadata-preflight.mjs"), str(ROOT), str(snapshot)]
+    if registry is not None:
+        command.append(str(registry))
+    validation = subprocess.run(command, check=False, capture_output=True, text=True, timeout=30)
     if validation.returncode:
-        temporary.unlink()
         raise RuntimeError(f"Client metadata validation failed: {validation.stderr.strip()}")
-    temporary.replace(ROOT / "github-status.json")
 
 
-def derive_snapshot() -> None:
-    """Refresh registry-derived state without collecting new observations."""
-    previous = json.loads((ROOT / "github-status.json").read_text())
+def derived_snapshot(previous: dict) -> dict:
     snapshot = previous.copy()
     snapshot["registryDate"] = REGISTRY["meta"]["updatedAt"]
     snapshot["repositories"] = repository_policies(REGISTRY)
@@ -1690,7 +1698,47 @@ def derive_snapshot() -> None:
     snapshot["branchCleanup"] = branch_cleanup_handoff(REGISTRY, previous["checkedAt"])
     snapshot["publishedDecisions"] = published_decisions(previous["prs"], REGISTRY, previous)
     snapshot["workStates"] = record_states(previous["prs"], REGISTRY, previous, previous["checkedAt"])
-    write_snapshot(snapshot)
+    return snapshot
+
+
+def derive_snapshot() -> None:
+    """Refresh registry-derived state without collecting new observations."""
+    previous = json.loads((ROOT / "github-status.json").read_text())
+    write_snapshot(derived_snapshot(previous))
+
+
+def registry_batch(path: Path, *, apply: bool) -> None:
+    global REGISTRY
+    registry_path = ROOT / "registry.json"
+    snapshot_path = ROOT / "github-status.json"
+    original_registry = registry_path.read_text()
+    original_snapshot = snapshot_path.read_text()
+    now = datetime.now(timezone.utc).isoformat()
+    candidate, affected = apply_batch(original_registry, json.loads(path.read_text()), now)
+    original = REGISTRY
+    try:
+        REGISTRY = json.loads(candidate)
+        snapshot = derived_snapshot(json.loads(original_snapshot))
+    finally:
+        REGISTRY = original
+
+    with tempfile.TemporaryDirectory(prefix="work-map-batch-") as directory:
+        registry = Path(directory) / registry_path.name
+        provider = Path(directory) / snapshot_path.name
+        registry.write_text(candidate)
+        provider.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
+        validate_metadata(provider, registry)
+        if apply:
+            if registry_path.read_text() != original_registry or snapshot_path.read_text() != original_snapshot:
+                raise RuntimeError("Registry or snapshot changed while preparing batch")
+            registry.replace(registry_path)
+            try:
+                provider.replace(snapshot_path)
+            except OSError:
+                registry.write_text(original_registry)
+                registry.replace(registry_path)
+                raise
+    print(json.dumps({"status": "applied" if apply else "validated", "nodes": affected}))
 
 
 def main(*, outreach_mode: str = "unknown") -> None:
@@ -2127,8 +2175,14 @@ if __name__ == "__main__":
                       help="Check and deliver review requests for idle gVisor PRs")
     mode.add_argument("--derive-snapshot", action="store_true",
                       help="Refresh registry-derived state in the retained snapshot without API calls")
+    mode.add_argument("--check-registry-batch", type=Path,
+                      help="Validate a delivery batch without editing the registry or snapshot")
+    mode.add_argument("--apply-registry-batch", type=Path,
+                      help="Validate and apply a delivery batch without collecting new observations")
     arguments = parser.parse_args()
-    if arguments.derive_snapshot:
+    if batch := arguments.check_registry_batch or arguments.apply_registry_batch:
+        registry_batch(batch, apply=arguments.apply_registry_batch is not None)
+    elif arguments.derive_snapshot:
         derive_snapshot()
     elif arguments.incoming_review_handoff:
         incoming_review_handoff()

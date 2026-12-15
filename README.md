@@ -1081,6 +1081,22 @@ When editing `registry.json`, publish its matching `github-status.json`
 in the same commit. Run `node metadata-preflight.mjs .` on the pair before
 pushing. The browser rejects a snapshot from a different registry revision.
 
+For a delivery batch, pass a JSON file to
+`python3 update-status.py --check-registry-batch BATCH.json` to validate without
+edits, or use `--apply-registry-batch` to write the validated pair. Each
+`pullRequests` entry takes `from` (a tracked branch ID), `repo`, `number`,
+`title`, and `head`. The PR inherits the branch's group, and the tool derives
+its ID and URL. Each `updates` entry is keyed by node ID and takes
+`expectHead` and `set`. Supply only changed fields. Fields within
+`set.followup` update the existing follow-up, and decision fields change only
+when supplied explicitly. To record a completed publication, add
+`settleReview` with the decision's exact `head`. The destination comes from the
+registered PR or the new PR in the batch. Supply `postedURL` to include a
+specific comment or review link. The decision moves to `settledReviews` with its original details. The batch sets
+one registry revision, derives the
+matching provider snapshot without new observations, and runs the browser
+validator before editing either file.
+
 No build is required. Before publishing, inspect changed relationships against
 the linked sources, ensure IDs are unique and edge endpoints exist, and check
 JavaScript syntax. Use the hosted browser check to exercise search, filters,
