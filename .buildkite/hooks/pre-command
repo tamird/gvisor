@@ -94,17 +94,19 @@ else
   export DOCKER_RELOAD_COMMAND='sudo systemctl reload docker'
 fi
 
+if [[ -n "${STAGED_BINARIES:-}" && ( "${BUILDKITE_PIPELINE_INSTALL_RUNTIME:-}" == true || "${BUILDKITE_USE_STAGED_RUNTIME:-}" == true ) ]]; then
+  export BUILDKITE_STAGED_BINARIES_DIRECTORY="$(mktemp -d)"
+  gcloud storage cat "$STAGED_BINARIES" \
+    | tar -C "$BUILDKITE_STAGED_BINARIES_DIRECTORY" -zxvf -
+  chmod -R +x "$BUILDKITE_STAGED_BINARIES_DIRECTORY"
+fi
+
 if [[ "${BUILDKITE_PIPELINE_INSTALL_RUNTIME:-}" == "true" ]]; then
   # Ensure Docker has experimental enabled, install runtimes.
   echo 'Current Docker daemon configuration:' >&2
   cat /etc/docker/daemon.json >&2
   HAD_EXPERIMENTAL="$(cat /etc/docker/daemon.json | jq '.experimental')"
-  if [[ -n "${STAGED_BINARIES:-}" ]]; then
-    # Used `runsc` from STAGED_BINARIES instead of building it from scratch.
-    export BUILDKITE_STAGED_BINARIES_DIRECTORY="$(mktemp -d)"
-    gcloud storage cat "$STAGED_BINARIES" \
-      | tar -C "$BUILDKITE_STAGED_BINARIES_DIRECTORY" -zxvf -
-    chmod -R +x "$BUILDKITE_STAGED_BINARIES_DIRECTORY"
+  if [[ -n "${BUILDKITE_STAGED_BINARIES_DIRECTORY:-}" ]]; then
     runsc="$BUILDKITE_STAGED_BINARIES_DIRECTORY/runsc"
   else
     archive=bin/gvisor.tar.bz2
