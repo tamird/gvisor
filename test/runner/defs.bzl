@@ -75,6 +75,8 @@ _runner_test = rule(
     implementation = _runner_test_impl,
 )
 
+# with_cfg calls the generated internal rule by name.
+# buildifier: disable=unused-variable
 _lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(Label("//tools:enable_lockdep"), True).build()
 
 def _syscall_test(
@@ -231,21 +233,9 @@ def _syscall_test(
     if not any([tag in tags for tag in ["allsave", "manual", "nogotsan", "runsc_slimvm"]]):
         _lockdep_runner_test(
             name = name + "_lockdep",
-            tags = tags + ["manual"],
+            tags = tags + ["lockdep"],
             **attrs,
         )
-
-def syscall_lockdep_suite(name):
-    """Collect the lockdep variants declared earlier in this package."""
-    native.test_suite(
-        name = name,
-        tags = ["manual"],
-        tests = [
-            ":" + label
-            for label in native.existing_rules()
-            if label.endswith("_lockdep")
-        ],
-    )
 
 def all_platforms():
     """All platforms returns a list of all platforms."""

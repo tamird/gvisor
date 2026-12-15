@@ -1,4 +1,4 @@
-load("//test/runner:defs.bzl", "syscall_lockdep_suite", "syscall_test")
+load("//test/runner:defs.bzl", "syscall_test")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -45,4 +45,7 @@ syscall_test(
     use_tmpfs = True,
 )
 
-syscall_lockdep_suite(name = "lockdep")
+test_suite(
+    name = "lockdep",
+    tags = ["lockdep"],
+)

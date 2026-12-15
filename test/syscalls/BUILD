@@ -1,4 +1,4 @@
-load("//test/runner:defs.bzl", "syscall_lockdep_suite", "syscall_test")
+load("//test/runner:defs.bzl", "syscall_test")
 load("//tools:defs.bzl", "more_shards", "most_shards")
 
 package(
@@ -1507,4 +1507,7 @@ syscall_test(
     test = "//test/syscalls/linux:posix_acl_test",
 )
 
-syscall_lockdep_suite(name = "lockdep")
+test_suite(
+    name = "lockdep",
+    tags = ["lockdep"],
+)
