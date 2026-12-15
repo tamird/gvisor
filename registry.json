@@ -8982,15 +8982,22 @@
         },
         "managedSyscalls": {
           "owner": "root",
-          "sourceHead": "fe096be3d3376bae04caad47261b4348f9d59691",
-          "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. In the focused follow-up, requesting two CPUs cleared all three sandbox affinity targets and the native rtnetlink control passed. Native affinity passed 13 of 14 cases. Its cross-UID case stopped during setup because setresuid(12345) returned EINVAL, before the affinity permission assertion.",
-          "nextAction": "Verify the managed native worker's UID mapping against the existing affinity fixture and identify a worker that can exercise the cross-UID test. Diagnose the remaining broad failure groups separately.",
-          "recheckCondition": "Native worker UID mapping or another broad failure group's cause is verified.",
+          "sourceHead": "163c28ec75c0a4f0b63682a3f3f8b288e4fc08f7",
+          "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native.",
+          "nextAction": "Retain the qualified pipe settings and resolve a different broad failure group. Verify native cross-UID setup before changing routing or runner behavior.",
+          "recheckCondition": "Another failure group has a verified cause or the native cross-UID runner path is confirmed.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/cd98a8e7-b10c-4fe9-86ca-b65f406ca43e",
             "https://app.buildbuddy.io/invocation/2a4a18e7-5fb1-4193-b7ec-205a89b9f72a",
             "https://app.buildbuddy.io/invocation/28c9cfc7-0fe0-4efc-bf99-6f9cc13df40f",
-            "https://app.buildbuddy.io/invocation/bd043946-5c94-42c2-8720-f96617c024d8"
+            "https://app.buildbuddy.io/invocation/bd043946-5c94-42c2-8720-f96617c024d8",
+            "https://app.buildbuddy.io/invocation/ededbaa5-f0f3-432d-9493-a6efb9e85459",
+            "https://app.buildbuddy.io/invocation/7877f002-85fb-4922-8acd-a7a1ea70d7f5",
+            "https://app.buildbuddy.io/invocation/26667377-3874-40e7-ac9d-b1428ea14566",
+            "https://app.buildbuddy.io/invocation/f0dab033-4e88-4d24-b9de-b55485e7886d",
+            "https://app.buildbuddy.io/invocation/632d6008-880d-43ed-92e4-f2127feea122",
+            "https://app.buildbuddy.io/invocation/dd2b16ea-f699-429e-a2f6-a034e36b6ce0",
+            "https://app.buildbuddy.io/invocation/a4d83033-6bd2-44a0-af33-f905159adf14"
           ]
         },
         "checkpointCorpus": {
