@@ -8949,15 +8949,17 @@
         "continuousBuild": {
           "owner": "root",
           "sourceHead": "c352ad71d4e6cd0ec163e6f7a46f956e819ac09e",
-          "disposition": "The first full workspace build exposed the RSEQ header failure and exited 33 after Bazel exhausted its Java heap. The RSEQ/toolchain overlay passed targeted links for both ISAs. BuildBuddy admitted a coordinator with 12 GB of memory and 20 GB of free disk and started Bazel with an 8 GiB heap. The full cached build is running on the corrected source, with heap-dump generation disabled.",
-          "nextAction": "Collect the terminal build result on the larger coordinator and resolve remaining failing targets. Keep the current continuous gate until the source/runner prerequisites land.",
-          "recheckCondition": "BuildBuddy invocation a3968ce8-424d-4033-aa80-5f39a7fe4654 finishes.",
+          "disposition": "The larger coordinator completed the keep-going build in 303 seconds without the previous heap failure. RSEQ linked after the fixture and LLVM changes. The only reported action failure was tools:go_cover_toolchain invoking undeclared patch. The existing rules_go coverage PR deletes that genrule; its integrated overlay is under focused validation.",
+          "nextAction": "Qualify all four coverage binaries on the existing #16507 overlay before repeating Build everything. Preserve the production lane until the source prerequisites land.",
+          "recheckCondition": "Coverage build on de6b8e579b finishes.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/dce3cf11-e352-4aab-858b-dd5e691c1252",
             "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca",
             "https://github.com/gvisor/gvisor/blob/c23905f15/.buildkite/pipeline.yaml#L160",
             "https://app.buildbuddy.io/invocation/fc7993ea-c5be-45bf-a818-95ee239f8d65",
-            "https://app.buildbuddy.io/invocation/a3968ce8-424d-4033-aa80-5f39a7fe4654"
+            "https://app.buildbuddy.io/invocation/a3968ce8-424d-4033-aa80-5f39a7fe4654",
+            "https://github.com/gvisor/gvisor/pull/16507",
+            "https://github.com/tamird/gvisor/commit/de6b8e579b"
           ]
         },
         "rseqFixtureCompile": {
