@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:01:34.932679+00:00",
+    "updatedAt": "2026-12-15T19:02:27.855293+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154637,22 +154637,34 @@
       "number": 18682,
       "url": "https://github.com/google/gvisor/pull/18682",
       "group": "bazel",
-      "status": "Reviewer revision in qualification",
+      "status": "Contributor review pending",
       "title": "Bound memory in the readv truncation test",
       "head": "df66db9b02bcca91580ae6507038acc481340559",
       "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
       "followup": {
         "owner": "root",
         "sourceHead": "df66db9b02bcca91580ae6507038acc481340559",
-        "disposition": "Ryan requested GenerateIovecs. Fork revision cb27d7060 adopts it while preserving both tail assertions.",
-        "nextAction": "Consume native and systrap tests on 5fc6e162a and review the amendment before publishing.",
-        "recheckCondition": "Terminal BuildBuddy receipt or new native review.",
+        "disposition": "Focused native Linux and systrap shared readv targets passed with identical test source on the declared LLVM overlay. Independent review found no issues.",
+        "nextAction": "Tamir reviews cb27d7060. After approval, publish it and reply to Ryan.",
+        "recheckCondition": "Exact amendment approval or new native review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18682#discussion_r4934978986",
           "https://github.com/tamird/gvisor/commit/cb27d7060"
         ]
       },
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00"
+      "updatedAt": "2026-12-15T19:02:27.855293+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "cb27d70602c9ae9c45ab41619f35047100c19282",
+        "baseHead": "df66db9b02bcca91580ae6507038acc481340559",
+        "url": "https://github.com/tamird/gvisor/commit/cb27d7060",
+        "reviewCommand": "git range-diff df66db9b0^! cb27d7060^!",
+        "requestedAt": "2026-12-15T19:02:27.314Z",
+        "title": "Amend #18682 to reuse GenerateIovecs",
+        "summary": "Use the existing helper for the overlapping prefix and retain both distinct tail entries.",
+        "body": "Native Linux and systrap shared readv targets passed on the declared LLVM overlay: https://app.buildbuddy.io/invocation/6ba08473-8d31-4e0b-b0e7-c99340a2aa1b. Independent review found no issues."
+      }
     }
   ],
   "edges": [
