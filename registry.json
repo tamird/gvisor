@@ -153864,17 +153864,17 @@
       "title": "Declare lockdep as a Bazel build flag",
       "url": "https://github.com/tamird/gvisor/commit/451aa4c6f",
       "group": "bazel",
-      "status": "Published in #18664",
-      "summary": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image.",
-      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
+      "status": "Delivered and merged",
+      "summary": "The typed lockdep flag landed in b0425522a through #18664.",
+      "updatedAt": "2026-12-15T10:21:46.159Z",
       "head": "451aa4c6fd71676f78e09024931eb19331b11430",
       "followup": {
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "The fork suite matches all 1,206 legacy test labels and the real wrapper analyzed those tests and the build-only filegroup. Five explicit compile roots preserve six binaries; the standalone group built with 175 remote actions and 554 remote cache hits. The exact lane candidate also ran both systrap veth modes successfully on RBE.",
-        "nextAction": "Root retains the fork lane pending full runtime validation and #18664 upstream review.",
-        "recheckCondition": "#18664 review or landing, or a new runtime result.",
+        "disposition": "The typed lockdep flag landed in b0425522a through #18664.",
+        "nextAction": "Complete. The explicit locking test matrix is tracked on its own branch.",
+        "recheckCondition": "Reopen only for a demonstrated regression.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
           "https://github.com/tamird/gvisor/commit/0095553f9",
@@ -153888,7 +153888,9 @@
           "https://github.com/tamird/gvisor/commit/9ed481755",
           "https://app.buildbuddy.io/invocation/5a640dd8-0a44-4cae-983c-2340d7ec351a",
           "https://app.buildbuddy.io/invocation/2644fef0-0552-4ec1-b5dc-4fc8af081c36",
-          "https://app.buildbuddy.io/invocation/986ac63e-1e21-4c25-b773-8cff825d2ac7"
+          "https://app.buildbuddy.io/invocation/986ac63e-1e21-4c25-b773-8cff825d2ac7",
+          "https://github.com/gvisor/gvisor/pull/18664",
+          "https://github.com/gvisor/gvisor/commit/b0425522a"
         ]
       },
       "evidence": [
@@ -153904,7 +153906,45 @@
           "label": "Normal and lockdep systrap uname passed in one RBE invocation",
           "url": "https://app.buildbuddy.io/invocation/f3ecb223-2ceb-44a7-b63f-49bef4da10b4"
         }
-      ]
+      ],
+      "inactive": true
+    },
+    {
+      "id": "branch:lockdep-test-matrix",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/lockdep-test-matrix",
+      "head": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
+      "title": "Exercise both lockdep modes in one Bazel test suite",
+      "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T10:21:46.159Z",
+      "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
+        "title": "Exercise both lockdep modes in one Bazel test suite",
+        "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
+        "body": "Both fixtures passed together with default flags and with --config=lockdep. Wildcard checks selected the original test and its existing NoGo targets. Buildifier and independent review passed.",
+        "requestedAt": "2026-12-15T10:21:46.159Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
+        "observedAt": "2026-12-15T10:21:46.159Z",
+        "disposition": "Qualified on BuildBuddy with shared caching. The two explicit modes and the original wildcard path passed.",
+        "nextAction": "Open the one-commit PR with DCO after source approval.",
+        "recheckCondition": "Contributor decision on 3c013fc932 or a conflicting upstream change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/bff5a23a-63d9-400e-adc3-98672adff8da",
+          "https://app.buildbuddy.io/invocation/295c4c9b-08c2-4163-98d3-05970291bb4e",
+          "https://app.buildbuddy.io/invocation/d8c7cf58-a1e2-40bf-9889-2afaa91cf46e"
+        ]
+      }
     },
     {
       "id": "pr:18664",
@@ -153915,24 +153955,27 @@
       "title": "Declare lockdep as a Bazel build flag",
       "url": "https://github.com/google/gvisor/pull/18664",
       "group": "bazel",
-      "status": "open",
-      "summary": "Use a boolean build setting to select lockdep per target while preserving --config=lockdep.",
-      "updatedAt": "2026-12-15T03:24:23.038388+00:00",
+      "status": "merged",
+      "summary": "The typed lockdep flag landed in b0425522a through #18664.",
+      "updatedAt": "2026-12-15T10:21:46.159Z",
       "head": "b0c5711b157387472f3eb9f590a9cf8c1aab2dba",
       "followup": {
         "owner": "root",
         "sourceHead": "b0c5711b157387472f3eb9f590a9cf8c1aab2dba",
         "observedAt": "2026-12-15T04:36:48.592744+00:00",
-        "disposition": "Ryan’s exact-head approval remains current. Copilot reported no findings. Lucas and trantoji are requested.",
-        "nextAction": "Follow existing maintainer review requests.",
-        "recheckCondition": "A second qualifying review or merge.",
+        "disposition": "The typed lockdep flag landed in b0425522a through #18664.",
+        "nextAction": "Complete. The explicit locking test matrix is tracked on its own branch.",
+        "recheckCondition": "Reopen only for a demonstrated regression.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18664#pullrequestreview-6343209839",
           "https://github.com/gvisor/gvisor/pull/18664",
-          "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
+          "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473",
+          "https://github.com/gvisor/gvisor/pull/18664",
+          "https://github.com/gvisor/gvisor/commit/b0425522a"
         ]
-      }
+      },
+      "inactive": true
     }
   ],
   "edges": [
