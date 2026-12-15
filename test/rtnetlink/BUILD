@@ -40,3 +40,9 @@ syscall_test(
     test = "//test/rtnetlink/linux:route_test",
     use_tmpfs = True,
 )
+
+test_suite(
+    name = "lockdep",
+    tags = ["lockdep"],
+    visibility = ["//test:__pkg__"],
+)
