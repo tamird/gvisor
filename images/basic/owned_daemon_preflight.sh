@@ -3,6 +3,7 @@ set -euo pipefail
 
 daemon_dir=$(mktemp -d /tmp/gvisor-root-probe.XXXXXXXX)
 daemon_pid=
+cgroup_driver=${GVISOR_ROOT_CGROUP_DRIVER:-cgroupfs}
 cleanup() {
     status=$?
     if ((status != 0)); then
@@ -21,8 +22,8 @@ trap cleanup EXIT
 
 export GVISOR_SIDECAR_BINARIES_DIR="$PWD/release/gvisor-bin"
 export DOCKER_HOST="unix://$daemon_dir/docker.sock"
-printf '{"runtimes":{"runsc":{"path":"%s","runtimeArgs":["--shared-root=%s"]}},"default-runtime":"runsc","exec-opts":["native.cgroupdriver=cgroupfs"]}\n' \
-    "$PWD/release/runsc" "$daemon_dir" > "$daemon_dir/daemon.json"
+printf '{"runtimes":{"runsc":{"path":"%s","runtimeArgs":["--shared-root=%s"]}},"default-runtime":"runsc","exec-opts":["native.cgroupdriver=%s"]}\n' \
+    "$PWD/release/runsc" "$daemon_dir" "$cgroup_driver" > "$daemon_dir/daemon.json"
 dockerd --config-file "$daemon_dir/daemon.json" --host "$DOCKER_HOST" \
     --pidfile "$daemon_dir/docker.pid" --data-root "$daemon_dir/data" \
     --exec-root "$daemon_dir/exec" --storage-driver=vfs \
@@ -40,6 +41,7 @@ for ((i=0; i<60; i++)); do
     sleep 1
 done
 [[ $(docker info --format '{{.DefaultRuntime}}') == runsc ]]
+[[ $(docker info --format '{{.CgroupDriver}}') == "$cgroup_driver" ]]
 suite=$1
 shift
 for archive in "$@"; do
