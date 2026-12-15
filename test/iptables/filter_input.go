@@ -1290,7 +1290,7 @@ func (*FilterInputOwnerReject) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (*FilterInputOwnerReject) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterInputOwnerReject) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	if err := filterTable(ipv6, "-A", "INPUT", "-m", "owner", "--uid-owner", "0", "-j", "ACCEPT"); err == nil {
 		return fmt.Errorf("expected error installing owner match in INPUT, but succeeded")
 	}
@@ -1309,6 +1309,6 @@ func (*FilterInputOwnerReject) ContainerAction(ctx context.Context, ip net.IP, i
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (*FilterInputOwnerReject) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterInputOwnerReject) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	return nil
 }

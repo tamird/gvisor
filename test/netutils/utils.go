@@ -176,7 +176,7 @@ func LocalAddrs(ipv6 bool) ([]string, error) {
 		if len(parts) != 2 {
 			return nil, fmt.Errorf("bad interface address: %q", addr.String())
 		}
-		if isIPv6 := net.ParseIP(parts[0]).To4() == nil; isIPv6 == ipv6 {
+		if ip, err := netip.ParseAddr(parts[0]); err == nil && ip.Zone() == "" && ip.Unmap().Is6() == ipv6 {
 			addrStrs = append(addrStrs, addr.String())
 		}
 	}
@@ -190,7 +190,7 @@ func FilterAddrs(addrs []string, ipv6 bool) []string {
 	for _, addr := range addrs {
 		// Add only IPv4 or only IPv6 addresses.
 		parts := strings.Split(addr, "/")
-		if isIPv6 := net.ParseIP(parts[0]).To4() == nil; isIPv6 == ipv6 {
+		if ip, err := netip.ParseAddr(parts[0]); err == nil && ip.Zone() == "" && ip.Unmap().Is6() == ipv6 {
 			addrStrs = append(addrStrs, parts[0])
 		}
 	}

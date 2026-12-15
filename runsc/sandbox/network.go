@@ -318,7 +318,7 @@ func prefixFromIPNet(ipNet *net.IPNet) (netip.Prefix, error) {
 	}
 	ones, bits := ipNet.Mask.Size()
 	if bits == 8*net.IPv4len {
-		// Go can represent an IPv4 address as a 16-byte net.IP.
+		// Go can represent an IPv4 address in its 16-byte mapped form.
 		addr = addr.Unmap()
 	}
 	// A mapped address with an IPv6 mask cannot describe an IPv4 route.

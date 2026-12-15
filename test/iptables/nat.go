@@ -461,7 +461,7 @@ func (*NATOutRedirectTCPPort) ContainerAction(ctx context.Context, ip netip.Addr
 	}
 
 	localAddr := net.TCPAddr{
-		IP:   net.ParseIP(netutils.LocalIP(ipv6)),
+		IP:   netip.MustParseAddr(netutils.LocalIP(ipv6)).AsSlice(),
 		Port: acceptPort,
 	}
 
@@ -1101,14 +1101,14 @@ func (t *NATPostSNATTCPOwner) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (t *NATPostSNATTCPOwner) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (t *NATPostSNATTCPOwner) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	addrs, err := netutils.GetInterfaceAddrs(ipv6)
 	if err != nil {
 		return err
 	}
 	var source string
 	for _, addr := range addrs {
-		if addr.To4() != nil {
+		if addr.Is4() {
 			if !ipv6 {
 				source = addr.String()
 			}
@@ -1139,7 +1139,7 @@ func (t *NATPostSNATTCPOwner) ContainerAction(ctx context.Context, ip net.IP, ip
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (t *NATPostSNATTCPOwner) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (t *NATPostSNATTCPOwner) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	remote, err := netutils.ListenTCPFrom(ctx, acceptPort, ipv6)
 	if err != nil {
 		return err

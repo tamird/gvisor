@@ -15,7 +15,6 @@
 package egressfilter
 
 import (
-	"net"
 	"net/netip"
 	"testing"
 
@@ -29,7 +28,7 @@ func TestEgressFilter(t *testing.T) {
 	for _, allowLoopback := range []bool{false, true} {
 		filter, err := New(Options{
 			AllowLoopback: allowLoopback,
-			LocalAddrs:    []net.IP{localIPv4.AsSlice(), localIPv6.AsSlice()},
+			LocalAddrs:    []netip.Addr{localIPv4, localIPv6},
 		})
 		if err != nil {
 			t.Fatalf("New(allowLoopback=%v) failed: %v", allowLoopback, err)
@@ -194,7 +193,7 @@ func TestNilFilterRejectsAll(t *testing.T) {
 
 func TestAllowsAddr(t *testing.T) {
 	localIPv4 := netip.MustParseAddr("192.168.1.100")
-	filter, err := New(Options{LocalAddrs: []net.IP{localIPv4.AsSlice()}})
+	filter, err := New(Options{LocalAddrs: []netip.Addr{localIPv4}})
 	if err != nil {
 		t.Fatalf("New() failed: %v", err)
 	}

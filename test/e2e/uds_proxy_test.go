@@ -329,7 +329,7 @@ func TestExternalUDSProxyOutbound(t *testing.T) {
 		if res.remoteAddr == nil || res.remoteAddr.AddrPort().Addr().Unmap() != env.containerIP {
 			t.Errorf("external UDS proxy saw source IP %v, want container IP %v", res.remoteAddr, env.containerIP)
 		}
-		if res.localAddr == nil || !res.localAddr.IP.Equal(net.ParseIP(externalUDSTargetIP)) || res.localAddr.Port != externalUDSTargetPort {
+		if res.localAddr == nil || res.localAddr.AddrPort().Addr().Unmap() != netip.AddrFrom4([4]byte{198, 51, 100, 1}) || res.localAddr.Port != externalUDSTargetPort {
 			t.Errorf("external UDS proxy saw destination %v, want %s:%d", res.localAddr, externalUDSTargetIP, externalUDSTargetPort)
 		}
 	case <-time.After(externalUDSWait):
@@ -661,10 +661,13 @@ func TestNetgoferProxyDockerCompose(t *testing.T) {
 		t.Fatalf("getent hosts echo-server in client-loopback failed: %v (output: %q)", err, getentOut)
 	}
 	fields := strings.Fields(getentOut)
-	if len(fields) == 0 || net.ParseIP(fields[0]) == nil {
+	if len(fields) == 0 {
 		t.Fatalf("getent hosts echo-server returned unexpected output %q", getentOut)
 	}
 	serverIP := fields[0]
+	if _, err := netip.ParseAddr(serverIP); err != nil {
+		t.Fatalf("invalid server IP %q: %v", serverIP, err)
+	}
 
 	// Verify outbound TCP communication by Compose service name ("echo-server").
 	const wantComposeTCP = "compose-tcp-ping"

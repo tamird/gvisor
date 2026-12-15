@@ -1132,7 +1132,7 @@ func (*FilterOutputSocketOwner) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (*FilterOutputSocketOwner) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputSocketOwner) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	if err := filterTable(ipv6, "-A", "OUTPUT", "-p", "tcp", "-m", "owner", "--socket-exists", "-j", "DROP"); err != nil {
 		return err
 	}
@@ -1149,7 +1149,7 @@ func (*FilterOutputSocketOwner) ContainerAction(ctx context.Context, ip net.IP, 
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (*FilterOutputSocketOwner) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputSocketOwner) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	timedCtx, cancel := context.WithTimeout(ctx, NegativeTimeout)
 	defer cancel()
 	if err := netutils.ConnectTCP(timedCtx, ip, acceptPort, ipv6); err == nil {
@@ -1171,7 +1171,7 @@ func (*FilterOutputInvertSocketOwner) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (*FilterOutputInvertSocketOwner) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputInvertSocketOwner) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	if err := filterTable(ipv6, "-A", "OUTPUT", "-p", "tcp", "-m", "owner", "!", "--socket-exists", "-j", "DROP"); err != nil {
 		return err
 	}
@@ -1180,7 +1180,7 @@ func (*FilterOutputInvertSocketOwner) ContainerAction(ctx context.Context, ip ne
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (*FilterOutputInvertSocketOwner) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputInvertSocketOwner) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	return netutils.ConnectTCP(ctx, ip, acceptPort, ipv6)
 }
 
@@ -1197,7 +1197,7 @@ func (*FilterOutputInvertSocketOwnerRST) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (*FilterOutputInvertSocketOwnerRST) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputInvertSocketOwnerRST) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	if err := filterTable(ipv6, "-A", "OUTPUT", "-p", "tcp", "-m", "owner", "!", "--socket-exists", "-j", "DROP"); err != nil {
 		return err
 	}
@@ -1222,7 +1222,7 @@ func (*FilterOutputInvertSocketOwnerRST) ContainerAction(ctx context.Context, ip
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (*FilterOutputInvertSocketOwnerRST) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputInvertSocketOwnerRST) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	return nil
 }
 
@@ -1239,7 +1239,7 @@ func (*FilterOutputSocketOwnerSave) Name() string {
 }
 
 // ContainerAction implements TestCase.ContainerAction.
-func (*FilterOutputSocketOwnerSave) ContainerAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputSocketOwnerSave) ContainerAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	rules := [][]string{
 		{"-p", "tcp", "-m", "owner", "--socket-exists", "-j", "ACCEPT"},
 		{"-p", "tcp", "-m", "owner", "!", "--socket-exists", "-j", "ACCEPT"},
@@ -1272,6 +1272,6 @@ func (*FilterOutputSocketOwnerSave) ContainerAction(ctx context.Context, ip net.
 }
 
 // LocalAction implements TestCase.LocalAction.
-func (*FilterOutputSocketOwnerSave) LocalAction(ctx context.Context, ip net.IP, ipv6 bool) error {
+func (*FilterOutputSocketOwnerSave) LocalAction(ctx context.Context, ip netip.Addr, ipv6 bool) error {
 	return nil
 }
