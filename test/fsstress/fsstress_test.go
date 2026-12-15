@@ -92,11 +92,13 @@ func unpackRootfs(t *testing.T, path string) string {
 }
 
 func TestFsstress(t *testing.T) {
-	runsc, err := testutil.FindRunsc()
-	if err != nil {
-		t.Fatal(err)
+	if _, staged := os.LookupEnv(sandbox.RunscPathEnvVar); !staged {
+		runsc, err := testutil.FindRunsc()
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv(sandbox.RunscPathEnvVar, runsc)
 	}
-	t.Setenv(sandbox.RunscPathEnvVar, runsc)
 	image, err := testutil.FindFile("images/basic/fsstress_load_docker.tar")
 	if err != nil {
 		t.Fatal(err)
