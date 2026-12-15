@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:11:36.969174+00:00",
+    "updatedAt": "2026-12-15T17:13:00.850131+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153210,24 +153210,23 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Address fixture revision in qualification",
-      "updatedAt": "2026-12-15T17:11:36.969174+00:00",
+      "status": "Revised netip amendment ready for review",
+      "updatedAt": "2026-12-15T17:13:00.850131+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Review and qualify a72f3751a40170290259713582334e070cf532fe, then restore the exact amendment review card. The revised patch constructs IPv4 fixtures from octets, keeps addresses typed across test helpers, and formats only at interface boundaries.",
-        "recheckCondition": "The BuildBuddy completion receipt for 9cd2f2bcc182d0fbb5669d36724ef18a477b5508, or a passt fix merges to master.",
+        "nextAction": "Tamir: review the exact standalone amendment. If #18686 merges first, verify and drop the duplicate production delta before delivery.",
+        "recheckCondition": "Exact amendment decision or passt fix merged to master.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/fa79240f3",
-          "https://github.com/gvisor/gvisor/commit/935a0da82",
-          "https://github.com/gvisor/gvisor/commit/9dcd3b057",
-          "https://github.com/gvisor/gvisor/pull/18686",
-          "https://github.com/tamird/gvisor/commit/b610a4d20",
-          "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
+          "https://github.com/tamird/gvisor/commit/a72f3751a",
+          "https://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373",
+          "https://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
+          "https://app.buildbuddy.io/invocation/b7c90a1e-86cf-4c99-822f-3a331e345611",
+          "https://github.com/gvisor/gvisor/pull/18686"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "The one-commit fork amendment includes the passt production and test changes directly on master. Its tree matches the previous stack exactly, so the declared LLVM overlay evidence still applies."
+        "disposition": "The revised fork commit incorporates the address-construction audit. The exact changed paths match the qualified LLVM overlay. Seven affected targets built and netstack and egressfilter passed. Independent review found no blockers."
       },
       "evidence": [
         {
@@ -153257,7 +153256,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "a72f3751a40170290259713582334e070cf532fe",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/a72f3751a",
+        "title": "Complete the net.IP migration in #18343",
+        "summary": "Review the standalone passt repair and netip migration with consistent IPv4 fixtures.",
+        "body": "The candidate includes the passt build fix after 935a0da82 and 9dcd3b057 landed together. IPv4 fixtures use AddrFrom4, sandbox setup accepts typed prefixes, and netfilter helpers keep addresses typed until command-line formatting. Seven affected targets built, netstack and egressfilter passed, and three independent reviewers found no blockers. Docker integration was not run.\n\nhttps://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373\nhttps://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
+        "reviewCommand": "git range-diff 51791a067^! a72f3751a^!",
+        "requestedAt": "2026-12-15T17:13:00.516Z"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
