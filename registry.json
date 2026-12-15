@@ -57810,7 +57810,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T11:19:53.391Z",
+      "updatedAt": "2026-12-15T11:20:34.427Z",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -57826,14 +57826,16 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/40820977414"
         }
       ],
-      "status": "BuildBuddy qualification in progress; LLVM prerequisite open",
+      "status": "Qualified on BuildBuddy; LLVM prerequisite open",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-15T11:14:14.523Z",
+        "observedAt": "2026-12-15T11:20:34.427Z",
         "sourceHead": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
-        "disposition": "Replaced rsync after the native archive built but the remote driver lacked it. Independent review confirmed the Git staging and caller wiring.",
-        "nextAction": "Verify the generated Go branch and pipeline schema in the active RBE run, then reconcile #18648.",
+        "disposition": "Built the archive with LLVM and BuildBuddy, generated the synthetic Go branch, verified both parents, and passed the Buildkite pipeline schema.",
+        "nextAction": "After contributor review and #18648 landing, verify the rebased exporter against its public Go jobs.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/27a7ed82-9b3a-495c-b977-b22e0acb0473",
+          "https://app.buildbuddy.io/invocation/7635fcc1-46d4-45b3-8bde-12c0101d52aa",
           "https://app.buildbuddy.io/invocation/21932716-e89b-44ac-b7e0-3a80a8f405cc",
           "https://app.buildbuddy.io/invocation/00282120-545e-47be-9746-ae3e6c5ecd43",
           "https://github.com/tamird/gvisor/actions/runs/42949524247/artifacts/13825136656",
@@ -57841,7 +57843,7 @@
           "https://github.com/google/gvisor/pull/15106",
           "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d"
         ],
-        "recheckCondition": "Qualification result or #18648 merges.",
+        "recheckCondition": "Contributor decision or #18648 merges.",
         "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "landedGoExportPrerequisite": {
           "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
@@ -57852,6 +57854,25 @@
           "url": "https://github.com/gvisor/gvisor/pull/15106",
           "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
         }
+      },
+      "refinement": {
+        "before": {
+          "head": "2c1a3542a047545bc949168447c710c686ae361d"
+        },
+        "after": {
+          "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
+        "title": "Build the Go branch archive without the builder image",
+        "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
+        "body": "BuildBuddy built //:go_export with 2,499 shared-cache hits. The exporter produced a Go commit with the expected parents and no .github tree. The Buildkite pipeline schema and independent review passed. Delivery still depends on #18648.",
+        "requestedAt": "2026-12-15T11:20:34.427Z"
       }
     },
     {
