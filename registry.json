@@ -68933,9 +68933,9 @@
       "title": "Build source exports without a Git version stamp",
       "url": "https://github.com/tamird/gvisor/commit/0cde7083c",
       "group": "rbe",
-      "status": "Both architecture packages qualified; checkpoint validation pending",
+      "status": "Packages and checkpoint smoke passed; timing worker blocked",
       "summary": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture.",
-      "updatedAt": "2026-12-15T00:13:51.027383+00:00",
+      "updatedAt": "2026-12-15T00:18:49.119534+00:00",
       "evidence": [
         {
           "label": "Signed source with distinct version imports",
@@ -69059,9 +69059,9 @@
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
-        "observedAt": "2026-12-15T00:13:51.027383+00:00",
-        "disposition": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture.",
-        "nextAction": "Root verifies checkpoint identity on the current source. The separate #16587 change fixes the build-clock dependency in the Debian changelog.",
+        "observedAt": "2026-12-15T00:18:49.119534+00:00",
+        "disposition": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture. Retained BuildBuddy boot logs confirm TestCheckpointCPUFeaturesMetadata and TestCheckpointRestoreClocks executed, wrote checkpoints, and the clocks test restored its image. The same-source startup control produced no samples: the runner mounts the shmem THP setting read-only and cannot enforce advise.",
+        "nextAction": "Root will reuse the qualified source and checkpoint result. Measure startup only on a worker where the benchmark's THP policy is already satisfied or can be enforced. The separate #16587 change fixes the build-clock dependency in the Debian changelog.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
@@ -69091,7 +69091,9 @@
           "https://github.com/tamird/gvisor/commit/981be6635cb0fd3e0c06977379ab182a12544320",
           "https://github.com/tamird/gvisor/commit/0cde7083c",
           "https://app.buildbuddy.io/invocation/0a06d06e-2678-44ee-8ab6-ab01b3981a1a",
-          "https://app.buildbuddy.io/invocation/50267c8c-fb8e-4291-bedd-e7f1a81eac05"
+          "https://app.buildbuddy.io/invocation/50267c8c-fb8e-4291-bedd-e7f1a81eac05",
+          "https://app.buildbuddy.io/invocation/45b78f25-cd04-499d-a8b1-ee5d80f944ed",
+          "https://app.buildbuddy.io/invocation/72055b0a-581c-448e-af63-8f5cc9bda634"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -69105,7 +69107,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Checkpoint smoke result or release prerequisite merge.",
+        "recheckCondition": "Eligible timing worker or a release prerequisite merge.",
         "curatedAt": "2026-11-21T11:39:23.196920+00:00"
       }
     },
