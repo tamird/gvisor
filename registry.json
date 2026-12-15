@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:16:36.829213+00:00",
+    "updatedAt": "2026-12-15T18:19:01.654027+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -588,20 +588,20 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Lockdep syscall selection preflight running",
+      "status": "Configured syscall qualification running",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:11:49.709115+00:00",
+      "updatedAt": "2026-12-15T18:19:01.654027+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Fork prototype e159e19e64 uses standard Bazel suites and package discovery. It drops blanket manual tags and the list of standalone binaries.",
-        "nextAction": "Consume the old/new syscall selector comparison. Preserve the full AMD64 unit lane and existing ordinary CI coverage before delivery.",
-        "recheckCondition": "Terminal BuildBuddy selection receipt for e159e19e64.",
+        "disposition": "The prototype preserved all 1,206 syscall test labels. The current-master fork candidate 9e9cbb07d carries the same discovery design with pinned Buildifier formatting fixes. Its source-identical runner overlay is be39a6bcc.",
+        "nextAction": "Consume both formatting and focused systrap results. Preserve the existing unit lane while qualifying the syscall replacement.",
+        "recheckCondition": "Terminal runner qualification receipt for be39a6bcc.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/e159e19e6",
-          "https://github.com/gvisor/gvisor/pull/17980"
+          "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
+          "https://github.com/tamird/gvisor/commit/9e9cbb07d"
         ]
       }
     },
@@ -153745,41 +153745,29 @@
       "type": "branch",
       "repo": "tamird/rules_ruby",
       "ref": "proposal/bundle-native-build-tools",
-      "head": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
-      "url": "https://github.com/tamird/rules_ruby/commit/cd88457ae",
+      "head": "a34e31d193efea55d7baeed3881501d83b065898",
+      "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
       "title": "Declare native tools for bundle installation",
       "group": "rbe",
-      "status": "Ready for source review",
-      "summary": "Allow Bundler to use Bazel-declared executables, including Make and compiler wrappers, when it changes directories to build native gems.",
-      "updatedAt": "2026-12-15T16:01:37.970328+00:00",
+      "status": "Supplier revision in qualification",
+      "summary": "Pass native bundle tools as Bazel executable artifacts and resolve their directories in the install launcher.",
+      "updatedAt": "2026-12-15T18:19:01.654027+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
         "observedAt": "2026-12-15T15:06:09.867201+00:00",
-        "disposition": "The fork ref matches the supplier patch used in the website RBE proof. On Linux, the native-gem fixture built with declared Make and the existing launcher test passed on the earlier tool-input revision. The Windows fixture built the bundle, passed the launcher test, and verified the absolute tool path on a qualification child with identical supplier implementation.",
-        "nextAction": "After contributor review, open the rules_ruby PR. Keep gVisor’s consumer-specific compiler setup in a separate change.",
-        "recheckCondition": "Contributor decision or upstream rules_ruby source change.",
+        "disposition": "Revised the patch after comparing the dsymutil precedent in hermeticbuild/rules_rust#162. The new launcher derives tool paths from Bazel's action arguments.",
+        "nextAction": "Review terminal results from the actual gVisor native-gem action on Linux and the existing Windows bundle fixture.",
+        "recheckCondition": "Terminal Linux BuildBuddy and Windows run 49613023034 receipts.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/50b5a606-3015-4074-bcca-ebcff7d7ac6a",
-          "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
-          "https://github.com/tamird/rules_ruby/actions/runs/49570449584"
+          "https://github.com/hermeticbuild/rules_rust/pull/162",
+          "https://github.com/tamird/rules_ruby/actions/runs/49613023034"
         ],
         "upstreamIntegration": {
           "head": "c8fad2782c7216e0b2ef992f8a38a2d33cae8a39",
           "result": "The proposed sandbox-path reproducibility fix merges cleanly with declared native tools. It still uses a separate compiler probe and does not declare or stage the native build tools. Check the combined native bundle after the fix lands.",
           "evidence": "https://github.com/bazel-contrib/rules_ruby/pull/463"
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
-        "baseHead": "567f839733274a147c5e83c7e3e3a357eb2fc17a",
-        "url": "https://github.com/tamird/rules_ruby/commit/cd88457ae",
-        "title": "Review declared native build tools for rules_ruby",
-        "summary": "Give BundleInstall execution-platform tool inputs and an absolute build-time PATH.",
-        "body": "The website used these inputs to build its native gems on BuildBuddy and passed HTMLProofer on all 85 files. The rules_ruby change is four files, 28 additions and three deletions. Windows bundle installation, the launcher test, and the build-only PATH check passed. https://github.com/tamird/rules_ruby/actions/runs/49570449584 https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
-        "requestedAt": "2026-12-15T15:00:05.647061+00:00"
       }
     },
     {
