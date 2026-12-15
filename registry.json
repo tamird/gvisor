@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:44:27.583819+00:00",
+    "updatedAt": "2026-12-15T23:45:38.542536+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154914,21 +154914,24 @@
       "url": "https://github.com/tamird/gvisor/commit/0f368af32",
       "group": "bazel",
       "title": "Build the TLDK plugin without the builder image",
-      "status": "Caller reviewed; waits for LLVM and Buildkite worker verification",
+      "status": "Caller reviewed; waits for LLVM #18648",
       "summary": "Run the TLDK Bazel target directly and remove its Make wrapper.",
       "followup": {
         "owner": "root",
         "sourceHead": "0f368af32f4c37271bd0d62058dd97f8dff96fd5",
         "observedAt": "2026-12-15T23:44:27.147Z",
-        "disposition": "The target built on pinned Ubuntu OCI workers. YAML checks and independent review verified the native Bazelisk hook, execution-time option expansion and unchanged job selection. The Buildkite AMD64 worker has not run this job.",
-        "nextAction": "Recheck the stack when #18648 lands. Verify the existing Buildkite worker can run the declared GNU Make, then queue source review.",
-        "recheckCondition": "LLVM prerequisite lands or comparable native Buildkite evidence becomes available.",
+        "disposition": "The target built on pinned Ubuntu OCI workers. Two recent native Buildkite job records show that the existing TLDK lane uses AMD64 Ubuntu 22.04.5 workers. Jammy ships glibc 2.35, above the declared GNU Make requirement of 2.27. YAML validation and independent review passed. The amended Buildkite job has yet to run.",
+        "nextAction": "After #18648 lands, verify the reviewed patch on master and queue source review.",
+        "recheckCondition": "#18648 merges or the Buildkite queue changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
-          "https://app.buildbuddy.io/invocation/279d0048-9aff-4f7e-8880-b2ed947fe9d7"
+          "https://app.buildbuddy.io/invocation/279d0048-9aff-4f7e-8880-b2ed947fe9d7",
+          "https://buildkite.com/gvisor/pipeline/builds/57361#01a27b4f-114c-4ee7-b716-aa56de6fc220",
+          "https://buildkite.com/gvisor/pipeline/builds/57258#01a277ac-3229-43b0-b777-64f8bd2dec96",
+          "https://packages.ubuntu.com/jammy/libc6"
         ]
       },
-      "updatedAt": "2026-12-15T23:44:27.583819+00:00"
+      "updatedAt": "2026-12-15T23:45:38.542536+00:00"
     }
   ],
   "edges": [
