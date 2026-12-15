@@ -8982,8 +8982,8 @@
         },
         "managedSyscalls": {
           "owner": "root",
-          "sourceHead": "163c28ec75c0a4f0b63682a3f3f8b288e4fc08f7",
-          "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native.",
+          "sourceHead": "f0137d6a59",
+          "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native. A stable test_app output path also clears all four ordinary prctl targets on both architectures and the Go checkpoint clock caller on AMD64.",
           "nextAction": "Retain the qualified pipe settings and resolve a different broad failure group. Verify native cross-UID setup before changing routing or runner behavior.",
           "recheckCondition": "Another failure group has a verified cause or the native cross-UID runner path is confirmed.",
           "evidence": [
@@ -8997,7 +8997,11 @@
             "https://app.buildbuddy.io/invocation/f0dab033-4e88-4d24-b9de-b55485e7886d",
             "https://app.buildbuddy.io/invocation/632d6008-880d-43ed-92e4-f2127feea122",
             "https://app.buildbuddy.io/invocation/dd2b16ea-f699-429e-a2f6-a034e36b6ce0",
-            "https://app.buildbuddy.io/invocation/a4d83033-6bd2-44a0-af33-f905159adf14"
+            "https://app.buildbuddy.io/invocation/a4d83033-6bd2-44a0-af33-f905159adf14",
+            "https://github.com/tamird/gvisor/commit/f0137d6a59",
+            "https://app.buildbuddy.io/invocation/c4b65823-fe17-4f10-bbf9-918f1ea25051",
+            "https://app.buildbuddy.io/invocation/c5a4742e-b23e-434d-a105-abbd137920c8",
+            "https://app.buildbuddy.io/invocation/e374add5-f4d3-414a-b265-5e7bb6526e70"
           ]
         },
         "checkpointCorpus": {
@@ -67385,9 +67389,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
-        "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Native #18665 head 4b7be8ecf7 has no failing checks. GitHub lists Jing and Ryan as requested reviewers.",
-        "nextAction": "Follow the native review of #18665 and current-head checks.",
+        "observedAt": "2026-12-15T08:08:25.119274+00:00",
+        "disposition": "GitHub #18665 has a finding on the serving archive's modification times. The tested amendment declares the publication time for archive assembly and requires an explicit offset.",
+        "nextAction": "Follow the contributor review on #18665.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -67424,7 +67428,7 @@
           "owner": "root"
         },
         "technicalOwner": "actions_bazel_cache",
-        "recheckCondition": "BuildBuddy reports the site and files build.",
+        "recheckCondition": "Contributor decision or native review changes.",
         "curatedAt": "2026-11-27T16:01:57.617996+00:00",
         "compilerAssessment": {
           "websiteSource": "a5265547f8c17b32b19021c4d8f9100c1012c2aa",
@@ -153325,6 +153329,42 @@
       ]
     },
     {
+      "id": "pr:18665",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18665,
+      "head": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+      "title": "Declare the website renderer toolchain",
+      "group": "bazel",
+      "url": "https://github.com/google/gvisor/pull/18665",
+      "status": "open",
+      "updatedAt": "2026-12-15T08:08:25.119274+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+        "observedAt": "2026-12-15T08:08:25.119274+00:00",
+        "disposition": "The fork amendment restores deterministic Last-Modified and conditional GETs.",
+        "nextAction": "After approval, add DCO, update #18665 and answer the review finding.",
+        "recheckCondition": "Contributor decision or upstream head changes.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18665#discussion_r4925909715",
+          "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368"
+        ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "92e016207fe38427fce535d3f8167605183c035e",
+        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+        "url": "https://github.com/tamird/gvisor/commit/92e016207fe38427fce535d3f8167605183c035e",
+        "title": "Amend #18665 to preserve HTTP revalidation",
+        "summary": "Use the declared publication time for the serving archive. Require an explicit UTC offset so rendering and packaging agree.",
+        "body": "The server extracted from the Bazel archive returned the expected Last-Modified header and HTTP 304. BuildBuddy built the exact website delta on the previously qualified LLVM overlay because the direct worker lacks the ambient compiler setup. https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
+        "reviewCommand": "git range-diff 4b7be8ecf7^! 92e016207f^!",
+        "requestedAt": "2026-12-15T08:08:25.119274+00:00"
+      }
+    },
+    {
       "id": "pr:18648",
       "type": "pr",
       "repo": "google/gvisor",
@@ -153338,10 +153378,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T04:53:19.338047+00:00",
-        "disposition": "The corrected NoGo rule recognizes configured static Go tests. All 909 tests passed in the full corpus check; 887 passed on the prior wider run and the 22 repaired tests executed in the focused run. Both original repro targets passed on the standalone amendment before a whitespace-only cleanup.",
-        "nextAction": "After contributor approval of e04cdb34c4, add DCO, update #18648, answer Ryan’s findings and re-request his review. Follow exact-head First Pass, including the two lanes that timed out on 6049be7371.",
-        "recheckCondition": "Contributor reviews e04cdb34c4 or upstream head changes.",
+        "observedAt": "2026-12-15T08:08:40.305785+00:00",
+        "disposition": "The corrected NoGo rule recognizes configured static Go tests. All 909 tests passed in the full corpus check; 887 passed on the prior wider run and the 22 repaired tests executed in the focused run. Both original repro targets passed on the standalone amendment before a whitespace-only cleanup. The amended static runfiles path passed the exact native prctl target and independent delta review.",
+        "nextAction": "After contributor approval of a3e292a806, add DCO, update #18648, answer Ryan’s findings and re-request his review. Follow exact-head First Pass.",
+        "recheckCondition": "Contributor reviews a3e292a806 or upstream head changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
           "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
@@ -153365,7 +153405,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f",
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9"
+          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9",
+          "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
+          "https://app.buildbuddy.io/invocation/aa57f1bf-557a-4030-a4d6-fd5a1131df03"
         ],
         "stage": "published",
         "nativeCompileConsumers": [
@@ -153389,19 +153431,33 @@
           "outcome": "superseded",
           "at": "2026-12-15T04:36:48.592744+00:00",
           "note": "Full NoGo analysis found a benchmark wrapper regression."
+        },
+        {
+          "kind": "amendment",
+          "head": "e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+          "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+          "url": "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+          "title": "Amend #18648 to fix static LLVM links and NoGo",
+          "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path.",
+          "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels.",
+          "reviewCommand": "git range-diff 6049be7371^! e04cdb34c4^!",
+          "requestedAt": "2026-12-15T04:53:19.338047+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-15T08:08:40.305785+00:00",
+          "note": "Native prctl exposed the changed test_app runfiles path under the static transition."
         }
       ],
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+        "head": "a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
         "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "url": "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
-        "title": "Amend #18648 to fix static LLVM links and NoGo",
-        "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path.",
-        "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels.",
-        "reviewCommand": "git range-diff 6049be7371^! e04cdb34c4^!",
-        "requestedAt": "2026-12-15T04:53:19.338047+00:00"
+        "url": "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
+        "title": "Amend #18648 to fix static LLVM links, NoGo and test runfiles",
+        "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path. Preserve the test_app runfiles path across the static transition.",
+        "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels. The exact amended head passes the full AMD64 native prctl target. An overlay also passed both architectures' ordinary prctl variants and the AMD64 container clock test.",
+        "reviewCommand": "git range-diff 6049be7371^! a3e292a806^!",
+        "requestedAt": "2026-12-15T08:08:40.305785+00:00"
       }
     },
     {
