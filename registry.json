@@ -8948,14 +8948,16 @@
         },
         "continuousBuild": {
           "owner": "root",
-          "sourceHead": "0d72942006bc699cd5b14052ebec817cd65ad332",
-          "disposition": "AMD64 analysis passed for all 7,422 targets in the continuous Build everything selection (//... excluding network_plugins). The full RBE build is running on that exact integration source, retaining remote cache hits and keeping build outputs on the remote side.",
-          "nextAction": "Collect the terminal workspace build result and fix the first declared-input or worker mismatch. Keep the existing continuous gate until source prerequisites and CI runner parity are verified.",
-          "recheckCondition": "BuildBuddy invocation eb70c718-2fe4-4abc-9d7d-9544d6c527ca reaches a terminal state.",
+          "sourceHead": "c352ad71d4e6cd0ec163e6f7a46f956e819ac09e",
+          "disposition": "The first full workspace build exposed the RSEQ header failure and exited 33 after Bazel exhausted its Java heap. The RSEQ/toolchain overlay passed targeted links for both ISAs. BuildBuddy admitted a coordinator with 12 GB of memory and 20 GB of free disk and started Bazel with an 8 GiB heap. The full cached build is running on the corrected source, with heap-dump generation disabled.",
+          "nextAction": "Collect the terminal build result on the larger coordinator and resolve remaining failing targets. Keep the current continuous gate until the source/runner prerequisites land.",
+          "recheckCondition": "BuildBuddy invocation a3968ce8-424d-4033-aa80-5f39a7fe4654 finishes.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/dce3cf11-e352-4aab-858b-dd5e691c1252",
             "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca",
-            "https://github.com/gvisor/gvisor/blob/c23905f15/.buildkite/pipeline.yaml#L160"
+            "https://github.com/gvisor/gvisor/blob/c23905f15/.buildkite/pipeline.yaml#L160",
+            "https://app.buildbuddy.io/invocation/fc7993ea-c5be-45bf-a818-95ee239f8d65",
+            "https://app.buildbuddy.io/invocation/a3968ce8-424d-4033-aa80-5f39a7fe4654"
           ]
         },
         "rseqFixtureCompile": {
@@ -71038,10 +71040,12 @@
         "sourceHead": "89c57ee6988962eca89daeb32e07813981729fe2",
         "observedAt": "2026-11-18T02:57:42.449215+00:00",
         "disposition": "Root owns lifecycle reconciliation of this existing tracked item. Current provider head/state/mergeability are verified in the collector; retained summary evidence remains scoped to its historical revisions.",
-        "nextAction": "Follow current supplier checks and review for the freestanding pthread/dl opt-out; after merge, qualify dependent adoption against the actual landed revision.",
+        "nextAction": "Follow the existing supplier PR. GitHub rejected the native request for cerisier with HTTP 404. Reuse the current fork overlay and recheck on supplier feedback, head change or confirmed native assignment access.",
         "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
         "evidence": [
-          "https://github.com/hermeticbuild/hermetic-llvm/pull/909"
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/909",
+          "https://app.buildbuddy.io/invocation/6b8ce712-3805-4ed6-bd63-b3900d80f514",
+          "https://app.buildbuddy.io/invocation/f5a2acaf-c68d-4cc8-9a3a-4ead4e7b8f60"
         ],
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
       }
