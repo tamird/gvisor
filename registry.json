@@ -94481,9 +94481,9 @@
       "title": "Check both locks when a listener accepts a SYN",
       "url": "https://github.com/google/gvisor/pull/17109",
       "group": "analysis",
-      "head": "c02a41fed60887d1308f63f51b35f3054c519751",
+      "head": "41d93f7e28607eb4ed361f27baf8441513215570",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
+      "updatedAt": "2026-12-15T03:02:12.183716+00:00",
       "summary": "The callers now find the route before constructing the child endpoint. The constructor always returns it locked, so all three checklocksignore annotations could be removed. Nogo passed for AMD64 and ARM64, and unlocking the child before returning it failed on both. All four forwarder and five listener cases passed.",
       "evidence": [
         {
@@ -94536,13 +94536,15 @@
         }
       ],
       "followup": {
-        "sourceHead": "c02a41fed60887d1308f63f51b35f3054c519751",
+        "sourceHead": "41d93f7e28607eb4ed361f27baf8441513215570",
         "owner": "root",
-        "nextAction": "Collect the existing Linux lockdep TCP, forwarder and NoGo results from session 43446, then verify the rebase disposition.",
-        "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-15T02:58:09.605728+00:00",
-        "recheckCondition": "Exact fork qualification completes or the public head changes.",
+        "nextAction": "Follow current-head First Pass and Lucas’s review.",
+        "mergeable": "MERGEABLE",
+        "observedAt": "2026-12-15T03:02:12.183716+00:00",
+        "recheckCondition": "A required check or reviewer response changes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17109#issuecomment-7721814831",
+          "https://app.buildbuddy.io/invocation/a9e45712-559c-454b-a79e-7ef708fc738c",
           "https://github.com/tamird/gvisor/commit/41d93f7e28",
           "https://app.buildbuddy.io/invocation/3e20eb85-7771-4ff9-ae30-20f048eb8c9e",
           "https://github.com/gvisor/gvisor/pull/17195",
@@ -94552,30 +94554,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1535",
           "https://buildkite.com/gvisor/first-pass/builds/1535#01a1ead5-7b84-4bc9-bd13-9fc4df39f74b"
         ],
-        "attentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1535: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1535#01a1ead5-7b84-4bc9-bd13-9fc4df39f74b"
-            ],
-            "binding": {
-              "sourceHead": "c02a41fed60887d1308f63f51b35f3054c519751",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxyHVeQ",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1535",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ],
-        "disposition": "Fork rebase 41d93f7e28 carries the listener lock refactor without restoring the SYN-cookie lock or adding the obsolete exclusion. The only changed patch line beyond context is the deleted-lock annotation."
+        "disposition": "Published a patch-equivalent rebase retaining #17195. All four Linux lockdep TCP and NoGo targets passed. GitHub reports mergeable, with Lucas still requested."
       },
       "dcoAmendment": {
         "oldHead": "065bb7a8de487c05a87db399dad9dbef03c172a9",
