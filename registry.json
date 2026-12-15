@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:16:11.669065+00:00",
+    "updatedAt": "2026-12-15T19:16:42.889029+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -561,22 +561,21 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Combined syscall selection in qualification",
+      "status": "Combined syscall smokes pass; CI capacity unverified",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T19:05:56.890461+00:00",
+      "updatedAt": "2026-12-15T19:16:42.889029+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Superseded 0bc4c9b26. ac95a28f3 selects ordinary and lockdep targets through the same Bazel patterns and removes the legacy lockdep syscall config.",
-        "nextAction": "Verify target discovery and exercise both modes through the ordinary entry point.",
-        "recheckCondition": "Terminal configured target and smoke evidence.",
+        "disposition": "Fork 7858e0af2 shares the Bazel graph for ordinary and lockdep correctness tests, retains ordinary benchmark behavior, and removes dedicated Buildkite syscall selection. Both signalfd modes pass with and without save/restore on the declared LLVM overlay. The source inventory shows 1,487 ordinary and 1,220 lockdep labels before configured compatibility in the AMD64 filter.",
+        "nextAction": "Verify representative First Pass capacity and staged-runtime behavior before requesting amendment approval. Keep the full unit-lane conversion separate.",
+        "recheckCondition": "Comparable configured CI workload and staged-runtime admission evidence.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
-          "https://app.buildbuddy.io/invocation/cdb568e5-3635-4493-a7f5-4dbcacd4aaa2",
-          "https://app.buildbuddy.io/invocation/5f42ef4c-3050-4ef5-923a-2f16b5494d16",
-          "https://app.buildbuddy.io/invocation/4b828f66-fd5f-4843-b5ae-8dfb0ed6543f"
+          "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
+          "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
+          "https://app.buildbuddy.io/invocation/2329e57d-66e8-42d2-9c30-f3a697e09c08"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
