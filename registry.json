@@ -242,8 +242,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "db0b1a02d7ba722baf36509c93a2264f3bce0475",
-        "observedAt": "2026-12-15T13:56:09.058350+00:00",
-        "disposition": "First Pass passed on db0b1a02d. Ayush Ranjan approved that head. GitHub marks #18681 approved and it remains open.",
+        "observedAt": "2026-12-15T14:20:44.837226+00:00",
+        "disposition": "First Pass passed on db0b1a02d. Ayush Ranjan approved that head. Native requests for Ryan El Kochta and Etienne Perot are outstanding.",
         "nextAction": "Follow GitHub PR #18681 and retire the related lint failure when the fix lands.",
         "recheckCondition": "Native checks, review, or merge on #18681.",
         "evidence": [
@@ -473,16 +473,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "eca26b910211d81ca64294d86f2cd6aaee237d95",
-        "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18677.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "observedAt": "2026-12-15T14:20:44.837226+00:00",
+        "disposition": "Verified publication and native review requests on #18677. First Pass C++ lint fails on undeclared IN_MASK_CREATE in inotify.cc. #18681 corrects the shared failure.",
+        "nextAction": "Follow public CI and review. Recheck exact-head CI after #18681 lands.",
+        "recheckCondition": "#18681 lands, a reviewer responds, or the public head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18677",
           "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
           "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
           "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
-          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e"
+          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e",
+          "https://buildkite.com/gvisor/first-pass/builds/5887#01a27969-8f3d-4e4f-8ad5-421e8cb24e1a",
+          "https://github.com/gvisor/gvisor/pull/18681"
         ]
       }
     },
@@ -120848,9 +120850,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3167d70031fc35288fa7511525947f3b39e8dfc9",
-        "observedAt": "2026-12-15T08:39:04.103733+00:00",
-        "disposition": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE. The pinned loopback HTTPS admission received 5746 responses at 382.99 requests/s and missed the required 390–410 range, so no A/A or candidate timing claim is available. The patch-equivalent rebase preserved all upstream catalog entries. GitHub confirmed mergeability and First Pass pending on 3167d70031. The existing auto-merge request is still present.",
-        "nextAction": "Follow First Pass and maintenance review on 3167d70031. The separate HTTPS comparison needs a benchmark origin that passes rate admission.",
+        "observedAt": "2026-12-15T14:20:44.837226+00:00",
+        "disposition": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE. The pinned loopback HTTPS admission received 5746 responses at 382.99 requests/s and missed the required 390–410 range, so no A/A or candidate timing claim is available. The patch-equivalent rebase preserved all upstream catalog entries. GitHub confirmed mergeability on 3167d70031. The existing auto-merge request is still present. First Pass C++ lint fails on undeclared IN_MASK_CREATE in inotify.cc. #18681 corrects the shared failure.",
+        "nextAction": "Follow First Pass and maintenance review on 3167d70031. The separate HTTPS comparison needs a benchmark origin that passes rate admission. Recheck exact-head CI after #18681 lands.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -120881,9 +120883,11 @@
           "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862",
           "https://app.buildbuddy.io/invocation/18c883e7-5e99-4bf0-b1f8-b533b4748067",
           "https://github.com/tamird/gvisor/commit/3167d70031fc35288fa7511525947f3b39e8dfc9",
-          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7728820886"
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7728820886",
+          "https://buildkite.com/gvisor/first-pass/builds/5874#01a278ee-d82a-459b-a224-a318789e1d03",
+          "https://github.com/gvisor/gvisor/pull/18681"
         ],
-        "recheckCondition": "Exact-head CI or review changes, or an existing benchmark origin passes admission.",
+        "recheckCondition": "#18681 lands, a reviewer responds, or the public head changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -128457,8 +128461,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f4395a599bfba392f7b72616dc858175d4bc7a20",
-        "observedAt": "2026-12-15T01:00:59.987237+00:00",
-        "disposition": "Fork candidate a2ee51a707 drops the obsolete coverage SDK wiring on top of #16507 and keeps the root-only Gazelle policy in MODULE.bazel. Both the root checkout and a separate consuming Bazel module built seqnum. The public PR still uses the earlier approved source.",
+        "observedAt": "2026-12-15T14:20:44.837226+00:00",
+        "disposition": "Public head f4395a599 conflicts with master in tools/BUILD. Fork candidate a2ee51a707 drops the coverage SDK wiring on top of #16507 and keeps the root-only Gazelle policy in MODULE.bazel. The root checkout and a separate consuming Bazel module built seqnum.",
         "nextAction": "Root rechecks when #16507 lands, then prepares the substantive amendment for source review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16507",
@@ -128466,8 +128470,8 @@
           "https://app.buildbuddy.io/invocation/1ddcccc3-db11-477c-8f61-1a562c848ce3",
           "https://app.buildbuddy.io/invocation/56a761d8-9dbf-4617-b5af-4a3aeb18db02"
         ],
-        "mergeable": "MERGEABLE",
-        "recheckCondition": "New upload results, available upload log or source changes.",
+        "mergeable": "CONFLICTING",
+        "recheckCondition": "#16507 lands or changes its coverage SDK interface, or #17555 gets new source or review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
