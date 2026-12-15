@@ -189,38 +189,41 @@
       "id": "branch:merged-review-followups",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/merged-review-followups",
-      "head": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
+      "ref": "proposal/merged-review-followups-approved",
+      "head": "a911aed189b0ed88310d08875a397d86ba701e0a",
       "title": "Address remaining feedback from merged pull requests",
-      "url": "https://github.com/tamird/gvisor/compare/b0425522a...fd8a0b786",
+      "url": "https://github.com/tamird/gvisor/compare/b0425522a...a911aed18",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "summary": "Four commits address outstanding source findings from #17544, #17195, #18280 and #16844. The audit covered all 568 merged PRs and examined 48 unresolved inline threads.",
-      "updatedAt": "2026-12-15T11:02:27.106Z",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/compare/b0425522a...fd8a0b786",
-        "title": "Address remaining feedback from merged pull requests",
-        "summary": "Four commits address outstanding source findings from #17544, #17195, #18280 and #16844. The audit covered all 568 merged PRs and examined 48 unresolved inline threads.",
-        "body": "TCP, cgroup2fs and futex passed with lockdep. The container test built with hermetic LLVM. Goimports and independent review passed. The KVM restore test was compiled only. The historical #17195 benchmark figures remained pre-netip at merge.",
-        "requestedAt": "2026-12-15T11:02:27.106Z"
-      },
+      "status": "Approved subset; full-history recheck in progress",
+      "summary": "Dropped the #18280 rename as requested. The three retained patches match the reviewed source by range-diff.",
+      "updatedAt": "2026-12-15T11:14:14.523Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
-        "observedAt": "2026-12-15T11:02:27.106Z",
-        "disposition": "TCP, cgroup2fs and futex passed with lockdep. The container test built with hermetic LLVM. Goimports and independent review passed. The KVM restore test was compiled only. The historical #17195 benchmark figures remained pre-netip at merge.",
-        "nextAction": "Open one upstream PR after contributor review.",
-        "recheckCondition": "Contributor decision.",
+        "sourceHead": "a911aed189b0ed88310d08875a397d86ba701e0a",
+        "observedAt": "2026-12-15T11:14:14.523Z",
+        "disposition": "Dropped the #18280 rename as requested. The three retained patches match the reviewed source by range-diff.",
+        "nextAction": "Complete the historical recheck before opening the single omnibus PR.",
+        "recheckCondition": "Native full-history audit result.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
           "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b",
           "https://app.buildbuddy.io/invocation/b7ea9000-92d5-46df-bbfb-47697b6e1364"
         ]
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/compare/b0425522a...fd8a0b786",
+          "title": "Address remaining feedback from merged pull requests",
+          "summary": "Four commits address outstanding source findings from #17544, #17195, #18280 and #16844. The audit covered all 568 merged PRs and examined 48 unresolved inline threads.",
+          "body": "TCP, cgroup2fs and futex passed with lockdep. The container test built with hermetic LLVM. Goimports and independent review passed. The KVM restore test was compiled only. The historical #17195 benchmark figures remained pre-netip at merge.",
+          "outcome": "superseded",
+          "at": "2026-12-15T11:14:14.523Z",
+          "note": "Tamir approved three patches and excluded the #18280 rename. The requested historical second pass is in progress."
+        }
+      ]
     },
     {
       "id": "pr:18676",
@@ -57753,13 +57756,13 @@
       "id": "branch:go-branch-native-export",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/go-branch-native-export",
-      "head": "2c1a3542a047545bc949168447c710c686ae361d",
+      "ref": "proposal/go-export-without-builder",
+      "head": "c3d921799bec976913548efa0ff2904f18a979ac",
       "title": "Build the Go branch archive without the builder image",
-      "url": "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d",
+      "url": "https://github.com/tamird/gvisor/commit/c3d921799",
       "group": "release",
-      "updatedAt": "2026-12-04T15:41:48.078517+00:00",
-      "summary": "Remove the builder image from Go export once Bazel supplies the compiler. This isolates the native migration to the archive consumer and lets the exporter download just the top-level archive.",
+      "updatedAt": "2026-12-15T11:14:14.523Z",
+      "summary": "Use the landed Bazel Go archive and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
           "label": "Direct //:go_export result, full Git tree and both Clang target triples",
@@ -57774,31 +57777,21 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/40820977414"
         }
       ],
-      "status": "Contributor approval retained; waiting for prerequisites",
+      "status": "BuildBuddy qualification in progress; LLVM prerequisite open",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-11-11T03:12:16+00:00",
-        "sourceHead": "2c1a3542a047545bc949168447c710c686ae361d",
-        "disposition": "The #15106 Go export target prerequisite is now landed as b695d7e43b. Existing contributor approval and historical integration evidence remain; the previously recorded declared-compiler condition is not re-evaluated by this metadata-only update.",
-        "nextAction": "Once #18648 lands, rebase on the landed //:go_export target, verify the synthetic Go branch output, and update the commit title and motivation before delivery.",
+        "observedAt": "2026-12-15T11:14:14.523Z",
+        "sourceHead": "c3d921799bec976913548efa0ff2904f18a979ac",
+        "disposition": "Independent review confirmed the six Buildkite caller changes and preserved netstack package lists.",
+        "nextAction": "Verify the generated Go branch and pipeline schema in the active RBE run, then reconcile #18648.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/00282120-545e-47be-9746-ae3e6c5ecd43",
           "https://github.com/tamird/gvisor/actions/runs/42949524247/artifacts/13825136656",
           "https://github.com/tamird/gvisor/commit/6a237fe9fc",
           "https://github.com/google/gvisor/pull/15106",
           "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d"
         ],
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "review/go-branch-native-export",
-          "head": "2c1a3542a047545bc949168447c710c686ae361d",
-          "observedAt": "2026-11-17T19:58:26.701889+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
-        "recheckCondition": "The declared compiler prerequisite #18648 lands.",
+        "recheckCondition": "Qualification result or #18648 merges.",
         "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "landedGoExportPrerequisite": {
           "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
