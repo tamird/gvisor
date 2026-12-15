@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:21:04.497375+00:00",
+    "updatedAt": "2026-12-15T16:22:25.757846+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153587,19 +153587,19 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Qualifying sandbox input fix",
-      "updatedAt": "2026-12-15T16:15:03.994063+00:00",
+      "status": "Archive amendment ready for source review",
+      "updatedAt": "2026-12-15T16:22:25.757846+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
-        "disposition": "HTMLProofer passed on 85 files. The host Docker run then found a Bazel input symlink in the archive staging directory. The replacement copies the declared input contents.",
-        "nextAction": "Verify the replacement in the active Docker qualification, then review the exact amendment.",
-        "recheckCondition": "Terminal result of GitHub Actions run 49586007669.",
+        "disposition": "The no-tar renderer copies Bazel's declared file contents before archive assembly. The AMD64 host Docker run verified the exact renderer on the website image overlay and served the resulting site. The prior BuildBuddy run verified HTTP revalidation.",
+        "nextAction": "After approval, add DCO and update #18665 to the standalone amendment.",
+        "recheckCondition": "Contributor decision or public PR head change.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/49583341353",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
-          "https://github.com/tamird/gvisor/commit/6a605aad54"
+          "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
+          "https://github.com/tamird/gvisor/commit/513059453"
         ]
       },
       "settledReviews": [
@@ -153659,7 +153659,19 @@
           "settledAt": "2026-12-15T16:15:03.765395+00:00",
           "note": "Docker qualification exposed a sandbox input symlink. The replacement is 6a605aad54."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "513059453f487508d2adef4980bcf9d7760936ba",
+        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+        "url": "https://github.com/tamird/gvisor/commit/513059453",
+        "title": "Amend #18665 to remove tar subprocesses",
+        "summary": "Write the serving archive with RubyGems and materialize the declared file inputs in Bazel's sandbox.",
+        "body": "The prior BuildBuddy run verified the archive timestamps and HTTP 304. The AMD64 host Docker run verified this renderer on the Bazel image overlay, loaded the archive and served the site. Independent review found no code blockers. https://github.com/tamird/gvisor/actions/runs/49586007669",
+        "reviewCommand": "git range-diff 4b7be8ecf^! 513059453^!",
+        "requestedAt": "2026-12-15T16:22:00Z"
+      }
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
