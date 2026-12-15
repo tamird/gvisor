@@ -73,7 +73,8 @@ jobs:
             git switch --detach origin/gh-pages
             echo "Publication raced with a site update (attempt $attempt)."
           done
-          echo 'Site updates superseded all three snapshots; the next scheduled refresh will collect again.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Snapshot publication failed because the site changed during all three attempts.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Request the configured Pages build
         if: steps.snapshot.outputs.published == 'true'
         env:
