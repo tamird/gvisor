@@ -131841,13 +131841,13 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
+      "summary": "Existing Buildkite jobs share a Bazel cache. BuildBuddy RBE passed the complete pkg/runsc build globs on both architectures with different cache warmth; a full AMD64 continuous build is running. Keep the measured build results separate from PR wall time and the still-blocked private-worker device tests.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
-        "nextAction": "Verify a narrowly enforcing setup profile using the executor-owned read-only release mount. Ordinary actions retain mount denial. Actual rootless OCI startup and both device smokes remain gated on that policy.",
-        "recheckCondition": "Actual OCI fixture starts rootless runsc with the pinned mounted release and demonstrates ordinary-action denial under the enforce-mode profiles.",
+        "nextAction": "Collect the full continuous BuildBuddy result and advance the existing native CI and cache PRs. Continue the private-worker gate through its own recorded confinement and hardware prerequisites.",
+        "recheckCondition": "Full continuous build result, a source decision on CI/cache changes, or a verified private-worker capability change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
@@ -131887,7 +131887,10 @@
           "https://app.buildbuddy.io/invocation/291737ed-8ca4-4a2d-9324-15b6ba0cc72e",
           "https://github.com/tamird/gvisor/commit/1bb6e44989b739e675d2c5e8bf5e73da812a1354",
           "https://github.com/tamird/gvisor/actions/runs/47600332300",
-          "https://github.com/tamird/gvisor/actions/runs/47602336410"
+          "https://github.com/tamird/gvisor/actions/runs/47602336410",
+          "https://app.buildbuddy.io/invocation/ebd73ad6-115f-4ffe-949f-dfbd64ec3a50",
+          "https://app.buildbuddy.io/invocation/4ab9cf81-606d-4c07-9d6e-c730d5516639",
+          "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca"
         ],
         "curatedAt": "2026-12-06T21:51:03.299Z",
         "supersededExecutionBlocker": {
