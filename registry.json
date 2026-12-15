@@ -285,14 +285,15 @@
         "owner": "root",
         "sourceHead": "7442ce55a54db531491648c3270aef22e7d14e93",
         "observedAt": "2026-12-15T04:22:03.203061+00:00",
-        "disposition": "The exact backport matches the merged LLVM supplier patch. Both fallback archives were verified against the original pin. LLVM 0.8.27 remains the latest Bazel module release.",
+        "disposition": "LLVM 0.8.27 still uses just the musl origin. Both fallback archives match the existing SHA-256 pin. The existing backport was carried unchanged on dc9a501438, and BuildBuddy resolved the musl compile sources with both fallbacks registered.",
         "nextAction": "Open the standalone PR with DCO after review, or upgrade LLVM if a module release includes the fix first.",
         "recheckCondition": "Contributor review or a new LLVM module release.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
           "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
           "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
-          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec"
+          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
+          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
         ]
       }
     },
@@ -9096,7 +9097,7 @@
           "owner": "root",
           "source": "a41130eaeaa6299e3be9dbb1d9347bc9752c948b",
           "qualificationSource": "40add31a8323083d90129762416646485a1556a4",
-          "disposition": "Archive runfile and runsc selection are explicit, the empty package is removed, and all 230 dependency-license entries passed verification. The updated runtime test stopped before analysis at a musl 1.2.6 download timeout. Prior two-architecture runtime evidence predates these input fixes, and the guest filesystem coverage correction remains open.",
+          "disposition": "Archive runfile and runsc selection are explicit, the empty package is removed, and all 230 dependency-license entries passed verification. The updated runtime test stopped before analysis at a musl 1.2.6 download timeout. Prior two-architecture runtime evidence predates these input fixes, and the guest filesystem coverage correction remains open. The existing mirror backport cleared the package resolution preflight on dc9a501438.",
           "nextAction": "Resolve the guest filesystem coverage finding before another full run. Reuse the existing toolchain mirror route if musl admission remains unreliable. Keep publication held pending correction and qualification.",
           "recheckCondition": "Guest filesystem semantics are corrected, or either upstream prerequisite changes.",
           "evidence": [
@@ -9111,7 +9112,8 @@
             "https://app.buildbuddy.io/invocation/bf21904f-fe0b-48f0-85fe-db456f7ad792",
             "https://app.buildbuddy.io/invocation/3b656fc2-c7ca-4159-bbb3-422195bc822d",
             "https://github.com/tamird/gvisor/commit/a41130eaea",
-            "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854"
+            "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854",
+            "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
           ]
         }
       },
