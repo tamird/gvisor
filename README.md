@@ -82,6 +82,13 @@ make release-tarball DESTINATION=bin/
 sudo tar -C /usr/local/bin -xf bin/gvisor.tar.bz2
 ```
 
+To build the standard amd64 and arm64 release archives and Debian packages
+from a source export, supply the label once:
+
+```sh
+bazel build --config=declared_release --//tools/bazeldefs:release_label=release-20261214.0 //debian:release-archives
+```
+
 To build specific libraries or binaries, you can specify the target:
 
 ```sh

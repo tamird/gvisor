@@ -50,9 +50,14 @@ steps:
     label: ":ship: Release"
     if: build.branch == "master" || (build.tag != null && build.tag =~ /-staging/)
     commands:
-      # Stamps the binaries below with release-<name>.
       - ./.buildkite/scripts/release/tag.sh stage
-      - make BAZEL_OPTIONS=--compilation_mode=opt artifacts-all
+      - |
+        if [[ "$${BUILDKITE_TAG:-}" == release-*-staging ]]; then
+          label="$${BUILDKITE_TAG%-staging}"
+        else
+          label="$$(git describe --always --tags --exclude 'release-*-staging' --abbrev=12 --dirty)"
+        fi
+        make BAZEL_OPTIONS="--compilation_mode=opt --config=declared_release --//tools/bazeldefs:release_label=$$label" artifacts-all
       - make artifacts-python RELEASE_NAME="$$(date -u +%Y.%m.%d.%H%M%S)"
       - make release RELEASE_NIGHTLY=$$RELEASE_NIGHTLY
       # `apt update` fails while CDN serves the old `InRelease` with the new
