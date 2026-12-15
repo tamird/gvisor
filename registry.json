@@ -13214,21 +13214,23 @@
       "id": "branch:apt-license-enumeration-upstream",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "apt-license-enumeration-upstream",
+      "ref": "proposal/apt-license-enumeration-current",
       "title": "Audit selected APT package licenses",
-      "url": "https://github.com/tamird/gvisor/commit/f45d2da255bc574585dac6c53a76a53fc1061d6b",
+      "url": "https://github.com/tamird/gvisor/commit/facca860b",
       "group": "release",
-      "status": "Source qualified; prerequisite pending",
-      "summary": "The APT audit implementation is now integrated into MAIN fc1d164822161e8562a9f58cc97d7f3091bbcc22 without adopting catalog or policy data. The complete current checker passes 82 unit XML entries and both CPU Nogo analyses under parent 22ad4512-d8b0-4bfd-b300-eee1dc98ad37 (46.638 seconds), with actual uncached AMD64 OCI evidence and independent peer 84b05059b4de. This adds no canonical Fetch/Verify or policy result. The minimal upstream topic remains f45d2da255bc574585dac6c53a76a53fc1061d6b, held for #15146 landing and contributor review. The scoped fork catalog and exception integration now proceeds under the existing RBE authorization; upstream delivery remains separate.\n\nEarlier minimal-source validation and dependency evidence:\n\nPublic source f45d2da255bc574585dac6c53a76a53fc1061d6b contains the minimal nine-path APT topic above the exact reviewed #15146 classifier replay on upstream 52e384938. It reads selected resolver closures and notices from declared flat payloads, and retains manual metadata after errors only when the current source and any declared hash match. No RBE configuration, sysroot input, catalog or policy change is included. Source/record peers pass. Standalone outcome c8763428955e passes all 22 unit XML entries on an actual uncached AMD64 OCI worker; its Nogo build fails on the existing no-shebang GoImports launcher. Separate validation composition 16ba6e4e74e7c7ca8af0ba41096efb31e927b214 adds only the exact existing #15036 correction and passes Nogo for both target CPUs on AMD64 (outcome 2a1c18f3e118). Independent saved-byte review closes both packets. No unit repeat, canonical Fetch/Verify or ARM runtime is claimed. Upstream submission remains held for #15146 landing and contributor review; #15036 is a validation-only prerequisite. Earlier two-owner proof at 9c939 remains integration evidence.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "head": "f45d2da255bc574585dac6c53a76a53fc1061d6b",
+      "status": "Contributor review requested; #15146 prerequisite open",
+      "summary": "Preserve current module discovery and accept an existing local APT audit only when its artifact URL and SHA-256 match.",
+      "updatedAt": "2026-12-15T12:10:51.602Z",
+      "head": "facca860bd0ecccdf1be0989edd084472f049063",
       "followup": {
         "owner": "root",
-        "sourceHead": "f45d2da255bc574585dac6c53a76a53fc1061d6b",
-        "disposition": "Prerequisite pending",
-        "observedAt": "2026-10-13T18:15:44.204101+00:00",
-        "nextAction": "Wait for #15146 before upstream APT discovery delivery. The current lean native-image revision needs this package enumeration interface; no new contributor decision is recorded.",
+        "sourceHead": "facca860bd0ecccdf1be0989edd084472f049063",
+        "disposition": "Owning tests and real APT Fetch passed, preserving both architectures’ pinned libcrypt1 audits and classifying libpcre2. Verify reported only the separately tracked go-digest documentation license finding. No catalog or policy exceptions changed.",
+        "observedAt": "2026-12-15T12:10:51.602Z",
+        "nextAction": "Retain the #15146 hold and review the exact APT source before delivery.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/df7b3bb2-8898-4aca-8b99-f895d06b9ace",
+          "https://app.buildbuddy.io/invocation/b7ff4337-c5a5-4fe1-bc2e-85a9d0cb7991",
           "https://github.com/google/gvisor/pull/15146",
           "https://github.com/tamird/gvisor/commit/f45d2da255bc574585dac6c53a76a53fc1061d6b"
         ],
@@ -13243,7 +13245,26 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Contributor decision or #15146/#16589 lands."
+      },
+      "refinement": {
+        "before": {
+          "head": "f45d2da255bc574585dac6c53a76a53fc1061d6b"
+        },
+        "after": {
+          "head": "facca860bd0ecccdf1be0989edd084472f049063"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "facca860bd0ecccdf1be0989edd084472f049063",
+        "baseHead": "7ae5400eb1c591a677e9d700c0ff92b295712180",
+        "url": "https://github.com/tamird/gvisor/commit/facca860b",
+        "title": "Audit selected APT package licenses",
+        "summary": "Preserve current module discovery and accept an existing local APT audit only when its artifact URL and SHA-256 match.",
+        "body": "Owning tests and real APT Fetch passed, preserving both architectures’ pinned libcrypt1 audits and classifying libpcre2. Verify reported only the separately tracked go-digest documentation license finding. No catalog or policy exceptions changed.",
+        "requestedAt": "2026-12-15T12:10:51.602Z"
       }
     },
     {
@@ -153510,7 +153531,7 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Amended; fresh public CI pending",
+      "status": "Lint passed; First Pass unit and NoGo pending",
       "updatedAt": "2026-12-15T11:49:43.297Z",
       "followup": {
         "owner": "root",
@@ -153551,10 +153572,11 @@
           "https://app.buildbuddy.io/invocation/aa57f1bf-557a-4030-a4d6-fd5a1131df03"
         ],
         "firstPass": {
-          "head": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
-          "disposition": "The smoke-race retry passed after the musl source host timed out. Unit and NoGo are still executing, and the final gate is waiting.",
+          "head": "2f15e25b528d9863043c14549d0655772f8b7439",
+          "disposition": "On amended head, public GitHub lint and First Pass C++ lint and smoke race passed. Unit and NoGo were still running at the last scoped observation.",
           "evidence": [
-            "https://buildkite.com/gvisor/first-pass/builds/5882#01a27964-6fd2-4922-bc0d-c74031ce0c3e"
+            "https://github.com/gvisor/gvisor/actions/runs/49533079765/job/152502198009",
+            "https://buildkite.com/gvisor/first-pass/builds/5894"
           ]
         }
       },
