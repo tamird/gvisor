@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:02:27.855293+00:00",
+    "updatedAt": "2026-12-15T19:05:56.890461+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -561,17 +561,17 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Syscall migration ready for review",
+      "status": "Combined syscall selection in qualification",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:41:25.262304+00:00",
+      "updatedAt": "2026-12-15T19:05:56.890461+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Configured ordinary and dedicated selection checks passed on source-equivalent LLVM overlay 028de1817. The separate unit inventory found 197 possible locking dependents among 379 labels.",
-        "nextAction": "After approval, publish the syscall migration on #18680. Migrate the full unit lane separately without duplicating unaffected tests.",
-        "recheckCondition": "Contributor decision or native PR state change.",
+        "disposition": "Superseded 0bc4c9b26. ac95a28f3 selects ordinary and lockdep targets through the same Bazel patterns and removes the legacy lockdep syscall config.",
+        "nextAction": "Verify target discovery and exercise both modes through the ordinary entry point.",
+        "recheckCondition": "Terminal configured target and smoke evidence.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
           "https://app.buildbuddy.io/invocation/cdb568e5-3635-4493-a7f5-4dbcacd4aaa2",
@@ -585,18 +585,6 @@
           "scope": "Unconfigured query includes dependencies in inactive select branches.",
           "evidence": "https://app.buildbuddy.io/invocation/33329359-b1fd-4ef8-a1d7-b79c95ade414"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "0bc4c9b26fac22960e6d322f9c979473b87bd42b",
-        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
-        "url": "https://github.com/tamird/gvisor/commit/0bc4c9b26",
-        "title": "Amend #18680 to declare the lockdep syscall lane in Bazel",
-        "summary": "Replace Buildkite’s syscall lockdep flags with a discoverable Bazel suite and retain the ordinary lane’s build and test scope.",
-        "body": "The prototype matched all 1,206 labels in the old syscall selection. On the current revision, configured rtnetlink analysis found zero lockdep targets in the ordinary lane and 12 in the dedicated suite. Both systrap uname modes passed and pinned Buildifier is clean. The existing full unit lane remains in place.",
-        "reviewCommand": "git range-diff 69d151d2f^! 0bc4c9b26^!",
-        "requestedAt": "2026-12-15T18:41:24Z"
       }
     },
     {
@@ -153211,21 +153199,21 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Typed routes and interfaces in qualification",
-      "updatedAt": "2026-12-15T18:41:25.262304+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:05:56.890461+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Consume revised functional and Goimports results, then complete review of the host-dump preservation.",
-        "recheckCondition": "Terminal BuildBuddy result for d2870ee41.",
+        "nextAction": "Review 2e147aa0d for #18343.",
+        "recheckCondition": "Exact amendment approval or new native feedback.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/2e147aa0d",
-          "https://app.buildbuddy.io/invocation/eb4fc570-6823-462c-8046-8928ab18276c",
-          "https://app.buildbuddy.io/invocation/84633c49-f55a-4938-92c6-6452ad6f1219"
+          "https://app.buildbuddy.io/invocation/be01d18d-c280-4c9a-a97f-64fa6e03344a",
+          "https://app.buildbuddy.io/invocation/c5dcaf5b-8447-4f4f-9915-11dec87cba24",
+          "https://app.buildbuddy.io/invocation/21e35123-0131-42da-8329-b3ae8efc28cc"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Five Go suites and two systrap syscall suites passed on dbe398643. Review found a conditional compatibility gap for host-backed non-IP netlink records. Revised fork source 2e147aa0d preserves their opaque attributes and has a focused regression test.",
+        "disposition": "Five Go suites, plugin compile, two systrap suites and Goimports across 51 files passed. Independent review found no blocking issues.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153256,7 +153244,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "2e147aa0d2f02b153e5188435696270c5b09ef8e",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/2e147aa0d",
+        "reviewCommand": "git range-diff 51791a067^! 2e147aa0d^!",
+        "requestedAt": "2026-12-15T19:05:56.422Z",
+        "title": "Amend #18343 to finish the netip conversion",
+        "summary": "Use typed routes and interface addresses, and preserve opaque non-IP data from host netlink.",
+        "body": "Five Go suites, the plugin-stack build, and two systrap suites passed on the declared LLVM overlay. Goimports passed separately for all 51 changed Go files. Independent review found no blocking issues."
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
