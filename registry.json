@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+    "updatedAt": "2026-12-15T17:38:06.282141+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -431,20 +431,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18676,
-      "head": "9c15ec5e383685f4e508edff6f49331ccd190a89",
+      "head": "cb1098e0912868c3d708b049a287cefffc44c00a",
       "title": "Backport the hermetic LLVM musl archive mirrors",
       "url": "https://github.com/google/gvisor/pull/18676",
       "group": "bazel",
-      "status": "First Pass blocked by master passt build regression",
-      "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
+      "status": "Rebased after the master passt repair",
+      "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
+      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "9c15ec5e383685f4e508edff6f49331ccd190a89",
+        "sourceHead": "cb1098e0912868c3d708b049a287cefffc44c00a",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break.",
-        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review.",
-        "recheckCondition": "Passt build repair lands, or new independent source review feedback.",
+        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
+        "nextAction": "Follow the new public checks and outstanding reviews.",
+        "recheckCondition": "Required checks complete or native review feedback arrives.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5938",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
@@ -460,7 +460,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/5888",
           "https://github.com/gvisor/gvisor/pull/18681",
           "https://buildkite.com/gvisor/first-pass/builds/5896"
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18676#issuecomment-7744066143"
       }
     },
     {
@@ -468,20 +469,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18677,
-      "head": "4273a69d19aab4b9f3084619a5074a563e5f5ac9",
+      "head": "5103e65fb019887d7df24fd17646e889d8cc13d1",
       "title": "Build the Ubuntu test image with Bazel",
       "url": "https://github.com/google/gvisor/pull/18677",
       "group": "bazel",
-      "status": "First Pass blocked by master passt build regression",
-      "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
+      "status": "Rebased after the master passt repair",
+      "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
+      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "4273a69d19aab4b9f3084619a5074a563e5f5ac9",
+        "sourceHead": "5103e65fb019887d7df24fd17646e889d8cc13d1",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break.",
-        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review.",
-        "recheckCondition": "Passt build repair lands, or new independent source review feedback.",
+        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
+        "nextAction": "Follow the new public checks and outstanding reviews.",
+        "recheckCondition": "Required checks complete or native review feedback arrives.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5935",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
@@ -495,7 +496,8 @@
           "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e",
           "https://buildkite.com/gvisor/first-pass/builds/5887#01a27969-8f3d-4e4f-8ad5-421e8cb24e1a",
           "https://github.com/gvisor/gvisor/pull/18681"
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18677#issuecomment-7744066125"
       }
     },
     {
@@ -153194,27 +153196,28 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "3026a04993ca885a5f07d624f1429e75ccbcdc8d",
+      "head": "f401102794e6d3f857c842442f6d97343908f13c",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "First Pass blocked by master passt build regression",
-      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
-      "summary": "Published the TLDK configuration update and rebased over Cpplint. GitHub verified the PR is mergeable.",
+      "status": "Rebased after the master passt repair",
+      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
+      "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
-        "sourceHead": "3026a04993ca885a5f07d624f1429e75ccbcdc8d",
+        "sourceHead": "f401102794e6d3f857c842442f6d97343908f13c",
         "observedAt": "2026-12-15T16:40:18.234459+00:00",
-        "disposition": "The refreshed First Pass hit the master passt compile failure.",
-        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow First Pass and the outstanding review requests on the exact new head.",
-        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
+        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
+        "nextAction": "Follow the new public checks and outstanding reviews.",
+        "recheckCondition": "Required checks complete or native review feedback arrives.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5940",
           "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://buildkite.com/gvisor/first-pass/builds/5889",
           "https://github.com/gvisor/gvisor/commit/e54ea0435",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7741854361"
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7744066187"
       },
       "settledReviews": [
         {
