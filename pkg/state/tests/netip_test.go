@@ -28,7 +28,7 @@ func TestNetipValues(t *testing.T) {
 	addresses := []netip.Addr{
 		{},
 		netip.IPv4Unspecified(),
-		netip.MustParseAddr("192.0.2.1"),
+		netip.AddrFrom4([4]byte{192, 0, 2, 1}),
 		netip.MustParseAddr("::ffff:192.0.2.1"),
 		netip.IPv6Unspecified(),
 		netip.MustParseAddr("2001:db8::1"),
@@ -36,10 +36,10 @@ func TestNetipValues(t *testing.T) {
 	}
 	prefixes := []netip.Prefix{
 		{},
-		netip.PrefixFrom(netip.MustParseAddr("192.0.2.1"), 33),
+		netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 0, 2, 1}), 33),
 		netip.PrefixFrom(netip.IPv4Unspecified(), 0),
-		netip.PrefixFrom(netip.MustParseAddr("192.0.2.1"), 24),
-		netip.PrefixFrom(netip.MustParseAddr("192.0.2.1"), 32),
+		netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 0, 2, 1}), 24),
+		netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 0, 2, 1}), 32),
 		netip.PrefixFrom(netip.IPv6Unspecified(), 0),
 		netip.PrefixFrom(netip.MustParseAddr("::ffff:192.0.2.1"), 120),
 		netip.PrefixFrom(netip.MustParseAddr("2001:db8::1"), 64),
@@ -48,8 +48,8 @@ func TestNetipValues(t *testing.T) {
 	addressPorts := []netip.AddrPort{
 		{},
 		netip.AddrPortFrom(netip.Addr{}, 80),
-		netip.MustParseAddrPort("0.0.0.0:80"),
-		netip.MustParseAddrPort("192.0.2.1:65535"),
+		netip.AddrPortFrom(netip.IPv4Unspecified(), 80),
+		netip.AddrPortFrom(netip.AddrFrom4([4]byte{192, 0, 2, 1}), 65535),
 		netip.MustParseAddrPort("[::ffff:192.0.2.1]:80"),
 		netip.MustParseAddrPort("[::]:0"),
 		netip.MustParseAddrPort("[2001:db8::1]:80"),

@@ -17,6 +17,7 @@ package route
 
 import (
 	"bytes"
+	"net/netip"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
 	"gvisor.dev/gvisor/pkg/context"
@@ -351,7 +352,7 @@ func (p *Protocol) AddAddrMessage(ms *nlmsg.MessageSet, typ uint16, idx int32, i
 		Index:     uint32(idx),
 	})
 
-	addr := primitive.ByteSlice([]byte(a.Addr))
+	addr := primitive.ByteSlice(addressBytes(a.Addr, a.OpaqueAddr))
 	m.PutAttr(linux.IFA_LOCAL, &addr)
 	m.PutAttr(linux.IFA_ADDRESS, &addr)
 	if i.Name != "" {
@@ -361,38 +362,13 @@ func (p *Protocol) AddAddrMessage(ms *nlmsg.MessageSet, typ uint16, idx int32, i
 	// TODO(gvisor.dev/issue/578): There are many more attributes.
 }
 
-// commonPrefixLen reports the length of the longest IP address prefix.
-// This is a simplified version from Golang's src/net/addrselect.go.
-func commonPrefixLen(a, b []byte) (cpl int) {
-	if len(a) != len(b) {
-		return 0
-	}
-
-	for len(a) > 0 {
-		if a[0] == b[0] {
-			cpl += 8
-			a = a[1:]
-			b = b[1:]
-			continue
-		}
-		bits := 8
-		ab, bb := a[0], b[0]
-		for {
-			ab >>= 1
-			bb >>= 1
-			bits--
-			if ab == bb {
-				cpl += bits
-				return
-			}
-		}
-	}
-	return
-}
-
 // fillRoute returns the Route using LPM algorithm. Refer to Linux's
 // net/ipv4/route.c:rt_fill_info().
-func fillRoute(routes []inet.Route, family uint8, addr []byte) (inet.Route, *syserr.Error) {
+func fillRoute(routes []inet.Route, addr netip.Addr) (inet.Route, *syserr.Error) {
+	family := uint8(linux.AF_INET6)
+	if addr.Is4() {
+		family = linux.AF_INET
+	}
 	idx := -1    // Index of the Route rule to be returned.
 	idxDef := -1 // Index of the default route rule.
 	prefix := 0  // Current longest prefix.
@@ -401,19 +377,14 @@ func fillRoute(routes []inet.Route, family uint8, addr []byte) (inet.Route, *sys
 			continue
 		}
 
-		if len(route.GatewayAddr) > 0 && route.DstLen == 0 {
+		if route.GatewayAddr.IsValid() && route.DstLen == 0 {
 			idxDef = i
 			continue
 		}
 
-		cpl := commonPrefixLen(addr, route.DstAddr)
-		if cpl < int(route.DstLen) {
-			continue
-		}
-		cpl = int(route.DstLen)
-		if cpl > prefix {
+		if int(route.DstLen) > prefix && netip.PrefixFrom(route.DstAddr, int(route.DstLen)).Contains(addr) {
 			idx = i
-			prefix = cpl
+			prefix = int(route.DstLen)
 		}
 	}
 	if idx == -1 {
@@ -424,22 +395,18 @@ func fillRoute(routes []inet.Route, family uint8, addr []byte) (inet.Route, *sys
 	}
 
 	route := routes[idx]
-	if family == linux.AF_INET {
-		route.DstLen = 32
-	} else {
-		route.DstLen = 128
-	}
+	route.DstLen = uint8(addr.BitLen())
 	route.DstAddr = addr
 	route.Flags |= linux.RTM_F_CLONED // This route is cloned.
 	return route, nil
 }
 
 // parseForDestination parses a message as format of RouteMessage-RtAttr-dst.
-func parseForDestination(msg *nlmsg.Message) (uint8, []byte, *syserr.Error) {
+func parseForDestination(msg *nlmsg.Message) (netip.Addr, *syserr.Error) {
 	var rtMsg linux.RouteMessage
 	attrs, ok := msg.GetData(&rtMsg)
 	if !ok {
-		return 0, nil, syserr.ErrInvalidArgument
+		return netip.Addr{}, syserr.ErrInvalidArgument
 	}
 
 	var addrSize int
@@ -449,7 +416,7 @@ func parseForDestination(msg *nlmsg.Message) (uint8, []byte, *syserr.Error) {
 	case linux.AF_INET6:
 		addrSize = header.IPv6AddressSize
 	default:
-		return 0, nil, syserr.ErrNotSupported
+		return netip.Addr{}, syserr.ErrNotSupported
 	}
 
 	for !attrs.Empty() {
@@ -460,12 +427,15 @@ func parseForDestination(msg *nlmsg.Message) (uint8, []byte, *syserr.Error) {
 		attrs = rest
 		if hdr.Type == linux.RTA_DST {
 			if len(value) < addrSize {
-				return 0, nil, syserr.ErrInvalidArgument
+				return netip.Addr{}, syserr.ErrInvalidArgument
 			}
-			return rtMsg.Family, value[:addrSize], nil
+			if rtMsg.Family == linux.AF_INET {
+				return netip.AddrFrom4([4]byte(value)), nil
+			}
+			return netip.AddrFrom16([16]byte(value)), nil
 		}
 	}
-	return 0, nil, syserr.ErrInvalidArgument
+	return netip.Addr{}, syserr.ErrInvalidArgument
 }
 
 // newRoute handles RTM_NEWROUTE requests.
@@ -522,11 +492,11 @@ func (p *Protocol) dumpRoutes(ctx context.Context, s *netlink.Socket, msg *nlmsg
 			routeTables = familyRoutes
 		}
 	} else if hdr.Flags&linux.NLM_F_REQUEST != 0 {
-		family, dst, err := parseForDestination(msg)
+		dst, err := parseForDestination(msg)
 		if err != nil {
 			return err
 		}
-		route, err := fillRoute(routeTables, family, dst)
+		route, err := fillRoute(routeTables, dst)
 		if err != nil {
 			return err
 		}
@@ -537,11 +507,11 @@ func (p *Protocol) dumpRoutes(ctx context.Context, s *netlink.Socket, msg *nlmsg
 	}
 
 	for _, rt := range routeTables {
-		var prefSrc []byte
+		var prefSrc inet.InterfaceAddr
 		if rt.OutputInterface != 0 && (!ms.Multi || (rt.Flags&linux.RTM_F_CLONED) != 0) {
 			for _, a := range stack.InterfaceAddrs()[rt.OutputInterface] {
 				if a.Family == rt.Family {
-					prefSrc = a.Addr
+					prefSrc = a
 					break
 				}
 			}
@@ -556,7 +526,7 @@ func (p *Protocol) dumpRoutes(ctx context.Context, s *netlink.Socket, msg *nlmsg
 // into the message set. It produces the same layout as the
 // RTM_GETROUTE dump. RTA_PREFSRC is added if prefSrc is non-empty.
 // AddRouteMessage implements netlink.RouteProtocol.AddRouteMessage.
-func (p *Protocol) AddRouteMessage(ms *nlmsg.MessageSet, typ uint16, nlFlags uint16, rt inet.Route, prefSrc []byte) {
+func (p *Protocol) AddRouteMessage(ms *nlmsg.MessageSet, typ uint16, nlFlags uint16, rt inet.Route, prefSrc inet.InterfaceAddr) {
 	m := ms.AddMessage(linux.NetlinkMessageHeader{
 		Type:  typ,
 		Flags: nlFlags,
@@ -578,23 +548,35 @@ func (p *Protocol) AddRouteMessage(ms *nlmsg.MessageSet, typ uint16, nlFlags uin
 		Flags: rt.Flags,
 	})
 
+	var opaque inet.RouteAddressAttributes
+	if rt.OpaqueAddrs != nil {
+		opaque = *rt.OpaqueAddrs
+	}
 	if rt.DstLen > 0 {
-		m.PutAttr(linux.RTA_DST, primitive.AsByteSlice(rt.DstAddr))
+		m.PutAttr(linux.RTA_DST, primitive.AsByteSlice(addressBytes(rt.DstAddr, opaque.Destination)))
 	}
 	if rt.SrcLen > 0 {
-		m.PutAttr(linux.RTA_SRC, primitive.AsByteSlice(rt.SrcAddr))
+		m.PutAttr(linux.RTA_SRC, primitive.AsByteSlice(addressBytes(rt.SrcAddr, opaque.Source)))
 	}
 	if rt.OutputInterface != 0 {
 		m.PutAttr(linux.RTA_OIF, primitive.AllocateInt32(rt.OutputInterface))
-		if len(prefSrc) > 0 {
-			m.PutAttr(linux.RTA_PREFSRC, primitive.AsByteSlice(prefSrc))
+		if source := addressBytes(prefSrc.Addr, prefSrc.OpaqueAddr); len(source) > 0 {
+			m.PutAttr(linux.RTA_PREFSRC, primitive.AsByteSlice(source))
 		}
 	}
-	if len(rt.GatewayAddr) > 0 {
-		m.PutAttr(linux.RTA_GATEWAY, primitive.AsByteSlice(rt.GatewayAddr))
+	if gateway := addressBytes(rt.GatewayAddr, opaque.Gateway); len(gateway) > 0 {
+		m.PutAttr(linux.RTA_GATEWAY, primitive.AsByteSlice(gateway))
 	}
 
 	// TODO(gvisor.dev/issue/578): There are many more attributes.
+}
+
+// addressBytes returns the netlink payload for an IP or an opaque host address.
+func addressBytes(ip netip.Addr, opaque []byte) []byte {
+	if ip.IsValid() {
+		return ip.AsSlice()
+	}
+	return opaque
 }
 
 // withOrigin returns a context under which changes made while handling msg are
@@ -658,7 +640,8 @@ func (p *Protocol) newAddr(ctx context.Context, s *netlink.Socket, msg *nlmsg.Me
 	if addr == nil && ifa.Family == linux.AF_INET6 {
 		addr = address
 	}
-	if addr == nil {
+	ip, ok := netip.AddrFromSlice(addr)
+	if !ok {
 		return syserr.ErrInvalidArgument
 	}
 
@@ -675,7 +658,7 @@ func (p *Protocol) newAddr(ctx context.Context, s *netlink.Socket, msg *nlmsg.Me
 		Family:    ifa.Family,
 		PrefixLen: ifa.PrefixLen,
 		Flags:     ifa.Flags,
-		Addr:      addr,
+		Addr:      ip,
 	})
 	if linuxerr.Equals(linuxerr.EEXIST, err) {
 		flags := msg.Header().Flags
@@ -716,11 +699,15 @@ func (p *Protocol) delAddr(ctx context.Context, s *netlink.Socket, msg *nlmsg.Me
 		// remove the address and ignore the IFA_ADDRESS.
 		switch ahdr.Type {
 		case linux.IFA_LOCAL:
+			addr, ok := netip.AddrFromSlice(value)
+			if !ok {
+				return syserr.ErrBadLocalAddress
+			}
 			err := stack.RemoveInterfaceAddr(withOrigin(ctx, s, msg), int32(ifa.Index), inet.InterfaceAddr{
 				Family:    ifa.Family,
 				PrefixLen: ifa.PrefixLen,
 				Flags:     ifa.Flags,
-				Addr:      value,
+				Addr:      addr,
 			})
 			if err != nil {
 				return syserr.ErrBadLocalAddress

@@ -105,13 +105,25 @@ func getInterfaceAddrs() (map[int32][]inet.InterfaceAddr, error) {
 		for _, attr := range attrs {
 			switch attr.Attr.Type {
 			case unix.IFA_ADDRESS:
-				inetAddr.Addr = attr.Value
+				if !isIPFamily(ifaddr.Family) {
+					inetAddr.OpaqueAddr = attr.Value
+					continue
+				}
+				addr, ok := netip.AddrFromSlice(attr.Value)
+				if !ok {
+					return nil, fmt.Errorf("RTM_GETADDR has invalid address length %d", len(attr.Value))
+				}
+				inetAddr.Addr = addr
 			}
 		}
 		addrs[int32(ifaddr.Index)] = append(addrs[int32(ifaddr.Index)], inetAddr)
 
 	}
 	return addrs, nil
+}
+
+func isIPFamily(family uint8) bool {
+	return family == unix.AF_INET || family == unix.AF_INET6
 }
 
 func getRoutes() ([]inet.Route, error) {
@@ -141,6 +153,9 @@ func extractRoutes(routeMsgs []syscall.NetlinkMessage) ([]inet.Route, error) {
 		}
 
 		var ifRoute linux.RouteMessage
+		if len(routeMsg.Data) < ifRoute.SizeBytes() {
+			return nil, fmt.Errorf("RTM_GETROUTE returned a truncated route message")
+		}
 		ifRoute.UnmarshalUnsafe(routeMsg.Data)
 		inetRoute := inet.Route{
 			Family:   ifRoute.Family,
@@ -164,12 +179,33 @@ func extractRoutes(routeMsgs []syscall.NetlinkMessage) ([]inet.Route, error) {
 
 		for _, attr := range attrs {
 			switch attr.Attr.Type {
-			case unix.RTA_DST:
-				inetRoute.DstAddr = attr.Value
-			case unix.RTA_SRC:
-				inetRoute.SrcAddr = attr.Value
-			case unix.RTA_GATEWAY:
-				inetRoute.GatewayAddr = attr.Value
+			case unix.RTA_DST, unix.RTA_SRC, unix.RTA_GATEWAY:
+				if !isIPFamily(ifRoute.Family) {
+					if inetRoute.OpaqueAddrs == nil {
+						inetRoute.OpaqueAddrs = &inet.RouteAddressAttributes{}
+					}
+					switch attr.Attr.Type {
+					case unix.RTA_DST:
+						inetRoute.OpaqueAddrs.Destination = attr.Value
+					case unix.RTA_SRC:
+						inetRoute.OpaqueAddrs.Source = attr.Value
+					case unix.RTA_GATEWAY:
+						inetRoute.OpaqueAddrs.Gateway = attr.Value
+					}
+					continue
+				}
+				addr, ok := netip.AddrFromSlice(attr.Value)
+				if !ok {
+					return nil, fmt.Errorf("RTM_GETROUTE attribute %d has invalid address length %d", attr.Attr.Type, len(attr.Value))
+				}
+				switch attr.Attr.Type {
+				case unix.RTA_DST:
+					inetRoute.DstAddr = addr
+				case unix.RTA_SRC:
+					inetRoute.SrcAddr = addr
+				case unix.RTA_GATEWAY:
+					inetRoute.GatewayAddr = addr
+				}
 			case unix.RTA_OIF:
 				expected := int(binary.Size(inetRoute.OutputInterface))
 				if len(attr.Value) != expected {
@@ -285,9 +321,9 @@ func doNetlinkInterfaceRequest(typ, flags uint16, idx uint32, addr inet.Interfac
 		Flags:     addr.Flags,
 	}
 	// Local address.
-	localAddr, ok := netip.AddrFromSlice(addr.Addr)
-	if !ok {
-		return fmt.Errorf("invalid interface address length %d", len(addr.Addr))
+	localAddr := addr.Addr
+	if !localAddr.IsValid() {
+		return fmt.Errorf("invalid interface address %s", localAddr)
 	}
 	if addr.Family == linux.AF_INET {
 		localAddr = localAddr.Unmap()
@@ -305,7 +341,7 @@ func doNetlinkInterfaceRequest(typ, flags uint16, idx uint32, addr inet.Interfac
 		Len:  linux.SizeOfRtAttr + uint16(localAddr.BitLen()/8),
 		Type: linux.IFA_ADDRESS,
 	}
-	peerAddrBs := primitive.ByteSlice(localAddr.AsSlice())
+	peerAddrBs := localAddrBs
 
 	msgs := []marshal.Marshallable{
 		&hdr,

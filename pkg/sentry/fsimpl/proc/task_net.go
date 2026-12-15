@@ -121,7 +121,7 @@ func (n *ifinet6) contents() []string {
 
 		for _, a := range naddrs {
 			// IPv6 only.
-			if a.Family != linux.AF_INET6 {
+			if !a.Addr.Is6() || a.Family != linux.AF_INET6 {
 				continue
 			}
 
@@ -132,7 +132,7 @@ func (n *ifinet6) contents() []string {
 			// Scope value (use 0)
 			// Interface flags
 			// Device name
-			lines = append(lines, fmt.Sprintf("%032x %02x %02x %02x %02x %8s\n", a.Addr, id, a.PrefixLen, 0, a.Flags, nic.Name))
+			lines = append(lines, fmt.Sprintf("%032x %02x %02x %02x %02x %8s\n", a.Addr.As16(), id, a.PrefixLen, 0, a.Flags, nic.Name))
 		}
 	}
 	return lines
@@ -748,15 +748,17 @@ func (d *netRouteData) Generate(ctx context.Context, buf *bytes.Buffer) error {
 			prefix uint32
 			flags  = linux.RTF_UP
 		)
-		if len(rt.GatewayAddr) == header.IPv4AddressSize {
+		if rt.GatewayAddr.Is4() {
 			flags |= linux.RTF_GATEWAY
-			gw = hostarch.ByteOrder.Uint32(rt.GatewayAddr)
+			addr := rt.GatewayAddr.As4()
+			gw = hostarch.ByteOrder.Uint32(addr[:])
 		}
 		if rt.DstLen == header.IPv4AddressSizeBits {
 			flags |= linux.RTF_HOST
 		}
-		if len(rt.DstAddr) == header.IPv4AddressSize {
-			prefix = hostarch.ByteOrder.Uint32(rt.DstAddr)
+		if rt.DstAddr.Is4() {
+			addr := rt.DstAddr.As4()
+			prefix = hostarch.ByteOrder.Uint32(addr[:])
 		}
 		l := fmt.Sprintf(
 			"%s\t%08X\t%08X\t%04X\t%d\t%d\t%d\t%08X\t%d\t%d\t%d",

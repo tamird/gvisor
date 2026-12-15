@@ -16,7 +16,6 @@ package netstack_test
 
 import (
 	"fmt"
-	"net"
 	"net/netip"
 	"slices"
 	"testing"
@@ -190,7 +189,7 @@ func TestRouteTableDumpOrder(t *testing.T) {
 	s := &netstack.Stack{
 		Stack: stack.New(stack.Options{}),
 	}
-	v4Gateway := netip.MustParseAddr("10.88.0.1")
+	v4Gateway := netip.AddrFrom4([4]byte{10, 88, 0, 1})
 	v6Gateway := netip.MustParseAddr("2001:db8:0:1::1")
 	for _, rt := range []struct {
 		cidr    string
@@ -222,7 +221,7 @@ func TestRouteTableDumpOrder(t *testing.T) {
 
 	var got []string
 	for _, rt := range s.RouteTable() {
-		got = append(got, fmt.Sprintf("%s/%d nic%d", net.IP(rt.DstAddr), rt.DstLen, rt.OutputInterface))
+		got = append(got, fmt.Sprintf("%s/%d nic%d", rt.DstAddr, rt.DstLen, rt.OutputInterface))
 	}
 	want := []string{
 		// IPv4 by ascending destination, longer prefixes first for equal

@@ -885,11 +885,10 @@ func (s *Stack) InterfaceAddrs() map[int32][]inet.InterfaceAddr {
 				continue
 			}
 
-			addrCopy := a.AddressWithPrefix.Addr()
 			addrs = append(addrs, inet.InterfaceAddr{
 				Family:    family,
 				PrefixLen: uint8(a.AddressWithPrefix.Bits()),
-				Addr:      addrCopy.AsSlice(),
+				Addr:      a.AddressWithPrefix.Addr(),
 				// TODO(b/68878065): Other fields.
 			})
 		}
@@ -914,13 +913,12 @@ func convertAddr(addr inet.InterfaceAddr) (tcpip.ProtocolAddress, error) {
 	default:
 		return tcpip.ProtocolAddress{}, linuxerr.ENOTSUP
 	}
-	address, ok := netip.AddrFromSlice(addr.Addr)
-	if !ok || address.BitLen() != bits || int(addr.PrefixLen) > bits {
+	if addr.Addr.BitLen() != bits || int(addr.PrefixLen) > bits {
 		return tcpip.ProtocolAddress{}, linuxerr.EINVAL
 	}
 	return tcpip.ProtocolAddress{
 		Protocol:          protocol,
-		AddressWithPrefix: netip.PrefixFrom(address, int(addr.PrefixLen)),
+		AddressWithPrefix: netip.PrefixFrom(addr.Addr, int(addr.PrefixLen)),
 	}, nil
 }
 
@@ -931,11 +929,10 @@ func makeInterfaceAddr(protocolAddress tcpip.ProtocolAddress) inet.InterfaceAddr
 	if protocolAddress.Protocol == ipv6.ProtocolNumber {
 		family = linux.AF_INET6
 	}
-	addr := protocolAddress.AddressWithPrefix.Addr()
 	return inet.InterfaceAddr{
 		Family:    family,
 		PrefixLen: uint8(protocolAddress.AddressWithPrefix.Bits()),
-		Addr:      addr.AsSlice(),
+		Addr:      protocolAddress.AddressWithPrefix.Addr(),
 	}
 }
 
@@ -1298,9 +1295,9 @@ func makeInetRoute(rt tcpip.Route) (inet.Route, bool) {
 		Scope: linux.RT_SCOPE_LINK,
 		Type:  linux.RTN_UNICAST,
 
-		DstAddr:         dstAddr.AsSlice(),
+		DstAddr:         dstAddr,
 		OutputInterface: int32(rt.NIC),
-		GatewayAddr:     rt.Gateway.AsSlice(),
+		GatewayAddr:     rt.Gateway,
 	}, true
 }
 
@@ -1314,12 +1311,16 @@ func compareRouteDumpOrder(a, b inet.Route) int {
 	if a.Family != b.Family {
 		return cmp.Compare(a.Family, b.Family)
 	}
-	bits := header.IPv4AddressSizeBits
+	var compare int
 	if a.Family == linux.AF_INET6 {
-		bits = int(min(a.DstLen, b.DstLen))
+		bits := int(min(a.DstLen, b.DstLen))
+		a6, b6 := a.DstAddr.As16(), b.DstAddr.As16()
+		compare = comparePrefix(a6[:], b6[:], bits)
+	} else {
+		compare = a.DstAddr.Compare(b.DstAddr)
 	}
-	if c := comparePrefix(a.DstAddr, b.DstAddr, bits); c != 0 {
-		return c
+	if compare != 0 {
+		return compare
 	}
 	return cmp.Compare(b.DstLen, a.DstLen)
 }
@@ -1345,17 +1346,8 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 		return tcpip.Route{}, syserr.ErrInvalidArgument
 	}
 
-	route := inet.Route{
-		Family:   rtMsg.Family,
-		DstLen:   rtMsg.DstLen,
-		SrcLen:   rtMsg.SrcLen,
-		TOS:      rtMsg.TOS,
-		Table:    rtMsg.Table,
-		Protocol: rtMsg.Protocol,
-		Scope:    rtMsg.Scope,
-		Type:     rtMsg.Type,
-		Flags:    rtMsg.Flags,
-	}
+	var dst, src, gateway []byte
+	var nic int32
 
 	for !attrs.Empty() {
 		ahdr, value, rest, ok := attrs.ParseFirst()
@@ -1369,12 +1361,12 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 			if len(value) < 1 {
 				return tcpip.Route{}, syserr.ErrInvalidArgument
 			}
-			route.DstAddr = value
+			dst = value
 		case linux.RTA_SRC:
 			if len(value) < 1 {
 				return tcpip.Route{}, syserr.ErrInvalidArgument
 			}
-			route.SrcAddr = value
+			src = value
 		case linux.RTA_OIF:
 			oif := nlmsg.BytesView(value)
 			outputInterface, ok := oif.Int32()
@@ -1384,12 +1376,12 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 			if _, exist := s.Interfaces()[outputInterface]; !exist {
 				return tcpip.Route{}, syserr.ErrNoDevice
 			}
-			route.OutputInterface = outputInterface
+			nic = outputInterface
 		case linux.RTA_GATEWAY:
 			if len(value) < 1 {
 				return tcpip.Route{}, syserr.ErrInvalidArgument
 			}
-			route.GatewayAddr = value
+			gateway = value
 		case linux.RTA_PRIORITY:
 		default:
 			log.Warningf("Unknown attribute: %v", ahdr.Type)
@@ -1398,7 +1390,7 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 	}
 	// When no destination address is provided, the new route might be the default route.
 	var dest netip.Prefix
-	switch route.Family {
+	switch rtMsg.Family {
 	case linux.AF_INET:
 		dest = header.IPv4EmptySubnet
 	case linux.AF_INET6:
@@ -1407,14 +1399,14 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 		return tcpip.Route{}, syserr.ErrNotSupported
 	}
 	if msg.Header().Type == linux.RTM_NEWROUTE {
-		switch route.Type {
+		switch rtMsg.Type {
 		case linux.RTN_UNICAST:
 		case linux.RTN_UNSPEC:
-			if route.Family == linux.AF_INET {
+			if rtMsg.Family == linux.AF_INET {
 				return tcpip.Route{}, syserr.ErrInvalidArgument
 			}
 		case linux.RTN_BLACKHOLE, linux.RTN_UNREACHABLE, linux.RTN_PROHIBIT, linux.RTN_THROW, linux.RTN_NAT, linux.RTN_XRESOLVE:
-			if route.Family == linux.AF_INET && (route.GatewayAddr != nil || route.OutputInterface != 0) {
+			if rtMsg.Family == linux.AF_INET && (gateway != nil || nic != 0) {
 				return tcpip.Route{}, syserr.ErrInvalidArgument
 			}
 			return tcpip.Route{}, syserr.ErrNotSupported
@@ -1425,35 +1417,35 @@ func (s *Stack) localRoute(msg *nlmsg.Message) (tcpip.Route, *syserr.Error) {
 		}
 	}
 	addressSize := dest.Addr().BitLen() / 8
-	if route.GatewayAddr != nil {
-		if len(route.GatewayAddr) < addressSize {
+	if gateway != nil {
+		if len(gateway) < addressSize {
 			return tcpip.Route{}, syserr.ErrRange
 		}
-		route.GatewayAddr = route.GatewayAddr[:addressSize]
-	} else if route.DstAddr == nil && route.OutputInterface == 0 && msg.Header().Type == linux.RTM_NEWROUTE {
+		gateway = gateway[:addressSize]
+	} else if dst == nil && nic == 0 && msg.Header().Type == linux.RTM_NEWROUTE {
 		return tcpip.Route{}, syserr.ErrNoDevice
 	}
-	if route.DstAddr != nil {
-		dst := make([]byte, addressSize)
-		if copy(dst, route.DstAddr)*8 < int(route.DstLen) {
+	if dst != nil {
+		var padded [16]byte
+		if copy(padded[:addressSize], dst)*8 < int(rtMsg.DstLen) {
 			return tcpip.Route{}, syserr.ErrInvalidArgument
 		}
-		addr, ok := netip.AddrFromSlice(dst)
+		addr, ok := netip.AddrFromSlice(padded[:addressSize])
 		if !ok {
 			return tcpip.Route{}, syserr.ErrInvalidArgument
 		}
-		dest = netip.PrefixFrom(addr, int(route.DstLen)).Masked()
+		dest = netip.PrefixFrom(addr, int(rtMsg.DstLen)).Masked()
 	}
 
 	localRoute := tcpip.Route{
 		Destination: dest,
-		NIC:         tcpip.NICID(route.OutputInterface),
+		NIC:         tcpip.NICID(nic),
 	}
-	if addr, ok := netip.AddrFromSlice(route.GatewayAddr); ok {
+	if addr, ok := netip.AddrFromSlice(gateway); ok {
 		localRoute.Gateway = addr
 	}
 
-	if addr, ok := netip.AddrFromSlice(route.SrcAddr); ok {
+	if addr, ok := netip.AddrFromSlice(src); ok {
 		localRoute.SourceHint = addr
 	}
 

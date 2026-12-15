@@ -3729,7 +3729,8 @@ func interfaceIoctl(ctx context.Context, _ usermem.IO, arg int, ifr *linux.IFReq
 			if addr.Family != linux.AF_INET {
 				continue
 			}
-			copy(ifr.Data[4:8], addr.Addr)
+			ipv4 := addr.Addr.As4()
+			copy(ifr.Data[4:8], ipv4[:])
 			break
 		}
 
@@ -3825,7 +3826,8 @@ func ifconfIoctl(ctx context.Context, t *kernel.Task, _ usermem.IO, ifc *linux.I
 			ifr.SetName(iface.Name)
 			hostarch.ByteOrder.PutUint16(ifr.Data[0:2], uint16(ifaceAddr.Family))
 			hostarch.ByteOrder.PutUint16(ifr.Data[2:4], 0)
-			copy(ifr.Data[4:8], ifaceAddr.Addr[:4])
+			ipv4 := ifaceAddr.Addr.As4()
+			copy(ifr.Data[4:8], ipv4[:])
 
 			// Copy the ifr to userspace.
 			dst := uintptr(ifc.Ptr) + uintptr(ifc.Len)

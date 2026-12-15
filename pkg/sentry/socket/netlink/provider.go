@@ -71,7 +71,7 @@ type RouteProtocol interface {
 	// AddRouteMessage appends an RTM_NEWROUTE or RTM_DELROUTE (typ) message
 	// for rt, with the given NLM_F_* flags and optional RTA_PREFSRC. It is the
 	// rough equivalent of Linux's fib_dump_info() and rt6_fill_node().
-	AddRouteMessage(ms *nlmsg.MessageSet, typ uint16, nlFlags uint16, rt inet.Route, prefSrc []byte)
+	AddRouteMessage(ms *nlmsg.MessageSet, typ uint16, nlFlags uint16, rt inet.Route, prefSrc inet.InterfaceAddr)
 }
 
 // Provider is a function that creates a new Protocol for a specific netlink
