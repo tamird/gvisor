@@ -6842,7 +6842,7 @@
       "title": "Use a matched LLVM toolchain for clang-tidy",
       "url": "https://github.com/tamird/gvisor/commit/cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
       "group": "release",
-      "status": "Published as google/gvisor#18314",
+      "status": "Merged as #18314",
       "updatedAt": "2026-12-08T18:21:53.938694+00:00",
       "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
       "evidence": [
@@ -6884,7 +6884,8 @@
           "relkochta",
           "milantracy"
         ]
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:hermetic-llvm-musl-archive-fallback",
@@ -37279,14 +37280,14 @@
       "id": "branch:rules-img-libacl",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rules-img-libacl-resource-current",
-      "head": "48d5e28f1403617d5f277b0b70fef9f3c72b7e8b",
+      "ref": "candidate/libacl-helper-base",
+      "head": "b484ea18be30b91103cb7bf0780f0c2c18063c30",
       "title": "Assemble the ACL test image from pinned packages",
-      "url": "https://github.com/tamird/gvisor/commit/48d5e28f1403617d5f277b0b70fef9f3c72b7e8b",
+      "url": "https://github.com/tamird/gvisor/compare/facca860b...b484ea18b",
       "group": "bazel",
-      "status": "Contributor approved; APT enumeration and shared-base integration pending",
-      "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "Existing accepted source and fork publication are complete at 48d5e28f14. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
+      "status": "AMD64 qualified; contributor review and APT prerequisites pending",
+      "updatedAt": "2026-12-15T12:25:27.742Z",
+      "summary": "Recover the pinned helper image base, use the audited gawk fix, and port the approved ACL consumer to the current APT stack.",
       "links": [
         {
           "label": "Ordinary GNU entry passes",
@@ -37339,27 +37340,18 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "48d5e28f1403617d5f277b0b70fef9f3c72b7e8b",
-        "observedAt": "2026-10-23T01:53:03.128488+00:00",
-        "disposition": "Existing accepted source and fork publication are complete at 48d5e28f14. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
-        "nextAction": "Retain the existing source approval and completed resource-layout/output acceptance. Do not repeat resource relocation, independent acceptance or fork publication. Upstream opening still waits for the APT enumeration topic f45d2da255 (itself held for #15146 landing and source review), and integration/landing of the image’s actual shared APT base and still-needed GNU support. #16051 and #16374 are merged. #16871 is a different pure-Go helper successor and does not supply //images:helper_base. Reassess the GNU override against current hermetic LLVM during the first active consumer integration; do not publish an unused historical producer or transfer old qualification to changed inputs.",
+        "sourceHead": "b484ea18be30b91103cb7bf0780f0c2c18063c30",
+        "observedAt": "2026-12-15T12:25:27.742Z",
+        "disposition": "The AMD64 image archive built with hermetic LLVM on BuildBuddy. The final license verifier accepted 324 entries. Independent review verified the historical package digests and audit records. ARM64 archive assembly and runtime execution were not rerun. Delivery still depends on the APT and LLVM prerequisites.",
+        "nextAction": "Review the three-commit integration and follow APT enumeration and LLVM landing.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/58571dd0-0dfc-4083-8c20-8e2a9f5900cb",
+          "https://app.buildbuddy.io/invocation/7b48226a-8821-4720-9efc-510a1abfa71c",
           "https://github.com/tamird/gvisor/commit/b92aa4385085f350c3488b68ca3c6a1848e2a14c",
           "https://github.com/tamird/gvisor/commit/48d5e28f1403617d5f277b0b70fef9f3c72b7e8b"
         ],
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "rules-img-libacl-resource-current",
-          "head": "48d5e28f1403617d5f277b0b70fef9f3c72b7e8b",
-          "observedAt": "2026-11-17T19:58:25.301067+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "The named APT/shared-base or supplier/#17168 prerequisite advances, or actual source/publication evidence changes. Preserve exact-source approvals and independent holds.",
+        "recheckCondition": "Contributor decision or a named prerequisite lands.",
         "resourceLayoutCompletion": {
           "state": "Complete and public",
           "source": "48d5e28f1403617d5f277b0b70fef9f3c72b7e8b",
@@ -37387,11 +37379,23 @@
       },
       "refinement": {
         "before": {
-          "head": "2fb06f22a7f2becb7907a0dc0ab6456a68e9916c"
+          "head": "48d5e28f1403617d5f277b0b70fef9f3c72b7e8b"
         },
         "after": {
-          "head": "b92aa4385085f350c3488b68ca3c6a1848e2a14c"
+          "head": "b484ea18be30b91103cb7bf0780f0c2c18063c30",
+          "base": "facca860bd0ecccdf1be0989edd084472f049063"
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b484ea18be30b91103cb7bf0780f0c2c18063c30",
+        "baseHead": "facca860bd0ecccdf1be0989edd084472f049063",
+        "url": "https://github.com/tamird/gvisor/compare/facca860b...b484ea18b",
+        "title": "Review the pinned ACL image integration",
+        "summary": "Recover the pinned helper image base, use the audited gawk fix, and port the approved ACL consumer to the current APT stack.",
+        "body": "The AMD64 image archive built with hermetic LLVM on BuildBuddy. The final license verifier accepted 324 entries. Independent review verified the historical package digests and audit records. ARM64 archive assembly and runtime execution were not rerun. Delivery still depends on the APT and LLVM prerequisites.",
+        "requestedAt": "2026-12-15T12:25:27.742Z"
       }
     },
     {
@@ -90741,7 +90745,7 @@
       "title": "Remove the unused inotify Watch.OwnerID method",
       "url": "https://github.com/tamird/gvisor/commit/3cc383db9",
       "group": "analysis",
-      "status": "Delivered",
+      "status": "Merged as #17044",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
       "summary": "Published as #17044.",
       "evidence": [
@@ -90796,7 +90800,8 @@
         "owner": "root",
         "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:kernfs-ordered-child-locks",
@@ -90807,7 +90812,7 @@
       "title": "Check the locks protecting kernfs directory children",
       "url": "https://github.com/tamird/gvisor/commit/199cf1558",
       "group": "analysis",
-      "status": "Merged",
+      "status": "Merged as #17047",
       "updatedAt": "2026-11-09T18:07:34+00:00",
       "summary": "The ordered-child lock annotations landed on master through #17047 and its Copybara import #17071.",
       "evidence": [
@@ -90859,7 +90864,8 @@
           "note": "Tamir approved this change. Published on #17047.",
           "postedURL": "https://github.com/google/gvisor/pull/17047"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:review/runsc-lifecycle-fixtures",
@@ -90870,7 +90876,7 @@
       "title": "Run the runsc lifecycle tests without host utilities",
       "url": "https://github.com/tamird/gvisor/compare/90d4e2253...b41ed9e0e",
       "group": "tests",
-      "status": "Delivered",
+      "status": "Merged as #17053",
       "updatedAt": "2026-11-17T20:32:28.027492+00:00",
       "summary": "Delivered as #17053 at b41ed9e0e with both requested edits. The cmd and specutils fixtures now wait for a signal and check that unix.Pause returns EINTR. On the integration source 90c2cbcaa, four fresh native TestRunners passed all six selected cmd and all six selected specutils cases on each architecture (AMD64 and ARM64), with no failures or skips.",
       "evidence": [
@@ -90958,7 +90964,8 @@
           "note": "Approved with two requested edits: check the error from unix.Pause and rename the sleep mode to pause. Delivered with those edits at b41ed9e0e in #17053.",
           "postedURL": "https://github.com/google/gvisor/pull/17053"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:research/boot-failed-exec-stdio",
@@ -96847,7 +96854,8 @@
         },
         "technicalOwner": "Maintainer",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:tcp-user-timeout-outstanding-flight",
@@ -148746,7 +148754,7 @@
       "title": "Infer the FUSE helper syscall result types",
       "url": "https://github.com/tamird/gvisor/commit/d4cb02c7d63a1bfa0ce38f1f9171751bd6a2b84a",
       "group": "analysis",
-      "status": "Delivered as #18237",
+      "status": "Merged as #18237",
       "updatedAt": "2026-12-05T13:20:11.928033+00:00",
       "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
@@ -148844,7 +148852,8 @@
           "label": "Published native PR #18237",
           "url": "https://github.com/gvisor/gvisor/pull/18237"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:boot-fixture-standard-streams",
@@ -150469,7 +150478,7 @@
       "title": "Release NoGo resources before publishing recovery",
       "url": "https://github.com/tamird/gvisor/commit/a024ee5ff36b03cc4cb04cbd4fdabb35b7a98ad5",
       "group": "bazel",
-      "status": "Delivered as #18240",
+      "status": "Merged as #18240",
       "updatedAt": "2026-12-05T22:33:37.567886+00:00",
       "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; current CI started. Existing qualification and independent conditions remain source-bound.",
       "evidence": [
@@ -150705,7 +150714,8 @@
           "label": "Published NoGo PR",
           "url": "https://github.com/gvisor/gvisor/pull/18240"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:java21-perfdata-attach-cause",
@@ -151688,7 +151698,8 @@
         "publishedURL": "https://github.com/gvisor/gvisor/pull/18242",
         "observedAt": "2026-12-07T06:47:21.130Z",
         "mergeCommit": "1f6c1d3ba780414f77d373ef9cf3da185c6740f5"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:with-cfg-test-frontend-transition",
