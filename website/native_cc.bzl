@@ -1,21 +1,28 @@
 """Compiler tool adapters for the website bundle RBE experiment."""
 
+load("@bazel_skylib//lib:shell.bzl", "shell")
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("@rules_cc//cc:defs.bzl", "CcInfo", "cc_common")
-load("@rules_foreign_cc//foreign_cc:utils.bzl", "absolutize_path_in_str", "configure_external_features", "expand_toolchain_flags")
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "absolutize_path_in_str", "configure_external_features", "expand_toolchain_flags")
+
+_EXEC_ROOT_MARKER = "@@GVisorExecRoot@@"
+
+def _shell_path(ctx, arg, force = False):
+    arg = absolutize_path_in_str(ctx.workspace_name, _EXEC_ROOT_MARKER + "/", arg, force = force)
+    return '"${EXT_BUILD_ROOT}"'.join([shell.quote(part) for part in arg.split(_EXEC_ROOT_MARKER)])
 
 def _shell_args(ctx, args):
-    return " ".join(['"' + absolutize_path_in_str(ctx.workspace_name, "${EXT_BUILD_ROOT}/", arg).replace('"', '\\"') + '"' for arg in args])
+    return " ".join([_shell_path(ctx, arg) for arg in args])
 
 def _tool_path(ctx, features, action):
     tool = cc_common.get_tool_for_action(feature_configuration = features, action_name = action)
-    return absolutize_path_in_str(ctx.workspace_name, "${EXT_BUILD_ROOT}/", tool, force = True)
+    return _shell_path(ctx, tool, force = True)
 
 def _impl(ctx):
     toolchain = find_cpp_toolchain(ctx)
     features = configure_external_features(ctx, toolchain)
-    prefix_map = ["-ffile-prefix-map=$EXT_BUILD_ROOT=."]
+    prefix_map = ["-ffile-prefix-map=" + _EXEC_ROOT_MARKER + "=."]
     flags = expand_toolchain_flags(
         cc_toolchain = toolchain,
         feature_configuration = features,
@@ -44,7 +51,7 @@ def _impl(ctx):
         strip_path = _tool_path(ctx, features, ACTION_NAMES.strip)
         ctx.actions.write(
             strip,
-            "#!/bin/bash\nexport EXT_BUILD_ROOT=\"${{0%/bazel-out/*}}\"\nexec \"{}\" \"$@\"\n".format(strip_path),
+            "#!/bin/bash\nexport EXT_BUILD_ROOT=\"${{0%/bazel-out/*}}\"\nexec {} \"$@\"\n".format(strip_path),
             is_executable = True,
         )
         extra_files.append(strip)
@@ -71,7 +78,7 @@ case "$mode" in
   shared) set -- "$@" {shared} ;;
   link) set -- "$@" {link} ;;
 esac
-exec "{compiler}" {compile} {ffi} "$@"
+exec {compiler} {compile} {ffi} "$@"
 """.format(
         shared = _shell_args(ctx, flags.cxx_linker_shared + runtime_paths),
         link = _shell_args(ctx, flags.cxx_linker_executable + runtime_paths),

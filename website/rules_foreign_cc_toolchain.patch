@@ -1,18 +1,37 @@
 diff --git a/foreign_cc/BUILD.bazel b/foreign_cc/BUILD.bazel
 --- a/foreign_cc/BUILD.bazel
 +++ b/foreign_cc/BUILD.bazel
-@@ -200,7 +200,10 @@
-     name = "utils",
-     srcs = ["utils.bzl"],
-     visibility = ["//visibility:public"],
--    deps = ["@rules_shell//shell:rules_bzl"],
-+    deps = [
+@@ -96,6 +96,7 @@
+         ":msbuild",
+         ":ninja",
+         ":utils",
 +        "//foreign_cc/private:cc_toolchain_util",
-+        "@rules_shell//shell:rules_bzl",
-+    ],
+     ],
  )
  
- bzl_library(
+diff --git a/foreign_cc/defs.bzl b/foreign_cc/defs.bzl
+--- a/foreign_cc/defs.bzl
++++ b/foreign_cc/defs.bzl
+@@ -1,4 +1,11 @@
+ """Public entry point to all Foreign CC rules and supported APIs."""
++
++load(
++    "//foreign_cc/private:cc_toolchain_util.bzl",
++    _absolutize_path_in_str = "absolutize_path_in_str",
++    _configure_external_features = "configure_external_features",
++    _expand_toolchain_flags = "expand_toolchain_flags",
++)
+ 
+ load(":boost_build.bzl", _boost_build = "boost_build")
+ load(":cmake.bzl", _cmake = "cmake", _cmake_variant = "cmake_variant")
+@@ -25,3 +32,7 @@
+ msbuild = _msbuild
+ ninja = _ninja
+ runnable_binary = _runnable_binary
++
++absolutize_path_in_str = _absolutize_path_in_str
++configure_external_features = _configure_external_features
++expand_toolchain_flags = _expand_toolchain_flags
 diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_toolchain_util.bzl
 --- a/foreign_cc/private/cc_toolchain_util.bzl
 +++ b/foreign_cc/private/cc_toolchain_util.bzl
@@ -210,23 +229,12 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
      )
  
  def _convert_flags(compiler, flags):
-diff --git a/foreign_cc/utils.bzl b/foreign_cc/utils.bzl
---- a/foreign_cc/utils.bzl
-+++ b/foreign_cc/utils.bzl
-@@ -1,6 +1,16 @@
- """ This file contains useful utilities """
+@@ -395,7 +437,7 @@
+         workspace_name: workspace name
+         text: the text to do replacement in
+         root_str: the text to prepend to the found relative path
+-        force: If true, the `root_str` will always be prepended
++        force: Prefix a relative path even when none of the known path prefixes match. Absolute paths need no fallback.
  
- load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
-+load(
-+    "//foreign_cc/private:cc_toolchain_util.bzl",
-+    _absolutize_path_in_str = "absolutize_path_in_str",
-+    _configure_external_features = "configure_external_features",
-+    _expand_toolchain_flags = "expand_toolchain_flags",
-+)
-+
-+absolutize_path_in_str = _absolutize_path_in_str
-+configure_external_features = _configure_external_features
-+expand_toolchain_flags = _expand_toolchain_flags
- 
- def full_label(name):
-     if hasattr(native, "package_relative_label"):
+     Returns:
+         string: A formatted string
