@@ -8965,7 +8965,18 @@
             "https://github.com/tamird/gvisor/commit/dcacb03101",
             "https://app.buildbuddy.io/invocation/b9918c92-8526-4ed7-b4d3-cbc7cfd6c581",
             "https://app.buildbuddy.io/invocation/8c1e0b8b-64b1-42ab-8bd0-fa09ef425479"
-          ]
+          ],
+          "arm64": {
+            "sourceHead": "b4755828e653841b5e45e3d575e1c074e4f7f999",
+            "disposition": "The ARM64 workspace wildcard and four explicit coverage binaries built successfully in one BuildBuddy run. Bazel analyzed 7,425 targets in 281 seconds, with 59,103 remote cache hits and 10 remote actions. The coordinator had 29 GiB free at start and 16 GiB at completion using minimal remote downloads. The earlier 20 GB run exhausted disk. No timing comparison to AMD64 is claimed.",
+            "nextAction": "Reuse the successful compile evidence for the native CI cutover after the compiler and coverage prerequisites land. Keep archive-producing callers on their declared artifact paths.",
+            "recheckCondition": "Compiler/coverage prerequisite lands, the target selection changes, or CI reports a new compile failure.",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/958df1ff-6832-497e-83ab-2ec05426c37e",
+              "https://app.buildbuddy.io/invocation/a59c9153-d1d3-4917-a084-899c5e918ccf",
+              "https://app.buildbuddy.io/invocation/f32d9b9e-b096-4502-a59a-71a6178f7705"
+            ]
+          }
         },
         "rseqFixtureCompile": {
           "owner": "root",
