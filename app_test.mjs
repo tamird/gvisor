@@ -1958,7 +1958,7 @@ test('every visible item has one queue and secondary reasons remain individually
   context.document = {getElementById: id => elements[id]};
   context.location = {href: 'https://example.test/'};
   run('initializing = false; model = {nodes: rows}; matchesBase = visibleHistory = () => true; attentionReasons = node => node.reasons; drawStateFilters()');
-  assert.equal(elements['all-reasons'].textContent, 'All 4');
+  assert.equal(elements['all-reasons'].textContent, 'Action queues · 3');
   assert.equal(elements['queue-counts-note'].hidden, false);
   run('model.statesAvailable = true; drawStateFilters()');
   assert.equal(elements['queue-counts-note'].hidden, true);
@@ -3378,27 +3378,36 @@ test('graph selection outlines only direct prerequisites and dependents without 
   assert.ok(positions()[waiting[0].id].y < positions()[current.id].y);
 });
 
-test('default visibility hides inactive history but retains live, blocked and newly actionable work', () => {
+test('default visibility shows concrete actions and keeps other work available on demand', () => {
   const old = { id: 'branch:delivered', type: 'branch', title: 'Delivered proposal', status: 'Published as #1', inactive: true };
   const open = { ...attentionNode(1), inactive: true };
-  const decision = { ...old, id: 'branch:new-decision', head: 'a'.repeat(40), contributorReview: { status: 'pending', head: 'a'.repeat(40) } };
+  const decision = { ...old, id: 'branch:new-decision', head: 'a'.repeat(40), contributorReview: { status: 'pending', head: 'a'.repeat(40) },
+    workStates: { 'contributor-review': {} } };
   const changes = { ...old, id: 'branch:changes', head: 'b'.repeat(40), contributorChangesRequested: { head: 'b'.repeat(40) } };
-  const work = { ...old, id: 'branch:ongoing', status: 'Agent work' };
+  const work = { ...old, id: 'branch:ongoing', status: 'Agent work', repo: 'tamird/gvisor',
+    head: 'c'.repeat(40), followup: { sourceHead: 'c'.repeat(40), owner: 'root', nextAction: 'Check build output' } };
+  const research = { id: 'investigation:topic', type: 'investigation', status: 'active', owner: 'root', title: 'Explore alternatives', nextStep: 'Compare two designs' };
   const blocked = { id: 'branch:blocked', type: 'branch', title: 'Approved child', status: 'Awaiting prerequisites' };
   const external = { id: 'external:release', type: 'issue', title: 'Release pending', githubState: 'closed', status: 'Source workaround delivered; release pending' };
   const terminal = ['resolved', 'withdrawn', 'retired', 'superseded', 'closed', 'merged'].map(status =>
     ({ id: `branch:${status}`, type: 'branch', title: status, status }));
   const merged = { ...attentionNode(2), status: 'merged', github: { ...attentionNode(2).github, status: 'merged' } };
-  const nodes = [old, ...terminal, merged, open, decision, changes, work, blocked, external];
+  const nodes = [old, ...terminal, merged, open, decision, changes, work, blocked, research, external];
   const { context, controls } = historyView(nodes);
   const ids = expression => JSON.parse(vm.runInContext(`JSON.stringify(${expression}.map(n => n.id))`, context));
-  const active = [open, decision, changes, work, blocked].map(n => n.id);
+  const active = [open, decision, changes, work].map(n => n.id);
   assert.deepEqual(ids('tableNodes()'), active);
   assert.deepEqual(ids('graphNodes()'), active);
   vm.runInContext('initializing = false; drawStateFilters()', context);
-  assert.equal(controls.get('all-reasons').textContent, `All ${active.length}`);
+  assert.equal(controls.get('all-reasons').textContent, `Action queues · ${active.length}`);
+  vm.runInContext('reasonFilters = new Set(["queue-other"])', context);
+  assert.deepEqual(ids('tableNodes()'), [blocked.id]);
+  vm.runInContext('reasonFilters.clear()', context);
+  controls.get('search').value = 'Explore alternatives';
+  assert.deepEqual(ids('graphNodes()'), [research.id]);
+  controls.get('search').value = '';
   controls.get('show-resolved').checked = true;
-  assert.deepEqual(ids('tableNodes()'), nodes.map(n => n.id));
+  assert.deepEqual(ids('tableNodes()'), nodes.filter(n => ![blocked, research].includes(n)).map(n => n.id));
   const groups = JSON.parse(vm.runInContext('JSON.stringify(attentionGroups(tableNodes(), "tamird"))', context));
   assert.equal(groups.find(group => group.id === 'resolved').entries.length, terminal.length + 3);
 });
@@ -3412,17 +3421,17 @@ test('provider issue closure removes active blockers without claiming deployment
   context.edgesInput = [{ from: closed.id, to: dependent.id, type: 'blocked_by' }];
   vm.runInContext('model.edges = edgesInput', context);
   const ids = expression => JSON.parse(vm.runInContext(`JSON.stringify(${expression}.map(n => n.id))`, context));
-  for (const expression of ['tableNodes()', 'graphNodes()']) assert.deepEqual(ids(expression), [dependent.id, unrelated.id]);
+  for (const expression of ['tableNodes()', 'graphNodes()']) assert.deepEqual(ids(expression), []);
   assert.equal(vm.runInContext('activeDependencyEdges().length', context), 0);
   assert.equal(vm.runInContext('status(model.nodes[0])', context), 'Issue closed · not planned');
   vm.runInContext('initializing = false; drawStateFilters()', context);
-  assert.equal(controls.get('all-reasons').textContent, 'All 2');
+  assert.equal(controls.get('all-reasons').textContent, 'Action queues · 0');
   closed.contributorReview = { kind: 'reply', status: 'pending', url: 'https://github.com/buildbuddy-io/buildbuddy/issues/1' };
   context.nodeInput = closed;
   closed.workStates = vm.runInContext('stateRecords(snapshotInput, nodeInput)', context);
   assert.equal(closed.workStates['contributor-review'].scope, closed.contributorReview.url);
   assert.deepEqual(idsFor(closed), ['post-reply']);
-  assert.deepEqual(ids('tableNodes()'), [closed.id, dependent.id, unrelated.id]);
+  assert.deepEqual(ids('tableNodes()'), [closed.id]);
   assert.equal(vm.runInContext('activeDependencyEdges().length', context), 0);
   delete closed.contributorReview;
   closed.workStates = vm.runInContext('stateRecords(snapshotInput, nodeInput)', context);
@@ -3432,9 +3441,9 @@ test('provider issue closure removes active blockers without claiming deployment
   assert.deepEqual(ids('graphNodes()'), [closed.id, dependent.id]);
   assert.equal(vm.runInContext('activeDependencyEdges().length', context), 0);
   controls.get('show-resolved').checked = true;
-  assert.deepEqual(ids('graphNodes()'), [closed.id, dependent.id, unrelated.id]);
+  assert.deepEqual(ids('graphNodes()'), [closed.id]);
   vm.runInContext('resetFilters(false); model.nodes[0].githubState = "open"; model.nodes[0].githubStateReason = "REOPENED"; model.nodes[0].status = "closed"', context);
-  assert.deepEqual(ids('tableNodes()'), [closed.id, dependent.id, unrelated.id]);
+  assert.deepEqual(ids('tableNodes()'), []);
   assert.equal(vm.runInContext('activeDependencyEdges().length', context), 1);
   assert.equal(vm.runInContext('status(model.nodes[0])', context), 'Issue open · reopened');
 });
@@ -3495,7 +3504,7 @@ test('history deep links expose the selected record and its live dependency with
   context.edgesInput = [{ from: old.id, to: live.id, type: 'depends_on' }];
   vm.runInContext('model.edges = edgesInput', context);
   assert.equal(vm.runInContext('activeDependencyEdges().length', context), 0);
-  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(tableNodes().map(n => n.id))', context)), [live.id]);
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(tableNodes().map(n => n.id))', context)), []);
   context.location = new URL(`https://example.test/?view=dag&focus=${encodeURIComponent(old.id)}#${encodeURIComponent(old.id)}`);
   vm.runInContext('applyView(readViewURL())', context);
   assert.equal(controls.get('show-resolved').checked, false);
@@ -3511,12 +3520,12 @@ test('history deep links expose the selected record and its live dependency with
   assert.equal(vm.runInContext('dagLayout(graphNodes(), {}).positions.get("branch:replacement").x > dagLayout(graphNodes(), {}).positions.get("branch:withdrawn").x', context), true);
   vm.runInContext('resetFilters(false)', context);
   assert.equal(vm.runInContext('selected', context), null);
-  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(graphNodes().map(n => n.id))', context)), [live.id]);
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(graphNodes().map(n => n.id))', context)), []);
   assert.equal(vm.runInContext('displayDependencyEdges().length', context), 0);
   context.unrelatedInput = { id: 'branch:unrelated', type: 'branch', title: 'Unrelated', status: 'Agent work' };
   vm.runInContext('model.nodes.push(unrelatedInput); selected = "branch:withdrawn"', context);
   controls.get('show-resolved').checked = true;
-  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(graphNodes().map(n => n.id))', context)), [old.id, live.id, 'branch:unrelated']);
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(graphNodes().map(n => n.id))', context)), [old.id]);
 });
 
 test('investigations share history visibility and keep concluded direct links readable', () => {

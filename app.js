@@ -1407,8 +1407,10 @@ function drawStateFilters() {
   const counts = new Map(ATTENTION_REASONS.map(reason => [reason.id, 0]));
   const totals = Object.fromEntries(Object.keys(ATTENTION_OWNERS).map(owner => [owner, 0]));
   const candidates = model.nodes.filter(node => matchesBase(node) && visibleHistory(node));
+  let actions = 0;
   for (const node of candidates) {
     const reasons = attentionReasons(node, registry.meta.owner);
+    if (boardAction(reasons)) actions++;
     totals[primaryAttention(reasons)?.owner || "other"]++;
     for (const reason of reasons) counts.set(reason.id, counts.get(reason.id) + 1);
   }
@@ -1416,7 +1418,7 @@ function drawStateFilters() {
     control.checked = reasonFilters.has(control.dataset.reason);
     control.nextElementSibling.textContent = `${ATTENTION_REASONS.find(reason => reason.id === control.dataset.reason).title} ${counts.get(control.dataset.reason)}`;
   }
-  $("all-reasons").textContent = `All ${candidates.length}`;
+  $("all-reasons").textContent = `Action queues · ${actions}`;
   $("all-reasons").setAttribute("aria-pressed", !reasonFilters.size && !stateFilters.size);
   for (const [owner, count] of Object.entries(totals)) {
     $(`attention-${owner}-summary`).textContent = `${ATTENTION_OWNERS[owner]} · ${count}`;
@@ -1909,7 +1911,15 @@ function drawReviewPlans() {
   return shown.map(plan => plan.node);
 }
 
-function tableNodes() { return model.nodes.filter((node) => matches(node) && visibleHistory(node)); }
+function boardAction(reasons) {
+  return reasons.some(reason => !["agent-investigation", "agent-ci-flake"].includes(reason.id));
+}
+function tableNodes() {
+  const includeTracked = filtered() || !model.statesAvailable;
+  return model.nodes.filter(node => matches(node) && visibleHistory(node)
+    && (includeTracked || historical(node) || node.id === selected || node.id === focus
+      || boardAction(attentionReasons(node, registry.meta.owner))));
+}
 function investigationNextStep(item) {
   if (!item.defaultBranchCheck || item.status !== "active") return item.nextStep;
   const check = liveSnapshot?.defaultBranchChecks?.[item.id];
@@ -2633,7 +2643,7 @@ function render(reposition = false, navigation = "replace") {
   $("visible-count").textContent = investigations ? `${nodes.length} / ${investigationMap().size} investigations` : `${nodes.length} items${dag ? " · prerequisite → dependent" : " · click a title for relationships"}`;
   const historyNote = $("show-resolved").checked ? "Including history" : "Inactive history hidden; direct links remain available";
   const queue = Object.keys(ATTENTION_OWNERS).find(owner => reasonFilters.has("queue-" + owner));
-  const scope = investigations ? "Research records" : queue ? ATTENTION_OWNERS[queue] : reasonFilters.size ? "Matching any selected attention reason" : dag && filtered() ? "Matches with dependency context" : "Active work";
+  const scope = investigations ? "Research records" : queue ? ATTENTION_OWNERS[queue] : reasonFilters.size ? "Matching any selected attention reason" : filtered() ? (dag ? "Matches with dependency context" : "Matching work") : "Action queues";
   $("filter-note").textContent = `${scope} · ${historyNote}`;
   $("empty").hidden = nodes.length !== 0; $("empty-title").textContent = investigations ? "No matching investigations" : "No matching work";
   drawDetails();
@@ -3418,7 +3428,7 @@ function resetFilters(redraw = true) {
   if (redraw) render(true, "push");
 }
 function initialize() {
-  const all = button("All", () => { stateFilters.clear(); reasonFilters.clear(); selected = null; render(true, "push"); }); all.id = "all-reasons"; $("state-filters").append(all);
+  const all = button("Action queues", () => { selected = null; resetFilters(); }); all.id = "all-reasons"; $("state-filters").append(all);
   for (const owner of Object.keys(ATTENTION_OWNERS)) {
     const chooser = element("details", "attention-selector"), summary = element("summary"); summary.id = `attention-${owner}-summary`; chooser.append(summary);
     const options = element("div", "attention-options"), reasons = ATTENTION_REASONS.filter(reason => reason.owner === owner);
