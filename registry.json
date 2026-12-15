@@ -82729,6 +82729,7 @@
         "nextAction": "Collect the direct NoGo qualification through retained session 93791, and reconcile the public LLVM prerequisite and native Buildkite evidence.",
         "recheckCondition": "The direct NoGo invocation terminates, or the public LLVM prerequisite changes.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2",
           "https://github.com/tamird/gvisor/commit/c936166a5e",
           "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
           "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
@@ -152601,18 +152602,32 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
-        "nextAction": "Collect the existing qualification on session 14677, then review the conflict resolution before updating the public branch.",
-        "recheckCondition": "Qualification completes or the public head changes.",
+        "nextAction": "Review the exact amendment while the existing TLDK build runs on session 77131. Publish after both gates are satisfied.",
+        "recheckCondition": "The TLDK build terminates, Tamir decides, or the public head changes.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/e5b0a779-80ca-4e36-a37d-ee6a1b2f9d10",
+          "https://app.buildbuddy.io/invocation/7a50d2c0-5876-4dd6-b53f-a4c47ce64b46",
           "https://github.com/tamird/gvisor/commit/f1278f0f28",
           "https://github.com/gvisor/gvisor/pull/18342",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586",
           "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
         ],
-        "observedAt": "2026-12-15T02:45:09.376385+00:00",
-        "disposition": "Public head conflicts after the TLDK build configuration landed. Fork candidate f1278f0f28 carries the landed transition through the package move and retains both vDSO imports. Formatting and configured TLDK dependency checks are in flight.",
+        "observedAt": "2026-12-15T02:47:55.079024+00:00",
+        "disposition": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import. Buildifier passed on Linux using a cached result. The configured dependency query reaches the relocated TLDK flag, and both independent reviews found no blocking issue. The full TLDK target build is in flight and gates publication.",
         "mergeable": "CONFLICTING"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
+        "baseHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
+        "url": "https://github.com/tamird/gvisor/commit/705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
+        "title": "Amend #18342 after the TLDK build configuration landed",
+        "summary": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import.",
+        "body": "Buildifier passed on Linux using a cached result. The configured dependency query reaches the relocated TLDK flag, and both independent reviews found no blocking issue. The full TLDK target build is in flight and gates publication.",
+        "reviewCommand": "git range-diff 8ffca9920a^! 705e468a57^!",
+        "requestedAt": "2026-12-15T02:47:55.079024+00:00"
       }
     },
     {
