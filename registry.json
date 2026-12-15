@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:41:29.965681+00:00",
+    "updatedAt": "2026-12-15T23:44:27.583819+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154904,6 +154904,31 @@
         ]
       },
       "updatedAt": "2026-12-15T23:14:38.678781+00:00"
+    },
+    {
+      "id": "branch:tldk-without-builder-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/tldk-without-builder-image",
+      "head": "0f368af32f4c37271bd0d62058dd97f8dff96fd5",
+      "url": "https://github.com/tamird/gvisor/commit/0f368af32",
+      "group": "bazel",
+      "title": "Build the TLDK plugin without the builder image",
+      "status": "Caller reviewed; waits for LLVM and Buildkite worker verification",
+      "summary": "Run the TLDK Bazel target directly and remove its Make wrapper.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "0f368af32f4c37271bd0d62058dd97f8dff96fd5",
+        "observedAt": "2026-12-15T23:44:27.147Z",
+        "disposition": "The target built on pinned Ubuntu OCI workers. YAML checks and independent review verified the native Bazelisk hook, execution-time option expansion and unchanged job selection. The Buildkite AMD64 worker has not run this job.",
+        "nextAction": "Recheck the stack when #18648 lands. Verify the existing Buildkite worker can run the declared GNU Make, then queue source review.",
+        "recheckCondition": "LLVM prerequisite lands or comparable native Buildkite evidence becomes available.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648",
+          "https://app.buildbuddy.io/invocation/279d0048-9aff-4f7e-8880-b2ed947fe9d7"
+        ]
+      },
+      "updatedAt": "2026-12-15T23:44:27.583819+00:00"
     }
   ],
   "edges": [
