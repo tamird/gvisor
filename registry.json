@@ -152277,12 +152277,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "323a56c31ce792445b33856594799f5ab1058a21",
-        "nextAction": "Follow public CI and outstanding maintainer reviews.",
-        "recheckCondition": "Exact-head public CI completes, a reviewer responds, or the head changes.",
+        "nextAction": "Follow the native review requests.",
+        "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
-        "observedAt": "2026-12-09T11:33:16Z",
-        "disposition": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested."
+        "observedAt": "2026-12-15T04:36:48.592744+00:00",
+        "disposition": "First Pass and GitHub checks passed on 323a56c31. Parth was added for his nvproxy expertise alongside Ayush, nybidari, and trantoji.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18332"
+        ]
       },
       "evidence": [
         {
@@ -153138,11 +153141,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T03:56:45.483524+00:00",
-        "disposition": "Single-commit amendment prepared at eb3261fc58. The GNU sysroot static-link regression is addressed through musl for the reported benchmark and Go paths. Both architecture link gates and the exact PGO discovery check passed.",
-        "nextAction": "After contributor approval, add DCO and update the PR, reply to the findings, and re-request Ryan’s review.",
-        "recheckCondition": "Contributor reviews eb3261fc58 or the upstream PR head changes.",
+        "observedAt": "2026-12-15T04:36:48.592744+00:00",
+        "disposition": "The fork amendment eb3261fc58 passed link and focused NoGo checks. Broader NoGo found that static benchmark test wrappers lose NogoInfo.raw_findings; //test/benchmarks/network:iperf_test_nogo reproduces it during analysis.",
+        "nextAction": "Fix the configured Go test traversal and qualify the affected NoGo targets before restoring the review card.",
+        "recheckCondition": "Focused NoGo analysis and full corpus pass on the replacement revision.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/7eedbb38-1dbc-48b4-8801-add143ed0f7a",
           "https://github.com/tamird/gvisor/commit/eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
           "https://app.buildbuddy.io/invocation/4a5c3c24-1004-4138-a486-b508dada662e",
           "https://app.buildbuddy.io/invocation/53385159-6ed4-4e14-9bd0-f62bb161de8a",
@@ -153163,18 +153167,22 @@
         "stage": "published"
       },
       "summary": "C++ lint passed on 6049be7371, clearing the missing libc++ header failure.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
-        "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "url": "https://github.com/tamird/gvisor/commit/eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
-        "title": "Amend #18648 to fix static LLVM links",
-        "summary": "Link benchmark images and race-enabled static Go targets with musl. Simplify the platform transition and preserve the six public PGO benchmark labels.",
-        "body": "The benchmark images link on AMD64. Seven Go targets link statically on AMD64 and ARM64. Focused NoGo and dependency tests passed, and an action query confirms analysis reaches the configured binary on both architectures. The ARM64 outputs were cross-built on AMD64. Independent review caught duplicate PGO discovery; the corrected query returns the same six labels as the public head.",
-        "reviewCommand": "git range-diff 6049be7371^! eb3261fc58^!",
-        "requestedAt": "2026-12-15T03:56:45.483524+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
+          "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+          "url": "https://github.com/tamird/gvisor/commit/eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
+          "title": "Amend #18648 to fix static LLVM links",
+          "summary": "Link benchmark images and race-enabled static Go targets with musl. Simplify the platform transition and preserve the six public PGO benchmark labels.",
+          "body": "The benchmark images link on AMD64. Seven Go targets link statically on AMD64 and ARM64. Focused NoGo and dependency tests passed, and an action query confirms analysis reaches the configured binary on both architectures. The ARM64 outputs were cross-built on AMD64. Independent review caught duplicate PGO discovery; the corrected query returns the same six labels as the public head.",
+          "reviewCommand": "git range-diff 6049be7371^! eb3261fc58^!",
+          "requestedAt": "2026-12-15T03:56:45.483524+00:00",
+          "outcome": "superseded",
+          "at": "2026-12-15T04:36:48.592744+00:00",
+          "note": "Full NoGo analysis found a benchmark wrapper regression."
+        }
+      ]
     },
     {
       "id": "pr:18649",
@@ -153529,12 +153537,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "b0c5711b157387472f3eb9f590a9cf8c1aab2dba",
-        "observedAt": "2026-12-15T03:24:23.038388+00:00",
-        "disposition": "Ryan approved the exact head. DCO, First Pass and main Pipeline passed. Verified the native request for trantoji. Patch-equivalent fork verification exercised both lockdep modes and the CLI-config entry point.",
-        "nextAction": "Follow trantoji’s second review.",
-        "recheckCondition": "Native review, CI or PR state changes.",
+        "observedAt": "2026-12-15T04:36:48.592744+00:00",
+        "disposition": "Ryan’s exact-head approval remains current. Copilot reported no findings. Lucas and trantoji are requested.",
+        "nextAction": "Follow existing maintainer review requests.",
+        "recheckCondition": "A second qualifying review or merge.",
         "mergeable": "MERGEABLE",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18664#pullrequestreview-6343209839",
           "https://github.com/gvisor/gvisor/pull/18664",
           "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
         ]
