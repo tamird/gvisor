@@ -66845,16 +66845,16 @@
       "head": "dcba6299493f61c86d04b413abdda955d425e44f",
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
-      "status": "Approved; current-base validation",
+      "status": "Published in #18665",
       "url": "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
       "updatedAt": "2026-12-14T23:54:15.280408+00:00",
-      "summary": "Tamir approved dcba629949. #18044 merged; the renderer was replayed as 66ac794acf while preserving the later removal of the baked Google root certificate.",
+      "summary": "Approved renderer published after #18044 merged. Both site and serving archives built on BuildBuddy with the #18648 LLVM patch applied.",
       "followup": {
         "owner": "root",
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Tamir approved dcba629949. #18044 merged; the renderer was replayed as 66ac794acf while preserving the later removal of the baked Google root certificate.",
-        "nextAction": "Root validates the current-base site and serving archive before publication.",
+        "disposition": "Approved renderer published after #18044 merged. Both site and serving archives built on BuildBuddy with the #18648 LLVM patch applied.",
+        "nextAction": "Root follows #18665 review and current-head checks.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -66875,7 +66875,9 @@
           "https://github.com/tamird/gvisor/actions/runs/45764769667",
           "https://github.com/tamird/gvisor/actions/runs/45770079130/artifacts/15093523995",
           "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
-          "https://github.com/tamird/gvisor/actions/runs/46027875407"
+          "https://github.com/tamird/gvisor/actions/runs/46027875407",
+          "https://github.com/gvisor/gvisor/pull/18665",
+          "https://app.buildbuddy.io/invocation/7563dabf-ec73-493c-88bc-f6a1a9968fcb"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -153141,8 +153143,8 @@
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Published the approved typed build flag in https://github.com/gvisor/gvisor/pull/18664. The fork suite matches all 1,206 test labels and its route test passes on RBE with the pinned runner image. The wildcard also selected six build-only C++ binaries outside the suite. Fork 9ed481755 adds the five roots explicitly; sigaltstack_check is a dependency of sigaltstack_test. The actual Make command analyzed 1,207 targets with --nobuild.",
-        "nextAction": "Root verifies the separate standalone RBE build and retains representative runtime results. Full lane execution is a separate gate.",
+        "disposition": "The fork suite matches all 1,206 legacy test labels and the real wrapper analyzed those tests and the build-only filegroup. Five explicit compile roots preserve six binaries; the standalone group built with 175 remote actions and 554 remote cache hits.",
+        "nextAction": "Root retains the fork lane pending full runtime validation and #18664 upstream review.",
         "recheckCondition": "#18664 review or build-only coverage result.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
@@ -153155,7 +153157,8 @@
           "https://github.com/tamird/gvisor/commit/8f273905a",
           "https://app.buildbuddy.io/invocation/dd47ed96-d1a2-4b81-be4f-3cd9909220d8",
           "https://github.com/tamird/gvisor/commit/9ed481755",
-          "https://app.buildbuddy.io/invocation/5a640dd8-0a44-4cae-983c-2340d7ec351a"
+          "https://app.buildbuddy.io/invocation/5a640dd8-0a44-4cae-983c-2340d7ec351a",
+          "https://app.buildbuddy.io/invocation/2644fef0-0552-4ec1-b5dc-4fc8af081c36"
         ]
       },
       "evidence": [
