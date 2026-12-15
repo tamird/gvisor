@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:13:28.530976+00:00",
+    "updatedAt": "2026-12-15T22:16:07.809155+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,23 +563,20 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Simplification requested on the lockdep graph amendment",
+      "status": "Simplified lockdep amendment ready for review",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T22:02:29.031542+00:00",
+      "updatedAt": "2026-12-15T22:16:07.809155+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public head fails Buildifier on superseded rule bindings and First Pass C++ lint on IN_MASK_CREATE. The pending revision removes the old bindings and descends from the landed header fix #18681. Ordinary and lockdep syscall and save/restore smokes, staged selection and pinned formatting passed. Full combined CI duration remains unmeasured.",
-        "nextAction": "Simplify the lockdep graph and the staged-runtime boundary before returning a revised amendment.",
-        "recheckCondition": "Source revision with ordinary, lockdep, and staged target selection verified.",
+        "nextAction": "Review the simplified amendment. On approval, publish and request review.",
+        "recheckCondition": "Contributor decision or changed native PR head.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
-          "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
-          "https://app.buildbuddy.io/invocation/8fc77958-d68b-4474-961d-7d68905ff658",
-          "https://buildkite.com/gvisor/first-pass/builds/5894",
-          "https://buildkite.com/gvisor/pipeline/builds/57322"
+          "https://app.buildbuddy.io/invocation/3b5243e2-c749-4f36-a00c-dc880bc4faea",
+          "https://app.buildbuddy.io/invocation/246f2146-cb8c-4702-9411-624ce0bba606"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
@@ -614,6 +611,18 @@
           ],
           "nextAction": "Consume the full AMD64 and ARM64 cgroup-v2 unit runs. Locate an admitted worker for cgroup-v1 before migration."
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "021cad2c5e600cb905a6718e1e717e779306a572",
+        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "url": "https://github.com/tamird/gvisor/commit/021cad2c5",
+        "reviewCommand": "git range-diff ecc83bc7c^! 021cad2c5e^!",
+        "requestedAt": "2026-12-15T22:16:07.310Z",
+        "title": "Review the simplified #18680 amendment",
+        "summary": "Use declared runfiles for lockdep and keep First Pass on the ordinary runtime.",
+        "body": "The extra configuration flag and Makefile changes are gone. First Pass ran the ordinary signalfd case alone. The lockdep case passed with /bin/false supplied as both the environment and command-line runtime override. Independent review verified both fixes. Full matrix duration remains unmeasured."
       }
     },
     {
@@ -145015,12 +145024,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
+      "head": "5002f3d3941871807babdb2bfb82d957764a242f",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
-      "status": "50 of 51 focused NoGo targets passed; one boot fixture in retry",
-      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
-      "summary": "The declared LLVM overlay cleared cross-compiler failures. Fifty focused targets passed; one boot fixture had a remaining embedlit diagnostic on both architectures. The correction is in a targeted remote retry.",
+      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...5002f3d3941871807babdb2bfb82d957764a242f",
+      "status": "Focused NoGo qualification passed; full corpus running",
+      "updatedAt": "2026-12-15T22:16:07.809155+00:00",
+      "summary": "Fifty targets passed on the declared LLVM overlay. The one affected boot target passed after its literal fix. The same source delta is on the fork as part of the analyzer series.",
       "links": [
         {
           "label": "Standalone native NoGo migration",
@@ -145487,14 +145496,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
+        "sourceHead": "5002f3d3941871807babdb2bfb82d957764a242f",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Current-base analyzer qualification",
-        "nextAction": "Consume the boot fixture result, fold its correction into the owning commit, and run the full analyzer corpus on both architectures.",
-        "recheckCondition": "Boot fixture terminal result or a current-base qualification blocker.",
+        "nextAction": "Consume the full NoGo corpus result and address any remaining diagnostics.",
+        "recheckCondition": "Terminal full corpus result or upstream rules_go prerequisite changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/compare/0b40431f7f...5002f3d3941871807babdb2bfb82d957764a242f",
           "https://app.buildbuddy.io/invocation/36271ab0-288f-4fd6-83d8-570df9ee19d9",
-          "https://github.com/tamird/gvisor/commit/ce21dc7d6a"
+          "https://app.buildbuddy.io/invocation/2f16bdae-5cff-4c5a-b344-be805117bcfc"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
