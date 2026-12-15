@@ -82,6 +82,20 @@ make release-tarball DESTINATION=bin/
 sudo tar -C /usr/local/bin -xf bin/gvisor.tar.bz2
 ```
 
+To build the amd64 and arm64 release packages from a source export, supply
+the release label once. Bazel uses it for the standard runsc installation,
+its checkpoints and the Debian package version.
+
+```sh
+bazel build --stamp --embed_label=release-20261029.0 //debian:release-archives
+```
+
+A release can restore a checkpoint written with the same label, including
+one written before this change. Without a label, binaries report
+`(devel)`, Debian packages use
+`0~devel`, and restore requires the same linked sentry that saved the
+checkpoint.
+
 To build specific libraries or binaries, you can specify the target:
 
 ```sh

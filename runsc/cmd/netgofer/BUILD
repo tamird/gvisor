@@ -24,7 +24,6 @@ go_binary(
     visibility = [
         "//:sandbox",
     ],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
     deps = [
         "//runsc/cli",
         "//runsc/cmd/util",

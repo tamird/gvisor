@@ -676,6 +676,11 @@ func TestCheckpointCPUFeaturesMetadata(t *testing.T) {
 			}
 			defer r.Close()
 
+			switch v := metadata["runsc_version"]; v {
+			case "", "(devel)", "0.0.0", "VERSION_MISSING":
+				t.Errorf("checkpoint has no sentry identity: runsc_version=%q", v)
+			}
+
 			got, ok := metadata[sentryapi.CPUFeaturesKey]
 			if !ok {
 				t.Fatalf("metadata key %q not found", sentryapi.CPUFeaturesKey)
