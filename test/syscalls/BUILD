@@ -1066,6 +1066,9 @@ syscall_test(
 syscall_test(
     size = "medium",
     add_hostinet = True,
+    # The host-network tests hold a socket open for each ephemeral port.
+    args = ["--host-nofile=131072"],
+    hostnet_rbe_test_properties = {"test.EstimatedMemory": "2GB"},
     shard_count = more_shards,
     # Takes too long under gotsan to run.
     tags = ["nogotsan"],
