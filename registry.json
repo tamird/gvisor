@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:15:59.632545+00:00",
+    "updatedAt": "2026-12-15T17:26:03.231246+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154542,17 +154542,35 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/gazelle-0.55.0",
-      "head": "460b76dc673009bba24743a72038d4754be3550d",
-      "url": "https://github.com/tamird/gvisor/commit/460b76dc6",
+      "head": "04be2b048b5a38b114f0fd4733ee7d427285a043",
+      "url": "https://github.com/tamird/gvisor/commit/04be2b048",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "group": "bazel",
-      "status": "BuildBuddy qualification in progress",
+      "status": "Ready for source review",
       "followup": {
         "owner": "root",
-        "nextAction": "Check the generated schema targets, shim build, Gazelle output and license verification from the existing completion receipt.",
-        "recheckCondition": "Terminal BuildBuddy receipt at 460b76dc6."
+        "nextAction": "Open the one-commit upstream PR after source approval.",
+        "recheckCondition": "Exact contributor decision or overlapping upstream dependency change.",
+        "sourceHead": "04be2b048b5a38b114f0fd4733ee7d427285a043",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/a352605e-454c-405e-b374-971542837f12",
+          "https://app.buildbuddy.io/invocation/e8ac5e7b-79d5-47dc-a533-6672230856e7",
+          "https://app.buildbuddy.io/invocation/94dd5358-fedf-489f-b8b7-34e127ad9aba",
+          "https://github.com/bazel-contrib/bazel-gazelle/commit/45c5eebc1"
+        ]
       },
-      "updatedAt": "2026-12-15T17:15:59.632545+00:00"
+      "updatedAt": "2026-12-15T17:26:03.231246+00:00",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "04be2b048b5a38b114f0fd4733ee7d427285a043",
+        "baseHead": "8d66983647870ae92a40512f5b1f10c2c1bb6d5c",
+        "url": "https://github.com/tamird/gvisor/commit/04be2b048",
+        "title": "Use Gazelle 0.55.0 for cgroups metrics",
+        "summary": "Remove the cgroups-only proto override now that Gazelle generates rules for the shipped bindings and both proto schemas.",
+        "body": "The shim and both schema targets built, Gazelle check passed, and the generated catalog verified all 229 entries. Bazel selects rules_cc 0.2.26, which the generated catalog records. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a352605e-454c-405e-b374-971542837f12\nhttps://app.buildbuddy.io/invocation/e8ac5e7b-79d5-47dc-a533-6672230856e7\nhttps://app.buildbuddy.io/invocation/94dd5358-fedf-489f-b8b7-34e127ad9aba",
+        "requestedAt": "2026-12-15T17:26:02.906Z"
+      }
     }
   ],
   "edges": [
