@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:22:01.794906+00:00",
+    "updatedAt": "2026-12-15T21:23:11.562626+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83606,7 +83606,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ready for source review; LLVM prerequisite pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "updatedAt": "2026-12-15T21:23:11.562626+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -83730,32 +83730,14 @@
         "sourceHead": "d9f20819de952080ed4eba7cd505ddcc74953475",
         "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
-        "disposition": "The fork integration passed all 382 AMD64 cgroup-v2 unit tests. Separately, the current #18648 head plus the #18676 musl mirror backport passed all 905 NoGo targets on BuildBuddy. The unit and NoGo results cover separate revisions and both are retained.",
-        "nextAction": "Review d9f20819d now. After LLVM and the mirror backport land, verify the proposal against those inputs and reuse the applicable results.",
-        "recheckCondition": "Contributor decision, or #18648 or #18676 lands.",
+        "disposition": "The public-go_cross_binary integration built the Go export and passed 373 of 379 unit targets. The six affected targets all ran and passed separately after carrying the declared NVIDIA archives, capability routing and explicit default-route fix.",
+        "nextAction": "Review the existing unit proposal. Land the LLVM and worker/source prerequisites, then verify the complete integrated lane without re-running unaffected experiments.",
+        "recheckCondition": "Proposal decision or a prerequisite landing.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/0103885d-dea1-4bf3-bef1-7b7392be058b",
-          "https://github.com/tamird/gvisor/commit/c7afebb873",
-          "https://app.buildbuddy.io/invocation/7e65c95e-40c4-41d8-be4c-231c6698da39",
-          "https://github.com/tamird/gvisor/compare/6049be7371cb1a19e560d6fa82ad448498562422...c936166a5ee903937fcb2729054bd20cf211de79",
-          "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2",
-          "https://github.com/tamird/gvisor/commit/c936166a5e",
-          "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
-          "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
-          "https://app.buildbuddy.io/invocation/11bf16e9-3054-4459-afe6-ce81c814ef73",
-          "https://github.com/tamird/gvisor/commit/c28676085b",
-          "https://app.buildbuddy.io/invocation/b70172bc-385f-4144-a902-4b0c31a06b0a",
-          "https://app.buildbuddy.io/invocation/4783150a-276a-4fd1-8034-1140300fce8c",
-          "https://app.buildbuddy.io/invocation/8c3ef02f-846a-40d1-a42d-d876f3c1b553",
-          "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
-          "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524",
-          "https://app.buildbuddy.io/invocation/042647d4-a4fd-4784-95d7-f3079d643495",
-          "https://app.buildbuddy.io/invocation/2cc31ef9-82b4-431e-bfce-5c1f5125f223",
-          "https://app.buildbuddy.io/invocation/897a479d-74ab-4e4b-acc7-4f8c2c88fdfd",
-          "https://app.buildbuddy.io/invocation/6b14a4aa-6ea3-4b29-9f36-95c6e9d5c619",
-          "https://app.buildbuddy.io/invocation/70001f3c-fff4-4e1e-9bbe-2f31f5588363",
-          "https://github.com/gvisor/gvisor/pull/17861",
-          "https://github.com/gvisor/gvisor/pull/18332"
+          "https://app.buildbuddy.io/invocation/584c1acf-c06a-4791-a052-a6eb5d366c3b",
+          "https://app.buildbuddy.io/invocation/726148d1-947c-4882-8766-373159732e77",
+          "https://app.buildbuddy.io/invocation/89fecd51-2057-4cff-9638-7c6280919cba",
+          "https://github.com/tamird/gvisor/commit/b21570fb1"
         ]
       },
       "settledReviews": [
@@ -154751,6 +154733,39 @@
         "requestedAt": "2026-12-15T19:47:59.440182+00:00"
       },
       "updatedAt": "2026-12-15T19:47:59.440182+00:00"
+    },
+    {
+      "id": "branch:nogo-first-native-cutover",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/nogo-first-cutover",
+      "head": "fab44641c1d5b6d3a6d3ca5ae158b17d365a3b40",
+      "url": "https://github.com/tamird/gvisor/commit/fab44641c",
+      "group": "analysis",
+      "title": "Move Go source checks to rules_go NoGo",
+      "status": "First native migration ready for review; waits for #18258",
+      "contributorReview": {
+        "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
+        "title": "Review the first native NoGo migration",
+        "summary": "Move seven source-only checks to rules_go and use inline nilness suppressions for the deliberate fault stores.",
+        "body": "All 36 focused NoGo targets passed on the LLVM overlay. Independent review found no blocking source issue; the README now describes the remaining legacy aspect. The patch can land after #18258 without waiting for assembly suppression support.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "fab44641c1d5b6d3a6d3ca5ae158b17d365a3b40",
+        "url": "https://github.com/tamird/gvisor/commit/fab44641c",
+        "requestedAt": "2026-12-15T21:23:11.562626+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "stage": "Publication review",
+        "nextAction": "Review this first migration. If approved, publish after the rules_go bump in #18258 lands.",
+        "recheckCondition": "Tamir’s decision or #18258 landing.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
+          "https://github.com/gvisor/gvisor/pull/18258"
+        ]
+      },
+      "updatedAt": "2026-12-15T21:23:11.562626+00:00"
     }
   ],
   "edges": [
