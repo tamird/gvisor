@@ -8894,6 +8894,16 @@
             "https://app.buildbuddy.io/invocation/60c7b12d-4e58-4448-899c-b6a32f8bd741"
           ]
         },
+        "checkpointCorpus": {
+          "owner": "root",
+          "disposition": "The current compatibility target reads an ambient corpus through FSCHECKPOINT_CORPUS_DIR. The generator names fscheckpoint-compat-testing as its publication branch, but GitHub advertises no such branch. The guessed Buildkite pipeline endpoint returns 403 and does not establish that a corpus exists.",
+          "nextAction": "Identify where the retained compatibility snapshots are published. Use a pinned corpus as a declared Bazel input for replay, and keep snapshot publication separate from the test.",
+          "recheckCondition": "An accessible publication location with retained snapshots is identified.",
+          "evidence": [
+            "https://github.com/tamird/gvisor/blob/ca8b534d3e/Makefile",
+            "https://github.com/tamird/gvisor/blob/ca8b534d3e/.buildkite/scripts/fscheckpoint/commit-update.sh"
+          ]
+        },
         "ownedRootDocker": {
           "sourceHead": "895fcaa1788e8338dda4ff3aae7fc1ad8f376d25",
           "disposition": "The full cgroupfs v2 suite ran on a pinned Docker 24.0.9 worker with a private bridge. The directfs posture case now passes; Docker 20 lacked the OCI annotation API. TestCgroupV2 still fails on memory.swap.max and io.bfq.weight, and TestCgroupParent fails on the missing requested parent. The cgroup-v1 and systemd-specific cases skip. First Pass 5823's native systemd root job passed both failures and TestSystemdCgroupJoinTwice. A native AMD64 preflight verified Docker 28 with systemd/cgroup v2, swap accounting and the memory and I/O controllers.",
