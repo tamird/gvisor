@@ -425,11 +425,12 @@
       "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "Published as #18320 with DCO and verified native reviewer assignments.",
-        "nextAction": "Follow required checks and existing reviewers on #18320.",
-        "recheckCondition": "Exact-head CI or review changes.",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
+        "disposition": "Ryan requested justification in light of #18112, which distributes single-test targets across shards.",
+        "nextAction": "Compare the partition-local correction against #18112’s single-test distribution before replying or revising.",
+        "recheckCondition": "Shard-selection comparison completes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18112",
           "https://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb",
           "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5",
           "https://github.com/gvisor/gvisor/pull/18320"
@@ -479,15 +480,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
-        "observedAt": "2026-12-15T01:22:42.339828+00:00",
-        "disposition": "Published as #18321 with DCO and verified native reviewer assignments.",
-        "nextAction": "Root follows the current native CI and outstanding reviews from Etienne, Ryan and Parth.",
-        "recheckCondition": "New review feedback or a terminal required check.",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
+        "disposition": "Ryan approved exact head 80a2d06831 after checking runner arguments and runfiles for Go, Java and PHP.",
+        "nextAction": "Follow required checks and remaining maintainer review.",
+        "recheckCondition": "Exact-head CI or review changes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18321",
           "https://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c",
           "https://app.buildbuddy.io/invocation/d7efeb65-2336-4019-83de-fa491f0a3c39",
-          "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416",
-          "https://github.com/gvisor/gvisor/pull/18321"
+          "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416"
         ],
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
         "mergeable": "MERGEABLE"
@@ -55235,17 +55236,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "nextAction": "Follow CI and review on the new head.",
-        "recheckCondition": "CI completes or reviewers respond.",
+        "nextAction": "Compare generated fuzz coverage and compile cost using ordinary project checks, then prepare the reduced revision.",
+        "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
           "https://app.buildbuddy.io/invocation/8f561b44-00ca-4e3a-9417-298ac3cc2fb2",
           "https://app.buildbuddy.io/invocation/e68d3454-9bf2-43e9-a22b-08fafc167d2b",
           "https://github.com/gvisor/gvisor/pull/16604#issuecomment-7702730382",
           "https://app.buildbuddy.io/invocation/8a58b86b-40c6-40dc-aa76-71b192c13070"
         ],
-        "observedAt": "2026-12-09T11:09:08.005Z",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
         "mergeable": "MERGEABLE",
-        "disposition": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active."
+        "disposition": "Ryan tested a smaller expand_template-based coverage generator and requested simplifying the implementation."
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -88680,14 +88682,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "observedAt": "2026-12-14T22:18:24.988944+00:00",
-        "disposition": "Exact-head First Pass, main pipeline and public GitHub checks passed. Konstantin approved; Ayush and Ryan are requested. GitHub reports mergeable and the maintainer-approval status is pending.",
-        "nextAction": "Follow Ayush and Ryan for the remaining maintainer review.",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
+        "disposition": "Ryan flagged the remaining list-goal change and the wrapper variable name. Fork amendment 60155b97d1 drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition. Whitespace check passed.",
+        "nextAction": "Qualify ordinary goals, image listings and Bazel-backed and Docker-only shards before source review.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/60155b97d1",
           "https://github.com/gvisor/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/pull/16951#discussion_r4912214802"
         ],
-        "recheckCondition": "A review arrives, the maintainer-approval check changes, or the head changes.",
+        "recheckCondition": "Focused qualification completes.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -136128,11 +136131,12 @@
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "4890f04451242192df203a4e5cdceb4d4f568b1a",
-        "mergeable": "MERGEABLE",
-        "disposition": "GitHub confirms 4890f0445 is mergeable. The rebase retained the capability helper and upstream freestanding executable export. Milan’s #17832 policy objection remains active, with Milan and Trantoji requested.",
-        "nextAction": "Follow the #17832 policy discussion and review responses on the current head.",
-        "recheckCondition": "Substantive maintainer policy/source feedback or actual native CI/review change.",
+        "mergeable": "CONFLICTING",
+        "disposition": "GitHub reports a tools/defs.bzl conflict. Fork rebase 6dd125dd95 onto 70dcb6f482 preserves every added and removed line across all eight files. Milan’s changes request remains open on the RBE policy.",
+        "nextAction": "Keep the public branch held pending agreement in #17832.",
+        "recheckCondition": "Agreement in #17832 or new upstream review direction.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/6dd125dd95",
           "https://github.com/gvisor/gvisor/pull/17861",
           "https://buildkite.com/gvisor/first-pass/builds/2301#01a20034-61d8-4402-8dfe-b2c59fb8e7a3",
           "https://github.com/gvisor/gvisor/pull/17861#pullrequestreview-6019845664",
@@ -136169,7 +136173,7 @@
             }
           }
         ],
-        "observedAt": "2026-12-14T16:04:36.847414+00:00",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
@@ -153170,15 +153174,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e1da5c07098d526fd4456a47df72ccafbff440ac",
-        "observedAt": "2026-12-15T01:53:12.955347+00:00",
-        "disposition": "First Pass 5776 passed. Lucas and Ryan have outstanding native review requests.",
-        "nextAction": "Follow native review.",
-        "recheckCondition": "Substantive feedback or a maintainer approval.",
+        "observedAt": "2026-12-15T02:21:20.128002+00:00",
+        "disposition": "Ryan found that the VS Code Bazel extension also uses the Buildifier binary in the image.",
+        "nextAction": "Configure the extension to invoke the Bazel-built tool and exercise actual BUILD formatting in the devcontainer.",
+        "recheckCondition": "Formatting evidence for the revised integration.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
         ],
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18658#discussion_r4923186577",
           "https://buildkite.com/gvisor/first-pass/builds/5776"
         ]
       },
