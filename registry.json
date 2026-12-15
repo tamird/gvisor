@@ -186,6 +186,30 @@
   ],
   "nodes": [
     {
+      "id": "pr:bazelbuild/bazel-central-registry:12380",
+      "type": "pr",
+      "repo": "bazelbuild/bazel-central-registry",
+      "number": 12380,
+      "ref": "grpc-1.86.1",
+      "head": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
+      "title": "grpc@1.86.1",
+      "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
+      "group": "bazel",
+      "status": "open",
+      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
+      "summary": "Published gRPC 1.86.1 metadata and addressed both review findings. The presubmit matrix now uses Debian 13 and covers Bazel 8 and 9. Release has no uploaded source archive; prior gRPC entries use the tag archive.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
+        "observedAt": "2026-12-15T01:22:42.339828+00:00",
+        "nextAction": "Follow BCR presubmit and maintainer review. Native bot notified the module maintainers.",
+        "recheckCondition": "Native review, terminal checks, or public registry version becomes available.",
+        "evidence": [
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12380#pullrequestreview-6342677997"
+        ]
+      }
+    },
+    {
       "id": "pr:18258",
       "type": "pr",
       "repo": "google/gvisor",
@@ -439,15 +463,15 @@
       "url": "https://github.com/google/gvisor/pull/18321",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Published as #18321 with DCO and verified native reviewer assignments.",
+      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
+      "summary": "The live runtime test launcher proposal supersedes #17225. It preserves exclusion arguments as single argv entries, plus the release and proctor runfiles.",
       "followup": {
         "owner": "root",
         "sourceHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
-        "observedAt": "2026-12-09T10:24:16.891Z",
+        "observedAt": "2026-12-15T01:22:42.339828+00:00",
         "disposition": "Published as #18321 with DCO and verified native reviewer assignments.",
-        "nextAction": "Follow required checks and existing reviewers on #18321.",
-        "recheckCondition": "Exact-head CI or review changes.",
+        "nextAction": "Root follows the current native CI and outstanding reviews from Etienne, Ryan and Parth.",
+        "recheckCondition": "New review feedback or a terminal required check.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c",
           "https://app.buildbuddy.io/invocation/d7efeb65-2336-4019-83de-fa491f0a3c39",
@@ -37544,29 +37568,18 @@
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
       "status": "open",
-      "summary": "Public e79462224 remains open on the released-Rust-lockfile proposal. Etienne asked to wait for stable Protobuf37; the official latest stable release is still v36.2. Existing canonical catalog and four-gRPC-library qualification remains source-bound. Old amendment/reply discussion is historical, not a current unanswered publication decision.",
+      "summary": "Protobuf 37.0 is released without the stage-1 upb backport. Fork candidate 5435ecb4d carries the fix, updates gRPC to 1.86.1 and drops the redundant root Envoy pin. PacketImpact compiled and all 227 entries passed the license audit using the pinned preview registry.",
       "followup": {
         "owner": "root",
         "sourceHead": "e794622247027309e4f983d2e9426c5d944159ae",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Public e79462224 remains open on the released-Rust-lockfile proposal. Etienne asked to wait for stable Protobuf37; the official latest stable release is still v36.2. Existing canonical catalog and four-gRPC-library qualification remains source-bound. Old amendment/reply discussion is historical, not a current unanswered publication decision.",
-        "nextAction": "Await an actual stable Protobuf37 release, then assess the stable pin against the existing qualified dependency changes. Preserve independent source/CI and review boundaries; no new source question, reply or build is implied by this audit.",
+        "observedAt": "2026-12-15T01:22:42.339828+00:00",
+        "disposition": "Protobuf 37.0 is released without the stage-1 upb backport. Fork candidate 5435ecb4d carries the fix, updates gRPC to 1.86.1 and drops the redundant root Envoy pin. PacketImpact compiled and all 227 entries passed the license audit using the pinned preview registry.",
+        "nextAction": "Root verifies gRPC 1.86.1 resolves from public BCR after #12380 lands, then brings the exact amendment to source review.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16254#issuecomment-6382233256",
-          "https://app.buildbuddy.io/invocation/b2b6fa55-f597-4060-8af1-39eae50d1ad3",
-          "https://github.com/protocolbuffers/protobuf/blob/v36.2/MODULE.bazel#L217",
-          "https://github.com/protocolbuffers/protobuf/blob/v37.0-rc1/MODULE.bazel#L216-L219",
-          "https://github.com/tamird/gvisor/commit/94e8c3760",
-          "https://github.com/tamird/gvisor/actions/runs/41003452270/artifacts/12954284152",
-          "https://api.github.com/repos/google/gvisor/issues/events/35719004528",
-          "https://github.com/protocolbuffers/protobuf/releases/tag/v37.0-rc3",
-          "https://github.com/gvisor/gvisor/pull/16254",
-          "https://github.com/tamird/gvisor/commit/94e8c3760f27577ab466bb750a3479531bb7a676",
-          "https://github.com/tamird/gvisor/commit/e794622247027309e4f983d2e9426c5d944159ae",
-          "https://buildkite.com/gvisor/first-pass/builds/1610",
-          "https://buildkite.com/gvisor/first-pass/builds/1610#01a1eae5-3c15-428d-badf-dec9b5062826",
-          "https://github.com/google/gvisor/pull/16254#pullrequestreview-6004157066",
-          "https://api.github.com/repos/protocolbuffers/protobuf/releases/latest"
+          "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
+          "https://app.buildbuddy.io/invocation/bad80cb4-63a0-4036-9f31-5c81ba22b6e2",
+          "https://app.buildbuddy.io/invocation/8f21a7d6-43f5-420e-99a2-d922a8d1b76b"
         ],
         "attentionDispositions": [
           {
@@ -37684,7 +37697,7 @@
           }
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Actual stable Protobuf37 release or substantive maintainer/source evidence.",
+        "recheckCondition": "BCR publication or substantive supplier review.",
         "curatedAt": "2026-11-26T01:47:16.498762+00:00",
         "stableReleaseObservation": {
           "version": "v36.2",
@@ -37692,9 +37705,10 @@
           "url": "https://github.com/protocolbuffers/protobuf/releases/tag/v36.2",
           "curatedAt": "2026-11-26T01:47:16.498762+00:00",
           "requestedStable": "37"
-        }
+        },
+        "candidateHead": "5435ecb4d2d8c8d739bac274221c0a636e276649"
       },
-      "updatedAt": "2026-11-17T19:05:02.369627+00:00",
+      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -108643,13 +108657,13 @@
       "repo": "google/gvisor",
       "number": 17225,
       "url": "https://github.com/google/gvisor/pull/17225",
-      "status": "open",
+      "status": "closed",
       "ref": "research/native-runtime-test-runner",
       "head": "9727030f042a2249bf1a218d2d5d21d95e44ccb8",
       "title": "Run language tests without a Bash launcher",
       "group": "tests",
-      "updatedAt": "2026-11-17T19:04:55.832924+00:00",
-      "summary": "Exact 9727030f04 has DCO and both Do 47428064345 checks SUCCESS; First Pass 3974 SUCCESS at 21:36:05Z. MERGEABLE; original Konstantin/Trantoji requests retained. Root owns normal exact-head CI/review follow-up; no retry or duplicate watcher.",
+      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
+      "summary": "Ryan closed #17225 as redundant with #18321. Both use Skylib native_test and preserve exclusion CSV paths containing spaces. Replied to confirm the overlap.",
       "evidence": [
         {
           "label": "Five language launchers, missing Bash, and the exclusion CSV path",
@@ -108682,47 +108696,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "9727030f042a2249bf1a218d2d5d21d95e44ccb8",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact 9727030f04 has DCO and both Do 47428064345 checks SUCCESS; First Pass 3974 SUCCESS at 21:36:05Z. MERGEABLE; original Konstantin/Trantoji requests retained. Root owns normal exact-head CI/review follow-up; no retry or duplicate watcher.",
-        "nextAction": "Root follows existing maintainer reviewer requests. All restored DCO, Do and First Pass checks succeeded; no retry or mirrored watch.",
+        "observedAt": "2026-12-15T01:22:42.339828+00:00",
+        "disposition": "Ryan closed #17225 as redundant with #18321. Both use Skylib native_test and preserve exclusion CSV paths containing spaces. Replied to confirm the overlap.",
+        "nextAction": "Follow the surviving #18321.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17225",
-          "https://github.com/tamird/gvisor/commit/0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
-          "https://github.com/gvisor/gvisor/pull/17225",
-          "https://github.com/tamird/gvisor/commit/4a4a9ec725747e9e9893691fb3a6f1b43608a8cc",
-          "https://buildkite.com/gvisor/first-pass/builds/1552",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2859-4378-a5d5-70c667812af8",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285a-4750-a94e-7f732e7dc47b",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285b-4950-960f-8931cbcc35b4",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285b-433a-a604-708c8143b671",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285c-4428-a1f7-d573e77ef9b5",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285c-4cb3-ad76-77328fea5ec1",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285d-495e-8f95-730201fc2233",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285d-4243-847c-86eb14e9f23b",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285e-4121-8df9-8263bc5813a6",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285e-4b33-8679-5477097a0602",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285e-4c3a-abfd-4c2a49f64747",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285e-4f3c-810a-dee81e38e5bf",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285e-4122-b68b-c3f7d33e3ad5",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-483f-9321-a0e399055a6a",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4f8f-a6b0-cdaf55a57c30",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4e6d-892a-a0f845e1474d",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4a88-9c08-0f4edf1244c3",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4cd8-9f54-cad052277f31",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-48a9-868f-95f9f51f16ce",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4cc5-b947-91a227615199",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-4dc0-92eb-7cf0255801e8",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-285f-448f-9740-16784651aa77",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-4245-b8ab-f62b5601da3e",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-4d5e-81ca-6b8b11c7966b",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-484b-bc62-5fedbed01f81",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-4828-b0ad-4532980e1582",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-4265-9581-60ca4b73f795",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2860-41aa-b2b3-dfc39895fdbe",
-          "https://buildkite.com/gvisor/first-pass/builds/1552#01a1ead9-2861-4fb7-b643-b572d9ee9608"
+          "https://github.com/gvisor/gvisor/pull/17225#issuecomment-7719791305",
+          "https://github.com/gvisor/gvisor/pull/18321"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Normal exact-head CI completion or substantive feedback.",
+        "recheckCondition": "A concrete behavior missing in #18321.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -108794,7 +108776,8 @@
             "completedAt": "2026-12-04T21:36:05Z"
           },
           "notice": "https://github.com/gvisor/gvisor/pull/17225#issuecomment-7424608649"
-        }
+        },
+        "stage": "closed"
       },
       "dcoAmendment": {
         "oldHead": "0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
@@ -153354,6 +153337,18 @@
     }
   ],
   "edges": [
+    {
+      "from": "pr:17225",
+      "to": "pr:18321",
+      "type": "superseded_by",
+      "reason": "Both proposals replace the runtime Bash launcher with Skylib native_test and preserve exclusion CSV arguments."
+    },
+    {
+      "from": "pr:16254",
+      "to": "pr:bazelbuild/bazel-central-registry:12380",
+      "type": "depends_on",
+      "reason": "The gRPC 1.86.1 update needs a public BCR release."
+    },
     {
       "from": "pr:18311",
       "to": "investigation:finish-netip-migration",
