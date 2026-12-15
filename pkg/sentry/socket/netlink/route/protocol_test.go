@@ -66,9 +66,9 @@ func TestProtocolBasics(t *testing.T) {
 
 func TestFillRoute(t *testing.T) {
 	v4Dst := netip.MustParseAddr("192.168.1.100")
-	v4Net1 := []byte{192, 168, 1, 0}
-	v4Net2 := []byte{192, 168, 0, 0}
-	v4Gw := []byte{10, 0, 0, 1}
+	v4Net1 := netip.MustParseAddr("192.168.1.0").AsSlice()
+	v4Net2 := netip.MustParseAddr("192.168.0.0").AsSlice()
+	v4Gw := netip.MustParseAddr("10.0.0.1").AsSlice()
 
 	routes := []inet.Route{
 		{
@@ -126,7 +126,7 @@ func TestFillRoute(t *testing.T) {
 	routesNoDefault := []inet.Route{
 		{
 			Family:          linux.AF_INET,
-			DstAddr:         []byte{10, 0, 0, 0},
+			DstAddr:         netip.MustParseAddr("10.0.0.0").AsSlice(),
 			DstLen:          8,
 			OutputInterface: 5,
 			Scope:           linux.RT_SCOPE_UNIVERSE,
@@ -276,7 +276,7 @@ func TestParseForDestination(t *testing.T) {
 }
 
 func TestParseForDestinationFamily(t *testing.T) {
-	v4 := []byte{192, 168, 1, 1}
+	v4 := netip.MustParseAddr("192.168.1.1").AsSlice()
 	v6 := netip.MustParseAddr("2001:db8::1").AsSlice()
 
 	tests := []struct {
