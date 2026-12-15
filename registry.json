@@ -8984,8 +8984,8 @@
           "owner": "root",
           "sourceHead": "f0137d6a59",
           "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native. A stable test_app output path also clears all four ordinary prctl targets on both architectures and the Go checkpoint clock caller on AMD64.",
-          "nextAction": "Declare the verified resource requirements for the host-network UDP test and qualify the exact target. Keep native UID-mapping and local-only gates open.",
-          "recheckCondition": "UDP resource candidate qualifies, native cross-UID setup is confirmed, or new evidence resolves another failure group.",
+          "nextAction": "Move qualified syscall targets into the mixed Bazel gate and keep explicit worker requirements for missing coverage.",
+          "recheckCondition": "Integrated mixed suite qualifies, or a remaining worker/resource requirement has verified evidence.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/cd98a8e7-b10c-4fe9-86ca-b65f406ca43e",
             "https://app.buildbuddy.io/invocation/2a4a18e7-5fb1-4193-b7ec-205a89b9f72a",
@@ -9005,13 +9005,16 @@
           ],
           "arm64": {
             "sourceHead": "f0137d6a59",
-            "disposition": "Ordinary ARM64 compile-and-test selected 950 test targets. Bazel reported 894 passing before a remote readv action lost its stream. Three nftables targets require local execution. Retrying only 35 unresolved targets yielded 27 passes and seven skips; a Firecracker control socket failure still interrupted readv. The stock host-network UDP target fails on descriptor limits; it passed all shards in a temporary probe combining the existing descriptor flag with a 2 GB test VM.",
-            "nextAction": "Declare the verified worker resources for the UDP target, then qualify the scoped change. Keep the netfilter and readv gates visible.",
-            "recheckCondition": "Exact UDP candidate qualifies or provider resolves the Firecracker failure.",
+            "disposition": "Ordinary ARM64 compile-and-test selected 950 test targets. Bazel reported 894 passing before a remote readv action lost its stream. Three nftables targets require local execution. Retrying only 35 unresolved targets yielded 27 passes and seven skips; a Firecracker control socket failure still interrupted readv. The stock host-network UDP target fails on descriptor limits; it passed all shards in a temporary probe combining the existing descriptor flag with a 2 GB test VM. The committed worker requirements passed five UDP variants on both architectures.",
+            "nextAction": "Retain the qualified UDP resource requirements. Preserve netfilter and readv in the existing CI selection while resolving their execution requirements.",
+            "recheckCondition": "Netfilter worker admission, a diagnosed readv execution failure, or a change to the qualification source.",
             "evidence": [
               "https://app.buildbuddy.io/invocation/22167835-d2c8-49e3-b403-98810ff0c085",
               "https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1",
-              "https://app.buildbuddy.io/invocation/dda89c1f-789f-4c2d-9227-dc2a58f71b22"
+              "https://app.buildbuddy.io/invocation/dda89c1f-789f-4c2d-9227-dc2a58f71b22",
+              "https://github.com/tamird/gvisor/commit/c4245453a8",
+              "https://app.buildbuddy.io/invocation/a111d1bf-5be3-4f54-b63b-b1038f573a24",
+              "https://app.buildbuddy.io/invocation/8ab11a9d-d6ef-427c-ba5e-a44191f86188"
             ]
           }
         },
@@ -9045,6 +9048,18 @@
             "https://docs.docker.com/engine/release-notes/24.0/",
             "https://app.buildbuddy.io/invocation/aa1728fd-8e69-4af7-ac00-ff7f0b2fc2a9",
             "https://github.com/tamird/gvisor/commit/fe33e2fade"
+          ]
+        },
+        "syscallSmokeMatrix": {
+          "owner": "root",
+          "sourceHead": "8381211ab6",
+          "disposition": "One Bazel test invocation passed all six AMD64/ARM64 variants of ptrace pipe, systrap prctl and host-network UDP. Bazel action queries selected matching native TestRunner platforms for both architectures. The mixed qualification guide now includes the suite.",
+          "nextAction": "Qualify the documented mixed gate with the new suite and extend the existing transitions to wider CI selections without changing their coverage.",
+          "recheckCondition": "Mixed gate completes or another CI configuration can be represented by existing transitions.",
+          "evidence": [
+            "https://github.com/tamird/gvisor/commit/8381211ab6",
+            "https://app.buildbuddy.io/invocation/68e0b9ca-1294-4960-a921-ed7ef545ba26",
+            "https://app.buildbuddy.io/invocation/df9e366a-9241-4e54-95ec-b7a538834093"
           ]
         }
       },
