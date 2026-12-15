@@ -589,13 +589,11 @@ steps:
       DOCKER_BUILD: "false"
       BUILDKITE_USE_STAGED_RUNTIME: "true"
     command: |
-      extra=()
       if [[ -n "$${BUILDKITE_STAGED_BINARIES_DIRECTORY:-}" ]]; then
         export RUNSC_PATH="$$BUILDKITE_STAGED_BINARIES_DIRECTORY/runsc"
         export GVISOR_SIDECAR_BINARIES_DIR="$$BUILDKITE_STAGED_BINARIES_DIRECTORY/gvisor-bin"
-        extra+=(--test_env=RUNSC_PATH --test_env=GVISOR_SIDECAR_BINARIES_DIR --nocache_test_results)
       fi
-      bazel test --strategy=TestRunner=local --run_under='sudo -n -E' "$${extra[@]}" //test/fsstress:fsstress_test
+      bazel run --run_under='sudo -n -E' //test/fsstress:fsstress_test -- -test.v
     agents:
       <<: *platform_specific_agents
       <<: *ubuntu_agents
