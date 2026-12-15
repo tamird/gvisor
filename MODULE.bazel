@@ -1137,6 +1137,7 @@ go_deps.gazelle_override(
 )
 
 # Website rendering and validation tools.
+bazel_dep(name = "curl", version = "8.23.0", dev_dependency = True)
 bazel_dep(name = "rules_ruby", version = "1.0.0-rc2", dev_dependency = True)
 
 ruby = use_extension("@rules_ruby//ruby:extensions.bzl", "ruby", dev_dependency = True)

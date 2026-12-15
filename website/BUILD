@@ -25,6 +25,13 @@ docker_image(
     ],
 )
 
+# HTMLProofer loads libcurl through Ethon.
+copy_to_directory(
+    name = "libcurl",
+    srcs = ["@curl//:curl_shared"],
+    include_external_repositories = ["curl*"],
+)
+
 # Render, validate, and package the website and its server.
 run_binary(
     name = "files",
@@ -51,9 +58,13 @@ run_binary(
         "$(location :docs)",
         "$(location //website/blog:posts)",
     ],
+    env = {"LD_LIBRARY_PATH": "$(location :libcurl)"},
     tags = ["manual"],
     tool = ":render",
-    tools = ["@nodejs//:node_bin"],
+    tools = [
+        ":libcurl",
+        "@nodejs//:node_bin",
+    ],
 )
 
 # Jekyll evaluates publication dates in the site's timezone.
