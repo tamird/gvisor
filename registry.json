@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:46:29.573921+00:00",
+    "updatedAt": "2026-12-15T23:48:15.964614+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,18 +563,19 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Waits for #17049 before landing",
+      "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T22:25:01.335702+00:00",
+      "updatedAt": "2026-12-15T23:48:15.964614+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Published the approved simplification with identical source and passing DCO. Posted the reviewer notice. Etienne and Ryan remain requested on the native PR.",
-        "nextAction": "After #17049 lands, rebase the lockdep variant onto the Bash-free launcher and verify ordinary, lockdep and First Pass selection.",
-        "recheckCondition": "#17049 merge or a source or CI change that affects the overlap.",
+        "disposition": "Exact First Pass 6067 exhausted its clang-tidy retries on missing standard C++ headers. The retried container test passed. The replacement lint aspect is under full AMD64 and ARM64 qualification.",
+        "nextAction": "After #17049 lands, rebase the lockdep variant and verify ordinary, lockdep and First Pass selection. Recheck the lint failure against the ongoing declared-input qualification.",
+        "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6067#01a27bda-a48d-4939-be30-a1e8e395982e",
           "https://app.buildbuddy.io/invocation/3b5243e2-c749-4f36-a00c-dc880bc4faea",
           "https://app.buildbuddy.io/invocation/246f2146-cb8c-4702-9411-624ce0bba606"
         ],
@@ -154637,7 +154638,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "BigQuery rationale in description; reviewer response pending",
+      "status": "Go export fails module resolution",
       "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -154645,16 +154646,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "nextAction": "Wait for Milan’s response to the rationale. Keep #16834 stacked behind this change.",
-        "recheckCondition": "New review response, CI failure, or merge.",
+        "nextAction": "Identify the module edit triggered by exported source and validate the smallest fix. Keep #16834 stacked behind this change.",
+        "recheckCondition": "Export resolution result, new reviewer feedback or merge.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "Milan requested the reason for the BigQuery pin. The squash description now matches the reviewed commit and explains the Arrow license audit failure. Tamir replied in the original thread and Milan is already requested.",
+        "disposition": "The generated Go branch reports that go.mod requires updates. Resolving the exact manifest alone leaves it unchanged, so the actual export is being checked. The public description explains the Arrow license audit. Milan is already requested and Tamir replied on the original thread.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87",
-          "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
+          "https://github.com/gvisor/gvisor/actions/runs/49641557105/job/152889558009",
+          "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87"
         ],
         "latestReviewFeedback": {
           "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
@@ -154662,7 +154663,7 @@
           "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
         }
       },
-      "updatedAt": "2026-12-15T23:20:59.750390+00:00",
+      "updatedAt": "2026-12-15T23:48:15.964614+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
