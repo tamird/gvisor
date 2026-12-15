@@ -82585,14 +82585,14 @@
       "id": "branch:buildkite-native-unit-tests",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "research/buildkite-unit-jobs-local",
-      "head": "5555ba1f24f319f77ad240a0e0f5aa8ef08a1d57",
+      "ref": "review/native-buildkite-unit",
+      "head": "599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
       "title": "Run Buildkite unit tests without the Docker builder",
-      "url": "https://github.com/tamird/gvisor/commit/5555ba1f24f319f77ad240a0e0f5aa8ef08a1d57",
+      "url": "https://github.com/tamird/gvisor/commit/599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
       "group": "analysis",
-      "status": "Superseded",
-      "updatedAt": "2026-11-06T14:23:14.234Z",
-      "summary": "Four unit jobs selected native Make. Preserve their tested package coverage and cgroup-v1/v2 requirements in Bazel. The earlier aggregate and its limitations remain in the linked results.\n\nEarlier qualification. Keep make unit-tests as the native CI entry point so agent cache flags and the cgroup-v1/v2 cache partition are retained. The eight-line change sets DOCKER_BUILD=false in the existing four jobs; the earlier direct-Bazel proposal 22b87677f did not forward BAZEL_REMOTE_CACHE and is superseded for Buildkite. The Nogo and unit changes can also share one patch. At bd30becb9, four unit and two Nogo jobs select native Make. The other 118 pipeline steps stayed identical. On ARM64, the licensecheck owner passed 35 cases including TestLicensePolicy, with zero skips, 57 cache reads and no Docker calls.\n\nThe broader 96fadde72 integration retains a #15146 policy mismatch for QEMU/LTP; this classifier is absent from the standalone unit change. Its original failed aggregates, runtime skips and unexplained ARM64 checkpoint exit 128 remain, despite the passing follow-ups linked below. The original cgroup auxiliary build failure is resolved by landed #16835 in both matched fastbuild configurations, without repeating tests.\n\nCompare the superseded direct-Bazel change with the native-Make candidate:\n\ngit -C ~/code/gvisor range-diff 22b87677f^! 5555ba1f2^!",
+      "status": "Native unit qualification",
+      "updatedAt": "2026-12-15T02:00:31.796258+00:00",
+      "summary": "The new fork candidate runs four Buildkite unit jobs directly with Bazel. It preserves the unit-test profile, lockdep, cache arguments and event logging. AMD64 lockdep analysis selected 379 tests using the verified musl mirror; execution remains open.",
       "evidence": [
         {
           "label": "Native Make proposal: the existing four jobs and their cache/cgroup options",
@@ -82711,7 +82711,20 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/41726017655/artifacts/13273977360"
         }
       ],
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "sourceHead": "599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
+        "observedAt": "2026-12-15T02:00:31.796258+00:00",
+        "owner": "root",
+        "disposition": "The new fork candidate runs four Buildkite unit jobs directly with Bazel. It preserves the unit-test profile, lockdep, cache arguments and event logging. AMD64 lockdep analysis selected 379 tests using the verified musl mirror; execution remains open.",
+        "nextAction": "Root compares native execution on the existing AMD64 and ARM64 profiles, then checks landed prerequisites before review.",
+        "recheckCondition": "Native runtime results or prerequisite landing.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
+          "https://app.buildbuddy.io/invocation/6f21c8f7-76c1-4d1b-9254-76a6044f98aa",
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/1036"
+        ]
+      }
     },
     {
       "id": "pr:16821",
@@ -153315,6 +153328,18 @@
     }
   ],
   "edges": [
+    {
+      "from": "branch:buildkite-native-unit-tests",
+      "to": "pr:18659",
+      "type": "depends_on",
+      "reason": "The native command omits the unused CGROUPV2 input."
+    },
+    {
+      "from": "branch:buildkite-native-unit-tests",
+      "to": "pr:18648",
+      "type": "depends_on",
+      "reason": "Declared native and cross compiler toolchains replace the builder compilers."
+    },
     {
       "from": "branch:hermetic-compiler-review",
       "to": "pr:18648",
