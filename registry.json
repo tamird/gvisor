@@ -82717,12 +82717,13 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:22:51.895283+00:00",
+        "observedAt": "2026-12-15T02:29:36.209153+00:00",
         "owner": "root",
-        "disposition": "Native AMD64 ran all 379 unit targets: 377 passed, with runsc/gofer/net and runsc/sandbox failing. ARM64 capability and offline NVIDIA overlay recovered five of six failures. The remaining sandbox failure reports unexpected default routes in three fixtures.",
-        "nextAction": "Check whether the existing route-fixture repair reaches the same Firecracker runner and investigate the AMD64 netgofer and FD-parking diagnostics before proposing publication.",
-        "recheckCondition": "A verified worker configuration or source change addresses the exact failures.",
+        "disposition": "The existing explicit default-route fixture correction passed a fresh ARM64 Firecracker sandbox target. Together with the prior overlay it addresses all six previously failing ARM64 targets across separate runs. AMD64 native netgofer lacks IPv6, and sandbox FD parking returned ENOTCONN where the test expected EPIPE.",
+        "nextAction": "Verify AMD64 IPv6 worker routing and isolate the FD-parking assertion against a supported native runner.",
+        "recheckCondition": "Worker capability or FD-parking evidence changes.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/b70172bc-385f-4144-a902-4b0c31a06b0a",
           "https://app.buildbuddy.io/invocation/4783150a-276a-4fd1-8034-1140300fce8c",
           "https://app.buildbuddy.io/invocation/8c3ef02f-846a-40d1-a42d-d876f3c1b553",
           "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
@@ -88596,11 +88597,11 @@
       "repo": "google/gvisor",
       "ref": "proposal/image-check-dispatch",
       "group": "bazel",
-      "head": "c8ce8a03f8b9718609894924f7f90268751144e2",
+      "head": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "Open; CI and reviews pending",
-      "updatedAt": "2026-12-14T22:18:24.988944+00:00",
+      "updatedAt": "2026-12-15T02:29:36.209153+00:00",
       "summary": "Exact-head First Pass, main pipeline and public GitHub checks passed. Konstantin approved; Ayush and Ryan are requested. GitHub reports mergeable and the maintainer-approval status is pending.",
       "evidence": [
         {
@@ -88684,16 +88685,17 @@
       "number": 16951,
       "followup": {
         "owner": "root",
-        "sourceHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "observedAt": "2026-12-15T02:26:26.097690+00:00",
-        "disposition": "Drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition. Independent review and GNU Make goal-selection checks passed for five entry-point combinations and 24 CPU, GPU and combined shards. The checks inspect the Make graph; they do not run Docker image builds.",
-        "nextAction": "Tamir to review the exact amendment. After approval, publish and reply to Ryan’s two threads.",
+        "sourceHead": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
+        "observedAt": "2026-12-15T02:29:36.209153+00:00",
+        "disposition": "Published the approved amendment with DCO, replied to both findings and verified Ryan’s review request.",
+        "nextAction": "Follow exact-head checks and the existing Ayush and Ryan review requests.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16951#discussion_r4923379553",
           "https://github.com/tamird/gvisor/commit/60155b97d1",
           "https://github.com/gvisor/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/pull/16951#discussion_r4912214802"
         ],
-        "recheckCondition": "Tamir’s source decision or a new public head.",
+        "recheckCondition": "Exact-head CI or reviewer response.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88767,7 +88769,11 @@
             "state": "SUCCESS"
           },
           "onlyCIFailure": "First Pass 3781"
-        }
+        },
+        "nativeReviewRequests": [
+          "ayushr2",
+          "relkochta"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "b79cad51119968aff3e0027237e3d646d00b6a4c",
@@ -88790,18 +88796,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
-        "baseHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "url": "https://github.com/tamird/gvisor/commit/60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
-        "title": "Amend #16951 to address the builder-goal review",
-        "summary": "Drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition.",
-        "body": "Independent review and GNU Make goal-selection checks passed for five entry-point combinations and 24 CPU, GPU and combined shards. The checks inspect the Make graph; they do not run Docker image builds.",
-        "reviewCommand": "git range-diff c8ce8a03f8^! 60155b97d1^!",
-        "requestedAt": "2026-12-15T02:26:26.097690+00:00"
       }
     },
     {
@@ -153002,13 +152996,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T01:46:54.686138+00:00",
-        "disposition": "C++ lint passed on 6049be7371, clearing the missing libc++ header failure.",
-        "nextAction": "Root follows the remaining First Pass jobs and review.",
-        "recheckCondition": "First Pass completes or a reviewer responds.",
+        "observedAt": "2026-12-15T02:29:36.209153+00:00",
+        "disposition": "All GitHub checks passed. First Pass 5834 remains red: AMD64 syscall shard 0 timed out during GitHub checkout and cgroupv2 unit timed out during gRPC compilation. The other three interrupted shards passed on retry.",
+        "nextAction": "Seek a same-head retry for the checkout failure and address cold-build cost for the cgroupv2 unit lane.",
+        "recheckCondition": "Native retry or a qualified cache and compile-cost change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
           "https://buildkite.com/gvisor/first-pass/builds/5834",
+          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f"
         ],
         "stage": "published"
