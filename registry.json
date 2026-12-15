@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:24:59.112656+00:00",
+    "updatedAt": "2026-12-15T18:32:51.149546+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -588,20 +588,20 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Configured syscall qualification running",
+      "status": "Verify ordinary CI excludes lockdep builds",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:24:59.112656+00:00",
+      "updatedAt": "2026-12-15T18:32:51.149546+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "The prototype preserved all 1,206 syscall test labels. The current-master fork candidate 9e9cbb07d carries the same discovery design with pinned Buildifier formatting fixes. Its source-identical runner overlay is be39a6bcc.",
-        "nextAction": "Consume focused configured syscall qualification. Keep the full unit lane in place until its affected targets can be selected without duplicating unrelated tests.",
-        "recheckCondition": "Terminal runner qualification receipt for be39a6bcc.",
+        "disposition": "Both systrap modes passed. Pinned Buildifier formatting was fixed. Independent review identified that Bazel applies test and build tag filters separately; fork candidate 0bc4c9b26f now also excludes lockdep builds from the ordinary syscall configs.",
+        "nextAction": "Prove configured target selection with the ordinary Bazel command before requesting review of the syscall migration. Keep the existing full unit lane.",
+        "recheckCondition": "Configured ordinary-versus-lockdep selection receipt.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
-          "https://github.com/tamird/gvisor/commit/9e9cbb07d"
+          "https://app.buildbuddy.io/invocation/5f42ef4c-3050-4ef5-923a-2f16b5494d16",
+          "https://github.com/tamird/gvisor/commit/0bc4c9b26"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
@@ -153243,20 +153243,20 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Amendment ready for review",
-      "updatedAt": "2026-12-15T18:16:36.829213+00:00",
+      "status": "Typed routes and interfaces in qualification",
+      "updatedAt": "2026-12-15T18:32:51.149546+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "After Tamir reviews the amendment, add DCO and publish it to #18343.",
-        "recheckCondition": "Contributor decision or native PR head change.",
+        "nextAction": "Consume the typed-inet qualification and review any compatibility or performance implications of the changed route and interface paths before requesting approval.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 576757ee08.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/37431fc6-f0c3-4b54-8f4e-d840b1a71fb1",
-          "https://app.buildbuddy.io/invocation/f2c49e31-9582-436f-928f-30aebe6349dc"
+          "https://github.com/tamird/gvisor/commit/dbe398643",
+          "https://github.com/tamird/gvisor/commit/576757ee0"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "The latest exact fork source passed focused qualification on a toolchain overlay with identical changed files. The public PR head is still 51791a067.",
+        "disposition": "Fork candidate dbe3986437 replaces the old byte-slice route matcher with netip.Prefix.Contains. The audit also moved route gateway/source and interface addresses to netip, with bytes at the netlink, ioctl and proc boundaries.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153287,19 +153287,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "77abe59d76a4d48218e8a28f8b2c59012016cf09",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/77abe59d7",
-        "title": "Amend #18343 to finish the net.IP migration",
-        "summary": "Keep mixed IPv4/IPv6 tables readable, retain native IPv6 zones in the Docker helper, and use a shared canonical key for the host-interface deny list.",
-        "body": "Route, netstack and egress-filter tests passed, Docker utilities built, and Goimports reported no changed files. Three independent delta reviews found no blocker. Full Docker/netfilter integration was not rerun.",
-        "reviewCommand": "git range-diff 51791a067^! 77abe59d7^!",
-        "requestedAt": "2026-12-15T18:18:00Z"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
