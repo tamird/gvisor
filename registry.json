@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:24:13.945443+00:00",
+    "updatedAt": "2026-12-15T19:26:31.342285+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154569,28 +154569,39 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "BigQuery repair blocked on Arrow license classification",
+      "status": "Contributor review pending",
       "head": "879b85497d17c180cb18a1e448943f863cc59d98",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
-      "summary": "The repair compiles BigQuery and the Linux shim. The generated Arrow entry fails dependency license verification.",
+      "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Trace why Gazelle selects BigQuery v1.74 and assess whether its Arrow dependency can be avoided. Otherwise establish the scope of Arrow notices and prepare a separately reviewable policy decision.",
-        "recheckCondition": "Verified dependency route without Arrow or an exact license-policy proposal.",
+        "nextAction": "Review 23e2c84ea to amend #18689.",
+        "recheckCondition": "Exact amendment approval or new native feedback.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "c2233f9b18 contains the generated catalog. The shipped scanner reports BSD-4-Clause; the #15146 classifier recognizes OpenSSL and other bundled notices instead, but Arrow still falls outside the current policy.",
+        "disposition": "Resolved Bazel repository confirmed v1.44.0. BigQuery and the Linux shim built. All 229 catalog entries pass the existing policy after restoring the two catalog records. Independent review found no blocking issues.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/adfaefa2-0851-4c56-9c8b-71d0e641323a",
-          "https://app.buildbuddy.io/invocation/0de270e5-4891-4250-8e69-19d8da568aab",
-          "https://app.buildbuddy.io/invocation/800fe1b9-ad93-4c41-9fea-a5db12f72d7b"
+          "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87",
+          "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
         ]
       },
-      "updatedAt": "2026-12-15T19:16:11.669065+00:00"
+      "updatedAt": "2026-12-15T19:26:31.342285+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "23e2c84ea0aa5a5a02d38447d05a3f7c244da589",
+        "baseHead": "879b85497d17c180cb18a1e448943f863cc59d98",
+        "url": "https://github.com/tamird/gvisor/commit/23e2c84ea",
+        "reviewCommand": "git range-diff 879b85497^! 23e2c84ea^!",
+        "requestedAt": "2026-12-15T19:26:30.795Z",
+        "title": "Amend #18689 to keep the existing BigQuery version",
+        "summary": "Keep BigQuery v1.44.0 in the Go manifest and restore the corresponding catalog records.",
+        "body": "Bazel resolves BigQuery v1.44.0. BigQuery and the Linux shim built, and all 229 dependencies passed the existing license policy. Independent review found no blocking issues."
+      }
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
