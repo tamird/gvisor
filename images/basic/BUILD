@@ -242,7 +242,7 @@ sh_test(
         "test.EstimatedCPU": "4",
         "test.EstimatedFreeDiskBytes": "12GB",
         "test.EstimatedMemory": "4GB",
-        "test.container-image": "",
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
         "test.network": "off",
     },
     tags = ["manual"],

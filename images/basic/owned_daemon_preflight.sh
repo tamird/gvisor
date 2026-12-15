@@ -30,7 +30,7 @@ dockerd --config-file "$daemon_dir/daemon.json" --host "$DOCKER_HOST" \
     > "$TEST_UNDECLARED_OUTPUTS_DIR/dockerd.log" 2>&1 &
 daemon_pid=$!
 for ((i=0; i<60; i++)); do
-    if docker info --format '{{.DefaultRuntime}} {{.CgroupDriver}}/{{.CgroupVersion}}' 2>/dev/null; then
+    if docker info --format 'Docker {{.ServerVersion}} {{.DefaultRuntime}} {{.CgroupDriver}}/{{.CgroupVersion}}' 2>/dev/null; then
         break
     fi
     if ! kill -0 "$daemon_pid" 2>/dev/null; then
