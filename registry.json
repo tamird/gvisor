@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:19:01.654027+00:00",
+    "updatedAt": "2026-12-15T18:21:04.854000+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -144507,8 +144507,8 @@
       "url": "https://github.com/google/gvisor/pull/16963",
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
-      "status": "Rebased with approvals preserved; CI pending",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "CI green; maintainer approval pending",
+      "updatedAt": "2026-12-15T18:21:04.854000+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
@@ -144529,8 +144529,8 @@
         "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
         "stage": "Approved amendment published; DCO passed and Ryan was notified and re-requested.",
-        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
-        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
+        "nextAction": "Follow the existing maintainer requests and let GitHub auto-merge proceed when its gate clears.",
+        "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -144566,7 +144566,7 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "disposition": "Exact native head aeae4fdd3 has passing DCO, First Pass and main Buildkite checks. The maintainer-approval status is pending and GitHub auto-merge remains enabled. Etienne and Ayush are currently requested.",
         "observedAt": "2026-12-15T17:35:40.596Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
@@ -144576,9 +144576,8 @@
           "https://github.com/gvisor/gvisor/pull/16963#pullrequestreview-6247753905"
         ],
         "nativeReviewRequests": [
-          "carzh",
           "EtiennePerot",
-          "relkochta"
+          "ayushr2"
         ],
         "mergeable": "MERGEABLE",
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7743986948"
@@ -154484,20 +154483,20 @@
       "group": "bazel",
       "status": "Blocked on renderer toolchain dependencies",
       "summary": "Assemble the website image in Bazel. Load the archive into the host daemon only for serving or publishing.",
-      "updatedAt": "2026-12-15T16:29:31.255875+00:00",
+      "updatedAt": "2026-12-15T18:21:04.854000+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
         "observedAt": "2026-12-15T16:29:31.255875+00:00",
-        "disposition": "Pinned Buildifier and analysis passed. The standalone RBE build failed in two actions: ambient GCC rejected flags for the systrap sysmsg tool, and Bundler used an ambient compiler that could not build the Ruby native extension. The combined declared compiler and Ruby overlay passed archive generation and host Docker serving.",
-        "nextAction": "Advance #18648 and the rules_ruby and rules_foreign_cc toolchain changes, and deliver the #18665 renderer amendment after approval. Reuse the working overlay until the declared dependencies are available.",
-        "recheckCondition": "Renderer amendment approval or a compiler or Ruby toolchain prerequisite landing.",
+        "disposition": "The declared compiler and Ruby overlay passes archive generation and host serving. The approved renderer amendment is published as #18665 at 855fcacd5. The revised Ruby supplier a34e31d19 now passes the real Linux native-gem build; Windows qualification remains active.",
+        "nextAction": "Follow #18665 review, #18648 and the Ruby and foreign_cc suppliers. Once prerequisites land, validate the standalone website image without the carry overlay.",
+        "recheckCondition": "Renderer or compiler prerequisite lands, or the supplier qualification enables the next delivery.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/d31000b2-212f-4e5e-ad7d-3000d7c96f4e",
           "https://app.buildbuddy.io/invocation/e2fd4792-7920-493d-ba5a-3081326f20b6",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
           "https://github.com/gvisor/gvisor/pull/18648",
-          "https://github.com/gvisor/gvisor/pull/18665"
+          "https://github.com/gvisor/gvisor/pull/18665",
+          "https://app.buildbuddy.io/invocation/dac0223e-6dea-4c5e-99bc-2db610615240"
         ]
       }
     },
