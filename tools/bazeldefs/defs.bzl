@@ -23,8 +23,9 @@ more_shards = 4
 most_shards = 8
 version = "//tools/bazeldefs:version"
 
-_lockdep_build_test, _lockdep_build_test_transition = with_lockdep(build_test).build()
-_lockdep_py_test, _lockdep_py_test_transition = with_lockdep(py_test).build()
+# Macro wrappers instantiate the transition alias, which Bazel must bind here.
+_lockdep_build_test, _lockdep_build_test_transition = with_lockdep(build_test).build()  # buildifier: disable=unused-variable
+_lockdep_py_test, _lockdep_py_test_transition = with_lockdep(py_test).build()  # buildifier: disable=unused-variable
 
 def build_test_with_lockdep(name, **kwargs):
     """Builds the declared targets in both configurations."""
