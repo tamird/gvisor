@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:41:25.262304+00:00",
+    "updatedAt": "2026-12-15T18:45:15.739053+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -339,7 +339,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
       "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T11:33:31.867Z",
+      "updatedAt": "2026-12-15T18:45:15.739053+00:00",
       "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
@@ -355,15 +355,11 @@
         "owner": "root",
         "sourceHead": "73b4e54df6f1aa14810e724a05c822e093e211d4",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Verified the documentation amendment and native reviewer requests.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "disposition": "Ryan approved the current head. Ayush is already requested for the second approval. The latest provider still shows checks pending.",
+        "nextAction": "Follow Ayush's existing request and exact-head CI.",
+        "recheckCondition": "Review, required check or head change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18679",
-          "https://github.com/gvisor/gvisor/pull/18276#discussion_r4831045653",
-          "https://github.com/gvisor/gvisor/pull/18267",
-          "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
-          "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b"
+          "https://github.com/gvisor/gvisor/pull/18679"
         ]
       },
       "settledReviews": [
@@ -475,27 +471,16 @@
       "group": "bazel",
       "status": "Rebased after the master passt repair",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
-      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
+      "updatedAt": "2026-12-15T18:45:15.739053+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "5103e65fb019887d7df24fd17646e889d8cc13d1",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
-        "nextAction": "Follow the new public checks and outstanding reviews.",
-        "recheckCondition": "Required checks complete or native review feedback arrives.",
+        "disposition": "Ryan approved the current head. Etienne is already requested for the second approval. The latest provider still shows checks pending.",
+        "nextAction": "Follow Etienne's existing request and exact-head CI.",
+        "recheckCondition": "Review, required check or head change.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5935",
-          "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92",
-          "https://github.com/tamird/gvisor/commit/4273a69d1",
-          "https://github.com/gvisor/gvisor/pull/18677#issuecomment-7741352719",
-          "https://github.com/gvisor/gvisor/pull/18677",
-          "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
-          "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
-          "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
-          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e",
-          "https://buildkite.com/gvisor/first-pass/builds/5887#01a27969-8f3d-4e4f-8ad5-421e8cb24e1a",
-          "https://github.com/gvisor/gvisor/pull/18681"
+          "https://github.com/gvisor/gvisor/pull/18677"
         ],
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18677#issuecomment-7744066125"
       }
@@ -154622,7 +154607,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "open",
+      "status": "BigQuery dependency repair in qualification",
       "head": "879b85497d17c180cb18a1e448943f863cc59d98",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -154630,14 +154615,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Follow the native reviewer requests and current-head CI.",
-        "recheckCondition": "First Pass completes or review feedback arrives.",
+        "nextAction": "Consume the BigQuery and shim builds plus license catalog regeneration. Review the resulting exact amendment before publication.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 892136c8c.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
+        ],
+        "disposition": "First Pass 5982 failed in C++ lint and cgroupv2 unit analysis because Gazelle 0.55.0 lacked an Arrow checksum for the resolved BigQuery dependency. Fork repair 892136c8c moves the selected BigQuery version into go.mod and records the transitive checksums.",
+        "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5982",
+          "https://github.com/tamird/gvisor/commit/892136c8c"
         ]
       },
-      "updatedAt": "2026-12-15T18:01:19.318562+00:00"
+      "updatedAt": "2026-12-15T18:45:15.739053+00:00"
     }
   ],
   "edges": [
