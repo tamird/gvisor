@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:16:42.889029+00:00",
+    "updatedAt": "2026-12-15T19:24:13.945443+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -561,21 +561,23 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Combined syscall smokes pass; CI capacity unverified",
+      "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T19:16:42.889029+00:00",
+      "updatedAt": "2026-12-15T19:24:13.945443+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Fork 7858e0af2 shares the Bazel graph for ordinary and lockdep correctness tests, retains ordinary benchmark behavior, and removes dedicated Buildkite syscall selection. Both signalfd modes pass with and without save/restore on the declared LLVM overlay. The source inventory shows 1,487 ordinary and 1,220 lockdep labels before configured compatibility in the AMD64 filter.",
-        "nextAction": "Verify representative First Pass capacity and staged-runtime behavior before requesting amendment approval. Keep the full unit-lane conversion separate.",
-        "recheckCondition": "Comparable configured CI workload and staged-runtime admission evidence.",
+        "disposition": "Both correctness modes and save/restore passed on the LLVM overlay. Exact staged analysis excludes only lockdep when using an external binary. Both Make invocations and pinned formatting passed. Historical First Pass ordinary shards peaked at 20.8 minutes and main lockdep at 6.3, against a 55-minute First Pass limit. Combined full CI duration remains unmeasured.",
+        "nextAction": "Review df8f78424 for amendment. Watch actual combined CI and continue the unit-lane conversion separately.",
+        "recheckCondition": "Exact amendment approval or changed CI evidence.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
           "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
-          "https://app.buildbuddy.io/invocation/2329e57d-66e8-42d2-9c30-f3a697e09c08"
+          "https://app.buildbuddy.io/invocation/8fc77958-d68b-4474-961d-7d68905ff658",
+          "https://buildkite.com/gvisor/first-pass/builds/5894",
+          "https://buildkite.com/gvisor/pipeline/builds/57322"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
@@ -584,6 +586,18 @@
           "scope": "Unconfigured query includes dependencies in inactive select branches.",
           "evidence": "https://app.buildbuddy.io/invocation/33329359-b1fd-4ef8-a1d7-b79c95ade414"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "df8f78424ecd1fe2510a4b3aaba381d01c94040d",
+        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "url": "https://github.com/tamird/gvisor/commit/df8f78424",
+        "reviewCommand": "git range-diff 69d151d2f^! df8f78424^!",
+        "requestedAt": "2026-12-15T19:24:13.468Z",
+        "title": "Amend #18680 to run both syscall modes in the normal Bazel graph",
+        "summary": "Keep native and performance tests uninstrumented. Select both correctness modes from the usual target patterns and exclude lockdep only when an external runtime replaces the built binary.",
+        "body": "Ordinary and lockdep signalfd passed together with and without save/restore. Configured analysis and Make dry runs checked staged selection. Pinned Buildifier and independent review passed. Recent ordinary First Pass shards peaked at 20.8 minutes and main lockdep at 6.3; the full combined lane is unmeasured."
       }
     },
     {
@@ -153198,21 +153212,21 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:05:56.890461+00:00",
+      "status": "Rtnetlink representation revision in qualification",
+      "updatedAt": "2026-12-15T19:24:13.945443+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Review 2e147aa0d for #18343.",
-        "recheckCondition": "Exact amendment approval or new native feedback.",
+        "nextAction": "Consume focused qualification on e4db3414e, then independently review and publish the exact decision card.",
+        "recheckCondition": "Terminal netip qualification receipt.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/be01d18d-c280-4c9a-a97f-64fa6e03344a",
           "https://app.buildbuddy.io/invocation/c5dcaf5b-8447-4f4f-9915-11dec87cba24",
           "https://app.buildbuddy.io/invocation/21e35123-0131-42da-8329-b3ae8efc28cc"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Five Go suites, plugin compile, two systrap suites and Goimports across 51 files passed. Independent review found no blocking issues.",
+        "disposition": "12945bad51 keeps family and prefix lengths in the rtnetlink header and preserves raw attributes for every family. Longest-prefix lookup uses netip. Removed superseded amendment ask.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153243,19 +153257,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "2e147aa0d2f02b153e5188435696270c5b09ef8e",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/2e147aa0d",
-        "reviewCommand": "git range-diff 51791a067^! 2e147aa0d^!",
-        "requestedAt": "2026-12-15T19:05:56.422Z",
-        "title": "Amend #18343 to finish the netip conversion",
-        "summary": "Use typed routes and interface addresses, and preserve opaque non-IP data from host netlink.",
-        "body": "Five Go suites, the plugin-stack build, and two systrap suites passed on the declared LLVM overlay. Goimports passed separately for all 51 changed Go files. Independent review found no blocking issues."
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
