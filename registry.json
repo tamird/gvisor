@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:55:38.769806+00:00",
+    "updatedAt": "2026-12-15T20:00:13.880242+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,15 +563,15 @@
       "group": "bazel",
       "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T19:49:14.654521+00:00",
+      "updatedAt": "2026-12-15T20:00:13.880242+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Both correctness modes and save/restore passed on the LLVM overlay. Exact staged analysis excludes only lockdep when using an external binary. Both Make invocations and pinned formatting passed. Historical First Pass ordinary shards peaked at 20.8 minutes and main lockdep at 6.3, against a 55-minute First Pass limit. Combined full CI duration remains unmeasured.",
+        "disposition": "Public head fails Buildifier on superseded rule bindings and First Pass C++ lint on IN_MASK_CREATE. The pending revision removes the old bindings and descends from the landed header fix #18681. Ordinary and lockdep syscall and save/restore smokes, staged selection and pinned formatting passed. Full combined CI duration remains unmeasured.",
         "nextAction": "Review ecc83bc7c for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or new native feedback.",
+        "recheckCondition": "Exact amendment approval or native feedback. Check required CI on the amended head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
           "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
@@ -85057,7 +85057,7 @@
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
       "status": "Netip conflict resolution in qualification",
-      "updatedAt": "2026-12-15T19:55:38.769806+00:00",
+      "updatedAt": "2026-12-15T20:00:13.880242+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -85166,27 +85166,15 @@
         "owner": "root",
         "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
         "observedAt": "2026-12-14T01:09:34.205603+00:00",
-        "disposition": "The conflict is with #18311’s landed runsc address migration. Fork 4ecc86895 carries typed prefixes and neighbor addresses into the shared NIC setup while preserving the capture and proxy policy.",
-        "nextAction": "Qualify the boot and sandbox integration on 253275ec8, then review the substantive amendment.",
+        "disposition": "Candidate 4ecc86895 carries typed prefixes and neighbors into the shared NIC setup. Boot tests and formatting passed on 253275ec8. Sandbox tests failed at network namespace creation on the default worker.",
+        "nextAction": "Verify namespace-dependent sandbox cases execute on the Firecracker overlay 0a304a6db, then review the substantive amendment.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/42853172872/artifacts/13780519983",
-          "https://github.com/tamird/gvisor/actions/runs/42849969524/artifacts/13781021188",
-          "https://github.com/tamird/gvisor/actions/runs/42847732234/artifacts/13778819585",
-          "https://github.com/google/gvisor/pull/16828",
-          "https://github.com/tamird/gvisor/commit/6be2cebcb",
-          "https://github.com/tamird/gvisor/actions/runs/43106955044/artifacts/13894992181",
-          "https://github.com/gvisor/gvisor/pull/16828",
-          "https://github.com/tamird/gvisor/commit/6be2cebcbfba1bb1275ae5b798ac2ee1b27136dc",
-          "https://github.com/tamird/gvisor/commit/a85528dd1a58ea2212e68a9ea651b63e266009b8",
-          "https://buildkite.com/gvisor/first-pass/builds/1500",
-          "https://buildkite.com/gvisor/first-pass/builds/1500#01a1ead5-77df-4e5b-b5ef-ac726e31ac2c",
-          "https://github.com/tamird/gvisor/commit/f3610635c8",
-          "https://app.buildbuddy.io/invocation/71b89aff-4d27-44d0-8bb3-b05755a1d503",
-          "https://app.buildbuddy.io/invocation/bc822223-ea1f-4e4f-9f87-b6cda157354d",
-          "https://github.com/gvisor/gvisor/pull/16828#issuecomment-7684261173"
+          "https://github.com/tamird/gvisor/commit/4ecc86895",
+          "https://app.buildbuddy.io/invocation/a161ff68-377e-46e7-810d-624a32f357e8",
+          "https://app.buildbuddy.io/invocation/64afa244-330c-4f1f-a274-64c2a2e31757"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal BuildBuddy result for 253275ec8 or new native review.",
+        "recheckCondition": "Terminal receipt for 0a304a6db or new native feedback.",
         "attentionDispositions": []
       },
       "dcoAmendment": {
