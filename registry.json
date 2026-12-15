@@ -9091,6 +9091,20 @@
             "https://app.buildbuddy.io/invocation/df9e366a-9241-4e54-95ec-b7a538834093",
             "https://app.buildbuddy.io/invocation/b201a9f2-7ddf-48c1-a50b-9750ddb59249"
           ]
+        },
+        "fsstress": {
+          "owner": "root",
+          "source": "c71abcc92d238cbf51521da6325507830c77c6c7",
+          "qualificationSource": "f53460772bb20075a8be65d272d36fd76f476549",
+          "disposition": "All three native Bazel fsstress cases passed on AMD64 and ARM64 with the LLVM overlay. The elevated Bazel run passed with explicit staged runtime and sidecar paths. The standalone fork commit is based on public master and removes the Make/Docker gate. Its stock toolchain and Buildkite release storage intake have not been qualified.",
+          "nextAction": "Qualify the standalone candidate with the declared LLVM prerequisite and run source review before asking for upstream publication.",
+          "recheckCondition": "LLVM PR #18648 changes or lands, or standalone qualification produces an exact source result.",
+          "evidence": [
+            "https://github.com/tamird/gvisor/commit/c71abcc92d",
+            "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
+            "https://app.buildbuddy.io/invocation/8e0f9143-3137-4099-ac54-3ba94b5e7d2f",
+            "https://app.buildbuddy.io/invocation/a354c8a2-a1c0-40ab-9573-31d8e45ab95d"
+          ]
         }
       },
       "updatedAt": "2026-11-17T20:32:28.027492+00:00"
