@@ -392,9 +392,12 @@ steps:
       queue: "arm64"
   - <<: *common
     <<: *source_test
-    <<: *docker
     label: ":test_tube: Container tests (cgroupv1)"
-    command: make container-tests
+    command: >-
+      bazel test --config=buildkite-container
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
     agents:
       <<: *kvm_agents
       cgroup: "v1"
