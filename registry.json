@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:38:06.282141+00:00",
+    "updatedAt": "2026-12-15T17:39:59.773454+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -505,26 +505,27 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18678,
-      "head": "810676f4b5613de57c7af7b71709384d54cee230",
+      "head": "1028de42410c4c6f4b42a7ad1db427fd5cb5d7e3",
       "title": "Restore the root test process after rejoining a systemd scope",
       "url": "https://github.com/google/gvisor/pull/18678",
       "group": "bazel",
-      "status": "First Pass blocked by inotify lint",
-      "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
-      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
+      "status": "Rebased after shared CI fix",
+      "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
+      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "810676f4b5613de57c7af7b71709384d54cee230",
+        "sourceHead": "1028de42410c4c6f4b42a7ad1db427fd5cb5d7e3",
         "observedAt": "2026-12-15T16:40:18.234715+00:00",
-        "disposition": "The only remaining failure in the current First Pass is IN_MASK_CREATE in C++ lint. The fix has landed, but a rebase now would adopt the master passt compile failure.",
-        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow public CI and review.",
-        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
+        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18681 inotify C++ lint fix addresses the previous shared failure.",
+        "nextAction": "Verify the new required check outcomes and address new reviewer feedback.",
+        "recheckCondition": "Required check completion or substantive review feedback.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5886",
           "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://github.com/gvisor/gvisor/pull/18678",
           "https://github.com/tamird/gvisor/actions/runs/49474860818"
-        ]
+        ],
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18678#issuecomment-7744118069"
       }
     },
     {
@@ -118782,13 +118783,13 @@
       "repo": "google/gvisor",
       "number": 17305,
       "ref": "delivery/futex-requeue-count",
-      "head": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
+      "head": "f0c0c8e676ac13acd6afe9aac5491220ae11e83c",
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
-      "status": "First Pass blocked by inotify lint",
-      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
-      "summary": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests passed with RBE and the proposed LLVM toolchain after host GCC failed Abseil compilation. Reviewer notice posted.",
+      "status": "Rebased after shared CI fix",
+      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+      "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -118845,10 +118846,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
+        "sourceHead": "f0c0c8e676ac13acd6afe9aac5491220ae11e83c",
         "observedAt": "2026-12-15T16:40:18.234721+00:00",
-        "disposition": "The only remaining failure in the current First Pass is IN_MASK_CREATE in C++ lint. The fix has landed, but a rebase now would adopt the master passt compile failure.",
-        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow First Pass on the rebased head and respond to new reviewer feedback.",
+        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18681 inotify C++ lint fix addresses the previous shared failure.",
+        "nextAction": "Verify the new required check outcomes and address new reviewer feedback.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5879",
           "https://github.com/tamird/gvisor/commit/eda671d92",
@@ -118865,7 +118866,7 @@
           "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
+        "recheckCondition": "Required check completion or substantive review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -118947,7 +118948,8 @@
           "priorMergeable": "MERGEABLE verified at delivery",
           "observedAtApprox": "2026-12-04 around 21:00 UTC",
           "provenance": "Root normal native recheck; no mirrored API/CI watch."
-        }
+        },
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7744118082"
       },
       "refinement": {
         "before": {
@@ -120862,10 +120864,10 @@
       "title": "Build the wrk2 benchmark image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17376",
       "ref": "review/wrk2-upstream-build-file",
-      "head": "1ada932a408c6e87abb28182a2c1e79ef0b7df12",
-      "status": "First Pass blocked by master passt build regression",
-      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
-      "summary": "Rebased onto the shared lint fix and notified reviewers.",
+      "head": "c292316c14a9f20ac6e58d0361d62a8390030023",
+      "status": "Rebased after shared CI fix",
+      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+      "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -120914,10 +120916,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1ada932a408c6e87abb28182a2c1e79ef0b7df12",
+        "sourceHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break. The previously enabled auto-merge request was preserved during the rebase.",
-        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review. The separate HTTPS timing hold still needs a benchmark origin that passes rate admission.",
+        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18686 passt build repair addresses the previous shared failure.",
+        "nextAction": "Follow public CI and review. The independent HTTPS timing hold still needs a benchmark origin that passes rate admission.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5936",
@@ -120957,7 +120959,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/5874#01a278ee-d82a-459b-a224-a318789e1d03",
           "https://github.com/gvisor/gvisor/pull/18681"
         ],
-        "recheckCondition": "Passt build repair lands, or new independent source review feedback.",
+        "recheckCondition": "Required check completion or substantive review feedback.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -121032,7 +121034,8 @@
           "scope": "Saved source-bound checkpoint, not a new global API sample"
         },
         "stage": "Rebase published; review re-requested",
-        "candidateHead": "e766aa64283855a8079d54ae52c012cab2daa6b4"
+        "candidateHead": "e766aa64283855a8079d54ae52c012cab2daa6b4",
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7744101643"
       },
       "dcoAmendment": {
         "oldHead": "fa3d2799126d2db7d489319ddaa6abd84adf19cf",
@@ -142875,17 +142878,17 @@
       "title": "Cache Bazel builds in GitHub Actions",
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
-      "head": "00ba24f8a8ce8ff7d5cf2df8d3854cecd6811ec7",
-      "status": "First Pass blocked by master passt build regression",
-      "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
+      "head": "36e78035abacfb34efa99f36d149289d77e74ee4",
+      "status": "Rebased after shared CI fix",
+      "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
+      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "00ba24f8a8ce8ff7d5cf2df8d3854cecd6811ec7",
+        "sourceHead": "36e78035abacfb34efa99f36d149289d77e74ee4",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break.",
-        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review.",
-        "recheckCondition": "Passt build repair lands, or new independent source review feedback.",
+        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18686 passt build repair addresses the previous shared failure.",
+        "nextAction": "Follow new CI and Milan's existing cache-key re-review. His changes-requested review remains recorded.",
+        "recheckCondition": "Required check completion or substantive review feedback.",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
@@ -143219,7 +143222,8 @@
           "sourceBoundary": "Failing KVM hop saves wire and inspects before graph restore. Existing6acfb4158 is already included and writes unframed length-prefixed MemoryFile metadata; base printer blindly loops ReadHeaderMode, whose header-varint panic can return bare unreachable.",
           "candidateDependency": "Existing #17208 handles this boundary; its candidate passed systrap wire/graph round-trip, matching KVM unverified",
           "limits": "Relevant source mechanism/candidate dependency, not new failed-file causal proof. #17208 performance/KVM holds remain. #18238 permission-test change is distinct; no inference that rebase fixes this."
-        }
+        },
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7744101665"
       },
       "evidence": [
         {
