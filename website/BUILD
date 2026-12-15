@@ -1,7 +1,10 @@
 load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@bazel_lib//lib:run_binary.bzl", "run_binary")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@rules_img//img:image.bzl", "image_manifest")
+load("@rules_img//img:layer.bzl", "layer_from_tar")
+load("@rules_img//img:load.bzl", "image_load")
 load("@rules_ruby//ruby:defs.bzl", "rb_binary")
-load("//images:defs.bzl", "docker_image")
 load("//tools:defs.bzl", "bzl_library")
 load("//tools/yamltest:defs.bzl", "yaml_test")
 load("//website:defs.bzl", "doc", "docs")
@@ -11,18 +14,37 @@ package(
     licenses = ["notice"],
 )
 
-docker_image(
+layer_from_tar(
+    name = "site_layer",
+    src = ":files",
+)
+
+image_manifest(
+    name = "image",
+    config_fragment = "image_config.json",
+    entrypoint = ["/server"],
+    layers = [":site_layer"],
+    tags = ["manual"],
+)
+
+string_flag(
+    name = "image_name",
+    build_setting_default = "gcr.io/gvisordev/gvisordev",
+)
+
+image_load(
     name = "website",
-    data = ":files",
-    statements = [
-        "EXPOSE 8080/tcp",
-        'ENTRYPOINT ["/server"]',
-    ],
-    tags = [
-        "local",
-        "manual",
-        "no-sandbox",
-    ],
+    build_settings = {"IMAGE_NAME": ":image_name"},
+    image = ":image",
+    tag = "{{.IMAGE_NAME}}",
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "website_archive",
+    srcs = [":website"],
+    output_group = "tarball",
+    tags = ["manual"],
 )
 
 # Render, validate, and package the website and its server.
