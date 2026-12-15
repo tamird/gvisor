@@ -186,6 +186,42 @@
   ],
   "nodes": [
     {
+      "id": "branch:readv-truncation-buffer",
+      "head": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
+      "url": "https://github.com/tamird/gvisor/commit/8832acee1",
+      "title": "Reduce memory use in the readv truncation test",
+      "summary": "Reuse a 4 MiB prefix buffer while retaining the maximum requested byte count and the tail-boundary assertions.",
+      "updatedAt": "2026-12-15T12:17:22.827Z",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/readv-bounded-truncation",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
+        "observedAt": "2026-12-15T12:17:22.827Z",
+        "disposition": "All six unfiltered readv targets passed fresh: native Linux, ptrace and systrap directfs, FUSE, overlay and shared. 192 passed with zero skips. Independent review verified the maximum request length and tail coverage. This covers the targets previously left without results; the historical stream failure cause remains undetermined.",
+        "nextAction": "Open a standalone test-only PR after contributor approval.",
+        "recheckCondition": "Contributor decision.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/e44e49cf-919d-44e7-823f-7f3a8a2271e7",
+          "https://app.buildbuddy.io/invocation/a6844d35-72ce-4d70-ae8e-9d802209dcc7"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/8832acee1",
+        "title": "Reduce memory use in the readv truncation test",
+        "summary": "Reuse a 4 MiB prefix buffer while retaining the maximum requested byte count and the tail-boundary assertions.",
+        "body": "All six unfiltered readv targets passed fresh: native Linux, ptrace and systrap directfs, FUSE, overlay and shared. 192 passed with zero skips. Independent review verified the maximum request length and tail coverage. This covers the targets previously left without results; the historical stream failure cause remains undetermined.",
+        "requestedAt": "2026-12-15T12:17:22.827Z"
+      }
+    },
+    {
       "id": "branch:inotify-mask-create-libc",
       "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
       "url": "https://github.com/tamird/gvisor/commit/d2d390048",
@@ -158463,7 +158499,7 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-15T11:49:00.934Z",
+      "updatedAt": "2026-12-15T12:17:31.659Z",
       "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
       "findings": [],
       "evidence": [],
@@ -158474,7 +158510,7 @@
         "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
         "title": "Firecracker execution stream closes during gVisor readv tests",
         "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
-        "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1\n\nUse fork commit b4755828e653841b5e45e3d575e1c074e4f7f999 on Linux AMD64 with the existing BuildBuddy RBE configuration and Firecracker test placement. Run the five readv targets reported in the smaller invocation with --config=rbe --config=lockdep --jobs=8. The smaller run failed at the directfs variant. These are observed failures on two invocations.\n\nIn Bash:\n\nbazel test --config=rbe --config=lockdep --jobs=8 //test/syscalls:readv_test_runsc_ptrace //test/syscalls:readv_test_runsc_systrap_{directfs,fuse,overlay,shared}",
+        "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1\n\nUse fork commit b4755828e653841b5e45e3d575e1c074e4f7f999 on Linux AMD64 with the existing BuildBuddy RBE configuration and Firecracker test placement. Run the five readv targets reported in the smaller invocation with --config=rbe --config=lockdep --jobs=8. The smaller run failed at the directfs variant. These are observed failures on two invocations.\n\nIn Bash:\n\nbazel test --config=rbe --config=lockdep --jobs=8 //test/syscalls:readv_test_runsc_ptrace //test/syscalls:readv_test_runsc_systrap_{directfs,fuse,overlay,shared}\n\nFollow-up: the fork’s bounded-buffer revision passed all six unfiltered readv targets on managed AMD64, with 192 cases and no skips. This qualifies the revised test. It does not establish why the earlier executor stream closed. https://app.buildbuddy.io/invocation/e44e49cf-919d-44e7-823f-7f3a8a2271e7",
         "requestedAt": "2026-12-15T11:32:14.410Z"
       }
     },
