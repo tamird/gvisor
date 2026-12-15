@@ -370,16 +370,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c0ac8651dab6431759d69b1c0128692938455816",
-        "nextAction": "The current source includes the reviewer-requested mapped-prefix handling. Follow exact-head required checks and existing reviewer requests.",
-        "recheckCondition": "New CI or review feedback on the published head.",
+        "nextAction": "Wait for a second maintainer review before starting the final net.IP cleanup.",
+        "recheckCondition": "Second maintainer review or merge.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18311",
           "https://app.buildbuddy.io/invocation/c8155182-a4a1-40f2-84d2-045a22bb3626",
           "https://app.buildbuddy.io/invocation/d0312592-2480-4acd-b399-f0bdd9916185",
           "https://github.com/gvisor/gvisor/pull/18311#discussion_r4840656949",
           "https://app.buildbuddy.io/invocation/54fb2330-5ac6-48e5-b0e2-d8e2d45e9df5"
         ],
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "Amendment published and verified at c0ac8651d."
+        "observedAt": "2026-12-15T03:45:56.451660+00:00",
+        "disposition": "Ayush approved c0ac8651da; native required checks passed or skipped apart from the pending maintainer approval check. Ryan, Etienne and aaltinaydev are already requested."
       },
       "evidence": [
         {
@@ -136203,10 +136204,11 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "6dd125dd95a7a4be242a343a1ab01e546630bdf4",
         "mergeable": "MERGEABLE",
-        "disposition": "Tamir greenlit proceeding with #17832. The patch-equivalent rebase is published and GitHub reports mergeable. Milan’s changes request remains recorded, with Milan and trantoji already requested.",
-        "nextAction": "Follow exact-head CI and Milan’s review after the rebase notice.",
-        "recheckCondition": "Exact-head CI completes or a reviewer responds.",
+        "disposition": "Exact head 6dd125dd95 passed First Pass 5845 and the GitHub checks. Milan’s Nov 23 policy review remains the merge blocker. #17832 is assigned to Tamir; Milan and trantoji are already requested.",
+        "nextAction": "Wait for the existing review requests to bring the proposal back to maintainers.",
+        "recheckCondition": "Milan responds or the review decision changes.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5845",
           "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7721051880",
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/tamird/gvisor/commit/6dd125dd95",
@@ -136246,7 +136248,7 @@
             }
           }
         ],
-        "observedAt": "2026-12-15T02:23:39.331441+00:00",
+        "observedAt": "2026-12-15T03:45:56.451660+00:00",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
@@ -153085,11 +153087,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T03:39:00.418038+00:00",
-        "disposition": "Ryan requested changes on 6049be7371 after verifying native AMD64 release, race binaries, signal and vDSO behavior, and ARM64 cross-build outputs. The fork C/C++ fix 6b6adf051a passed AMD64 benchmark wildcard builds with static syscallbench, hackbench and fsstress binaries. First Pass 5834 still has two timeouts.",
-        "nextAction": "Finish static Go race-build and NoGo/dependency qualification, address the sidecar transition finding, and prepare one amended revision.",
-        "recheckCondition": "Fork validation completes or new native review arrives.",
+        "observedAt": "2026-12-15T03:45:56.451660+00:00",
+        "disposition": "Ryan’s changes request is still on 6049be7371. Fork revision d1ba427dc2 passed seven AMD64 Go race builds; focused NoGo, dependency and systrap signal-object checks passed on the equivalent targeted inputs. BuildBuddy has no native ARM64 workflow runner; the ARM64 cross-build was submitted on the AMD64 runner.",
+        "nextAction": "Collect the ARM64 build receipt and complete independent review before preparing an upstream amendment decision.",
+        "recheckCondition": "ARM64 cross-build completes or a reviewer responds.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/d1ba427dc2",
+          "https://app.buildbuddy.io/invocation/72dfa9e9-9c72-4a0d-93b6-00f8eb0753fb",
+          "https://app.buildbuddy.io/invocation/4363309d-d8e7-4dd7-91c2-896d836997b9",
+          "https://app.buildbuddy.io/invocation/519c72d4-bd38-4843-8cd0-e6a8275f51ec",
           "https://github.com/gvisor/gvisor/pull/18648#pullrequestreview-6343758778",
           "https://github.com/tamird/gvisor/commit/6b6adf051a",
           "https://app.buildbuddy.io/invocation/85064dfd-82fd-4eeb-b2ed-6a1ba90474a4",
