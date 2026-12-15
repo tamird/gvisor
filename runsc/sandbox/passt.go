@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"net/netip"
 	"os"
 	"os/exec"
 	"regexp"
@@ -48,51 +49,35 @@ import (
 // reach them (including host services bound to the wildcard address).
 
 var (
-	// passtGuestAddr is the IPv4 address of the sandbox eth0.
-	passtGuestAddr = net.IP{10, 0, 2, 15}
+	// passtGuestPrefix is the IPv4 address and prefix length of sandbox eth0.
+	passtGuestPrefix = netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 2, 15}), 24)
 
 	// passtGateway is the default gateway of the sandbox.
-	passtGateway = net.IP{10, 0, 2, 2}
+	passtGateway = netip.AddrFrom4([4]byte{10, 0, 2, 2})
 
 	// passtGuestMAC is the Ethernet address of the sandbox eth0. It matches
 	// PasstGuestMAC in runsc/gofer/net/passt.go.
 	passtGuestMAC = net.HardwareAddr{0x02, 0x02, 0x02, 0x02, 0x02, 0x02}
 
-	passtEth0Addresses = []sentryapi.IPWithPrefix{
-		{Address: passtGuestAddr, PrefixLen: passtPrefixLen},
-	}
+	passtEth0Addresses = []netip.Prefix{passtGuestPrefix}
 
 	passtEth0Routes = []sentryapi.Route{
-		{
-			Destination: net.IPNet{
-				IP:   net.IP{10, 0, 2, 0},
-				Mask: net.IPMask{255, 255, 255, 0},
-			},
-		},
+		{Destination: passtGuestPrefix.Masked()},
 	}
 
 	passtDefaultRoute = sentryapi.DefaultRoute{
 		Route: sentryapi.Route{
-			Destination: net.IPNet{
-				IP:   net.IP{0, 0, 0, 0},
-				Mask: net.IPMask{0, 0, 0, 0},
-			},
-			Gateway: passtGateway,
+			Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
+			Gateway:     passtGateway,
 		},
 		Name: defaultPrimaryInterfaceName,
 	}
 
-	passtIPv4LoopbackAddresses = []sentryapi.IPWithPrefix{
-		{Address: net.IP{127, 0, 0, 1}, PrefixLen: 8},
-	}
+	passtIPv4LoopbackPrefix    = netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), 8)
+	passtIPv4LoopbackAddresses = []netip.Prefix{passtIPv4LoopbackPrefix}
 
 	passtIPv4LoopbackRoutes = []sentryapi.Route{
-		{
-			Destination: net.IPNet{
-				IP:   net.IP{127, 0, 0, 0},
-				Mask: net.IPMask{255, 0, 0, 0},
-			},
-		},
+		{Destination: passtIPv4LoopbackPrefix.Masked()},
 	}
 
 	// passtStartTimeout bounds how long runsc waits for passt to initialize and
@@ -108,9 +93,6 @@ var (
 )
 
 const (
-	// passtPrefixLen is the prefix length of the sandbox eth0 subnet.
-	passtPrefixLen = 24
-
 	// passtMTU is the MTU of the sandbox eth0. It matches passt's default MTU
 	// (65520) so Netstack does not fragment outbound IPv4 datagrams, which passt
 	// drops.
@@ -474,8 +456,8 @@ func passtArgs(fd int) []string {
 		"--fd", strconv.Itoa(fd),
 		"--one-off",
 		"--ipv4-only",
-		"--address", passtGuestAddr.String(),
-		"--netmask", strconv.Itoa(passtPrefixLen),
+		"--address", passtGuestPrefix.Addr().String(),
+		"--netmask", strconv.Itoa(passtGuestPrefix.Bits()),
 		"--gateway", passtGateway.String(),
 		"--mac-addr", passtMAC,
 		// Do not map the gateway address to host loopback so the sandbox cannot
