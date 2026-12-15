@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:46:43.563734+00:00",
+    "updatedAt": "2026-12-15T19:47:59.440182+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153899,18 +153899,18 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Public lint failed; public rules_go API fix in qualification",
-      "updatedAt": "2026-12-15T19:44:53.755952+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:47:59.440182+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The approved public head failed Buildifier bzl-visibility for loading the private Go executable rule. Fork 8eddff22f loads a public export from supplier candidate 8aecf1672, carried against the pinned rules_go release.",
-        "nextAction": "Consume visibility lint and runtime caller builds on 9a2861273, then review the supplier and gVisor revisions.",
-        "recheckCondition": "Terminal public executable API qualification or native feedback.",
+        "disposition": "The carried rules_go export removes the private .bzl load. The visibility lint gate and Go 1.22 runtime, Moby and runsc-race builds passed on the musl mirror overlay. Independent review found no blockers.",
+        "nextAction": "Review 8eddff22f to amend #18648.",
+        "recheckCondition": "Exact amendment approval or native feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/actions/runs/49629351424/job/152845846981",
-          "https://github.com/tamird/rules_go/commit/8aecf1672"
+          "https://app.buildbuddy.io/invocation/852c59e3-45db-45d6-8276-8d654ee41059",
+          "https://app.buildbuddy.io/invocation/3feb556b-0b5b-413f-b589-9add01483ef0"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -153994,7 +153994,19 @@
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "8eddff22fd91b822e653e1a6aa5ecc12d367a1f6",
+        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+        "url": "https://github.com/tamird/gvisor/commit/8eddff22f",
+        "reviewCommand": "git range-diff c84319bdc^! 8eddff22f^!",
+        "requestedAt": "2026-12-15T19:47:58.970Z",
+        "title": "Amend #18648 to use the public Go executable rule",
+        "summary": "Carry the rules_go export so the static transition does not load a private Starlark file.",
+        "body": "The exact bzl-visibility lint gate, Go 1.22 runtime, Moby and runsc-race builds passed on the musl mirror overlay. The rules_go export has its own upstream proposal."
+      }
     },
     {
       "id": "pr:18649",
@@ -154705,6 +154717,40 @@
           "postedURL": "https://github.com/google/gvisor/pull/18682#discussion_r4935598758"
         }
       ]
+    },
+    {
+      "id": "branch:rules-go-public-go-binary-rule",
+      "type": "branch",
+      "repo": "tamird/rules_go",
+      "ref": "proposal/public-go-binary-rule",
+      "head": "8aecf1672a712baa546ae6cb865367bacae633f4",
+      "url": "https://github.com/tamird/rules_go/commit/8aecf1672",
+      "group": "bazel",
+      "status": "Contributor review pending",
+      "title": "Expose the rules_go executable rule for transitions",
+      "summary": "Expose the executable rule for direct rule extension while keeping go_binary behavior.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8aecf1672a712baa546ae6cb865367bacae633f4",
+        "disposition": "Exact export patch applied against the pinned rules_go file. The downstream runtime callers and visibility lint passed. Supplier source review found no blockers.",
+        "nextAction": "Review the upstream rules_go proposal.",
+        "recheckCondition": "Publication approval.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/852c59e3-45db-45d6-8276-8d654ee41059",
+          "https://app.buildbuddy.io/invocation/3feb556b-0b5b-413f-b589-9add01483ef0"
+        ]
+      },
+      "contributorReview": {
+        "title": "Open rules_go PR to expose the Go executable rule",
+        "summary": "Let callers extend the executable rule directly with a configuration transition.",
+        "body": "gVisor uses the export to select musl for static Go executables while preserving their executable and runfiles paths. Downstream Go 1.22 runtime, Moby and runsc-race builds and the visibility lint passed. The eight-line export introduces no new source-lint warnings.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "8aecf1672a712baa546ae6cb865367bacae633f4",
+        "url": "https://github.com/tamird/rules_go/commit/8aecf1672",
+        "requestedAt": "2026-12-15T19:47:59.440182+00:00"
+      },
+      "updatedAt": "2026-12-15T19:47:59.440182+00:00"
     }
   ],
   "edges": [
