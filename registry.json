@@ -8863,7 +8863,7 @@
         "owner": "root",
         "nextAction": "Retain the working invocation. Migrate the next existing suite into the owning Bazel declarations while preserving worker capability requirements; do not ship the proof overlay as a PR.",
         "recheckCondition": "Toolchain #18648 or typed lockdep #18664 lands, or another maintained lane is ready for integration.",
-        "observedAt": "2026-12-15T05:12:45.122777+00:00",
+        "observedAt": "2026-12-15T05:21:06.259221+00:00",
         "lockdepBuildSetting": {
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
@@ -8895,11 +8895,14 @@
           ]
         },
         "ownedRootDocker": {
-          "sourceHead": "ba325625828dbc11e658ca7df732280d409198b4",
-          "disposition": "An owned daemon in an AMD64 BuildBuddy Firecracker VM registered the declared runsc release, loaded the pinned Alpine and Ubuntu archives, ran both through runsc, then stopped and released its network namespace. The successful probe uses cgroupfs v2. Systemd coverage needs a separate fixture.",
-          "nextAction": "Collect the existing full root_test run on the same worker and preserve failures and skips. Keep the current Make root lane until both cgroup manager contracts are covered.",
-          "recheckCondition": "Full root suite on fe33e2fade terminates.",
+          "sourceHead": "895fcaa1788e8338dda4ff3aae7fc1ad8f376d25",
+          "disposition": "The full cgroupfs v2 suite ran on a pinned Docker 24.0.9 worker with a private bridge. The directfs posture case now passes; Docker 20 lacked the OCI annotation API. TestCgroupV2 still fails on memory.swap.max and io.bfq.weight, and TestCgroupParent fails on the missing requested parent. The cgroup-v1 and systemd-specific cases skip. First Pass 5823's native systemd root job passed both failures and TestSystemdCgroupJoinTwice.",
+          "nextAction": "Keep the native root gate. Reuse the declared images and installed-runtime test binary on a qualified systemd worker; verify cgroup controllers and then the complete suite. Keep the cgroupfs findings visible until they are resolved.",
+          "recheckCondition": "A suitable systemd worker is admitted or a cgroupfs fix changes one of the two failed cases.",
           "evidence": [
+            "https://app.buildbuddy.io/invocation/5ae299b3-7a66-4f61-8be5-a03b5241bea6",
+            "https://buildkite.com/gvisor/first-pass/builds/5823#01a27737-7731-4fbc-9bd2-5b259d794dab",
+            "https://docs.docker.com/engine/release-notes/24.0/",
             "https://app.buildbuddy.io/invocation/aa1728fd-8e69-4af7-ac00-ff7f0b2fc2a9",
             "https://github.com/tamird/gvisor/commit/fe33e2fade"
           ]
