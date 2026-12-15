@@ -118630,13 +118630,13 @@
       "repo": "google/gvisor",
       "number": 17305,
       "ref": "delivery/futex-requeue-count",
-      "head": "421cba014b4740cfe0e15813f30937913be8241f",
+      "head": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-08T05:36:19.472Z",
-      "summary": "Lucas approved the exact futex head and CI passes. Ayush’s native review request is verified; he recently reviewed futex_waitv.",
+      "updatedAt": "2026-12-15T09:15:18.011Z",
+      "summary": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests could not build because the runner GCC is older than Abseil requires. Reviewer notice posted.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -118677,14 +118677,22 @@
         {
           "label": "Equivalent required-check recovery notice",
           "url": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7423558228"
+        },
+        {
+          "label": "Exact-head package tests and NoGo; syscall compiler diagnostics",
+          "url": "https://app.buildbuddy.io/invocation/436cffa5-d348-4291-96af-e5d84aa3e060"
+        },
+        {
+          "label": "Rebase notice",
+          "url": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "421cba014b4740cfe0e15813f30937913be8241f",
-        "observedAt": "2026-12-08T05:36:19.472Z",
-        "disposition": "Lucas approved the exact futex head and CI passes. Ayush’s native review request is verified; he recently reviewed futex_waitv.",
-        "nextAction": "Follow the pending maintainer-approval check and substantive feedback.",
+        "sourceHead": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
+        "observedAt": "2026-12-15T09:15:18.011Z",
+        "disposition": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests could not build because the runner GCC is older than Abseil requires. Reviewer notice posted.",
+        "nextAction": "Follow First Pass on the rebased head and respond to new reviewer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
@@ -118694,10 +118702,12 @@
           "https://github.com/tamird/gvisor/commit/8da3e1807d1674c69a0d75811e0ee56c3e74cbbe",
           "https://github.com/tamird/gvisor/commit/b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
           "https://buildkite.com/gvisor/first-pass/builds/1588",
-          "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521"
+          "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521",
+          "https://app.buildbuddy.io/invocation/436cffa5-d348-4291-96af-e5d84aa3e060",
+          "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New native maintainer review, CI or import state.",
+        "recheckCondition": "First Pass completion, native review or import on the new head.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
