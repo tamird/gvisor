@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:02:29.031542+00:00",
+    "updatedAt": "2026-12-15T22:13:28.530976+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58105,7 +58105,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
+      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -58152,7 +58152,8 @@
         },
         "currentIntegration": {
           "url": "https://github.com/tamird/gvisor/commit/b5b1881f80",
-          "disposition": "Verified patch-equivalent to the approved exporter. The current integration runs an archive build and integrity check independently of the AMD64 unit result."
+          "goArchive": "https://app.buildbuddy.io/invocation/3b2d38d3-6a7f-45bd-9579-1b0aca5ee840",
+          "disposition": "The patch-equivalent integrated exporter built its Go archive and passed ZIP integrity on the current LLVM stack."
         }
       },
       "refinement": {
@@ -83599,8 +83600,8 @@
       "title": "Run Buildkite unit and NoGo jobs without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
-      "status": "Ready for source review; LLVM prerequisite pending",
-      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
+      "status": "Ordinary unit selection passed on both ISAs; review and LLVM prerequisite pending",
+      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -83725,8 +83726,8 @@
         "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
         "disposition": "The public-go_cross_binary integration built the Go export and passed 373 of 379 unit targets. The six affected targets all ran and passed separately after carrying the declared NVIDIA archives, capability routing and explicit default-route fix.",
-        "nextAction": "Review the existing unit proposal. Land the LLVM and worker/source prerequisites, then verify the complete integrated lane without re-running unaffected experiments.",
-        "recheckCondition": "Terminal cgroup-v2 qualification on either architecture, LLVM #18648 landing, or review of the existing unit patch.",
+        "nextAction": "Obtain review of the unchanged unit patch and verify landed LLVM and worker prerequisites before public delivery.",
+        "recheckCondition": "Contributor decision, #18648 merge, or availability of the remaining worker gates.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/584c1acf-c06a-4791-a052-a6eb5d366c3b",
           "https://app.buildbuddy.io/invocation/726148d1-947c-4882-8766-373159732e77",
@@ -83735,8 +83736,9 @@
         ],
         "currentIntegration": {
           "url": "https://github.com/tamird/gvisor/commit/b5b1881f80",
-          "rootFix": "https://github.com/gvisor/gvisor/commit/50be13593",
-          "disposition": "The unchanged unit patch is stacked on the current LLVM candidate and landed systemd test cleanup. Full ordinary cgroup-v2 units are in flight on AMD64 and ARM64. Earlier targeted runs remain evidence for the individual worker prerequisites."
+          "amd64": "https://app.buildbuddy.io/invocation/c923d32b-4d84-4408-ac0c-3fea1e21023e",
+          "arm64": "https://app.buildbuddy.io/invocation/c745ea7b-2419-4c28-a383-180e97e0320c",
+          "disposition": "The ordinary unit selection passed all 380 tests on each architecture on the same LLVM stack. The cgroup-v1 Buildkite worker and whole lockdep matrix are separate gates."
         }
       },
       "settledReviews": [
@@ -145016,9 +145018,9 @@
       "head": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
-      "status": "Focused AMD64 NoGo qualification in progress",
-      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
-      "summary": "The corrected corpus timed out on the previous fork revision. The current stack folds the reported source fixes into their owning commits. Field alignment has a separate partial inventory of 542 architecture-specific findings across 167 files.",
+      "status": "50 of 51 focused NoGo targets passed; one boot fixture in retry",
+      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
+      "summary": "The declared LLVM overlay cleared cross-compiler failures. Fifty focused targets passed; one boot fixture had a remaining embedlit diagnostic on both architectures. The correction is in a targeted remote retry.",
       "links": [
         {
           "label": "Standalone native NoGo migration",
@@ -145488,12 +145490,11 @@
         "sourceHead": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Current-base analyzer qualification",
-        "nextAction": "Consume the focused AMD64 NoGo result, then qualify the full corpus on AMD64 and ARM64. Migrate field alignment in reviewed groups based on layout constraints.",
-        "recheckCondition": "Focused AMD64 terminal receipt or a source revision driven by the field-alignment inventory.",
+        "nextAction": "Consume the boot fixture result, fold its correction into the owning commit, and run the full analyzer corpus on both architectures.",
+        "recheckCondition": "Boot fixture terminal result or a current-base qualification blocker.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
-          "https://app.buildbuddy.io/invocation/a07c607b-5015-4967-862b-b1c7307ae547",
-          "https://app.buildbuddy.io/invocation/d5c66771-6850-4a1d-8438-52351d55cb13"
+          "https://app.buildbuddy.io/invocation/36271ab0-288f-4fd6-83d8-570df9ee19d9",
+          "https://github.com/tamird/gvisor/commit/ce21dc7d6a"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
