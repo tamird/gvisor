@@ -1,8 +1,20 @@
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 load("//tools:defs.bzl", "bzl_library", "go_binary", "go_test")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
+)
+
+bool_flag(
+    name = "external_runtime",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "uses_external_runtime",
+    flag_values = {":external_runtime": "true"},
+    visibility = ["//:sandbox"],
 )
 
 go_binary(
