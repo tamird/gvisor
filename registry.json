@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:42:40.045424+00:00",
+    "updatedAt": "2026-12-15T22:44:47.309042+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154737,31 +154737,22 @@
       "head": "8aecf1672a712baa546ae6cb865367bacae633f4",
       "url": "https://github.com/tamird/rules_go/commit/8aecf1672",
       "group": "bazel",
-      "status": "Contributor review pending",
+      "status": "Superseded by public go_cross_binary",
       "title": "Expose the rules_go executable rule for transitions",
       "summary": "Expose the executable rule for direct rule extension while keeping go_binary behavior.",
       "followup": {
         "owner": "root",
         "sourceHead": "8aecf1672a712baa546ae6cb865367bacae633f4",
-        "disposition": "Exact export patch applied against the pinned rules_go file. The downstream runtime callers and visibility lint passed. Supplier source review found no blockers.",
-        "nextAction": "Review the upstream rules_go proposal.",
-        "recheckCondition": "Publication approval.",
+        "disposition": "The LLVM PR uses the public rules_go go_cross_binary API to select musl. The private rule export has no active consumer.",
+        "nextAction": "None.",
+        "recheckCondition": "A new consumer demonstrates that the public API is insufficient.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/852c59e3-45db-45d6-8276-8d654ee41059",
-          "https://app.buildbuddy.io/invocation/3feb556b-0b5b-413f-b589-9add01483ef0"
-        ]
+          "https://github.com/gvisor/gvisor/pull/18648"
+        ],
+        "stage": "Retired"
       },
-      "contributorReview": {
-        "title": "Open rules_go PR to expose the Go executable rule",
-        "summary": "Let callers extend the executable rule directly with a configuration transition.",
-        "body": "gVisor uses the export to select musl for static Go executables while preserving their executable and runfiles paths. Downstream Go 1.22 runtime, Moby and runsc-race builds and the visibility lint passed. The eight-line export introduces no new source-lint warnings.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "8aecf1672a712baa546ae6cb865367bacae633f4",
-        "url": "https://github.com/tamird/rules_go/commit/8aecf1672",
-        "requestedAt": "2026-12-15T19:47:59.440182+00:00"
-      },
-      "updatedAt": "2026-12-15T19:47:59.440182+00:00"
+      "updatedAt": "2026-12-15T22:44:47.309042+00:00",
+      "inactive": true
     },
     {
       "id": "branch:nogo-first-native-cutover",
