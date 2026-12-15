@@ -149616,8 +149616,8 @@
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
       "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
-      "summary": "Approved amendment published at 2a2000e127 with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
+      "updatedAt": "2026-12-15T01:33:45.003682+00:00",
+      "summary": "The two original findings were resolved on 2a2000e127. Ayush’s short-read follow-up remained open and unclaimed in the feedback queue. The candidate retries premature EOF on bounded reads, preserving the cap and existing error handling.",
       "evidence": [
         {
           "label": "Verified native publication",
@@ -149657,8 +149657,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
-        "recheckCondition": "New CI result, review, or mergeability change.",
+        "nextAction": "Tamir reviews the exact amendment. Root publishes and replies after approval.",
+        "recheckCondition": "Tamir approves the amendment or the PR head changes.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
@@ -149668,12 +149668,16 @@
           "FirstPass": "PENDING at owner handoff",
           "provenance": "Root native exact-head readback; no mirrored observation"
         },
-        "disposition": "The previous public head had Zach's approval. Ayush's two findings require a new source review; 9619a0927b is qualified locally and published only on the fork.",
+        "disposition": "The two original findings were resolved on 2a2000e127. Ayush’s short-read follow-up remained open and unclaimed in the feedback queue. The candidate retries premature EOF on bounded reads, preserving the cap and existing error handling.",
         "nativeReviewRequests": [
           "konstantin-s-bogom",
           "relkochta"
         ],
-        "observedAt": "2026-12-09T11:09:08.005Z"
+        "observedAt": "2026-12-15T01:33:45.003682+00:00",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18236#discussion_r4855868348",
+          "https://app.buildbuddy.io/invocation/f3b0bacb-dec8-4f6f-8ad9-30f639fabbc9"
+        ]
       },
       "settledReviews": [
         {
@@ -149689,7 +149693,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9c277964ba85d6fd6d0805d4eca0188bdb2710c0",
+        "baseHead": "2a2000e1270f7ec63b46578e9815f9a02d729b59",
+        "url": "https://github.com/tamird/gvisor/commit/9c277964ba85d6fd6d0805d4eca0188bdb2710c0",
+        "title": "Amend #18236 to retry truncated Buildkite artifact reads",
+        "summary": "The HTTP parser can return a short body from a bounded read. Retry when bytes remain in Content-Length. The existing Bazel suite passed on the exact candidate, including the short-response regression.",
+        "body": "Finding: https://github.com/gvisor/gvisor/pull/18236#discussion_r4855868348\nValidation: https://app.buildbuddy.io/invocation/f3b0bacb-dec8-4f6f-8ad9-30f639fabbc9",
+        "reviewCommand": "git range-diff 2a2000e127^! 9c277964ba^!",
+        "requestedAt": "2026-12-15T01:33:45.003682+00:00"
+      }
     },
     {
       "id": "pr:18237",
