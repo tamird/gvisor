@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:55:46.313076+00:00",
+    "updatedAt": "2026-12-15T23:02:31.171254+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153887,15 +153887,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "LLVM amendment published; awaiting CI and review",
-      "updatedAt": "2026-12-15T22:02:29.031542+00:00",
+      "status": "First Pass timed out in NoGo and cgroup-v2 unit jobs",
+      "updatedAt": "2026-12-15T23:02:31.171254+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
-        "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "Published the approved LLVM revision with the platform selection inlined. Ryan’s native re-request is confirmed.",
-        "nextAction": "Follow First Pass and maintainer review. Resume builderless delivery after landing.",
-        "recheckCondition": "Exact-head CI, reviewer response, or merge.",
+        "observedAt": "2026-12-15T23:02:30.626600+00:00",
+        "disposition": "Both First Pass jobs hit the job deadline while compiling C++ dependencies. Neither terminal log identifies a test failure. The PR body now matches the current commit message.",
+        "nextAction": "Check whether the existing workers can reuse LLVM compile outputs across jobs before spending quota on a repeat. Follow current maintainer review.",
+        "recheckCondition": "A qualified same-head retry path, a change in worker caching, or maintainer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/163ae3920",
           "https://app.buildbuddy.io/invocation/b11e7c02-046c-4af8-86a4-a00e5e597fbc"
@@ -153915,6 +153915,15 @@
           "rebasedCandidate": "ed0ed5898c9469583ecc9ac17483cf5fdab12b93",
           "disposition": "Identical candidate patch on master with the landed mirror, dependency analysis tests and Ubuntu archive. Targeted changed-input validation runs on the fork.",
           "evidence": "https://github.com/tamird/gvisor/commit/ed0ed5898"
+        },
+        "latestFirstPass": {
+          "head": "99cf9b971b93254a656f8f331a5276f7554bde1b",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6064",
+          "state": "two compile-phase timeouts",
+          "jobs": [
+            "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-423a-86d3-969cbc2e1670",
+            "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-4897-a8f7-2a4800494b0c"
+          ]
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
