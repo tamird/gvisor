@@ -15,7 +15,7 @@
 package stack
 
 import (
-	"net"
+	"net/netip"
 	"syscall"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
@@ -54,7 +54,9 @@ func copyAddrOut(ifr *linux.IFReq, ifaceAddr *inet.InterfaceAddr) {
 	hostarch.ByteOrder.PutUint16(ifr.Data[0:2], uint16(ifaceAddr.Family))
 	hostarch.ByteOrder.PutUint16(ifr.Data[2:4], 0) // port
 	if ifaceAddr.Family == linux.AF_INET {
-		copy(ifr.Data[4:8], net.IP(ifaceAddr.Addr).To4()[:4])
+		addr, _ := netip.AddrFromSlice(ifaceAddr.Addr)
+		ipv4 := addr.As4()
+		copy(ifr.Data[4:8], ipv4[:])
 	} else {
 		copy(ifr.Data[8:24], ifaceAddr.Addr[:16])
 	}

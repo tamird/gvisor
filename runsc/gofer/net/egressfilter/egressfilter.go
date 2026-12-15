@@ -35,7 +35,7 @@ type Options struct {
 	// filter. If nil, New queries the host network interfaces using
 	// net.InterfaceAddrs(). This query must be performed before seccomp filters
 	// are installed.
-	LocalAddrs []net.IP
+	LocalAddrs []netip.Addr
 }
 
 // Filter validates whether a destination is permitted for outbound traffic.
@@ -57,12 +57,12 @@ func New(opts Options) (*Filter, error) {
 			return nil, fmt.Errorf("querying interface addresses: %w", err)
 		}
 		for _, a := range addrs {
-			var ip net.IP
+			var ip netip.Addr
 			switch v := a.(type) {
 			case *net.IPNet:
-				ip = v.IP
+				ip, _ = netip.AddrFromSlice(v.IP)
 			case *net.IPAddr:
-				ip = v.IP
+				ip, _ = netip.AddrFromSlice(v.IP)
 			}
 			recordLocalIP(localAddrs, ip)
 		}
@@ -73,10 +73,10 @@ func New(opts Options) (*Filter, error) {
 	}, nil
 }
 
-func recordLocalIP(m map[netip.Addr]struct{}, ip net.IP) {
-	addr, ok := netip.AddrFromSlice(ip)
-	if ok && !addr.IsLoopback() {
-		m[addr.Unmap()] = struct{}{}
+func recordLocalIP(m map[netip.Addr]struct{}, addr netip.Addr) {
+	addr = addr.WithZone("").Unmap()
+	if addr.IsValid() && !addr.IsLoopback() {
+		m[addr] = struct{}{}
 	}
 }
 

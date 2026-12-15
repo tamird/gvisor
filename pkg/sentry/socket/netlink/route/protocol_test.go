@@ -16,7 +16,7 @@ package route
 
 import (
 	"bytes"
-	"net"
+	"net/netip"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
@@ -73,44 +73,44 @@ func TestCommonPrefixLen(t *testing.T) {
 	}{
 		{
 			name: "exact IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.1.1").To4(),
+			a:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
+			b:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
 			want: 32,
 		},
 		{
 			name: "24-bit match IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.1.2").To4(),
+			a:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
+			b:    netip.AddrFrom4([4]byte{192, 168, 1, 2}).AsSlice(),
 			want: 30, // 1 = 00000001, 2 = 00000010 -> first 6 bits match in 4th byte
 		},
 		{
 			name: "16-bit match IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.2.1").To4(),
+			a:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
+			b:    netip.AddrFrom4([4]byte{192, 168, 2, 1}).AsSlice(),
 			want: 22, // 1 = 00000001, 2 = 00000010 -> 16 + 6 = 22 bits
 		},
 		{
 			name: "0-bit match IPv4",
-			a:    net.ParseIP("10.0.0.1").To4(),
-			b:    net.ParseIP("192.168.1.1").To4(),
+			a:    netip.AddrFrom4([4]byte{10, 0, 0, 1}).AsSlice(),
+			b:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
 			want: 0,
 		},
 		{
 			name: "exact IPv6",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("2001:db8::1"),
+			a:    netip.MustParseAddr("2001:db8::1").AsSlice(),
+			b:    netip.MustParseAddr("2001:db8::1").AsSlice(),
 			want: 128,
 		},
 		{
 			name: "partial IPv6",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("2001:db8::2"),
+			a:    netip.MustParseAddr("2001:db8::1").AsSlice(),
+			b:    netip.MustParseAddr("2001:db8::2").AsSlice(),
 			want: 126,
 		},
 		{
 			name: "different lengths",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("192.168.1.1").To4(),
+			a:    netip.MustParseAddr("2001:db8::1").AsSlice(),
+			b:    netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice(),
 			want: 0,
 		},
 		{
@@ -132,10 +132,10 @@ func TestCommonPrefixLen(t *testing.T) {
 }
 
 func TestFillRoute(t *testing.T) {
-	v4Dst := net.ParseIP("192.168.1.100").To4()
-	v4Net1 := net.ParseIP("192.168.1.0").To4()
-	v4Net2 := net.ParseIP("192.168.0.0").To4()
-	v4Gw := net.ParseIP("10.0.0.1").To4()
+	v4Dst := netip.AddrFrom4([4]byte{192, 168, 1, 100}).AsSlice()
+	v4Net1 := netip.AddrFrom4([4]byte{192, 168, 1, 0}).AsSlice()
+	v4Net2 := netip.AddrFrom4([4]byte{192, 168, 0, 0}).AsSlice()
+	v4Gw := netip.AddrFrom4([4]byte{10, 0, 0, 1}).AsSlice()
 
 	routes := []inet.Route{
 		{
@@ -180,7 +180,7 @@ func TestFillRoute(t *testing.T) {
 	}
 
 	// 2. Destination matching only default route.
-	v4Other := net.ParseIP("8.8.8.8").To4()
+	v4Other := netip.AddrFrom4([4]byte{8, 8, 8, 8}).AsSlice()
 	rt, err = fillRoute(routes, linux.AF_INET, v4Other)
 	if err != nil {
 		t.Fatalf("fillRoute failed: %v", err)
@@ -193,7 +193,7 @@ func TestFillRoute(t *testing.T) {
 	routesNoDefault := []inet.Route{
 		{
 			Family:          linux.AF_INET,
-			DstAddr:         net.ParseIP("10.0.0.0").To4(),
+			DstAddr:         netip.AddrFrom4([4]byte{10, 0, 0, 0}).AsSlice(),
 			DstLen:          8,
 			OutputInterface: 5,
 			Scope:           linux.RT_SCOPE_UNIVERSE,
@@ -225,8 +225,8 @@ func TestFillRoute(t *testing.T) {
 	}
 
 	// 6. IPv6 route matching.
-	v6Dst := net.ParseIP("2001:db8::1")
-	v6Net := net.ParseIP("2001:db8::")
+	v6Dst := netip.MustParseAddr("2001:db8::1").AsSlice()
+	v6Net := netip.MustParseAddr("2001:db8::").AsSlice()
 	v6Routes := []inet.Route{
 		{
 			Family:          linux.AF_INET6,
@@ -249,7 +249,7 @@ func TestFillRoute(t *testing.T) {
 }
 
 func TestParseForDestination(t *testing.T) {
-	dstIP := net.ParseIP("192.168.1.1").To4()
+	dstIP := netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice()
 
 	// 1. Valid message with RTA_DST attribute.
 	msg := nlmsg.NewMessage(linux.NetlinkMessageHeader{
@@ -308,7 +308,7 @@ func TestParseForDestination(t *testing.T) {
 	}
 
 	// 5. Message with an IPv6 RTA_DST attribute.
-	dstIP6 := net.ParseIP("2001:db8::1").To16()
+	dstIP6 := netip.MustParseAddr("2001:db8::1").AsSlice()
 	msgDst6 := nlmsg.NewMessage(linux.NetlinkMessageHeader{
 		Type: linux.RTM_GETROUTE,
 	})
@@ -343,8 +343,8 @@ func TestParseForDestination(t *testing.T) {
 }
 
 func TestParseForDestinationFamily(t *testing.T) {
-	v4 := net.ParseIP("192.168.1.1").To4()
-	v6 := net.ParseIP("2001:db8::1").To16()
+	v4 := netip.AddrFrom4([4]byte{192, 168, 1, 1}).AsSlice()
+	v6 := netip.MustParseAddr("2001:db8::1").AsSlice()
 
 	tests := []struct {
 		name    string
