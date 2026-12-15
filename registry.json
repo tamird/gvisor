@@ -223,38 +223,45 @@
     },
     {
       "id": "branch:inotify-mask-create-libc",
-      "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
-      "url": "https://github.com/tamird/gvisor/commit/d2d390048",
+      "head": "db0b1a02d7ba722baf36509c93a2264f3bce0475",
+      "url": "https://github.com/gvisor/gvisor/pull/18681",
       "title": "Define IN_MASK_CREATE for older libc headers",
       "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
-      "updatedAt": "2026-12-15T12:05:32.619Z",
+      "updatedAt": "2026-12-15T13:11:12.785304+00:00",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/inotify-mask-create-libc",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
-        "url": "https://github.com/tamird/gvisor/commit/d2d390048",
-        "title": "Define IN_MASK_CREATE for older libc headers",
-        "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
-        "requestedAt": "2026-12-15T12:05:32.619Z",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "body": "AMD64 Bazel build, targeted clang-tidy and independent review passed. The full legacy-worker lint lane was not rerun."
-      },
+      "status": "Published as #18681",
       "followup": {
         "owner": "root",
-        "sourceHead": "d2d390048daa407b1c8b456fbf8582919552adf4",
-        "observedAt": "2026-12-15T12:05:32.619Z",
-        "disposition": "AMD64 Bazel build, targeted clang-tidy and independent review passed. The full legacy-worker lint lane was not rerun.",
-        "nextAction": "Open standalone PR after approval.",
-        "recheckCondition": "Contributor decision.",
+        "sourceHead": "db0b1a02d7ba722baf36509c93a2264f3bce0475",
+        "observedAt": "2026-12-15T13:11:12.785304+00:00",
+        "disposition": "Exact source published and mergeable. Ayush Ranjan and Ryan El Kochta were requested.",
+        "nextAction": "Follow GitHub PR #18681 and retire the related lint failure when the fix lands.",
+        "recheckCondition": "Native checks, review, or merge on #18681.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/361173e4-581f-4ab1-a33c-7927a3d179f9"
+          "https://app.buildbuddy.io/invocation/361173e4-581f-4ab1-a33c-7927a3d179f9",
+          "https://github.com/gvisor/gvisor/pull/18681"
         ]
-      }
+      },
+      "inactive": true,
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
+          "url": "https://github.com/tamird/gvisor/commit/d2d390048",
+          "title": "Define IN_MASK_CREATE for older libc headers",
+          "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
+          "requestedAt": "2026-12-15T12:05:32.619Z",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "body": "AMD64 Bazel build, targeted clang-tidy and independent review passed. The full legacy-worker lint lane was not rerun.",
+          "outcome": "approved",
+          "settledAt": "2026-12-15T13:11:12.785304+00:00",
+          "note": "Published as gVisor #18681 at db0b1a02d after citing both commits. Source tree verified identical."
+        }
+      ]
     },
     {
       "id": "branch:bazel-rbe-diagnostics",
@@ -158518,20 +158525,31 @@
       "group": "ci-flakes",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-15T12:17:31.659Z",
-      "summary": "Two BuildBuddy Cloud invocations reported Unavailable (EOF) for an AMD64 Firecracker test action. Neither invocation returned a test result for the affected action.",
+      "updatedAt": "2026-12-15T13:10:28.104911+00:00",
+      "summary": "Reported the Firecracker execution-stream EOF upstream. The passing lower-memory revision makes an OOM kill plausible. BuildBuddy executor logs can distinguish it from a stream failure.",
       "findings": [],
-      "evidence": [],
-      "nextStep": "Review the BuildBuddy issue draft.",
-      "contributorReview": {
-        "kind": "issue",
-        "status": "pending",
-        "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
-        "title": "Firecracker execution stream closes during gVisor readv tests",
-        "summary": "Two BuildBuddy Cloud invocations reported Unavailable (EOF) for an AMD64 Firecracker test action. Neither invocation returned a test result for the affected action.",
-        "body": "BuildBuddy Cloud reported `Unavailable (EOF)` for a gVisor `readv` test action on an AMD64 Firecracker executor. The action returned no test result in either invocation.\n\n- [Full AMD64 test lane](https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c)\n- [Five-target AMD64 run](https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705). The affected target was `//test/syscalls:readv_test_runsc_systrap_directfs`. The invocation records the command and executor configuration for [gVisor revision b4755828e](https://github.com/tamird/gvisor/commit/b4755828e).\n\n[An ARM64 ptrace run](https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1) separately reported a connection refusal on the Firecracker control socket while pausing the VM. We have no evidence tying it to the AMD64 EOF.\n\n[Revision 8832acee1](https://github.com/tamird/gvisor/commit/8832acee1) changed the test\u2019s buffer allocation. On managed AMD64, all six `readv` targets on that revision completed with 192 passing cases and zero skips. The successful run does not establish the cause of the earlier EOF. [Passing run](https://app.buildbuddy.io/invocation/e44e49cf-919d-44e7-823f-7f3a8a2271e7)",
-        "requestedAt": "2026-12-15T11:32:14.410Z"
-      }
+      "evidence": [
+        {
+          "label": "BuildBuddy issue #14558",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/issues/14558"
+        }
+      ],
+      "nextStep": "Follow BuildBuddy #14558 for executor-log findings and any requested evidence.",
+      "recheckCondition": "New activity on BuildBuddy #14558.",
+      "settledReviews": [
+        {
+          "kind": "issue",
+          "status": "pending",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
+          "title": "Firecracker execution stream closes during gVisor readv tests",
+          "summary": "Two BuildBuddy Cloud invocations reported Unavailable (EOF) for an AMD64 Firecracker test action. Neither invocation returned a test result for the affected action.",
+          "body": "BuildBuddy Cloud reported `Unavailable (EOF)` for a gVisor `readv` test action on an AMD64 Firecracker executor. The action returned no test result in either invocation.\n\n- [Full AMD64 test lane](https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c)\n- [Five-target AMD64 run](https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705). The affected target was `//test/syscalls:readv_test_runsc_systrap_directfs`. The invocation records the command and executor configuration for [gVisor revision b4755828e](https://github.com/tamird/gvisor/commit/b4755828e).\n\n[An ARM64 ptrace run](https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1) separately reported a connection refusal on the Firecracker control socket while pausing the VM. We have no evidence tying it to the AMD64 EOF.\n\n[Revision 8832acee1](https://github.com/tamird/gvisor/commit/8832acee1) changed the test\u2019s buffer allocation. On managed AMD64, all six `readv` targets on that revision completed with 192 passing cases and zero skips. The successful run does not establish the cause of the earlier EOF. [Passing run](https://app.buildbuddy.io/invocation/e44e49cf-919d-44e7-823f-7f3a8a2271e7)",
+          "requestedAt": "2026-12-15T11:32:14.410Z",
+          "outcome": "approved",
+          "settledAt": "2026-12-15T13:10:28.104911+00:00",
+          "note": "Published as BuildBuddy #14558 after adding the memory-pressure hypothesis."
+        }
+      ]
     },
     {
       "id": "investigation:finish-netip-migration",
