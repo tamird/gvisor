@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:06:56.963879+00:00",
+    "updatedAt": "2026-12-15T17:08:30.115518+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65260,8 +65260,8 @@
       "title": "Generate fallback test XML with Bazel’s native POSIX wrapper",
       "url": "https://github.com/tamird/bazel/compare/b9d613ad6...e8f494d1b",
       "group": "bazel",
-      "status": "Approved; waiting for Bazel #30837",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Approved; supplier prerequisite has merge conflicts",
+      "updatedAt": "2026-12-15T17:08:30.115518+00:00",
       "summary": "When a test produces no XML, Bazel launches a second action. With the native POSIX wrapper selected, that action can write the report on a worker without Bash, sed or cat. The POSIX and Windows wrappers share the XML writer.\n\nThe approved commit is based on b9d613ad6. Applying it to the fork wrapper rebase aa90c0a75 conflicts in tools/test/windows/tw.cc and tw_test.cc, where both changes touch Windows output handling and tests.",
       "evidence": [
         {
@@ -65300,7 +65300,7 @@
         "sourceHead": "e8f494d1b91be0333c8c2b1478fd123c2751d488",
         "observedAt": "2026-11-07T07:11:52+00:00",
         "disposition": "Approved after prerequisite",
-        "nextAction": "After #30837 merges, reconcile the two Windows conflicts against its final source and recheck the shared XML writer before submitting the approved follow-up.",
+        "nextAction": "The Bazel #30837 author (dzbarsky) owns resolving its merge conflicts. Once it lands, reconcile the two Windows conflicts against its final source and recheck the shared XML writer before submitting the approved follow-up.",
         "evidence": [
           "https://github.com/bazelbuild/bazel/pull/30837",
           "https://github.com/tamird/bazel/compare/b9d613ad6...e8f494d1b"
@@ -65317,7 +65317,7 @@
           "owner": "root"
         },
         "technicalOwner": "release_owner",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "recheckCondition": "A new head or merge on Bazel #30837.",
         "deliveryAfter": {
           "head": "e8f494d1b91be0333c8c2b1478fd123c2751d488",
           "pullRequests": [
