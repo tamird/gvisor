@@ -120373,9 +120373,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3649637fd36ae119561ba9b274599247009f51e3",
-        "observedAt": "2026-12-15T01:46:54.686138+00:00",
-        "disposition": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE.",
-        "nextAction": "Root compares HTTPS CPU per request under the reviewer’s workload before source review.",
+        "observedAt": "2026-12-15T01:50:36.182729+00:00",
+        "disposition": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE. The pinned loopback HTTPS admission received 5746 responses at 382.99 requests/s and missed the required 390–410 range, so no A/A or candidate timing claim is available.",
+        "nextAction": "Root needs an HTTPS origin that sustains 400 fresh TLS connections per second on the benchmark host. Reject the loopback smoke as timing evidence; reuse the built client.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -120403,9 +120403,10 @@
           "https://github.com/tamird/gvisor/commit/e766aa642",
           "https://app.buildbuddy.io/invocation/c00e6d66-e124-4774-9360-309161396f26",
           "https://app.buildbuddy.io/invocation/5f2937a8-45b4-4e69-bf53-f84044af6f73",
-          "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862"
+          "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862",
+          "https://app.buildbuddy.io/invocation/18c883e7-5e99-4bf0-b1f8-b533b4748067"
         ],
-        "recheckCondition": "Matched measurements or a specific measurement environment blocker.",
+        "recheckCondition": "An existing HTTPS benchmark origin is available and passes rate admission.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
