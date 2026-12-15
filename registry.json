@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:15:33.883478+00:00",
+    "updatedAt": "2026-12-15T19:16:11.669065+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154568,27 +154568,28 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "BigQuery dependency repair in qualification",
+      "status": "BigQuery repair blocked on Arrow license classification",
       "head": "879b85497d17c180cb18a1e448943f863cc59d98",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
-      "summary": "Published on master with the reviewed patch unchanged and DCO. Current checks pending.",
+      "summary": "The repair compiles BigQuery and the Linux shim. The generated Arrow entry fails dependency license verification.",
       "followup": {
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Consume the BigQuery and shim build results plus the generated catalog, then review the exact amendment.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 511d2c1ae.",
+        "nextAction": "Trace why Gazelle selects BigQuery v1.74 and assess whether its Arrow dependency can be avoided. Otherwise establish the scope of Arrow notices and prepare a separately reviewable policy decision.",
+        "recheckCondition": "Verified dependency route without Arrow or an exact license-policy proposal.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "Fork repair 511d2c1ae supersedes 892136c8c. The Linux dependency graph added the AMD64 cpuid checksum missed by macOS resolution. The repair's build and catalog gates are rerunning with the actual shim target and Docker disabled for the generator.",
+        "disposition": "c2233f9b18 contains the generated catalog. The shipped scanner reports BSD-4-Clause; the #15146 classifier recognizes OpenSSL and other bundled notices instead, but Arrow still falls outside the current policy.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5982",
-          "https://github.com/tamird/gvisor/commit/511d2c1ae"
+          "https://app.buildbuddy.io/invocation/adfaefa2-0851-4c56-9c8b-71d0e641323a",
+          "https://app.buildbuddy.io/invocation/0de270e5-4891-4250-8e69-19d8da568aab",
+          "https://app.buildbuddy.io/invocation/800fe1b9-ad93-4c41-9fea-a5db12f72d7b"
         ]
       },
-      "updatedAt": "2026-12-15T18:48:59.018094+00:00"
+      "updatedAt": "2026-12-15T19:16:11.669065+00:00"
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
