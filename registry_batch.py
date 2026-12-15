@@ -97,6 +97,8 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
                 raise ValueError(f"Expected followup fields for {key}")
             fields["followup"] = (node.get("followup") or {}) | fields["followup"]
         result = node | fields | {"updatedAt": now}
+        if "contributorReview" in fields and fields["contributorReview"] is None:
+            result.pop("contributorReview")
         if "settleReview" in update:
             if fields.keys() & {"contributorReview", "settledReviews"}:
                 raise ValueError(f"Cannot change and settle the same review for {key}")

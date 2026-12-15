@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:08:06.413733+00:00",
+    "updatedAt": "2026-12-15T16:15:03.994063+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153576,23 +153576,19 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Archive revision ready for source review",
-      "updatedAt": "2026-12-15T13:25:15.274276+00:00",
+      "status": "Qualifying sandbox input fix",
+      "updatedAt": "2026-12-15T16:15:03.994063+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "observedAt": "2026-12-15T13:25:15.274276+00:00",
-        "disposition": "The candidate consumes declared directories and writes the serving archive with RubyGems. HTMLProofer passed on 85 files. The packaged server returned the declared Last-Modified and HTTP 304 on BuildBuddy's coordinator.",
-        "nextAction": "Review the no-tar archive amendment. The separate libcurl patch has its own review card.",
-        "recheckCondition": "Contributor decision, upstream review, or a verified libsass runfiles fix.",
+        "observedAt": "2026-12-15T16:15:03.765395+00:00",
+        "disposition": "HTMLProofer passed on 85 files. The host Docker run then found a Bazel input symlink in the archive staging directory. The replacement copies the declared input contents.",
+        "nextAction": "Verify the replacement in the active Docker qualification, then review the exact amendment.",
+        "recheckCondition": "Terminal result of GitHub Actions run 49586007669.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/96563e73-ab6a-42a1-96bf-bd153e2e8a75",
-          "https://app.buildbuddy.io/invocation/9d95b421-c0a2-4286-9703-0748d24ab26b",
-          "https://github.com/bazel-contrib/rules_ruby/issues/63",
-          "https://github.com/gvisor/gvisor/pull/18665#discussion_r4925909715",
-          "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
-          "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
-          "https://app.buildbuddy.io/invocation/dbda4d47-0e6c-4795-b13f-060edc60a12f"
+          "https://github.com/tamird/gvisor/actions/runs/49583341353",
+          "https://github.com/tamird/gvisor/actions/runs/49586007669",
+          "https://github.com/tamird/gvisor/commit/6a605aad54"
         ]
       },
       "settledReviews": [
@@ -153636,20 +153632,23 @@
           "outcome": "superseded",
           "settledAt": "2026-12-15T13:16:04.624885+00:00",
           "note": "Tamir requested removing subprocess tar. Validate the replacement before requesting review."
+        },
+        {
+          "kind": "amendment",
+          "status": "pending",
+          "head": "b325c9d38d0da9b7f9b2a75c290a1b97c4f0245e",
+          "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+          "url": "https://github.com/tamird/gvisor/commit/b325c9d38",
+          "title": "Amend #18665 to remove tar subprocesses",
+          "summary": "Pass directories into the website renderer and have RubyGems write its serving archive.",
+          "body": "HTMLProofer passed on 85 files. The archive retained numeric root ownership and the declared publication time, and the packaged server returned HTTP 304. The renderer ran on the BuildBuddy coordinator because remote execution could not load libsass.so. Independent review passed. https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
+          "reviewCommand": "git range-diff 4b7be8ecf^! b325c9d38^!",
+          "requestedAt": "2026-12-15T13:25:15.274276+00:00",
+          "outcome": "superseded",
+          "settledAt": "2026-12-15T16:15:03.765395+00:00",
+          "note": "Docker qualification exposed a sandbox input symlink. The replacement is 6a605aad54."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "b325c9d38d0da9b7f9b2a75c290a1b97c4f0245e",
-        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "url": "https://github.com/tamird/gvisor/commit/b325c9d38",
-        "title": "Amend #18665 to remove tar subprocesses",
-        "summary": "Pass directories into the website renderer and have RubyGems write its serving archive.",
-        "body": "HTMLProofer passed on 85 files. The archive retained numeric root ownership and the declared publication time, and the packaged server returned HTTP 304. The renderer ran on the BuildBuddy coordinator because remote execution could not load libsass.so. Independent review passed. https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
-        "reviewCommand": "git range-diff 4b7be8ecf^! b325c9d38^!",
-        "requestedAt": "2026-12-15T13:25:15.274276+00:00"
-      }
+      ]
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
