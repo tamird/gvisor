@@ -70057,14 +70057,14 @@
       "id": "branch:staged-release-tag",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/declared-release-label",
-      "head": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
-      "title": "Build source exports without a Git version stamp",
-      "url": "https://github.com/tamird/gvisor/commit/0cde7083c",
+      "ref": "proposal/declared-release-metadata",
+      "head": "d4a183bb8fe1b61d71e4af62706a4a1952b37648",
+      "title": "Declare release versions in Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/d4a183bb8",
       "group": "rbe",
-      "status": "Packages and checkpoint smoke passed; timing worker blocked",
-      "summary": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture.",
-      "updatedAt": "2026-12-15T00:18:49.119534+00:00",
+      "status": "Ready for source review",
+      "summary": "A typed Bazel release label supplies installed runsc binaries and Debian packages without Git workspace stamping. Both architecture action graphs passed, and the built AMD64 package and its extracted runsc report the requested versions.",
+      "updatedAt": "2026-12-15T12:41:18.413034+00:00",
       "evidence": [
         {
           "label": "Signed source with distinct version imports",
@@ -70139,7 +70139,7 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/41174679549/artifacts/13033187323"
         },
         {
-          "label": "Both shipped ELFs, graph restore, metadata and both owners’ findings on AMD64 and ARM64",
+          "label": "Both shipped ELFs, graph restore, metadata and both owners\u2019 findings on AMD64 and ARM64",
           "url": "https://github.com/tamird/gvisor/actions/runs/41175238248/artifacts/13036999740"
         },
         {
@@ -70175,23 +70175,14 @@
           "url": "https://github.com/tamird/gvisor/compare/8a84b240f...316da5996"
         }
       ],
-      "refinement": {
-        "before": {
-          "base": "1560a5df4920e054dfe7ae88655f835eab1b782c",
-          "head": "111c72d26660563b1cf23993293c4aa6fbdec851"
-        },
-        "after": {
-          "base": "0e702d775d4f14ade5136a00f3ba349dfc7ccbed",
-          "head": "8b4856bbd7f5e8daf209246b2fe211a4df36327f"
-        }
-      },
       "followup": {
-        "owner": "approved_rebase_queue / root",
-        "sourceHead": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
-        "observedAt": "2026-12-15T00:18:49.119534+00:00",
-        "disposition": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture. Retained BuildBuddy boot logs confirm TestCheckpointCPUFeaturesMetadata and TestCheckpointRestoreClocks executed, wrote checkpoints, and the clocks test restored its image. The same-source startup control produced no samples: the runner mounts the shmem THP setting read-only and cannot enforce advise.",
-        "nextAction": "Root will reuse the qualified source and checkpoint result. Measure startup only on a worker where the benchmark's THP policy is already satisfied or can be enforced. The separate #16587 change fixes the build-clock dependency in the Debian changelog.",
+        "owner": "root",
+        "sourceHead": "d4a183bb8fe1b61d71e4af62706a4a1952b37648",
+        "observedAt": "2026-12-15T12:41:18.413034+00:00",
+        "disposition": "Independent review cleared the release-only revision. AMD64 and ARM64 action graphs verified all five installed binary versions and the Debian version input. The real AMD64 package verified both versions.",
+        "nextAction": "Review the release-only revision before opening upstream.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/52af21bb-cfad-4c8a-92f7-0051c5183b51",
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
           "https://github.com/tamird/gvisor/actions/runs/43080716720/artifacts/13886060203",
@@ -70224,20 +70215,19 @@
           "https://app.buildbuddy.io/invocation/45b78f25-cd04-499d-a8b1-ee5d80f944ed",
           "https://app.buildbuddy.io/invocation/72055b0a-581c-448e-af63-8f5cc9bda634"
         ],
-        "branchRefObservation": {
-          "repo": "tamird/gvisor",
-          "ref": "research/release-version-single-label",
-          "head": "8b4856bbd7f5e8daf209246b2fe211a4df36327f",
-          "observedAt": "2026-11-17T19:58:26.702069+00:00",
-          "state": "present",
-          "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
-        },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Eligible timing worker or a release prerequisite merge.",
+        "recheckCondition": "Contributor decision or an exact-source change.",
         "curatedAt": "2026-11-21T11:39:23.196920+00:00"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d4a183bb8fe1b61d71e4af62706a4a1952b37648",
+        "url": "https://github.com/tamird/gvisor/commit/d4a183bb8",
+        "title": "Review the declared Bazel release label",
+        "summary": "Set one explicit release label for installed runsc binaries and Debian package metadata.",
+        "body": "The BuildBuddy action graphs verified both architectures. The built AMD64 package reports 20261214.0, and its extracted runsc reports release-20261214.0. Invalid Debian suffixes fail during analysis. Independent review passed. https://app.buildbuddy.io/invocation/52af21bb-cfad-4c8a-92f7-0051c5183b51",
+        "requestedAt": "2026-12-15T12:41:18.413034+00:00"
       }
     },
     {
