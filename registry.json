@@ -6994,9 +6994,9 @@
       "title": "Size workers for the memory accounting and process syscall tests",
       "url": "https://github.com/tamird/gvisor/commit/31d5b49f3",
       "group": "tests",
-      "status": "Delivered",
+      "status": "Merged as f4a3564b5",
       "summary": "The accounting test touches 524,288 KiB. A default large worker reported 475,728 KiB total and no swap. Both save and save/resume passed on enormous workers. The ptrace process suite ran all seven cases on a large worker, including the 1,000-thread case. A separate medium worker reported a system-wide cap of 1,821 threads. All nine cases ran uncached on the declared LLVM integration with the same size patch. The control measured default worker capacity without launching a workload too large for it.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "evidence": [
         {
           "label": "Default medium and large workers, including available RAM, swap and threads-max",
@@ -7043,9 +7043,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "31d5b49f3eb2ea920ace2b94425761720ca449e5",
-        "observedAt": "2026-11-07T12:02:13+00:00",
-        "disposition": "The reviewed change is on #17181 at 31d5b49f3.",
-        "nextAction": "Follow #17181 for maintainer review and import.",
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Merged as f4a3564b5. The canonical pull request is #17181.",
+        "nextAction": "Use the canonical pull request #17181 for any remaining review or CI work.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17181",
           "https://github.com/tamird/gvisor/commit/31d5b49f3"
@@ -7069,7 +7069,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "The canonical pull request #17181 changes state."
       },
       "settledReviews": [
         {
@@ -7085,7 +7085,8 @@
           "at": "2026-11-07T12:02:13+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17181"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:syscall-socket-stress-resources",
@@ -52046,8 +52047,8 @@
       "title": "Build the systrap signal stub with the C toolchain",
       "url": "https://github.com/tamird/gvisor/commit/005743727",
       "group": "bazel",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as c503a9f53e",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "Published as #17067 at 005743727, the approved dfd4d4774 patch rebased without changes onto da95e9bce. On an AMD64 worker, GNU compiled and linked both target stubs. The two raw blobs matched their ELF sections, and the existing nm-based generator produced all 10 AMD64 and 11 ARM64 offsets with their exact ELF values. The job built both consumers; it ran no tests or guest. #16516 is not a prerequisite for this PR.\n\nThe approved follow-up documents why ARM64 retains -O1: the older rule avoided an unoptimized memcpy call, and the stub now supplies memcpy; this does not rule out -O2. The linker script puts .debug* in the mapped blob, which explains -g0. Non-comment BUILD lines match the qualified source. In a separate GNU cross-build, ARM64 -O2 also linked without undefined symbols, dynamic dependencies or relocations. Each stub’s 11 generated offsets matched its own ELF. The blob grew by 192 bytes in both configurations (4K: 3,072 to 3,264; 64K: 3,104 to 3,296), staying within one configured page. The approved change retains -O1. This comparison did not run ARM64 code or measure speed, and does not establish Clang behavior.",
       "evidence": [
         {
@@ -52112,9 +52113,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "005743727b3d80d373085133b5da9cd906cc9d7c",
-        "observedAt": "2026-11-05T21:05:26.208344Z",
-        "disposition": "Approved patch delivered as #17067.",
-        "nextAction": "Delivery complete. #17067 landed as c503a9f53.",
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Merged as c503a9f53e. The canonical pull request is #17067.",
+        "nextAction": "Use the canonical pull request #17067 for any remaining review or CI work.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/dfd4d477424bd6172344728a125ae8737fb68992",
           "https://github.com/tamird/gvisor/commit/7c9ca1cc770df6e5af0a5f0ee86c05475554c0fb",
@@ -52143,7 +52144,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "The canonical pull request #17067 changes state."
       },
       "settledReviews": [
         {
@@ -52152,7 +52153,8 @@
           "outcome": "approved",
           "at": "2026-10-28T14:25:13.716904+00:00"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:systrap-stub-data",
@@ -102401,8 +102403,8 @@
       "title": "Build release archives without a host shell",
       "url": "https://github.com/tamird/gvisor/commit/384154787",
       "group": "release",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as 2aeb4d899f",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "Use the registered BSD tar toolchain to write release archives without a host shell. On Ubuntu 22.04 with stock GCC 11.4.0, AMD64 built the ordinary bzip2 and zstd releases. Both target-named symlinks resolved, GNU tar extracted the publisher’s literal runsc member, and the nine staged ELFs and archive metadata matched. The canonical audit verified 224 dependencies and its test passed. The standalone ARM64 checks configured both archive writers. In a separate compiler integration, four fresh Tar actions on an empty AMD64 worker wrote both formats for AMD64 and ARM64. The eight flavor/format declarations were compared; archive builds covered the ordinary flavor. The commit applies directly to master 9ee2906f5.",
       "evidence": [
         {
@@ -102440,9 +102442,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3841547872e7c7f0f665f4d8d08939e8fb3a80d0",
-        "observedAt": "2026-11-07T17:26:09+00:00",
-        "disposition": "The approved 657d01de1 was published as #17191. Buildifier requested one blank line in debian/release.bzl. The public PR is at 384154787 with that formatting correction.",
-        "nextAction": "Follow #17191 for maintainer review and import.",
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Merged as 2aeb4d899f. The canonical pull request is #17191.",
+        "nextAction": "Use the canonical pull request #17191 for any remaining review or CI work.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17191",
           "https://github.com/tamird/gvisor/commit/657d01de1",
@@ -102467,8 +102469,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "The canonical pull request #17191 changes state."
+      },
+      "inactive": true
     },
     {
       "id": "branch:tcp-soft-error-test-lock",
@@ -148885,8 +148888,8 @@
       "title": "Give boot tests fixture-owned standard streams",
       "url": "https://github.com/tamird/gvisor/commit/e30c98f090d29e1d897c430048a53584e19f2907",
       "group": "runtime",
-      "status": "Delivered as #18235",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "status": "Closed as superseded by #18294",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "Approved source delivered as google/gvisor#18235 at exact e30c98f090. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
@@ -148907,8 +148910,8 @@
         "sourceHead": "e30c98f090d29e1d897c430048a53584e19f2907",
         "sourceBase": "08aafddbfbd62c324ba62e3da0e96762f6baa635",
         "curatedAt": "2026-12-05T13:20:11.928033+00:00",
-        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18235 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Use the canonical pull request #18235 for any remaining review or CI work.",
+        "recheckCondition": "The canonical pull request #18235 changes state.",
         "qualification": {
           "run": 47489414549,
           "target": "boot_test",
@@ -148967,7 +148970,9 @@
           "metadata": "Sign-off-only, DCO trailer verified",
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
-        }
+        },
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Closed as superseded by #18294. The canonical pull request is #18235."
       },
       "settledReviews": [
         {
@@ -148991,7 +148996,8 @@
           "label": "Published native PR #18235",
           "url": "https://github.com/gvisor/gvisor/pull/18235"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:statefile-permission-testrunner",
@@ -149001,8 +149007,8 @@
       "title": "Test statefile output permissions with effective DAC capabilities dropped",
       "url": "https://github.com/tamird/gvisor/commit/3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
       "group": "runtime",
-      "status": "Delivered as #18238",
-      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "status": "Merged as 894bceec3",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "Approved test-side statefile revision da1423f958 delivered as ready #18238 at DCO-only3733d4ca1a, with exact tree,parent,author preserved. Native master base and tamird author verified. Exact approval/previous ref-denial question fulfilled; follow live CI/review without duplicate decision.",
       "evidence": [
         {
@@ -149031,8 +149037,8 @@
         "sourceHead": "3733d4ca1a22d026cc24cab1c1ef63d64a2ef5e0",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
         "curatedAt": "2026-12-05T13:31:54.904673+00:00",
-        "nextAction": "Root follows #18238 native CI/review. Exact source/DCO/publication approval consumed; no repeated ask, source update or outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Use the canonical pull request #18238 for any remaining review or CI work.",
+        "recheckCondition": "The canonical pull request #18238 changes state.",
         "scope": {
           "files": 1,
           "added": 5,
@@ -149110,7 +149116,9 @@
           "metadata": "DCO-only, tree,parent,author preserved",
           "verifiedBy": "Root exact native delivery readback",
           "owner": "root"
-        }
+        },
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Merged as 894bceec3. The canonical pull request is #18238."
       },
       "settledReviews": [
         {
@@ -149150,7 +149158,8 @@
           "label": "Published native PR #18238",
           "url": "https://github.com/gvisor/gvisor/pull/18238"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:buildkite-truncated-test-output",
@@ -149161,8 +149170,8 @@
       "title": "Recover Bazel test output omitted by CI",
       "url": "https://github.com/tamird/gvisor/commit/f637287999c6af411f8ddd7a0d93fa76be7d4a12",
       "group": "analysis",
-      "status": "Delivered as #18236",
-      "updatedAt": "2026-12-05T13:20:11.928033+00:00",
+      "status": "Published as #18236",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "Approved source delivered as google/gvisor#18236 at exact f637287999. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound.",
       "evidence": [
         {
@@ -149179,8 +149188,8 @@
         "sourceHead": "f637287999c6af411f8ddd7a0d93fa76be7d4a12",
         "sourceBase": "24d414c719b49530eeae5180e89b80f753f6de4a",
         "curatedAt": "2026-12-05T13:20:11.928033+00:00",
-        "nextAction": "Root follows https://github.com/gvisor/gvisor/pull/18236 native CI/review. Exact opening approval fulfilled; no duplicate source decision, publication, qualification or outreach.",
-        "recheckCondition": "Actual native source/check/review or terminal lifecycle change.",
+        "nextAction": "Use the canonical pull request #18236 for any remaining review or CI work.",
+        "recheckCondition": "The canonical pull request #18236 changes state.",
         "scope": {
           "files": 2,
           "added": 43,
@@ -149221,7 +149230,9 @@
           "metadata": "Sign-off-only, DCO trailer verified",
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
-        }
+        },
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Published as #18236. The canonical pull request is #18236."
       },
       "settledReviews": [
         {
@@ -149245,7 +149256,8 @@
           "label": "Published native PR #18236",
           "url": "https://github.com/gvisor/gvisor/pull/18236"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:buildbuddy-filecache-scan-missing-entry",
@@ -150055,8 +150067,8 @@
       "title": "Give boot tests fixture-owned standard streams",
       "url": "https://github.com/google/gvisor/pull/18235",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-08T05:32:39.066Z",
+      "status": "closed",
+      "updatedAt": "2026-12-15T14:14:16.386744+00:00",
       "summary": "DCO and First Pass pass. Etienne’s native review request is verified for the boot fixture change, alongside the existing requests.",
       "evidence": [
         {
@@ -150081,8 +150093,8 @@
           "owner": "root",
           "recordedAt": "2026-12-05T13:20:11.928033+00:00"
         },
-        "nextAction": "Follow review and landing, then recheck the shared-slice qualification dependency separately from timing isolation.",
-        "recheckCondition": "New review, changed native gate or a merge.",
+        "nextAction": "Keep closed unless the descriptor failure recurs.",
+        "recheckCondition": "The affected boot tests reproduce the descriptor failure after 193517736.",
         "qualificationScope": "Reuse prior exact approved source qualification only; no new CI outcome inferred from delivery.",
         "latestNativeMilestone": {
           "head": "e30c98f090d29e1d897c430048a53584e19f2907",
@@ -150097,9 +150109,14 @@
           "job": "https://buildkite.com/gvisor/first-pass/builds/4062#01a2465b-af92-497b-a1f2-723cb037862b",
           "result": "boot_test PASS fresh 2.2 seconds"
         },
-        "observedAt": "2026-12-08T05:32:39.066Z",
-        "disposition": "DCO and First Pass pass. Etienne’s native review request is verified for the boot fixture change, alongside the existing requests."
-      }
+        "observedAt": "2026-12-15T14:14:16.386744+00:00",
+        "disposition": "Ryan closed #18235 after #18294 fixed the test that inadvertently closed stdin. #18294 merged as 193517736.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18235#issuecomment-7563968459",
+          "https://github.com/gvisor/gvisor/pull/18294"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:18236",
