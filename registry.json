@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:41:23.958593+00:00",
+    "updatedAt": "2026-12-15T16:44:43.734933+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91248,11 +91248,11 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/tcp-timeout-and-close-timer-locks",
-      "head": "fb633837a2025a79aaf16944dbc20a9d83803c7b",
+      "head": "9ba33026e48adc84631583c8781309a0e4ae7891",
       "url": "https://github.com/google/gvisor/pull/17046",
       "title": "Check locking for TCP timeout options and close timers",
-      "status": "open",
-      "updatedAt": "2026-12-08T22:04:22.849582+00:00",
+      "status": "Rebased with approvals preserved",
+      "updatedAt": "2026-12-15T16:44:43.734933+00:00",
       "summary": "Socket option calls take the endpoint mutex when changing the user timeout, deferred accept interval, or FIN-WAIT-2 linger timeout. The handshake, retransmission and close paths read them under the same lock.",
       "evidence": [
         {
@@ -91297,13 +91297,15 @@
         }
       ],
       "followup": {
-        "sourceHead": "fb633837a2025a79aaf16944dbc20a9d83803c7b",
+        "sourceHead": "9ba33026e48adc84631583c8781309a0e4ae7891",
         "owner": "root",
-        "nextAction": "Follow the main pipeline and Parth’s native review request.",
+        "nextAction": "Follow First Pass 5948 and the existing Parth and Ayush review requests.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "Main pipeline completion or a review event.",
+        "observedAt": "2026-12-15T16:44:43.487304+00:00",
+        "recheckCondition": "First Pass or native review state changes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7742456095",
+          "https://buildkite.com/gvisor/first-pass/builds/5948",
           "https://github.com/gvisor/gvisor/pull/17046",
           "https://github.com/tamird/gvisor/commit/f6e341d0b9ad32e924c88e863c00258982fc221e",
           "https://github.com/tamird/gvisor/commit/ff70bb3ca122e9a4aa0f94b7b2979d0a0607cc0f",
@@ -91388,7 +91390,8 @@
           }
         ],
         "stage": "First Pass passed after the equivalent rebase. Main pipeline was pending.",
-        "curatedAt": "2026-12-08T22:04:22.849582+00:00"
+        "curatedAt": "2026-12-08T22:04:22.849582+00:00",
+        "disposition": "GitHub performed a native rebase with the expected old head. Range diff confirmed an unchanged patch. Native readback shows APPROVED and retains the existing auto-merge request."
       },
       "dcoAmendment": {
         "oldHead": "f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -91411,7 +91414,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      }
+      },
+      "reviewDecision": "APPROVED"
     },
     {
       "id": "pr:17047",
