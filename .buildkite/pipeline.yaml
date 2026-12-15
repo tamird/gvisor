@@ -112,7 +112,12 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":speedboat: Compile runsc-plugin-stack (AMD64)"
-    command: make runsc-plugin-stack
+    command: >-
+      bazel build --color=no --curses=no
+      $${BAZEL_REMOTE_CACHE:-} $${BAZEL_OPTIONS:-} --remote_download_outputs=minimal
+      -- //runsc:runsc-plugin-stack-build
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "amd64"
       queue: "default"
