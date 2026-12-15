@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:07:56.622796+00:00",
+    "updatedAt": "2026-12-15T23:14:38.678781+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154824,6 +154824,50 @@
         }
       ],
       "updatedAt": "2026-12-15T22:53:40.580401+00:00"
+    },
+    {
+      "id": "branch:first-pass-unit-build-tests-only",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/first-pass-unit-build-tests-only",
+      "head": "826bab076d3d5794c96b8a2e802da55cc931afe8",
+      "url": "https://github.com/tamird/gvisor/commit/826bab076",
+      "group": "bazel",
+      "title": "Build only test dependencies in First Pass unit tests",
+      "status": "Ready for source review",
+      "summary": "Append --build_tests_only to the existing cgroup-v2 unit command. Keep direct compiler coverage in the existing continuous wildcard build.",
+      "contributorReview": {
+        "title": "Review the First Pass unit build scope",
+        "summary": "One-line change. Both selections include all 379 executed-test candidates on the LLVM trial; build roots drop from 1,976 to 379.",
+        "body": "Three KVM test binaries were built but excluded from execution before the change. Their test jobs and the continuous compiler lane are unchanged. Make dry-run and YAML checks passed. Independent review found no blocker. The First Pass runtime effect remains unmeasured.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "826bab076d3d5794c96b8a2e802da55cc931afe8",
+        "url": "https://github.com/tamird/gvisor/commit/826bab076",
+        "requestedAt": "2026-12-15T23:14:38.678781+00:00"
+      },
+      "links": [
+        {
+          "label": "Configured target comparison",
+          "url": "https://app.buildbuddy.io/invocation/a35ea294-06e7-46d6-9399-5f35d1a1398c"
+        },
+        {
+          "label": "LLVM First Pass timeouts",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6064"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "826bab076d3d5794c96b8a2e802da55cc931afe8",
+        "stage": "Publication review",
+        "nextAction": "Review the exact one-line patch and its compile-coverage tradeoff.",
+        "recheckCondition": "Source approval.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/a35ea294-06e7-46d6-9399-5f35d1a1398c",
+          "https://buildkite.com/gvisor/first-pass/builds/6064"
+        ]
+      },
+      "updatedAt": "2026-12-15T23:14:38.678781+00:00"
     }
   ],
   "edges": [
