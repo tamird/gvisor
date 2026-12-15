@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:34:44.138632+00:00",
+    "updatedAt": "2026-12-15T19:38:14.715777+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,15 +563,15 @@
       "group": "bazel",
       "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T19:24:13.945443+00:00",
+      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Both correctness modes and save/restore passed on the LLVM overlay. Exact staged analysis excludes only lockdep when using an external binary. Both Make invocations and pinned formatting passed. Historical First Pass ordinary shards peaked at 20.8 minutes and main lockdep at 6.3, against a 55-minute First Pass limit. Combined full CI duration remains unmeasured.",
-        "nextAction": "Review df8f78424 for amendment. Watch actual combined CI and continue the unit-lane conversion separately.",
-        "recheckCondition": "Exact amendment approval or changed CI evidence.",
+        "nextAction": "Review ecc83bc7c for the PR amendment.",
+        "recheckCondition": "Exact amendment approval or new native feedback.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
           "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
@@ -590,14 +590,14 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "df8f78424ecd1fe2510a4b3aaba381d01c94040d",
+        "head": "ecc83bc7c2d80d2f2122f5d86661f618bd20f016",
         "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
-        "url": "https://github.com/tamird/gvisor/commit/df8f78424",
-        "reviewCommand": "git range-diff 69d151d2f^! df8f78424^!",
-        "requestedAt": "2026-12-15T19:24:13.468Z",
+        "url": "https://github.com/tamird/gvisor/commit/ecc83bc7c",
+        "reviewCommand": "git range-diff 69d151d2f^! ecc83bc7c^!",
+        "requestedAt": "2026-12-15T19:38:14.171Z",
         "title": "Amend #18680 to run both syscall modes in the normal Bazel graph",
-        "summary": "Keep native and performance tests uninstrumented. Select both correctness modes from the usual target patterns and exclude lockdep only when an external runtime replaces the built binary.",
-        "body": "Ordinary and lockdep signalfd passed together with and without save/restore. Configured analysis and Make dry runs checked staged selection. Pinned Buildifier and independent review passed. Recent ordinary First Pass shards peaked at 20.8 minutes and main lockdep at 6.3; the full combined lane is unmeasured."
+        "summary": "Document why staged binaries make lockdep targets incompatible.",
+        "body": "Only documentation changed after the ordinary and save/restore smokes and exact staged selection checks. The external runtime replaces the instrumented runfiles binaries. Full combined CI duration remains unmeasured."
       }
     },
     {
@@ -54081,7 +54081,7 @@
       "number": 16590,
       "group": "bazel",
       "ref": "review/seccomp-generator-templates",
-      "head": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
+      "head": "918a3afe75ba9b50affda42ac73b4a925a50bf38",
       "title": "Generate seccomp program loaders without a shell",
       "url": "https://github.com/google/gvisor/pull/16590",
       "evidence": [
@@ -54118,8 +54118,8 @@
           "url": "https://app.buildbuddy.io/invocation/ac6766ce-ae1d-4007-aca1-5c4a148fd244"
         }
       ],
-      "updatedAt": "2026-12-15T19:01:34.932679+00:00",
-      "status": "open",
+      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "status": "Amendment published; re-review requested",
       "summary": "Tamir confirmed the rebase to Etienne.\n\nEtienne requested a rebase. The updated head 05cb2e390 applies to deb6b3ea1.\n\nBazel expands a small loader file instead of copying the generator and editing Go sources with shell tools. All eight loader actions matched their expected files; the AMD64 usage test compared both generated filters against freshly compiled BPF. The separate action that runs the generator is unchanged.\n\nIn matched optimized builds, all nine executables per architecture were byte-identical. The original loader for one filter invoked grep 366 times. Across each release build the number of observed grep invocations fell from 1,964 to four on AMD64 and from 2,012 to four on ARM64.\n\nAll 14 pairs of generator outputs matched across AMD64 and ARM64 when comparing #17317 alone with #17317 plus this change. The two empty fastbuild stubs still use the host marker. This comparison covered generator output only. The full Go export was not run.",
       "refinement": {
         "before": {
@@ -54132,10 +54132,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
+        "sourceHead": "918a3afe75ba9b50affda42ac73b4a925a50bf38",
         "observedAt": "2026-12-08T09:24:56.641Z",
-        "disposition": "First Pass 4430 passed on the published rebase. DCO is green and Etienne’s approval remains; fvoznika is requested.",
-        "nextAction": "Root follows the remaining native review and delivery.",
+        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
+        "nextAction": "Follow exact-head CI and Ryan’s review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16590#issuecomment-6766521802",
           "https://github.com/google/gvisor/pull/16590#issuecomment-6758509238",
@@ -54178,7 +54178,7 @@
           "https://github.com/gvisor/gvisor/pull/16590#issuecomment-7510349944"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Reviewer response, changed head, or import.",
+        "recheckCondition": "Native CI or review status changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -54242,6 +54242,21 @@
           "outcome": "answered-separately",
           "at": "2026-11-10T11:48:49Z",
           "title": "Tamir confirmed the rebase to Etienne"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "a3f7bebafbb1da55bcbec441e4c4c84c3da57a00",
+          "baseHead": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
+          "url": "https://github.com/tamird/gvisor/commit/a3f7bebaf",
+          "reviewCommand": "git range-diff 947ebd152^! a3f7bebaf^!",
+          "requestedAt": "2026-12-15T19:01:34.444Z",
+          "title": "Amend #16590 to address Ryan’s review",
+          "summary": "Rename the generator source label and explain what the program loader returns.",
+          "body": "Independent review and diff checks passed. The rename preserves all rule inputs, and the Go template differs only in comments. Existing CI passed on the public head.",
+          "outcome": "posted",
+          "at": "2026-12-15T19:38:14.715777+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16590#discussion_r4935598731"
         }
       ],
       "dcoAmendment": {
@@ -54265,18 +54280,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Agent"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "a3f7bebafbb1da55bcbec441e4c4c84c3da57a00",
-        "baseHead": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
-        "url": "https://github.com/tamird/gvisor/commit/a3f7bebaf",
-        "reviewCommand": "git range-diff 947ebd152^! a3f7bebaf^!",
-        "requestedAt": "2026-12-15T19:01:34.444Z",
-        "title": "Amend #16590 to address Ryan’s review",
-        "summary": "Rename the generator source label and explain what the program loader returns.",
-        "body": "Independent review and diff checks passed. The rename preserves all rule inputs, and the Go template differs only in comments. Existing CI passed on the public head."
       }
     },
     {
@@ -153896,19 +153899,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "2f15e25b528d9863043c14549d0655772f8b7439",
+      "head": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:15:33.883478+00:00",
+      "status": "Amendment published; re-review requested",
+      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
+        "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "Runtime Go 1.22, Moby and runsc-race built. Moby’s runner retains its original path. Three dependency and NoGo checks passed from cache. Pinned Buildifier and independent review passed. Qualification includes the musl mirror overlay. First Pass on the public head remains red.",
-        "nextAction": "Review 59ade8658 for #18648. After approval, update the PR and reply to Ryan.",
-        "recheckCondition": "Exact amendment approval or new native review.",
+        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
+        "nextAction": "Follow exact-head CI and Ryan’s review.",
+        "recheckCondition": "Native CI or review status changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/13818ffb-4602-40ba-8c9b-229dd89755a4",
           "https://app.buildbuddy.io/invocation/94109305-f640-4bff-a154-0f6e227caf96",
@@ -153981,20 +153984,23 @@
           "outcome": "published",
           "at": "2026-12-15T11:49:43.297Z",
           "note": "Verified public amended head 2f15e25b5 and DCO success."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "59ade8658c385874ec2c7726b30b9dc8fe169f61",
+          "baseHead": "2f15e25b528d9863043c14549d0655772f8b7439",
+          "url": "https://github.com/tamird/gvisor/commit/59ade8658",
+          "reviewCommand": "git range-diff 2f15e25b5^! 59ade8658^!",
+          "requestedAt": "2026-12-15T19:15:33.304Z",
+          "title": "Amend #18648 to preserve static Go executable paths",
+          "summary": "Apply the musl transition to the Go executable rule and remove redundant aspect forwarding and sidecar linker configuration.",
+          "body": "Runtime Go 1.22, Moby and runsc-race built with the musl mirror overlay. Configured analysis verified the Moby runner path. Cached dependency and NoGo checks, pinned Buildifier and independent review passed.",
+          "outcome": "posted",
+          "at": "2026-12-15T19:38:14.715777+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "59ade8658c385874ec2c7726b30b9dc8fe169f61",
-        "baseHead": "2f15e25b528d9863043c14549d0655772f8b7439",
-        "url": "https://github.com/tamird/gvisor/commit/59ade8658",
-        "reviewCommand": "git range-diff 2f15e25b5^! 59ade8658^!",
-        "requestedAt": "2026-12-15T19:15:33.304Z",
-        "title": "Amend #18648 to preserve static Go executable paths",
-        "summary": "Apply the musl transition to the Go executable rule and remove redundant aspect forwarding and sidecar linker configuration.",
-        "body": "Runtime Go 1.22, Moby and runsc-race built with the musl mirror overlay. Configured analysis verified the Moby runner path. Cached dependency and NoGo checks, pinned Buildifier and independent review passed."
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -154604,7 +154610,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Review 23e2c84ea to amend #18689.",
+        "nextAction": "Review 1228a3869 for the PR amendment.",
         "recheckCondition": "Exact amendment approval or new native feedback.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -154616,18 +154622,18 @@
           "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
         ]
       },
-      "updatedAt": "2026-12-15T19:26:31.342285+00:00",
+      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "23e2c84ea0aa5a5a02d38447d05a3f7c244da589",
+        "head": "1228a3869e7f1862731c1503333bb0d3c74af91d",
         "baseHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "url": "https://github.com/tamird/gvisor/commit/23e2c84ea",
-        "reviewCommand": "git range-diff 879b85497^! 23e2c84ea^!",
-        "requestedAt": "2026-12-15T19:26:30.795Z",
-        "title": "Amend #18689 to keep the existing BigQuery version",
-        "summary": "Keep BigQuery v1.44.0 in the Go manifest and restore the corresponding catalog records.",
-        "body": "Bazel resolves BigQuery v1.44.0. BigQuery and the Linux shim built, and all 229 dependencies passed the existing license policy. Independent review found no blocking issues."
+        "url": "https://github.com/tamird/gvisor/commit/1228a3869",
+        "reviewCommand": "git range-diff 879b85497^! 1228a3869^!",
+        "requestedAt": "2026-12-15T19:38:14.171Z",
+        "title": "Amend #18689 to retain BigQuery v1.44.0",
+        "summary": "Cited the two dependency manifests and explained Arrow’s license-audit failure.",
+        "body": "Only the Go module comment and commit message changed after the passing 229-entry audit. The commit cites Arrow’s bundled notices and describes why this upgrade keeps the prior BigQuery release."
       }
     },
     {
@@ -154660,34 +154666,39 @@
       "number": 18682,
       "url": "https://github.com/google/gvisor/pull/18682",
       "group": "bazel",
-      "status": "Contributor review pending",
+      "status": "Amendment published; re-review requested",
       "title": "Bound memory in the readv truncation test",
-      "head": "df66db9b02bcca91580ae6507038acc481340559",
+      "head": "8167934bba80bfc898267222553c35786c561637",
       "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
       "followup": {
         "owner": "root",
-        "sourceHead": "df66db9b02bcca91580ae6507038acc481340559",
-        "disposition": "Focused native Linux and systrap shared readv targets passed with identical test source on the declared LLVM overlay. Independent review found no issues.",
-        "nextAction": "Tamir reviews cb27d7060. After approval, publish it and reply to Ryan.",
-        "recheckCondition": "Exact amendment approval or new native review.",
+        "sourceHead": "8167934bba80bfc898267222553c35786c561637",
+        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
+        "nextAction": "Follow exact-head CI and Ryan’s review.",
+        "recheckCondition": "Native CI or review status changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18682#discussion_r4934978986",
           "https://github.com/tamird/gvisor/commit/cb27d7060"
         ]
       },
-      "updatedAt": "2026-12-15T19:02:27.855293+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "cb27d70602c9ae9c45ab41619f35047100c19282",
-        "baseHead": "df66db9b02bcca91580ae6507038acc481340559",
-        "url": "https://github.com/tamird/gvisor/commit/cb27d7060",
-        "reviewCommand": "git range-diff df66db9b0^! cb27d7060^!",
-        "requestedAt": "2026-12-15T19:02:27.314Z",
-        "title": "Amend #18682 to reuse GenerateIovecs",
-        "summary": "Use the existing helper for the overlapping prefix and retain both distinct tail entries.",
-        "body": "Native Linux and systrap shared readv targets passed on the declared LLVM overlay: https://app.buildbuddy.io/invocation/6ba08473-8d31-4e0b-b0e7-c99340a2aa1b. Independent review found no issues."
-      }
+      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "cb27d70602c9ae9c45ab41619f35047100c19282",
+          "baseHead": "df66db9b02bcca91580ae6507038acc481340559",
+          "url": "https://github.com/tamird/gvisor/commit/cb27d7060",
+          "reviewCommand": "git range-diff df66db9b0^! cb27d7060^!",
+          "requestedAt": "2026-12-15T19:02:27.314Z",
+          "title": "Amend #18682 to reuse GenerateIovecs",
+          "summary": "Use the existing helper for the overlapping prefix and retain both distinct tail entries.",
+          "body": "Native Linux and systrap shared readv targets passed on the declared LLVM overlay: https://app.buildbuddy.io/invocation/6ba08473-8d31-4e0b-b0e7-c99340a2aa1b. Independent review found no issues.",
+          "outcome": "posted",
+          "at": "2026-12-15T19:38:14.715777+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18682#discussion_r4935598758"
+        }
+      ]
     }
   ],
   "edges": [
