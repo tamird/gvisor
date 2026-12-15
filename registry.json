@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:58:09.087705+00:00",
+    "updatedAt": "2026-12-15T19:01:34.932679+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -54080,7 +54080,7 @@
       "number": 16590,
       "group": "bazel",
       "ref": "review/seccomp-generator-templates",
-      "head": "695aca183de5b9c736a8f1bb7a2a80b65f894c1c",
+      "head": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
       "title": "Generate seccomp program loaders without a shell",
       "url": "https://github.com/google/gvisor/pull/16590",
       "evidence": [
@@ -54117,7 +54117,7 @@
           "url": "https://app.buildbuddy.io/invocation/ac6766ce-ae1d-4007-aca1-5c4a148fd244"
         }
       ],
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-15T19:01:34.932679+00:00",
       "status": "open",
       "summary": "Tamir confirmed the rebase to Etienne.\n\nEtienne requested a rebase. The updated head 05cb2e390 applies to deb6b3ea1.\n\nBazel expands a small loader file instead of copying the generator and editing Go sources with shell tools. All eight loader actions matched their expected files; the AMD64 usage test compared both generated filters against freshly compiled BPF. The separate action that runs the generator is unchanged.\n\nIn matched optimized builds, all nine executables per architecture were byte-identical. The original loader for one filter invoked grep 366 times. Across each release build the number of observed grep invocations fell from 1,964 to four on AMD64 and from 2,012 to four on ARM64.\n\nAll 14 pairs of generator outputs matched across AMD64 and ARM64 when comparing #17317 alone with #17317 plus this change. The two empty fastbuild stubs still use the host marker. This comparison covered generator output only. The full Go export was not run.",
       "refinement": {
@@ -54264,6 +54264,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Agent"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "a3f7bebafbb1da55bcbec441e4c4c84c3da57a00",
+        "baseHead": "947ebd152d95c07596e2893dcc42e2e5a2daaa3e",
+        "url": "https://github.com/tamird/gvisor/commit/a3f7bebaf",
+        "reviewCommand": "git range-diff 947ebd152^! a3f7bebaf^!",
+        "requestedAt": "2026-12-15T19:01:34.444Z",
+        "title": "Amend #16590 to address Ryan’s review",
+        "summary": "Rename the generator source label and explain what the program loader returns.",
+        "body": "Independent review and diff checks passed. The rename preserves all rule inputs, and the Go template differs only in comments. Existing CI passed on the public head."
       }
     },
     {
