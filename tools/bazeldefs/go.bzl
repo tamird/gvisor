@@ -2,8 +2,9 @@
 
 load("@bazel_gazelle//:def.bzl", _gazelle = "gazelle")
 load("@bazel_lib//lib:run_binary.bzl", _run_binary = "run_binary")
-load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_binary = "go_binary", _go_context = "go_context", _go_library = "go_library", _go_path = "go_path", _go_reset_target = "go_reset_target", _go_rule = "go_rule", _go_test = "go_test")
+load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_binary = "go_binary", _go_cross_binary = "go_cross_binary", _go_context = "go_context", _go_library = "go_library", _go_path = "go_path", _go_reset_target = "go_reset_target", _go_rule = "go_rule", _go_test = "go_test")
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
+load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools/bazeldefs:defs.bzl", "select_arch", "select_system")
 
 gazelle = _gazelle
@@ -66,13 +67,28 @@ def go_proto_library(name, **kwargs):
 def go_grpc_and_proto_libraries(name, **kwargs):
     _go_proto_or_grpc_library(_go_grpc_library, name, **kwargs)
 
-def go_binary(name, static = False, pure = False, x_defs = None, **kwargs):
+# The GNU sysroot supplies shared libc only. Static binaries that use cgo
+# need the musl sysroot. The rule's caller still chooses the architecture.
+_STATIC_GO_PLATFORM = select({
+    Label("//tools/bazeldefs:amd64"): Label("@llvm//platforms:linux_x86_64_musl"),
+    Label("//tools/bazeldefs:arm64"): Label("@llvm//platforms:linux_aarch64_musl"),
+})
+
+_static_go_test = with_cfg(_go_test).set(
+    "platforms",
+    select({
+        Label("//tools/bazeldefs:amd64"): [Label("@llvm//platforms:linux_x86_64_musl")],
+        Label("//tools/bazeldefs:arm64"): [Label("@llvm//platforms:linux_aarch64_musl")],
+    }),
+).build()[0]
+
+def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
     """Build a go binary.
 
     Args:
         name: name of the target.
         static: build a static binary.
-        pure: build without cgo.
+        pure: disable cgo if True, require cgo if False, or use the default.
         x_defs: additional definitions.
         **kwargs: rest of the arguments are passed to _go_binary.
     """
@@ -82,8 +98,8 @@ def go_binary(name, static = False, pure = False, x_defs = None, **kwargs):
 
     if static:
         kwargs["static"] = "on"
-    if pure:
-        kwargs["pure"] = "on"
+    if pure != None:
+        kwargs["pure"] = "on" if pure else "off"
     gc_goopts = select({
         "//conditions:default": kwargs.pop("gc_goopts", []),
         "//tools:debug": kwargs.pop("gc_goopts", []) + ["-N", "-l"],
@@ -96,12 +112,34 @@ def go_binary(name, static = False, pure = False, x_defs = None, **kwargs):
         "//tools:lockdep": ["lockdep"],
         "//conditions:default": [],
     })
-    _go_binary(
-        name = name,
-        x_defs = x_defs,
-        gc_goopts = gc_goopts,
-        **kwargs
-    )
+    if static and pure != True:
+        binary = name + "_musl_binary"
+        target_tags = kwargs.pop("tags", [])
+        target_visibility = kwargs.pop("visibility", None)
+        _go_binary(
+            name = binary,
+            x_defs = x_defs,
+            gc_goopts = gc_goopts,
+            # Wildcard builds must enter through the musl transition.
+            tags = target_tags + ["manual"],
+            visibility = ["//visibility:private"],
+            **kwargs
+        )
+        _go_cross_binary(
+            name = name,
+            target = ":" + binary,
+            platform = _STATIC_GO_PLATFORM,
+            tags = target_tags,
+            testonly = kwargs.get("testonly"),
+            visibility = target_visibility,
+        )
+    else:
+        _go_binary(
+            name = name,
+            x_defs = x_defs,
+            gc_goopts = gc_goopts,
+            **kwargs
+        )
 
 def go_importpath(target):
     """Returns the importpath for the target."""
@@ -207,7 +245,8 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         "//tools:lockdep": ["lockdep"],
         "//conditions:default": [],
     })
-    _go_test(
+    test_rule = _static_go_test if static and not pure else _go_test
+    test_rule(
         name = name,
         **kwargs
     )
