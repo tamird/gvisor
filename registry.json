@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:53:25.950640+00:00",
+    "updatedAt": "2026-12-15T16:54:49.384919+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154400,34 +154400,40 @@
       "repo": "tamird/gvisor",
       "ref": "proposal/bazel-webhook-image",
       "head": "fe6828a2ff8317a93185332db1e6df3ac7490470",
-      "url": "https://github.com/tamird/gvisor/commit/fe6828a2f",
+      "url": "https://github.com/gvisor/gvisor/pull/16963",
       "title": "Build the webhook image with Bazel",
       "group": "bazel",
-      "status": "Ready for source review",
+      "status": "Superseded by #16963",
       "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
-      "updatedAt": "2026-12-15T16:16:21.480719+00:00",
+      "updatedAt": "2026-12-15T16:54:49.384919+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "fe6828a2ff8317a93185332db1e6df3ac7490470",
-        "observedAt": "2026-12-15T16:16:21.480719+00:00",
-        "disposition": "AMD64 BuildBuddy verified the executable-only archive, its entry point, and its custom tag. Manifest generation accepted a versioned tag and rejected missing and latest tags. The final revision changes only the usage example.",
-        "nextAction": "Open the standalone gVisor PR after source approval.",
-        "recheckCondition": "Contributor decision or new upstream overlap.",
+        "observedAt": "2026-12-15T16:54:49.149254+00:00",
+        "disposition": "#16963 already replaces the Docker importer and verifies the published manifest against the current build. Retired the duplicate review ask.",
+        "nextAction": "Follow #16963 through landing. Reuse the existing Linux archive result where applicable.",
+        "recheckCondition": "Native #16963 review, head, or merge changes.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16963",
           "https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
           "https://github.com/tamird/gvisor/commit/fe6828a2f"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "fe6828a2ff8317a93185332db1e6df3ac7490470",
-        "url": "https://github.com/tamird/gvisor/commit/fe6828a2f",
-        "title": "Open the Bazel webhook image PR",
-        "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
-        "body": "BuildBuddy verified the Linux amd64 archive. The manifest test verified versioned tags and rejection of untagged and latest images. Final revision changes only the usage example. Independent review completed. https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
-        "requestedAt": "2026-12-15T16:16:21.480719+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "fe6828a2ff8317a93185332db1e6df3ac7490470",
+          "url": "https://github.com/tamird/gvisor/commit/fe6828a2f",
+          "title": "Open the Bazel webhook image PR",
+          "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
+          "body": "BuildBuddy verified the Linux amd64 archive. The manifest test verified versioned tags and rejection of untagged and latest images. Final revision changes only the usage example. Independent review completed. https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
+          "requestedAt": "2026-12-15T16:16:21.480719+00:00",
+          "outcome": "superseded",
+          "settledAt": "2026-12-15T16:54:49.149254+00:00",
+          "note": "The existing approved #16963 covers the Bazel image and pins deployment to the published digest."
+        }
+      ]
     },
     {
       "id": "branch:bazel-website-image",
