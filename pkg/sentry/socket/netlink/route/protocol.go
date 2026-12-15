@@ -17,6 +17,7 @@ package route
 
 import (
 	"bytes"
+	"net/netip"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
 	"gvisor.dev/gvisor/pkg/context"
@@ -361,38 +362,12 @@ func (p *Protocol) AddAddrMessage(ms *nlmsg.MessageSet, typ uint16, idx int32, i
 	// TODO(gvisor.dev/issue/578): There are many more attributes.
 }
 
-// commonPrefixLen reports the length of the longest IP address prefix.
-// This is a simplified version from Golang's src/net/addrselect.go.
-func commonPrefixLen(a, b []byte) (cpl int) {
-	if len(a) != len(b) {
-		return 0
-	}
-
-	for len(a) > 0 {
-		if a[0] == b[0] {
-			cpl += 8
-			a = a[1:]
-			b = b[1:]
-			continue
-		}
-		bits := 8
-		ab, bb := a[0], b[0]
-		for {
-			ab >>= 1
-			bb >>= 1
-			bits--
-			if ab == bb {
-				cpl += bits
-				return
-			}
-		}
-	}
-	return
-}
-
-// fillRoute returns the Route using LPM algorithm. Refer to Linux's
-// net/ipv4/route.c:rt_fill_info().
+// fillRoute selects the longest matching IP prefix from the route dump.
 func fillRoute(routes []inet.Route, family uint8, addr []byte) (inet.Route, *syserr.Error) {
+	destination, ok := netip.AddrFromSlice(addr)
+	if !ok {
+		return inet.Route{}, syserr.ErrInvalidArgument
+	}
 	idx := -1    // Index of the Route rule to be returned.
 	idxDef := -1 // Index of the default route rule.
 	prefix := 0  // Current longest prefix.
@@ -406,14 +381,14 @@ func fillRoute(routes []inet.Route, family uint8, addr []byte) (inet.Route, *sys
 			continue
 		}
 
-		cpl := commonPrefixLen(addr, route.DstAddr)
-		if cpl < int(route.DstLen) {
+		bits := int(route.DstLen)
+		if bits <= prefix {
 			continue
 		}
-		cpl = int(route.DstLen)
-		if cpl > prefix {
+		network, ok := netip.AddrFromSlice(route.DstAddr)
+		if ok && netip.PrefixFrom(network, bits).Contains(destination) {
 			idx = i
-			prefix = cpl
+			prefix = bits
 		}
 	}
 	if idx == -1 {
