@@ -153671,6 +153671,42 @@
       }
     },
     {
+      "id": "branch:foreign-cc-external-toolchain-flags",
+      "type": "branch",
+      "repo": "tamird/rules_foreign_cc",
+      "ref": "proposal/external-toolchain-flags",
+      "head": "623eed1c8f75a1a7a9bfb867de079af9632e1ae7",
+      "url": "https://github.com/tamird/rules_foreign_cc/commit/623eed1c8",
+      "title": "Expose external C++ toolchain helpers",
+      "group": "rbe",
+      "status": "Ready for source review",
+      "summary": "Let Bazel actions that run Bundler share compiler feature selection, flag expansion and execution-root path handling with rules_foreign_cc.",
+      "updatedAt": "2026-12-15T15:22:08.835497+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "623eed1c8f75a1a7a9bfb867de079af9632e1ae7",
+        "observedAt": "2026-12-15T15:22:08.835497+00:00",
+        "disposition": "Independent review found no existing caller regressions. Public exports and documentation were moved to the supported entry point after review. Four existing Bazel flag tests passed. The website reproduced its archive with the equivalent helper implementations patched onto rules_foreign_cc 0.16.0.",
+        "nextAction": "Open the supplier PR after contributor approval.",
+        "recheckCondition": "Contributor decision or change to the upstream supplier base.",
+        "evidence": [
+          "https://github.com/tamird/rules_foreign_cc/commit/623eed1c8",
+          "https://app.buildbuddy.io/invocation/6148acaf-cbb7-4db9-833a-95f26f0ab293"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "623eed1c8f75a1a7a9bfb867de079af9632e1ae7",
+        "baseHead": "aa554e6002e686a95ef08d93f2f205c4d299c8e0",
+        "url": "https://github.com/tamird/rules_foreign_cc/commit/623eed1c8",
+        "title": "Review public C++ toolchain helpers for rules_foreign_cc",
+        "summary": "Let Bazel actions that run Bundler share compiler feature selection, flag expansion and execution-root path handling with rules_foreign_cc.",
+        "body": "Four existing supplier flag tests and build-script analysis passed. The gVisor website reproduced its archive with the equivalent helper implementations on 0.16.0. https://app.buildbuddy.io/invocation/6148acaf-cbb7-4db9-833a-95f26f0ab293",
+        "requestedAt": "2026-12-15T15:22:08.835497+00:00"
+      }
+    },
+    {
       "id": "branch:website-declared-libcurl",
       "type": "branch",
       "repo": "tamird/gvisor",
