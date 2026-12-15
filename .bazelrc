@@ -75,6 +75,10 @@ test:buildkite-test --build_event_json_file=.build_events.json
 test:buildkite-unit --config=buildkite-test --config=unit-tests
 test:buildkite-unit --test_env=CGROUPV2
 
+# Keep test results partitioned by host kernel and Buildkite shard.
+test:buildkite-syscalls --config=buildkite-test --cxxopt=-Werror
+test:buildkite-syscalls --test_env=HOST_KERNEL --test_env=PARTITION --test_env=TOTAL_PARTITIONS
+
 # Select the ordinary syscall tests used by public CI.
 test:syscalls-amd64 --test_tag_filters=-allsave,-runsc_slimvm
 # Select the AMD64 syscall tests run under lockdep (gVisor platforms only,
