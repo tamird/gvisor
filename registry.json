@@ -8950,8 +8950,8 @@
           "owner": "root",
           "sourceHead": "c352ad71d4e6cd0ec163e6f7a46f956e819ac09e",
           "disposition": "The larger coordinator completed the keep-going build in 303 seconds without the previous heap failure. RSEQ linked after the fixture and LLVM changes. The only reported action failure was tools:go_cover_toolchain invoking undeclared patch. The existing rules_go coverage PR deletes that genrule; its integrated overlay is under focused validation.",
-          "nextAction": "Qualify all four coverage binaries on the existing #16507 overlay before repeating Build everything. Preserve the production lane until the source prerequisites land.",
-          "recheckCondition": "Coverage build on de6b8e579b finishes.",
+          "nextAction": "The first #16507 overlay failed analysis because with_cfg nested the coverage wrapper around the static musl wrapper. dcacb03101 combines those settings in one transition. Follow the corrected four-binary build before repeating Build everything.",
+          "recheckCondition": "Coverage invocation b9918c92-8526-4ed7-b4d3-cbc7cfd6c581 finishes.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/dce3cf11-e352-4aab-858b-dd5e691c1252",
             "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca",
@@ -8959,7 +8959,10 @@
             "https://app.buildbuddy.io/invocation/fc7993ea-c5be-45bf-a818-95ee239f8d65",
             "https://app.buildbuddy.io/invocation/a3968ce8-424d-4033-aa80-5f39a7fe4654",
             "https://github.com/gvisor/gvisor/pull/16507",
-            "https://github.com/tamird/gvisor/commit/de6b8e579b"
+            "https://github.com/tamird/gvisor/commit/de6b8e579b",
+            "https://app.buildbuddy.io/invocation/c0536de8-c9d5-488f-8eb3-274ad4e4fe35",
+            "https://github.com/tamird/gvisor/commit/dcacb03101",
+            "https://app.buildbuddy.io/invocation/b9918c92-8526-4ed7-b4d3-cbc7cfd6c581"
           ]
         },
         "rseqFixtureCompile": {
