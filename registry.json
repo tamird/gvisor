@@ -186,71 +186,92 @@
   ],
   "nodes": [
     {
-      "id": "branch:root-restore-systemd-scope",
+      "id": "branch:merged-review-followups",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/root-restore-systemd-scope",
-      "head": "113ad590359fa49fe78703d347bd1c2702f18d22",
-      "title": "Restore the root test process after rejoining a systemd scope",
-      "url": "https://github.com/tamird/gvisor/commit/113ad590359fa49fe78703d347bd1c2702f18d22",
+      "ref": "proposal/merged-review-followups",
+      "head": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
+      "title": "Address remaining feedback from merged pull requests",
+      "url": "https://github.com/tamird/gvisor/compare/b0425522a...fd8a0b786",
       "group": "bazel",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T06:10:31.090285+00:00",
-      "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+      "summary": "Four commits address outstanding source findings from #17544, #17195, #18280 and #16844. The audit covered all 568 merged PRs and examined 48 unresolved inline threads.",
+      "updatedAt": "2026-12-15T11:02:27.106Z",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "113ad590359fa49fe78703d347bd1c2702f18d22",
-        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
-        "url": "https://github.com/tamird/gvisor/commit/113ad590359fa49fe78703d347bd1c2702f18d22",
-        "title": "Restore the root test process after rejoining a systemd scope",
-        "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
-        "requestedAt": "2026-12-15T06:10:31.090285+00:00",
-        "body": "The full native AMD64 systemd/cgroup-v2 Bazel root suite passed, including both Docker posture tests and the rejoin case. The tested patch matches the proposal, apart from the existing license-header normalization in the edited file. Four independent reviewers cleared the cleanup. The cgroup-v1 case skipped."
+        "head": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/compare/b0425522a...fd8a0b786",
+        "title": "Address remaining feedback from merged pull requests",
+        "summary": "Four commits address outstanding source findings from #17544, #17195, #18280 and #16844. The audit covered all 568 merged PRs and examined 48 unresolved inline threads.",
+        "body": "TCP, cgroup2fs and futex passed with lockdep. The container test built with hermetic LLVM. Goimports and independent review passed. The KVM restore test was compiled only. The historical #17195 benchmark figures remained pre-netip at merge.",
+        "requestedAt": "2026-12-15T11:02:27.106Z"
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "113ad590359fa49fe78703d347bd1c2702f18d22",
-        "observedAt": "2026-12-15T06:10:31.090285+00:00",
-        "disposition": "Verified the standalone patch against the passing integrated systemd run.",
-        "nextAction": "Open the standalone PR with DCO after contributor review.",
-        "recheckCondition": "Contributor review or a substantive base change.",
+        "sourceHead": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
+        "observedAt": "2026-12-15T11:02:27.106Z",
+        "disposition": "TCP, cgroup2fs and futex passed with lockdep. The container test built with hermetic LLVM. Goimports and independent review passed. The KVM restore test was compiled only. The historical #17195 benchmark figures remained pre-netip at merge.",
+        "nextAction": "Open one upstream PR after contributor review.",
+        "recheckCondition": "Contributor decision.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/49474860818"
+          "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
+          "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b",
+          "https://app.buildbuddy.io/invocation/b7ea9000-92d5-46df-bbfb-47697b6e1364"
         ]
       }
     },
     {
-      "id": "branch:bazel-ubuntu-trusty-image",
-      "type": "branch",
-      "repo": "tamird/gvisor",
-      "ref": "review/bazel-ubuntu-trusty-image",
-      "head": "0121d714ec3dadd2c379241ad166ba9900192938",
-      "title": "Build the Ubuntu test image with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/0121d714ec3dadd2c379241ad166ba9900192938",
+      "id": "pr:18676",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18676,
+      "head": "edea721fcd421e859fef620b237fe2a8857529e0",
+      "title": "Backport the hermetic LLVM musl archive mirrors",
+      "url": "https://github.com/google/gvisor/pull/18676",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T05:00:35.488649+00:00",
-      "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "0121d714ec3dadd2c379241ad166ba9900192938",
-        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
-        "url": "https://github.com/tamird/gvisor/commit/0121d714ec3dadd2c379241ad166ba9900192938",
-        "title": "Build the Ubuntu test image with Bazel",
-        "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
-        "body": "Both architecture archives built, retain the original root filesystem layers and provide the same local tag. The AMD64 archive loaded and ran /bin/true on the isolated BuildBuddy Docker worker without network. The existing Make image targets retain their archive loading path.",
-        "requestedAt": "2026-12-15T05:00:35.488649+00:00"
-      },
+      "status": "Published; public CI and review pending",
+      "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
+      "updatedAt": "2026-12-15T11:00:03.726Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "0121d714ec3dadd2c379241ad166ba9900192938",
-        "observedAt": "2026-12-15T05:00:35.488649+00:00",
-        "disposition": "Verified AMD64 and ARM64 archives against Ubuntu's pinned source manifests. Actual AMD64 Docker load and execution passed. The worker preflight supplies Docker cgroupfs v2 but no registered runsc runtime or systemd; that remains a separate root-suite dependency.",
-        "nextAction": "Open the standalone PR with DCO after contributor review. Reuse the archive with the existing Bazel Alpine archive for the root suite.",
-        "recheckCondition": "Contributor review or a substantive dependency change.",
+        "sourceHead": "edea721fcd421e859fef620b237fe2a8857529e0",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18676.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18676",
+          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
+          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
+          "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
+          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
+          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
+        ]
+      }
+    },
+    {
+      "id": "pr:18677",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18677,
+      "head": "eca26b910211d81ca64294d86f2cd6aaee237d95",
+      "title": "Build the Ubuntu test image with Bazel",
+      "url": "https://github.com/google/gvisor/pull/18677",
+      "group": "bazel",
+      "status": "Published; public CI and review pending",
+      "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
+      "updatedAt": "2026-12-15T11:00:03.726Z",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "eca26b910211d81ca64294d86f2cd6aaee237d95",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18677.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18677",
           "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
           "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
           "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
@@ -259,43 +280,194 @@
       }
     },
     {
+      "id": "pr:18678",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18678,
+      "head": "810676f4b5613de57c7af7b71709384d54cee230",
+      "title": "Restore the root test process after rejoining a systemd scope",
+      "url": "https://github.com/google/gvisor/pull/18678",
+      "group": "bazel",
+      "status": "Published; public CI and review pending",
+      "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+      "updatedAt": "2026-12-15T11:00:03.726Z",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "810676f4b5613de57c7af7b71709384d54cee230",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18678.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18678",
+          "https://github.com/tamird/gvisor/actions/runs/49474860818"
+        ]
+      }
+    },
+    {
+      "id": "branch:lockdep-smoke-matrix",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/lockdep-smoke-matrix",
+      "head": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
+      "title": "Exercise both lockdep modes in one Bazel invocation",
+      "url": "https://github.com/tamird/gvisor/commit/bff9ebdd6",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T10:59:07.128Z",
+      "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
+        "observedAt": "2026-12-15T10:59:07.128Z",
+        "disposition": "Four expected targets passed under global lockdep. The final visibility adjustment passed native BuildBuddy analysis.",
+        "nextAction": "Open one PR after contributor review.",
+        "recheckCondition": "Contributor decision or substantive base change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/60c0516b-5879-4768-9335-083f4bff1f91",
+          "https://app.buildbuddy.io/invocation/05f0020a-ebf0-40f6-84c5-a8462625950d",
+          "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
+          "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/bff9ebdd6",
+        "title": "Exercise both lockdep modes in one Bazel invocation",
+        "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
+        "body": "All four tests passed on AMD64 with the existing LLVM/RBE overlay, including with --config=lockdep set globally. Prior ARM64 qualification covered both syscall modes. Run bazel test //:lockdep_smoke_tests to select all four. Existing Buildkite lanes already exercise both modes separately. The final visibility adjustment passed a separate Bazel analysis check.",
+        "requestedAt": "2026-12-15T10:59:07.128Z"
+      }
+    },
+    {
+      "id": "branch:root-restore-systemd-scope",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/root-restore-systemd-scope",
+      "head": "810676f4b5613de57c7af7b71709384d54cee230",
+      "title": "Restore the root test process after rejoining a systemd scope",
+      "url": "https://github.com/gvisor/gvisor/pull/18678",
+      "group": "bazel",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "810676f4b5613de57c7af7b71709384d54cee230",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18678.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18678",
+          "https://github.com/tamird/gvisor/actions/runs/49474860818"
+        ]
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "113ad590359fa49fe78703d347bd1c2702f18d22",
+          "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+          "url": "https://github.com/tamird/gvisor/commit/113ad590359fa49fe78703d347bd1c2702f18d22",
+          "title": "Restore the root test process after rejoining a systemd scope",
+          "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+          "body": "The full native AMD64 systemd/cgroup-v2 Bazel root suite passed, including both Docker posture tests and the rejoin case. The tested patch matches the proposal, apart from the existing license-header normalization in the edited file. Four independent reviewers cleared the cleanup. The cgroup-v1 case skipped.",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head 810676f4b on #18678."
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "branch:bazel-ubuntu-trusty-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/bazel-ubuntu-trusty-image",
+      "head": "eca26b910211d81ca64294d86f2cd6aaee237d95",
+      "title": "Build the Ubuntu test image with Bazel",
+      "url": "https://github.com/gvisor/gvisor/pull/18677",
+      "group": "bazel",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "eca26b910211d81ca64294d86f2cd6aaee237d95",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18677.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18677",
+          "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
+          "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
+          "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
+          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e"
+        ]
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "0121d714ec3dadd2c379241ad166ba9900192938",
+          "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+          "url": "https://github.com/tamird/gvisor/commit/0121d714ec3dadd2c379241ad166ba9900192938",
+          "title": "Build the Ubuntu test image with Bazel",
+          "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
+          "body": "Both architecture archives built, retain the original root filesystem layers and provide the same local tag. The AMD64 archive loaded and ran /bin/true on the isolated BuildBuddy Docker worker without network. The existing Make image targets retain their archive loading path.",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head eca26b910 on #18677."
+        }
+      ],
+      "inactive": true
+    },
+    {
       "id": "branch:llvm-musl-archive-mirrors",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/llvm-musl-archive-mirrors",
-      "head": "7442ce55a54db531491648c3270aef22e7d14e93",
+      "head": "edea721fcd421e859fef620b237fe2a8857529e0",
       "title": "Backport the hermetic LLVM musl archive mirrors",
-      "url": "https://github.com/tamird/gvisor/commit/7442ce55a54db531491648c3270aef22e7d14e93",
+      "url": "https://github.com/gvisor/gvisor/pull/18676",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T04:22:03.203061+00:00",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
       "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "7442ce55a54db531491648c3270aef22e7d14e93",
-        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
-        "url": "https://github.com/tamird/gvisor/commit/7442ce55a54db531491648c3270aef22e7d14e93",
-        "title": "Backport the hermetic LLVM musl archive mirrors",
-        "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
-        "body": "The two fallback URLs match the existing SHA-256 pin. The standalone musl headers build passed on current master. The ARM64 race smoke passed with the same patch in the fork integration.",
-        "requestedAt": "2026-12-15T04:22:03.203061+00:00"
-      },
       "followup": {
         "owner": "root",
-        "sourceHead": "7442ce55a54db531491648c3270aef22e7d14e93",
-        "observedAt": "2026-12-15T04:22:03.203061+00:00",
-        "disposition": "LLVM 0.8.27 still uses just the musl origin. Both fallback archives match the existing SHA-256 pin. The existing backport was carried unchanged on dc9a501438, and BuildBuddy resolved the musl compile sources with both fallbacks registered.",
-        "nextAction": "Open the standalone PR with DCO after review, or upgrade LLVM if a module release includes the fix first.",
-        "recheckCondition": "Contributor review or a new LLVM module release.",
+        "sourceHead": "edea721fcd421e859fef620b237fe2a8857529e0",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18676.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18676",
           "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
           "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
           "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
           "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
           "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
         ]
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "7442ce55a54db531491648c3270aef22e7d14e93",
+          "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+          "url": "https://github.com/tamird/gvisor/commit/7442ce55a54db531491648c3270aef22e7d14e93",
+          "title": "Backport the hermetic LLVM musl archive mirrors",
+          "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
+          "body": "The two fallback URLs match the existing SHA-256 pin. The standalone musl headers build passed on current master. The ARM64 race smoke passed with the same patch in the fork integration.",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head edea721fc on #18676."
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "pr:bazelbuild/bazel-central-registry:12380",
@@ -9157,20 +9329,9 @@
       "title": "Exercise both lockdep modes in the syscall runner",
       "url": "https://github.com/tamird/gvisor/commit/8403ea3e4",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T10:33:28.847Z",
+      "status": "Superseded by combined lockdep smoke suite",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
       "summary": "Add one explicit Bazel suite that runs the same systrap uname fixture with lockdep on and off.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/8403ea3e4",
-        "title": "Exercise both lockdep modes in the syscall runner",
-        "summary": "Add one explicit Bazel suite that runs the same systrap uname fixture with lockdep on and off.",
-        "body": "Both modes passed on AMD64 and ARM64 with the declared LLVM/RBE prerequisites. The ARM64 action graph confirms distinct lockdep build settings even under --config=lockdep. The manual suite requires the declared runtime and sidecars. Buildifier and independent review passed.",
-        "requestedAt": "2026-12-15T10:33:28.847Z"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
@@ -9183,7 +9344,22 @@
           "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646",
           "https://app.buildbuddy.io/invocation/8aa519a3-a134-4907-93b1-4b955312773b"
         ]
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/8403ea3e4",
+          "title": "Exercise both lockdep modes in the syscall runner",
+          "summary": "Add one explicit Bazel suite that runs the same systrap uname fixture with lockdep on and off.",
+          "body": "Both modes passed on AMD64 and ARM64 with the declared LLVM/RBE prerequisites. The ARM64 action graph confirms distinct lockdep build settings even under --config=lockdep. The manual suite requires the declared runtime and sidecars. Buildifier and independent review passed.",
+          "outcome": "superseded",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Combined in fork revision bff9ebdd6."
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:pgalloc-buffer-storage",
@@ -54180,7 +54356,7 @@
         "owner": "root",
         "sourceHead": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
         "observedAt": "2026-12-14T22:10:52.779179+00:00",
-        "disposition": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
+        "disposition": "The fork composition with #18332 passed licensecheck, NoGo and the NVIDIA updater. The native catalog audit verified 262 entries. The current-base fixture needed the new repoRefs argument.",
         "nextAction": "Follow maintainer review. The native dependency-license follow-up df45bb6b29 removes the Make target and its caller. The exact Linux BuildBuddy command verified all 226 catalog entries and independent review cleared it. Once #16589 lands, reconcile the overlapping #18332 module-query path, rebase the follow-up, and verify the hosted workflow.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8cf81d364",
@@ -54220,7 +54396,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/4431",
           "https://github.com/gvisor/gvisor/pull/16589#issuecomment-7510423934",
           "https://github.com/tamird/gvisor/commit/df45bb6b29",
-          "https://app.buildbuddy.io/invocation/16dcc7c0-70d2-4394-8045-4f2917b9482f"
+          "https://app.buildbuddy.io/invocation/16dcc7c0-70d2-4394-8045-4f2917b9482f",
+          "https://app.buildbuddy.io/invocation/1c193ad9-b5b4-431d-8480-8476cde3a06a",
+          "https://app.buildbuddy.io/invocation/a1f1bde1-568b-4f2c-947d-6e3413498656"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "A maintainer reviews, #16589 or #18332 lands, or either public patch changes.",
@@ -57577,11 +57755,11 @@
       "repo": "tamird/gvisor",
       "ref": "review/go-branch-native-export",
       "head": "2c1a3542a047545bc949168447c710c686ae361d",
-      "title": "Build the Go branch archive directly with Bazel",
+      "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d",
       "group": "release",
       "updatedAt": "2026-12-04T15:41:48.078517+00:00",
-      "summary": "On native AMD64 Linux, integration 6a237fe9f combined the declared compiler (8178e3fe5) and #15106 (45137f922). The Go branch script built //:go_export in one GoExport action and merged the result into a local copy of the real Go branch. All 2,566 archive members matched their Git blobs and mode 100644. The AMD64 and ARM64 vDSOs, systrap stubs and offset files matched their Bazel outputs. The netgofer command and library and all three C sidecars matched their sources.",
+      "summary": "Remove the builder image from Go export once Bazel supplies the compiler. This isolates the native migration to the archive consumer and lets the exporter download just the top-level archive.",
       "evidence": [
         {
           "label": "Direct //:go_export result, full Git tree and both Clang target triples",
@@ -57602,7 +57780,7 @@
         "observedAt": "2026-11-11T03:12:16+00:00",
         "sourceHead": "2c1a3542a047545bc949168447c710c686ae361d",
         "disposition": "The #15106 Go export target prerequisite is now landed as b695d7e43b. Existing contributor approval and historical integration evidence remain; the previously recorded declared-compiler condition is not re-evaluated by this metadata-only update.",
-        "nextAction": "Preserve existing approval and check the recorded declared-compiler condition separately before delivery. Use the landed //:go_export target in the exact integration; this landing alone does not authorize publication or transfer historical qualification.",
+        "nextAction": "Once #18648 lands, rebase on the landed //:go_export target, verify the synthetic Go branch output, and update the commit title and motivation before delivery.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42949524247/artifacts/13825136656",
           "https://github.com/tamird/gvisor/commit/6a237fe9fc",
@@ -57620,7 +57798,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "The declared compiler prerequisite lands or substantive current-source evidence changes.",
+        "recheckCondition": "The declared compiler prerequisite #18648 lands.",
         "curatedAt": "2026-12-04T15:41:48.078517+00:00",
         "landedGoExportPrerequisite": {
           "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
@@ -82999,13 +83177,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildkite-native-nogo",
-      "head": "c936166a5ee903937fcb2729054bd20cf211de79",
-      "title": "Run Buildkite unit and NoGo jobs directly with Bazel",
-      "url": "https://github.com/tamird/gvisor/compare/6049be737...c936166a5",
+      "head": "d9f20819de952080ed4eba7cd505ddcc74953475",
+      "title": "Run Buildkite unit and NoGo jobs without the builder image",
+      "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ready for source review; LLVM prerequisite pending",
-      "updatedAt": "2026-12-15T03:00:55.257873+00:00",
-      "summary": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key.",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
           "label": "Native Make proposal: the existing four jobs and their cache/cgroup options",
@@ -83125,8 +83303,8 @@
         }
       ],
       "followup": {
-        "sourceHead": "c936166a5ee903937fcb2729054bd20cf211de79",
-        "observedAt": "2026-12-15T04:50:36.290571+00:00",
+        "sourceHead": "d9f20819de952080ed4eba7cd505ddcc74953475",
+        "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
         "disposition": "The current fork integration ran all 382 AMD64 cgroup-v2 unit tests on BuildBuddy. The broad NoGo gate caught a static benchmark wrapper issue in the LLVM amendment. Preserve previously qualified unit evidence separately from the NoGo repair.",
         "nextAction": "Retain the exact reviewed proposal. Integrate it after LLVM review resolves the NoGo finding and the toolchain lands.",
@@ -83155,16 +83333,39 @@
           "https://github.com/gvisor/gvisor/pull/18332"
         ]
       },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "c936166a5ee903937fcb2729054bd20cf211de79",
+          "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+          "url": "https://github.com/tamird/gvisor/compare/6049be737...c936166a5",
+          "title": "Review direct Bazel unit and NoGo jobs",
+          "summary": "Run Buildkite unit and NoGo jobs directly through Bazel after the declared LLVM toolchain lands.",
+          "body": "The combined qualification passed all 380 unit targets on AMD64 lockdep and ARM64, and all 907 NoGo targets. The unit action cache distinguishes host cgroup modes. Independent review confirmed the existing worker routing, cache options and event output. Buildkite native worker bootstrap, cgroup v1/v2 and cleanup remain for public CI.",
+          "outcome": "superseded",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Revised title and rationale. The source tree is identical."
+        }
+      ],
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "c936166a5ee903937fcb2729054bd20cf211de79",
+        "head": "d9f20819de952080ed4eba7cd505ddcc74953475",
         "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "url": "https://github.com/tamird/gvisor/compare/6049be737...c936166a5",
-        "title": "Review direct Bazel unit and NoGo jobs",
-        "summary": "Run Buildkite unit and NoGo jobs directly through Bazel after the declared LLVM toolchain lands.",
+        "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
+        "title": "Run Buildkite unit and NoGo jobs without the builder image",
+        "reviewCommand": "git range-diff c936166a5^! d9f20819d^!",
+        "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
         "body": "The combined qualification passed all 380 unit targets on AMD64 lockdep and ARM64, and all 907 NoGo targets. The unit action cache distinguishes host cgroup modes. Independent review confirmed the existing worker routing, cache options and event output. Buildkite native worker bootstrap, cgroup v1/v2 and cleanup remain for public CI.",
-        "requestedAt": "2026-12-15T03:00:55.257873+00:00"
+        "requestedAt": "2026-12-15T10:56:39.086Z"
+      },
+      "refinement": {
+        "before": {
+          "head": "c936166a5ee903937fcb2729054bd20cf211de79"
+        },
+        "after": {
+          "head": "d9f20819de952080ed4eba7cd505ddcc74953475"
+        }
       }
     },
     {
@@ -83550,13 +83751,13 @@
       "repo": "google/gvisor",
       "number": 16818,
       "ref": "review/fuse-poll-before-mount",
-      "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
+      "head": "cb700733006c774d08c639930b878b5774ae2b55",
       "title": "Report poll errors on unattached FUSE devices",
       "url": "https://github.com/google/gvisor/pull/16818",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
-      "summary": "Equivalent FUSE recovery 6120840dd6 and its notice are delivered. AMD64 native/systrap executed all four selected cases without skips or failures; dual-ISA owning NoGo/source checks passed. First Pass 3940 passed after automatic checkpoint retry; existing reviewer and other native-check conditions remain.",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Published the FUSE test review fixes and replied to Ryan.",
       "evidence": [
         {
           "label": "Public CI stopped fetching rules_m4 with HTTP 500; the archive now matches BCR’s checksum",
@@ -83648,6 +83849,19 @@
           "at": "2026-11-10T23:11:29+00:00",
           "note": "Published as one commit on #16818 and replied on Ricardo’s original thread after all 12 revised cases passed.",
           "postedURL": "https://github.com/google/gvisor/pull/16818#discussion_r4532722608"
+        },
+        {
+          "kind": "amendment",
+          "head": "6560d4d278474e2fcaea07892daed81a44400c46",
+          "baseHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
+          "url": "https://github.com/tamird/gvisor/commit/6560d4d278474e2fcaea07892daed81a44400c46",
+          "title": "Amend #16818 to address Ryan’s FUSE test comments",
+          "summary": "Fix the ioctl comment and use the same direct /dev/fuse open as the existing ioctl test. The compatibility tag is already on the PR.",
+          "body": "Both binaries built with the declared LLVM overlay, which carries the identical patch, and PollBeforeMount plus FIOASYNCHandlesFuseFD passed on native Linux. Independent review found no blocking issues.",
+          "reviewCommand": "git range-diff 6120840dd6^! 6560d4d278^!",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head cb7007330 on #16818."
         }
       ],
       "refinement": {
@@ -83659,12 +83873,14 @@
         }
       },
       "followup": {
-        "owner": "approved_rebase_queue",
-        "sourceHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-        "observedAt": "2026-12-15T03:00:55.257873+00:00",
-        "disposition": "Fix the ioctl comment and use the same direct /dev/fuse open as the existing ioctl test. The compatibility tag is already on the PR. Both binaries built with the declared LLVM overlay, which carries the identical patch, and PollBeforeMount plus FIOASYNCHandlesFuseFD passed on native Linux. Independent review found no blocking issues.",
-        "nextAction": "Tamir to review the exact amendment. On approval, publish and reply to both threads.",
+        "owner": "root",
+        "sourceHead": "cb700733006c774d08c639930b878b5774ae2b55",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #16818.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16818",
           "https://app.buildbuddy.io/invocation/84993f42-05a9-4ddf-bfaf-baddb24c2218",
           "https://github.com/tamird/gvisor/commit/6560d4d278",
           "https://github.com/gvisor/gvisor/pull/16818#discussion_r4923456979",
@@ -83715,499 +83931,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-47a8-858f-6d638fb62ae6",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
-        ],
-        "recheckCondition": "Tamir decides or the public head changes.",
-        "mergeable": "MERGEABLE",
-        "curatedAt": "2026-12-04T16:04:18.856931+00:00",
-        "currentConflictAssessment": {
-          "head": "a3aadfeb432f66fc5984778bba84c8f5ce7edb99",
-          "upstreamHead": "736381004b35065838d2c620fa2c0dc97773fe6c",
-          "conflictPath": "test/syscalls/linux/fuse.cc",
-          "readAt": "2026-12-04T14:56:17.388867+00:00",
-          "owner": "approved_rebase_queue",
-          "scope": "Necessary current conflict integration queued separately. Existing substantive objections, imports, performance and source/publication boundaries remain; no age-only refresh.",
-          "resolved": true,
-          "newHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "resolution": "Keep current shared helpers and insert original exact two test bodies; independently reviewed, qualified and delivered."
-        },
-        "currentBaseCandidate": {
-          "pr": 16818,
-          "oldHead": "a3aadfeb432f66fc5984778bba84c8f5ce7edb99",
-          "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "base": "bb243555048b4e23c210ea59abcdd285da755bb8",
-          "tree": "d04b3e60aa7bb963838e293113844461de045fa7",
-          "rangeDiff": "1:  a3aadfeb43 ! 1:  6120840dd6 Report poll errors on unattached FUSE devices\n    @@ test/syscalls/linux/fuse.cc\n      #include <vector>\n      \n      #include \"gmock/gmock.h\"\n    -@@ test/syscalls/linux/fuse.cc: void RunFuseServer(\n    -   }\n    +@@ test/syscalls/linux/fuse.cc: int fallocate(int fd, int mode, off_t offset, off_t len) {\n    +   return RetryEINTR(syscall)(__NR_fallocate, fd, mode, offset, len);\n      }\n      \n     +TEST(FuseTest, PollBeforeMount) {",
-          "oldPatchID": "2811bb754d2eb8c815b424ea89ff90c8b903abae",
-          "newPatchID": "bfac6d470a72ed0467aba94210d9bc7dd87726f1",
-          "conflictPath": "test/syscalls/linux/fuse.cc",
-          "resolution": "Insert the exact original two test bodies into current fuse.cc; retain upstream test/util/fuse_util helpers and all concurrent test bodies. Do not resurrect removed local helper duplicates.",
-          "testsIdentical": true,
-          "productionChange": "Original7-line dev.go hunk replayed by Git without conflict. No new kernel behavior.",
-          "sourcePublication": "Not published; current-base owning source/native/systrap qualification and independent context review remain.",
-          "import": "Foreign17387 remains unchanged; its footer references earlier owned e561842c source. No evidence establishes it as a code prerequisite for owned source preparation."
-        },
-        "currentBaseQualification": {
-          "CI": "a38a033e845f4341d505b8463007767f570ce485",
-          "preflight": "https://github.com/tamird/gvisor/actions/runs/47360913190",
-          "state": "Complete and delivered",
-          "historicalSelectorFailure": {
-            "run": 47360310857,
-            "error": "Nonexistent unsuffixed systrap label; macro-defined systrap_shared selected by corrected preflight."
-          },
-          "sourceRun": "https://github.com/tamird/gvisor/actions/runs/47362604772",
-          "nativeSystrapRun": "https://github.com/tamird/gvisor/actions/runs/47362600148",
-          "AMDNoGo": "https://github.com/tamird/gvisor/actions/runs/47362590198",
-          "ARMNoGo": "https://github.com/tamird/gvisor/actions/runs/47362595158",
-          "independentContextReview": "Root accepted exact current helper/test context; only insertion context differs."
-        },
-        "providerHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-        "deliveredConflictRecovery": {
-          "oldHead": "a3aadfeb432f66fc5984778bba84c8f5ce7edb99",
-          "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "nativeReadback": {
-            "autoMergeRequest": null,
-            "body": "Before the first mount, /dev/fuse reports POLLERR. Linux can return\nthis immediately without registering a waiter. Returning EPERM from\nEventRegister made poll fail for a nonzero timeout and prevented\nepoll_ctl from adding the descriptor.\n\nLeave the entry unqueued until a watch is registered on an attached\ndevice. Cover both poll timeouts and distinguish a watch added before\nmount from a fresh watch that can see the pending FUSE_INIT request.\n",
-            "headRefOid": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-            "mergeable": "MERGEABLE",
-            "reviewDecision": "CHANGES_REQUESTED",
-            "reviewRequests": [
-              {
-                "__typename": "User",
-                "login": "manninglucas"
-              },
-              {
-                "__typename": "User",
-                "login": "xinzhong"
-              },
-              {
-                "__typename": "User",
-                "login": "kerumeto"
-              }
-            ],
-            "state": "OPEN",
-            "statusCheckRollup": [
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720355/job/145147772934",
-                "name": "license-check",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Dependency licenses"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720295/job/145147774459",
-                "name": "do-tests (amd64)",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Do tests"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720028/job/145147771719",
-                "name": "gazelle",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Gazelle"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720127/job/145147771776",
-                "name": "generate",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Go"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720294/job/145147772687",
-                "name": "governance-check",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Governance"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720091/job/145147771664",
-                "name": "fileheader",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "License header"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720237/job/145147773542",
-                "name": "lint",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Lint"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "2026-12-04T15:20:29Z",
-                "conclusion": "SUCCESS",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720153/job/145147771136",
-                "name": "notify",
-                "startedAt": "2026-12-04T15:20:26Z",
-                "status": "COMPLETED",
-                "workflowName": "Pull Request Change"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "2026-12-04T15:20:31Z",
-                "conclusion": "SUCCESS",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363713620/job/145147750307",
-                "name": "retrigger",
-                "startedAt": "2026-12-04T15:20:24Z",
-                "status": "COMPLETED",
-                "workflowName": "Re-run Pipeline after rebase"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "0001-01-01T00:00:00Z",
-                "conclusion": "",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720295/job/145147775133",
-                "name": "do-tests (arm64)",
-                "startedAt": "2026-12-04T15:20:29Z",
-                "status": "IN_PROGRESS",
-                "workflowName": "Do tests"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "2026-12-04T15:20:24Z",
-                "conclusion": "SKIPPED",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720127/job/145147774929",
-                "name": "build",
-                "startedAt": "2026-12-04T15:20:24Z",
-                "status": "COMPLETED",
-                "workflowName": "Go"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "2026-12-04T15:20:24Z",
-                "conclusion": "SKIPPED",
-                "detailsUrl": "https://github.com/gvisor/gvisor/actions/runs/47363720127/job/145147774947",
-                "name": "push",
-                "startedAt": "2026-12-04T15:20:24Z",
-                "status": "COMPLETED",
-                "workflowName": "Go"
-              },
-              {
-                "__typename": "StatusContext",
-                "context": "buildkite/first-pass/pr",
-                "startedAt": "2026-12-04T15:20:41Z",
-                "state": "PENDING",
-                "targetUrl": "https://buildkite.com/gvisor/first-pass/builds/3940"
-              },
-              {
-                "__typename": "CheckRun",
-                "completedAt": "2026-12-04T15:20:20Z",
-                "conclusion": "SUCCESS",
-                "detailsUrl": "https://github.com/cncf/dco2",
-                "name": "DCO",
-                "startedAt": "2026-12-04T15:20:20Z",
-                "status": "COMPLETED",
-                "workflowName": ""
-              }
-            ]
-          },
-          "readAt": "2026-12-04T15:21:06.742547+00:00",
-          "bodyAndRequestsAndAutoMergePreserved": true,
-          "foreign17387Unchanged": true,
-          "notice": {
-            "url": "https://github.com/gvisor/gvisor/pull/16818#issuecomment-7415723121",
-            "body": "Rebased on master after the local FUSE test helpers were removed.\n\nPosted by Codex on behalf of @tamird.",
-            "readbackVerified": true
-          },
-          "noticeOperation": {
-            "exit": 0,
-            "stderr": ""
-          }
-        },
-        "currentBaseFunctional": {
-          "native": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "CI": "2fe64d333551b34ff714d7b223c9d8d503ab5e1c",
-          "functionalRun": 47362600148,
-          "functionalArtifact": 15854453138,
-          "sourceRun": 47362604772,
-          "sourceArtifact": 15854283071,
-          "cases": [
-            {
-              "path": "bazel-amd64-47362600148-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/test/syscalls/fuse_test_runsc_systrap_shared/test.xml",
-              "sha256": "5b437f237b150155c5eb3440d32a7c43f3393b2a2ddaffb36fb93fd1f24e1d53",
-              "cases": [
-                {
-                  "suite": "FuseTest",
-                  "name": "PollBeforeMount",
-                  "skipped": false,
-                  "failure": false
-                },
-                {
-                  "suite": "FuseTest",
-                  "name": "EpollAcrossMount",
-                  "skipped": false,
-                  "failure": false
-                }
-              ]
-            },
-            {
-              "path": "bazel-amd64-47362600148-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/test/syscalls/fuse_test_native/test.xml",
-              "sha256": "a06fd871c9bf54cc10eecc663683ff4502b76ef3f9fad9810b29638b0686d6d7",
-              "cases": [
-                {
-                  "suite": "FuseTest",
-                  "name": "PollBeforeMount",
-                  "skipped": false,
-                  "failure": false
-                },
-                {
-                  "suite": "FuseTest",
-                  "name": "EpollAcrossMount",
-                  "skipped": false,
-                  "failure": false
-                }
-              ]
-            }
-          ],
-          "testSummaries": [
-            {
-              "id": {
-                "testSummary": {
-                  "label": "//test/syscalls:fuse_test_native",
-                  "configuration": {
-                    "id": "f4d6b0f310ae7063c8651adb29898db2474ea09633e068d2f270964e5bc03ab3"
-                  }
-                }
-              },
-              "summary": {
-                "totalRunCount": 1,
-                "passed": [
-                  {
-                    "uri": "bytestream://remote.buildbuddy.io/blobs/8c9293553fda43ca3ef196c0fbb92e0d29750497ecac1550aa9337b31591c3a0/1905"
-                  }
-                ],
-                "overallStatus": "PASSED",
-                "firstStartTimeMillis": "1796397370443",
-                "lastStopTimeMillis": "1796397375823",
-                "totalRunDurationMillis": "5380",
-                "runCount": 1,
-                "totalRunDuration": "5.380s",
-                "firstStartTime": "2026-12-04T15:16:10.443Z",
-                "lastStopTime": "2026-12-04T15:16:15.823Z",
-                "attemptCount": 1
-              }
-            },
-            {
-              "id": {
-                "testSummary": {
-                  "label": "//test/syscalls:fuse_test_runsc_systrap_shared",
-                  "configuration": {
-                    "id": "f4d6b0f310ae7063c8651adb29898db2474ea09633e068d2f270964e5bc03ab3"
-                  }
-                }
-              },
-              "summary": {
-                "totalRunCount": 1,
-                "passed": [
-                  {
-                    "uri": "bytestream://remote.buildbuddy.io/blobs/fd7fe5284639aacc8814a24bf333bf804b5e3a9d3cb7e041b19da5314a041ca7/9073"
-                  }
-                ],
-                "overallStatus": "PASSED",
-                "firstStartTimeMillis": "1796397370443",
-                "lastStopTimeMillis": "1796397376193",
-                "totalRunDurationMillis": "5750",
-                "runCount": 1,
-                "totalRunDuration": "5.750s",
-                "firstStartTime": "2026-12-04T15:16:10.443Z",
-                "lastStopTime": "2026-12-04T15:16:16.193Z",
-                "attemptCount": 1
-              }
-            }
-          ],
-          "scope": "Exactly two existing ordinary FUSE syscall cases each on native Linux and systrap; no skip/failure. No benchmark claim, no save/restore run, no foreign export mutation. Native and CI Go/C++ blobs machine-identical; CI only adds established support and FUSE test worker metadata."
-        },
-        "currentBaseOwning": [
-          {
-            "run": 47362590198,
-            "artifacts": [
-              {
-                "id": 15855424965,
-                "name": "bazel-amd64-47362590198-1"
-              }
-            ],
-            "cases": [
-              {
-                "path": "bazel-amd64-47362590198-1/gvisor/gvisor/bazel-out/k8-fastbuild/testlogs/pkg/sentry/fsimpl/fuse/fuse_nogo/test.xml",
-                "cases": 1,
-                "skipped": 0,
-                "failures": 0
-              }
-            ],
-            "summaries": [
-              {
-                "id": {
-                  "testSummary": {
-                    "label": "//pkg/sentry/fsimpl/fuse:fuse_nogo",
-                    "configuration": {
-                      "id": "6591f079ed2decaf80c4904c37fc90884390373e3b15c4e7215e74c0c5f5a2c7"
-                    }
-                  }
-                },
-                "result": {
-                  "totalRunCount": 1,
-                  "passed": [
-                    {
-                      "uri": "bytestream://remote.buildbuddy.io/blobs/b89b0f75342509b98b857428cd104d6a221134475a5d8396ebdd4c98e0cd1482/183"
-                    }
-                  ],
-                  "overallStatus": "PASSED",
-                  "firstStartTimeMillis": "1796397471338",
-                  "lastStopTimeMillis": "1796397471423",
-                  "totalRunDurationMillis": "85",
-                  "runCount": 1,
-                  "totalRunDuration": "0.085s",
-                  "firstStartTime": "2026-12-04T15:17:51.338Z",
-                  "lastStopTime": "2026-12-04T15:17:51.423Z",
-                  "attemptCount": 1
-                }
-              }
-            ]
-          },
-          {
-            "run": 47362595158,
-            "artifacts": [
-              {
-                "id": 15856376317,
-                "name": "bazel-arm64-47362595158-1"
-              }
-            ],
-            "cases": [
-              {
-                "path": "bazel-arm64-47362595158-1/gvisor/gvisor/bazel-out/aarch64-fastbuild/testlogs/pkg/sentry/fsimpl/fuse/fuse_nogo/test.xml",
-                "cases": 1,
-                "skipped": 0,
-                "failures": 0
-              }
-            ],
-            "summaries": [
-              {
-                "id": {
-                  "testSummary": {
-                    "label": "//pkg/sentry/fsimpl/fuse:fuse_nogo",
-                    "configuration": {
-                      "id": "78e3f13a53cc1c8ce68969b361388e7f1552644f27886785ac5340ac50008cca"
-                    }
-                  }
-                },
-                "result": {
-                  "totalRunCount": 1,
-                  "passed": [
-                    {
-                      "uri": "bytestream://remote.buildbuddy.io/blobs/b89b0f75342509b98b857428cd104d6a221134475a5d8396ebdd4c98e0cd1482/183"
-                    }
-                  ],
-                  "overallStatus": "PASSED",
-                  "firstStartTimeMillis": "1796397475670",
-                  "lastStopTimeMillis": "1796397475802",
-                  "totalRunDurationMillis": "132",
-                  "runCount": 1,
-                  "totalRunDuration": "0.132s",
-                  "firstStartTime": "2026-12-04T15:17:55.670Z",
-                  "lastStopTime": "2026-12-04T15:17:55.802Z",
-                  "attemptCount": 1
-                }
-              }
-            ]
-          }
-        ],
-        "historicalAttentionDispositions": [
-          {
-            "reason": "author-public-checks",
-            "action": "ci-infrastructure-retry",
-            "title": "First Pass 1496: existing exact-source daily-quota admission diagnosis",
-            "nextAction": "Root and the existing provider owner recheck actual admission recovery or a new source/check event. No automatic retry, repeated diagnosis or CI-owner outreach.",
-            "evidence": [
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6973-43b0-b0f3-737055dfa52d",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6975-4ae3-8056-934836162573",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6975-4a35-9749-77878c90ed07",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6976-42a5-85e6-771e6114dc65",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6977-4c76-8770-f69c5813abd5",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6977-4df2-8a13-d0c04e7dee6c",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-40e0-81c6-e85ae522fe12",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-44cb-adc0-78cdcdfac756",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-4496-920a-d09e0d5ddeec",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-4634-b776-e9ae2a7eec57",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-4399-a3e2-35d53eed9919",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6978-404f-add1-f77a9632b85a",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6979-40d0-a2e3-91950899f3dc",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6979-4f03-9610-4a1cf7a71d7b",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6979-443d-addf-ae91495e52a9",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6979-4726-9217-3928f63cdfe2",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-6979-4394-8921-f852b1f72dc3",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-4c36-a0a4-987d9219fb56",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-4a49-a569-e153a0773fb5",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-4c10-9e42-2ff601f4dd4a",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-44a0-8a22-21f5e4fdbb86",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-4966-97c1-f02ca2d3be53",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697a-40ef-b325-6e473bf25a22",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-47a8-858f-6d638fb62ae6",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
-              "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
-            ],
-            "binding": {
-              "sourceHead": "a3aadfeb432f66fc5984778bba84c8f5ce7edb99",
-              "checks": [
-                {
-                  "id": "SC_kwDOB9IlXs8AAAANxzkFvA",
-                  "name": "buildkite/first-pass/pr",
-                  "state": "FAILURE",
-                  "url": "https://buildkite.com/gvisor/first-pass/builds/1496",
-                  "kind": "status"
-                }
-              ]
-            }
-          }
-        ],
-        "nativeAdmission": {
-          "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "build": "https://buildkite.com/gvisor/first-pass/builds/3940",
-          "readAt": "2026-12-04T15:23:04.614934+00:00",
-          "actualDownstreamAdmitted": 9,
-          "stackErrors": [],
-          "example": [
-            {
-              "id": "01a241a5-2f73-4dcc-9578-001facc85df7",
-              "name": ":fire: Smoke tests (AMD64)",
-              "state": "running",
-              "agent_assigned_at": "2026-12-04T15:21:59.095Z"
-            }
-          ]
-        },
-        "firstPassTerminal": {
-          "head": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-          "build": 3940,
-          "url": "https://buildkite.com/gvisor/first-pass/builds/3940",
-          "state": "passed",
-          "automaticCheckpointRetry": true,
-          "recordedAt": "2026-12-04T16:04:18.856931+00:00",
-          "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
-          "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
-        }
+        ]
       },
       "dcoAmendment": {
         "oldHead": "037c883bda925d55948e055af0dff72c311b49c2",
@@ -84230,19 +83954,7 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "6560d4d278474e2fcaea07892daed81a44400c46",
-        "baseHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-        "url": "https://github.com/tamird/gvisor/commit/6560d4d278474e2fcaea07892daed81a44400c46",
-        "title": "Amend #16818 to address Ryan’s FUSE test comments",
-        "summary": "Fix the ioctl comment and use the same direct /dev/fuse open as the existing ioctl test. The compatibility tag is already on the PR.",
-        "body": "Both binaries built with the declared LLVM overlay, which carries the identical patch, and PollBeforeMount plus FIOASYNCHandlesFuseFD passed on native Linux. Independent review found no blocking issues.",
-        "reviewCommand": "git range-diff 6120840dd6^! 6560d4d278^!",
-        "requestedAt": "2026-12-15T03:00:55.257873+00:00"
-      }
+      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes."
     },
     {
       "id": "pr:16823",
@@ -87431,13 +87143,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildkite-native-container",
-      "head": "939652e5ad9d71caae8f74573e448eee83de09d6",
-      "title": "Run Buildkite container tests directly with Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
+      "head": "702ce1c3185598abf29a4c77992d0af1b39998a4",
+      "title": "Run Buildkite container tests without the builder image",
+      "url": "https://github.com/tamird/gvisor/commit/702ce1c31",
       "group": "bazel",
       "status": "Matched baseline reproduced container failures",
-      "updatedAt": "2026-12-15T03:27:22.696382+00:00",
-      "summary": "The updated patch replaces the container lanes’ native Make route with direct Bazel. It retains the source-only conditions, cgroup cache key and KVM routing, and removes Docker runtime registration because the tests use the declared release runfiles.",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
           "label": "Exact two-file pipeline change",
@@ -87479,8 +87191,8 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
-        "observedAt": "2026-12-15T03:27:22.696382+00:00",
+        "sourceHead": "702ce1c3185598abf29a4c77992d0af1b39998a4",
+        "observedAt": "2026-12-15T10:56:39.086Z",
         "disposition": "The direct cgroup-v2 run passed six targets. Its container_test failures in UIDMap, chained checkpoint restore and shared mounts reproduced with the same diagnostics on the matched pre-change source (46 passing and 11 failing XML records in the focused baseline). The baseline isolates those failures from the CI entry-point change. Full container coverage and cgroup-v1 validation remain open.",
         "nextAction": "Reuse these results and validate the direct lanes on a worker with known-good container baseline and both cgroup modes. Keep the current Buildkite lanes until qualified.",
         "recheckCondition": "A compatible native Buildkite or private worker is available and the declared compiler prerequisite #18648 lands.",
@@ -91719,12 +91431,12 @@
       "group": "bazel",
       "repo": "google/gvisor",
       "ref": "review/syscall-test-native-setup",
-      "head": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
+      "head": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "Rebased; fresh CI pending",
-      "updatedAt": "2026-12-15T01:37:16.497626+00:00",
-      "summary": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
           "label": "Native ARM64 FileRead, runner argument and directory permissions on the standalone commit",
@@ -91781,65 +91493,33 @@
           "url": "https://github.com/tamird/gvisor/commit/0d76d304564e0701023a0274f9419e4d6bdba585",
           "note": "User answered Approve amendment. Exact leased publication and source readback verified; at records this curation, not an invented exact message timestamp.",
           "postedURL": "https://github.com/gvisor/gvisor/pull/17049"
+        },
+        {
+          "kind": "amendment",
+          "head": "22886d7b670fc41209e48bcbd445aa7134b7f754",
+          "baseHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
+          "url": "https://github.com/tamird/gvisor/commit/22886d7b670fc41209e48bcbd445aa7134b7f754",
+          "title": "Amend #17049 to log the syscall runner arguments",
+          "summary": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
+          "body": "The six-line change prints the exact arguments passed to execv, with each argument visibly delimited. The AMD64 systrap uname test, clang-format and independent review passed.",
+          "reviewCommand": "git range-diff 8d14a64cb^! 22886d7b67^!",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head 5734a9e0f on #17049."
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
-        "observedAt": "2026-12-15T01:37:16.497626+00:00",
-        "nextAction": "Tamir reviews the exact amendment. Root publishes and replies after approval.",
-        "recheckCondition": "Tamir approves the amendment or the public head changes.",
+        "sourceHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #17049.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17049",
           "https://github.com/gvisor/gvisor/pull/17049#discussion_r4881654034",
           "https://app.buildbuddy.io/invocation/b031c6c2-f45a-4973-8828-a106b56d2c99"
-        ],
-        "disposition": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
-        "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
-        "mergeable": "MERGEABLE",
-        "qualificationHistory": [
-          {
-            "disposition": "Live audit confirmed the unchanged published head remains CONFLICTING. Existing approvals and qualification remain bound to their recorded revisions.",
-            "nextAction": "Prepare a conflict-only rebase from the exact live source head onto current upstream; review the complete resulting patch and qualify remotely. Preserve existing approvals on their exact revisions; seek contributor approval for changed proposals before publication.",
-            "recheckCondition": "After rebase qualification and approved publication, verify exact head/base mergeability and current CI."
-          },
-          {
-            "disposition": "The queued conflict is repaired in fork proposal c825b4c37e on current upstream 1f33. The resolution preserves upstream add_host_random and the native executable launcher; DCO is included. Original PR remains unchanged. Native AMD64 and ARM64 qualification is running.",
-            "nextAction": "Inspect native qualification through completion, address actual failures, and complete adversarial source review before requesting approval to amend the original PR.",
-            "recheckCondition": "Either native qualification completes or fails, source or feedback changes, or contributor decision."
-          },
-          {
-            "disposition": "Fork proposal 0d76d304 replaces the setup-container Stat local declaration with the existing auto/Stat idiom after the first rebase exposed an include-cleaner failure. Complete qualification 44204427955 passed on AMD64. ARM64 44204432168 passed the same functional owners and source lint, failing only the independently reproduced pre-existing io_uring C++ lint diagnostic. Each architecture executed 16 of 18 selected syscall cases; exactly two native uname cases skipped for unavailable CAP_SYS_ADMIN, while all corresponding Sentry cases passed. Original PR remains unchanged; ARM64 C++ lint is not green.",
-            "nextAction": "Complete independent full-source adversarial review, track the shared io_uring correction, and prepare the concrete contributor amendment decision with exact qualification limits. Preserve original published head until approved.",
-            "recheckCondition": "Independent reviews finish, the shared ARM lint correction qualifies, source/feedback changes, or contributor decision.",
-            "sourceHead": "b0b2a33254ea8cc25320a078fba8d3e1852fad61"
-          }
-        ],
-        "qualificationUpdate": {
-          "curatedAt": "2026-11-18T00:52:10.274668+00:00",
-          "publishedSourceHead": "0d76d304564e0701023a0274f9419e4d6bdba585",
-          "evidence": [
-            "https://github.com/tamird/gvisor/commit/0d76d304564e0701023a0274f9419e4d6bdba585",
-            "https://buildkite.com/gvisor/first-pass/builds/1654",
-            "https://github.com/tamird/gvisor/actions/runs/44204427955",
-            "https://github.com/tamird/gvisor/actions/runs/44204432168"
-          ],
-          "candidate": {
-            "head": "0d76d304564e0701023a0274f9419e4d6bdba585",
-            "sourceBase": "1f33fe3003455db178b97f3b43d3a012f1611994"
-          }
-        }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "22886d7b670fc41209e48bcbd445aa7134b7f754",
-        "baseHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
-        "url": "https://github.com/tamird/gvisor/commit/22886d7b670fc41209e48bcbd445aa7134b7f754",
-        "title": "Amend #17049 to log the syscall runner arguments",
-        "summary": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
-        "body": "The six-line change prints the exact arguments passed to execv, with each argument visibly delimited. The AMD64 systrap uname test, clang-format and independent review passed.",
-        "reviewCommand": "git range-diff 8d14a64cb^! 22886d7b67^!",
-        "requestedAt": "2026-12-15T01:37:16.497626+00:00"
+        ]
       }
     },
     {
@@ -153069,19 +152749,22 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
+      "head": "7d802259e98566000df739831e0a3e02eb6d8d39",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Open; CI and reviews pending",
-      "updatedAt": "2026-12-14T19:54:12.498159+00:00",
-      "summary": "Rebased over the systrap BUILD refactor and preserved its new rules. The format test passed from cache. GitHub reports mergeable and DCO passed on the new head.",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "summary": "Published the TLDK configuration update and rebased over Cpplint. GitHub verified the PR is mergeable.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
-        "nextAction": "Tamir to review the exact amendment. Publish after approval.",
-        "recheckCondition": "Tamir decides or the public head changes.",
+        "sourceHead": "7d802259e98566000df739831e0a3e02eb6d8d39",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18342.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18342",
           "https://app.buildbuddy.io/invocation/bedc6bf7-3a5f-49d0-81fd-06fd1237f504",
           "https://app.buildbuddy.io/invocation/e5b0a779-80ca-4e36-a37d-ee6a1b2f9d10",
           "https://app.buildbuddy.io/invocation/7a50d2c0-5876-4dd6-b53f-a4c47ce64b46",
@@ -153090,23 +152773,23 @@
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586",
           "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
-        ],
-        "observedAt": "2026-12-15T02:53:07.408861+00:00",
-        "disposition": "The full Linux AMD64 TLDK target build now passes on 705e468a57. Formatting and configured dependency analysis also passed.",
-        "mergeable": "CONFLICTING"
+        ]
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
-        "baseHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
-        "url": "https://github.com/tamird/gvisor/commit/705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
-        "title": "Amend #18342 after the TLDK build configuration landed",
-        "summary": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import.",
-        "body": "Buildifier passed on Linux using a cached result. The configured query reaches the relocated TLDK flag, the full TLDK binary target built successfully on Linux AMD64, and two independent reviews found no blocking issue.",
-        "reviewCommand": "git range-diff 8ffca9920a^! 705e468a57^!",
-        "requestedAt": "2026-12-15T02:47:55.079024+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
+          "baseHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
+          "url": "https://github.com/tamird/gvisor/commit/705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
+          "title": "Amend #18342 after the TLDK build configuration landed",
+          "summary": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import.",
+          "body": "Buildifier passed on Linux using a cached result. The configured query reaches the relocated TLDK flag, the full TLDK binary target built successfully on Linux AMD64, and two independent reviews found no blocking issue.",
+          "reviewCommand": "git range-diff 8ffca9920a^! 705e468a57^!",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head 7d802259e on #18342."
+        }
+      ]
     },
     {
       "id": "pr:18343",
@@ -153512,15 +153195,18 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
       "status": "open",
-      "updatedAt": "2026-12-15T08:08:25.119274+00:00",
+      "updatedAt": "2026-12-15T11:03:23.010Z",
       "followup": {
         "owner": "root",
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "observedAt": "2026-12-15T08:08:25.119274+00:00",
-        "disposition": "The fork amendment restores deterministic Last-Modified and conditional GETs.",
-        "nextAction": "After approval, add DCO, update #18665 and answer the review finding.",
-        "recheckCondition": "Contributor decision or upstream head changes.",
+        "observedAt": "2026-12-15T11:03:23.010Z",
+        "disposition": "The final archive, HTMLProofer, Chicago date and HTTP revalidation passed.",
+        "nextAction": "After contributor approval, update #18665 and reply to the reviewer.",
+        "recheckCondition": "Contributor decision or upstream head change.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/96563e73-ab6a-42a1-96bf-bd153e2e8a75",
+          "https://app.buildbuddy.io/invocation/9d95b421-c0a2-4286-9703-0748d24ab26b",
+          "https://github.com/bazel-contrib/rules_ruby/issues/63",
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4925909715",
           "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368"
         ]
@@ -153528,35 +153214,51 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "92e016207fe38427fce535d3f8167605183c035e",
+        "head": "5b046ca8ad25372ff472b77434d3cba677cbedf2",
         "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "url": "https://github.com/tamird/gvisor/commit/92e016207fe38427fce535d3f8167605183c035e",
-        "title": "Amend #18665 to preserve HTTP revalidation",
-        "summary": "Use the declared publication time for the serving archive. Require an explicit UTC offset so rendering and packaging agree.",
-        "body": "The server extracted from the Bazel archive returned the expected Last-Modified header and HTTP 304. BuildBuddy built the exact website delta on the previously qualified LLVM overlay because the direct worker lacks the ambient compiler setup. https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
-        "reviewCommand": "git range-diff 4b7be8ecf7^! 92e016207f^!",
-        "requestedAt": "2026-12-15T08:08:25.119274+00:00"
-      }
+        "url": "https://github.com/tamird/gvisor/commit/5b046ca8a",
+        "title": "Amend #18665 to declare the website renderer and archive inputs",
+        "summary": "Replace all five website genrules using the existing Bazel tool and tar rules. Use the pinned Go SDK timezone data for deterministic Chicago dates.",
+        "body": "The final archive built and HTMLProofer checked 85 files. The packaged server returned the exact declared Last-Modified value and HTTP 304. A January 1 UTC publication rendered as December 31 in Chicago. The existing rules_ruby checksum bug is tracked at https://github.com/bazel-contrib/rules_ruby/issues/63.",
+        "reviewCommand": "git range-diff 4b7be8ecf^! 5b046ca8a^!",
+        "requestedAt": "2026-12-15T11:03:23.010Z"
+      },
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "92e016207fe38427fce535d3f8167605183c035e",
+          "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+          "url": "https://github.com/tamird/gvisor/commit/92e016207fe38427fce535d3f8167605183c035e",
+          "title": "Amend #18665 to preserve HTTP revalidation",
+          "summary": "Use the declared publication time for the serving archive. Require an explicit UTC offset so rendering and packaging agree.",
+          "body": "The server extracted from the Bazel archive returned the expected Last-Modified header and HTTP 304. BuildBuddy built the exact website delta on the previously qualified LLVM overlay because the direct worker lacks the ambient compiler setup. https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
+          "reviewCommand": "git range-diff 4b7be8ecf7^! 92e016207f^!",
+          "outcome": "superseded",
+          "at": "2026-12-15T11:03:23.010Z",
+          "note": "Revised to avoid the website genrules and declare the timezone input."
+        }
+      ]
     },
     {
       "id": "pr:18648",
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "6049be7371cb1a19e560d6fa82ad448498562422",
+      "head": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:46:54.686138+00:00",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T08:08:40.305785+00:00",
-        "disposition": "The corrected NoGo rule recognizes configured static Go tests. All 909 tests passed in the full corpus check; 887 passed on the prior wider run and the 22 repaired tests executed in the focused run. Both original repro targets passed on the standalone amendment before a whitespace-only cleanup. The amended static runfiles path passed the exact native prctl target and independent delta review.",
-        "nextAction": "After contributor approval of a3e292a806, add DCO, update #18648, answer Ryan’s findings and re-request his review. Follow exact-head First Pass.",
-        "recheckCondition": "Contributor reviews a3e292a806 or upstream head changes.",
+        "sourceHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
+        "observedAt": "2026-12-15T10:56:39.086Z",
+        "disposition": "Verified publication and native review requests on #18648.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
           "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
           "https://github.com/tamird/gvisor/commit/e04cdb34c4",
@@ -153582,15 +153284,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9",
           "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
           "https://app.buildbuddy.io/invocation/aa57f1bf-557a-4030-a4d6-fd5a1131df03"
-        ],
-        "stage": "published",
-        "nativeCompileConsumers": [
-          "https://github.com/tamird/gvisor/commit/5fc6b9eb6f",
-          "https://app.buildbuddy.io/invocation/36adf80d-688c-4b75-8285-3a7e5900fce4",
-          "https://app.buildbuddy.io/invocation/0f846466-b942-490f-bf44-ea99384b7f8f"
         ]
       },
-      "summary": "C++ lint passed on 6049be7371. First Pass 5834 timed out in the unit lane while compiling gRPC and in one syscall shard during checkout. The exact amendment remains on the contributor review queue.",
+      "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -153619,20 +153315,21 @@
           "outcome": "superseded",
           "at": "2026-12-15T08:08:40.305785+00:00",
           "note": "Native prctl exposed the changed test_app runfiles path under the static transition."
+        },
+        {
+          "kind": "amendment",
+          "head": "a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
+          "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+          "url": "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
+          "title": "Amend #18648 to fix static LLVM links, NoGo and test runfiles",
+          "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path. Preserve the test_app runfiles path across the static transition.",
+          "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels. The exact amended head passes the full AMD64 native prctl target. An overlay also passed both architectures' ordinary prctl variants and the AMD64 container clock test.",
+          "reviewCommand": "git range-diff 6049be7371^! a3e292a806^!",
+          "outcome": "published",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Verified public head 689c21821 on #18648."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
-        "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "url": "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
-        "title": "Amend #18648 to fix static LLVM links, NoGo and test runfiles",
-        "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path. Preserve the test_app runfiles path across the static transition.",
-        "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels. The exact amended head passes the full AMD64 native prctl target. An overlay also passed both architectures' ordinary prctl variants and the AMD64 container clock test.",
-        "reviewCommand": "git range-diff 6049be7371^! a3e292a806^!",
-        "requestedAt": "2026-12-15T08:08:40.305785+00:00"
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -153984,20 +153681,9 @@
       "title": "Exercise both lockdep modes in one Bazel test suite",
       "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T10:21:46.159Z",
+      "status": "Superseded by combined lockdep smoke suite",
+      "updatedAt": "2026-12-15T10:56:39.086Z",
       "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
-        "title": "Exercise both lockdep modes in one Bazel test suite",
-        "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
-        "body": "Both fixtures passed together with default flags and with --config=lockdep. Wildcard checks selected the original test and its existing NoGo targets. Buildifier and independent review passed.",
-        "requestedAt": "2026-12-15T10:21:46.159Z"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
@@ -154010,7 +153696,22 @@
           "https://app.buildbuddy.io/invocation/295c4c9b-08c2-4163-98d3-05970291bb4e",
           "https://app.buildbuddy.io/invocation/d8c7cf58-a1e2-40bf-9889-2afaa91cf46e"
         ]
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
+          "title": "Exercise both lockdep modes in one Bazel test suite",
+          "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
+          "body": "Both fixtures passed together with default flags and with --config=lockdep. Wildcard checks selected the original test and its existing NoGo targets. Buildifier and independent review passed.",
+          "outcome": "superseded",
+          "at": "2026-12-15T10:56:39.086Z",
+          "note": "Combined in fork revision bff9ebdd6."
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "pr:18664",
