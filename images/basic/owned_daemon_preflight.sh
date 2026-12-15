@@ -12,6 +12,9 @@ cleanup() {
         kill "$daemon_pid" 2>/dev/null || true
         wait "$daemon_pid" || true
     fi
+    if mountpoint -q "$daemon_dir/null-netns"; then
+        umount -- "$daemon_dir/null-netns"
+    fi
     rm -rf -- "$daemon_dir"
 }
 trap cleanup EXIT
