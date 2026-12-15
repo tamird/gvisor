@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:25:40.031812+00:00",
+    "updatedAt": "2026-12-15T21:43:19.510831+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145027,12 +145027,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "0b9730c9b46568c74a22ec846bef22bfb4e68296",
+      "head": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...0b9730c9b4",
-      "status": "Corrected AMD64 corpus running; assembly cutover verified with supplier patch",
-      "updatedAt": "2026-12-15T20:57:05.399798+00:00",
-      "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
+      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
+      "status": "Focused AMD64 NoGo qualification in progress",
+      "updatedAt": "2026-12-15T21:43:19.510831+00:00",
+      "summary": "The corrected corpus timed out on the previous fork revision. The current stack folds the reported source fixes into their owning commits. Field alignment has a separate partial inventory of 542 architecture-specific findings across 167 files.",
       "links": [
         {
           "label": "Standalone native NoGo migration",
@@ -145499,15 +145499,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0b9730c9b46568c74a22ec846bef22bfb4e68296",
+        "sourceHead": "15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
         "curatedAt": "2026-12-06T21:24:03.088Z",
-        "stage": "Native NoGo cutover and current-base analyzer qualification",
-        "nextAction": "Consume the corrected AMD64 corpus result, then qualify ARM64 and regenerate field-alignment changes. Assembly migration depends on rules_go #4826 or a reviewed carry.",
-        "recheckCondition": "Corrected AMD64 terminal receipt or rules_go #4826 change.",
+        "stage": "Current-base analyzer qualification",
+        "nextAction": "Consume the focused AMD64 NoGo result, then qualify the full corpus on AMD64 and ARM64. Migrate field alignment in reviewed groups based on layout constraints.",
+        "recheckCondition": "Focused AMD64 terminal receipt or a source revision driven by the field-alignment inventory.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/0b40431f7f...0b9730c9b4",
-          "https://app.buildbuddy.io/invocation/e5a82e9d-32a2-4ad9-80a7-3de429ac9806",
-          "https://github.com/tamird/gvisor/commit/8601c40e93"
+          "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
+          "https://app.buildbuddy.io/invocation/a07c607b-5015-4967-862b-b1c7307ae547",
+          "https://app.buildbuddy.io/invocation/d5c66771-6850-4a1d-8438-52351d55cb13"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
@@ -146682,7 +146682,7 @@
           "pr": "https://github.com/gvisor/gvisor/pull/18255"
         }
       },
-      "ref": "review/x-tools-current"
+      "ref": "review/x-tools-current-fixes"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
