@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-15T11:13:04.622461+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-09T10:53:22.960Z",
+  "registryDate": "2026-12-15T11:33:31.867Z",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -568472,8 +568472,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "disposition": "The rebased patch is on the fork at e516b28fc. The classifier and its tests are source-equivalent; master already contains the set and slice cleanup. The public head remains held on the QEMU Fetch-to-policy mismatch and pending internal policy exception.",
-        "nextAction": "Once the maintainer confirms the internal policy exception and the QEMU catalog outcome, verify current master and run the license suite and audit before delivering the approved patch."
+        "disposition": "Fork 7ae5400eb1 rebases the previously approved QEMU audit fix. Unit tests, Goimports and all 230 dependency policies passed.",
+        "nextAction": "Wait for the existing internal policy exception before updating the public PR."
       },
       "conflictObservedSince": "2026-12-07T21:28:30.036975+00:00"
     },
@@ -579870,6 +579870,13 @@
         "basis": "observed",
         "qualifier": null,
         "observedAt": "2026-12-15T11:12:19.489461+00:00"
+      },
+      "contributor-review": {
+        "scope": "cd4d9ab233a8f68af993a74af01f3cc9418e5f4b",
+        "since": "2026-12-15T11:33:31.867Z",
+        "basis": "observed",
+        "qualifier": null,
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "pr:18649": {
@@ -579930,7 +579937,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "pr:18676": {
@@ -580323,7 +580330,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "pr:hermeticbuild/hermetic-llvm:768": {
@@ -580732,22 +580739,13 @@
         "observedAt": "2026-12-15T11:13:04.621971+00:00"
       }
     },
-    "branch:merged-review-followups": {
+    "branch:bazel-rbe-diagnostics": {
       "contributor-review": {
-        "scope": "fd8a0b786fec2bc176ad1f9c42b7dea880b2ead9",
-        "since": "2026-12-09T10:53:22.960Z",
+        "scope": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
-      }
-    },
-    "branch:lockdep-smoke-matrix": {
-      "contributor-review": {
-        "scope": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
-        "since": "2026-12-09T10:53:22.960Z",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:bazel-python-release": {
@@ -580756,7 +580754,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:rbe-platform-matrix": {
@@ -580765,7 +580763,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:rules-img-rust": {
@@ -580774,7 +580772,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -580783,7 +580781,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:staged-release-publication": {
@@ -580792,7 +580790,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     },
     "branch:x-tools-analyzer-stack": {
@@ -580801,7 +580799,7 @@
         "since": "2026-12-07T02:47:10.473Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-09T10:53:22.960Z"
+        "observedAt": "2026-12-15T11:33:31.867Z"
       }
     }
   },

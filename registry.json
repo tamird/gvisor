@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-09T10:53:22.960Z",
+    "updatedAt": "2026-12-15T11:33:31.867Z",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -186,17 +186,53 @@
   ],
   "nodes": [
     {
+      "id": "branch:bazel-rbe-diagnostics",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/bazel-rbe-diagnostics",
+      "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+      "title": "Add opt-in profiles for remote Bazel builds",
+      "url": "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+      "group": "bazel",
+      "status": "Ready for contributor review",
+      "updatedAt": "2026-12-15T11:32:14.410Z",
+      "summary": "Capture gRPC and execution logs on demand. A separate profile enables chunked large-blob transfers on compatible remote caches.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "observedAt": "2026-12-15T11:32:14.410Z",
+        "disposition": "BuildBuddy preflight passed and the private local capture files were removed.",
+        "nextAction": "Publish the proposal after contributor approval.",
+        "recheckCondition": "Contributor decision or a changed source revision.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+          "https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
+        "title": "Add opt-in profiles for remote Bazel builds",
+        "summary": "Capture gRPC and execution logs on demand. A separate profile enables chunked large-blob transfers on compatible remote caches.",
+        "body": "Use --config=rbe-diagnostics to collect the gRPC log, compact execution log and detailed trace. Use --config=rbe-chunking to test chunked transfers independently. BuildBuddy preflight verified the expected files, and independent source review found no blockers. https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19",
+        "requestedAt": "2026-12-15T11:32:14.410Z"
+      }
+    },
+    {
       "id": "pr:18679",
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18679,
-      "head": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+      "head": "73b4e54df6f1aa14810e724a05c822e093e211d4",
       "title": "Address remaining feedback from merged pull requests",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
-      "status": "Open; documentation amendment awaiting review",
-      "updatedAt": "2026-12-15T11:19:53.391Z",
-      "summary": "Published three approved follow-ups. Rechecked all 568 native merged PRs and 215 inline threads, including resolved threads. The second pass found one missing syscall README correction.",
+      "status": "Published; public CI and review pending",
+      "updatedAt": "2026-12-15T11:33:31.867Z",
+      "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
           "head": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
@@ -207,31 +243,39 @@
           "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d3444dc19681e4296c9004fc55dad9241b2779de",
-        "baseHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
-        "url": "https://github.com/tamird/gvisor/commit/d3444dc19",
-        "title": "Add the syscall checkpoint documentation fix to #18679",
-        "summary": "Correct the README: NoSave in a test name has no effect. Use scoped DisableSave instead.",
-        "body": "The #18276 review deferred this fix. Verified the runner and helper, and checked the documentation-only patch in independent review. Full proposed PR: https://github.com/tamird/gvisor/compare/b0425522a...d3444dc19",
-        "requestedAt": "2026-12-15T11:19:53.391Z"
-      },
       "followup": {
         "owner": "root",
-        "sourceHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
-        "observedAt": "2026-12-15T11:19:53.391Z",
-        "disposition": "Public head, mergeability and Ayush/Ryan review requests verified. The additional docs commit is on the fork for contributor review.",
-        "nextAction": "Amend the same PR after approval and follow public CI.",
-        "recheckCondition": "Contributor decision or public PR feedback.",
+        "sourceHead": "73b4e54df6f1aa14810e724a05c822e093e211d4",
+        "observedAt": "2026-12-15T11:33:31.867Z",
+        "disposition": "Verified the documentation amendment and native reviewer requests.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18679",
           "https://github.com/gvisor/gvisor/pull/18276#discussion_r4831045653",
           "https://github.com/gvisor/gvisor/pull/18267",
           "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
           "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b"
         ]
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "head": "d3444dc19681e4296c9004fc55dad9241b2779de",
+          "baseHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+          "url": "https://github.com/tamird/gvisor/commit/d3444dc19",
+          "title": "Add the syscall checkpoint documentation fix to #18679",
+          "summary": "Correct the README: NoSave in a test name has no effect. Use scoped DisableSave instead.",
+          "body": "The #18276 review deferred this fix. Verified the runner and helper, and checked the documentation-only patch in independent review. Full proposed PR: https://github.com/tamird/gvisor/compare/b0425522a...d3444dc19",
+          "requestedAt": "2026-12-15T11:19:53.391Z",
+          "outcome": "published",
+          "at": "2026-12-15T11:33:31.867Z",
+          "note": "Verified public head 73b4e54df with DCO and native reviewer requests.",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18679"
+        }
+      ],
+      "ref": "review/merged-review-followups",
+      "reviewDecision": "REVIEW_REQUIRED"
     },
     {
       "id": "branch:merged-review-followups",
@@ -361,37 +405,74 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/lockdep-smoke-matrix",
-      "head": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
+      "head": "69d151d2f83a6808b210aee4657928544016c73a",
       "title": "Exercise both lockdep modes in one Bazel invocation",
-      "url": "https://github.com/tamird/gvisor/commit/bff9ebdd6",
+      "url": "https://github.com/gvisor/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "updatedAt": "2026-12-15T10:59:07.128Z",
+      "status": "Published as google/gvisor#18680",
+      "updatedAt": "2026-12-15T11:33:31.867Z",
       "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
       "followup": {
         "owner": "root",
-        "sourceHead": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
-        "observedAt": "2026-12-15T10:59:07.128Z",
-        "disposition": "Four expected targets passed under global lockdep. The final visibility adjustment passed native BuildBuddy analysis.",
-        "nextAction": "Open one PR after contributor review.",
-        "recheckCondition": "Contributor decision or substantive base change.",
+        "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "observedAt": "2026-12-15T11:33:31.867Z",
+        "disposition": "Published #18680 and verified its native reviewer requests.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18680",
           "https://app.buildbuddy.io/invocation/60c0516b-5879-4768-9335-083f4bff1f91",
           "https://app.buildbuddy.io/invocation/05f0020a-ebf0-40f6-84c5-a8462625950d",
           "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
           "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/bff9ebdd6",
-        "title": "Exercise both lockdep modes in one Bazel invocation",
-        "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
-        "body": "All four tests passed on AMD64 with the existing LLVM/RBE overlay, including with --config=lockdep set globally. Prior ARM64 qualification covered both syscall modes. Run bazel test //:lockdep_smoke_tests to select all four. Existing Buildkite lanes already exercise both modes separately. The final visibility adjustment passed a separate Bazel analysis check.",
-        "requestedAt": "2026-12-15T10:59:07.128Z"
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "bff9ebdd63b7186dc77cc3ef863de72c7ce28eb9",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/bff9ebdd6",
+          "title": "Exercise both lockdep modes in one Bazel invocation",
+          "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
+          "body": "All four tests passed on AMD64 with the existing LLVM/RBE overlay, including with --config=lockdep set globally. Prior ARM64 qualification covered both syscall modes. Run bazel test //:lockdep_smoke_tests to select all four. Existing Buildkite lanes already exercise both modes separately. The final visibility adjustment passed a separate Bazel analysis check.",
+          "requestedAt": "2026-12-15T10:59:07.128Z",
+          "outcome": "published",
+          "at": "2026-12-15T11:33:31.867Z",
+          "note": "Verified public head 69d151d2f with DCO and native reviewer requests.",
+          "postedURL": "https://github.com/gvisor/gvisor/pull/18680"
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "pr:18680",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18680,
+      "ref": "proposal/lockdep-smoke-matrix",
+      "head": "69d151d2f83a6808b210aee4657928544016c73a",
+      "title": "Exercise both lockdep modes in one Bazel invocation",
+      "url": "https://github.com/google/gvisor/pull/18680",
+      "group": "bazel",
+      "status": "Published; public CI and review pending",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "updatedAt": "2026-12-15T11:33:31.867Z",
+      "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "observedAt": "2026-12-15T11:33:31.867Z",
+        "disposition": "Published #18680 and verified its native reviewer requests.",
+        "nextAction": "Follow public CI and review.",
+        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18680",
+          "https://app.buildbuddy.io/invocation/60c0516b-5879-4768-9335-083f4bff1f91",
+          "https://app.buildbuddy.io/invocation/05f0020a-ebf0-40f6-84c5-a8462625950d",
+          "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
+          "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646"
+        ]
       }
     },
     {
@@ -1302,15 +1383,17 @@
       "title": "Recognize complete dependency license texts",
       "url": "https://github.com/google/gvisor/pull/15146",
       "group": "release",
-      "status": "open",
+      "status": "Conflict resolved on fork; policy hold remains",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-07T22:26:24.082Z",
-      "summary": "The rebased patch is on the fork at e516b28fc. The classifier and its tests are source-equivalent; master already contains the set and slice cleanup. The public head remains held on the QEMU Fetch-to-policy mismatch and pending internal policy exception.",
+      "updatedAt": "2026-12-15T11:32:14.410Z",
+      "summary": "Fork 7ae5400eb1 rebases the previously approved QEMU audit fix. Unit tests, Goimports and all 230 dependency policies passed.",
       "followup": {
-        "disposition": "The rebased patch is on the fork at e516b28fc. The classifier and its tests are source-equivalent; master already contains the set and slice cleanup. The public head remains held on the QEMU Fetch-to-policy mismatch and pending internal policy exception.",
+        "disposition": "Fork 7ae5400eb1 rebases the previously approved QEMU audit fix. Unit tests, Goimports and all 230 dependency policies passed.",
         "owner": "root",
-        "nextAction": "Once the maintainer confirms the internal policy exception and the QEMU catalog outcome, verify current master and run the license suite and audit before delivering the approved patch.",
+        "nextAction": "Wait for the existing internal policy exception before updating the public PR.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/7ae5400eb",
+          "https://app.buildbuddy.io/invocation/0484ff99-9ad5-4c0e-8b39-ad8224863b2a",
           "https://github.com/tamird/gvisor/commit/23b8ddf0a",
           "https://github.com/tamird/gvisor/actions/runs/43014384411",
           "https://github.com/tamird/gvisor/actions/runs/43013588542",
@@ -1354,12 +1437,12 @@
         "reviewedAt": "2026-10-10T15:07:42.875103+00:00",
         "sourceHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
         "reviewDecision": "CHANGES_REQUESTED",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-07T04:24:23.614Z",
+        "mergeable": "CONFLICTING",
+        "observedAt": "2026-12-15T11:33:31.867Z",
         "providerHead": "d279425e0defee09168de15f54f82b63f1e2a8a9",
-        "recheckCondition": "Maintainer response on the internal exception or QEMU policy, or a published head change.",
+        "recheckCondition": "Maintainer confirmation of the internal policy exception or a changed public head.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
-        "curatedAt": "2026-12-07T22:26:24.082Z",
+        "curatedAt": "2026-12-15T11:33:31.867Z",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -9366,9 +9449,9 @@
           "status": "pending",
           "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
           "title": "Firecracker execution stream closes during gVisor readv tests",
-          "summary": "Managed Firecracker actions for gVisor readv tests repeatedly end with an execution-stream EOF and no test result.",
-          "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1",
-          "requestedAt": "2026-12-15T10:45:11.734Z"
+          "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
+          "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1\n\nUse fork commit b4755828e653841b5e45e3d575e1c074e4f7f999 on Linux AMD64 with the existing BuildBuddy RBE configuration and Firecracker test placement. Run the five readv targets reported in the smaller invocation with --config=rbe --config=lockdep --jobs=8. The smaller run failed at the directfs variant. These are observed failures on two invocations.\n\nIn Bash:\n\nbazel test --config=rbe --config=lockdep --jobs=8 //test/syscalls:readv_test_runsc_ptrace //test/syscalls:readv_test_runsc_systrap_{directfs,fuse,overlay,shared}",
+          "requestedAt": "2026-12-15T11:32:14.410Z"
         }
       ]
     },
@@ -57810,7 +57893,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T11:20:34.427Z",
+      "updatedAt": "2026-12-15T11:33:31.867Z",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -57826,14 +57909,15 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/40820977414"
         }
       ],
-      "status": "Qualified on BuildBuddy; LLVM prerequisite open",
+      "status": "Approved; waiting for #18648",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-15T11:20:34.427Z",
         "sourceHead": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
         "disposition": "Built the archive with LLVM and BuildBuddy, generated the synthetic Go branch, verified both parents, and passed the Buildkite pipeline schema.",
-        "nextAction": "After contributor review and #18648 landing, verify the rebased exporter against its public Go jobs.",
+        "nextAction": "Once #18648 lands, verify the approved exporter against the landed base and publish its PR.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648",
           "https://app.buildbuddy.io/invocation/27a7ed82-9b3a-495c-b977-b22e0acb0473",
           "https://app.buildbuddy.io/invocation/7635fcc1-46d4-45b3-8bde-12c0101d52aa",
           "https://app.buildbuddy.io/invocation/21932716-e89b-44ac-b7e0-3a80a8f405cc",
@@ -57843,8 +57927,8 @@
           "https://github.com/google/gvisor/pull/15106",
           "https://github.com/tamird/gvisor/commit/2c1a3542a047545bc949168447c710c686ae361d"
         ],
-        "recheckCondition": "Contributor decision or #18648 merges.",
-        "curatedAt": "2026-12-04T15:41:48.078517+00:00",
+        "recheckCondition": "#18648 lands or the approved patch needs a substantive change.",
+        "curatedAt": "2026-12-15T11:33:31.867Z",
         "landedGoExportPrerequisite": {
           "sourceHead": "d0b6895de5289bb3c87ede8d0463896e297c3efe",
           "mergeCommit": "b695d7e43b17e78bfd8de6acfa664cfe809553ac",
@@ -57863,17 +57947,21 @@
           "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280"
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
-        "title": "Build the Go branch archive without the builder image",
-        "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
-        "body": "BuildBuddy built //:go_export with 2,499 shared-cache hits. The exporter produced a Go commit with the expected parents and no .github tree. The Buildkite pipeline schema and independent review passed. Delivery still depends on #18648.",
-        "requestedAt": "2026-12-15T11:20:34.427Z"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
+          "title": "Build the Go branch archive without the builder image",
+          "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
+          "body": "BuildBuddy built //:go_export with 2,499 shared-cache hits. The exporter produced a Go commit with the expected parents and no .github tree. The Buildkite pipeline schema and independent review passed. Delivery still depends on #18648.",
+          "requestedAt": "2026-12-15T11:20:34.427Z",
+          "outcome": "approved",
+          "at": "2026-12-15T11:33:31.867Z",
+          "note": "Approved source remains on the fork while #18648 is open."
+        }
+      ]
     },
     {
       "id": "branch:issue-reviver-native",
@@ -131822,6 +131910,8 @@
         "nextAction": "Follow the tested compile changes to publication. Qualify runtime worker capabilities and compare like-for-like end-to-end PR CI before estimating latency savings.",
         "recheckCondition": "Full continuous build result, a source decision on CI/cache changes, or a verified private-worker capability change.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5872",
+          "https://buildkite.com/gvisor/first-pass/builds/5876",
           "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/google/gvisor/issues/17832#issuecomment-7097716495",
           "https://github.com/gvisor/gvisor/issues/17832#issuecomment-7097716495",
@@ -131849,7 +131939,6 @@
           "https://github.com/tamird/gvisor/actions/runs/45768612458/artifacts/15092842201",
           "https://github.com/tamird/gvisor/actions/runs/45771527305/artifacts/15093907787",
           "https://github.com/gvisor/gvisor/commit/45fbd5148ad5bce44d25580e67b39061df0c570c",
-          "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
           "https://app.buildbuddy.io/invocation/fe3356a7-af86-45c4-bddb-5a67651007f5",
           "https://app.buildbuddy.io/invocation/796d6601-76fa-405b-bb16-1dd95ebdd1be",
           "https://github.com/tamird/gvisor/actions/runs/47449037270",
@@ -134310,7 +134399,14 @@
             ]
           },
           "cacheObservation": "Remote cache hits in all eight sampled Bazel step types",
-          "scope": "Observed sample only; last observed workload is not a proven causal DAG critical path. No whole-suite timing projection or upstream issue-edit approval."
+          "scope": "Observed sample only; last observed workload is not a proven causal DAG critical path. No whole-suite timing projection or upstream issue-edit approval.",
+          "latestComparison": {
+            "successfulBuild": "https://buildkite.com/gvisor/first-pass/builds/5872",
+            "successfulElapsed": "18.8 minutes from upload job creation. The final AMD64 syscall shard ran for 6.4 minutes.",
+            "slowBuild": "https://buildkite.com/gvisor/first-pass/builds/5876",
+            "slowElapsed": "Unit and runsc compile lanes timed out after about 84 minutes. NoGo ran for 51.5 minutes with about 22,000 local and sandbox actions and 374 remote cache hits.",
+            "scope": "The observed slowest workloads varied across the two builds. A matched end-to-end comparison is needed to estimate the benefit of RBE."
+          }
         },
         "declaredRuntimeCacheBoundary": {
           "owner": "root",
@@ -153312,16 +153408,18 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "status": "Buildifier amendment ready for review",
+      "updatedAt": "2026-12-15T11:32:14.410Z",
       "followup": {
         "owner": "root",
         "sourceHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18648.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "disposition": "The public head failed Buildifier. The fork amendment passes the same whole-tree lint and builds the two affected static race targets.",
+        "nextAction": "Publish the Starlark amendment after contributor approval, then follow public CI.",
+        "recheckCondition": "Contributor decision on cd4d9ab233, new reviewer feedback, or a changed public CI result.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
+          "https://github.com/gvisor/gvisor/pull/18676",
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
           "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
@@ -153393,7 +153491,19 @@
           "at": "2026-12-15T10:56:39.086Z",
           "note": "Verified public head 689c21821 on #18648."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "cd4d9ab233a8f68af993a74af01f3cc9418e5f4b",
+        "baseHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
+        "url": "https://github.com/tamird/gvisor/commit/cd4d9ab23",
+        "title": "Fix Buildifier findings on #18648",
+        "summary": "Format four Starlark files, preserve the required binary companion binding and document the transition helper.",
+        "body": "Canonical whole-tree Buildifier and both targeted static race builds passed. Independent review found no blockers. The separately approved musl mirror patch was used during qualification.\n\ngit range-diff 689c218212^! cd4d9ab233^!",
+        "requestedAt": "2026-12-15T11:29:04.848Z",
+        "reviewCommand": "git range-diff 689c218212^! cd4d9ab233^!"
+      }
     },
     {
       "id": "pr:18649",
