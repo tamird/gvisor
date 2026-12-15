@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:04:01.137945+00:00",
+    "updatedAt": "2026-12-15T17:06:56.963879+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153211,7 +153211,7 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Standalone net.IP removal ready for review",
-      "updatedAt": "2026-12-15T17:04:01.137945+00:00",
+      "updatedAt": "2026-12-15T17:06:56.963879+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
@@ -153266,8 +153266,9 @@
         "url": "https://github.com/tamird/gvisor/commit/fa79240f3",
         "title": "Complete the net.IP migration in #18343",
         "summary": "Review the one-commit amendment, including the passt repair on master.",
-        "body": "Passt still used the old address types after 935a0da82 and 9dcd3b057 landed together. This amendment includes the production fix from #18686 directly, converts the passt tests, and removes the remaining explicit net.IP uses. GetInterfaceAddrs now enforces its documented address family. Affected builds, ten compatibility target builds, focused networking tests and Goimports passed on the declared LLVM overlay. Docker integration was not run. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/b7c90a1e-86cf-4c99-822f-3a331e345611\n\n```sh\ngit range-diff 51791a067^! fa79240f3^!\n```",
-        "requestedAt": "2026-12-15T17:04:00.809Z"
+        "body": "Passt still used the old address types after 935a0da82 and 9dcd3b057 landed together. This amendment includes the production fix from #18686 directly, converts the passt tests, and removes the remaining explicit net.IP uses. GetInterfaceAddrs now enforces its documented address family. Affected builds, ten compatibility target builds, focused networking tests and Goimports passed on the declared LLVM overlay. Docker integration was not run. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/b7c90a1e-86cf-4c99-822f-3a331e345611",
+        "requestedAt": "2026-12-15T17:04:00.809Z",
+        "reviewCommand": "git range-diff 51791a067^! fa79240f3^!"
       }
     },
     {
@@ -153875,15 +153876,16 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit and NoGo",
-      "updatedAt": "2026-12-15T13:02:10.856813+00:00",
+      "updatedAt": "2026-12-15T17:06:56.963879+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
         "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the LLVM head and parent (8.1s and 8.0s). BuildBuddy NoGo completed with all 905 tests passing (29 freshly executed) on the LLVM head with the #18676 musl mirror patch edea721fc and higher RBE parallelism. First Pass remains red.",
-        "nextAction": "Follow the musl mirror patch and request a same-head First Pass retry when available. Reuse the matched state test and complete BuildBuddy NoGo result.",
+        "nextAction": "Follow #18676 and the outstanding maintainer review. First Pass 5894 terminated NoGo during Protobuf compilation and hit the 60s state test deadline in TestTruncatedStreams. Reuse the existing BuildBuddy state and NoGo evidence. Retry the same head if Buildkite provides a retry, without claiming a diagnosis from the timeout stack.",
         "recheckCondition": "Musl mirror patch lands, a First Pass retry becomes available, or reviewers respond.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5894",
           "https://app.buildbuddy.io/invocation/0103885d-dea1-4bf3-bef1-7b7392be058b",
           "https://app.buildbuddy.io/invocation/d286dcce-697d-4ac8-9c5c-57aaf8f831be",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
