@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:14:38.678781+00:00",
+    "updatedAt": "2026-12-15T23:15:46.765762+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153389,13 +153389,13 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "KVM action exposed procfs policy conflict",
-      "updatedAt": "2026-12-13T22:11:16.382Z",
+      "updatedAt": "2026-12-15T23:15:46.765762+00:00",
       "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified. Managed RBE built both CUDA smoke inputs, with their digests retained. The GPU host still needs a validated driver and CDI setup.",
       "followup": {
         "owner": "root",
         "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
-        "nextAction": "Investigate the shared gofer staging failure in runsc/cmd/sandboxsetup/gofer_mount.go with the existing worker confinement. Both device tests now have a concrete failing operation.",
-        "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
+        "nextAction": "Design and review a staging location that works under the existing worker confinement. Keep the post-pivot proc-FD location, read-only staging remount and OCI hook ordering. Qualify the changed staging path before provisioning another Spot worker.",
+        "recheckCondition": "Security-reviewed staging design and matching native mount tests. Then repeat the KVM smoke and independently admit GPU driver and CDI support.",
         "observedAt": "2026-12-13T22:11:16.382Z",
         "gpuPreflight": {
           "owner": "root",
@@ -153429,7 +153429,14 @@
           "diagnosticSource": "https://github.com/tamird/gvisor/commit/c01164c39a",
           "diagnosticWorkflow": "https://app.buildbuddy.io/invocation/4a3987f2-6a31-4eaa-9b0b-01fa8f515988",
           "diagnosticBazelInvocation": "https://app.buildbuddy.io/invocation/5c8d9485-0d6c-4a80-ae9c-7c1fc054064d"
-        }
+        },
+        "disposition": "The KVM diagnostic reached gofer staging and was denied while creating a directory in the pre-pivot tmpfs. The same literal /proc/fs also names the distinct post-pivot proc-FD mount. GPU binaries built, but the GPU workload has not run and has no observed equivalent failure.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495",
+          "https://github.com/gvisor/gvisor/commit/b16cad135",
+          "https://github.com/gvisor/gvisor/commit/c7da74998",
+          "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691"
+        ]
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
       "links": [
