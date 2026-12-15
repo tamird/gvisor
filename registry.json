@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:17:58.861331+00:00",
+    "updatedAt": "2026-12-15T22:23:31.440029+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -559,21 +559,21 @@
       "repo": "google/gvisor",
       "number": 18680,
       "ref": "proposal/lockdep-smoke-matrix",
-      "head": "69d151d2f83a6808b210aee4657928544016c73a",
-      "title": "Exercise both lockdep modes in one Bazel invocation",
+      "head": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+      "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Simplified lockdep amendment ready for review",
+      "status": "Amendment published; First Pass and maintainer review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T22:16:07.809155+00:00",
+      "updatedAt": "2026-12-15T22:23:31.440029+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
-        "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Public head fails Buildifier on superseded rule bindings and First Pass C++ lint on IN_MASK_CREATE. The pending revision removes the old bindings and descends from the landed header fix #18681. Ordinary and lockdep syscall and save/restore smokes, staged selection and pinned formatting passed. Full combined CI duration remains unmeasured.",
-        "nextAction": "Review the simplified amendment. On approval, publish and request review.",
-        "recheckCondition": "Contributor decision or changed native PR head.",
+        "disposition": "Published the approved simplification with identical source and passing DCO. Posted the reviewer notice. Etienne and Ryan remain requested on the native PR.",
+        "nextAction": "Follow First Pass and reviewer feedback on the exact amended head.",
+        "recheckCondition": "Native CI completion, reviewer response, or source head changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3b5243e2-c749-4f36-a00c-dc880bc4faea",
           "https://app.buildbuddy.io/invocation/246f2146-cb8c-4702-9411-624ce0bba606"
@@ -612,18 +612,23 @@
           "nextAction": "Consume the full AMD64 and ARM64 cgroup-v2 unit runs. Locate an admitted worker for cgroup-v1 before migration."
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "021cad2c5e600cb905a6718e1e717e779306a572",
-        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
-        "url": "https://github.com/tamird/gvisor/commit/021cad2c5",
-        "reviewCommand": "git range-diff ecc83bc7c^! 021cad2c5e^!",
-        "requestedAt": "2026-12-15T22:16:07.310Z",
-        "title": "Review the simplified #18680 amendment",
-        "summary": "Use declared runfiles for lockdep and keep First Pass on the ordinary runtime.",
-        "body": "The extra configuration flag and Makefile changes are gone. First Pass ran the ordinary signalfd case alone. The lockdep case passed with /bin/false supplied as both the environment and command-line runtime override. Independent review verified both fixes. Full matrix duration remains unmeasured."
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "021cad2c5e600cb905a6718e1e717e779306a572",
+          "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
+          "url": "https://github.com/tamird/gvisor/commit/021cad2c5",
+          "reviewCommand": "git range-diff ecc83bc7c^! 021cad2c5e^!",
+          "requestedAt": "2026-12-15T22:16:07.310Z",
+          "title": "Review the simplified #18680 amendment",
+          "summary": "Use declared runfiles for lockdep and keep First Pass on the ordinary runtime.",
+          "body": "The extra configuration flag and Makefile changes are gone. First Pass ran the ordinary signalfd case alone. The lockdep case passed with /bin/false supplied as both the environment and command-line runtime override. Independent review verified both fixes. Full matrix duration remains unmeasured.",
+          "outcome": "posted",
+          "at": "2026-12-15T22:23:31.440029+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18680#issuecomment-7751821320"
+        }
+      ]
     },
     {
       "id": "branch:root-restore-systemd-scope",
