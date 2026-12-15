@@ -297,7 +297,7 @@ HOST_KERNEL ?= $(shell uname -r)
 # To run multiple specific syscall tests:
 #   make syscall-tests TARGETS="//test/syscalls:signalfd_test_runsc_systrap_shared //test/syscalls:link_test_runsc_systrap_shared"
 # To run a single syscall test with the lockdep lock-order checker:
-#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=lockdep OPTIONS=--nocache_test_results
+#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared_lockdep OPTIONS=--nocache_test_results
 # To run a single syscall test with the Go race detector in runsc and the Sentry:
 #   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=race OPTIONS=--nocache_test_results
 # To also stop the Sentry at the first race it finds:
@@ -315,7 +315,7 @@ HOST_KERNEL ?= $(shell uname -r)
 ifneq (,$(strip $(STAGED_BINARIES) $(EXTRA_SIDECAR_TARGETS) $(filter-out //runsc,$(RUNSC_TARGET)) \
                 $(filter-out file,$(origin RUNTIME_BIN) $(origin RUNTIME_DIR))))
 syscall-tests: $(RUNTIME_BIN)
-syscall-tests: syscall_runtime_flags = --test_env=RUNTIME=$(RUNTIME_BIN) --test_env=GVISOR_SIDECAR_BINARIES_DIR=$(RUNTIME_DIR)/gvisor-bin
+syscall-tests: syscall_runtime_flags = --//test/runner:external_runtime --test_env=RUNTIME=$(RUNTIME_BIN) --test_env=GVISOR_SIDECAR_BINARIES_DIR=$(RUNTIME_DIR)/gvisor-bin
 endif
 syscall-tests:
 	@$(call test,$(OPTIONS) $(syscall_runtime_flags) --test_env=HOST_KERNEL=$(HOST_KERNEL) --cxxopt=-Werror $(PARTITIONS) $(if $(TARGETS),-- $(TARGETS),test/syscalls/... test/rtnetlink/...))
