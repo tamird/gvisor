@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:22:41.130430+00:00",
+    "updatedAt": "2026-12-15T20:26:19.927801+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -431,22 +431,23 @@
       "title": "Backport the hermetic LLVM musl archive mirrors",
       "url": "https://github.com/google/gvisor/pull/18676",
       "group": "bazel",
-      "status": "CI green; second maintainer approval pending",
+      "status": "Merged",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
-      "updatedAt": "2026-12-15T18:53:41.436072+00:00",
+      "updatedAt": "2026-12-15T20:26:19.927801+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cb1098e0912868c3d708b049a287cefffc44c00a",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "Ryan approved the current musl mirror patch. DCO, First Pass and main Buildkite passed. Etienne is already requested and the maintainer-approval gate is pending.",
-        "nextAction": "Follow the existing maintainer request. On landing, compare the canonical patch with the LLVM qualification overlay and refresh #18648 as warranted.",
-        "recheckCondition": "Second maintainer approval, merge or changed native head.",
+        "disposition": "Merged as 2b1fb9a9b. Range-diff confirms the musl mirror payload is the same as the earlier qualification overlay.",
+        "nextAction": "Follow the LLVM integration on the landed prerequisite in #18648.",
+        "recheckCondition": "LLVM integration gate or new evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18676",
-          "https://github.com/gvisor/gvisor/pull/18648"
+          "https://github.com/gvisor/gvisor/commit/2b1fb9a9b"
         ],
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18676#issuecomment-7744066143"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18677",
@@ -153924,7 +153925,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:47:59.440182+00:00",
+      "updatedAt": "2026-12-15T20:26:19.927801+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
@@ -153945,6 +153946,12 @@
             "https://app.buildbuddy.io/invocation/9b57d592-14d2-4eac-8a38-7fd58987fd6c",
             "https://app.buildbuddy.io/invocation/1f4f2d16-73ee-413f-882f-3be91f293118"
           ]
+        },
+        "landedPrerequisite": {
+          "merge": "2b1fb9a9ba40e9f9521fbb92ab786a5fd63069ff",
+          "rebasedCandidate": "ed0ed5898c9469583ecc9ac17483cf5fdab12b93",
+          "disposition": "Identical candidate patch on master with the landed mirror, dependency analysis tests and Ubuntu archive. Targeted changed-input validation runs on the fork.",
+          "evidence": "https://github.com/tamird/gvisor/commit/ed0ed5898"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
