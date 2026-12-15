@@ -13275,8 +13275,8 @@
       "group": "bazel",
       "status": "open",
       "head": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
-      "updatedAt": "2026-12-08T20:06:48.516619+00:00",
-      "summary": "Updated the commit message and PR description to explain the architecture variants, suites, and worker opt-in. The approved tree is identical. Ryan was notified and his approval remains.",
+      "updatedAt": "2026-12-15T00:20:15.890762+00:00",
+      "summary": "Ryan confirmed in review 6246954480 that all five inline findings are addressed and approved the exact head again in 6249746018 after the prose update. The unchanged patch has existing requests to Fabricio, Rex and Ayush.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -13509,9 +13509,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
-        "observedAt": "2026-12-08T20:06:48.516619+00:00",
-        "disposition": "Updated the commit message and PR description to explain the architecture variants, suites, and worker opt-in. The approved tree is identical. Ryan was notified and his approval remains.",
-        "nextAction": "Follow required CI and the existing reviewer requests.",
+        "observedAt": "2026-12-15T00:20:15.890762+00:00",
+        "disposition": "Ryan confirmed in review 6246954480 that all five inline findings are addressed and approved the exact head again in 6249746018 after the prose update. The unchanged patch has existing requests to Fabricio, Rex and Ayush.",
+        "nextAction": "Root follows the second maintainer approval or substantive new feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -13527,7 +13527,7 @@
           "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7529635658"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head check, review or landing changes.",
+        "recheckCondition": "Another review, exact head change, or CI result.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -13568,6 +13568,218 @@
                   "kind": "status"
                 }
               ]
+            }
+          },
+          {
+            "reason": "author-feedback",
+            "title": "Inline findings confirmed resolved by reviewer",
+            "nextAction": "Root follows the second maintainer approval or substantive new feedback.",
+            "evidence": [
+              "https://github.com/gvisor/gvisor/pull/15370#pullrequestreview-6246954480",
+              "https://github.com/gvisor/gvisor/pull/15370#pullrequestreview-6249746018"
+            ],
+            "binding": {
+              "reviewDecision": "APPROVED",
+              "approvedHead": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
+              "approvedAt": "2026-12-08T21:21:23Z",
+              "headCommittedAt": "2026-12-08T20:05:39Z",
+              "headIntroducedAt": "2026-12-08T20:05:44Z",
+              "headHistoryComplete": true,
+              "threads": {
+                "unresolved": 5,
+                "total": 5,
+                "complete": true
+              },
+              "feedback": {
+                "complete": true,
+                "items": [
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABupmpeA",
+                    "url": "https://github.com/google/gvisor/pull/15370#issuecomment-7425599864",
+                    "body": "Rebased onto master to pick up the required amd64 and arm64 Do checks. The patch is unchanged.\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-12-04T22:09:42Z",
+                    "updatedAt": "2026-12-04T22:09:42Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABvuk_NQ",
+                    "url": "https://github.com/google/gvisor/pull/15370#issuecomment-7497924405",
+                    "body": "Rebased on master to resolve the conflict. The patch is unchanged and now uses master’s C++ toolchain label.\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-12-07T22:19:10Z",
+                    "updatedAt": "2026-12-07T22:19:10Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABwJ8HBg",
+                    "url": "https://github.com/google/gvisor/pull/15370#issuecomment-7526614790",
+                    "body": "Rebased on master after #16522 landed. The conflict was in the C++ rule imports. Both changes are preserved.\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-12-08T18:19:06Z",
+                    "updatedAt": "2026-12-08T18:19:06Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "comment",
+                    "id": "IC_kwDOB9IlXs8AAAABwM0fSg",
+                    "url": "https://github.com/google/gvisor/pull/15370#issuecomment-7529635658",
+                    "body": "@relkochta, I updated the commit message and PR description to explain the architecture variants, suites, and worker opt-in. The source tree is unchanged.\n\nPosted by Codex on behalf of @tamird.",
+                    "createdAt": "2026-12-08T20:05:56Z",
+                    "updatedAt": "2026-12-08T20:05:56Z",
+                    "author": {
+                      "login": "tamird",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABc3IAHw",
+                    "url": "https://github.com/google/gvisor/pull/15370#pullrequestreview-6231818271",
+                    "body": "Thank you. The `cc_test` problem is real: with only the target platform set, Bazel runs the ARM64 `posix_error_test` on an x86-64 host (`Exec format error`). Please make these changes:\n\n1. Nothing in the tree runs the new targets. No CI job uses them, and the tree registers no execution platform for a second architecture. Thus, on one machine, the two `*_all_architectures` suites always fail, because the variant for the other architecture fails analysis. Please land this change together with the configuration that runs these suites, so that CI exercises the new code.\n2. Fix `make build TARGETS=//pkg/...`, which this PR breaks.\n3. Make the change smaller. `with_cfg.bzl` and the nogo changes are not necessary.\n\nThe details are inline.\n\n🤖 Assisted-By: Claude",
+                    "state": "CHANGES_REQUESTED",
+                    "submittedAt": "2026-12-08T00:04:20Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "4c00d64a2cc18cddeee7f62d8cf54ed0c6d4f1bc"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABdFj18A",
+                    "url": "https://github.com/google/gvisor/pull/15370#pullrequestreview-6246954480",
+                    "body": "LGTM. All inline comments are addressed.\n\nNote: nothing in the tree uses the new targets yet. No CI job runs the suites, the tree registers no execution platform for a second architecture, and nothing sets `--define=multi_arch_test_workers=true`. Without the define, Bazel skips all four variants, so the two suites pass and run no test.\n\nBefore merge, please update the commit message and the PR description. The commit message describes the difference between two revisions of this PR. It does not say what the change adds to master (the `architectures` attribute, the variants, the suites and the define). The PR description still refers to `with_cfg` and nogo.\n\n🤖 Assisted-By: Claude",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-12-08T18:33:35Z",
+                    "updatedAt": "2026-12-08T20:05:43Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "26ba0d9df5858110ad4311ec0e61f59657411f5a"
+                    }
+                  },
+                  {
+                    "kind": "review",
+                    "id": "PRR_kwDOB9IlXs8AAAABdIOOYg",
+                    "url": "https://github.com/google/gvisor/pull/15370#pullrequestreview-6249746018",
+                    "body": "",
+                    "state": "APPROVED",
+                    "submittedAt": "2026-12-08T21:21:23Z",
+                    "updatedAt": "2026-12-08T21:21:23Z",
+                    "authorAssociation": "MEMBER",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    },
+                    "commit": {
+                      "oid": "26ba0d9df5858110ad4311ec0e61f59657411f5a"
+                    }
+                  },
+                  {
+                    "kind": "inline",
+                    "threadId": "PRRT_kwDOB9IlXs7A7uKM",
+                    "isResolved": false,
+                    "isOutdated": false,
+                    "path": "pkg/atomicbitops/BUILD",
+                    "line": 48,
+                    "id": "PRRC_kwDOB9IlXs8AAAABIB-m8A",
+                    "url": "https://github.com/google/gvisor/pull/15370#discussion_r4833912560",
+                    "body": "This breaks `make build TARGETS=//pkg/...`, which the \"Build runsc and pkg\" presubmit steps run on the AMD64 and ARM64 agents. `make build` also runs `bazel cquery` on the pattern, and cquery includes `manual` targets, so the variant for the other architecture fails analysis. On an x86-64 host, `make copy TARGETS=//pkg/atomicbitops/...` (the same macro) passes on master and fails with this PR:\n```\nERROR: pkg/atomicbitops/BUILD:38:8: While resolving toolchains for target //pkg/atomicbitops:atomicbitops_test_arm64: Unable to find an execution platform for toolchains [@@bazel_tools//tools/test:default_test_toolchain_type] and target platform //tools/bazeldefs:linux_arm64 from available execution platforms []\n```\n\n🤖 Assisted-By: Claude",
+                    "createdAt": "2026-12-08T00:04:19Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "inline",
+                    "threadId": "PRRT_kwDOB9IlXs7A7uKU",
+                    "isResolved": false,
+                    "isOutdated": true,
+                    "path": "tools/nogo/defs.bzl",
+                    "line": null,
+                    "id": "PRRC_kwDOB9IlXs8AAAABIB-m-Q",
+                    "url": "https://github.com/google/gvisor/pull/15370#discussion_r4833912569",
+                    "body": "The changes to this file are not used. `go_test` in `tools/defs.bzl` creates `<name>_nogo` with `deps = [\":\" + name]` only, so the aspect never visits an `_amd64` or `_arm64` variant. With this file reverted to master, `atomicbitops_test_nogo` and the two amd64 variants still pass. Please revert this file and remove `go_has_archive`.\n\n🤖 Assisted-By: Claude",
+                    "createdAt": "2026-12-08T00:04:19Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "inline",
+                    "threadId": "PRRT_kwDOB9IlXs7A7uKZ",
+                    "isResolved": false,
+                    "isOutdated": true,
+                    "path": "tools/bazeldefs/test_architectures.bzl",
+                    "line": null,
+                    "id": "PRRC_kwDOB9IlXs8AAAABIB-nAA",
+                    "url": "https://github.com/google/gvisor/pull/15370#discussion_r4833912576",
+                    "body": "`with_cfg.bzl` is not necessary. With the pinned Bazel 9.3.3, it always extends the rule (`with_cfg/private/extend.bzl`), which is the same as:\n```python\ndef _impl(ctx):\n    return ctx.super()\n\nrule(implementation = _impl, parent = test_rule, cfg = transition(...))\n```\nPlease write this directly and remove the dependency. I tested this form with a transition that sets `cpu` and `platforms`: the two amd64 variants pass, and Bazel reuses the cached test results of this PR. Then `extra_providers`, `implicit_targets`, the `_*_transition` values (they are `None`) and the comments about the wrapper case are also not necessary.\n\n🤖 Assisted-By: Claude",
+                    "createdAt": "2026-12-08T00:04:20Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "inline",
+                    "threadId": "PRRT_kwDOB9IlXs7A7uKf",
+                    "isResolved": false,
+                    "isOutdated": true,
+                    "path": "tools/bazeldefs/test_architectures.bzl",
+                    "line": null,
+                    "id": "PRRC_kwDOB9IlXs8AAAABIB-nCw",
+                    "url": "https://github.com/google/gvisor/pull/15370#discussion_r4833912587",
+                    "body": "`go_test` does not need this constraint. Bazel 9 already runs a test only on an execution platform that matches the target platform (`default_test_toolchain_type`). Only `cc_test` needs it, because rules_cc replaces the `test` execution group. With these lines removed, on an x86-64 host, the Go ARM64 variant builds and then fails with `No matching toolchain found for type @bazel_tools//tools/test:default_test_toolchain_type`, and the C++ ARM64 variant runs and fails with `Exec format error`. Please apply the constraint to `cc_test` only, and give this reason in the comment.\n\n🤖 Assisted-By: Claude",
+                    "createdAt": "2026-12-08T00:04:20Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  },
+                  {
+                    "kind": "inline",
+                    "threadId": "PRRT_kwDOB9IlXs7A7uKk",
+                    "isResolved": false,
+                    "isOutdated": true,
+                    "path": "tools/bazeldefs/test_architectures.bzl",
+                    "line": null,
+                    "id": "PRRC_kwDOB9IlXs8AAAABIB-nEg",
+                    "url": "https://github.com/google/gvisor/pull/15370#discussion_r4833912594",
+                    "body": "Nit: this table repeats the CPU and platform values of `amd64_config` and `arm64_config` in `defs.bzl`. Please keep one definition.\n\n🤖 Assisted-By: Claude",
+                    "createdAt": "2026-12-08T00:04:20Z",
+                    "updatedAt": "2026-12-08T00:04:20Z",
+                    "author": {
+                      "login": "relkochta",
+                      "__typename": "User"
+                    }
+                  }
+                ]
+              },
+              "sourceHead": "26ba0d9df5858110ad4311ec0e61f59657411f5a"
             }
           }
         ],
