@@ -151513,11 +151513,11 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow native CI and maintainer review on the rebased head.",
-        "recheckCondition": "Native CI or maintainer feedback changes.",
+        "nextAction": "Follow maintainer review on #14431. Recheck the native request only if repository permissions change.",
+        "recheckCondition": "Approving review, provider check change or changed GitHub request permissions.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
-        "disposition": "Rebased on BuildBuddy master after the OCI file access tracker changed the constructor. GitHub confirms mergeability. The local BuildBuddy CLI required login, so validation awaits native CI. The private hardware smoke remains separate.",
-        "observedAt": "2026-12-08T12:50:33.572Z",
+        "disposition": "Darwin checks on d4a0559dd require an approving review and the Linux checks are queued. The native request to OCI runtime maintainer tylerwilliams returned HTTP 404.",
+        "observedAt": "2026-12-15T14:52:31.012045+00:00",
         "evidence": [
           "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7702874667"
         ],
