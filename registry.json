@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:11:49.709115+00:00",
+    "updatedAt": "2026-12-15T18:16:36.829213+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153240,20 +153240,20 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Revised netip fixtures in qualification",
-      "updatedAt": "2026-12-15T18:11:49.709115+00:00",
-      "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
+      "status": "Amendment ready for review",
+      "updatedAt": "2026-12-15T18:16:36.829213+00:00",
+      "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Consume the focused BuildBuddy tests and formatting result, then review the latest delta before requesting publication approval.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 7dcd7b1c3a.",
+        "nextAction": "After Tamir reviews the amendment, add DCO and publish it to #18343.",
+        "recheckCondition": "Contributor decision or native PR head change.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/77abe59d7",
-          "https://github.com/tamird/gvisor/commit/7dcd7b1c3"
+          "https://app.buildbuddy.io/invocation/37431fc6-f0c3-4b54-8f4e-d840b1a71fb1",
+          "https://app.buildbuddy.io/invocation/f2c49e31-9582-436f-928f-30aebe6349dc"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Fork candidate 77abe59d76 supersedes d82c02c35. Mixed-family tables parse strings in the test body, while the egress filter keeps a single canonical key for its host-wide deny rule and the Docker helper keeps the parsed address zone.",
+        "disposition": "The latest exact fork source passed focused qualification on a toolchain overlay with identical changed files. The public PR head is still 51791a067.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153284,7 +153284,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "77abe59d76a4d48218e8a28f8b2c59012016cf09",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/77abe59d7",
+        "title": "Amend #18343 to finish the net.IP migration",
+        "summary": "Keep mixed IPv4/IPv6 tables readable, retain native IPv6 zones in the Docker helper, and use a shared canonical key for the host-interface deny list.",
+        "body": "Route, netstack and egress-filter tests passed, Docker utilities built, and Goimports reported no changed files. Three independent delta reviews found no blocker. Full Docker/netfilter integration was not rerun.",
+        "reviewCommand": "git range-diff 51791a067^! 77abe59d7^!",
+        "requestedAt": "2026-12-15T18:18:00Z"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
