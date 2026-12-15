@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:39:19.730518+00:00",
+    "updatedAt": "2026-12-15T19:44:53.755952+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118778,8 +118778,8 @@
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
-      "status": "Two exact-head approvals; main CI pending",
-      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T19:44:53.755952+00:00",
       "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
       "evidence": [
         {
@@ -118839,15 +118839,13 @@
         "owner": "root",
         "sourceHead": "f0c0c8e676ac13acd6afe9aac5491220ae11e83c",
         "observedAt": "2026-12-15T16:40:18.234721+00:00",
-        "disposition": "Lucas and Ryan approved the current head. Auto-merge is already enabled. Buildkite main is pending.",
-        "nextAction": "Follow the main pipeline and confirm merge once required checks complete.",
+        "disposition": "Merged by existing auto-merge at 5fb5b4876 after Lucas and Ryan approved the exact head.",
+        "nextAction": "Archive recorded evidence.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17305#pullrequestreview-6358422401",
-          "https://github.com/gvisor/gvisor/pull/17305#pullrequestreview-6358541761",
-          "https://buildkite.com/gvisor/pipeline/builds/57349"
+          "https://github.com/gvisor/gvisor/commit/5fb5b4876"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Buildkite main build 57349 completes or PR state changes.",
+        "recheckCondition": "New regression report.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -118979,7 +118977,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "reviewDecision": "APPROVED"
+      "reviewDecision": "APPROVED",
+      "inactive": true
     },
     {
       "id": "branch:public-ci-bcr-mirror",
@@ -153903,20 +153902,18 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Amendment published; re-review requested",
-      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "status": "Public lint failed; public rules_go API fix in qualification",
+      "updatedAt": "2026-12-15T19:44:53.755952+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
-        "nextAction": "Follow exact-head CI and Ryan’s review.",
-        "recheckCondition": "Native CI or review status changes.",
+        "disposition": "The approved public head failed Buildifier bzl-visibility for loading the private Go executable rule. Fork 8eddff22f loads a public export from supplier candidate 8aecf1672, carried against the pinned rules_go release.",
+        "nextAction": "Consume visibility lint and runtime caller builds on 9a2861273, then review the supplier and gVisor revisions.",
+        "recheckCondition": "Terminal public executable API qualification or native feedback.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/13818ffb-4602-40ba-8c9b-229dd89755a4",
-          "https://app.buildbuddy.io/invocation/94109305-f640-4bff-a154-0f6e227caf96",
-          "https://app.buildbuddy.io/invocation/540f435d-68b8-4370-aba2-4993b685162e",
-          "https://app.buildbuddy.io/invocation/887b55d3-6aff-43d0-9f20-f3d2bd1e3117"
+          "https://github.com/gvisor/gvisor/actions/runs/49629351424/job/152845846981",
+          "https://github.com/tamird/rules_go/commit/8aecf1672"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
