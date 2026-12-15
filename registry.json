@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:57:05.399798+00:00",
+    "updatedAt": "2026-12-15T21:00:38.918143+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153895,18 +153895,19 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Testing wildcard selection of the public LLVM musl wrapper",
-      "updatedAt": "2026-12-15T20:52:42.785927+00:00",
+      "status": "Public rules_go wrapper ready for amendment review",
+      "updatedAt": "2026-12-15T21:00:38.918143+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The public go_cross_binary qualified through explicit consumers. Review found that wildcard builds could select its helper without the musl transition. 79006329f marks the helper private and manual.",
-        "nextAction": "Consume the refreshed wildcard and explicit caller qualification before asking for publication review.",
-        "recheckCondition": "Terminal LLVM wildcard and caller qualification.",
+        "disposition": "The public musl wrapper replaces the proposed private rules_go export. It keeps the implementation target private and manual. AMD64 and ARM64 caller builds passed.",
+        "nextAction": "Tamir reviews the exact amendment. After approval, publish it and update the outstanding reviewer thread.",
+        "recheckCondition": "Tamir’s decision on 79006329f.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/79006329f",
-          "https://app.buildbuddy.io/invocation/61054d3b-7bf5-4c84-a46f-cd8fafba5e64"
+          "https://app.buildbuddy.io/invocation/dba1e426-7f38-4aa4-90b4-f00cfcd2ad98",
+          "https://app.buildbuddy.io/invocation/b411b971-caff-4dff-9837-665f11106be6"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -153996,7 +153997,19 @@
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "79006329f7236a0c55b776cea5c18d2174512b64",
+        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+        "url": "https://github.com/tamird/gvisor/commit/79006329f",
+        "title": "Amend #18648 to use the released rules_go cross-binary rule",
+        "summary": "Build static cgo targets with musl through public go_cross_binary and keep their implementation targets out of wildcard builds.",
+        "body": "The selected GNU sysroot ships shared libc only. The public wrapper preserves the executable label and runfiles without a rules_go export patch. Wildcard analysis, explicit caller builds and the Moby runfiles check passed on AMD64 and ARM64. AMD64 NoGo and runsc dependency tests passed via cached results. ARM64 NoGo and dependency targets built.",
+        "requestedAt": "2026-12-15T21:00:37.792Z",
+        "reviewCommand": "git range-diff c84319bdc^! 79006329f^!"
+      }
     },
     {
       "id": "pr:18649",
