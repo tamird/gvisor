@@ -47448,19 +47448,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/declared-go-coverage",
-      "head": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
+      "head": "b796849b025a95b3c62ec674bb59baaeed4376a7",
       "title": "Build runsc and Sentry coverage binaries with rules_go",
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
-      "status": "open",
-      "summary": "Published the rules_go coverage revision with DCO. All four variants linked on both architectures. ARM64 KCOV reported Sentry and generated protobuf coverage. Matched AMD64 startup and getpid showed no detectable change; getpidopt measured +0.32% (paired 95% interval −0.05% to +0.81%).",
-      "updatedAt": "2026-12-07T14:14:14+00:00",
+      "status": "Conflict cleared; fresh CI pending",
+      "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
+      "updatedAt": "2026-12-15T00:40:26.407696+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
-        "observedAt": "2026-12-08T18:55:46.074284+00:00",
-        "disposition": "First Pass 4241 has one failed AMD64 syscall shard. It timed out cloning github.com over HTTPS before reaching the test command; no failed Bazel target was recorded. Etienne’s review request remains active.",
-        "nextAction": "Follow the single shard retry through the upstream Buildkite owner. No Buildkite write credential is available in this session.",
+        "sourceHead": "b796849b025a95b3c62ec674bb59baaeed4376a7",
+        "observedAt": "2026-12-15T00:40:26.407696+00:00",
+        "disposition": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
+        "nextAction": "Root follows exact-head checks and existing review requests. The public rebase notice links the fix.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -47560,10 +47560,13 @@
           "https://github.com/tamird/gvisor/actions/runs/45813625070/artifacts/15114720462",
           "https://github.com/tamird/gvisor/actions/runs/45817774382/artifacts/15116492869",
           "https://github.com/tamird/gvisor/actions/runs/45821799969/artifacts/15119296597",
-          "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776"
+          "https://github.com/tamird/gvisor/actions/runs/45825464797/artifacts/15119959776",
+          "https://github.com/gvisor/gvisor/pull/16507#issuecomment-7718956572",
+          "https://app.buildbuddy.io/invocation/5379933e-db8f-4cda-a6de-0ee99eed92a4",
+          "https://app.buildbuddy.io/invocation/96d66a1b-22c3-419e-9883-61e8affbbad3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "The failed shard is retried, the required check changes, or a maintainer responds.",
+        "recheckCondition": "New check result, reviewer feedback, or prerequisite merge.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -91243,12 +91246,12 @@
       "group": "bazel",
       "repo": "google/gvisor",
       "ref": "review/syscall-test-native-setup",
-      "head": "0d76d304564e0701023a0274f9419e4d6bdba585",
+      "head": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "open",
-      "updatedAt": "2026-11-18T00:52:10.274668+00:00",
-      "summary": "A syscall test fails before the test runner starts on a worker without /bin/bash. Each test variant generates a Bash script to prepare its output directory and put the test executable after any runner flags. Public lint on the earlier head rejected the C++ system_error header and Starlark spacing. The published amendment uses the existing filesystem helpers to create the output directory and grant access without clearing special permission bits. All four native AMD64 cases, both supported umasks, sticky/setgid permissions, regular-file rejection, and the three affected lint checks passed on the fork.",
+      "status": "Rebased; fresh CI pending",
+      "updatedAt": "2026-12-15T00:40:26.407696+00:00",
+      "summary": "Published an equivalent rebase that includes #17836. The failed ARM64 Docker job timed out in the old image exec log reader; the Windows job stopped during checkout. The syscall setup helper and systrap uname target built with LLVM on RBE.",
       "evidence": [
         {
           "label": "Native ARM64 FileRead, runner argument and directory permissions on the standalone commit",
@@ -91309,10 +91312,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0d76d304564e0701023a0274f9419e4d6bdba585",
-        "observedAt": "2026-11-18T02:45:00.167851+00:00",
-        "nextAction": "Follow required buildkite/pipeline/pr, existing review requests and any new feedback. Preserve the failed socket attempt and successful retry. Do not merge.",
-        "recheckCondition": "Required full pipeline changes, reviewer feedback, source/base changes or import.",
+        "sourceHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
+        "observedAt": "2026-12-15T00:40:26.407696+00:00",
+        "nextAction": "Root follows fresh public checks and the existing review requests. Reviewers received the rebase notice.",
+        "recheckCondition": "Fresh required checks finish or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17049",
           "https://github.com/tamird/gvisor/commit/c825b4c37e988240d853788a3a1dceb1ec027db4",
@@ -91321,9 +91324,13 @@
           "https://github.com/tamird/gvisor/commit/0d76d304564e0701023a0274f9419e4d6bdba585",
           "https://github.com/tamird/gvisor/actions/runs/44204427955",
           "https://github.com/tamird/gvisor/actions/runs/44204432168",
-          "https://buildkite.com/gvisor/first-pass/builds/1654"
+          "https://buildkite.com/gvisor/first-pass/builds/1654",
+          "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7718946003",
+          "https://buildkite.com/gvisor/pipeline/builds/57006#01a262dc-b2bf-4d77-811b-dcd9cf450393",
+          "https://app.buildbuddy.io/invocation/76f6b0f7-e492-4f5d-ad98-7aef95d7bfa8",
+          "https://github.com/gvisor/gvisor/pull/17836"
         ],
-        "disposition": "Approved amendment published; exact-head First Pass 1654 passed after automatic retry of the socket UDP shared shard. Original watchdog failure retained as a possible flake, without cause attribution. DCO succeeds; required full pipeline and human review remain outstanding.",
+        "disposition": "Published an equivalent rebase that includes #17836. The failed ARM64 Docker job timed out in the old image exec log reader; the Windows job stopped during checkout. The syscall setup helper and systrap uname target built with LLVM on RBE.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
         "mergeable": "MERGEABLE",
         "qualificationHistory": [
@@ -153093,15 +153100,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Amendment published; public CI pending",
-      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
+      "status": "First Pass blocked on clang-tidy prerequisite",
+      "updatedAt": "2026-12-15T00:40:26.407696+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "e7d3f0a907346fc9781e2a6c23201dece73cda3d",
-        "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Published the approved Buildifier and syscall fixes with DCO. The fork qualification covered all 904 NoGo targets and focused reruns for seven unit failures. Clang-tidy depends on #18314.",
-        "nextAction": "Root reads checks on the published head; Lucas and Ryan are already requested.",
-        "recheckCondition": "Required jobs finish or #18314 lands.",
+        "observedAt": "2026-12-15T00:40:26.407696+00:00",
+        "disposition": "Build 5802 failed only C++ lint: clang-tidy could not find libc++ __config. The same diagnostic was reproduced on a fork without the #18314 tooling and cleared with it applied. GitHub lint and DCO passed.",
+        "nextAction": "Root follows #18314, already requested from Ryan, Etienne and Ayush. Pick up its merge and recheck First Pass.",
+        "recheckCondition": "#18314 lands or exact-head checks change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/9a20a6b2-cd76-4307-ad07-7bbe0c19aafd",
           "https://buildkite.com/gvisor/first-pass/builds/5734",
@@ -153126,9 +153133,12 @@
           "https://app.buildbuddy.io/invocation/59ef63e0-e495-4f7b-8317-879f9719a7f8",
           "https://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c",
           "https://app.buildbuddy.io/invocation/72e2fd2e-59c3-46a7-8b64-af9bf6843fa2",
-          "https://github.com/tamird/gvisor/commit/46b649287"
+          "https://github.com/tamird/gvisor/commit/46b649287",
+          "https://buildkite.com/gvisor/first-pass/builds/5802#01a27714-8bbd-4b55-8064-cd2db7654284",
+          "https://github.com/gvisor/gvisor/pull/18314"
         ]
-      }
+      },
+      "summary": "Build 5802 failed only C++ lint: clang-tidy could not find libc++ __config. The same diagnostic was reproduced on a fork without the #18314 tooling and cleared with it applied. GitHub lint and DCO passed."
     },
     {
       "id": "pr:18649",
