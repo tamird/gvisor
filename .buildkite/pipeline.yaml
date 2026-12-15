@@ -584,9 +584,16 @@ steps:
       kernel: "modern"
       queue: "default"
   - <<: *common
-    <<: *docker
     label: ":weight_lifter: Fsstress test"
-    command: make fsstress-test
+    env:
+      DOCKER_BUILD: "false"
+      BUILDKITE_USE_STAGED_RUNTIME: "true"
+    command: |
+      if [[ -n "$${BUILDKITE_STAGED_BINARIES_DIRECTORY:-}" ]]; then
+        export RUNSC_PATH="$$BUILDKITE_STAGED_BINARIES_DIRECTORY/runsc"
+        export GVISOR_SIDECAR_BINARIES_DIR="$$BUILDKITE_STAGED_BINARIES_DIRECTORY/gvisor-bin"
+      fi
+      bazel run --run_under='sudo -n -E' //test/fsstress:fsstress_test -- -test.v
     agents:
       <<: *platform_specific_agents
       <<: *ubuntu_agents
