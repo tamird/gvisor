@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:08:25.704129+00:00",
+    "updatedAt": "2026-12-15T20:15:12.107654+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -132134,8 +132134,8 @@
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
-        "nextAction": "Follow the tested compile changes to publication. Qualify runtime worker capabilities and compare like-for-like end-to-end PR CI before estimating latency savings.",
-        "recheckCondition": "Full continuous build result, a source decision on CI/cache changes, or a verified private-worker capability change.",
+        "nextAction": "Move #18648 forward after review of the public rules_go executable rule and gVisor amendment. Then qualify the native compile lane. Use the existing private-worker path for GPU and AMD64 KVM admission and compare matched end-to-end PR CI before estimating latency gains.",
+        "recheckCondition": "A source decision on #18648 or its rules_go prerequisite, or a verified change in private-worker capability.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/bec8f465-76b8-4e09-a225-88aab529e376",
           "https://buildkite.com/gvisor/first-pass/builds/5882#01a27958-eb4d-40f5-9f2f-4ef2130025fd",
@@ -135001,7 +135001,7 @@
           "recheckCondition": "Native compile-lane qualification or upstream RBE configuration change."
         }
       },
-      "updatedAt": "2026-12-08T05:47:58.953Z",
+      "updatedAt": "2026-12-15T20:15:12.107654+00:00",
       "recheckCondition": "New representative workload evidence or explicit authorization to revise the upstream issue.",
       "reviewWatch": {
         "inspected": [
@@ -154623,18 +154623,18 @@
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
         "nextAction": "Review 1228a3869 for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or new native feedback.",
+        "recheckCondition": "Exact amendment approval or substantive native feedback. Verify required First Pass on the amended head.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "Resolved Bazel repository confirmed v1.44.0. BigQuery and the Linux shim built. All 229 catalog entries pass the existing policy after restoring the two catalog records. Independent review found no blocking issues.",
+        "disposition": "First Pass 5982 fails C++ lint and cgroupv2 unit analysis because selected BigQuery v1.74.0 needs Arrow v15 and its checksum is absent. Pending 1228a3869 retains the existing v1.44.0 source. The equivalent patch passed BigQuery compile and the 229-entry license audit.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87",
           "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
         ]
       },
-      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "updatedAt": "2026-12-15T20:15:12.107654+00:00",
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
