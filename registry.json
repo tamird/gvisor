@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:00:38.918143+00:00",
+    "updatedAt": "2026-12-15T21:02:03.561404+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10557,7 +10557,7 @@
       "title": "Select TLDK with one Bazel build setting",
       "url": "https://github.com/tamird/gvisor/commit/6a5d519a1",
       "group": "rbe",
-      "status": "Published as google/gvisor#18275",
+      "status": "Merged as #18275",
       "summary": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
       "followup": {
         "branchRefObservation": {
@@ -10572,18 +10572,23 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Follow the canonical PR’s checks and review. Retarget the dependent plugin build when this setting lands.",
-        "recheckCondition": "Changed CI, feedback or merge.",
+        "nextAction": "Branch delivery complete.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "observedAt": "2026-12-07T18:47:48+00:00",
         "sourceHead": "6a5d519a192e65f01f502caaceda3fe924089eff",
-        "disposition": "One default-off Bazel setting replaces the two plugin defines and gives target transitions a configurable input. Existing plugin-tldk invocations still select TLDK. Configured graphs matched the original on/off behavior. The plugin cgo library, optimized runsc plugin binary and native Buildifier checks passed. Independent review found one blank-line fix, applied without changing semantics.",
+        "disposition": "GitHub verified the upstream merge at c0b58268f.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/b8901e603",
         "selectionProof": "https://app.buildbuddy.io/invocation/5590fdf9-41a7-4310-b13c-8b485b30bff0",
         "optimizedBuild": "https://app.buildbuddy.io/invocation/85ee2acc-6c75-4361-8e38-eb90b16d2b90",
-        "upstream": "https://github.com/google/gvisor/pull/18275"
+        "upstream": "https://github.com/google/gvisor/pull/18275",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18275",
+          "https://github.com/gvisor/gvisor/commit/c0b58268f"
+        ]
       },
-      "updatedAt": "2026-12-07T18:47:48+00:00",
-      "head": "6a5d519a192e65f01f502caaceda3fe924089eff"
+      "updatedAt": "2026-12-15T21:02:03.561404+00:00",
+      "head": "6a5d519a192e65f01f502caaceda3fe924089eff",
+      "inactive": true
     },
     {
       "id": "branch:plugin-release-staging",
@@ -96607,8 +96612,8 @@
       "title": "Declare readelf for the vDSO layout test",
       "url": "https://github.com/tamird/gvisor/commit/466dbf7a9",
       "group": "bazel",
-      "status": "Published as #17122",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as #17122",
+      "updatedAt": "2026-12-15T21:02:03.561404+00:00",
       "summary": "The vDSO layout test invokes readelf from PATH. A remote worker without binutils failed before inspecting the ELF. The standalone fix and the LLVM integration both passed the AMD64 test. The AMD64 checker also passed on the generated ARM64 ELF and rejected a deliberately nonempty .data section.",
       "evidence": [
         {
@@ -96645,10 +96650,11 @@
         "owner": "root",
         "sourceHead": "466dbf7a9a4ff6d12693d0fa94ba37c2bc353d48",
         "observedAt": "2026-11-06T19:08:28.692Z",
-        "disposition": "Published as #17122.",
-        "nextAction": "Follow maintainer review and checks on the open PR.",
+        "disposition": "GitHub verified the upstream merge at e02d43c39.",
+        "nextAction": "Branch delivery complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17122"
+          "https://github.com/gvisor/gvisor/pull/17122",
+          "https://github.com/gvisor/gvisor/commit/e02d43c39"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -96669,8 +96675,9 @@
           "owner": "root"
         },
         "technicalOwner": "Maintainer",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "pr:17122",
@@ -112300,8 +112307,8 @@
       "title": "Guard POSIX timer teardown and checkpoint walks",
       "url": "https://github.com/tamird/gvisor/commit/5b9d447ba",
       "group": "runtime",
-      "status": "Published as #17239",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as #17239",
+      "updatedAt": "2026-12-15T21:02:03.561404+00:00",
       "summary": "The timer syscalls, exec and final exit use timerMu for the interval timer table. Checkpoint takes the same lock when pausing and resuming the timers. The analyzer passed on AMD64 and ARM64. Removing the checkpoint pause lock reported the same unguarded read twice per architecture. The fork job recorded a failure because its result reader expected one diagnostic. Its original Linux and lockdep systrap tests passed, including save/restore with two pending timer IDs, their invalidation after exec, and exit with a newly armed timer. The syscall fixture is fork-only.",
       "evidence": [
         {
@@ -112321,11 +112328,11 @@
         "owner": "root",
         "sourceHead": "5b9d447ba1bbfd67e6db860d585239167d1bc9f9",
         "observedAt": "2026-11-08T17:13:51Z",
-        "disposition": "The approved change was published as #17239.",
-        "nextAction": "Follow upstream review on #17239.",
+        "disposition": "GitHub verified the upstream merge at baab4bd5b.",
+        "nextAction": "Branch delivery complete.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17239",
-          "https://github.com/tamird/gvisor/commit/5b9d447ba"
+          "https://github.com/gvisor/gvisor/pull/17239",
+          "https://github.com/gvisor/gvisor/commit/baab4bd5b"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -112346,7 +112353,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "settledReviews": [
         {
@@ -112362,7 +112369,8 @@
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17239"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:skylib-build-test-native-tools",
@@ -131745,15 +131753,15 @@
       "title": "Run lisafs hard-link tests without capabilities",
       "url": "https://github.com/tamird/gvisor/commit/fed8dca3a5b49843809ae3fa70befdfe532b9e6f",
       "group": "rbe",
-      "status": "Published as google/gvisor#17808",
-      "updatedAt": "2026-11-19T16:20:03.380488+00:00",
+      "status": "Merged as #17808",
+      "updatedAt": "2026-12-15T21:02:03.561404+00:00",
       "summary": "Independent two-file permanent test fix removes stale HardLink capability guard/helper/dependency. Actual1c6 shared-Bazel run44434582095:31PASS2UDSskips, bothHardLinkPASS; Python1XMLwrapper/4underlying tests,2configurationXML and cleanup absencePASS,623cachehits9remote117s. Not VFIO/fullmatrix/performance qualification.",
       "followup": {
         "owner": "root",
         "sourceHead": "fed8dca3a5b49843809ae3fa70befdfe532b9e6f",
-        "disposition": "Delivered PR17808 remains mergeable; all GitHub checks and DCO pass. First Pass 1879 failed before tests because the author reached the 30-day, 360,000 compute-minute quota. No source failure was observed.",
-        "nextAction": "Root follows the already-assigned reviewers and provider admission recovery. Do not duplicate reviewer notifications or retry the rejected build.",
-        "recheckCondition": "Substantive human response, current-head check change, quota recovery or import/landing event.",
+        "disposition": "GitHub verified the upstream merge at 9aa315eb9.",
+        "nextAction": "Branch delivery complete.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "evidenceReceipt": {
           "file": "lisafs-hardlink-44434582095-evidence.json",
           "sha256": "769fdbbc385dbc754af46f88a68cfe6bfdb48cb55d760a8fe8ad5386212c986f"
@@ -131762,7 +131770,11 @@
         "publication": {
           "file": "lisafs-hardlink-17808-published.json",
           "sha256": "3c52ec07fe74d15074d33a60cb75fed118a5126383df507dcb0f469049176f70"
-        }
+        },
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17808",
+          "https://github.com/gvisor/gvisor/commit/9aa315eb9"
+        ]
       },
       "settledReviews": [
         {
@@ -131777,7 +131789,8 @@
           "at": "2026-11-19T10:50:33.757997+00:00",
           "note": "Standalone PR approved; exact patch mechanically rebased, signed and DCO included, then published as17808."
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:native-go-test-xml",
