@@ -87020,14 +87020,14 @@
       "id": "branch:buildkite-native-container-tests",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "research/buildkite-container-jobs-local",
-      "head": "1998f17f51aea3db192d9f1eeda076a8bedfd7a7",
-      "title": "Run Buildkite container tests on the agent",
-      "url": "https://github.com/tamird/gvisor/commit/1998f17f51aea3db192d9f1eeda076a8bedfd7a7",
+      "ref": "proposal/buildkite-native-container",
+      "head": "939652e5ad9d71caae8f74573e448eee83de09d6",
+      "title": "Run Buildkite container tests directly with Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
       "group": "bazel",
-      "status": "Superseded",
-      "updatedAt": "2026-11-06T14:23:14.234Z",
-      "summary": "Three jobs selected native Make and removed the Docker prehook. The tests already declare the release runfiles. Their KVM and cgroup requirements belong on the Bazel targets.\n\nEarlier qualification. Run the three Buildkite container-test jobs through native Make while retaining their source-only conditions, KVM workers and CGROUPV2 cache input. The tests use the declared release runfiles, so they no longer request the Docker runtime prehook. All 26 shard slots were exercised across controlled AMD64 cgroup-v1/v2 KVM guests without Docker. Reconciled XML has 1,872 passes and 16 skips; the original failures and their focused corrections remain separate.",
+      "status": "Analyzed; current KVM qualification pending",
+      "updatedAt": "2026-12-15T03:08:15.050239+00:00",
+      "summary": "The updated patch replaces the container lanes’ native Make route with direct Bazel. It retains the source-only conditions, cgroup cache key and KVM routing, and removes Docker runtime registration because the tests use the declared release runfiles.",
       "evidence": [
         {
           "label": "Exact two-file pipeline change",
@@ -87067,7 +87067,19 @@
           "note": "Superseded by the contributor’s direction to use one Bazel invocation on RBE. Three jobs selected native Make and removed the Docker prehook. The tests already declare the release runfiles. Their KVM and cgroup requirements belong on the Bazel targets."
         }
       ],
-      "inactive": true
+      "followup": {
+        "owner": "root",
+        "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
+        "observedAt": "2026-12-15T03:08:15.050239+00:00",
+        "disposition": "The current LLVM/RBE overlay analyzed nine targets, including seven tests, with zero actions. The hosted coordinator exposes cgroup v2 and no usable /dev/kvm. The earlier native-Make proof exercised all 26 cgroup-v1/v2 KVM guest slots without Docker; it remains evidence for removing registration, not for the current direct Bazel jobs.",
+        "nextAction": "Exercise the current direct Bazel selection on an eligible AMD64 KVM worker. Keep the candidate stacked on direct Unit and NoGo.",
+        "recheckCondition": "Native Unit and NoGo land or an eligible AMD64 KVM worker can run the current selection.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
+          "https://app.buildbuddy.io/invocation/34574f4b-9a97-4fb8-86f1-f9a89da710e9",
+          "https://github.com/tamird/gvisor/actions/runs/41710655221/artifacts/13267249546"
+        ]
+      }
     },
     {
       "id": "pr:16925",
@@ -156948,11 +156960,13 @@
       "evidence": "https://github.com/tamird/gvisor/commit/1998f17f51aea3db192d9f1eeda076a8bedfd7a7"
     },
     {
-      "from": "branch:hermetic-compiler-review",
+      "from": "branch:buildkite-native-unit-tests",
       "to": "branch:buildkite-native-container-tests",
       "type": "depends_on",
-      "reason": "The no-builder container build uses the declared native and cross compiler; the exact integration also includes the qualified executable-layout repair.",
-      "evidence": "https://github.com/tamird/gvisor/commit/45e2b205ea018f69e9f3bc80e162ba07d88fd768"
+      "reason": "The container lanes share the native Buildkite Bazel bootstrap and test settings, which require declared LLVM.",
+      "evidence": [
+        "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6"
+      ]
     },
     {
       "from": "pr:15918",
