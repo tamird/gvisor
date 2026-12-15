@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:16:21.480719+00:00",
+    "updatedAt": "2026-12-15T16:19:17.608639+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -572,23 +572,22 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Published; public CI and review pending",
+      "status": "CI fix in qualification",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T11:33:31.867Z",
+      "updatedAt": "2026-12-15T16:19:17.608639+00:00",
       "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Published #18680 and verified its native reviewer requests.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "disposition": "GitHub lint found missing argument docs and unused bindings for the rules instantiated by with_cfg. First Pass independently hit the inotify compile failure fixed in e54ea04350. The fork amendment fixes the source lint and includes the landed inotify fix.",
+        "nextAction": "Verify the pinned Buildifier and Bazel test selection on 437080904, then request source review of the amendment.",
+        "recheckCondition": "Terminal BuildBuddy preflight receipt for 437080904.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18680",
-          "https://app.buildbuddy.io/invocation/60c0516b-5879-4768-9335-083f4bff1f91",
-          "https://app.buildbuddy.io/invocation/05f0020a-ebf0-40f6-84c5-a8462625950d",
-          "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
-          "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646"
+          "https://github.com/gvisor/gvisor/actions/runs/49528988600/job/152487997142",
+          "https://buildkite.com/gvisor/first-pass/builds/5892",
+          "https://github.com/gvisor/gvisor/commit/e54ea0435",
+          "https://github.com/tamird/gvisor/commit/437080904"
         ]
       }
     },
