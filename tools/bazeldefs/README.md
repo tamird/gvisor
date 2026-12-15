@@ -50,3 +50,26 @@ establish ARM64 Firecracker availability.
 
 The configuration allows 400 concurrent actions. Coordinator memory and remote
 worker capacity still limit the number of actions that can run at once.
+
+## Mixed CI qualification
+
+Run this from the qualification branch to exercise the source-header,
+governance, C++ lint, NoGo, lockdep, and runtime smoke gates together:
+
+```sh
+bb remote --os=linux --arch=amd64 test --config=rbe --keep_going \
+  --build_tag_filters= --test_output=errors \
+  --aspects=//tools/clang_tidy:clang_tidy.bzl%clang_tidy \
+  --output_groups=+clang_tidy \
+  //:governance-check \
+  //test/syscalls/linux:fuse_test \
+  //test/util:posix_error_test_all_architectures \
+  //pkg/atomicbitops:atomicbitops_test_all_architectures \
+  //pkg/sync/locking:locking_test_matrix \
+  //test/syscalls:uname_lockdep_matrix \
+  //test/root:runsc_do_test \
+  //test/root:runsc_do_race_test
+```
+
+BuildBuddy records the Bazel build events. The complete syscall, container,
+Docker, GPU, and KVM suites require separate qualification.
