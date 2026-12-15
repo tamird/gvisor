@@ -9094,11 +9094,11 @@
         },
         "fsstress": {
           "owner": "root",
-          "source": "c71abcc92d238cbf51521da6325507830c77c6c7",
-          "qualificationSource": "2da36ec0e11d38c8bfa03f17833027c7548fb692",
-          "disposition": "AMD64 and ARM64 fsstress and NoGo passed with #17861 and the LLVM prerequisite carried. Independent review found lost guest filesystem capability coverage and a missing dependency-license entry. The standalone fork proposal is held.",
-          "nextAction": "Maintain original workload filesystem semantics, record the decompressor license, then qualify the corrected target and staged caller. Rebase the fork proposal onto the worker helper when #17861 lands.",
-          "recheckCondition": "Review findings are corrected, the canonical license fetch returns, or #17861 or #18648 changes.",
+          "source": "a41130eaeaa6299e3be9dbb1d9347bc9752c948b",
+          "qualificationSource": "40add31a8323083d90129762416646485a1556a4",
+          "disposition": "Archive runfile and runsc selection are explicit, the empty package is removed, and all 230 dependency-license entries passed verification. The updated runtime test stopped before analysis at a musl 1.2.6 download timeout. Prior two-architecture runtime evidence predates these input fixes, and the guest filesystem coverage correction remains open.",
+          "nextAction": "Resolve the guest filesystem coverage finding before another full run. Reuse the existing toolchain mirror route if musl admission remains unreliable. Keep publication held pending correction and qualification.",
+          "recheckCondition": "Guest filesystem semantics are corrected, or either upstream prerequisite changes.",
           "evidence": [
             "https://github.com/tamird/gvisor/commit/c71abcc92d",
             "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
@@ -9109,7 +9109,9 @@
             "https://app.buildbuddy.io/invocation/d9517dea-f74f-4424-94a9-4a75e6d99548",
             "https://app.buildbuddy.io/invocation/f1ee596e-b00b-4ea9-a199-ba14baccad01",
             "https://app.buildbuddy.io/invocation/bf21904f-fe0b-48f0-85fe-db456f7ad792",
-            "https://app.buildbuddy.io/invocation/3b656fc2-c7ca-4159-bbb3-422195bc822d"
+            "https://app.buildbuddy.io/invocation/3b656fc2-c7ca-4159-bbb3-422195bc822d",
+            "https://github.com/tamird/gvisor/commit/a41130eaea",
+            "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854"
           ]
         }
       },
