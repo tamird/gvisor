@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:25:01.335702+00:00",
+    "updatedAt": "2026-12-15T22:33:34.897419+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145033,9 +145033,9 @@
       "head": "5002f3d3941871807babdb2bfb82d957764a242f",
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...5002f3d3941871807babdb2bfb82d957764a242f",
-      "status": "Focused NoGo qualification passed; full corpus running",
-      "updatedAt": "2026-12-15T22:16:07.809155+00:00",
-      "summary": "Fifty targets passed on the declared LLVM overlay. The one affected boot target passed after its literal fix. The same source delta is on the fork as part of the analyzer series.",
+      "status": "Full NoGo corpus passed on declared LLVM",
+      "updatedAt": "2026-12-15T22:33:34.897419+00:00",
+      "summary": "All 906 NoGo tests passed (830 executed) at ce21dc7d6a with the declared LLVM overlay and bounded Bazel loading concurrency.",
       "links": [
         {
           "label": "Standalone native NoGo migration",
@@ -145505,12 +145505,10 @@
         "sourceHead": "5002f3d3941871807babdb2bfb82d957764a242f",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Current-base analyzer qualification",
-        "nextAction": "Consume the full NoGo corpus result and address any remaining diagnostics.",
-        "recheckCondition": "Terminal full corpus result or upstream rules_go prerequisite changes.",
+        "nextAction": "Keep the analyzer stack reviewable while the standalone native NoGo migration and rules_go prerequisites progress. Field-alignment fixes continue separately.",
+        "recheckCondition": "Standalone NoGo migration decision or rules_go prerequisite changes.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/0b40431f7f...5002f3d3941871807babdb2bfb82d957764a242f",
-          "https://app.buildbuddy.io/invocation/36271ab0-288f-4fd6-83d8-570df9ee19d9",
-          "https://app.buildbuddy.io/invocation/2f16bdae-5cff-4c5a-b344-be805117bcfc"
+          "https://app.buildbuddy.io/invocation/748b9cbe-1987-4e4e-af9d-7b601fe1e8e2"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
