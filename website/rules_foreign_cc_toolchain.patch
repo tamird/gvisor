@@ -1,0 +1,167 @@
+--- a/foreign_cc/BUILD.bazel
++++ b/foreign_cc/BUILD.bazel
+@@ -200,7 +200,10 @@
+     name = "utils",
+     srcs = ["utils.bzl"],
+     visibility = ["//visibility:public"],
+-    deps = ["@rules_shell//shell:rules_bzl"],
++    deps = [
++        "//foreign_cc/private:cc_toolchain_util",
++        "@rules_shell//shell:rules_bzl",
++    ],
+ )
+ 
+ bzl_library(
+--- a/foreign_cc/private/cc_toolchain_util.bzl
++++ b/foreign_cc/private/cc_toolchain_util.bzl
+@@ -265,19 +265,56 @@
+         cc_toolchain = cc_toolchain_,
+     )
+ 
+-    copts = (ctx.fragments.cpp.copts + ctx.fragments.cpp.conlyopts + ctx.attr.copts) or []
+-    cxxopts = (ctx.fragments.cpp.copts + ctx.fragments.cpp.cxxopts + ctx.attr.copts) or []
+-    linkopts = (ctx.fragments.cpp.linkopts + ctx.attr.linkopts) or []
+-    defines = _defines_from_deps(ctx)
+-    use_pic = cc_toolchain_.needs_pic_for_dynamic_libraries(feature_configuration = feature_configuration)
+-
++    copts = ctx.fragments.cpp.copts + ctx.fragments.cpp.conlyopts + ctx.attr.copts
++    cxxopts = ctx.fragments.cpp.copts + ctx.fragments.cpp.cxxopts + ctx.attr.copts
++    if _set_file_prefix_map_enabled(ctx, cc_toolchain_):
++        copts.append("-ffile-prefix-map=$EXT_BUILD_ROOT=.")
++        cxxopts.append("-ffile-prefix-map=$EXT_BUILD_ROOT=.")
++
++    return expand_toolchain_flags(
++        cc_toolchain = cc_toolchain_,
++        feature_configuration = feature_configuration,
++        copts = copts,
++        cxxopts = cxxopts,
++        linkopts = ctx.fragments.cpp.linkopts + ctx.attr.linkopts,
++        defines = _defines_from_deps(ctx),
++        is_darwin = target_os_name(ctx) == "macos",
++        link_output_file = link_output_file,
++    )
++
++def expand_toolchain_flags(
++        *,
++        cc_toolchain,
++        feature_configuration,
++        copts = [],
++        cxxopts = [],
++        linkopts = [],
++        defines = depset(),
++        is_darwin = False,
++        link_output_file = None):
++    """Expand compiler and linker flags for an external build.
++
++    Args:
++        cc_toolchain: The resolved C++ toolchain.
++        feature_configuration: Features selected for the external build.
++        copts: Additional C compiler flags.
++        cxxopts: Additional C++ compiler flags.
++        linkopts: Additional linker flags.
++        defines: Preprocessor definitions.
++        is_darwin: Whether to use Darwin's distinct dynamic-module link mode.
++        link_output_file: Optional output path for an archive.
++
++    Returns:
++        CxxFlagsInfo containing the expanded flags for each action.
++    """
++    use_pic = cc_toolchain.needs_pic_for_dynamic_libraries(feature_configuration = feature_configuration)
+     flags = CxxFlagsInfo(
+         cc = cc_common.get_memory_inefficient_command_line(
+             feature_configuration = feature_configuration,
+             action_name = ACTION_NAMES.c_compile,
+             variables = cc_common.create_compile_variables(
+                 feature_configuration = feature_configuration,
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 preprocessor_defines = defines,
+                 use_pic = use_pic,
+             ),
+@@ -287,7 +324,7 @@
+             action_name = ACTION_NAMES.cpp_compile,
+             variables = cc_common.create_compile_variables(
+                 feature_configuration = feature_configuration,
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 preprocessor_defines = defines,
+                 add_legacy_cxx_options = True,
+                 use_pic = use_pic,
+@@ -297,7 +334,7 @@
+             feature_configuration = feature_configuration,
+             action_name = ACTION_NAMES.cpp_link_dynamic_library,
+             variables = cc_common.create_link_variables(
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 feature_configuration = feature_configuration,
+                 is_using_linker = True,
+                 is_linking_dynamic_library = True,
+@@ -309,7 +346,7 @@
+             feature_configuration = feature_configuration,
+             action_name = ACTION_NAMES.cpp_link_static_library,
+             variables = cc_common.create_link_variables(
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 feature_configuration = feature_configuration,
+                 is_using_linker = False,
+                 is_linking_dynamic_library = False,
+@@ -321,7 +358,7 @@
+             feature_configuration = feature_configuration,
+             action_name = ACTION_NAMES.cpp_link_executable,
+             variables = cc_common.create_link_variables(
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 feature_configuration = feature_configuration,
+                 is_using_linker = True,
+                 is_linking_dynamic_library = False,
+@@ -333,25 +370,21 @@
+             action_name = ACTION_NAMES.assemble,
+             variables = cc_common.create_compile_variables(
+                 feature_configuration = feature_configuration,
+-                cc_toolchain = cc_toolchain_,
++                cc_toolchain = cc_toolchain,
+                 preprocessor_defines = defines,
+             ),
+         ),
+     )
+ 
+-    if _set_file_prefix_map_enabled(ctx, cc_toolchain_):
+-        copts.append("-ffile-prefix-map=$EXT_BUILD_ROOT=.")
+-        cxxopts.append("-ffile-prefix-map=$EXT_BUILD_ROOT=.")
+-
+-    shared_link_flags = _convert_flags(cc_toolchain_.compiler, _add_if_needed(flags.cxx_linker_shared, linkopts))
++    shared_link_flags = _convert_flags(cc_toolchain.compiler, _add_if_needed(flags.cxx_linker_shared, linkopts))
+     return CxxFlagsInfo(
+-        cc = _convert_flags(cc_toolchain_.compiler, _add_if_needed(flags.cc, copts)),
+-        cxx = _convert_flags(cc_toolchain_.compiler, _add_if_needed(flags.cxx, cxxopts)),
++        cc = _convert_flags(cc_toolchain.compiler, _add_if_needed(flags.cc, copts)),
++        cxx = _convert_flags(cc_toolchain.compiler, _add_if_needed(flags.cxx, cxxopts)),
+         cxx_linker_shared = shared_link_flags,
+-        cxx_linker_dynamic_module = _dynamic_module_link_flags(shared_link_flags, target_os_name(ctx) == "macos"),
+-        cxx_linker_static = _convert_flags(cc_toolchain_.compiler, flags.cxx_linker_static),
+-        cxx_linker_executable = _convert_flags(cc_toolchain_.compiler, _add_if_needed(flags.cxx_linker_executable, linkopts)),
+-        assemble = _convert_flags(cc_toolchain_.compiler, _add_if_needed(flags.assemble, copts)),
++        cxx_linker_dynamic_module = _dynamic_module_link_flags(shared_link_flags, is_darwin),
++        cxx_linker_static = _convert_flags(cc_toolchain.compiler, flags.cxx_linker_static),
++        cxx_linker_executable = _convert_flags(cc_toolchain.compiler, _add_if_needed(flags.cxx_linker_executable, linkopts)),
++        assemble = _convert_flags(cc_toolchain.compiler, _add_if_needed(flags.assemble, copts)),
+     )
+ 
+ def _convert_flags(compiler, flags):
+--- a/foreign_cc/utils.bzl
++++ b/foreign_cc/utils.bzl
+@@ -1,6 +1,14 @@
+ """ This file contains useful utilities """
+ 
+ load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
++load(
++    "//foreign_cc/private:cc_toolchain_util.bzl",
++    _absolutize_path_in_str = "absolutize_path_in_str",
++    _expand_toolchain_flags = "expand_toolchain_flags",
++)
++
++absolutize_path_in_str = _absolutize_path_in_str
++expand_toolchain_flags = _expand_toolchain_flags
+ 
+ def full_label(name):
+     if hasattr(native, "package_relative_label"):
