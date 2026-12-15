@@ -68934,7 +68934,7 @@
       "url": "https://github.com/tamird/gvisor/commit/0cde7083c",
       "group": "rbe",
       "status": "Revised design in fork qualification",
-      "summary": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The release caller passes one label and the runtime only maps an empty label to the development version.",
+      "summary": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The preceding revision's unchanged Go producer emitted 0~devel and 20261214.0 for the expected stamp inputs. The LLVM overlay reached configured analysis of the real archives target.",
       "updatedAt": "2026-12-14T23:56:24.487525+00:00",
       "evidence": [
         {
@@ -69060,8 +69060,8 @@
         "owner": "approved_rebase_queue / root",
         "sourceHead": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
         "observedAt": "2026-11-11T19:23:26+00:00",
-        "disposition": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The release caller passes one label and the runtime only maps an empty label to the development version.",
-        "nextAction": "Root verifies the declared Debian version producer, then both architecture packages and checkpoint compatibility before source review.",
+        "disposition": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The preceding revision's unchanged Go producer emitted 0~devel and 20261214.0 for the expected stamp inputs. The LLVM overlay reached configured analysis of the real archives target.",
+        "nextAction": "Root verifies both architecture packages, then named and unnamed checkpoint identity before source review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
@@ -69089,7 +69089,9 @@
           "https://github.com/tamird/gvisor/actions/runs/44899708892",
           "https://github.com/tamird/gvisor/actions/runs/44899710690",
           "https://github.com/tamird/gvisor/commit/981be6635cb0fd3e0c06977379ab182a12544320",
-          "https://github.com/tamird/gvisor/commit/0cde7083c"
+          "https://github.com/tamird/gvisor/commit/0cde7083c",
+          "https://app.buildbuddy.io/invocation/0a06d06e-2678-44ee-8ab6-ab01b3981a1a",
+          "https://app.buildbuddy.io/invocation/50267c8c-fb8e-4291-bedd-e7f1a81eac05"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -151871,19 +151873,21 @@
       "title": "Use a matched LLVM toolchain for clang-tidy",
       "url": "https://github.com/google/gvisor/pull/18314",
       "group": "release",
-      "status": "Open; CI and reviews pending",
-      "summary": "Approved clang-tidy amendment published with DCO. Milan's three findings answered and his review requested. Required checks are running.",
+      "status": "One maintainer approval; main CI running",
+      "summary": "Milan approved exact cbdb6eafa. GitHub source checks, DCO and First Pass are green. Main pipeline 57219 is running. Ryan, Etienne and Ayush have outstanding native requests.",
       "updatedAt": "2026-12-14T11:29:51.034295Z",
       "followup": {
         "owner": "root",
         "sourceHead": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
         "observedAt": "2026-12-14T16:47:11.845157+00:00",
-        "disposition": "The amended clang-tidy patch passes GitHub source checks, DCO and First Pass. Milan has replies on all three threads and an outstanding review request.",
-        "nextAction": "Follow Milan’s review of the exact head and verify any subsequent required checks.",
+        "disposition": "Milan approved exact cbdb6eafa. GitHub source checks, DCO and First Pass are green. Main pipeline 57219 is running. Ryan, Etienne and Ayush have outstanding native requests.",
+        "nextAction": "Root follows main pipeline and the second maintainer approval. #18648 still needs this change for clang-tidy.",
         "recheckCondition": "Checks finish or review arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18314",
-          "https://github.com/gvisor/gvisor/pull/18314#discussion_r4912200839"
+          "https://github.com/gvisor/gvisor/pull/18314#discussion_r4912200839",
+          "https://github.com/gvisor/gvisor/pull/18314#pullrequestreview-6341809036",
+          "https://buildkite.com/gvisor/pipeline/builds/57219"
         ],
         "curatedAt": "2026-12-08T19:26:56.024310+00:00",
         "mergeable": "MERGEABLE"
