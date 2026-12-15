@@ -47,6 +47,8 @@ syscall_test(
 )
 
 syscall_test(
+    # The fixture tests moving between CPUs and needs at least two.
+    rbe_test_properties = {"test.EstimatedCPU": "2"},
     test = "//test/syscalls/linux:affinity_test",
 )
 

@@ -105,7 +105,7 @@ def _syscall_test(
         requires_atime = False,
         add_host_random = False,
         lockdep = False,
-        rbe_container_image = None,
+        rbe_test_properties = {},
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -221,7 +221,7 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform, rbe_container_image))
+    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform, rbe_test_properties))
 
     # Call the rule above.
     runner_test = _lockdep_runner_test if lockdep else _runner_test
