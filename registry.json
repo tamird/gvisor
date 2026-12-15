@@ -9442,18 +9442,7 @@
           ]
         }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "additionalReviews": [
-        {
-          "kind": "issue",
-          "status": "pending",
-          "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
-          "title": "Firecracker execution stream closes during gVisor readv tests",
-          "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
-          "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1\n\nUse fork commit b4755828e653841b5e45e3d575e1c074e4f7f999 on Linux AMD64 with the existing BuildBuddy RBE configuration and Firecracker test placement. Run the five readv targets reported in the smaller invocation with --config=rbe --config=lockdep --jobs=8. The smaller run failed at the directfs variant. These are observed failures on two invocations.\n\nIn Bash:\n\nbazel test --config=rbe --config=lockdep --jobs=8 //test/syscalls:readv_test_runsc_ptrace //test/syscalls:readv_test_runsc_systrap_{directfs,fuse,overlay,shared}",
-          "requestedAt": "2026-12-15T11:32:14.410Z"
-        }
-      ]
+      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
@@ -153421,20 +153410,21 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
+      "head": "2f15e25b528d9863043c14549d0655772f8b7439",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Buildifier amendment ready for review",
-      "updatedAt": "2026-12-15T11:32:14.410Z",
+      "status": "Amended; fresh public CI pending",
+      "updatedAt": "2026-12-15T11:49:43.297Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
-        "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "The public head failed Buildifier. The fork amendment passes the same whole-tree lint and builds the two affected static race targets.",
-        "nextAction": "Publish the Starlark amendment after contributor approval, then follow public CI.",
-        "recheckCondition": "Contributor decision on cd4d9ab233, new reviewer feedback, or a changed public CI result.",
+        "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
+        "observedAt": "2026-12-15T11:49:43.297Z",
+        "disposition": "Qualified Buildifier amendment published. GitHub reports mergeable and DCO success.",
+        "nextAction": "Follow public lint and First Pass, and continue following #18676 for musl mirrors.",
+        "recheckCondition": "New public CI outcome or reviewer feedback.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
           "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
           "https://github.com/gvisor/gvisor/pull/18676",
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -153514,20 +153504,21 @@
           "outcome": "published",
           "at": "2026-12-15T10:56:39.086Z",
           "note": "Verified public head 689c21821 on #18648."
+        },
+        {
+          "kind": "amendment",
+          "head": "cd4d9ab233a8f68af993a74af01f3cc9418e5f4b",
+          "baseHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
+          "url": "https://github.com/tamird/gvisor/commit/cd4d9ab23",
+          "title": "Fix Buildifier findings on #18648",
+          "summary": "Format four Starlark files, preserve the required binary companion binding and document the transition helper.",
+          "body": "Canonical whole-tree Buildifier and both targeted static race builds passed. Independent review found no blockers. The separately approved musl mirror patch was used during qualification.\n\ngit range-diff 689c218212^! cd4d9ab233^!",
+          "reviewCommand": "git range-diff 689c218212^! cd4d9ab233^!",
+          "outcome": "published",
+          "at": "2026-12-15T11:49:43.297Z",
+          "note": "Verified public amended head 2f15e25b5 and DCO success."
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "cd4d9ab233a8f68af993a74af01f3cc9418e5f4b",
-        "baseHead": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
-        "url": "https://github.com/tamird/gvisor/commit/cd4d9ab23",
-        "title": "Fix Buildifier findings on #18648",
-        "summary": "Format four Starlark files, preserve the required binary companion binding and document the transition helper.",
-        "body": "Canonical whole-tree Buildifier and both targeted static race builds passed. Independent review found no blockers. The separately approved musl mirror patch was used during qualification.\n\ngit range-diff 689c218212^! cd4d9ab233^!",
-        "requestedAt": "2026-12-15T11:29:04.848Z",
-        "reviewCommand": "git range-diff 689c218212^! cd4d9ab233^!"
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -158348,6 +158339,27 @@
     }
   ],
   "investigations": [
+    {
+      "id": "investigation:buildbuddy-firecracker-readv",
+      "title": "Firecracker execution stream closes during gVisor readv tests",
+      "group": "ci-flakes",
+      "status": "active",
+      "owner": "root",
+      "updatedAt": "2026-12-15T11:49:00.934Z",
+      "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
+      "findings": [],
+      "evidence": [],
+      "nextStep": "Review the BuildBuddy issue draft.",
+      "contributorReview": {
+        "kind": "issue",
+        "status": "pending",
+        "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
+        "title": "Firecracker execution stream closes during gVisor readv tests",
+        "summary": "Verified the same AMD64 execution-stream EOF in the full lane and a targeted five-variant run. The underlying cause remains undetermined.",
+        "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1\n\nUse fork commit b4755828e653841b5e45e3d575e1c074e4f7f999 on Linux AMD64 with the existing BuildBuddy RBE configuration and Firecracker test placement. Run the five readv targets reported in the smaller invocation with --config=rbe --config=lockdep --jobs=8. The smaller run failed at the directfs variant. These are observed failures on two invocations.\n\nIn Bash:\n\nbazel test --config=rbe --config=lockdep --jobs=8 //test/syscalls:readv_test_runsc_ptrace //test/syscalls:readv_test_runsc_systrap_{directfs,fuse,overlay,shared}",
+        "requestedAt": "2026-12-15T11:32:14.410Z"
+      }
+    },
     {
       "id": "investigation:finish-netip-migration",
       "title": "Remove remaining net.IP uses",

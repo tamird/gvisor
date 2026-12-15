@@ -1255,7 +1255,9 @@ function components(edges = displayDependencyEdges()) {
 }
 function matchesBase(node) {
   const search = $("search").value.trim().toLowerCase(), group = $("group-filter").value;
-  return (!group || node.group === group) && (!search || `${label(node)} ${node.title} ${node.number || ""} ${node.ref || ""} ${node.summary || ""}`.toLowerCase().includes(search));
+  return (!group || node.group === group) && (!search
+    || `${label(node)} ${node.title} ${node.number || ""} ${node.ref || ""} ${node.summary || ""}`.toLowerCase().includes(search)
+    || pendingDecisions(node).some(decision => decision.title?.toLowerCase().includes(search)));
 }
 function states(node) { return node.workStates || {}; }
 function matches(node) {

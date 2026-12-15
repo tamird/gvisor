@@ -18,6 +18,16 @@ function client() {
   return context;
 }
 
+test('table search finds a pending decision by its own title', () => {
+  const c = client();
+  c.document = { getElementById: id => ({ value: id === 'search' ? 'worker stream closes' : '' }) };
+  c.node = { type: 'branch', id: 'branch:matrix', title: 'Architecture matrix',
+    additionalReviews: [{ kind: 'issue', status: 'pending', title: 'Worker stream closes' }] };
+  assert.equal(vm.runInContext('matchesBase(node)', c), true);
+  c.node.additionalReviews = [];
+  assert.equal(vm.runInContext('matchesBase(node)', c), false);
+});
+
 test('registry requires an aware update timestamp for collected branches', () => {
   const context = client();
   const node = { id: 'branch:benchmark', type: 'branch', repo: 'tamird/gvisor', head: 'a'.repeat(40) };
