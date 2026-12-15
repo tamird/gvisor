@@ -8949,9 +8949,9 @@
         "continuousBuild": {
           "owner": "root",
           "sourceHead": "dcacb031015f8286d6ce0f814258b2442ea67a3b",
-          "disposition": "All four coverage binaries passed on the LLVM + rules_go coverage overlay, with standard and race configurations. The workspace retest uses the same pinned source and explicitly includes the four manual coverage labels.",
-          "nextAction": "Collect the full result. Preserve the existing production gates and follow the LLVM, RSEQ and coverage publication queues.",
-          "recheckCondition": "BuildBuddy invocation 8c1e0b8b-64b1-42ab-8bd0-fa09ef425479 finishes.",
+          "disposition": "The full AMD64 continuous wildcard plus explicit coverage build passed on dcacb03101. Bazel analyzed 7,425 top-level targets in 335 seconds elapsed, with 57,568 remote cache hits and 38 remote executions. This is a warmed build on the fork integration, with 8 GiB JVM heap and the RSEQ, LLVM and coverage changes.",
+          "nextAction": "Preserve the existing CI gate while the source prerequisites land. Advance the runtime matrix through a targeted capability and selection preflight before expanding syscall execution.",
+          "recheckCondition": "LLVM, RSEQ or coverage prerequisite lands, or runtime matrix preflight completes.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/dce3cf11-e352-4aab-858b-dd5e691c1252",
             "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca",
@@ -131874,12 +131874,12 @@
       "url": "https://github.com/gvisor/gvisor/issues/17832",
       "group": "rbe",
       "status": "open",
-      "summary": "Existing Buildkite jobs share a Bazel cache. BuildBuddy RBE passed the complete pkg/runsc build globs on both architectures with different cache warmth; a full AMD64 continuous build is running. Keep the measured build results separate from PR wall time and the still-blocked private-worker device tests.",
+      "summary": "Buildkite already shares a Bazel cache. The pinned fork integration passed the AMD64 continuous Build everything workload plus explicit coverage binaries with 7,425 targets and 57,568 remote cache hits; both presubmit ISA compile globs also passed. Runtime parity, specialized workers and actual PR wall time are separate open measurements.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-06T21:51:03.299Z",
         "disposition": "The pinned rootless OCI fixture failed under docker-default enforcing. Retained kernel audit and runsc debug correlate an earlier null-netns bind denial and fatal recursive slave mount denials in Gofer and Sentry. The loopback RPC reset followed sandbox exit. The diagnostic VM, both disks and temporary NAT/router were removed.",
-        "nextAction": "Collect the full continuous BuildBuddy result and advance the existing native CI and cache PRs. Continue the private-worker gate through its own recorded confinement and hardware prerequisites.",
+        "nextAction": "Follow the tested compile changes to publication. Qualify runtime worker capabilities and compare like-for-like end-to-end PR CI before estimating latency savings.",
         "recheckCondition": "Full continuous build result, a source decision on CI/cache changes, or a verified private-worker capability change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/issues/17832",
@@ -131923,7 +131923,8 @@
           "https://github.com/tamird/gvisor/actions/runs/47602336410",
           "https://app.buildbuddy.io/invocation/ebd73ad6-115f-4ffe-949f-dfbd64ec3a50",
           "https://app.buildbuddy.io/invocation/4ab9cf81-606d-4c07-9d6e-c730d5516639",
-          "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca"
+          "https://app.buildbuddy.io/invocation/eb70c718-2fe4-4abc-9d7d-9544d6c527ca",
+          "https://app.buildbuddy.io/invocation/8c1e0b8b-64b1-42ab-8bd0-fa09ef425479"
         ],
         "curatedAt": "2026-12-06T21:51:03.299Z",
         "supersededExecutionBlocker": {
