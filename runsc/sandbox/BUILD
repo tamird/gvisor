@@ -1,4 +1,5 @@
 load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools/bazeldefs:defs.bzl", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -81,6 +82,7 @@ go_test(
     ],
     data = ["//runsc/fdparking:fdparking_binary"],
     embed = [":sandbox"],
+    exec_properties = requires_cap_sys_admin(ipv6 = True),
     deps = [
         "//pkg/control/server",
         "//pkg/prometheus",
