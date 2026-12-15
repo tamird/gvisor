@@ -186,24 +186,72 @@
   ],
   "nodes": [
     {
+      "id": "pr:18679",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18679,
+      "head": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+      "title": "Address remaining feedback from merged pull requests",
+      "group": "bazel",
+      "url": "https://github.com/google/gvisor/pull/18679",
+      "status": "Open; documentation amendment awaiting review",
+      "updatedAt": "2026-12-15T11:19:53.391Z",
+      "summary": "Published three approved follow-ups. Rechecked all 568 native merged PRs and 215 inline threads, including resolved threads. The second pass found one missing syscall README correction.",
+      "refinement": {
+        "before": {
+          "head": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+          "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
+        },
+        "after": {
+          "head": "d3444dc19681e4296c9004fc55dad9241b2779de",
+          "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d3444dc19681e4296c9004fc55dad9241b2779de",
+        "baseHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+        "url": "https://github.com/tamird/gvisor/commit/d3444dc19",
+        "title": "Add the syscall checkpoint documentation fix to #18679",
+        "summary": "Correct the README: NoSave in a test name has no effect. Use scoped DisableSave instead.",
+        "body": "The #18276 review deferred this fix. Verified the runner and helper, and checked the documentation-only patch in independent review. Full proposed PR: https://github.com/tamird/gvisor/compare/b0425522a...d3444dc19",
+        "requestedAt": "2026-12-15T11:19:53.391Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+        "observedAt": "2026-12-15T11:19:53.391Z",
+        "disposition": "Public head, mergeability and Ayush/Ryan review requests verified. The additional docs commit is on the fork for contributor review.",
+        "nextAction": "Amend the same PR after approval and follow public CI.",
+        "recheckCondition": "Contributor decision or public PR feedback.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18276#discussion_r4831045653",
+          "https://github.com/gvisor/gvisor/pull/18267",
+          "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
+          "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b"
+        ]
+      }
+    },
+    {
       "id": "branch:merged-review-followups",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/merged-review-followups-approved",
-      "head": "a911aed189b0ed88310d08875a397d86ba701e0a",
+      "ref": "review/merged-review-followups",
+      "head": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
       "title": "Address remaining feedback from merged pull requests",
-      "url": "https://github.com/tamird/gvisor/compare/b0425522a...a911aed18",
+      "url": "https://github.com/gvisor/gvisor/pull/18679",
       "group": "bazel",
-      "status": "Approved subset; full-history recheck in progress",
-      "summary": "Dropped the #18280 rename as requested. The three retained patches match the reviewed source by range-diff.",
-      "updatedAt": "2026-12-15T11:14:14.523Z",
+      "status": "Published as #18679",
+      "summary": "Published the three approved commits. The freeze-credit rename was dropped.",
+      "updatedAt": "2026-12-15T11:19:53.391Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "a911aed189b0ed88310d08875a397d86ba701e0a",
-        "observedAt": "2026-12-15T11:14:14.523Z",
-        "disposition": "Dropped the #18280 rename as requested. The three retained patches match the reviewed source by range-diff.",
-        "nextAction": "Complete the historical recheck before opening the single omnibus PR.",
-        "recheckCondition": "Native full-history audit result.",
+        "sourceHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
+        "observedAt": "2026-12-15T11:19:53.391Z",
+        "disposition": "Published the three approved commits. The freeze-credit rename was dropped.",
+        "nextAction": "Follow #18679 and its separate documentation amendment decision.",
+        "recheckCondition": "PR review or contributor decision.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
           "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b",
@@ -223,7 +271,8 @@
           "at": "2026-12-15T11:14:14.523Z",
           "note": "Tamir approved three patches and excluded the #18280 rename. The requested historical second pass is in progress."
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:18676",
@@ -57757,12 +57806,12 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/go-export-without-builder",
-      "head": "c3d921799bec976913548efa0ff2904f18a979ac",
+      "head": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
       "title": "Build the Go branch archive without the builder image",
-      "url": "https://github.com/tamird/gvisor/commit/c3d921799",
+      "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T11:14:14.523Z",
-      "summary": "Use the landed Bazel Go archive and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
+      "updatedAt": "2026-12-15T11:19:53.391Z",
+      "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
           "label": "Direct //:go_export result, full Git tree and both Clang target triples",
@@ -57781,10 +57830,11 @@
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-15T11:14:14.523Z",
-        "sourceHead": "c3d921799bec976913548efa0ff2904f18a979ac",
-        "disposition": "Independent review confirmed the six Buildkite caller changes and preserved netstack package lists.",
+        "sourceHead": "b8f989fe31b3dc63a32e368a8783835c31d6f280",
+        "disposition": "Replaced rsync after the native archive built but the remote driver lacked it. Independent review confirmed the Git staging and caller wiring.",
         "nextAction": "Verify the generated Go branch and pipeline schema in the active RBE run, then reconcile #18648.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/21932716-e89b-44ac-b7e0-3a80a8f405cc",
           "https://app.buildbuddy.io/invocation/00282120-545e-47be-9746-ae3e6c5ecd43",
           "https://github.com/tamird/gvisor/actions/runs/42949524247/artifacts/13825136656",
           "https://github.com/tamird/gvisor/commit/6a237fe9fc",
