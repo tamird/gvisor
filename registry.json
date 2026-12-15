@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:33:34.897419+00:00",
+    "updatedAt": "2026-12-15T22:35:54.275800+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154795,6 +154795,54 @@
         "sourceHead": "28c176113882ccf1691e4f9dfbc70bb161492055"
       },
       "updatedAt": "2026-12-15T22:17:58.861331+00:00"
+    },
+    {
+      "id": "branch:rules-go-nogo-package-archive",
+      "type": "branch",
+      "repo": "tamird/rules_go",
+      "ref": "proposal/nogo-package-archive",
+      "head": "dceef6ff46a9c1e7458a13cb28dab6c6cfac7420",
+      "url": "https://github.com/tamird/rules_go/commit/dceef6ff4",
+      "group": "analysis",
+      "title": "Allow NoGo analyzers to inspect the compiled package archive",
+      "status": "Ready for source review; based on rules_go #4825",
+      "summary": "Checkescape needs machine code from the package under analysis. NoGo can request its archive as a declared input, while source-only analysis still runs independently of compilation.",
+      "contributorReview": {
+        "title": "Review the rules_go package archive input",
+        "summary": "Allow analyzers to opt in to the compiled archive. The custom analyzer suite passed both archive access and source-only diagnostics after a compile failure.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "dceef6ff46a9c1e7458a13cb28dab6c6cfac7420",
+        "url": "https://github.com/tamird/rules_go/commit/dceef6ff4",
+        "requestedAt": "2026-12-15T22:35:54.275800+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "dceef6ff46a9c1e7458a13cb28dab6c6cfac7420",
+        "stage": "Publication review",
+        "nextAction": "Review the exact commit. For the Checkescape consumer, pair this archive input with the SDK objdump tool from rules_go #4772.",
+        "recheckCondition": "Source approval or a change to rules_go #4825 or #4772.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/acc55188-df25-41c7-b0f5-eac2f0ae1288",
+          "https://github.com/bazel-contrib/rules_go/pull/4825",
+          "https://github.com/bazel-contrib/rules_go/pull/4772"
+        ]
+      },
+      "links": [
+        {
+          "label": "Passing custom NoGo suite",
+          "url": "https://app.buildbuddy.io/invocation/acc55188-df25-41c7-b0f5-eac2f0ae1288"
+        },
+        {
+          "label": "Base PR for SDK archive flags",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4825"
+        },
+        {
+          "label": "SDK command targets for objdump",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4772"
+        }
+      ],
+      "updatedAt": "2026-12-15T22:35:54.275800+00:00"
     }
   ],
   "edges": [
