@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:35:49.084563+00:00",
+    "updatedAt": "2026-12-15T20:46:08.775287+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -334,12 +334,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18679,
-      "head": "73b4e54df6f1aa14810e724a05c822e093e211d4",
+      "head": "befe812cf5405349a7ded02dd85698f45a6fb00c",
       "title": "Address remaining feedback from merged pull requests",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T18:45:15.739053+00:00",
+      "status": "Rebased onto the landed C++ lint fix",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
@@ -353,13 +353,15 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "73b4e54df6f1aa14810e724a05c822e093e211d4",
+        "sourceHead": "befe812cf5405349a7ded02dd85698f45a6fb00c",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Ryan approved the current head. Ayush is already requested for the second approval. The latest provider still shows checks pending.",
-        "nextAction": "Follow Ayush's existing request and exact-head CI.",
-        "recheckCondition": "Review, required check or head change.",
+        "disposition": "Both C++ lint jobs failed on missing IN_MASK_CREATE. The identical documentation patch now includes #18681. GitHub dismissed the two approvals; Ayush and Ryan are re-requested. Auto-merge remains enabled.",
+        "nextAction": "Follow replacement CI and both re-review requests.",
+        "recheckCondition": "Current-head CI or re-review.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18679"
+          "https://github.com/gvisor/gvisor/pull/18679#issuecomment-7749254711",
+          "https://buildkite.com/gvisor/first-pass/builds/6030",
+          "https://buildkite.com/gvisor/pipeline/builds/57361"
         ]
       },
       "settledReviews": [
@@ -992,21 +994,18 @@
       "title": "Keep test shard rotation within its partition",
       "url": "https://github.com/google/gvisor/pull/18320",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "status": "Held after review",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-15T02:24:47.177375+00:00",
-        "disposition": "Checked the shard calculations. Single-partition shard assignment is identical to #18112; with distinct partition labels the old mapping duplicates and omits tests. Replied to Ryan with the distinction.",
-        "nextAction": "Ryan’s native review was re-requested after the sharding explanation. Follow his response.",
-        "recheckCondition": "Ryan submits another review or exact-head CI changes.",
+        "disposition": "Buildkite varies the partition environment while invoking the same Bazel target labels. With one Bazel shard per partition this patch makes every single-test target run on partition 1, regressing #18112. Reply posted.",
+        "nextAction": "Keep #18112's distribution. Revisit this proposal only if a caller with distinct labels for the same partitioned test list is identified.",
+        "recheckCondition": "New native feedback or a verified distinct-label caller.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18320#issuecomment-7721068878",
-          "https://github.com/gvisor/gvisor/pull/18112",
-          "https://app.buildbuddy.io/invocation/a6624eb1-d82b-40d0-bc0f-e9decf3ca6fb",
-          "https://app.buildbuddy.io/invocation/84689aa9-c6d2-4c63-a04d-cb0d8c1108b5",
-          "https://github.com/gvisor/gvisor/pull/18320"
+          "https://github.com/gvisor/gvisor/pull/18320#issuecomment-7749254694",
+          "https://github.com/gvisor/gvisor/commit/ea87aeb00"
         ],
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
         "sourceHead": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
@@ -81804,8 +81803,8 @@
       "title": "Exercise the race-instrumented Sentry in the smoke test",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
+      "status": "Bazel startup smoke revision in qualification",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81915,16 +81914,13 @@
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The reviewer found that overriding RELEASE_TARGET did not trigger staging. The revised guard forwards the selected release to syscall tests. Both Make dry runs and independent review passed.",
-        "nextAction": "Review d3d5d2b95 before the PR amendment.",
+        "disposition": "The prior staging-only proposal is superseded by e329f0b78. Ordinary and race startups now use explicit Bazel release inputs. The pending revision removes the dedicated CI smoke jobs, Make recipes and race config alias.",
+        "nextAction": "Verify both declared releases boot and the smoke targets are in the ordinary unit selection.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5823#01a27737-772a-402e-8ac5-a5c374d94308",
-          "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7719385754",
-          "https://app.buildbuddy.io/invocation/9f9ecee4-3711-4917-9a17-776a8b9a1ce6",
-          "https://app.buildbuddy.io/invocation/0030dffc-17d4-4afb-be5e-3606968c5533"
+          "https://github.com/tamird/gvisor/commit/e329f0b78"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact amendment approval or native feedback.",
+        "recheckCondition": "Terminal ordinary and race startup receipt.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82217,18 +82213,6 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d3d5d2b95e71779c506042bda210a406f30de27d",
-        "baseHead": "908d21fa88b07543576319932c213edd4cc33910",
-        "url": "https://github.com/tamird/gvisor/commit/d3d5d2b95",
-        "reviewCommand": "git range-diff 908d21fa8^! d3d5d2b95^!",
-        "requestedAt": "2026-12-15T19:33:05.754Z",
-        "title": "Amend #16803 to stage the selected release",
-        "summary": "Include RELEASE_TARGET in the syscall staging guard.",
-        "body": "Make dry runs confirmed the default uses Bazel runfiles and RELEASE_TARGET=//:release-race stages the selected binary and sidecars. Independent review found no issues. The existing race smoke implementation is unchanged."
       }
     },
     {
@@ -85075,12 +85059,12 @@
       "repo": "google/gvisor",
       "number": 16828,
       "ref": "proposal/network-pcap-setup",
-      "head": "f3610635c821eb19eb9fea76452edbc0f974bc57",
+      "head": "55674ff22916b04246c3559801b817d223236135",
       "title": "Share packet capture across runsc network interfaces",
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T20:22:41.130430+00:00",
+      "status": "Amendment published",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -85173,6 +85157,21 @@
           "outcome": "approved",
           "at": "2026-11-12T01:01:41+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16828"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "39ba3a8a25f41d3084a764766ed2119a41756255",
+          "baseHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
+          "url": "https://github.com/tamird/gvisor/commit/39ba3a8a2",
+          "reviewCommand": "git range-diff f3610635c^! 39ba3a8a2^!",
+          "requestedAt": "2026-12-15T20:22:40+00:00",
+          "title": "Amend #16828 to share descriptor parsing and rebase on netip",
+          "summary": "Use the same file layout before socket preconfiguration and link creation.",
+          "body": "With two channels per interface, the one- and two-interface captures each had one header, with 4 and 8 records and a matching echo on every interface. The boot tests and independent review passed. The sandbox fixture run skipped RXE on this worker.",
+          "outcome": "posted",
+          "at": "2026-12-15T20:46:08.775287+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16828#issuecomment-7749038442"
         }
       ],
       "refinement": {
@@ -85187,10 +85186,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
+        "sourceHead": "55674ff22916b04246c3559801b817d223236135",
         "observedAt": "2026-12-14T01:09:34.205603+00:00",
-        "disposition": "The amended source uses the same descriptor partition when preconfiguring sockets and when creating endpoints. Boot passed. On Firecracker both two-channel capture workloads passed, with one header and matching echoes per interface. The sandbox fixture run passed nine cases with one RXE skip. Independent re-review found no blocker.",
-        "nextAction": "Review the exact amendment 39ba3a8a2.",
+        "disposition": "Published the reviewed packet-capture amendment with identical source and DCO. The boot tests and both two-channel capture cases passed on the qualification overlay.",
+        "nextAction": "Follow required checks and maintainer review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/39ba3a8a2",
           "https://app.buildbuddy.io/invocation/3d2375cb-d5e4-4888-b937-c890bc4fa79d",
@@ -85198,7 +85197,7 @@
           "https://app.buildbuddy.io/invocation/3732c1e8-b3d1-402e-896e-5245d9f76e34"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact source approval or new native feedback.",
+        "recheckCondition": "New native feedback or required-check outcome.",
         "attentionDispositions": []
       },
       "dcoAmendment": {
@@ -85222,18 +85221,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "39ba3a8a25f41d3084a764766ed2119a41756255",
-        "baseHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
-        "url": "https://github.com/tamird/gvisor/commit/39ba3a8a2",
-        "reviewCommand": "git range-diff f3610635c^! 39ba3a8a2^!",
-        "requestedAt": "2026-12-15T20:22:40+00:00",
-        "title": "Amend #16828 to share descriptor parsing and rebase on netip",
-        "summary": "Use the same file layout before socket preconfiguration and link creation.",
-        "body": "With two channels per interface, the one- and two-interface captures each had one header, with 4 and 8 records and a matching echo on every interface. The boot tests and independent review passed. The sandbox fixture run skipped RXE on this worker."
       }
     },
     {
@@ -152132,12 +152119,12 @@
       "group": "rbe",
       "repo": "google/gvisor",
       "ref": "review/sentry-deps-bazel-config",
-      "head": "fbbb8463965957e02554b1b98d268006be50ef98",
+      "head": "1f042f2fc56f06399857a3437011aa4651ed661a",
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:34:44.138632+00:00",
+      "status": "Amendment published",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -152166,13 +152153,13 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "fbbb8463965957e02554b1b98d268006be50ef98",
-        "nextAction": "Review e6140f243 for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or new native review.",
+        "sourceHead": "1f042f2fc56f06399857a3437011aa4651ed661a",
+        "nextAction": "Follow required checks and maintainer review.",
+        "recheckCondition": "New native feedback or required-check outcome.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
         "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "disposition": "The plugin build and dependency test share TLDK and cgo settings; release optimization and stripping settings stay on the build. All three Linux AMD64 dependency checks and pinned formatting passed. Independent review found no blockers; the final revision updates only the module docstring after testing.",
+        "disposition": "Published the reviewed TLDK transition with identical source and DCO. Replied to both findings and re-requested Ryan.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/5297bc9a-b97a-4cfe-8cbe-dc1e25432cef",
           "https://app.buildbuddy.io/invocation/a42ba834-04ce-4b3b-ac5c-54ecd36ace16"
@@ -152200,20 +152187,23 @@
           "outcome": "approved",
           "at": "2026-12-14T19:31:24.433873+00:00",
           "note": "Delivered on native #18261 at the exact approved and signed head."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "e6140f243234748ef5dd424e06ee138d4e79d092",
+          "baseHead": "fbbb8463965957e02554b1b98d268006be50ef98",
+          "url": "https://github.com/tamird/gvisor/commit/e6140f243",
+          "reviewCommand": "git range-diff fbbb846396^! e6140f243^!",
+          "requestedAt": "2026-12-15T19:34:43.682Z",
+          "title": "Amend #18261 to share the TLDK configuration",
+          "summary": "Reuse the landed plugin settings and rename the forbidden-prefix list to match its attribute.",
+          "body": "Both Sentry dependency tests and the runsc dependency test passed on AMD64, as did pinned Buildifier and independent review. The final amendment updates the module docstring after qualification.",
+          "outcome": "posted",
+          "at": "2026-12-15T20:46:08.775287+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18261#discussion_r4936399914"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e6140f243234748ef5dd424e06ee138d4e79d092",
-        "baseHead": "fbbb8463965957e02554b1b98d268006be50ef98",
-        "url": "https://github.com/tamird/gvisor/commit/e6140f243",
-        "reviewCommand": "git range-diff fbbb846396^! e6140f243^!",
-        "requestedAt": "2026-12-15T19:34:43.682Z",
-        "title": "Amend #18261 to share the TLDK configuration",
-        "summary": "Reuse the landed plugin settings and rename the forbidden-prefix list to match its attribute.",
-        "body": "Both Sentry dependency tests and the runsc dependency test passed on AMD64, as did pinned Buildifier and independent review. The final amendment updates the module docstring after qualification."
-      }
+      ]
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
@@ -153234,22 +153224,19 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T19:33:38.599818+00:00",
+      "status": "Address-construction revision in qualification",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Review 72754cdce for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or native feedback.",
+        "nextAction": "Finish affected validation and compare 72754cdce against 21e086b48 for the next review.",
+        "recheckCondition": "Terminal netip address and route tests.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/feee1ce6-5e5d-48e3-afa3-4831fed312aa",
-          "https://app.buildbuddy.io/invocation/26ccc026-79a5-4d18-81a1-7b610b812487",
-          "https://app.buildbuddy.io/invocation/94243998-f91d-40f0-b5db-7c8abbffa953",
-          "https://app.buildbuddy.io/invocation/0370601f-63e7-4848-87de-260733313009"
+          "https://github.com/tamird/gvisor/commit/21e086b48"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "72754cdce keeps the inet structures as rtnetlink wire records and derives IP lookup family from the decoded address. Focused Go, systrap, plugin compile and formatting passed across the final two source overlays; independent review found no issues.",
+        "disposition": "72754cdce is the approved review baseline subject to Tamir’s address-construction feedback. 21e086b48 documents the rule, decodes the netlink family at the ingress and keeps mapped IPv6 typed through lookup.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153280,19 +153267,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "72754cdcefa40e67a9fb628df389c80da63da918",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/72754cdce",
-        "reviewCommand": "git range-diff 51791a067^! 72754cdce^!",
-        "requestedAt": "2026-12-15T19:33:38.121Z",
-        "title": "Amend #18343 to finish the netip conversion",
-        "summary": "Keep host rtnetlink records in wire form and use typed IPs for lookup.",
-        "body": "The header defines the family; address attributes may be absent or contain non-IP bytes. The IP lookup derives family once from the decoded address and uses netip.Prefix.Contains. Focused Go and systrap route checks and Goimports pass. Earlier unaffected wire-record checks and the plugin build passed. Independent review found no issues."
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
@@ -153905,18 +153880,17 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T20:31:44.061102+00:00",
+      "status": "Public go_cross_binary alternative in qualification",
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The public rules_go export removes the private load. Earlier visibility, Go 1.22, Moby and race gates passed. The unchanged patch on current master also passed three dependency analysis tests and built the Ubuntu archive with landed musl mirrors.",
-        "nextAction": "Review ed0ed5898 to amend #18648.",
-        "recheckCondition": "Exact source approval or native feedback.",
+        "disposition": "The pending raw Go rule export is held per user feedback. Test the released public go_cross_binary API for static cgo and runfiles compatibility before deciding whether an export is needed.",
+        "nextAction": "Verify the Go runtime, Moby runfiles, race link, dependency and NoGo consumers on cefb83893.",
+        "recheckCondition": "Terminal public Go cross-binary qualification.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/852c59e3-45db-45d6-8276-8d654ee41059",
-          "https://app.buildbuddy.io/invocation/3feb556b-0b5b-413f-b589-9add01483ef0"
+          "https://github.com/tamird/gvisor/commit/cefb83893"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -154006,19 +153980,7 @@
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ed0ed5898c9469583ecc9ac17483cf5fdab12b93",
-        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
-        "url": "https://github.com/tamird/gvisor/commit/ed0ed5898",
-        "reviewCommand": "git range-diff c84319bdc^! ed0ed5898^!",
-        "requestedAt": "2026-12-15T19:47:58.970Z",
-        "title": "Amend #18648 to use the public Go executable rule",
-        "summary": "Use the rules_go export and the landed musl mirrors.",
-        "body": "The original visibility gate and Go 1.22 runtime, Moby and runsc-race builds passed. The patch rebased unchanged, and the current-base dependency analysis tests and Ubuntu archive passed."
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -154623,39 +154585,44 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Contributor review pending",
-      "head": "879b85497d17c180cb18a1e448943f863cc59d98",
+      "status": "Amendment published",
+      "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Review 1228a3869 for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or substantive native feedback. Verify required First Pass on the amended head.",
+        "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+        "nextAction": "Follow required checks and maintainer review.",
+        "recheckCondition": "New native feedback or required-check outcome.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "First Pass 5982 fails C++ lint and cgroupv2 unit analysis because selected BigQuery v1.74.0 needs Arrow v15 and its checksum is absent. Pending 1228a3869 retains the existing v1.44.0 source. The equivalent patch passed BigQuery compile and the 229-entry license audit.",
+        "disposition": "Published the approved BigQuery pin with the requested TODO and DCO. Existing build and license evidence covers the unchanged dependency inputs.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87",
           "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
         ]
       },
-      "updatedAt": "2026-12-15T20:15:12.107654+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "1228a3869e7f1862731c1503333bb0d3c74af91d",
-        "baseHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "url": "https://github.com/tamird/gvisor/commit/1228a3869",
-        "reviewCommand": "git range-diff 879b85497^! 1228a3869^!",
-        "requestedAt": "2026-12-15T19:38:14.171Z",
-        "title": "Amend #18689 to retain BigQuery v1.44.0",
-        "summary": "Cited the two dependency manifests and explained Arrow’s license-audit failure.",
-        "body": "Only the Go module comment and commit message changed after the passing 229-entry audit. The commit cites Arrow’s bundled notices and describes why this upgrade keeps the prior BigQuery release."
-      }
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "1228a3869e7f1862731c1503333bb0d3c74af91d",
+          "baseHead": "879b85497d17c180cb18a1e448943f863cc59d98",
+          "url": "https://github.com/tamird/gvisor/commit/1228a3869",
+          "reviewCommand": "git range-diff 879b85497^! 1228a3869^!",
+          "requestedAt": "2026-12-15T19:38:14.171Z",
+          "title": "Amend #18689 to retain BigQuery v1.44.0",
+          "summary": "Cited the two dependency manifests and explained Arrow’s license-audit failure.",
+          "body": "Only the Go module comment and commit message changed after the passing 229-entry audit. The commit cites Arrow’s bundled notices and describes why this upgrade keeps the prior BigQuery release.",
+          "outcome": "posted",
+          "at": "2026-12-15T20:46:08.775287+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7749038420"
+        }
+      ]
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
@@ -154664,33 +154631,38 @@
       "number": 475,
       "url": "https://github.com/bazel-contrib/rules_ruby/pull/475",
       "group": "rbe",
-      "status": "Contributor review pending",
+      "status": "Amendment published",
       "title": "feat: declare native bundle build tools",
-      "head": "a34e31d193efea55d7baeed3881501d83b065898",
+      "head": "d6e6ec50b4acc7a6e412626f7aac802639fe3637",
       "summary": "Declare executable inputs to Bundler's install action with paths resolved in the launcher.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a34e31d193efea55d7baeed3881501d83b065898",
-        "disposition": "Windows built the bundle, passed the launcher test, and verified the quoted PATH in the generated install script.",
-        "nextAction": "Review d6e6ec50b for the upstream amendment.",
-        "recheckCondition": "Exact amendment approval or native feedback.",
+        "sourceHead": "d6e6ec50b4acc7a6e412626f7aac802639fe3637",
+        "disposition": "Published the reviewed POSIX and Windows quoting amendment. Prior native reviewer assignment was denied by repository permissions.",
+        "nextAction": "Follow required checks and maintainer review.",
+        "recheckCondition": "New native feedback or required-check outcome.",
         "evidence": [
           "https://github.com/tamird/rules_ruby/actions/runs/49628409665"
         ]
       },
-      "updatedAt": "2026-12-15T19:39:19.730518+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d6e6ec50b4acc7a6e412626f7aac802639fe3637",
-        "baseHead": "a34e31d193efea55d7baeed3881501d83b065898",
-        "url": "https://github.com/tamird/rules_ruby/commit/d6e6ec50b",
-        "reviewCommand": "git range-diff a34e31d19^! d6e6ec50b^!",
-        "requestedAt": "2026-12-15T19:39:19.324Z",
-        "title": "Amend rules_ruby #475 to quote generated tool inputs",
-        "summary": "Serialize build-tool labels and quote Windows environment assignments.",
-        "body": "The Windows fixture built the bundle, passed its launcher test, and verified the generated PATH assignment. The POSIX environment assignment text is unchanged."
-      }
+      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "d6e6ec50b4acc7a6e412626f7aac802639fe3637",
+          "baseHead": "a34e31d193efea55d7baeed3881501d83b065898",
+          "url": "https://github.com/tamird/rules_ruby/commit/d6e6ec50b",
+          "reviewCommand": "git range-diff a34e31d19^! d6e6ec50b^!",
+          "requestedAt": "2026-12-15T19:39:19.324Z",
+          "title": "Amend rules_ruby #475 to quote generated tool inputs",
+          "summary": "Serialize build-tool labels and quote Windows environment assignments.",
+          "body": "The Windows fixture built the bundle, passed its launcher test, and verified the generated PATH assignment. The POSIX environment assignment text is unchanged.",
+          "outcome": "posted",
+          "at": "2026-12-15T20:46:08.775287+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_ruby/pull/475#issuecomment-7749038435"
+        }
+      ]
     },
     {
       "id": "pr:18682",
