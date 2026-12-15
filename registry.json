@@ -8984,8 +8984,8 @@
           "owner": "root",
           "sourceHead": "f0137d6a59",
           "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native. A stable test_app output path also clears all four ordinary prctl targets on both architectures and the Go checkpoint clock caller on AMD64.",
-          "nextAction": "Retain the qualified pipe settings and resolve a different broad failure group. Verify native cross-UID setup before changing routing or runner behavior.",
-          "recheckCondition": "Another failure group has a verified cause or the native cross-UID runner path is confirmed.",
+          "nextAction": "Declare the verified resource requirements for the host-network UDP test and qualify the exact target. Keep native UID-mapping and local-only gates open.",
+          "recheckCondition": "UDP resource candidate qualifies, native cross-UID setup is confirmed, or new evidence resolves another failure group.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/cd98a8e7-b10c-4fe9-86ca-b65f406ca43e",
             "https://app.buildbuddy.io/invocation/2a4a18e7-5fb1-4193-b7ec-205a89b9f72a",
@@ -9002,7 +9002,18 @@
             "https://app.buildbuddy.io/invocation/c4b65823-fe17-4f10-bbf9-918f1ea25051",
             "https://app.buildbuddy.io/invocation/c5a4742e-b23e-434d-a105-abbd137920c8",
             "https://app.buildbuddy.io/invocation/e374add5-f4d3-414a-b265-5e7bb6526e70"
-          ]
+          ],
+          "arm64": {
+            "sourceHead": "f0137d6a59",
+            "disposition": "Ordinary ARM64 compile-and-test selected 950 test targets. Bazel reported 894 passing before a remote readv action lost its stream. Three nftables targets require local execution. Retrying only 35 unresolved targets yielded 27 passes and seven skips; a Firecracker control socket failure still interrupted readv. The stock host-network UDP target fails on descriptor limits; it passed all shards in a temporary probe combining the existing descriptor flag with a 2 GB test VM.",
+            "nextAction": "Declare the verified worker resources for the UDP target, then qualify the scoped change. Keep the netfilter and readv gates visible.",
+            "recheckCondition": "Exact UDP candidate qualifies or provider resolves the Firecracker failure.",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/22167835-d2c8-49e3-b403-98810ff0c085",
+              "https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1",
+              "https://app.buildbuddy.io/invocation/dda89c1f-789f-4c2d-9227-dc2a58f71b22"
+            ]
+          }
         },
         "checkpointCorpus": {
           "owner": "root",
@@ -71077,10 +71088,10 @@
         "providerHead": "89c57ee6988962eca89daeb32e07813981729fe2",
         "mergeable": "MERGEABLE",
         "sourceHead": "89c57ee6988962eca89daeb32e07813981729fe2",
-        "observedAt": "2026-11-18T02:57:42.449215+00:00",
-        "disposition": "Root owns lifecycle reconciliation of this existing tracked item. Current provider head/state/mergeability are verified in the collector; retained summary evidence remains scoped to its historical revisions.",
-        "nextAction": "Follow the existing supplier PR. GitHub rejected the native request for cerisier with HTTP 404. Reuse the current fork overlay and recheck on supplier feedback, head change or confirmed native assignment access.",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "observedAt": "2026-12-15T08:19:08.218795+00:00",
+        "disposition": "The freestanding link fix is open and mergeable at 89c57ee698 with no reviews or native review requests. Recent Linux link-default changes did not touch the affected flags.",
+        "nextAction": "Reuse the qualified fork overlay and follow supplier feedback. GitHub returned HTTP 404 for native assignments to both cerisier and fmeum.",
+        "recheckCondition": "Supplier feedback, head change, landing, or confirmed native review assignment access.",
         "evidence": [
           "https://github.com/hermeticbuild/hermetic-llvm/pull/909",
           "https://app.buildbuddy.io/invocation/6b8ce712-3805-4ed6-bd63-b3900d80f514",
