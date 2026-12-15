@@ -32,12 +32,15 @@ def _record(value: dict) -> str:
 
 def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
     """Return the candidate registry and the affected node IDs."""
-    if not isinstance(batch, dict) or batch.keys() - {"updates", "pullRequests"}:
-        raise ValueError("Expected updates and/or pullRequests")
+    if not isinstance(batch, dict) or batch.keys() - {"updates", "pullRequests", "branches"}:
+        raise ValueError("Expected updates, pullRequests, or branches")
     updates = batch.get("updates", {})
     pulls = batch.get("pullRequests", [])
-    if not isinstance(updates, dict) or not isinstance(pulls, list) or not (updates or pulls):
-        raise ValueError("Expected a nonempty batch of updates or pull requests")
+    branches = batch.get("branches", {})
+    if not isinstance(updates, dict) or not isinstance(pulls, list) or not isinstance(branches, dict):
+        raise ValueError("Expected maps of updates and branches and a list of pull requests")
+    if not (updates or pulls or branches):
+        raise ValueError("Expected a nonempty batch")
 
     records = {node["id"]: (node, start, end) for node, start, end in _records(source)}
     meta = re.search(r'^  "meta": \{\n(?:(?!^  \}).*\n)*?^    "updatedAt": ("[^"]*")',
@@ -47,6 +50,28 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
         raise ValueError("Missing registry revision timestamp")
     replacements = [(meta.start(1), meta.end(1), json.dumps(now))]
     added = {}
+    for key, branch in branches.items():
+        if not key.startswith("branch:") or key in records:
+            raise ValueError(f"Invalid or existing branch: {key}")
+        match branch:
+            case {"repo": str(repo), "ref": str(ref), "head": str(head), **fields} if re.fullmatch(r"[a-f0-9]{40}", head):
+                if not ref.strip() or fields.keys() & {"id", "type", "url", "updatedAt"}:
+                    raise ValueError(f"Invalid branch fields for {key}")
+            case _:
+                raise ValueError(f"Expected repo, ref and exact head for {key}")
+        repo = repository_identity(repo)
+        url = f"https://github.com/{repo}/commit/{head[:9]}"
+        if "contributorReview" in fields:
+            review = fields["contributorReview"]
+            if not isinstance(review, dict):
+                raise ValueError(f"Expected a review object for {key}")
+            fields["contributorReview"] = review | {
+                "kind": "proposal", "status": "pending", "head": head, "url": url, "requestedAt": now,
+            }
+        added[key] = {
+            "id": key, "type": "branch", "repo": repo, "ref": ref, "head": head,
+            "url": url, **fields, "updatedAt": now,
+        }
     deliveries: dict[str, set[str]] = {}
     for pull in pulls:
         match pull:
