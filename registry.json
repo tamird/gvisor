@@ -9051,6 +9051,19 @@
               "https://app.buildbuddy.io/invocation/7d0a36c0-04b8-43ae-803b-03db3143713d",
               "https://app.buildbuddy.io/invocation/95788aaa-3415-4b43-9df3-4b1503f5d674"
             ]
+          },
+          "lockdep": {
+            "owner": "root",
+            "sourceHead": "b4755828e653841b5e45e3d575e1c074e4f7f999",
+            "disposition": "934 of 939 non-KVM tests passed on AMD64 BuildBuddy with the current lockdep CI filters. 900 passed in the first invocation and 34 more had valid cache results in a targeted recovery. Five readv targets have no test status after repeated execution stream EOF, including a retry limited to eight concurrent jobs. The separately selected KVM jobs remain on current CI.",
+            "nextAction": "Resolve or get executor evidence for the readv stream error before another managed run. Preserve the KVM worker gate and the 934 successful results.",
+            "recheckCondition": "BuildBuddy supplies executor diagnostics or changes Firecracker placement/runtime, or KVM pilot clears its existing worker gate.",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c",
+              "https://app.buildbuddy.io/invocation/f52541c3-b664-429b-8770-81658d7e5e19",
+              "https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705",
+              "https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1"
+            ]
           }
         },
         "checkpointCorpus": {
@@ -9122,7 +9135,18 @@
           ]
         }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "additionalReviews": [
+        {
+          "kind": "issue",
+          "status": "pending",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/issues/new",
+          "title": "Firecracker execution stream closes during gVisor readv tests",
+          "summary": "Managed Firecracker actions for gVisor readv tests repeatedly end with an execution-stream EOF and no test result.",
+          "body": "On BuildBuddy Cloud, the Firecracker executor returned Unavailable (EOF) for a gVisor readv action and aborted a larger Bazel test invocation. A separate five-target run with --jobs=8 returned the same error on the systrap directfs variant. An earlier ARM64 ptrace attempt reported connection refused on the Firecracker control socket when pausing the VM. The affected runs supplied no test result for those actions.\n\n- AMD64 full lane: https://app.buildbuddy.io/invocation/1d0633b5-8059-4499-ab77-ee52e690200c\n- AMD64 five-target run: https://app.buildbuddy.io/invocation/0d27682e-c2a3-4b4c-bf01-a8976562e705\n- ARM64 VM pause error: https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1",
+          "requestedAt": "2026-12-15T10:45:11.734Z"
+        }
+      ]
     },
     {
       "id": "branch:lockdep-syscall-matrix",
