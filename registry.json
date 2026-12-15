@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:09:29.006379+00:00",
+    "updatedAt": "2026-12-15T19:15:33.883478+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153872,48 +153872,20 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Static executable review fixes in qualification",
-      "updatedAt": "2026-12-15T19:09:29.006379+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:15:33.883478+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "Ryan verified earlier benchmark fixes. Runtime tests fail analysis when the static Go wrapper loses executable identity, and Moby’s runner path changes. First Pass on the public head remains red.",
-        "nextAction": "Consume runtime, Moby, dependency and NoGo qualification for b6e65865f on musl mirror overlay c3dab879f, then review the amendment.",
-        "recheckCondition": "Terminal BuildBuddy receipt or new native feedback.",
+        "disposition": "Runtime Go 1.22, Moby and runsc-race built. Moby’s runner retains its original path. Three dependency and NoGo checks passed from cache. Pinned Buildifier and independent review passed. Qualification includes the musl mirror overlay. First Pass on the public head remains red.",
+        "nextAction": "Review 59ade8658 for #18648. After approval, update the PR and reply to Ryan.",
+        "recheckCondition": "Exact amendment approval or new native review.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5894",
-          "https://app.buildbuddy.io/invocation/0103885d-dea1-4bf3-bef1-7b7392be058b",
-          "https://app.buildbuddy.io/invocation/d286dcce-697d-4ac8-9c5c-57aaf8f831be",
-          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
-          "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
-          "https://github.com/gvisor/gvisor/pull/18676",
-          "https://github.com/gvisor/gvisor/pull/18648",
-          "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
-          "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
-          "https://github.com/tamird/gvisor/commit/e04cdb34c4",
-          "https://app.buildbuddy.io/invocation/11d80b9a-c1f0-4f84-a8f3-78c80375961c",
-          "https://app.buildbuddy.io/invocation/36b7c445-9f5e-412f-8b43-056730256416",
-          "https://app.buildbuddy.io/invocation/7eedbb38-1dbc-48b4-8801-add143ed0f7a",
-          "https://github.com/tamird/gvisor/commit/eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
-          "https://app.buildbuddy.io/invocation/4a5c3c24-1004-4138-a486-b508dada662e",
-          "https://app.buildbuddy.io/invocation/53385159-6ed4-4e14-9bd0-f62bb161de8a",
-          "https://app.buildbuddy.io/invocation/19f202f0-c3f7-435a-a8de-175e19959e14",
-          "https://app.buildbuddy.io/invocation/6c1fbf41-a607-48f7-a475-5df39a82d82f",
-          "https://github.com/tamird/gvisor/commit/d1ba427dc2",
-          "https://app.buildbuddy.io/invocation/72dfa9e9-9c72-4a0d-93b6-00f8eb0753fb",
-          "https://app.buildbuddy.io/invocation/4363309d-d8e7-4dd7-91c2-896d836997b9",
-          "https://app.buildbuddy.io/invocation/519c72d4-bd38-4843-8cd0-e6a8275f51ec",
-          "https://github.com/gvisor/gvisor/pull/18648#pullrequestreview-6343758778",
-          "https://github.com/tamird/gvisor/commit/6b6adf051a",
-          "https://app.buildbuddy.io/invocation/85064dfd-82fd-4eeb-b2ed-6a1ba90474a4",
-          "https://buildkite.com/gvisor/first-pass/builds/5834",
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
-          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f",
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9",
-          "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
-          "https://app.buildbuddy.io/invocation/aa57f1bf-557a-4030-a4d6-fd5a1131df03"
+          "https://app.buildbuddy.io/invocation/13818ffb-4602-40ba-8c9b-229dd89755a4",
+          "https://app.buildbuddy.io/invocation/94109305-f640-4bff-a154-0f6e227caf96",
+          "https://app.buildbuddy.io/invocation/540f435d-68b8-4370-aba2-4993b685162e",
+          "https://app.buildbuddy.io/invocation/887b55d3-6aff-43d0-9f20-f3d2bd1e3117"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -153982,7 +153954,19 @@
           "at": "2026-12-15T11:49:43.297Z",
           "note": "Verified public amended head 2f15e25b5 and DCO success."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "59ade8658c385874ec2c7726b30b9dc8fe169f61",
+        "baseHead": "2f15e25b528d9863043c14549d0655772f8b7439",
+        "url": "https://github.com/tamird/gvisor/commit/59ade8658",
+        "reviewCommand": "git range-diff 2f15e25b5^! 59ade8658^!",
+        "requestedAt": "2026-12-15T19:15:33.304Z",
+        "title": "Amend #18648 to preserve static Go executable paths",
+        "summary": "Apply the musl transition to the Go executable rule and remove redundant aspect forwarding and sidecar linker configuration.",
+        "body": "Runtime Go 1.22, Moby and runsc-race built with the musl mirror overlay. Configured analysis verified the Moby runner path. Cached dependency and NoGo checks, pinned Buildifier and independent review passed."
+      }
     },
     {
       "id": "pr:18649",
