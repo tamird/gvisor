@@ -118636,7 +118636,7 @@
       "group": "runtime",
       "status": "open",
       "updatedAt": "2026-12-15T09:15:18.011Z",
-      "summary": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests could not build because the runner GCC is older than Abseil requires. Reviewer notice posted.",
+      "summary": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests passed with RBE and the proposed LLVM toolchain after host GCC failed Abseil compilation. Reviewer notice posted.",
       "evidence": [
         {
           "label": "Published reply on checkpointing the waiter",
@@ -118683,6 +118683,10 @@
           "url": "https://app.buildbuddy.io/invocation/436cffa5-d348-4291-96af-e5d84aa3e060"
         },
         {
+          "label": "Native and systrap syscall tests with declared LLVM",
+          "url": "https://app.buildbuddy.io/invocation/5eee311a-4dfc-4bed-981b-e88d2eef987f"
+        },
+        {
           "label": "Rebase notice",
           "url": "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
         }
@@ -118691,7 +118695,7 @@
         "owner": "root",
         "sourceHead": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
         "observedAt": "2026-12-15T09:15:18.011Z",
-        "disposition": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests could not build because the runner GCC is older than Abseil requires. Reviewer notice posted.",
+        "disposition": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests passed with RBE and the proposed LLVM toolchain after host GCC failed Abseil compilation. Reviewer notice posted.",
         "nextAction": "Follow First Pass on the rebased head and respond to new reviewer feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
