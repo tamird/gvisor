@@ -8985,8 +8985,8 @@
           "owner": "root",
           "sourceHead": "f0137d6a59",
           "disposition": "Broad managed AMD64 syscall run: 1,051 passes, 69 failures, four local-tagged netfilter targets could not build remotely, and 97 skips. The two-CPU request cleared three sandbox affinity targets and the native rtnetlink control passed. Cross-UID setup still failed on native affinity and four other cases; the worker's initial maps are unrestricted, and the syscall harness can create a private namespace with only ID 0 mapped. Full pipe targets pass on AMD64 and ARM64 for native, systrap directfs/shared and ptrace. Native needs a larger VM: the default file-max was 22,601, and the 2 GB probe reported 208,544. The Bazel change scopes that resource request to native. A stable test_app output path also clears all four ordinary prctl targets on both architectures and the Go checkpoint clock caller on AMD64.",
-          "nextAction": "Qualify the three ordinary nftables variants on both architectures in Firecracker. The first directfs preflight passed with all existing network isolation and cleanup.",
-          "recheckCondition": "The explicit Firecracker route qualifies for the existing nftables targets, or a remaining worker limitation has verified evidence.",
+          "nextAction": "Carry the validated ordinary nftables change as a fork dependency. Advance wider syscall and runtime coverage while the approved execution configuration awaits LLVM.",
+          "recheckCondition": "Execution routing lands, a specialized worker qualifies, or a remaining syscall failure has a verified cause.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/cd98a8e7-b10c-4fe9-86ca-b65f406ca43e",
             "https://app.buildbuddy.io/invocation/2a4a18e7-5fb1-4193-b7ec-205a89b9f72a",
@@ -9008,8 +9008,8 @@
           "arm64": {
             "sourceHead": "f0137d6a59",
             "disposition": "Ordinary ARM64 compile-and-test selected 950 test targets. Bazel reported 894 passing before a remote readv action lost its stream. Three nftables targets require local execution. Retrying only 35 unresolved targets yielded 27 passes and seven skips; a Firecracker control socket failure still interrupted readv. The stock host-network UDP target fails on descriptor limits; it passed all shards in a temporary probe combining the existing descriptor flag with a 2 GB test VM. The committed worker requirements passed five UDP variants on both architectures.",
-            "nextAction": "Retain the qualified UDP resource requirements. Preserve netfilter and readv in the existing CI selection while resolving their execution requirements.",
-            "recheckCondition": "Netfilter worker admission, a diagnosed readv execution failure, or a change to the qualification source.",
+            "nextAction": "Retain the validated UDP resource requirements and nftables placement. Preserve KVM, slimvm and readv in the remaining qualification scope.",
+            "recheckCondition": "Firecracker configuration lands, a specialized worker qualifies, or a platform-specific readv failure is diagnosed.",
             "evidence": [
               "https://app.buildbuddy.io/invocation/22167835-d2c8-49e3-b403-98810ff0c085",
               "https://app.buildbuddy.io/invocation/af9c54de-d4b2-455e-b8d8-b82430721ed1",
@@ -9017,6 +9017,22 @@
               "https://github.com/tamird/gvisor/commit/c4245453a8",
               "https://app.buildbuddy.io/invocation/a111d1bf-5be3-4f54-b63b-b1038f573a24",
               "https://app.buildbuddy.io/invocation/8ab11a9d-d6ef-427c-ba5e-a44191f86188"
+            ]
+          },
+          "nftables": {
+            "owner": "root",
+            "sourceHead": "fef4815f25f196f5ac8a4513a2678acbc8e076ad",
+            "disposition": "The same patch on the Firecracker qualification branch passed native, ptrace, systrap directfs, and systrap shared on both architectures. Each sandbox target ran 268 cases and native ran 263 with five existing skips per architecture. The AMD64 default execution comparator showed identical native XML outcomes before and after, including 262 capability skips. The candidate default systrap target ran 268 cases. KVM and slimvm remain unqualified.",
+            "nextAction": "Keep the standalone patch on the fork until the declared Firecracker routes are upstream. Preserve the specialized gates and qualify placement on the landed configuration before publication.",
+            "recheckCondition": "The RBE execution configuration becomes available on the target branch or a suitable KVM/slimvm worker is qualified.",
+            "evidence": [
+              "https://github.com/tamird/gvisor/commit/fef4815f25",
+              "https://github.com/tamird/gvisor/commit/b4755828e6",
+              "https://github.com/tamird/gvisor/commit/b9e7708f7",
+              "https://app.buildbuddy.io/invocation/2e126fa7-b474-419f-8d57-3cee3c12d41d",
+              "https://app.buildbuddy.io/invocation/54b373d3-92d3-4143-9ffe-6a308eaddee9",
+              "https://app.buildbuddy.io/invocation/7d0a36c0-04b8-43ae-803b-03db3143713d",
+              "https://app.buildbuddy.io/invocation/95788aaa-3415-4b43-9df3-4b1503f5d674"
             ]
           }
         },
