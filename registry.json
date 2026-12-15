@@ -153744,8 +153744,12 @@
           "pinnedResult": "The checked-in experiment built the same archive with a standard Bazel invocation, local fallback disabled, 2777 remote actions and 336 remote cache hits. HTMLProofer passed all 85 files.",
           "publicInterfaceHead": "ae80d1985a149a8afb147eec84e804ab23de145b",
           "publicInterfaceResult": "The public-helper draft shared compiler feature policy and reproduced the archive with 3113 remote cache hits. The supplier draft passed the four existing flag tests and analysis of build-script generation on Bazel 8.6.",
-          "nextAction": "Review the rules_foreign_cc supplier change before separating it from the gVisor experiment. Keep the consumer dependent on the public interface and declared Ruby build tools.",
+          "qualifiedExperimentHead": "a691c1a1b52e4b4719bdf05e3779bf413022391f",
+          "qualifiedExperimentResult": "With safe literal shell quoting and the documented supplier entry point, //website:files completed with local fallback disabled, two remote actions, and 3111 remote cache hits. HTMLProofer checked 85 files and the archive checksum matched.",
+          "nextAction": "Finish review of the rules_foreign_cc and rules_ruby supplier changes. Keep the consumer dependent on their public interfaces.",
           "evidence": [
+            "https://github.com/tamird/gvisor/commit/a691c1a1b",
+            "https://app.buildbuddy.io/invocation/dbca6747-ae9d-4607-b068-9c1f20b2f9bc",
             "https://github.com/tamird/gvisor/commit/ae80d1985",
             "https://app.buildbuddy.io/invocation/6148acaf-cbb7-4db9-833a-95f26f0ab293",
             "https://app.buildbuddy.io/invocation/8bcddc17-fe11-4aa9-93c1-450d9a75be7c",
